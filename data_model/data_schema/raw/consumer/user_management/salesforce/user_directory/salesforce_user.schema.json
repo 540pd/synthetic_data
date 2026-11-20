@@ -1,0 +1,1589 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "salesforce_user",
+  "x-source-file": "salesforce_user_261119_1.json",
+  "x-file-format": "json (array of records)",
+  "x-sample-file": "data/sample/consumer/user_management/salesforce/user_directory/salesforce_user_261119_1.json",
+  "x-inferred-from-rows": 100,
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "UserPreferencesUseUserRoleIdrDebugModePref": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesUserDebugModePref": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesSuppressTaskSFXReminders": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesSuppressEventSFXReminders": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowTitleToGuestUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowStreetAddressToGuestUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowStateToGuestUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowProfilePicToGuestUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowPostalCodeToGuestUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowFaxToGuestUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowFaxToExternalUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowCountryToGuestUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowCountryToExternalUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowCityToExternalUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesReminderSoundOff": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesRecordHomeSectionCollapseWTShown": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesRecordHomeReservedWTShown": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesReceiveNoNotificationsAsApprover": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesPreviewLightning": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesPreviewCustomTheme": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesLightningExperiencePreferred": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesHideSfxWelcomeMat": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesHideSecondChatterOnboardingSplash": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesHideS1BrowserUI": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesHideCSNGetChatterMobileTask": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowPostalCodeToExternalUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesHideBiggerPhotoCallout": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesHasSentWarningEmail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesSortFeedByComment": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesGlobalNavGridMenuWTShown": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesGlobalNavBarWTShown": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesFavoritesWTShown": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesExcludeMailAppAttachments": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesDisProfPostCommentEmail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesHideOnlineSalesAppWelcomeMat": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesDisCommentAfterLikeEmail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowWorkPhoneToExternalUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesDisableProfilePostEmail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesDisMentionsCommentEmail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesDisableMessageEmail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesDisableMentionsPostEmail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesDisableLaterCommentEmail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesEventRemindersCheckboxDefault": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesDisableFollowersEmail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesHideEndUserOnboardingAssistantModal": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesDisableFileShareNotificationsForApi": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesTaskRemindersCheckboxDefault": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesDisableChangeCommentEmail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesDisableAllFeedsEmail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserRoleId": {
+        "type": "string",
+        "examples": [
+          "00E80000001R004",
+          "00E80000001R005",
+          "00E80000001R003"
+        ],
+        "enum_observed": [
+          "00E80000001R001",
+          "00E80000001R002",
+          "00E80000001R003",
+          "00E80000001R004",
+          "00E80000001R005"
+        ]
+      },
+      "UserPreferencesActivityRemindersPopup": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesApexPagesDeveloperMode": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "LastViewedDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPermissionsSupportUser": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesHasSentWarningEmail240": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "MediumBannerPhotoUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPermissionsSiteforcePublisherUser": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "ForecastEnabled": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPermissionsSiteforceContributorUser": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPermissionsKnowledgeUser": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesReverseOpenActivitiesView": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesDisableSharePostEmail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPermissionsInteractionUser": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "Username": {
+        "type": "string",
+        "examples": [
+          "leah.harper216@example.com.sf",
+          "ellie.sims226@example.com.sf",
+          "caroline.banks246@example.com.sf"
+        ]
+      },
+      "TimeZoneSidKey": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowTitleToExternalUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowEmailToExternalUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPermissionsWorkDotComUserFeature": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPermissionsMarketingUser": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "SystemModstamp": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesContentEmailAsAndWhen": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "SmallPhotoUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowForecastingChangeSignals": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "SenderName": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "Title": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "AboutMe": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "SenderEmail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesEnableAutoSubForFeeds": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "AccountId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "examples": [
+          "00180000001AC210",
+          "00180000001AC230",
+          "00180000001AC220"
+        ]
+      },
+      "OutOfOfficeMessage": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "FullPhotoUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "attributes": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "OfflinePdaTrialExpirationDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "SmallBannerPhotoUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "ReceivesAdminInfoEmails": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "NumberOfFailedLogins": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesSRHOverrideActivities": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesHasSentWarningEmail238": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "MediumPhotoUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "ManagerId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "examples": [
+          "00580000001A006",
+          "00580000001A002",
+          "00580000001A007"
+        ],
+        "enum_observed": [
+          "00580000001A001",
+          "00580000001A002",
+          "00580000001A003",
+          "00580000001A004",
+          "00580000001A005",
+          "00580000001A006",
+          "00580000001A007",
+          "00580000001A008",
+          "00580000001A009",
+          "00580000001A010"
+        ]
+      },
+      "Signature": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "ReceivesInfoEmails": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesNewLightningReportRunPageEnabled": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPermissionsAvantgoUser": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "DelegatedApproverId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "IndividualId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "LastReferencedDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPermissionsCallCenterAutoLogin": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "LastPasswordChangeDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "LastModifiedById": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "LanguageLocaleKey": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesHideCSNDesktopTask": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesDisableBookmarkEmail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "Division": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPermissionsOfflineUser": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "BadgeText": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesHideBrowseProductRedirectConfirmation": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesFavoritesShowTopFavorites": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "IsProfilePhotoActive": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesNativeEmailClient": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesContentNoEmail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "PostalCode": {
+        "type": "string",
+        "examples": [
+          "2116",
+          "10001",
+          "80202"
+        ],
+        "enum_observed": [
+          "10001",
+          "2116",
+          "30303",
+          "33132",
+          "60601",
+          "75201",
+          "78701",
+          "80202",
+          "94105",
+          "98101"
+        ]
+      },
+      "IsActive": {
+        "type": "string",
+        "examples": [
+          "true",
+          "false"
+        ],
+        "enum_observed": [
+          "false",
+          "true"
+        ]
+      },
+      "UserPreferencesShowEmailToGuestUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesCreateLEXAppsWTShown": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "Extension": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesHideLightningMigrationModal": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "EmployeeNumber": {
+        "type": "string",
+        "examples": [
+          "EMP0216",
+          "EMP0226",
+          "EMP0246"
+        ]
+      },
+      "StayInTouchSignature": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "ProfileId": {
+        "type": "string",
+        "examples": [
+          "00e80000001P002",
+          "00e80000001P003",
+          "00e80000001P004"
+        ],
+        "enum_observed": [
+          "00e80000001P001",
+          "00e80000001P002",
+          "00e80000001P003",
+          "00e80000001P004"
+        ]
+      },
+      "UserPreferencesShowWorkPhoneToGuestUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "EmailPreferencesAutoBccStayInTouch": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowManagerToGuestUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "GeocodeAccuracy": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "EmailEncodingKey": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "DigestFrequency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "DefaultGroupNotificationFrequency": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesHasCelebrationBadge": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "IsExtIndicatorVisible": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesDisableEndorsementEmail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "Department": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesReceiveNotificationsAsDelegatedApprover": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "CommunityNickname": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "CreatedDate": {
+        "type": "string",
+        "format": "date-time",
+        "examples": [
+          "2024-12-16 11:30:00.000000 UTC",
+          "2025-01-06 11:30:00.000000 UTC",
+          "2025-02-06 11:30:00.000000 UTC"
+        ]
+      },
+      "EmailPreferencesAutoBcc": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "StayInTouchNote": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesDisableLikeEmail": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "LastModifiedDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "CreatedById": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowCityToGuestUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesHideChatterOnboardingSplash": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesPathAssistantCollapsed": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPermissionsSFContentUser": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowStateToExternalUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "FederationIdentifier": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "Fax": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "CallCenterId": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "examples": [
+          "04v80000001C001",
+          "04v80000001C002"
+        ],
+        "enum_observed": [
+          "04v80000001C001",
+          "04v80000001C002"
+        ]
+      },
+      "UserPreferencesShowManagerToExternalUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "LastName": {
+        "type": "string",
+        "examples": [
+          "Harper",
+          "Sims",
+          "Banks"
+        ]
+      },
+      "Street": {
+        "type": "string",
+        "examples": [
+          "316 Boylston St",
+          "326 Boylston St",
+          "346 Boylston St"
+        ]
+      },
+      "LocaleSidKey": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserType": {
+        "type": "string",
+        "examples": [
+          "Standard",
+          "CustomerSuccess",
+          "PowerPartner"
+        ],
+        "enum_observed": [
+          "CustomerSuccess",
+          "PowerPartner",
+          "Standard"
+        ]
+      },
+      "StayInTouchSubject": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "BannerPhotoUrl": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "Id": {
+        "type": "string",
+        "examples": [
+          "00580000001A216",
+          "00580000001A226",
+          "00580000001A246"
+        ]
+      },
+      "EmailPreferencesStayInTouchReminder": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "CompanyName": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesCacheDiagnostics": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowMobilePhoneToGuestUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "UserPreferencesShowMobilePhoneToExternalUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "Alias": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "Address": {
+        "type": "object",
+        "properties": {
+          "street": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "All values null in sample; type assumed string."
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "All values null in sample; type assumed string."
+          },
+          "postalCode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "All values null in sample; type assumed string."
+          },
+          "city": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "All values null in sample; type assumed string."
+          },
+          "longitude": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "All values null in sample; type assumed string."
+          },
+          "country": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "All values null in sample; type assumed string."
+          },
+          "latitude": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "All values null in sample; type assumed string."
+          },
+          "geocodeAccuracy": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "All values null in sample; type assumed string."
+          }
+        },
+        "required": [
+          "street",
+          "state",
+          "postalCode",
+          "city",
+          "longitude",
+          "country",
+          "latitude",
+          "geocodeAccuracy"
+        ]
+      },
+      "LastLoginDate": {
+        "type": "string",
+        "format": "date-time",
+        "examples": [
+          "2026-06-28 13:09:20.000000 UTC",
+          "2026-06-27 00:39:36.000000 UTC",
+          "2026-06-26 22:02:16.000000 UTC"
+        ]
+      },
+      "UserPreferencesShowStreetAddressToExternalUsers": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "OfflineTrialExpirationDate": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "All values null in sample; type assumed string."
+      },
+      "state": {
+        "type": "string",
+        "examples": [
+          "98101",
+          "10036",
+          "48243"
+        ]
+      },
+      "latitude": {
+        "type": "string",
+        "examples": [
+          "-122.3323",
+          "-73.9862",
+          "-83.0401"
+        ]
+      },
+      "longitude": {
+        "type": "string",
+        "examples": [
+          "Address",
+          "-73.9977",
+          "-71.0811"
+        ],
+        "enum_observed": [
+          "-122.3958",
+          "-71.0811",
+          "-73.9977",
+          "-75.1695",
+          "Address"
+        ]
+      },
+      "email": {
+        "type": "string",
+        "examples": [
+          "nolan.harper201@example.com",
+          "yasmin.almansoor202@example.com",
+          "garrett.kowalski203@example.com"
+        ]
+      },
+      "phone": {
+        "type": "string",
+        "examples": [
+          "206-555-0301",
+          "212-555-0302",
+          "313-555-0303"
+        ]
+      },
+      "mobilephone": {
+        "type": "string",
+        "examples": [
+          "206-555-0701",
+          "212-555-0702",
+          "313-555-0703"
+        ]
+      },
+      "firstname": {
+        "type": "string",
+        "examples": [
+          "Nolan",
+          "Yasmin",
+          "Garrett"
+        ]
+      },
+      "lastname_1": {
+        "type": "string",
+        "examples": [
+          "Harper",
+          "Al-Mansoor",
+          "Kowalski"
+        ]
+      },
+      "name": {
+        "type": "string",
+        "examples": [
+          "Mr. Nolan C Harper",
+          "Ms. Yasmin Al-Mansoor",
+          "Mr. Garrett D Kowalski"
+        ]
+      },
+      "city": {
+        "type": "string",
+        "examples": [
+          "WA",
+          "NY",
+          "MI"
+        ]
+      },
+      "country": {
+        "type": "string",
+        "examples": [
+          "47.6105",
+          "40.7558",
+          "42.3289"
+        ]
+      },
+      "contactid": {
+        "type": "string",
+        "examples": [
+          "00380000001C201",
+          "00380000001C202",
+          "00380000001C203"
+        ]
+      }
+    },
+    "required": [
+      "UserPreferencesUseUserRoleIdrDebugModePref",
+      "UserPreferencesUserDebugModePref",
+      "UserPreferencesSuppressTaskSFXReminders",
+      "UserPreferencesSuppressEventSFXReminders",
+      "UserPreferencesShowTitleToGuestUsers",
+      "UserPreferencesShowStreetAddressToGuestUsers",
+      "UserPreferencesShowStateToGuestUsers",
+      "UserPreferencesShowProfilePicToGuestUsers",
+      "UserPreferencesShowPostalCodeToGuestUsers",
+      "UserPreferencesShowFaxToGuestUsers",
+      "UserPreferencesShowFaxToExternalUsers",
+      "UserPreferencesShowCountryToGuestUsers",
+      "UserPreferencesShowCountryToExternalUsers",
+      "UserPreferencesShowCityToExternalUsers",
+      "UserPreferencesReminderSoundOff",
+      "UserPreferencesRecordHomeSectionCollapseWTShown",
+      "UserPreferencesRecordHomeReservedWTShown",
+      "UserPreferencesReceiveNoNotificationsAsApprover",
+      "UserPreferencesPreviewLightning",
+      "UserPreferencesPreviewCustomTheme",
+      "UserPreferencesLightningExperiencePreferred",
+      "UserPreferencesHideSfxWelcomeMat",
+      "UserPreferencesHideSecondChatterOnboardingSplash",
+      "UserPreferencesHideS1BrowserUI",
+      "UserPreferencesHideCSNGetChatterMobileTask",
+      "UserPreferencesShowPostalCodeToExternalUsers",
+      "UserPreferencesHideBiggerPhotoCallout",
+      "UserPreferencesHasSentWarningEmail",
+      "UserPreferencesSortFeedByComment",
+      "UserPreferencesGlobalNavGridMenuWTShown",
+      "UserPreferencesGlobalNavBarWTShown",
+      "UserPreferencesFavoritesWTShown",
+      "UserPreferencesExcludeMailAppAttachments",
+      "UserPreferencesDisProfPostCommentEmail",
+      "UserPreferencesHideOnlineSalesAppWelcomeMat",
+      "UserPreferencesDisCommentAfterLikeEmail",
+      "UserPreferencesShowWorkPhoneToExternalUsers",
+      "UserPreferencesDisableProfilePostEmail",
+      "UserPreferencesDisMentionsCommentEmail",
+      "UserPreferencesDisableMessageEmail",
+      "UserPreferencesDisableMentionsPostEmail",
+      "UserPreferencesDisableLaterCommentEmail",
+      "UserPreferencesEventRemindersCheckboxDefault",
+      "UserPreferencesDisableFollowersEmail",
+      "UserPreferencesHideEndUserOnboardingAssistantModal",
+      "UserPreferencesDisableFileShareNotificationsForApi",
+      "UserPreferencesTaskRemindersCheckboxDefault",
+      "UserPreferencesDisableChangeCommentEmail",
+      "UserPreferencesDisableAllFeedsEmail",
+      "UserRoleId",
+      "UserPreferencesActivityRemindersPopup",
+      "UserPreferencesApexPagesDeveloperMode",
+      "LastViewedDate",
+      "UserPermissionsSupportUser",
+      "UserPreferencesHasSentWarningEmail240",
+      "MediumBannerPhotoUrl",
+      "UserPermissionsSiteforcePublisherUser",
+      "ForecastEnabled",
+      "UserPermissionsSiteforceContributorUser",
+      "UserPermissionsKnowledgeUser",
+      "UserPreferencesReverseOpenActivitiesView",
+      "UserPreferencesDisableSharePostEmail",
+      "UserPermissionsInteractionUser",
+      "Username",
+      "TimeZoneSidKey",
+      "UserPreferencesShowTitleToExternalUsers",
+      "UserPreferencesShowEmailToExternalUsers",
+      "UserPermissionsWorkDotComUserFeature",
+      "UserPermissionsMarketingUser",
+      "SystemModstamp",
+      "UserPreferencesContentEmailAsAndWhen",
+      "SmallPhotoUrl",
+      "UserPreferencesShowForecastingChangeSignals",
+      "SenderName",
+      "Title",
+      "AboutMe",
+      "SenderEmail",
+      "UserPreferencesEnableAutoSubForFeeds",
+      "AccountId",
+      "OutOfOfficeMessage",
+      "FullPhotoUrl",
+      "attributes",
+      "OfflinePdaTrialExpirationDate",
+      "SmallBannerPhotoUrl",
+      "ReceivesAdminInfoEmails",
+      "NumberOfFailedLogins",
+      "UserPreferencesSRHOverrideActivities",
+      "UserPreferencesHasSentWarningEmail238",
+      "MediumPhotoUrl",
+      "ManagerId",
+      "Signature",
+      "ReceivesInfoEmails",
+      "UserPreferencesNewLightningReportRunPageEnabled",
+      "UserPermissionsAvantgoUser",
+      "DelegatedApproverId",
+      "IndividualId",
+      "LastReferencedDate",
+      "UserPermissionsCallCenterAutoLogin",
+      "LastPasswordChangeDate",
+      "LastModifiedById",
+      "LanguageLocaleKey",
+      "UserPreferencesHideCSNDesktopTask",
+      "UserPreferencesDisableBookmarkEmail",
+      "Division",
+      "UserPermissionsOfflineUser",
+      "BadgeText",
+      "UserPreferencesHideBrowseProductRedirectConfirmation",
+      "UserPreferencesFavoritesShowTopFavorites",
+      "IsProfilePhotoActive",
+      "UserPreferencesNativeEmailClient",
+      "UserPreferencesContentNoEmail",
+      "PostalCode",
+      "IsActive",
+      "UserPreferencesShowEmailToGuestUsers",
+      "UserPreferencesCreateLEXAppsWTShown",
+      "Extension",
+      "UserPreferencesHideLightningMigrationModal",
+      "EmployeeNumber",
+      "StayInTouchSignature",
+      "ProfileId",
+      "UserPreferencesShowWorkPhoneToGuestUsers",
+      "EmailPreferencesAutoBccStayInTouch",
+      "UserPreferencesShowManagerToGuestUsers",
+      "GeocodeAccuracy",
+      "EmailEncodingKey",
+      "DigestFrequency",
+      "DefaultGroupNotificationFrequency",
+      "UserPreferencesHasCelebrationBadge",
+      "IsExtIndicatorVisible",
+      "UserPreferencesDisableEndorsementEmail",
+      "Department",
+      "UserPreferencesReceiveNotificationsAsDelegatedApprover",
+      "CommunityNickname",
+      "CreatedDate",
+      "EmailPreferencesAutoBcc",
+      "StayInTouchNote",
+      "UserPreferencesDisableLikeEmail",
+      "LastModifiedDate",
+      "CreatedById",
+      "UserPreferencesShowCityToGuestUsers",
+      "UserPreferencesHideChatterOnboardingSplash",
+      "UserPreferencesPathAssistantCollapsed",
+      "UserPermissionsSFContentUser",
+      "UserPreferencesShowStateToExternalUsers",
+      "FederationIdentifier",
+      "Fax",
+      "CallCenterId",
+      "UserPreferencesShowManagerToExternalUsers",
+      "LastName",
+      "Street",
+      "LocaleSidKey",
+      "UserType",
+      "StayInTouchSubject",
+      "BannerPhotoUrl",
+      "Id",
+      "EmailPreferencesStayInTouchReminder",
+      "CompanyName",
+      "UserPreferencesCacheDiagnostics",
+      "UserPreferencesShowMobilePhoneToGuestUsers",
+      "UserPreferencesShowMobilePhoneToExternalUsers",
+      "Alias",
+      "Address",
+      "LastLoginDate",
+      "UserPreferencesShowStreetAddressToExternalUsers",
+      "OfflineTrialExpirationDate",
+      "state",
+      "latitude",
+      "longitude",
+      "email",
+      "phone",
+      "mobilephone",
+      "firstname",
+      "lastname_1",
+      "name",
+      "city",
+      "country",
+      "contactid"
+    ]
+  }
+}

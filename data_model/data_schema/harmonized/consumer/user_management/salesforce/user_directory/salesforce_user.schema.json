@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "salesforce_user",
+  "description": "Harmonized (flattened, cleaned) salesforce_user (Salesforce User). Grain: one row per user.",
+  "x-layer": "harmonized",
+  "x-file": "data/harmonized/consumer/user_management/salesforce/user_directory/salesforce_user_261119_1.csv",
+  "x-file-format": "csv (UTF-8, header row, comma-delimited, empty string = null)",
+  "x-lineage": "data/sample/consumer/user_management/salesforce/user_directory/salesforce_user_261119_1.json -> scripts/harmonize.py",
+  "x-inferred-from-rows": 100,
+  "x-primary-key": [
+    "customer_id"
+  ],
+  "x-primary-key-unique-in-sample": true,
+  "x-foreign-keys": [],
+  "type": "object",
+  "x-column-order": [
+    "customer_id",
+    "full_name",
+    "first_name",
+    "last_name",
+    "email",
+    "phone",
+    "mobile_phone",
+    "city",
+    "state",
+    "postal_code",
+    "country",
+    "latitude",
+    "longitude",
+    "user_type",
+    "is_active",
+    "has_call_center",
+    "created_date",
+    "last_login_date"
+  ],
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "examples": [
+        "00580000001A216",
+        "00580000001A226",
+        "00580000001A246"
+      ]
+    },
+    "full_name": {
+      "type": "string",
+      "examples": [
+        "Mr. Nolan C Harper",
+        "Ms. Yasmin Al-Mansoor",
+        "Mr. Garrett D Kowalski"
+      ]
+    },
+    "first_name": {
+      "type": "string",
+      "examples": [
+        "Nolan",
+        "Yasmin",
+        "Garrett"
+      ]
+    },
+    "last_name": {
+      "type": "string",
+      "examples": [
+        "Harper",
+        "Al-Mansoor",
+        "Kowalski"
+      ]
+    },
+    "email": {
+      "type": "string",
+      "examples": [
+        "nolan.harper201@example.com",
+        "yasmin.almansoor202@example.com",
+        "garrett.kowalski203@example.com"
+      ]
+    },
+    "phone": {
+      "type": "string",
+      "examples": [
+        "206-555-0301",
+        "212-555-0302",
+        "313-555-0303"
+      ]
+    },
+    "mobile_phone": {
+      "type": "string",
+      "examples": [
+        "206-555-0701",
+        "212-555-0702",
+        "313-555-0703"
+      ]
+    },
+    "city": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "New York",
+        "Boston",
+        "San Francisco"
+      ]
+    },
+    "state": {
+      "type": "string",
+      "examples": [
+        "WA",
+        "NY",
+        "MI"
+      ]
+    },
+    "postal_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "98101",
+        "10036",
+        "48243"
+      ]
+    },
+    "country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "USA"
+      ]
+    },
+    "latitude": {
+      "type": "number",
+      "examples": [
+        "47.6105",
+        "40.7558",
+        "42.3289"
+      ],
+      "minimum_observed": 25.7602,
+      "maximum_observed": 49.2856
+    },
+    "longitude": {
+      "type": "number",
+      "examples": [
+        "-122.3323",
+        "-73.9862",
+        "-83.0401"
+      ],
+      "minimum_observed": -123.1213,
+      "maximum_observed": -71.0559
+    },
+    "user_type": {
+      "type": "string",
+      "examples": [
+        "Standard",
+        "CustomerSuccess",
+        "PowerPartner"
+      ],
+      "enum_observed": [
+        "CustomerSuccess",
+        "PowerPartner",
+        "Standard"
+      ]
+    },
+    "is_active": {
+      "type": "boolean",
+      "examples": [
+        "true",
+        "false"
+      ]
+    },
+    "has_call_center": {
+      "type": "boolean",
+      "examples": [
+        "true",
+        "false"
+      ]
+    },
+    "created_date": {
+      "format": "date-time",
+      "type": "string",
+      "examples": [
+        "2024-12-16 11:30:00",
+        "2025-01-06 11:30:00",
+        "2025-02-06 11:30:00"
+      ]
+    },
+    "last_login_date": {
+      "format": "date-time",
+      "type": "string",
+      "examples": [
+        "2026-06-28 13:09:20",
+        "2026-06-27 00:39:36",
+        "2026-06-26 22:02:16"
+      ]
+    }
+  },
+  "required": [
+    "customer_id",
+    "full_name",
+    "first_name",
+    "last_name",
+    "email",
+    "phone",
+    "mobile_phone",
+    "state",
+    "latitude",
+    "longitude",
+    "user_type",
+    "is_active",
+    "has_call_center",
+    "created_date",
+    "last_login_date"
+  ]
+}

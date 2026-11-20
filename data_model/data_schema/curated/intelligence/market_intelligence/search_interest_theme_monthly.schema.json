@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "search_interest_theme_monthly",
+  "description": "Theme-level rollup of search_interest_monthly. Counts keyword directions instead of averaging Google Trends indices across keywords. Keywords are counted under primary_theme only.",
+  "x-layer": "curated",
+  "x-domain": "intelligence/market_intelligence",
+  "x-file": "data/curated/intelligence/market_intelligence/search_interest_theme_monthly.csv",
+  "x-grain": "one row per primary_theme x product_category x market_code x month",
+  "x-primary-key": [
+    "primary_theme",
+    "product_category",
+    "market_code",
+    "month"
+  ],
+  "x-source-tables": [
+    "curated.search_interest_monthly"
+  ],
+  "x-evidence-level": "theme x category x market x month (market context)",
+  "x-use-case-coverage": [
+    {
+      "use_case": "HS01",
+      "brief_evidence_required": "Growth in 'balance', 'mindful indulgence' and less restrictive wellness language alongside stable interest in treat occasions.",
+      "how_satisfied": [
+        {
+          "requirement": "Growth in balance / mindful indulgence language",
+          "columns": [
+            "primary_theme",
+            "theme_direction",
+            "rising_share"
+          ],
+          "check": "primary_theme IN (balance, mindful_indulgence, self_permission) AND theme_direction = 'rising'"
+        },
+        {
+          "requirement": "Stable interest in treat occasions",
+          "columns": [
+            "primary_theme",
+            "theme_direction"
+          ],
+          "check": "primary_theme = 'treat_occasion' AND theme_direction IN ('stable', 'rising')"
+        },
+        {
+          "requirement": "Less restrictive language",
+          "columns": [
+            "primary_theme",
+            "theme_direction"
+          ],
+          "check": "primary_theme = 'restriction' AND theme_direction <> 'rising'"
+        }
+      ],
+      "role_in_inference": "Summary market context for the HS01 golden query; drill down to search_interest_monthly for keyword-level provenance.",
+      "negative_control": "restriction theme rising while treat_occasion declining."
+    }
+  ],
+  "type": "object",
+  "x-column-order": [
+    "primary_theme",
+    "product_category",
+    "market_code",
+    "month",
+    "keyword_count",
+    "rising_keyword_count",
+    "stable_keyword_count",
+    "declining_keyword_count",
+    "rising_share",
+    "avg_change_3m_pts",
+    "avg_trend_score",
+    "avg_magnitude",
+    "theme_direction"
+  ],
+  "properties": {
+    "primary_theme": {
+      "type": "string",
+      "description": "Theme.",
+      "x-derivation": "group key",
+      "x-source-columns": [
+        "search_interest_monthly.primary_theme"
+      ],
+      "x-status": "available",
+      "enum": [
+        "balance",
+        "mindful_indulgence",
+        "restriction",
+        "self_permission",
+        "treat_occasion",
+        "wellness",
+        "self_care"
+      ]
+    },
+    "product_category": {
+      "type": "string",
+      "description": "Product scope.",
+      "x-derivation": "group key",
+      "x-source-columns": [
+        "search_interest_monthly.product_category"
+      ],
+      "x-status": "available",
+      "enum": [
+        "cookies",
+        "chocolate",
+        "beauty",
+        "other"
+      ]
+    },
+    "market_code": {
+      "type": "string",
+      "description": "Market.",
+      "x-derivation": "group key",
+      "x-source-columns": [
+        "search_interest_monthly.market_code"
+      ],
+      "x-status": "available"
+    },
+    "month": {
+      "type": "string",
+      "description": "First day of the month.",
+      "x-derivation": "group key",
+      "x-source-columns": [
+        "search_interest_monthly.month"
+      ],
+      "x-status": "available",
+      "format": "date"
+    },
+    "keyword_count": {
+      "type": "integer",
+      "description": "Keywords in the theme with data this month.",
+      "x-derivation": "count(keyword)",
+      "x-source-columns": [
+        "search_interest_monthly.keyword"
+      ],
+      "x-status": "available"
+    },
+    "rising_keyword_count": {
+      "type": "integer",
+      "description": "Keywords with trend_direction = rising.",
+      "x-derivation": "count_if(trend_direction = 'rising')",
+      "x-source-columns": [
+        "search_interest_monthly.trend_direction"
+      ],
+      "x-status": "available"
+    },
+    "stable_keyword_count": {
+      "type": "integer",
+      "description": "Keywords with trend_direction = stable.",
+      "x-derivation": "count_if(trend_direction = 'stable')",
+      "x-source-columns": [
+        "search_interest_monthly.trend_direction"
+      ],
+      "x-status": "available"
+    },
+    "declining_keyword_count": {
+      "type": "integer",
+      "description": "Keywords with trend_direction = declining.",
+      "x-derivation": "count_if(trend_direction = 'declining')",
+      "x-source-columns": [
+        "search_interest_monthly.trend_direction"
+      ],
+      "x-status": "available"
+    },
+    "rising_share": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of keywords rising (0-1), excluding insufficient_history.",
+      "x-derivation": "rising_keyword_count / nullif(keyword_count - count_if(trend_direction = 'insufficient_history'), 0)",
+      "x-source-columns": [
+        "rising_keyword_count",
+        "keyword_count"
+      ],
+      "x-status": "available",
+      "x-hs01-role": "Theme-level 'growth' without averaging indices across keywords (invalid for Google Trends).",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "avg_change_3m_pts": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Average per-keyword 3-month change (index points).",
+      "x-derivation": "avg(change_3m_pts)",
+      "x-source-columns": [
+        "search_interest_monthly.change_3m_pts"
+      ],
+      "x-status": "available"
+    },
+    "avg_trend_score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Average source trend_score across keywords.",
+      "x-derivation": "avg(trend_score)",
+      "x-source-columns": [
+        "search_interest_monthly.trend_score"
+      ],
+      "x-status": "available"
+    },
+    "avg_magnitude": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Average source magnitude across keywords.",
+      "x-derivation": "avg(magnitude)",
+      "x-source-columns": [
+        "search_interest_monthly.magnitude"
+      ],
+      "x-status": "available"
+    },
+    "theme_direction": {
+      "type": "string",
+      "description": "Theme-level direction.",
+      "x-derivation": "rising if rising_share >= 0.5; declining if declining_keyword_count / usable >= 0.5; stable if stable_keyword_count / usable >= 0.5; else mixed (usable = keyword_count - insufficient_history count; mixed when usable = 0)",
+      "x-source-columns": [
+        "rising_share",
+        "stable_keyword_count",
+        "declining_keyword_count",
+        "keyword_count"
+      ],
+      "x-status": "available",
+      "enum": [
+        "rising",
+        "stable",
+        "mixed",
+        "declining"
+      ],
+      "x-hs01-role": "One-line read for the golden query: which themes are growing in which categories."
+    }
+  },
+  "required": [
+    "primary_theme",
+    "product_category",
+    "market_code",
+    "month",
+    "keyword_count",
+    "rising_keyword_count",
+    "stable_keyword_count",
+    "declining_keyword_count",
+    "theme_direction"
+  ]
+}

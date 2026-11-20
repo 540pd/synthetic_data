@@ -1,0 +1,101 @@
+keyword,market_code,category,month,trend_score,search_volume_index,magnitude
+high protein snacks,US,Snacks,2025-02-01,0,75,-25
+high protein snacks,FR,Snacks,2025-02-01,0,72,-28
+healthy snacks,FR,Snacks,2025-02-01,0,75,-25
+greek yogurt,IN,Dairy & Alternatives,2025-02-01,0,60,-40
+oat milk,GB,Dairy & Alternatives,2025-02-01,0,64,-35
+oat milk,FR,Dairy & Alternatives,2025-02-01,0,64,-36
+high protein snacks,GB,Snacks,2025-02-01,2,76,-24
+oat milk,IN,Dairy & Alternatives,2025-02-01,4,77,-23
+instant coffee,IN,Coffee & Tea,2025-03-01,4,74,-23
+greek yogurt,FR,Dairy & Alternatives,2025-02-01,6,78,-22
+sunscreen,FR,Personal Care,2025-10-01,6,67,-22
+laundry detergent,US,Household Care,2025-12-01,6,78,-22
+green tea,GB,Coffee & Tea,2025-03-01,8,71,-21
+sunscreen,IN,Personal Care,2025-09-01,8,57,-21
+low sugar drinks,US,Beverages,2025-10-01,10,69,-20
+oat milk,US,Dairy & Alternatives,2025-10-01,10,77,-20
+green tea,IN,Coffee & Tea,2025-05-01,10,61,-20
+green tea,FR,Coffee & Tea,2025-05-01,10,65,-20
+dark chocolate,IN,Chocolate,2025-03-01,12,67,-19
+low sugar drinks,GB,Beverages,2025-12-01,12,44,-19
+sunscreen,US,Personal Care,2025-10-01,12,69,-19
+healthy snacks,GB,Snacks,2025-02-01,14,82,-18
+low sugar drinks,FR,Beverages,2025-11-01,14,57,-18
+oat milk,US,Dairy & Alternatives,2025-02-01,14,82,-18
+oat milk,FR,Dairy & Alternatives,2025-10-01,14,67,-18
+sunscreen,US,Personal Care,2025-11-01,14,51,-18
+sugar free candy,GB,Confectionery,2025-02-01,16,59,-17
+instant coffee,GB,Coffee & Tea,2025-03-01,16,70,-17
+sunscreen,FR,Personal Care,2025-11-01,16,50,-17
+dishwashing liquid,FR,Household Care,2025-02-01,16,83,-17
+healthy snacks,GB,Snacks,2025-10-01,18,70,-16
+chocolate gift box,US,Chocolate,2025-03-01,18,70,-16
+electrolyte drink,IN,Beverages,2025-07-01,18,84,-16
+instant coffee,IN,Coffee & Tea,2025-06-01,18,56,-16
+green tea,IN,Coffee & Tea,2025-03-01,18,77,-16
+healthy snacks,IN,Snacks,2025-02-01,20,80,-15
+healthy snacks,FR,Snacks,2025-06-01,20,74,-15
+whole grain biscuits,IN,Biscuits,2025-12-01,20,85,-15
+cream biscuits,IN,Biscuits,2025-02-01,20,75,-15
+electrolyte drink,FR,Beverages,2025-12-01,20,51,-15
+oat milk,GB,Dairy & Alternatives,2025-10-01,20,85,-15
+cream biscuits,IN,Biscuits,2025-11-01,22,86,-14
+electrolyte drink,IN,Beverages,2025-09-01,22,61,-14
+electrolyte drink,US,Beverages,2025-09-01,22,86,-14
+electrolyte drink,US,Beverages,2025-11-01,22,61,-14
+low sugar drinks,IN,Beverages,2025-07-01,22,81,-14
+low sugar drinks,IN,Beverages,2025-08-01,22,67,-14
+low sugar drinks,GB,Beverages,2025-10-01,22,66,-14
+greek yogurt,IN,Dairy & Alternatives,2025-10-01,22,65,-14
+sunscreen,GB,Personal Care,2025-09-01,22,86,-14
+dark chocolate,GB,Chocolate,2025-03-01,24,73,-13
+chewing gum,IN,Confectionery,2025-02-01,24,76,-13
+electrolyte drink,IN,Beverages,2025-10-01,24,48,-13
+electrolyte drink,GB,Beverages,2025-10-01,24,80,-13
+low sugar drinks,US,Beverages,2025-08-01,24,87,-13
+low sugar drinks,US,Beverages,2025-11-01,24,56,-13
+greek yogurt,GB,Dairy & Alternatives,2025-02-01,24,80,-13
+breakfast cereal,GB,Breakfast Foods,2025-02-01,24,72,-13
+dishwashing liquid,IN,Household Care,2025-12-01,24,85,-13
+healthy snacks,US,Snacks,2025-02-01,26,84,-12
+whole grain biscuits,IN,Biscuits,2025-04-01,26,71,-12
+dark chocolate,GB,Chocolate,2025-10-01,26,67,-12
+electrolyte drink,FR,Beverages,2025-09-01,26,80,-12
+greek yogurt,US,Dairy & Alternatives,2025-03-01,26,79,-12
+oat milk,IN,Dairy & Alternatives,2025-06-01,26,75,-12
+oat milk,GB,Dairy & Alternatives,2025-12-01,26,81,-12
+sugar free candy,US,Confectionery,2025-12-01,30,79,-10
+greek yogurt,GB,Dairy & Alternatives,2025-05-01,30,76,-10
+breakfast cereal,IN,Breakfast Foods,2025-03-01,30,63,-10
+breakfast cereal,GB,Breakfast Foods,2025-11-01,30,82,-10
+peanut butter,US,Breakfast Foods,2025-12-01,30,78,-10
+instant coffee,FR,Coffee & Tea,2025-04-01,30,75,-10
+green tea,GB,Coffee & Tea,2025-04-01,30,61,-10
+sunscreen,US,Personal Care,2025-09-01,30,88,-10
+sunscreen,FR,Personal Care,2025-08-01,30,90,-10
+laundry detergent,FR,Household Care,2025-11-01,30,89,-10
+high protein snacks,IN,Snacks,2025-02-01,32,91,-9
+high protein snacks,IN,Snacks,2025-10-01,32,85,-9
+high protein snacks,FR,Snacks,2025-05-01,32,73,-9
+cream biscuits,GB,Biscuits,2025-06-01,32,86,-9
+cream biscuits,FR,Biscuits,2025-12-01,32,83,-9
+chocolate gift box,IN,Chocolate,2025-03-01,32,66,-9
+sugar free candy,IN,Confectionery,2025-10-01,32,91,-9
+sugar free candy,US,Confectionery,2025-02-01,32,80,-9
+sugar free candy,US,Confectionery,2025-11-01,32,89,-9
+sugar free candy,FR,Confectionery,2025-02-01,32,73,-9
+sugar free candy,FR,Confectionery,2025-08-01,32,91,-9
+chewing gum,US,Confectionery,2025-02-01,32,75,-9
+electrolyte drink,IN,Beverages,2025-08-01,32,75,-9
+low sugar drinks,IN,Beverages,2025-09-01,32,58,-9
+low sugar drinks,IN,Beverages,2025-11-01,32,46,-9
+low sugar drinks,GB,Beverages,2025-08-01,32,91,-9
+greek yogurt,IN,Dairy & Alternatives,2025-04-01,32,64,-9
+greek yogurt,US,Dairy & Alternatives,2025-10-01,32,91,-9
+greek yogurt,FR,Dairy & Alternatives,2025-04-01,32,83,-9
+oat milk,FR,Dairy & Alternatives,2025-05-01,32,67,-9
+oat milk,FR,Dairy & Alternatives,2025-08-01,32,66,-9
+breakfast cereal,IN,Breakfast Foods,2025-08-01,32,86,-9
+breakfast cereal,FR,Breakfast Foods,2025-02-01,32,73,-9
+peanut butter,FR,Breakfast Foods,2025-02-01,32,70,-9

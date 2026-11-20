@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "google_trends",
+  "x-source-file": "google_trends_20261118_1.csv",
+  "x-file-format": "csv",
+  "x-sample-file": "data/sample/intelligence/market_intelligence/google_trends/search_trends/google_trends_20261118_1.csv",
+  "x-inferred-from-rows": 100,
+  "type": "object",
+  "x-column-order": [
+    "keyword",
+    "market_code",
+    "magnitude",
+    "category",
+    "data_source",
+    "date",
+    "trend_score",
+    "search_volume_index"
+  ],
+  "properties": {
+    "keyword": {
+      "type": "string",
+      "examples": [
+        "high protein snacks",
+        "healthy snacks",
+        "greek yogurt"
+      ]
+    },
+    "market_code": {
+      "type": "string",
+      "examples": [
+        "US",
+        "FR",
+        "IN"
+      ],
+      "enum_observed": [
+        "FR",
+        "GB",
+        "IN",
+        "US"
+      ]
+    },
+    "magnitude": {
+      "type": "integer",
+      "examples": [
+        "-25",
+        "-28",
+        "-40"
+      ],
+      "minimum_observed": -40.0,
+      "maximum_observed": -9.0
+    },
+    "category": {
+      "type": "string",
+      "examples": [
+        "Snacks",
+        "Dairy & Alternatives",
+        "Coffee & Tea"
+      ],
+      "enum_observed": [
+        "Beverages",
+        "Biscuits",
+        "Breakfast Foods",
+        "Chocolate",
+        "Coffee & Tea",
+        "Confectionery",
+        "Dairy & Alternatives",
+        "Household Care",
+        "Personal Care",
+        "Snacks"
+      ]
+    },
+    "data_source": {
+      "type": "string",
+      "examples": [
+        "Synthetic — Google Trends-style"
+      ],
+      "enum_observed": [
+        "Synthetic — Google Trends-style"
+      ]
+    },
+    "date": {
+      "format": "month-year (Mon YYYY)",
+      "type": "string",
+      "examples": [
+        "Feb 2025",
+        "Mar 2025",
+        "Oct 2025"
+      ]
+    },
+    "trend_score": {
+      "type": "number",
+      "examples": [
+        "0",
+        "2",
+        "4"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 32.0
+    },
+    "search_volume_index": {
+      "type": "integer",
+      "examples": [
+        "75",
+        "72",
+        "60"
+      ],
+      "minimum_observed": 44.0,
+      "maximum_observed": 91.0
+    }
+  },
+  "required": [
+    "keyword",
+    "market_code",
+    "magnitude",
+    "category",
+    "data_source",
+    "date",
+    "trend_score",
+    "search_volume_index"
+  ]
+}

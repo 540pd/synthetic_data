@@ -1,0 +1,632 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "contact",
+  "x-source-file": "contact_261119_1.csv",
+  "x-file-format": "csv",
+  "x-sample-file": "data/sample/consumer/user_management/salesforce/user_directory/contact_261119_1.csv",
+  "x-inferred-from-rows": 100,
+  "type": "object",
+  "x-column-order": [
+    "Id",
+    "AccountId",
+    "OwnerId",
+    "ReportsToId",
+    "IndividualId",
+    "MasterRecordId",
+    "Name",
+    "Salutation",
+    "FirstName",
+    "MiddleName",
+    "LastName",
+    "Suffix",
+    "Gender",
+    "Title",
+    "Department",
+    "Birthdate",
+    "LeadSource",
+    "Description",
+    "Email",
+    "Phone",
+    "MobilePhone",
+    "HomePhone",
+    "OtherPhone",
+    "Fax",
+    "AssistantName",
+    "AssistantPhone",
+    "HasOptedOutOfEmail",
+    "DoNotCall",
+    "HasOptedOutOfFax",
+    "EmailBouncedReason",
+    "EmailBouncedDate",
+    "MailingStreet",
+    "MailingCity",
+    "MailingState",
+    "MailingPostalCode",
+    "MailingCountry",
+    "MailingLatitude",
+    "MailingLongitude",
+    "MailingGeocodeAccuracy",
+    "OtherStreet",
+    "OtherCity",
+    "OtherState",
+    "OtherPostalCode",
+    "OtherCountry",
+    "OtherLatitude",
+    "OtherLongitude",
+    "OtherGeocodeAccuracy",
+    "IsDeleted",
+    "CreatedDate",
+    "CreatedById",
+    "LastModifiedDate",
+    "LastModifiedById",
+    "SystemModstamp",
+    "LastActivityDate",
+    "LastViewedDate",
+    "LastReferencedDate"
+  ],
+  "properties": {
+    "Id": {
+      "type": "string",
+      "examples": [
+        "00380000001C001",
+        "00380000001C002",
+        "00380000001C003"
+      ]
+    },
+    "AccountId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "00180000001AC50",
+        "00180000001AC90",
+        "00180000001AC130"
+      ]
+    },
+    "OwnerId": {
+      "type": "string",
+      "examples": [
+        "00580000001A026",
+        "00580000001A066",
+        "00580000001A106"
+      ]
+    },
+    "ReportsToId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "00380000001C016"
+      ]
+    },
+    "IndividualId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "0PK80000001I001",
+        "0PK80000001I016"
+      ]
+    },
+    "MasterRecordId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "00380000001C001"
+      ]
+    },
+    "Name": {
+      "type": "string",
+      "examples": [
+        "Ms. Ananya R Nair",
+        "Mr. Marcus J Vance",
+        "Dr. Elena Rostova"
+      ]
+    },
+    "Salutation": {
+      "type": "string",
+      "examples": [
+        "Ms.",
+        "Mr.",
+        "Dr."
+      ],
+      "enum_observed": [
+        "Dr.",
+        "Mr.",
+        "Ms.",
+        "Mx."
+      ]
+    },
+    "FirstName": {
+      "type": "string",
+      "examples": [
+        "Ananya",
+        "Marcus",
+        "Elena"
+      ]
+    },
+    "MiddleName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "R",
+        "J",
+        "K"
+      ]
+    },
+    "LastName": {
+      "type": "string",
+      "examples": [
+        "Nair",
+        "Vance",
+        "Rostova"
+      ]
+    },
+    "Suffix": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "Jr.",
+        "III"
+      ]
+    },
+    "Gender": {
+      "type": "string",
+      "examples": [
+        "Female",
+        "Male",
+        "Nonbinary"
+      ],
+      "enum_observed": [
+        "Female",
+        "Male",
+        "Nonbinary"
+      ]
+    },
+    "Title": {
+      "type": "string",
+      "examples": [
+        "VP of Marketing",
+        "Director of Operations",
+        "Chief Data Officer"
+      ]
+    },
+    "Department": {
+      "type": "string",
+      "examples": [
+        "Marketing",
+        "Operations",
+        "Analytics"
+      ]
+    },
+    "Birthdate": {
+      "format": "date",
+      "type": "string",
+      "examples": [
+        "1984-03-12",
+        "1979-07-24",
+        "1982-11-05"
+      ]
+    },
+    "LeadSource": {
+      "type": "string",
+      "examples": [
+        "Web",
+        "Partner Referral",
+        "Trade Show"
+      ],
+      "enum_observed": [
+        "External Referral",
+        "Partner Referral",
+        "Phone Inquiry",
+        "Public Relations",
+        "Purchased List",
+        "Trade Show",
+        "Web"
+      ]
+    },
+    "Description": {
+      "type": "string",
+      "examples": [
+        "Key inbound marketing lead",
+        "Referred by regional partner",
+        "Met at Cloud Summit"
+      ]
+    },
+    "Email": {
+      "type": "string",
+      "examples": [
+        "ananya.nair1@example.com",
+        "marcus.vance2@example.com",
+        "elena.rostova3@example.com"
+      ]
+    },
+    "Phone": {
+      "type": "string",
+      "examples": [
+        "415-555-0101",
+        "212-555-0102",
+        "617-555-0103"
+      ]
+    },
+    "MobilePhone": {
+      "type": "string",
+      "examples": [
+        "415-555-0501",
+        "212-555-0502",
+        "617-555-0503"
+      ]
+    },
+    "HomePhone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "312-555-0704"
+      ]
+    },
+    "OtherPhone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "All values null in sample; type assumed string."
+    },
+    "Fax": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "415-555-0901",
+        "215-555-0916",
+        "212-555-0958"
+      ]
+    },
+    "AssistantName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        " Tara Roy",
+        "Ben Hall",
+        "Samir Patel"
+      ]
+    },
+    "AssistantPhone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "415-555-0801",
+        "215-555-0816",
+        "212-555-0858"
+      ]
+    },
+    "HasOptedOutOfEmail": {
+      "type": "boolean",
+      "examples": [
+        "false",
+        "true"
+      ]
+    },
+    "DoNotCall": {
+      "type": "boolean",
+      "examples": [
+        "false",
+        "true"
+      ]
+    },
+    "HasOptedOutOfFax": {
+      "type": "boolean",
+      "examples": [
+        "false",
+        "true"
+      ]
+    },
+    "EmailBouncedReason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "Mailbox full",
+        "Invalid domain",
+        "User unknown"
+      ]
+    },
+    "EmailBouncedDate": {
+      "format": "date-time",
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "2026-07-01T06:00:00Z",
+        "2026-05-12T08:00:00Z",
+        "2026-06-19T07:30:00Z"
+      ]
+    },
+    "MailingStreet": {
+      "type": "string",
+      "examples": [
+        "101 Market St",
+        "350 Fifth Ave",
+        "200 Clarendon St"
+      ]
+    },
+    "MailingCity": {
+      "type": "string",
+      "examples": [
+        "San Francisco",
+        "New York",
+        "Boston"
+      ]
+    },
+    "MailingState": {
+      "type": "string",
+      "examples": [
+        "CA",
+        "NY",
+        "MA"
+      ]
+    },
+    "MailingPostalCode": {
+      "type": "string",
+      "examples": [
+        "94105",
+        "10118",
+        "02116"
+      ]
+    },
+    "MailingCountry": {
+      "type": "string",
+      "examples": [
+        "USA",
+        "Canada"
+      ],
+      "enum_observed": [
+        "Canada",
+        "USA"
+      ]
+    },
+    "MailingLatitude": {
+      "type": "number",
+      "examples": [
+        "37.7936",
+        "40.7484",
+        "42.3493"
+      ],
+      "minimum_observed": 25.7602,
+      "maximum_observed": 49.2856
+    },
+    "MailingLongitude": {
+      "type": "number",
+      "examples": [
+        "-122.3958",
+        "-73.9857",
+        "-71.0754"
+      ],
+      "minimum_observed": -123.1213,
+      "maximum_observed": -71.0565
+    },
+    "MailingGeocodeAccuracy": {
+      "type": "string",
+      "examples": [
+        "Address"
+      ],
+      "enum_observed": [
+        "Address"
+      ]
+    },
+    "OtherStreet": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "120 Lavaca St"
+      ]
+    },
+    "OtherCity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "Austin"
+      ]
+    },
+    "OtherState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "TX"
+      ]
+    },
+    "OtherPostalCode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "78701"
+      ]
+    },
+    "OtherCountry": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "USA"
+      ]
+    },
+    "OtherLatitude": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "examples": [
+        "30.2651"
+      ],
+      "minimum_observed": 30.2651,
+      "maximum_observed": 30.2651
+    },
+    "OtherLongitude": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "examples": [
+        "-97.7468"
+      ],
+      "minimum_observed": -97.7468,
+      "maximum_observed": -97.7468
+    },
+    "OtherGeocodeAccuracy": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "Address"
+      ]
+    },
+    "IsDeleted": {
+      "type": "boolean",
+      "examples": [
+        "false",
+        "true"
+      ]
+    },
+    "CreatedDate": {
+      "format": "date-time",
+      "type": "string",
+      "examples": [
+        "2025-01-10T09:15:00Z",
+        "2025-01-11T10:00:00Z",
+        "2025-01-12T13:30:00Z"
+      ]
+    },
+    "CreatedById": {
+      "type": "string",
+      "examples": [
+        "00580000001A026",
+        "00580000001A066",
+        "00580000001A106"
+      ]
+    },
+    "LastModifiedDate": {
+      "format": "date-time",
+      "type": "string",
+      "examples": [
+        "2026-08-14T11:20:00Z",
+        "2026-07-20T14:05:00Z",
+        "2026-09-01T09:00:00Z"
+      ]
+    },
+    "LastModifiedById": {
+      "type": "string",
+      "examples": [
+        "00580000001A026",
+        "00580000001A066",
+        "00580000001A106"
+      ]
+    },
+    "SystemModstamp": {
+      "format": "date-time",
+      "type": "string",
+      "examples": [
+        "2026-08-14T11:20:00Z",
+        "2026-07-20T14:05:00Z",
+        "2026-09-01T09:00:00Z"
+      ]
+    },
+    "LastActivityDate": {
+      "format": "date",
+      "type": "string",
+      "examples": [
+        "2026-08-10",
+        "2026-07-18",
+        "2026-08-29"
+      ]
+    },
+    "LastViewedDate": {
+      "format": "date-time",
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "2026-08-14T11:20:00Z",
+        "2026-09-01T09:00:00Z",
+        "2026-09-10T17:10:00Z"
+      ]
+    },
+    "LastReferencedDate": {
+      "format": "date-time",
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "2026-08-14T11:20:00Z",
+        "2026-09-10T17:10:00Z",
+        "2026-10-15T10:10:00Z"
+      ]
+    }
+  },
+  "required": [
+    "Id",
+    "OwnerId",
+    "Name",
+    "Salutation",
+    "FirstName",
+    "LastName",
+    "Gender",
+    "Title",
+    "Department",
+    "Birthdate",
+    "LeadSource",
+    "Description",
+    "Email",
+    "Phone",
+    "MobilePhone",
+    "HasOptedOutOfEmail",
+    "DoNotCall",
+    "HasOptedOutOfFax",
+    "MailingStreet",
+    "MailingCity",
+    "MailingState",
+    "MailingPostalCode",
+    "MailingCountry",
+    "MailingLatitude",
+    "MailingLongitude",
+    "MailingGeocodeAccuracy",
+    "IsDeleted",
+    "CreatedDate",
+    "CreatedById",
+    "LastModifiedDate",
+    "LastModifiedById",
+    "SystemModstamp",
+    "LastActivityDate"
+  ],
+  "x-data-quality-notes": [
+    "Header has 56 columns but most data rows have 55: one of the empty HomePhone/OtherPhone/Fax/AssistantName/AssistantPhone fields is missing, shifting AssistantPhone..LastReferencedDate one position left. Schema types were inferred after realigning short rows (empty value inserted at AssistantPhone). Sample file is an unmodified copy of raw."
+  ]
+}

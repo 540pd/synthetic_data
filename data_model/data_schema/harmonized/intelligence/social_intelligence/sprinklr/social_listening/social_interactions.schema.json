@@ -1,0 +1,482 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "social_interactions",
+  "description": "Harmonized (flattened, cleaned) social_interactions (social listening). Grain: one row per social post.",
+  "x-layer": "harmonized",
+  "x-file": "data/harmonized/intelligence/social_intelligence/sprinklr/social_listening/social_interactions_20261118_1.csv",
+  "x-file-format": "csv (UTF-8, header row, comma-delimited, empty string = null)",
+  "x-lineage": "data/sample/intelligence/social_intelligence/sprinklr/social_listening/social_interactions_20261118_1.csv -> scripts/harmonize.py",
+  "x-inferred-from-rows": 100,
+  "x-primary-key": [
+    "social_post_id"
+  ],
+  "x-primary-key-unique-in-sample": true,
+  "x-foreign-keys": [],
+  "x-conformed-dimensions": "product_key / brand / sub_brand are conformed product attributes shared by salesforce_order, pega_data, clickstream_events and social_interactions.",
+  "type": "object",
+  "x-column-order": [
+    "social_post_id",
+    "brand",
+    "sub_brand",
+    "platform",
+    "post_type",
+    "source_subtype",
+    "perspective",
+    "sentiment_label",
+    "sentiment_score",
+    "country",
+    "city",
+    "state",
+    "gender",
+    "hashtags",
+    "hashtag_count",
+    "author_name",
+    "author_verified",
+    "title",
+    "message",
+    "created_at",
+    "ingested_at",
+    "author_followers",
+    "mentions",
+    "earned_engagement",
+    "likes",
+    "comments",
+    "shares",
+    "replies",
+    "retweets",
+    "saves",
+    "total_reactions",
+    "views",
+    "reach",
+    "overall_reach",
+    "potential_reach",
+    "distinct_users",
+    "followers"
+  ],
+  "properties": {
+    "social_post_id": {
+      "type": "string",
+      "examples": [
+        "TWITTER_SYN_CPG_000204",
+        "INSTAGRAM_SYN_CPG_000247",
+        "TWITTER_SYN_CPG_000164"
+      ]
+    },
+    "brand": {
+      "type": "string",
+      "examples": [
+        "Brand_Cookies",
+        "Brand_Coffee",
+        "Brand_Serum"
+      ],
+      "enum_observed": [
+        "Brand_Chocolate",
+        "Brand_Coffee",
+        "Brand_Cookies",
+        "Brand_Serum"
+      ]
+    },
+    "sub_brand": {
+      "type": "string",
+      "examples": [
+        "Cookies_SB_Indulge",
+        "Cookies_SB_Wellness",
+        "Coffee_SB_Essentials"
+      ],
+      "enum_observed": [
+        "Chocolate_SB_Classic",
+        "Chocolate_SB_Indulge",
+        "Coffee_SB_Essentials",
+        "Coffee_SB_Indulge",
+        "Cookies_SB_Indulge",
+        "Cookies_SB_Wellness",
+        "Serum_SB_AgeCare",
+        "Serum_SB_Hydra01"
+      ]
+    },
+    "platform": {
+      "type": "string",
+      "examples": [
+        "X",
+        "Instagram",
+        "Facebook"
+      ],
+      "enum_observed": [
+        "Facebook",
+        "Instagram",
+        "X",
+        "YouTube"
+      ]
+    },
+    "post_type": {
+      "type": "string",
+      "examples": [
+        "Owned Content",
+        "Earned Mentions"
+      ],
+      "enum_observed": [
+        "Earned Mentions",
+        "Owned Content"
+      ]
+    },
+    "source_subtype": {
+      "type": "string",
+      "examples": [
+        "Reply",
+        "Reel",
+        "Story"
+      ],
+      "enum_observed": [
+        "Nothing",
+        "Photo",
+        "Reel",
+        "Reply",
+        "Retweet",
+        "Short",
+        "Status",
+        "Story",
+        "Tweet",
+        "Video"
+      ]
+    },
+    "perspective": {
+      "type": "string",
+      "examples": [
+        "Brand",
+        "Consumer",
+        "Influencer"
+      ],
+      "enum_observed": [
+        "Brand",
+        "Consumer",
+        "Influencer"
+      ]
+    },
+    "sentiment_label": {
+      "type": "string",
+      "examples": [
+        "Positive",
+        "Negative",
+        "Neutral"
+      ],
+      "enum_observed": [
+        "Negative",
+        "Neutral",
+        "Positive"
+      ]
+    },
+    "sentiment_score": {
+      "type": "number",
+      "examples": [
+        "0.75",
+        "-0.72",
+        "-0.6"
+      ],
+      "minimum_observed": -0.77,
+      "maximum_observed": 0.78
+    },
+    "country": {
+      "type": "string",
+      "examples": [
+        "United States"
+      ],
+      "enum_observed": [
+        "United States"
+      ]
+    },
+    "city": {
+      "type": "string",
+      "examples": [
+        "New York",
+        "Seattle",
+        "Charlotte"
+      ]
+    },
+    "state": {
+      "type": "string",
+      "examples": [
+        "NY",
+        "WA",
+        "NC"
+      ]
+    },
+    "gender": {
+      "type": "string",
+      "examples": [
+        "Unknown",
+        "Male",
+        "Female"
+      ],
+      "enum_observed": [
+        "Female",
+        "Male",
+        "Non-binary",
+        "Unknown"
+      ]
+    },
+    "hashtags": {
+      "type": "string",
+      "examples": [
+        "BrandCookies|CookiesSBIndulge|NewLaunch",
+        "BrandCookies|CookiesSBIndulge|GroceryHaul|USMade|NewLaunch",
+        "BrandCookies|CookiesSBWellness|WorthIt"
+      ]
+    },
+    "hashtag_count": {
+      "type": "integer",
+      "examples": [
+        "3",
+        "5",
+        "4"
+      ],
+      "minimum_observed": 3.0,
+      "maximum_observed": 5.0
+    },
+    "author_name": {
+      "type": "string",
+      "examples": [
+        "Brand Cookies Official",
+        "Quinn E. Reviews",
+        "Sawyer P. Daily"
+      ]
+    },
+    "author_verified": {
+      "type": "boolean",
+      "examples": [
+        "true",
+        "false"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "examples": [
+        "Cookies SB Indulge: My new coffee-break companion",
+        "Cookies SB Indulge: My new coffee-break companion | nearby grocery store",
+        "Cookies SB Wellness: My new coffee-break companion"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "examples": [
+        "A few Cookies SB Indulge cookies made my coffee break feel like a proper treat. I will be looking for them on the next grocery run. I picked up the 12-count box at a neighborhood convenience store. I am keeping the box near the mugs rather than with the cooking ingredients.",
+        "A few Cookies SB Indulge cookies made my coffee break feel like a proper treat. I will be looking for them on the next grocery run. My purchase was the 24-count box from a nearby grocery store. The next grocery list now has a separate line for these cookies.",
+        "A few Cookies SB Wellness cookies made my coffee break feel like a proper treat. I will be looking for them on the next grocery run. I picked up the 12-count box at a nearby grocery store. I am keeping the box near the mugs rather than with the cooking ingredients."
+      ]
+    },
+    "created_at": {
+      "format": "date-time",
+      "type": "string",
+      "examples": [
+        "2026-05-08 17:51:00",
+        "2026-05-07 02:38:47",
+        "2026-01-30 15:43:30"
+      ]
+    },
+    "ingested_at": {
+      "format": "date-time",
+      "type": "string",
+      "examples": [
+        "2026-07-17 07:13:37",
+        "2026-07-17 18:30:36",
+        "2026-07-17 06:37:10"
+      ]
+    },
+    "author_followers": {
+      "type": "integer",
+      "examples": [
+        "107738",
+        "10752",
+        "238783"
+      ],
+      "minimum_observed": 153.0,
+      "maximum_observed": 868207.0
+    },
+    "mentions": {
+      "type": "integer",
+      "examples": [
+        "0",
+        "1",
+        "2"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 2.0
+    },
+    "earned_engagement": {
+      "type": "integer",
+      "examples": [
+        "12",
+        "17",
+        "0"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 1247.0
+    },
+    "likes": {
+      "type": "integer",
+      "examples": [
+        "8",
+        "13",
+        "0"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 1154.0
+    },
+    "comments": {
+      "type": "integer",
+      "examples": [
+        "2",
+        "0",
+        "41"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 109.0
+    },
+    "shares": {
+      "type": "integer",
+      "examples": [
+        "1",
+        "0",
+        "5"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 71.0
+    },
+    "replies": {
+      "type": "integer",
+      "examples": [
+        "1",
+        "0",
+        "15"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 42.0
+    },
+    "retweets": {
+      "type": "integer",
+      "examples": [
+        "0",
+        "1",
+        "66"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 66.0
+    },
+    "saves": {
+      "type": "integer",
+      "examples": [
+        "0",
+        "1",
+        "15"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 61.0
+    },
+    "total_reactions": {
+      "type": "integer",
+      "examples": [
+        "0",
+        "674",
+        "53"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 674.0
+    },
+    "views": {
+      "type": "integer",
+      "examples": [
+        "0",
+        "428",
+        "1186"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 11230.0
+    },
+    "reach": {
+      "type": "integer",
+      "examples": [
+        "108139",
+        "11294",
+        "248017"
+      ],
+      "minimum_observed": 327.0,
+      "maximum_observed": 868761.0
+    },
+    "overall_reach": {
+      "type": "integer",
+      "examples": [
+        "108139",
+        "11294",
+        "248017"
+      ],
+      "minimum_observed": 327.0,
+      "maximum_observed": 868761.0
+    },
+    "potential_reach": {
+      "type": "integer",
+      "examples": [
+        "108139",
+        "11294",
+        "248017"
+      ],
+      "minimum_observed": 327.0,
+      "maximum_observed": 868761.0
+    },
+    "distinct_users": {
+      "type": "integer",
+      "examples": [
+        "1"
+      ],
+      "minimum_observed": 1.0,
+      "maximum_observed": 1.0
+    },
+    "followers": {
+      "type": "integer",
+      "examples": [
+        "108139",
+        "11294",
+        "248017"
+      ],
+      "minimum_observed": 327.0,
+      "maximum_observed": 868761.0
+    }
+  },
+  "required": [
+    "social_post_id",
+    "brand",
+    "sub_brand",
+    "platform",
+    "post_type",
+    "source_subtype",
+    "perspective",
+    "sentiment_label",
+    "sentiment_score",
+    "country",
+    "city",
+    "state",
+    "gender",
+    "hashtags",
+    "hashtag_count",
+    "author_name",
+    "author_verified",
+    "title",
+    "message",
+    "created_at",
+    "ingested_at",
+    "author_followers",
+    "mentions",
+    "earned_engagement",
+    "likes",
+    "comments",
+    "shares",
+    "replies",
+    "retweets",
+    "saves",
+    "total_reactions",
+    "views",
+    "reach",
+    "overall_reach",
+    "potential_reach",
+    "distinct_users",
+    "followers"
+  ]
+}

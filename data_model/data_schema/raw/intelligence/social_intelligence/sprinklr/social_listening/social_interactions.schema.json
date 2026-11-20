@@ -1,0 +1,479 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "social_interactions",
+  "x-source-file": "social_interactions_20261118_1.csv",
+  "x-file-format": "csv",
+  "x-sample-file": "data/sample/intelligence/social_intelligence/sprinklr/social_listening/social_interactions_20261118_1.csv",
+  "x-inferred-from-rows": 100,
+  "type": "object",
+  "x-column-order": [
+    "run_id",
+    "source_mode",
+    "scope_label",
+    "perspective",
+    "post_id",
+    "sn_msg_id",
+    "permalink",
+    "platform",
+    "post_type",
+    "source_subtype",
+    "sentiment_label",
+    "country",
+    "city",
+    "gender",
+    "hashtags",
+    "author_name",
+    "author_snid",
+    "title",
+    "message",
+    "created_at",
+    "ingested_at",
+    "author_followers",
+    "author_verified",
+    "mentions",
+    "earned_engagement",
+    "likes",
+    "comments",
+    "shares",
+    "replies",
+    "retweets",
+    "saves",
+    "total_reactions",
+    "views",
+    "reach",
+    "overall_reach",
+    "potential_reach",
+    "distinct_users",
+    "snt_score",
+    "followers"
+  ],
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "examples": [
+        "SYN_CPG_PROJECT_001"
+      ],
+      "enum_observed": [
+        "SYN_CPG_PROJECT_001"
+      ]
+    },
+    "source_mode": {
+      "type": "string",
+      "examples": [
+        "topic"
+      ],
+      "enum_observed": [
+        "topic"
+      ]
+    },
+    "scope_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "All values null in sample; type assumed string."
+    },
+    "perspective": {
+      "type": "string",
+      "examples": [
+        "Brand",
+        "Consumer",
+        "Influencer"
+      ],
+      "enum_observed": [
+        "Brand",
+        "Consumer",
+        "Influencer"
+      ]
+    },
+    "post_id": {
+      "type": "string",
+      "examples": [
+        "TWITTER_SYN_CPG_000204",
+        "INSTAGRAM_SYN_CPG_000247",
+        "TWITTER_SYN_CPG_000164"
+      ]
+    },
+    "sn_msg_id": {
+      "type": "string",
+      "examples": [
+        "SYN_CPG_000204",
+        "SYN_CPG_000247",
+        "SYN_CPG_000164"
+      ]
+    },
+    "permalink": {
+      "type": "string",
+      "examples": [
+        "https://www.twitter.com/synthetic/Cookies_SB_Indulge/SYN_CPG_000204",
+        "https://www.instagram.com/synthetic/Cookies_SB_Indulge/SYN_CPG_000247",
+        "https://www.twitter.com/synthetic/Cookies_SB_Wellness/SYN_CPG_000164"
+      ]
+    },
+    "platform": {
+      "type": "string",
+      "examples": [
+        "X",
+        "Instagram",
+        "Facebook"
+      ],
+      "enum_observed": [
+        "Facebook",
+        "Instagram",
+        "X",
+        "YouTube"
+      ]
+    },
+    "post_type": {
+      "type": "string",
+      "examples": [
+        "Owned Content",
+        "Earned Mentions"
+      ],
+      "enum_observed": [
+        "Earned Mentions",
+        "Owned Content"
+      ]
+    },
+    "source_subtype": {
+      "type": "string",
+      "examples": [
+        "Reply",
+        "Reel",
+        "Story"
+      ],
+      "enum_observed": [
+        "Nothing",
+        "Photo",
+        "Reel",
+        "Reply",
+        "Retweet",
+        "Short",
+        "Status",
+        "Story",
+        "Tweet",
+        "Video"
+      ]
+    },
+    "sentiment_label": {
+      "type": "string",
+      "examples": [
+        "Positive",
+        "Negative",
+        "Neutral"
+      ],
+      "enum_observed": [
+        "Negative",
+        "Neutral",
+        "Positive"
+      ]
+    },
+    "country": {
+      "type": "string",
+      "examples": [
+        "United States"
+      ],
+      "enum_observed": [
+        "United States"
+      ]
+    },
+    "city": {
+      "type": "string",
+      "examples": [
+        "New York, NY",
+        "Seattle, WA",
+        "Charlotte, NC"
+      ]
+    },
+    "gender": {
+      "type": "string",
+      "examples": [
+        "Unknown",
+        "Male",
+        "Female"
+      ],
+      "enum_observed": [
+        "Female",
+        "Male",
+        "Non-binary",
+        "Unknown"
+      ]
+    },
+    "hashtags": {
+      "type": "string",
+      "examples": [
+        "BrandCookies,CookiesSBIndulge,NewLaunch",
+        "BrandCookies,CookiesSBIndulge,GroceryHaul,USMade,NewLaunch",
+        "BrandCookies,CookiesSBWellness,WorthIt"
+      ]
+    },
+    "author_name": {
+      "type": "string",
+      "examples": [
+        "Brand Cookies Official",
+        "Quinn E. Reviews",
+        "Sawyer P. Daily"
+      ]
+    },
+    "author_snid": {
+      "type": "string",
+      "examples": [
+        "SYN_AUTHOR_000204",
+        "SYN_AUTHOR_000247",
+        "SYN_AUTHOR_000164"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "examples": [
+        "Cookies SB Indulge: My new coffee-break companion",
+        "Cookies SB Indulge: My new coffee-break companion | nearby grocery store",
+        "Cookies SB Wellness: My new coffee-break companion"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "examples": [
+        "A few Cookies SB Indulge cookies made my coffee break feel like a proper treat. I will be looking for them on the next grocery run. I picked up the 12-count box at a neighborhood convenience store. I am keeping the box near the mugs rather than with the cooking ingredients.",
+        "A few Cookies SB Indulge cookies made my coffee break feel like a proper treat. I will be looking for them on the next grocery run. My purchase was the 24-count box from a nearby grocery store. The next grocery list now has a separate line for these cookies.",
+        "A few Cookies SB Wellness cookies made my coffee break feel like a proper treat. I will be looking for them on the next grocery run. I picked up the 12-count box at a nearby grocery store. I am keeping the box near the mugs rather than with the cooking ingredients."
+      ]
+    },
+    "created_at": {
+      "format": "date-time",
+      "type": "string",
+      "examples": [
+        "2026-05-08 17:51:00.000000 UTC",
+        "2026-05-07 02:38:47.000000 UTC",
+        "2026-01-30 15:43:30.000000 UTC"
+      ]
+    },
+    "ingested_at": {
+      "format": "date-time",
+      "type": "string",
+      "examples": [
+        "2026-07-17 07:13:37.000000 UTC",
+        "2026-07-17 18:30:36.000000 UTC",
+        "2026-07-17 06:37:10.000000 UTC"
+      ]
+    },
+    "author_followers": {
+      "type": "integer",
+      "examples": [
+        "107738",
+        "10752",
+        "238783"
+      ],
+      "minimum_observed": 153.0,
+      "maximum_observed": 868207.0
+    },
+    "author_verified": {
+      "type": "boolean",
+      "examples": [
+        "TRUE",
+        "FALSE"
+      ]
+    },
+    "mentions": {
+      "type": "integer",
+      "examples": [
+        "0",
+        "1",
+        "2"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 2.0
+    },
+    "earned_engagement": {
+      "description": "Integer, sometimes formatted with thousands separators.",
+      "type": "string",
+      "examples": [
+        "12",
+        "17",
+        "0"
+      ]
+    },
+    "likes": {
+      "type": "integer",
+      "examples": [
+        "8",
+        "13",
+        "0"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 1154.0
+    },
+    "comments": {
+      "type": "integer",
+      "examples": [
+        "2",
+        "0",
+        "41"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 109.0
+    },
+    "shares": {
+      "type": "integer",
+      "examples": [
+        "1",
+        "0",
+        "5"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 71.0
+    },
+    "replies": {
+      "type": "integer",
+      "examples": [
+        "1",
+        "0",
+        "15"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 42.0
+    },
+    "retweets": {
+      "type": "integer",
+      "examples": [
+        "0",
+        "1",
+        "66"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 66.0
+    },
+    "saves": {
+      "type": "integer",
+      "examples": [
+        "0",
+        "1",
+        "15"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 61.0
+    },
+    "total_reactions": {
+      "type": "integer",
+      "examples": [
+        "0",
+        "674",
+        "53"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 674.0
+    },
+    "views": {
+      "type": "integer",
+      "examples": [
+        "0",
+        "428",
+        "1186"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 11230.0
+    },
+    "reach": {
+      "type": "integer",
+      "examples": [
+        "108139",
+        "11294",
+        "248017"
+      ],
+      "minimum_observed": 327.0,
+      "maximum_observed": 868761.0
+    },
+    "overall_reach": {
+      "type": "integer",
+      "examples": [
+        "108139",
+        "11294",
+        "248017"
+      ],
+      "minimum_observed": 327.0,
+      "maximum_observed": 868761.0
+    },
+    "potential_reach": {
+      "type": "integer",
+      "examples": [
+        "108139",
+        "11294",
+        "248017"
+      ],
+      "minimum_observed": 327.0,
+      "maximum_observed": 868761.0
+    },
+    "distinct_users": {
+      "type": "integer",
+      "examples": [
+        "1"
+      ],
+      "minimum_observed": 1.0,
+      "maximum_observed": 1.0
+    },
+    "snt_score": {
+      "type": "number",
+      "examples": [
+        "0.75",
+        "-0.72",
+        "-0.6"
+      ],
+      "minimum_observed": -0.77,
+      "maximum_observed": 0.78
+    },
+    "followers": {
+      "type": "integer",
+      "examples": [
+        "108139",
+        "11294",
+        "248017"
+      ],
+      "minimum_observed": 327.0,
+      "maximum_observed": 868761.0
+    }
+  },
+  "required": [
+    "run_id",
+    "source_mode",
+    "perspective",
+    "post_id",
+    "sn_msg_id",
+    "permalink",
+    "platform",
+    "post_type",
+    "source_subtype",
+    "sentiment_label",
+    "country",
+    "city",
+    "gender",
+    "hashtags",
+    "author_name",
+    "author_snid",
+    "title",
+    "message",
+    "created_at",
+    "ingested_at",
+    "author_followers",
+    "author_verified",
+    "mentions",
+    "earned_engagement",
+    "likes",
+    "comments",
+    "shares",
+    "replies",
+    "retweets",
+    "saves",
+    "total_reactions",
+    "views",
+    "reach",
+    "overall_reach",
+    "potential_reach",
+    "distinct_users",
+    "snt_score",
+    "followers"
+  ],
+  "x-data-quality-notes": [
+    "File is mostly UTF-8 but contains stray Windows-1252 bytes (e.g. 0x92 right single quote at byte offset 367044). Read with a tolerant decoder or fix upstream.",
+    "earned_engagement is mostly integers but some values use thousands separators (e.g. \"1,247\"); kept as string - strip commas and cast to integer downstream."
+  ]
+}

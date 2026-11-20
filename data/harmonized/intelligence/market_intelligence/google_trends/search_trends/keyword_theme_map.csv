@@ -1,0 +1,27 @@
+keyword,primary_theme,secondary_theme,product_category,persona_relevance,use_case,mapping_source,valid_from,is_active
+mindful indulgence,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,HS01,manual,2025-01-01,true
+balanced eating,balance,wellness,other,Health and Wellness Seeker,HS01,manual,2025-01-01,true
+everything in moderation,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,HS01,manual,2025-01-01,true
+guilt free treats,restriction,treat_occasion,cookies,Health and Wellness Seeker,HS01,manual,2025-01-01,true
+guilt free dessert,restriction,treat_occasion,chocolate,Health and Wellness Seeker,HS01,manual,2025-01-01,true
+sugar free candy,restriction,,chocolate,Health and Wellness Seeker,HS01,manual,2025-01-01,true
+low calorie snacks,restriction,wellness,cookies,Health and Wellness Seeker,HS01,manual,2025-01-01,true
+treat yourself,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,HS01,manual,2025-01-01,true
+small indulgences,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,HS01,manual,2025-01-01,true
+portion control snacks,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,HS01,manual,2025-01-01,true
+mini chocolate bars,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,HS01,manual,2025-01-01,true
+dark chocolate benefits,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,HS01,manual,2025-01-01,true
+dark chocolate,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,HS01,manual,2025-01-01,true
+chocolate gift box,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,HS01,manual,2025-01-01,true
+dessert after dinner,treat_occasion,self_permission,chocolate,Indulgence Seeker,HS01,manual,2025-01-01,true
+cookie recipes,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,HS01,manual,2025-01-01,true
+cookies with coffee,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,HS01,manual,2025-01-01,true
+cream biscuits,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,HS01,manual,2025-01-01,true
+whole grain biscuits,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,HS01,manual,2025-01-01,true
+healthy snacks,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,HS01,manual,2025-01-01,true
+high protein snacks,wellness,restriction,cookies,Health and Wellness Seeker,HS01,manual,2025-01-01,true
+healthy snacks for kids,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,HS01,manual,2025-01-01,true
+self care routine,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,HS01,manual,2025-01-01,true
+pamper night,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,HS01,manual,2025-01-01,true
+skincare routine,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,HS01,manual,2025-01-01,true
+sunscreen,self_care,wellness,beauty,Health and Wellness Seeker,HS01,manual,2025-01-01,true

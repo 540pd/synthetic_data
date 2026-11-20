@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "search_interest_monthly",
+  "description": "Monthly search-interest trend per keyword and market, enriched with theme and product category. Market-level context for Hidden Signals.",
+  "x-layer": "curated",
+  "x-domain": "intelligence/market_intelligence",
+  "x-file": "data/curated/intelligence/market_intelligence/search_interest_monthly.csv",
+  "x-grain": "one row per keyword x market_code x month",
+  "x-primary-key": [
+    "keyword",
+    "market_code",
+    "month"
+  ],
+  "x-source-tables": [
+    "harmonized.google_trends",
+    "harmonized.keyword_theme_map"
+  ],
+  "x-join": "google_trends INNER JOIN keyword_theme_map ON keyword (is_active = true AND month >= valid_from)",
+  "x-parameters": {
+    "rising_threshold_pts": 5,
+    "declining_threshold_pts": -5,
+    "min_months_for_direction": 6,
+    "stable_volatility_max_pts": 8
+  },
+  "x-evidence-level": "keyword x market x month (market context - never a person-level claim)",
+  "x-use-case-coverage": [
+    {
+      "use_case": "HS01",
+      "signal": "Indulgence is being renegotiated",
+      "understanding_need": "UN06 Values Alignment",
+      "brand_act": "AU02 Permission Granting",
+      "brief_evidence_required": "Growth in 'balance', 'mindful indulgence' and less restrictive wellness language alongside stable interest in treat occasions.",
+      "how_satisfied": [
+        {
+          "requirement": "Growth in balance / mindful indulgence language",
+          "columns": [
+            "primary_theme",
+            "change_3m_pts",
+            "trend_direction"
+          ],
+          "check": "primary_theme IN (balance, mindful_indulgence, self_permission) AND trend_direction = 'rising'"
+        },
+        {
+          "requirement": "Less restrictive wellness language",
+          "columns": [
+            "primary_theme",
+            "trend_direction"
+          ],
+          "check": "primary_theme = 'restriction' AND trend_direction IN ('stable', 'declining')"
+        },
+        {
+          "requirement": "Stable interest in treat occasions",
+          "columns": [
+            "primary_theme",
+            "trend_direction",
+            "volatility_6m"
+          ],
+          "check": "primary_theme = 'treat_occasion' AND trend_direction IN ('stable', 'rising') AND volatility_6m <= stable_volatility_max_pts"
+        },
+        {
+          "requirement": "Scope to the relevant categories",
+          "columns": [
+            "product_category"
+          ],
+          "check": "product_category IN (cookies, chocolate)"
+        }
+      ],
+      "role_in_inference": "Corroborating context. Supports the cohort-level finding but cannot establish it on its own (brief: 'no single record should contain the answer').",
+      "negative_control": "restriction rising AND treat_occasion declining -> points to restriction / category exit, not renegotiated indulgence.",
+      "ambiguity_note": "wellness rising with treat_occasion stable fits HS01 but also HS04 (values entering choice); resolve with social and behavioural evidence.",
+      "guardrail": "Do not read 'low sugar' / 'sugar free' growth as the answer; restriction-theme keywords are a product hypothesis, not the signal.",
+      "confidence_inputs": [
+        "months_of_history",
+        "trend_direction",
+        "volatility_6m"
+      ],
+      "data_prerequisites": [
+        "Synthetic google_trends regenerated with keyword_theme_map keywords",
+        "12-18 month window overlapping other sources (e.g. 2025-01..2026-06)",
+        "Seeded pattern: balance / mindful_indulgence rising, treat_occasion stable, restriction flat or declining"
+      ]
+    }
+  ],
+  "type": "object",
+  "x-column-order": [
+    "keyword",
+    "market_code",
+    "month",
+    "primary_theme",
+    "secondary_theme",
+    "product_category",
+    "persona_relevance",
+    "interest_index",
+    "trend_score",
+    "magnitude",
+    "change_1m_pts",
+    "change_3m_pts",
+    "trend_direction",
+    "volatility_6m",
+    "months_of_history",
+    "is_partial"
+  ],
+  "properties": {
+    "keyword": {
+      "type": "string",
+      "description": "Tracked search keyword.",
+      "x-derivation": "pass-through",
+      "x-source-columns": [
+        "harmonized.google_trends.keyword"
+      ],
+      "x-status": "available"
+    },
+    "market_code": {
+      "type": "string",
+      "description": "Google Trends market (ISO-2 country).",
+      "x-derivation": "pass-through",
+      "x-source-columns": [
+        "harmonized.google_trends.market_code"
+      ],
+      "x-status": "available"
+    },
+    "month": {
+      "type": "string",
+      "description": "First day of the month.",
+      "x-derivation": "pass-through (monthly grain)",
+      "x-source-columns": [
+        "harmonized.google_trends.month"
+      ],
+      "x-status": "available",
+      "format": "date"
+    },
+    "primary_theme": {
+      "type": "string",
+      "description": "Theme the keyword represents.",
+      "x-derivation": "lookup on keyword",
+      "x-source-columns": [
+        "harmonized.keyword_theme_map.primary_theme"
+      ],
+      "x-status": "available (via keyword_theme_map)",
+      "enum": [
+        "balance",
+        "mindful_indulgence",
+        "restriction",
+        "self_permission",
+        "treat_occasion",
+        "wellness",
+        "self_care"
+      ],
+      "x-hs01-role": "Separates balance / mindful_indulgence / self_permission (expected to rise) from treat_occasion (expected stable) and restriction (negative control)."
+    },
+    "secondary_theme": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Secondary theme, if any.",
+      "x-derivation": "lookup on keyword",
+      "x-source-columns": [
+        "harmonized.keyword_theme_map.secondary_theme"
+      ],
+      "x-status": "available (via keyword_theme_map)",
+      "enum": [
+        "balance",
+        "mindful_indulgence",
+        "restriction",
+        "self_permission",
+        "treat_occasion",
+        "wellness",
+        "self_care",
+        null
+      ]
+    },
+    "product_category": {
+      "type": "string",
+      "description": "Product scope of the keyword.",
+      "x-derivation": "lookup on keyword",
+      "x-source-columns": [
+        "harmonized.keyword_theme_map.product_category"
+      ],
+      "x-status": "available (via keyword_theme_map)",
+      "enum": [
+        "cookies",
+        "chocolate",
+        "beauty",
+        "other"
+      ],
+      "x-hs01-role": "Scopes the evidence to treat categories (cookies, chocolate) vs beauty self-care."
+    },
+    "persona_relevance": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Pipe-separated personas the theme is assumed relevant to (context only).",
+      "x-derivation": "lookup on keyword",
+      "x-source-columns": [
+        "harmonized.keyword_theme_map.persona_relevance"
+      ],
+      "x-status": "available (via keyword_theme_map)"
+    },
+    "interest_index": {
+      "type": "number",
+      "description": "Relative search interest 0-100 for the month (Google Trends index; comparable within a keyword over time only).",
+      "x-derivation": "avg(search_volume_index) per keyword x market x month",
+      "x-source-columns": [
+        "harmonized.google_trends.search_volume_index"
+      ],
+      "x-status": "available",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "trend_score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Source-provided trend score, kept as delivered (semantics per source spec).",
+      "x-derivation": "avg(trend_score) per keyword x market x month",
+      "x-source-columns": [
+        "harmonized.google_trends.trend_score"
+      ],
+      "x-status": "available"
+    },
+    "magnitude": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Source-provided magnitude, kept as delivered (semantics per source spec).",
+      "x-derivation": "avg(magnitude) per keyword x market x month",
+      "x-source-columns": [
+        "harmonized.google_trends.magnitude"
+      ],
+      "x-status": "available"
+    },
+    "change_1m_pts": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Change in interest_index vs previous month, in index points.",
+      "x-derivation": "interest_index - lag(interest_index, 1) over (keyword, market_code order by month)",
+      "x-source-columns": [
+        "interest_index"
+      ],
+      "x-status": "available"
+    },
+    "change_3m_pts": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Average of last 3 months minus average of the 3 months before, in index points.",
+      "x-derivation": "avg(interest_index, months t-2..t) - avg(interest_index, months t-5..t-3)",
+      "x-source-columns": [
+        "interest_index"
+      ],
+      "x-status": "available",
+      "x-hs01-role": "Measures the 'growth' in balance / mindful-indulgence language."
+    },
+    "trend_direction": {
+      "type": "string",
+      "description": "Direction of interest over the last 3 vs prior 3 months.",
+      "x-derivation": "rising if change_3m_pts >= rising_threshold_pts; declining if <= declining_threshold_pts; stable otherwise; insufficient_history if months_of_history < min_months_for_direction",
+      "x-source-columns": [
+        "change_3m_pts",
+        "months_of_history"
+      ],
+      "x-status": "available",
+      "enum": [
+        "rising",
+        "stable",
+        "declining",
+        "insufficient_history"
+      ],
+      "x-hs01-role": "Expected: rising for balance / mindful_indulgence / self_permission; stable for treat_occasion."
+    },
+    "volatility_6m": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Standard deviation of interest_index over the last 6 months (index points).",
+      "x-derivation": "stddev(interest_index, months t-5..t)",
+      "x-source-columns": [
+        "interest_index"
+      ],
+      "x-status": "available",
+      "x-hs01-role": "Tests 'stable interest in treat occasions' (low volatility and not declining)."
+    },
+    "months_of_history": {
+      "type": "integer",
+      "description": "Number of months of data available up to this month.",
+      "x-derivation": "count(month) over (keyword, market_code) up to t",
+      "x-source-columns": [
+        "month"
+      ],
+      "x-status": "available",
+      "x-hs01-role": "Feeds confidence: fewer months = weaker evidence."
+    },
+    "is_partial": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "True if the month is incomplete in the source.",
+      "x-derivation": "pass-through (false when not supplied)",
+      "x-source-columns": [
+        "harmonized.google_trends.is_partial"
+      ],
+      "x-status": "needs_new_attribute"
+    }
+  },
+  "required": [
+    "keyword",
+    "market_code",
+    "month",
+    "primary_theme",
+    "product_category",
+    "interest_index",
+    "trend_direction",
+    "months_of_history"
+  ]
+}

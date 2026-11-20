@@ -1,0 +1,34 @@
+keyword,market_code,month,primary_theme,secondary_theme,product_category,persona_relevance,interest_index,trend_score,magnitude,change_1m_pts,change_3m_pts,trend_direction,volatility_6m,months_of_history,is_partial
+mindful indulgence,US,2026-04-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,72,62,-28,4,13.0,rising,8.06,7,false
+mindful indulgence,US,2026-05-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,78,67,-22,6,15.0,rising,9.26,8,false
+mindful indulgence,US,2026-06-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,81,58,-19,3,14.33,rising,8.95,9,false
+balanced eating,US,2026-04-01,balance,wellness,other,Health and Wellness Seeker,58,66,-42,6,11.0,rising,7.22,7,false
+balanced eating,US,2026-05-01,balance,wellness,other,Health and Wellness Seeker,61,56,-38,3,12.33,rising,7.81,8,false
+balanced eating,US,2026-06-01,balance,wellness,other,Health and Wellness Seeker,67,62,-32,6,13.33,rising,8.09,9,false
+guilt free treats,US,2026-04-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,42,40,-57,-4,-4.33,stable,2.86,7,false
+guilt free treats,US,2026-05-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,42,47,-58,0,-4.33,stable,2.95,8,false
+guilt free treats,US,2026-06-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,39,43,-62,-3,-5.67,declining,3.37,9,false
+treat yourself,US,2026-04-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,58,55,-43,2,9.33,rising,5.92,7,false
+treat yourself,US,2026-05-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,61,56,-40,3,10.67,rising,6.6,8,false
+treat yourself,US,2026-06-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,67,63,-34,6,10,rising,6.6,9,false
+dark chocolate benefits,US,2026-04-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,52,57,-49,4,8.0,rising,5.13,7,false
+dark chocolate benefits,US,2026-05-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,54,53,-47,2,8.33,rising,5.46,8,false
+dark chocolate benefits,US,2026-06-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,57,57,-42,3,8.33,rising,5.0,9,false
+chocolate gift box,US,2026-04-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,59,50,-42,1,-0.33,stable,0.75,7,false
+chocolate gift box,US,2026-05-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,58,47,-41,-1,-1.33,stable,0.89,8,false
+chocolate gift box,US,2026-06-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,60,57,-40,2,0,stable,0.89,9,false
+cookies with coffee,US,2026-04-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,44,52,-55,1,-0.67,stable,0.52,7,false
+cookies with coffee,US,2026-05-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,44,47,-55,0,0.0,stable,0.52,8,false
+cookies with coffee,US,2026-06-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,43,47,-56,-1,0.33,stable,0.55,9,false
+self care routine,US,2026-04-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,44,48,-56,-1,0.33,stable,0.75,7,false
+self care routine,US,2026-05-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,46,58,-53,2,1.67,stable,1.17,8,false
+self care routine,US,2026-06-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,45,45,-54,-1,1.33,stable,1.21,9,false
+mindful indulgence,GB,2026-04-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,61,49,-40,-1,-0.33,stable,0.75,7,false
+mindful indulgence,GB,2026-05-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,62,54,-39,1,1.0,stable,0.75,8,false
+mindful indulgence,GB,2026-06-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,60,43,-40,-2,0,stable,0.89,9,false
+guilt free treats,GB,2026-04-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,73,55,-27,3,10.67,rising,6.35,7,false
+guilt free treats,GB,2026-05-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,78,65,-22,5,12.0,rising,7.5,8,false
+guilt free treats,GB,2026-06-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,83,60,-17,5,12.33,rising,7.99,9,false
+chocolate gift box,GB,2026-04-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,35,49,-64,-1,-6.33,declining,3.94,7,false
+chocolate gift box,GB,2026-05-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,32,43,-69,-3,-6.0,declining,3.88,8,false
+chocolate gift box,GB,2026-06-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,30,44,-71,-2,-5.67,declining,3.71,9,false

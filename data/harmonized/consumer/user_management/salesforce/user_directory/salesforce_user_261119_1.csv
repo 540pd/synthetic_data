@@ -1,0 +1,101 @@
+customer_id,full_name,first_name,last_name,email,phone,mobile_phone,city,state,postal_code,country,latitude,longitude,user_type,is_active,has_call_center,created_date,last_login_date
+00580000001A216,Mr. Nolan C Harper,Nolan,Harper,nolan.harper201@example.com,206-555-0301,206-555-0701,,WA,98101,,47.6105,-122.3323,Standard,true,true,2024-12-16 11:30:00,2026-06-28 13:09:20
+00580000001A226,Ms. Yasmin Al-Mansoor,Yasmin,Al-Mansoor,yasmin.almansoor202@example.com,212-555-0302,212-555-0702,,NY,10036,,40.7558,-73.9862,Standard,false,true,2025-01-06 11:30:00,2026-06-27 00:39:36
+00580000001A246,Mr. Garrett D Kowalski,Garrett,Kowalski,garrett.kowalski203@example.com,313-555-0303,313-555-0703,,MI,48243,,42.3289,-83.0401,Standard,false,true,2025-02-06 11:30:00,2026-06-26 22:02:16
+00580000001A206,Ms. Celine Dubois,Celine,Dubois,celine.dubois204@example.com,312-555-0304,312-555-0704,,IL,60603,,41.8794,-87.6327,Standard,true,true,2024-12-06 11:30:00,2026-06-27 23:02:49
+00580000001A236,Mx. Arden K Cho,Arden,Cho,arden.cho205@example.com,415-555-0305,415-555-0705,,CA,94103,,37.7719,-122.4055,Standard,true,true,2025-01-16 11:30:00,2026-06-28 14:58:04
+00580000001A202,Mr. Rajesh Nair,Rajesh,Nair,rajesh.nair206@example.com,972-555-0306,972-555-0706,,TX,75024,,33.0785,-96.824,Standard,true,true,2024-12-02 09:30:00,2026-06-29 20:08:16
+00580000001A222,Ms. Kendra P Wright,Kendra,Wright,kendra.wright207@example.com,404-555-0307,404-555-0707,,GA,30326,,33.8488,-84.3642,Standard,true,true,2025-01-02 09:30:00,2026-06-30 19:29:27
+00580000001A242,Mr. Tomas Novak,Tomas,Novak,tomas.novak208@example.com,617-555-0308,617-555-0708,,MA,02142,,42.3626,-71.0861,Standard,true,true,2025-02-02 09:30:00,2026-06-26 11:38:32
+00580000001A232,Ms. Valeria Santoro,Valeria,Santoro,valeria.santoro209@example.com,305-555-0309,305-555-0709,,FL,33131,,25.7630,-80.1908,Standard,true,true,2025-01-12 09:30:00,2026-06-27 17:57:31
+00580000001A212,Mr.Wesley J Boone,Wesley,Boone,wesley.boone210@example.com,615-555-0310,615-555-0710,,TN,37201,,36.1627,-86.7779,Standard,false,true,2024-12-12 09:30:00,2026-06-26 18:38:53
+00580000001A207,Ms. Hannah Lindqvist,Hannah,Lindqvist,hannah.lindqvist211@example.com,612-555-0311,612-555-0711,,MN,55402,,44.9779,-93.268,Standard,true,false,2024-12-07 12:00:00,2026-06-26 07:06:18
+00580000001A227,Mr.Marco Silva,Marco,Silva,marco.silva212@example.com,512-555-0312,512-555-0712,,TX,78701,,30.2690,-97.7463,Standard,true,false,2025-01-07 12:00:00,2026-06-26 08:14:24
+00580000001A217,Ms. Deepika Rao,Deepika,Rao,deepika.rao213@example.com,408-555-0313,408-555-0713,,CA,95110,,37.3268,-121.8913,Standard,true,false,2024-12-17 12:00:00,2026-06-28 16:20:25
+00580000001A237,Mr. Julian V Fontaine,Julian,Fontaine,julian.fontaine214@example.com,303-555-0314,303-555-0714,,CO,80202,,39.7512,-104.9975,Standard,true,false,2025-01-17 12:00:00,2026-06-25 10:31:06
+00580000001A247,Ms. Fiona O'Connor,Fiona,O'Connor,fiona.oconnor215@example.com,215-555-0315,215-555-0715,,PA,19102,,39.9522,-75.166,Standard,true,false,2025-02-07 12:00:00,2026-06-26 08:50:49
+00580000001A211,Mr. Chidi Okafor,Chidi,Okafor,chidi.okafor216@example.com,202-555-0316,202-555-0716,,DC,20005,,38.9001,-77.027,Standard,true,false,2024-12-11 09:00:00,2026-06-25 20:33:01
+00580000001A201,Ms. Rebecca M Hayes,Rebecca,Hayes,rebecca.hayes217@example.com,415-555-0317,415-555-0717,,CA,94111,,37.7942,-122.4002,Standard,true,false,2024-12-01 09:00:00,2026-06-27 07:10:26
+00580000001A231,Mx. Blair S Ellis,Blair,Ellis,blair.ellis218@example.com,503-555-0318,503-555-0718,,OR,97205,,45.5182,-122.6793,Standard,true,false,2025-01-11 09:00:00,2026-06-28 00:30:36
+00580000001A241,Mr. Kenji Watanabe,Kenji,Watanabe,kenji.watanabe219@example.com,213-555-0319,213-555-0719,,CA,90071,,34.0528,-118.2562,Standard,true,false,2025-02-01 09:00:00,2026-06-26 12:10:10
+00580000001A221,Ms. Natalia Petrova,Natalia,Petrova,natalia.petrova220@example.com,212-555-0320,212-555-0720,,NY,10005,,40.7085,-74.0104,Standard,true,false,2025-01-01 09:00:00,2026-06-28 14:34:15
+00580000001A218,Mr. Patrick R Callahan,Patrick,Callahan,patrick.callahan221@example.com,617-555-0321,617-555-0721,,MA,02109,,42.3586,-71.056,Standard,true,false,2024-12-18 12:30:00,2026-06-30 08:09:43
+00580000001A248,Ms. Ananya Kulkarni,Ananya,Kulkarni,ananya.kulkarni222@example.com,206-555-0322,206-555-0722,,WA,98154,,47.6062,-122.3338,Standard,true,false,2025-02-08 12:30:00,2026-06-26 12:51:18
+00580000001A228,Mr. Victor Morales,Victor,Morales,victor.morales223@example.com,713-555-0323,713-555-0723,,TX,77002,,29.7582,-95.368,Standard,true,false,2025-01-08 12:30:00,2026-06-26 11:07:47
+00580000001A238,Ms.Zoe L Chambers,Zoe,Chambers,zoe.chambers224@example.com,312-555-0324,312-555-0724,,IL,60654,,41.8886,-87.6309,Standard,true,false,2025-01-18 12:30:00,2026-06-29 18:39:21
+00580000001A208,Mr. Simon Lindemann,Simon,Lindemann,simon.lindemann225@example.com,704-555-0325,704-555-0725,,NC,28202,,35.2266,-80.8439,Standard,true,false,2024-12-08 12:30:00,2026-06-26 17:27:08
+00580000001A219,Ms. Amira Haddad,Amira,Haddad,amira.haddad226@example.com,416-555-0326,416-555-0726,,ON,M5K 1G8,,43.6479,-79.3812,Standard,true,true,2024-12-19 13:00:00,2026-06-30 06:04:31
+00580000001A239,Mr. Devin P Grant,Devin,Grant,devin.grant227@example.com,801-555-0327,801-555-0727,,UT,84111,,40.7674,-111.8883,Standard,true,true,2025-01-19 13:00:00,2026-06-30 08:36:56
+00580000001A209,Ms. Mei-Ling Chen,Mei-Ling,Chen,meiling.chen228@example.com,650-555-0328,650-555-0728,,CA,94301,,37.4485,-122.1578,Standard,true,true,2024-12-09 13:00:00,2026-06-28 07:05:22
+00580000001A229,Mx. Peyton R Cruz,Peyton,Cruz,peyton.cruz229@example.com,919-555-0329,919-555-0729,,NC,27601,,35.7766,-78.639,Standard,true,true,2025-01-09 13:00:00,2026-06-27 10:58:49
+00580000001A249,Mr. Tariq Al-Jamil,Tariq,Al-Jamil,tariq.aljamil230@example.com,214-555-0330,214-555-0730,,TX,75201,,32.7816,-96.7981,Standard,true,true,2025-02-09 13:00:00,2026-06-28 15:51:00
+00580000001A223,Ms. Bridget O'Donnell,Bridget,O'Donnell,bridget.odonnell231@example.com,617-555-0331,617-555-0731,,MA,02110,,42.3548,-71.0559,Standard,true,false,2025-01-03 10:00:00,2026-06-29 01:52:24
+00580000001A233,Mr.Aleksandr Volkov,Aleksandr,Volkov,aleksandr.volkov232@example.com,415-555-0332,415-555-0732,,CA,94105,,37.7879,-122.3962,Standard,true,false,2025-01-13 10:00:00,2026-06-26 08:27:40
+00580000001A213,Ms. Sofia Fernandez,Sofia,Fernandez,sofia.fernandez233@example.com,305-555-0333,305-555-0733,,FL,33131,,25.7615,-80.1912,Standard,true,false,2024-12-13 10:00:00,2026-06-27 09:54:26
+00580000001A203,Mr. Mitchell K Kerr,Mitchell,Kerr,mitchell.kerr234@example.com,404-555-0334,404-555-0734,,GA,30303,,33.7590,-84.388,Standard,true,false,2024-12-03 10:00:00,2026-06-25 02:25:50
+00580000001A243,Dr. Miriam Bergstrom,Miriam,Bergstrom,miriam.bergstrom235@example.com,858-555-0335,858-555-0735,,CA,92121,,32.8906,-117.2125,Standard,true,false,2025-02-03 10:00:00,2026-06-29 04:26:52
+00580000001A214,Mr. Caleb R Dawson,Caleb,Dawson,caleb.dawson236@example.com,303-555-0336,303-555-0736,,CO,80202,,39.7429,-104.9875,Standard,true,false,2024-12-14 10:30:00,2026-06-26 04:59:41
+00580000001A224,Ms. Kavita Krishnan,Kavita,Krishnan,kavita.krishnan237@example.com,408-555-0337,408-555-0737,,CA,95134,,37.4090,-121.9512,Standard,true,false,2025-01-04 10:30:00,2026-06-29 13:12:13
+00580000001A244,Mr. Jonas Sorensen,Jonas,Sorensen,jonas.sorensen238@example.com,206-555-0338,206-555-0738,,WA,98101,,47.6071,-122.3381,Standard,true,false,2025-02-04 10:30:00,2026-06-28 06:56:18
+00580000001A204,Ms. Simone Laurent,Simone,Laurent,simone.laurent239@example.com,514-555-0339,514-555-0739,,QC,H3A 3J2,,45.5033,-73.5702,Standard,false,false,2024-12-04 10:30:00,2026-06-25 08:09:45
+00580000001A234,Mx. Quinn A Blake,Quinn,Blake,quinn.blake240@example.com,512-555-0340,512-555-0740,,TX,78701,,30.2689,-97.7498,Standard,false,false,2025-01-14 10:30:00,2026-06-30 09:25:13
+00580000001A210,Mr. Siddharth Malhotra,Siddharth,Malhotra,siddharth.malhotra241@ac210.example.com,212-555-0341,212-555-0741,New York,NY,,USA,40.7526,-73.9977,CustomerSuccess,true,false,2024-12-10 13:30:00,2026-06-29 05:38:05
+00580000001A230,Ms. Freja Solberg,Freja,Solberg,freja.solberg242@ac230.example.com,415-555-0342,415-555-0742,,CA,94105,,37.7897,-122.3972,CustomerSuccess,true,false,2025-01-10 13:30:00,2026-06-27 10:17:25
+00580000001A220,Mr. Marcus T Sterling,Marcus,Sterling,marcus.sterling243@ac220.example.com,312-555-0343,312-555-0743,,IL,60606,,41.8858,-87.6394,CustomerSuccess,false,false,2024-12-20 13:30:00,2026-06-28 20:22:33
+00580000001A250,Ms. Amara Mensah,Amara,Mensah,amara.mensah244@ac250.example.com,617-555-0344,617-555-0744,Boston,MA,,USA,42.3468,-71.0811,CustomerSuccess,true,false,2025-02-10 13:30:00,2026-06-25 19:45:07
+00580000001A240,Mr. Lucas Alvarez,Lucas,Alvarez,lucas.alvarez245@ac240.example.com,512-555-0345,512-555-0745,,TX,78701,,30.2659,-97.7459,CustomerSuccess,false,false,2025-01-20 13:30:00,2026-06-27 16:55:14
+00580000001A245,Dr. Elena Zhou,Elena,Zhou,elena.zhou246@ac245.example.com,206-555-0346,206-555-0746,,WA,98121,,47.6186,-122.3385,PowerPartner,true,false,2025-02-05 11:00:00,2026-06-26 17:40:12
+00580000001A235,Mr. Rohan Sethi,Rohan,Sethi,rohan.sethi247@ac235.example.com,703-555-0347,703-555-0747,,VA,20190,,38.9482,-77.3396,PowerPartner,true,false,2025-01-15 11:00:00,2026-06-29 12:38:11
+00580000001A205,Mx. Jordan R Mercer,Jordan,Mercer,jordan.mercer248@ac205.example.com,303-555-0348,303-555-0748,,CO,80202,,39.7516,-104.9945,PowerPartner,true,false,2024-12-05 11:00:00,2026-06-26 10:46:26
+00580000001A225,Ms. Claire Laurent,Claire,Laurent,claire.laurent249@ac225.example.com,404-555-0349,404-555-0749,,GA,30309,,33.7848,-84.3835,PowerPartner,true,false,2025-01-05 11:00:00,2026-06-29 11:49:28
+00580000001A215,Mr. Takeshi Takahashi,Takeshi,Takahashi,takeshi.takahashi250@ac215.example.com,214-555-0350,214-555-0750,,TX,75201,,32.7915,-96.8018,PowerPartner,true,false,2024-12-15 11:00:00,2026-06-25 14:38:54
+00580000001A026,Ms. Ananya R Nair,Ananya,Nair,ananya.nair1@example.com,415-555-0101,415-555-0501,San Francisco,CA,,USA,37.7936,-122.3958,Standard,false,true,2024-02-16 11:30:00,2026-06-26 15:41:05
+00580000001A066,Mr. Marcus J Vance,Marcus,Vance,marcus.vance2@example.com,212-555-0102,212-555-0502,,NY,10118,,40.7484,-73.9857,Standard,false,true,2024-04-16 11:30:00,2026-06-28 07:25:27
+00580000001A106,Dr. Elena Rostova,Elena,Rostova,elena.rostova3@example.com,617-555-0103,617-555-0503,,MA,02116,,42.3493,-71.0754,Standard,false,true,2024-07-06 11:30:00,2026-06-29 16:05:57
+00580000001A146,Mr. Liam O'Connor,Liam,O'Connor,liam.oconnor4@example.com,312-555-0104,312-555-0504,,IL,60606,,41.8789,-87.6359,Standard,false,true,2024-09-06 11:30:00,2026-06-30 21:44:36
+00580000001A186,Mx. Jordan K Taylor,Jordan,Taylor,jordan.taylor5@example.com,206-555-0105,206-555-0505,,WA,98109,,47.6205,-122.3493,Standard,false,true,2024-11-06 11:30:00,2026-06-28 23:25:42
+00580000001A042,Ms. Sofia Chen,Sofia,Chen,sofia.chen6@example.com,512-555-0106,512-555-0506,,TX,78701,,30.2682,-97.7429,Standard,false,true,2024-03-12 09:30:00,2026-06-30 04:05:35
+00580000001A082,Mr. Rohan Deshmukh,Rohan,Deshmukh,rohan.deshmukh7@example.com,404-555-0107,404-555-0507,,GA,30303,,33.7590,-84.388,Standard,false,true,2024-05-12 09:30:00,2026-06-26 20:17:09
+00580000001A122,Ms. Hannah M Brooks,Hannah,Brooks,hannah.brooks8@example.com,303-555-0108,303-555-0508,,CO,80202,,39.7478,-104.9956,Standard,false,true,2024-08-02 09:30:00,2026-06-27 06:07:23
+00580000001A162,Mr. Carlos Mendoza,Carlos,Mendoza,carlos.mendoza9@example.com,305-555-0109,305-555-0509,,FL,33131,,25.7602,-80.1918,Standard,false,true,2024-10-02 09:30:00,2026-06-30 12:51:48
+00580000001A018,Ms. Chloe Dubois,Chloe,Dubois,chloe.dubois10@example.com,202-555-0110,202-555-0510,,DC,20006,,38.9025,-77.0394,Standard,false,false,2024-02-08 12:30:00,2026-06-28 23:55:15
+00580000001A058,Mr. Ethan P Wright,Ethan,Wright,ethan.wright11@example.com,214-555-0111,214-555-0511,,TX,75201,,32.7876,-96.7985,Standard,false,false,2024-04-08 12:30:00,2026-06-25 14:24:17
+00580000001A098,Ms. Mei-Ling Zhou,Mei-Ling,Zhou,meiling.zhou12@example.com,408-555-0112,408-555-0512,,CA,95113,,37.3337,-121.8907,Standard,false,false,2024-06-08 12:30:00,2026-06-29 15:23:23
+00580000001A138,Mr. Samuel Boateng,Samuel,Boateng,samuel.boateng13@example.com,704-555-0113,704-555-0513,,NC,28202,,35.2271,-80.8431,Standard,false,false,2024-08-18 12:30:00,2026-06-29 20:26:31
+00580000001A178,Ms. Rachel A Green,Rachel,Green,rachel.green14@example.com,615-555-0114,615-555-0514,,TN,37219,,36.1645,-86.7785,Standard,false,false,2024-10-18 12:30:00,2026-06-29 16:48:41
+00580000001A198,Mr. David Lindqvist,David,Lindqvist,david.lindqvist15@example.com,612-555-0115,612-555-0515,,MN,55402,,44.9760,-93.2721,Standard,false,false,2024-11-18 12:30:00,2026-06-26 01:23:43
+00580000001A050,Ms.Kavita Iyer,Kavita,Iyer,kavita.iyer16@ac50.example.com,215-555-0116,215-555-0516,Philadelphia,PA,,USA,39.9531,-75.1695,CustomerSuccess,false,false,2024-03-20 13:30:00,2026-06-25 15:11:47
+00580000001A090,Mr. Lucas Meyer,Lucas,Meyer,lucas.meyer17@ac90.example.com,503-555-0117,503-555-0517,,OR,97209,,45.5236,-122.6824,CustomerSuccess,false,false,2024-05-20 13:30:00,2026-06-25 10:17:31
+00580000001A130,Dr. Amara Okafor,Amara,Okafor,amara.okafor18@ac130.example.com,602-555-0118,602-555-0518,,AZ,85004,,33.4484,-112.074,CustomerSuccess,false,false,2024-08-10 13:30:00,2026-06-30 16:09:03
+00580000001A170,Mr. Noah T Alvarez,Noah,Alvarez,noah.alvarez19@ac170.example.com,619-555-0119,619-555-0519,,CA,92101,,32.7180,-117.1578,CustomerSuccess,false,false,2024-10-10 13:30:00,2026-06-30 11:03:52
+00580000001A190,Ms. Freja Lindholm,Freja,Lindholm,freja.lindholm20@ac190.example.com,801-555-0120,801-555-0520,,UT,84111,,40.7670,-111.8906,CustomerSuccess,false,false,2024-11-10 13:30:00,2026-06-25 01:24:54
+00580000001A034,Mr. Tariq Al-Mansoor,Tariq,Al-Mansoor,tariq.almansoor21@example.com,713-555-0121,713-555-0521,,TX,77002,,29.7573,-95.3688,Standard,false,false,2024-03-04 10:30:00,2026-06-26 09:33:06
+00580000001A074,Ms. Grace E Holloway,Grace,Holloway,grace.holloway22@example.com,919-555-0122,919-555-0522,,NC,27601,,35.7779,-78.6389,Standard,false,false,2024-05-04 10:30:00,2026-06-25 22:35:58
+00580000001A114,Mr. Kenji Takahashi,Kenji,Takahashi,kenji.takahashi23@example.com,949-555-0123,949-555-0523,,CA,92618,,33.6508,-117.7438,Standard,false,false,2024-07-14 10:30:00,2026-06-26 06:20:25
+00580000001A154,Ms. Nadia Petrova,Nadia,Petrova,nadia.petrova24@example.com,314-555-0124,314-555-0524,,MO,63102,,38.6285,-90.1887,Standard,false,false,2024-09-14 10:30:00,2026-06-26 19:12:24
+00580000001A006,Mr. Owen C Gallagher,Owen,Gallagher,owen.gallagher25@example.com,412-555-0125,412-555-0525,,PA,15219,,40.4414,-79.9953,Standard,true,false,2024-01-16 09:45:00,2026-06-27 19:30:21
+00580000001A016,Ms. Fatima Zahra,Fatima,Zahra,fatima.zahra26@example.com,614-555-0126,614-555-0526,,OH,43215,,39.9625,-82.9979,Standard,true,true,2024-02-06 11:30:00,2026-06-27 04:18:02
+00580000001A036,Mr. Caleb S Dawson,Caleb,Dawson,caleb.dawson27@example.com,317-555-0127,317-555-0527,,IN,46204,,39.7684,-86.1581,Standard,true,true,2024-03-06 11:30:00,2026-06-27 22:29:24
+00580000001A046,Ms. Isabel Morales,Isabel,Morales,isabel.morales28@example.com,210-555-0128,210-555-0528,,TX,78205,,29.4267,-98.4926,Standard,true,true,2024-03-16 11:30:00,2026-06-28 18:49:04
+00580000001A056,Mx. Avery Quinn,Avery,Quinn,avery.quinn29@example.com,510-555-0129,510-555-0529,,CA,94607,,37.8029,-122.2725,Standard,true,true,2024-04-06 11:30:00,2026-06-28 01:48:37
+00580000001A076,Mr. Victor H Kaczmarek,Victor,Kaczmarek,victor.kaczmarek30@example.com,414-555-0130,414-555-0530,,WI,53202,,43.0385,-87.9022,Standard,true,true,2024-05-06 11:30:00,2026-06-30 16:47:41
+00580000001A086,Ms. Simone Baptiste,Simone,Baptiste,simone.baptiste31@example.com,504-555-0131,504-555-0531,,LA,70139,,29.9501,-90.0715,Standard,true,true,2024-05-16 11:30:00,2026-06-26 03:38:35
+00580000001A096,Mr. Arjun Malhotra,Arjun,Malhotra,arjun.malhotra32@example.com,650-555-0132,650-555-0532,,CA,94301,,37.4459,-122.1592,Standard,true,true,2024-06-06 11:30:00,2026-06-28 10:44:59
+00580000001A116,Ms. Claire L Fontaine,Claire,Fontaine,claire.fontaine33@example.com,813-555-0133,813-555-0533,,FL,33602,,27.9472,-82.4583,Standard,true,true,2024-07-16 11:30:00,2026-06-28 01:50:16
+00580000001A126,Mr. Gavin R Ross,Gavin,Ross,gavin.ross34@example.com,816-555-0134,816-555-0534,,MO,64106,,39.0997,-94.5813,Standard,true,true,2024-08-06 11:30:00,2026-06-26 11:13:22
+00580000001A136,Dr. Miriam Goldstein,Miriam,Goldstein,miriam.goldstein35@example.com,410-555-0135,410-555-0535,,MD,21202,,39.2866,-76.6122,Standard,true,true,2024-08-16 11:30:00,2026-06-28 03:51:32
+00580000001A156,Mr. Derek W Fleming,Derek,Fleming,derek.fleming36@example.com,216-555-0136,216-555-0536,,OH,44114,,41.4998,-81.694,Standard,true,true,2024-09-16 11:30:00,2026-06-26 21:22:13
+00580000001A166,Ms. Yuna Kim,Yuna,Kim,yuna.kim37@example.com,702-555-0137,702-555-0537,,NV,89169,,36.1189,-115.1578,Standard,true,true,2024-10-06 11:30:00,2026-06-25 23:37:05
+00580000001A176,Mr. Mateo Silva,Mateo,Silva,mateo.silva38@example.com,407-555-0138,407-555-0538,,FL,32801,,28.5401,-81.379,Standard,true,true,2024-10-16 11:30:00,2026-06-27 03:40:54
+00580000001A196,Ms. Tessa J Vance,Tessa,Vance,tessa.vance39@example.com,916-555-0139,916-555-0539,,CA,95814,,38.5794,-121.5008,Standard,true,true,2024-11-16 11:30:00,2026-06-28 16:59:07
+00580000001A002,Mr. Patrick D Byrne,Patrick,Byrne,patrick.byrne40@example.com,513-555-0140,513-555-0540,,OH,45202,,39.1015,-84.5097,Standard,true,true,2024-01-11 10:00:00,2026-06-25 11:18:30
+00580000001A012,Ms. Leila Rahimi,Leila,Rahimi,leila.rahimi41@example.com,703-555-0141,703-555-0541,,VA,22102,,38.9234,-77.2249,Standard,true,false,2024-02-02 09:30:00,2026-06-26 01:49:13
+00580000001A022,Mr. Simon K Mercer,Simon,Mercer,simon.mercer42@example.com,313-555-0142,313-555-0542,,MI,48226,,42.3294,-83.045,Standard,true,true,2024-02-12 09:30:00,2026-06-28 01:41:13
+00580000001A032,Ms.Zoe Papadaki,Zoe,Papadaki,zoe.papadaki43@example.com,401-555-0143,401-555-0543,,RI,02903,,41.8252,-71.4116,Standard,true,true,2024-03-02 09:30:00,2026-06-28 20:43:49
+00580000001A052,Mr. AndreBaptiste Laurent,Andre,Laurent,andre.laurent44@example.com,514-555-0144,514-555-0544,,QC,H3B 4W5,,45.4984,-73.5665,Standard,true,true,2024-04-02 09:30:00,2026-06-30 23:21:07
+00580000001A062,Ms. Harper N Collins,Harper,Collins,harper.collins45@example.com,416-555-0145,416-555-0545,,ON,M5X 1A9,,43.6485,-79.3815,Standard,true,true,2024-04-12 09:30:00,2026-06-30 06:58:04
+00580000001A072,Mr. Vikram Sethi,Vikram,Sethi,vikram.sethi46@example.com,604-555-0146,604-555-0546,,BC,V7X 1L3,,49.2856,-123.1213,Standard,true,true,2024-05-02 09:30:00,2026-06-29 03:19:54
+00580000001A092,Ms. Bianca Rossi,Bianca,Rossi,bianca.rossi47@example.com,212-555-0147,212-555-0547,,NY,10007,,40.7127,-74.0134,Standard,true,true,2024-06-02 09:30:00,2026-06-29 02:11:16
+00580000001A102,Mr. Wesley A Grant,Wesley,Grant,wesley.grant48@example.com,860-555-0148,860-555-0548,,CT,06103,,41.7675,-72.6772,Standard,true,true,2024-07-02 09:30:00,2026-06-28 11:38:50
+00580000001A112,Mx. Morgan Ellis,Morgan,Ellis,morgan.ellis49@example.com,505-555-0149,505-555-0549,,NM,87102,,35.0867,-106.6508,Standard,true,true,2024-07-12 09:30:00,2026-06-28 13:06:25
+00580000001A132,Ms. Ingrid Solberg,Ingrid,Solberg,ingrid.solberg50@example.com,206-555-0150,206-555-0550,,WA,98101,,47.6073,-122.336,Standard,true,true,2024-08-12 09:30:00,2026-06-27 06:29:03

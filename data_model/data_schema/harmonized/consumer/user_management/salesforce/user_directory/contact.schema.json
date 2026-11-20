@@ -1,0 +1,458 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "contact",
+  "description": "Harmonized (flattened, cleaned) contact (Salesforce Contact). Grain: one row per contact.",
+  "x-layer": "harmonized",
+  "x-file": "data/harmonized/consumer/user_management/salesforce/user_directory/contact_261119_1.csv",
+  "x-file-format": "csv (UTF-8, header row, comma-delimited, empty string = null)",
+  "x-lineage": "data/sample/consumer/user_management/salesforce/user_directory/contact_261119_1.csv -> scripts/harmonize.py",
+  "x-inferred-from-rows": 100,
+  "x-primary-key": [
+    "customer_id"
+  ],
+  "x-primary-key-unique-in-sample": true,
+  "x-foreign-keys": [],
+  "type": "object",
+  "x-column-order": [
+    "customer_id",
+    "salutation",
+    "first_name",
+    "middle_name",
+    "last_name",
+    "suffix",
+    "full_name",
+    "gender",
+    "title",
+    "department",
+    "birthdate",
+    "lead_source",
+    "description",
+    "email",
+    "phone",
+    "mobile_phone",
+    "home_phone",
+    "other_phone",
+    "has_opted_out_of_email",
+    "do_not_call",
+    "has_opted_out_of_fax",
+    "email_bounced_reason",
+    "email_bounced_date",
+    "mailing_street",
+    "mailing_city",
+    "mailing_state",
+    "mailing_postal_code",
+    "mailing_country",
+    "mailing_latitude",
+    "mailing_longitude",
+    "other_street",
+    "other_city",
+    "other_state",
+    "other_postal_code",
+    "other_country",
+    "is_deleted",
+    "created_date",
+    "last_modified_date",
+    "last_activity_date",
+    "last_viewed_date"
+  ],
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "examples": [
+        "00580000001A026",
+        "00580000001A066",
+        "00580000001A106"
+      ]
+    },
+    "salutation": {
+      "type": "string",
+      "examples": [
+        "Ms.",
+        "Mr.",
+        "Dr."
+      ],
+      "enum_observed": [
+        "Dr.",
+        "Mr.",
+        "Ms.",
+        "Mx."
+      ]
+    },
+    "first_name": {
+      "type": "string",
+      "examples": [
+        "Ananya",
+        "Marcus",
+        "Elena"
+      ]
+    },
+    "middle_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "R",
+        "J",
+        "K"
+      ]
+    },
+    "last_name": {
+      "type": "string",
+      "examples": [
+        "Nair",
+        "Vance",
+        "Rostova"
+      ]
+    },
+    "suffix": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "Jr.",
+        "III"
+      ]
+    },
+    "full_name": {
+      "type": "string",
+      "examples": [
+        "Ms. Ananya R Nair",
+        "Mr. Marcus J Vance",
+        "Dr. Elena Rostova"
+      ]
+    },
+    "gender": {
+      "type": "string",
+      "examples": [
+        "Female",
+        "Male",
+        "Nonbinary"
+      ],
+      "enum_observed": [
+        "Female",
+        "Male",
+        "Nonbinary"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "examples": [
+        "VP of Marketing",
+        "Director of Operations",
+        "Chief Data Officer"
+      ]
+    },
+    "department": {
+      "type": "string",
+      "examples": [
+        "Marketing",
+        "Operations",
+        "Analytics"
+      ]
+    },
+    "birthdate": {
+      "format": "date",
+      "type": "string",
+      "examples": [
+        "1984-03-12",
+        "1979-07-24",
+        "1982-11-05"
+      ]
+    },
+    "lead_source": {
+      "type": "string",
+      "examples": [
+        "Web",
+        "Partner Referral",
+        "Trade Show"
+      ],
+      "enum_observed": [
+        "External Referral",
+        "Partner Referral",
+        "Phone Inquiry",
+        "Public Relations",
+        "Purchased List",
+        "Trade Show",
+        "Web"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "examples": [
+        "Key inbound marketing lead",
+        "Referred by regional partner",
+        "Met at Cloud Summit"
+      ]
+    },
+    "email": {
+      "type": "string",
+      "examples": [
+        "ananya.nair1@example.com",
+        "marcus.vance2@example.com",
+        "elena.rostova3@example.com"
+      ]
+    },
+    "phone": {
+      "type": "string",
+      "examples": [
+        "415-555-0101",
+        "212-555-0102",
+        "617-555-0103"
+      ]
+    },
+    "mobile_phone": {
+      "type": "string",
+      "examples": [
+        "415-555-0501",
+        "212-555-0502",
+        "617-555-0503"
+      ]
+    },
+    "home_phone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "312-555-0704"
+      ]
+    },
+    "other_phone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "All values null in sample; type assumed string."
+    },
+    "has_opted_out_of_email": {
+      "type": "boolean",
+      "examples": [
+        "false",
+        "true"
+      ]
+    },
+    "do_not_call": {
+      "type": "boolean",
+      "examples": [
+        "false",
+        "true"
+      ]
+    },
+    "has_opted_out_of_fax": {
+      "type": "boolean",
+      "examples": [
+        "false",
+        "true"
+      ]
+    },
+    "email_bounced_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "Mailbox full",
+        "Invalid domain",
+        "User unknown"
+      ]
+    },
+    "email_bounced_date": {
+      "format": "date-time",
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "2026-07-01 06:00:00",
+        "2026-05-12 08:00:00",
+        "2026-06-19 07:30:00"
+      ]
+    },
+    "mailing_street": {
+      "type": "string",
+      "examples": [
+        "101 Market St",
+        "350 Fifth Ave",
+        "200 Clarendon St"
+      ]
+    },
+    "mailing_city": {
+      "type": "string",
+      "examples": [
+        "San Francisco",
+        "New York",
+        "Boston"
+      ]
+    },
+    "mailing_state": {
+      "type": "string",
+      "examples": [
+        "CA",
+        "NY",
+        "MA"
+      ]
+    },
+    "mailing_postal_code": {
+      "type": "string",
+      "examples": [
+        "94105",
+        "10118",
+        "02116"
+      ]
+    },
+    "mailing_country": {
+      "type": "string",
+      "examples": [
+        "USA",
+        "Canada"
+      ],
+      "enum_observed": [
+        "Canada",
+        "USA"
+      ]
+    },
+    "mailing_latitude": {
+      "type": "number",
+      "examples": [
+        "37.7936",
+        "40.7484",
+        "42.3493"
+      ],
+      "minimum_observed": 25.7602,
+      "maximum_observed": 49.2856
+    },
+    "mailing_longitude": {
+      "type": "number",
+      "examples": [
+        "-122.3958",
+        "-73.9857",
+        "-71.0754"
+      ],
+      "minimum_observed": -123.1213,
+      "maximum_observed": -71.0565
+    },
+    "other_street": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "120 Lavaca St"
+      ]
+    },
+    "other_city": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "Austin"
+      ]
+    },
+    "other_state": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "TX"
+      ]
+    },
+    "other_postal_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "78701"
+      ]
+    },
+    "other_country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "USA"
+      ]
+    },
+    "is_deleted": {
+      "type": "boolean",
+      "examples": [
+        "false",
+        "true"
+      ]
+    },
+    "created_date": {
+      "format": "date-time",
+      "type": "string",
+      "examples": [
+        "2025-01-10 09:15:00",
+        "2025-01-11 10:00:00",
+        "2025-01-12 13:30:00"
+      ]
+    },
+    "last_modified_date": {
+      "format": "date-time",
+      "type": "string",
+      "examples": [
+        "2026-08-14 11:20:00",
+        "2026-07-20 14:05:00",
+        "2026-09-01 09:00:00"
+      ]
+    },
+    "last_activity_date": {
+      "format": "date",
+      "type": "string",
+      "examples": [
+        "2026-08-10",
+        "2026-07-18",
+        "2026-08-29"
+      ]
+    },
+    "last_viewed_date": {
+      "format": "date-time",
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "2026-08-14 11:20:00",
+        "2026-09-01 09:00:00",
+        "2026-09-10 17:10:00"
+      ]
+    }
+  },
+  "required": [
+    "customer_id",
+    "salutation",
+    "first_name",
+    "last_name",
+    "full_name",
+    "gender",
+    "title",
+    "department",
+    "birthdate",
+    "lead_source",
+    "description",
+    "email",
+    "phone",
+    "mobile_phone",
+    "has_opted_out_of_email",
+    "do_not_call",
+    "has_opted_out_of_fax",
+    "mailing_street",
+    "mailing_city",
+    "mailing_state",
+    "mailing_postal_code",
+    "mailing_country",
+    "mailing_latitude",
+    "mailing_longitude",
+    "is_deleted",
+    "created_date",
+    "last_modified_date",
+    "last_activity_date"
+  ]
+}

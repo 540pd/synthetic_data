@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "google_trends",
+  "description": "Harmonized (flattened, cleaned) google_trends. Grain: one row per keyword x market x month.",
+  "x-layer": "harmonized",
+  "x-file": "data/harmonized/intelligence/market_intelligence/google_trends/search_trends/google_trends_20261118_1.csv",
+  "x-file-format": "csv (UTF-8, header row, comma-delimited, empty string = null)",
+  "x-lineage": "data/sample/intelligence/market_intelligence/google_trends/search_trends/google_trends_20261118_1.csv -> scripts/harmonize.py",
+  "x-inferred-from-rows": 100,
+  "x-primary-key": [
+    "keyword",
+    "market_code",
+    "month"
+  ],
+  "x-primary-key-unique-in-sample": true,
+  "x-foreign-keys": [],
+  "type": "object",
+  "x-column-order": [
+    "keyword",
+    "market_code",
+    "category",
+    "month",
+    "trend_score",
+    "search_volume_index",
+    "magnitude"
+  ],
+  "properties": {
+    "keyword": {
+      "type": "string",
+      "examples": [
+        "high protein snacks",
+        "healthy snacks",
+        "greek yogurt"
+      ]
+    },
+    "market_code": {
+      "type": "string",
+      "examples": [
+        "US",
+        "FR",
+        "IN"
+      ],
+      "enum_observed": [
+        "FR",
+        "GB",
+        "IN",
+        "US"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "examples": [
+        "Snacks",
+        "Dairy & Alternatives",
+        "Coffee & Tea"
+      ],
+      "enum_observed": [
+        "Beverages",
+        "Biscuits",
+        "Breakfast Foods",
+        "Chocolate",
+        "Coffee & Tea",
+        "Confectionery",
+        "Dairy & Alternatives",
+        "Household Care",
+        "Personal Care",
+        "Snacks"
+      ]
+    },
+    "month": {
+      "format": "date",
+      "type": "string",
+      "examples": [
+        "2025-02-01",
+        "2025-03-01",
+        "2025-10-01"
+      ]
+    },
+    "trend_score": {
+      "type": "number",
+      "examples": [
+        "0",
+        "2",
+        "4"
+      ],
+      "minimum_observed": 0.0,
+      "maximum_observed": 32.0
+    },
+    "search_volume_index": {
+      "type": "integer",
+      "examples": [
+        "75",
+        "72",
+        "60"
+      ],
+      "minimum_observed": 44.0,
+      "maximum_observed": 91.0
+    },
+    "magnitude": {
+      "type": "integer",
+      "examples": [
+        "-25",
+        "-28",
+        "-40"
+      ],
+      "minimum_observed": -40.0,
+      "maximum_observed": -9.0
+    }
+  },
+  "required": [
+    "keyword",
+    "market_code",
+    "category",
+    "month",
+    "trend_score",
+    "search_volume_index",
+    "magnitude"
+  ]
+}

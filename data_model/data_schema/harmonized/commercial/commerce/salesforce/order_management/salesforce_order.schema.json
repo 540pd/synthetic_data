@@ -1,0 +1,456 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "salesforce_order",
+  "description": "Harmonized (flattened, cleaned) salesforce_order (Salesforce Order). Grain: one row per order.",
+  "x-layer": "harmonized",
+  "x-file": "data/harmonized/commercial/commerce/salesforce/order_management/salesforce_order_20261118_1.csv",
+  "x-file-format": "csv (UTF-8, header row, comma-delimited, empty string = null)",
+  "x-lineage": "data/sample/commercial/commerce/salesforce/order_management/salesforce_order_20261118_1.csv -> scripts/harmonize.py",
+  "x-inferred-from-rows": 100,
+  "x-primary-key": [
+    "order_number"
+  ],
+  "x-primary-key-unique-in-sample": true,
+  "x-foreign-keys": [
+    {
+      "column": "customer_id",
+      "references": "salesforce_user.customer_id",
+      "note": "Resolved via customerauthorizedbyid -> contact; empty when no match"
+    }
+  ],
+  "x-conformed-dimensions": "product_key / brand / sub_brand are conformed product attributes shared by salesforce_order, pega_data, clickstream_events and social_interactions.",
+  "type": "object",
+  "x-column-order": [
+    "order_number",
+    "customer_id",
+    "product_key",
+    "brand",
+    "sub_brand",
+    "order_type",
+    "status",
+    "total_amount",
+    "created_date",
+    "effective_date",
+    "end_date",
+    "activated_date",
+    "last_modified_date",
+    "last_viewed_date",
+    "is_deleted",
+    "is_reduction_order",
+    "has_original_order",
+    "billing_street",
+    "billing_city",
+    "billing_state",
+    "billing_postal_code",
+    "billing_country",
+    "billing_latitude",
+    "billing_longitude",
+    "shipping_street",
+    "shipping_city",
+    "shipping_state",
+    "shipping_postal_code",
+    "shipping_country",
+    "shipping_latitude",
+    "shipping_longitude"
+  ],
+  "properties": {
+    "order_number": {
+      "type": "integer",
+      "examples": [
+        "551",
+        "461",
+        "101"
+      ],
+      "minimum_observed": 3.0,
+      "maximum_observed": 593.0
+    },
+    "customer_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "examples": [
+        "00580000001A136",
+        "00580000001A159",
+        "00580000001A128"
+      ]
+    },
+    "product_key": {
+      "type": "string",
+      "examples": [
+        "Brand_Chocolate-Chocolate_SB_Indulge",
+        "Brand_Chocolate-Chocolate_SB_Classic",
+        "Brand_Cookies-Cookies_SB_Indulge"
+      ],
+      "enum_observed": [
+        "Brand_Chocolate-Chocolate_SB_Classic",
+        "Brand_Chocolate-Chocolate_SB_Indulge",
+        "Brand_Coffee-Coffee_SB_Essentials",
+        "Brand_Coffee-Coffee_SB_Indulge",
+        "Brand_Cookies-Cookies_SB_Indulge",
+        "Brand_Cookies-Cookies_SB_Wellness",
+        "Brand_Serum-Serum_SB_AgeCare",
+        "Brand_Serum-Serum_SB_Hydra01",
+        "Brand_Sunscreen-Sunscreen_SB_Daily",
+        "Brand_Sunscreen-Sunscreen_SB_Protection"
+      ]
+    },
+    "brand": {
+      "type": "string",
+      "examples": [
+        "Brand_Chocolate",
+        "Brand_Cookies",
+        "Brand_Sunscreen"
+      ],
+      "enum_observed": [
+        "Brand_Chocolate",
+        "Brand_Coffee",
+        "Brand_Cookies",
+        "Brand_Serum",
+        "Brand_Sunscreen"
+      ]
+    },
+    "sub_brand": {
+      "type": "string",
+      "examples": [
+        "Chocolate_SB_Indulge",
+        "Chocolate_SB_Classic",
+        "Cookies_SB_Indulge"
+      ],
+      "enum_observed": [
+        "Chocolate_SB_Classic",
+        "Chocolate_SB_Indulge",
+        "Coffee_SB_Essentials",
+        "Coffee_SB_Indulge",
+        "Cookies_SB_Indulge",
+        "Cookies_SB_Wellness",
+        "Serum_SB_AgeCare",
+        "Serum_SB_Hydra01",
+        "Sunscreen_SB_Daily",
+        "Sunscreen_SB_Protection"
+      ]
+    },
+    "order_type": {
+      "type": "string",
+      "examples": [
+        "Upgrade",
+        "Renewal",
+        "New"
+      ],
+      "enum_observed": [
+        "New",
+        "Renewal",
+        "Upgrade"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "examples": [
+        "Activated"
+      ],
+      "enum_observed": [
+        "Activated"
+      ]
+    },
+    "total_amount": {
+      "type": "number",
+      "examples": [
+        "40750",
+        "18250",
+        "26250"
+      ],
+      "minimum_observed": 1000.0,
+      "maximum_observed": 49250.0
+    },
+    "created_date": {
+      "format": "date",
+      "type": "string",
+      "examples": [
+        "2026-03-29",
+        "2026-04-27",
+        "2026-06-10"
+      ]
+    },
+    "effective_date": {
+      "format": "date",
+      "type": "string",
+      "examples": [
+        "2026-03-29",
+        "2026-04-27",
+        "2026-06-10"
+      ]
+    },
+    "end_date": {
+      "format": "date",
+      "type": "string",
+      "examples": [
+        "2027-01-29",
+        "2026-05-04",
+        "2026-10-31"
+      ]
+    },
+    "activated_date": {
+      "format": "date-time",
+      "type": "string",
+      "examples": [
+        "2026-01-30 14:30:00",
+        "2025-05-05 14:30:00",
+        "2025-11-01 14:30:00"
+      ]
+    },
+    "last_modified_date": {
+      "format": "date-time",
+      "type": "string",
+      "examples": [
+        "2026-01-31 16:45:00",
+        "2025-05-06 16:45:00",
+        "2025-11-02 16:45:00"
+      ]
+    },
+    "last_viewed_date": {
+      "format": "date-time",
+      "type": "string",
+      "examples": [
+        "2026-02-03 11:20:00",
+        "2025-05-09 11:20:00",
+        "2025-11-05 11:20:00"
+      ]
+    },
+    "is_deleted": {
+      "type": "boolean",
+      "examples": [
+        "false"
+      ]
+    },
+    "is_reduction_order": {
+      "type": "boolean",
+      "examples": [
+        "false"
+      ]
+    },
+    "has_original_order": {
+      "type": "boolean",
+      "examples": [
+        "false"
+      ]
+    },
+    "billing_street": {
+      "type": "string",
+      "examples": [
+        "651 Broadway",
+        "561 Broadway",
+        "201 Broadway"
+      ]
+    },
+    "billing_city": {
+      "type": "string",
+      "examples": [
+        "New York",
+        "Atlanta",
+        "Miami"
+      ],
+      "enum_observed": [
+        "Atlanta",
+        "Austin",
+        "Chicago",
+        "Dallas",
+        "Denver",
+        "Miami",
+        "New York",
+        "San Francisco",
+        "Seattle"
+      ]
+    },
+    "billing_state": {
+      "type": "string",
+      "examples": [
+        "NY",
+        "GA",
+        "FL"
+      ],
+      "enum_observed": [
+        "CA",
+        "CO",
+        "FL",
+        "GA",
+        "IL",
+        "NY",
+        "TX",
+        "WA"
+      ]
+    },
+    "billing_postal_code": {
+      "type": "string",
+      "examples": [
+        "10001",
+        "30303",
+        "33132"
+      ],
+      "enum_observed": [
+        "10001",
+        "30303",
+        "33132",
+        "60601",
+        "75201",
+        "78701",
+        "80202",
+        "94105",
+        "98101"
+      ]
+    },
+    "billing_country": {
+      "type": "string",
+      "examples": [
+        "USA"
+      ],
+      "enum_observed": [
+        "USA"
+      ]
+    },
+    "billing_latitude": {
+      "type": "number",
+      "examples": [
+        "41",
+        "34",
+        "26"
+      ],
+      "minimum_observed": 26.0,
+      "maximum_observed": 48.0
+    },
+    "billing_longitude": {
+      "type": "number",
+      "examples": [
+        "-74",
+        "-84",
+        "-80"
+      ],
+      "minimum_observed": -122.0,
+      "maximum_observed": -74.0
+    },
+    "shipping_street": {
+      "type": "string",
+      "examples": [
+        "651 Broadway",
+        "561 Broadway",
+        "201 Broadway"
+      ]
+    },
+    "shipping_city": {
+      "type": "string",
+      "examples": [
+        "New York",
+        "Atlanta",
+        "Miami"
+      ],
+      "enum_observed": [
+        "Atlanta",
+        "Austin",
+        "Chicago",
+        "Dallas",
+        "Denver",
+        "Miami",
+        "New York",
+        "San Francisco",
+        "Seattle"
+      ]
+    },
+    "shipping_state": {
+      "type": "string",
+      "examples": [
+        "NY",
+        "GA",
+        "FL"
+      ],
+      "enum_observed": [
+        "CA",
+        "CO",
+        "FL",
+        "GA",
+        "IL",
+        "NY",
+        "TX",
+        "WA"
+      ]
+    },
+    "shipping_postal_code": {
+      "type": "string",
+      "examples": [
+        "10001",
+        "30303",
+        "33132"
+      ],
+      "enum_observed": [
+        "10001",
+        "30303",
+        "33132",
+        "60601",
+        "75201",
+        "78701",
+        "80202",
+        "94105",
+        "98101"
+      ]
+    },
+    "shipping_country": {
+      "type": "string",
+      "examples": [
+        "USA"
+      ],
+      "enum_observed": [
+        "USA"
+      ]
+    },
+    "shipping_latitude": {
+      "type": "number",
+      "examples": [
+        "41",
+        "34",
+        "26"
+      ],
+      "minimum_observed": 26.0,
+      "maximum_observed": 48.0
+    },
+    "shipping_longitude": {
+      "type": "number",
+      "examples": [
+        "-74",
+        "-84",
+        "-80"
+      ],
+      "minimum_observed": -122.0,
+      "maximum_observed": -74.0
+    }
+  },
+  "required": [
+    "order_number",
+    "product_key",
+    "brand",
+    "sub_brand",
+    "order_type",
+    "status",
+    "total_amount",
+    "created_date",
+    "effective_date",
+    "end_date",
+    "activated_date",
+    "last_modified_date",
+    "last_viewed_date",
+    "is_deleted",
+    "is_reduction_order",
+    "has_original_order",
+    "billing_street",
+    "billing_city",
+    "billing_state",
+    "billing_postal_code",
+    "billing_country",
+    "billing_latitude",
+    "billing_longitude",
+    "shipping_street",
+    "shipping_city",
+    "shipping_state",
+    "shipping_postal_code",
+    "shipping_country",
+    "shipping_latitude",
+    "shipping_longitude"
+  ]
+}

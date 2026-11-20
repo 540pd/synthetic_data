@@ -1,0 +1,713 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "clickstream_events",
+  "x-source-file": "clickstream_events_20261118_1.ndjson",
+  "x-file-format": "ndjson",
+  "x-sample-file": "data/sample/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events_20261118_1.ndjson",
+  "x-inferred-from-rows": 100,
+  "type": "object",
+  "properties": {
+    "event_ts": {
+      "type": "string",
+      "format": "date-time",
+      "examples": [
+        "2026-04-10T05:57:10Z",
+        "2026-04-10T06:00:10Z",
+        "2026-02-22T00:24:56Z"
+      ]
+    },
+    "userId": {
+      "type": "string",
+      "examples": [
+        "WEB-00001",
+        "WEB-00002",
+        "WEB-00003"
+      ]
+    },
+    "customerId": {
+      "type": "string",
+      "examples": [
+        "WEB-00001",
+        "WEB-00002",
+        "WEB-00003"
+      ]
+    },
+    "gaClientId": {
+      "type": "number",
+      "examples": [
+        765452536.1323107,
+        643244403.1297611,
+        266927471.10134026
+      ],
+      "minimum_observed": 120171021.15107468,
+      "maximum_observed": 986522639.1944647
+    },
+    "visitId": {
+      "type": "string",
+      "examples": [
+        "VIS-0000001",
+        "VIS-0000002",
+        "VIS-0000003"
+      ]
+    },
+    "eventId": {
+      "type": "string",
+      "examples": [
+        "EVT-00000001",
+        "EVT-00000002",
+        "EVT-00000003"
+      ]
+    },
+    "rdUserId": {
+      "type": "string",
+      "examples": [
+        "RD-00001",
+        "RD-00002",
+        "RD-00003"
+      ]
+    },
+    "eventName": {
+      "type": "string",
+      "examples": [
+        "page_view",
+        "view_item",
+        "search"
+      ],
+      "enum_observed": [
+        "add_to_cart",
+        "page_view",
+        "search",
+        "view_item"
+      ]
+    },
+    "eventCategory": {
+      "type": "string",
+      "examples": [
+        "navigation",
+        "commerce",
+        "discovery"
+      ],
+      "enum_observed": [
+        "commerce",
+        "discovery",
+        "navigation"
+      ]
+    },
+    "eventHitCount": {
+      "type": "integer",
+      "examples": [
+        1
+      ],
+      "minimum_observed": 1,
+      "maximum_observed": 1
+    },
+    "ingestion_ts": {
+      "type": "string",
+      "format": "date-time",
+      "examples": [
+        "2026-04-10T05:57:40Z",
+        "2026-04-10T06:00:40Z",
+        "2026-02-22T00:25:26Z"
+      ]
+    },
+    "session": {
+      "type": "object",
+      "properties": {
+        "startTime": {
+          "type": "string",
+          "format": "date-time",
+          "examples": [
+            "2026-04-10 05:57:10+00:00",
+            "2026-02-22 00:24:56+00:00",
+            "2026-02-19 16:03:48+00:00"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "examples": [
+            "twitter",
+            "newsletter",
+            "tiktok"
+          ],
+          "enum_observed": [
+            "blogs",
+            "direct",
+            "facebook",
+            "google",
+            "instagram",
+            "newsletter",
+            "reddit",
+            "tiktok",
+            "twitter",
+            "youtube"
+          ]
+        },
+        "medium": {
+          "type": "string",
+          "examples": [
+            "social",
+            "email",
+            "none"
+          ],
+          "enum_observed": [
+            "email",
+            "none",
+            "organic",
+            "social"
+          ]
+        },
+        "campaign": {
+          "type": "string",
+          "examples": [
+            "Chocolate_SB_Indulge",
+            "Sunscreen_SB_Protection",
+            "Serum_SB_Hydra01"
+          ],
+          "enum_observed": [
+            "Chocolate_SB_Classic",
+            "Chocolate_SB_Indulge",
+            "Coffee_SB_Essentials",
+            "Coffee_SB_Indulge",
+            "Cookies_SB_Indulge",
+            "Cookies_SB_Wellness",
+            "Serum_SB_AgeCare",
+            "Serum_SB_Hydra01",
+            "Sunscreen_SB_Daily",
+            "Sunscreen_SB_Protection"
+          ]
+        },
+        "content": {
+          "type": "string",
+          "examples": [
+            "TWITTER_SYN_CPG_000341",
+            "product_discovery",
+            "TIKTOK_SYN_CPG_000552"
+          ]
+        },
+        "firstPage": {
+          "type": "string",
+          "examples": [
+            "/shop"
+          ],
+          "enum_observed": [
+            "/shop"
+          ]
+        },
+        "firstTimeUser": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "startTime",
+        "source",
+        "medium",
+        "campaign",
+        "content",
+        "firstPage",
+        "firstTimeUser"
+      ]
+    },
+    "page": {
+      "type": "object",
+      "properties": {
+        "pageUrl": {
+          "type": "string",
+          "examples": [
+            "https://www.synthetic-cpg.example/shop",
+            "https://www.synthetic-cpg.example/products/chocolate_sb_indulge",
+            "https://www.synthetic-cpg.example/products/serum_sb_hydra01"
+          ],
+          "enum_observed": [
+            "https://www.synthetic-cpg.example/products/chocolate_sb_indulge",
+            "https://www.synthetic-cpg.example/products/coffee_sb_essentials",
+            "https://www.synthetic-cpg.example/products/coffee_sb_indulge",
+            "https://www.synthetic-cpg.example/products/cookies_sb_indulge",
+            "https://www.synthetic-cpg.example/products/serum_sb_agecare",
+            "https://www.synthetic-cpg.example/products/serum_sb_hydra01",
+            "https://www.synthetic-cpg.example/products/sunscreen_sb_daily",
+            "https://www.synthetic-cpg.example/shop"
+          ]
+        },
+        "pageTitle": {
+          "type": "string",
+          "examples": [
+            "Chocolate SB Indulge | Synthetic CPG",
+            "Sunscreen SB Protection | Synthetic CPG",
+            "Serum SB Hydra01 | Synthetic CPG"
+          ],
+          "enum_observed": [
+            "Chocolate SB Classic | Synthetic CPG",
+            "Chocolate SB Indulge | Synthetic CPG",
+            "Coffee SB Essentials | Synthetic CPG",
+            "Coffee SB Indulge | Synthetic CPG",
+            "Cookies SB Indulge | Synthetic CPG",
+            "Cookies SB Wellness | Synthetic CPG",
+            "Serum SB AgeCare | Synthetic CPG",
+            "Serum SB Hydra01 | Synthetic CPG",
+            "Sunscreen SB Daily | Synthetic CPG",
+            "Sunscreen SB Protection | Synthetic CPG"
+          ]
+        },
+        "pageReferrer": {
+          "type": "string",
+          "examples": [
+            "https://social.example/",
+            ""
+          ],
+          "enum_observed": [
+            "",
+            "https://social.example/"
+          ]
+        },
+        "pagePath": {
+          "type": "string",
+          "examples": [
+            "/shop",
+            "/products/chocolate_sb_indulge",
+            "/products/serum_sb_hydra01"
+          ],
+          "enum_observed": [
+            "/products/chocolate_sb_indulge",
+            "/products/coffee_sb_essentials",
+            "/products/coffee_sb_indulge",
+            "/products/cookies_sb_indulge",
+            "/products/serum_sb_agecare",
+            "/products/serum_sb_hydra01",
+            "/products/sunscreen_sb_daily",
+            "/shop"
+          ]
+        },
+        "pageHostname": {
+          "type": "string",
+          "examples": [
+            "www.synthetic-cpg.example"
+          ],
+          "enum_observed": [
+            "www.synthetic-cpg.example"
+          ]
+        },
+        "pageLanguage": {
+          "type": "string",
+          "examples": [
+            "en-US"
+          ],
+          "enum_observed": [
+            "en-US"
+          ]
+        },
+        "pageLoadTime": {
+          "type": "number",
+          "examples": [
+            2.22,
+            0.79,
+            2.71
+          ],
+          "minimum_observed": 0.46,
+          "maximum_observed": 2.99
+        },
+        "pageContentType": {
+          "type": "string",
+          "examples": [
+            "content",
+            "product"
+          ],
+          "enum_observed": [
+            "content",
+            "product"
+          ]
+        },
+        "pageName": {
+          "type": "string",
+          "examples": [
+            "Chocolate SB Indulge",
+            "Sunscreen SB Protection",
+            "Serum SB Hydra01"
+          ],
+          "enum_observed": [
+            "Chocolate SB Classic",
+            "Chocolate SB Indulge",
+            "Coffee SB Essentials",
+            "Coffee SB Indulge",
+            "Cookies SB Indulge",
+            "Cookies SB Wellness",
+            "Serum SB AgeCare",
+            "Serum SB Hydra01",
+            "Sunscreen SB Daily",
+            "Sunscreen SB Protection"
+          ]
+        },
+        "environment": {
+          "type": "string",
+          "examples": [
+            "production"
+          ],
+          "enum_observed": [
+            "production"
+          ]
+        }
+      },
+      "required": [
+        "pageUrl",
+        "pageTitle",
+        "pageReferrer",
+        "pagePath",
+        "pageHostname",
+        "pageLanguage",
+        "pageLoadTime",
+        "pageContentType",
+        "pageName",
+        "environment"
+      ]
+    },
+    "device": {
+      "type": "object",
+      "properties": {
+        "browser": {
+          "type": "string",
+          "examples": [
+            "Chrome"
+          ],
+          "enum_observed": [
+            "Chrome"
+          ]
+        },
+        "browserversion": {
+          "type": "string",
+          "examples": [
+            "130.0"
+          ],
+          "enum_observed": [
+            "130.0"
+          ]
+        },
+        "deviceType": {
+          "type": "string",
+          "examples": [
+            "mobile",
+            "desktop",
+            "tablet"
+          ],
+          "enum_observed": [
+            "desktop",
+            "mobile",
+            "tablet"
+          ]
+        },
+        "os": {
+          "type": "string",
+          "examples": [
+            "Android",
+            "Windows"
+          ],
+          "enum_observed": [
+            "Android",
+            "Windows"
+          ]
+        },
+        "osVersion": {
+          "type": "string",
+          "examples": [
+            "15",
+            "11"
+          ],
+          "enum_observed": [
+            "11",
+            "15"
+          ]
+        },
+        "screenHeight": {
+          "type": "number",
+          "examples": [
+            915.0,
+            1080.0,
+            1180.0
+          ],
+          "minimum_observed": 915.0,
+          "maximum_observed": 1180.0
+        },
+        "screenWidth": {
+          "type": "number",
+          "examples": [
+            412.0,
+            1920.0,
+            820.0
+          ],
+          "minimum_observed": 412.0,
+          "maximum_observed": 1920.0
+        }
+      },
+      "required": [
+        "browser",
+        "browserversion",
+        "deviceType",
+        "os",
+        "osVersion",
+        "screenHeight",
+        "screenWidth"
+      ]
+    },
+    "geo": {
+      "type": "object",
+      "properties": {
+        "country": {
+          "type": "string",
+          "examples": [
+            "United States"
+          ],
+          "enum_observed": [
+            "United States"
+          ]
+        },
+        "region": {
+          "type": "string",
+          "examples": [
+            "CA",
+            "CO",
+            "TX"
+          ],
+          "enum_observed": [
+            "CA",
+            "CO",
+            "FL",
+            "GA",
+            "IL",
+            "NY",
+            "TX",
+            "WA"
+          ]
+        },
+        "city": {
+          "type": "string",
+          "examples": [
+            "San Francisco",
+            "Denver",
+            "Dallas"
+          ],
+          "enum_observed": [
+            "Atlanta",
+            "Austin",
+            "Chicago",
+            "Dallas",
+            "Denver",
+            "Miami",
+            "New York",
+            "San Francisco",
+            "Seattle"
+          ]
+        }
+      },
+      "required": [
+        "country",
+        "region",
+        "city"
+      ]
+    },
+    "userProperties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "examples": [
+              "userid",
+              "engagement_level",
+              "age_group"
+            ],
+            "enum_observed": [
+              "age_group",
+              "customer_type",
+              "engagement_level",
+              "marketing_opt_in",
+              "preferred_device_type",
+              "preferred_language",
+              "userid"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "examples": [
+              "00580000001A026",
+              "low",
+              "45-54"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "value"
+        ]
+      }
+    },
+    "eventProperties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "examples": [
+              "page_type",
+              "page_section",
+              "social_post_id"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "examples": [
+              "product_listing",
+              "featured_products",
+              "TWITTER_SYN_CPG_000341"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "value"
+        ]
+      }
+    },
+    "consents": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "examples": [
+            "granted"
+          ],
+          "enum_observed": [
+            "granted"
+          ]
+        },
+        "vendors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "examples": [
+                  "Analytics Platform"
+                ],
+                "enum_observed": [
+                  "Analytics Platform"
+                ]
+              },
+              "isConsented": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string",
+                "examples": [
+                  "vendor-analytics"
+                ],
+                "enum_observed": [
+                  "vendor-analytics"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "isConsented",
+              "id"
+            ]
+          }
+        },
+        "purposes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "examples": [
+                  "analytics"
+                ],
+                "enum_observed": [
+                  "analytics"
+                ]
+              },
+              "isConsented": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string",
+                "examples": [
+                  "purpose-analytics"
+                ],
+                "enum_observed": [
+                  "purpose-analytics"
+                ]
+              }
+            },
+            "required": [
+              "name",
+              "isConsented",
+              "id"
+            ]
+          }
+        }
+      },
+      "required": [
+        "status",
+        "vendors",
+        "purposes"
+      ]
+    },
+    "pageProperties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "examples": [
+              "brand",
+              "market",
+              "category"
+            ],
+            "enum_observed": [
+              "brand",
+              "category",
+              "market",
+              "sub_brand"
+            ]
+          },
+          "value": {
+            "type": "string",
+            "examples": [
+              "Brand_Chocolate",
+              "US",
+              "Chocolate"
+            ]
+          }
+        },
+        "required": [
+          "key",
+          "value"
+        ]
+      }
+    }
+  },
+  "required": [
+    "event_ts",
+    "userId",
+    "customerId",
+    "gaClientId",
+    "visitId",
+    "eventId",
+    "rdUserId",
+    "eventName",
+    "eventCategory",
+    "eventHitCount",
+    "ingestion_ts",
+    "session",
+    "page",
+    "device",
+    "geo",
+    "userProperties",
+    "eventProperties",
+    "consents",
+    "pageProperties"
+  ]
+}
