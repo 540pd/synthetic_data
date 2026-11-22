@@ -25,12 +25,14 @@ Seeded: same inputs -> byte-identical output.
 
 Usage: python scripts/build_sample_clickstream.py
 """
-import csv, json, random
+import csv, json, random, sys
 from collections import defaultdict
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import cpg_demo_baskets as baskets  # noqa: E402
 RNG = random.Random(20261118)
 SF = ROOT / "data/sample/consumer/user_management/salesforce/user_directory"
 OUT = ROOT / "data/sample/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events_20261118_1.ndjson"
@@ -154,32 +156,38 @@ for v in visitors:
 
 
 # ---------------------------------------------------------------- visit plans
+BUY = {"shop_buy", "treats_buy", "restrict_buy", "beauty_buy", "hs01_buy", "values_buy"}
+
+
 def plan(v):
-    """List of (start datetime, visit kind) for one visitor."""
+    """List of (start datetime, visit kind, in signal window) for one visitor."""
     role, persona, var = v["role"], v["persona"], v["variant"]
     base = lambda n, k: [(rdt(BASE_START, WINDOW_START - timedelta(days=1)), k) for _ in range(n)]
     win = lambda n, k: [(rdt(WINDOW_START, END), k) for _ in range(n)]
-    if role == "positive":
-        return base(RNG.randint(1, 2), "shop_buy") + win(RNG.randint(4, 6), "hs01_explore")
-    if role == "ambiguous":
-        return base(RNG.randint(0, 1), "shop_buy") + win(RNG.randint(3, 5), "values_explore")
-    if role == "negative_control":
-        k = {"restriction_only": "restrict_buy", "treats_only": "treats_buy", "balance_treats_old": "shop_buy"}[var]
-        return base(RNG.randint(1, 2), k) + win(RNG.randint(1, 3), k)
-    if persona == "unknown_or_anonymous_visitor":
-        return [(rdt(BASE_START, END), RNG.choice(["social_browse", "shop_browse", "content_browse"])) for _ in range(RNG.randint(1, 3))]
-    if persona == "lapsed_customer":
-        return base(RNG.randint(0, 1), "shop_browse")
-    if persona == "at_risk_customer":
-        return base(RNG.randint(2, 3), "shop_buy") + [(rdt(WINDOW_START, date(2026, 4, 30)), "shop_browse")]
-    if persona == "socially_influenced_prospect":
-        return [(rdt(BASE_START, END), "social_browse") for _ in range(RNG.randint(1, 3))]
-    k = "beauty_buy" if v["beauty"] and RNG.random() < 0.5 else (
-        "restrict_buy" if persona == "health_and_wellness_seeker" else "treats_buy" if persona == "indulgence_seeker" else "shop_buy")
-    return [(rdt(BASE_START, END), k if RNG.random() < 0.7 else "shop_browse") for _ in range(RNG.randint(1, 4))]
+    if role == "positive":  # keeps buying (smaller packs + better-for-you) while exploring without settling
+        visits = base(RNG.randint(1, 2), "shop_buy") + win(RNG.randint(3, 4), "hs01_explore") + win(RNG.randint(1, 2), "hs01_buy")
+    elif role == "ambiguous":
+        visits = base(RNG.randint(0, 1), "shop_buy") + win(RNG.randint(2, 4), "values_explore") + win(1, "values_buy")
+    elif role == "negative_control":
+        k0, k1 = {"restriction_only": ("treats_buy", "restrict_buy"), "treats_only": ("treats_buy", "treats_buy"),
+                  "balance_treats_old": ("shop_buy", "shop_buy")}[var]
+        visits = base(RNG.randint(1, 2), k0) + win(RNG.randint(1, 3), k1)
+    elif persona == "unknown_or_anonymous_visitor":
+        visits = [(rdt(BASE_START, END), RNG.choice(["social_browse", "shop_browse", "content_browse"])) for _ in range(RNG.randint(1, 3))]
+    elif persona == "lapsed_customer":
+        visits = base(RNG.randint(0, 1), "shop_browse")
+    elif persona == "at_risk_customer":
+        visits = base(RNG.randint(2, 3), "shop_buy") + [(rdt(WINDOW_START, date(2026, 4, 30)), "shop_browse")]
+    elif persona == "socially_influenced_prospect":
+        visits = [(rdt(BASE_START, END), "social_browse") for _ in range(RNG.randint(1, 3))]
+    else:
+        k = "beauty_buy" if v["beauty"] and RNG.random() < 0.5 else (
+            "restrict_buy" if persona == "health_and_wellness_seeker" else "treats_buy" if persona == "indulgence_seeker" else "shop_buy")
+        visits = [(rdt(BASE_START, END), k if RNG.random() < 0.7 else "shop_browse") for _ in range(RNG.randint(1, 4))]
+    return [(t, k, t.date() >= WINDOW_START) for t, k in visits]
 
 
-def steps(kind, v):
+def steps(kind, v, window):
     """Ordered page / event steps for one visit: (event, path, extra)."""
     prod = lambda pool: ("view_item", pool["page_path"], {"product": pool})
     content = lambda path: [("page_view", path, {}), ("scroll", path, {"scroll": RNG.choice([50, 75, 90])})]
@@ -189,29 +197,30 @@ def steps(kind, v):
             s += content(RNG.choice(pool))
         if RNG.random() < 0.7:
             s.append(("search", "/search", {"term": RNG.choice(SEARCH["hs01"])}))
-        s.append(prod(RNG.choice(INDULGENT + WELLNESS)))
-        if RNG.random() < 0.25:
-            s.append(("add_to_cart", s[-1][1], s[-1][2]))
+        sku = RNG.choice(baskets.INDULGENT_SMALL + baskets.WELLNESS)
+        s.append(prod(P[sku["sub_brand"]]))
+        if RNG.random() < 0.25:  # abandoned cart
+            s.append(("add_to_cart", s[-1][1], {"product": P[sku["sub_brand"]], "sku": sku, "qty": 1, "discount": 0.0}))
         return s
     if kind == "values_explore":
         s = content(RNG.choice(SOURCING)) + content(RNG.choice(BALANCE + NUTRITION))
         if RNG.random() < 0.6:
             s.append(("search", "/search", {"term": RNG.choice(SEARCH["sourcing"])}))
         return s + [prod(RNG.choice(FOOD))]
-    if kind == "restrict_buy":
-        p = RNG.choice(WELLNESS)
-        return content(RNG.choice(RESTRICT)) + [("search", "/search", {"term": RNG.choice(SEARCH["restrict"])}), prod(p),
-                                                ("add_to_cart", p["page_path"], {"product": p}), ("purchase", "/checkout", {"product": p})]
-    if kind == "treats_buy":
-        p = RNG.choice(INDULGENT)
-        lead = content(RNG.choice(GIFTING)) if RNG.random() < 0.6 else [("search", "/search", {"term": RNG.choice(SEARCH["treats"])})]
-        return lead + [prod(p), ("add_to_cart", p["page_path"], {"product": p}), ("purchase", "/checkout", {"product": p})]
-    if kind == "beauty_buy":
-        p = RNG.choice(BEAUTY_P)
-        return content(RNG.choice(BEAUTY)) + [prod(p), ("add_to_cart", p["page_path"], {"product": p}), ("purchase", "/checkout", {"product": p})]
-    if kind == "shop_buy":
-        p = RNG.choice(FOOD)
-        return [("page_view", "/shop", {}), prod(p), ("add_to_cart", p["page_path"], {"product": p}), ("purchase", "/checkout", {"product": p})]
+    if kind in BUY:
+        lead = {"hs01_buy": lambda: content(RNG.choice(INDULGE + BALANCE)),
+                "values_buy": lambda: content(RNG.choice(SOURCING)),
+                "restrict_buy": lambda: content(RNG.choice(RESTRICT)) + [("search", "/search", {"term": RNG.choice(SEARCH["restrict"])})],
+                "treats_buy": lambda: (content(RNG.choice(GIFTING)) if RNG.random() < 0.6
+                                       else [("search", "/search", {"term": RNG.choice(SEARCH["treats"])})]),
+                "beauty_buy": lambda: content(RNG.choice(BEAUTY)),
+                "shop_buy": lambda: [("page_view", "/shop", {})]}[kind]()
+        items = baskets.basket(RNG, v["role"], v["variant"], v["persona"], window, beauty=(kind == "beauty_buy"))
+        cart = []
+        for sku, qty, disc in items:
+            p = P[sku["sub_brand"]]
+            cart += [prod(p), ("add_to_cart", p["page_path"], {"product": p, "sku": sku, "qty": qty, "discount": disc})]
+        return lead + cart + [("purchase", "/checkout", {"basket": items})]
     if kind == "content_browse":
         return content(RNG.choice(INDULGE + GIFTING + BEAUTY)) + [("page_view", "/shop", {})]
     if kind == "social_browse":
@@ -255,9 +264,9 @@ visit_no, event_no = 0, 0
 for v in visitors:
     visits = plan(v)
     if v["anon_first"] and len(visits) < 2:  # needs a later logged-in visit to be stitchable
-        visits += [(rdt(BASE_START, END), "shop_browse") for _ in range(2 - len(visits))]
+        visits += [(t, "shop_browse", t.date() >= WINDOW_START) for t in (rdt(BASE_START, END) for _ in range(2 - len(visits)))]
     visits = sorted(visits, key=lambda x: x[0])
-    for vi, (start, kind) in enumerate(visits):
+    for vi, (start, kind, window) in enumerate(visits):
         dev = RNG.choice(v["devices"])
         if v["anon_first"] and vi < 2:  # same browser anonymous first, then logged in: stitchable by gaClientId
             dev = v["devices"][0]
@@ -275,7 +284,7 @@ for v in visitors:
             source, campaign = CAMPAIGNS[medium]
             content = f"EMAIL_{campaign.upper()}" if medium == "email" else None
             referrer = {"organic": "https://www.google.com/", "cpc": "https://www.google.com/"}.get(medium)
-        plan_steps = steps(kind, v)
+        plan_steps = steps(kind, v, window)
         session = {"startTime": start.strftime("%Y-%m-%d %H:%M:%S+00:00"), "sessionNumber": dev["n"], "source": source,
                    "medium": medium, "campaign": campaign, "content": content, "firstPage": plan_steps[0][1],
                    "firstTimeUser": dev["n"] == 1}
@@ -297,10 +306,19 @@ for v in visitors:
                 eprops += [("product_id", prod["sub_brand"]), ("product_name", prod["product_name"]), ("category", prod["category"]),
                            ("product_family", prod["brand"]), ("order_product_key", prod["product_key"]),
                            ("price", prod["price_usd"]), ("currency", "CAD" if v["market"] == "CA" else "USD")]
-            if ev in ("add_to_cart", "purchase"):
-                eprops += [("quantity", RNG.choice([1, 1, 2]))]
+            if ev == "add_to_cart":
+                sku = extra["sku"]
+                eprops = [x for x in eprops if x[0] != "price"] + [
+                    ("sku", sku["sku"]), ("item_variant", sku["pack_size"]), ("price", sku["list_price_usd"]), ("quantity", extra["qty"])]
+                if extra["discount"]:
+                    eprops += [("coupon", baskets.PROMO_CODE), ("discount", f"{extra['discount']:.2f}")]
             if ev == "purchase":
-                eprops += [("transaction_id", f"WEBORD-{event_no:06d}"), ("value", prod["price_usd"])]
+                items = extra["basket"]
+                total = sum(float(sk["list_price_usd"]) * q - d for sk, q, d in items)
+                eprops += [("transaction_id", f"WEBORD-{event_no:06d}"), ("value", f"{total:.2f}"),
+                           ("currency", "CAD" if v["market"] == "CA" else "USD")]
+                if baskets.promo_code(items):
+                    eprops += [("coupon", baskets.PROMO_CODE)]
             if si == 0 and post:
                 eprops += [("social_post_id", post["id"]), ("social_message_id", post["msg"]), ("social_platform", post["platform"])]
             eprops += [("engagement_time_msec", dwell)]

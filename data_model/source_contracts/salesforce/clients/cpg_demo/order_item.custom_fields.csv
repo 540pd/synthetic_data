@@ -1,0 +1,2 @@
+api_name,sf_type,required,pii,group,references,picklist_values,description
+Discount_Amount__c,double,false,none,amount,,,Discount applied to this line (promotions)

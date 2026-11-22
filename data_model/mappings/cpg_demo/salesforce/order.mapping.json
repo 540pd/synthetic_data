@@ -1,0 +1,244 @@
+{
+  "client_id": "cpg_demo",
+  "source_system": "salesforce",
+  "source_object": "Order",
+  "dataset": "salesforce_order",
+  "source_contract": "data_model/data_schema/raw/commercial/commerce/salesforce/order_management/salesforce_order.schema.json",
+  "canonical_domain": "commerce",
+  "canonical_model_version": {
+    "commerce": "0.1.0",
+    "customer": "0.6.0"
+  },
+  "mapping_version": "0.1.0",
+  "record_id": "Id",
+  "value_maps": "data_model/mappings/cpg_demo/value_maps.json",
+  "defaults": {},
+  "notes": [
+    "BillToContactId may arrive as an 18-char Id; the first 15 characters are the Contact Id.",
+    "Guest orders have no buyer_ref; their web transaction id links them to the browser that bought."
+  ],
+  "targets": [
+    {
+      "entity": "sales_order",
+      "emit": [
+        {
+          "columns": {
+            "order_id": {
+              "template": "salesforce:Order:{Id}"
+            },
+            "order_number": {
+              "from": "OrderNumber",
+              "transform": [
+                "trim"
+              ]
+            },
+            "buyer_ref": {
+              "from": "BillToContactId",
+              "transform": [
+                "trim",
+                {
+                  "left": 15
+                },
+                {
+                  "prefix": "salesforce.contact_id:"
+                }
+              ]
+            },
+            "ordered_at": {
+              "coalesce": [
+                {
+                  "from": "OrderedDate",
+                  "transform": [
+                    "to_datetime_utc"
+                  ]
+                },
+                {
+                  "from": "EffectiveDate",
+                  "transform": [
+                    "to_datetime_utc"
+                  ]
+                }
+              ]
+            },
+            "sales_channel": {
+              "from": "Sales_Channel__c",
+              "transform": [
+                "trim",
+                {
+                  "map": "order_channel"
+                }
+              ]
+            },
+            "order_status": {
+              "from": "Status",
+              "transform": [
+                "trim",
+                {
+                  "map": "order_status"
+                }
+              ]
+            },
+            "order_status_raw": {
+              "from": "Status"
+            },
+            "channel_order_ref": {
+              "from": "OrderReferenceNumber",
+              "transform": [
+                "trim"
+              ]
+            },
+            "total_amount": {
+              "from": "TotalAmount",
+              "transform": [
+                "to_number"
+              ]
+            },
+            "currency": {
+              "from": "CurrencyIsoCode",
+              "transform": [
+                "trim",
+                "upper"
+              ]
+            },
+            "promotion_code": {
+              "from": "Promotion_Code__c",
+              "transform": [
+                "trim"
+              ]
+            },
+            "ship_to_country_code": {
+              "coalesce": [
+                {
+                  "from": "ShippingCountryCode",
+                  "transform": [
+                    "trim",
+                    "upper"
+                  ]
+                },
+                {
+                  "from": "ShippingCountry",
+                  "transform": [
+                    "trim",
+                    {
+                      "map": "country_name_to_iso2"
+                    }
+                  ]
+                }
+              ]
+            },
+            "ship_to_region": {
+              "from": "ShippingState",
+              "transform": [
+                "trim",
+                "upper"
+              ]
+            },
+            "ship_to_postal_code": {
+              "from": "ShippingPostalCode",
+              "transform": [
+                "trim"
+              ]
+            },
+            "is_deleted": {
+              "from": "IsDeleted",
+              "transform": [
+                "to_bool"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entity": "identity_link",
+      "canonical_domain": "customer",
+      "emit": [
+        {
+          "label": "buyer contact id (18-char ids normalised)",
+          "when": {
+            "not_null": "BillToContactId"
+          },
+          "distinct_on": {
+            "key": "BillToContactId",
+            "transform": [
+              "trim",
+              {
+                "left": 15
+              }
+            ]
+          },
+          "columns": {
+            "id_namespace": {
+              "const": "salesforce.contact_id"
+            },
+            "id_value": {
+              "from": "BillToContactId",
+              "transform": [
+                "trim",
+                {
+                  "left": 15
+                }
+              ]
+            },
+            "id_value_raw": {
+              "from": "BillToContactId"
+            },
+            "id_type": {
+              "const": "person_key"
+            },
+            "first_seen_at": {
+              "from": "OrderedDate",
+              "transform": [
+                "to_datetime_utc"
+              ]
+            }
+          }
+        },
+        {
+          "label": "web transaction id (links guest web orders through the browser)",
+          "when": {
+            "equals": {
+              "field": "Sales_Channel__c",
+              "value": "web"
+            }
+          },
+          "columns": {
+            "id_namespace": {
+              "const": "web.transaction_id"
+            },
+            "id_value": {
+              "from": "OrderReferenceNumber",
+              "transform": [
+                "trim"
+              ]
+            },
+            "id_value_raw": {
+              "from": "OrderReferenceNumber"
+            },
+            "id_type": {
+              "const": "transaction_ref"
+            },
+            "linked_via": {
+              "from": "BillToContactId",
+              "transform": [
+                "trim",
+                {
+                  "left": 15
+                },
+                {
+                  "prefix": "salesforce.contact_id:"
+                }
+              ]
+            },
+            "first_seen_at": {
+              "from": "OrderedDate",
+              "transform": [
+                "to_datetime_utc"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

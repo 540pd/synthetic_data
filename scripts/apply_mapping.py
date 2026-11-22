@@ -103,6 +103,10 @@ def transform(v, t, ctx):
         return None
     if name == "is_not_null":
         return True
+    if name == "left":
+        return s[: t["left"]]
+    if name == "prefix":
+        return t["prefix"] + s
     raise ValueError(name)
 
 
@@ -151,15 +155,20 @@ def holds(cond, rec):
     raise ValueError(cond)
 
 
-def chosen(emit, recs):
-    """Indices of records an emit with distinct_on may use: one per distinct key (first, or first with prefer_not_null)."""
+def chosen(emit, recs, ctx):
+    """Indices of records an emit with distinct_on may use: one per distinct key (first, or first with prefer_not_null).
+    The key can be normalised first: {"key": F, "transform": [...]} (e.g. 18-char ids cut to 15)."""
     d = emit.get("distinct_on")
     if not d:
         return None
-    key, prefer = (d, None) if isinstance(d, str) else (d["key"], d.get("prefer_not_null"))
+    d = {"key": d} if isinstance(d, str) else d
+    key, prefer, tr = d["key"], d.get("prefer_not_null"), d.get("transform", [])
     pick = {}
     for i, r in enumerate(recs):
-        k = scalar_text(get(r, key))
+        k = get(r, key)
+        for t in tr:
+            k = transform(k, t, ctx)
+        k = scalar_text(k)
         if k not in pick or (prefer and get(recs[pick[k]], prefer) is None and get(r, prefer) is not None):
             pick[k] = i
     return set(pick.values())
@@ -169,7 +178,7 @@ def load_records(m):
     contract = json.loads((ROOT / m["source_contract"]).read_text(encoding="utf-8"))
     raw_dir = ROOT / "data" / "sample" / Path(m["source_contract"]).parent.relative_to("data_model/data_schema/raw")
     stem = contract["x-file-pattern"].split("<")[0]
-    path = sorted(raw_dir.glob(stem + "*"))[-1]
+    path = sorted(raw_dir.glob(stem + "[0-9]*"))[-1]
     if path.suffix == ".csv":
         with path.open(encoding="utf-8-sig", newline="") as f:
             rows = list(csv.reader(f))
@@ -233,7 +242,7 @@ def main():
                 schemas[ent] = json.loads((ROOT / "data_model/data_schema/canonical" / dom / f"{ent}.schema.json").read_text())
             cols = schemas[ent]["x-column-order"]
             for emit in target["emit"]:
-                allowed = chosen(emit, recs)
+                allowed = chosen(emit, recs, ctx)
                 lin = emit.get("lineage", {})
                 for i, rec in enumerate(recs):
                     if allowed is not None and i not in allowed:

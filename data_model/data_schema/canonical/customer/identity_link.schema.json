@@ -5,7 +5,7 @@
   "x-schema-kind": "canonical",
   "x-layer": "harmonized",
   "x-domain": "customer",
-  "x-model-version": "0.5.0",
+  "x-model-version": "0.6.0",
   "x-composed-from": [
     "data_model/canonical_model/customer/entities.json",
     "data_model/canonical_model/customer/fields.csv"
@@ -28,7 +28,9 @@
     "web userid",
     "web GA client id (anonymous anchor)",
     "web device / visitor ids",
-    "sprinklr author id (recorded, never resolved)"
+    "sprinklr author id (recorded, never resolved)",
+    "salesforce Order BillToContactId (18-char ids normalised to 15)",
+    "web transaction id seen by both web purchases and orders (links guest orders)"
   ],
   "x-resolution-columns": [
     "customer_id",
@@ -103,7 +105,8 @@
         "web.visitor_id",
         "social.author_id",
         "email",
-        "phone"
+        "phone",
+        "web.transaction_id"
       ],
       "description": "Which kind of identifier (system.identifier)",
       "x-canonical-type": "string",

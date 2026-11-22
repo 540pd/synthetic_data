@@ -7,7 +7,7 @@
   "x-client-id": "cpg_demo",
   "x-source-system": "web_analytics",
   "x-source-object": "event",
-  "x-contract-version": "1.0.0",
+  "x-contract-version": "1.1.0",
   "x-composed-from": [
     "data_model/source_contracts/web_analytics/standard/event.fields.csv",
     "data_model/source_contracts/web_analytics/clients/cpg_demo/event.custom_fields.csv",
@@ -97,6 +97,10 @@
     "eventProperties{price}",
     "eventProperties{currency}",
     "eventProperties{quantity}",
+    "eventProperties{sku}",
+    "eventProperties{item_variant}",
+    "eventProperties{coupon}",
+    "eventProperties{discount}",
     "eventProperties{transaction_id}",
     "eventProperties{value}",
     "eventProperties{social_post_id}",
@@ -814,7 +818,7 @@
         "string",
         "null"
       ],
-      "description": "Product (sub-brand) id",
+      "description": "Product (sub-brand) id; the pack-level SKU is in sku",
       "x-sf-api-name": "eventProperties{product_id}",
       "x-sf-type": "string",
       "x-origin": "custom",
@@ -912,6 +916,61 @@
       "description": "Quantity",
       "x-sf-api-name": "eventProperties{quantity}",
       "x-sf-type": "int",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{sku}": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "SKU chosen when adding to cart (pack-level product code)",
+      "x-sf-api-name": "eventProperties{sku}",
+      "x-sf-type": "string",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{item_variant}": {
+      "enum": [
+        "single",
+        "mini",
+        "sharing",
+        "family"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Pack size of the SKU (GA4 item_variant)",
+      "x-sf-api-name": "eventProperties{item_variant}",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{coupon}": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Promotion code applied",
+      "x-sf-api-name": "eventProperties{coupon}",
+      "x-sf-type": "string",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{discount}": {
+      "pattern": "^-?\\d+(\\.\\d+)?$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Discount amount on the line",
+      "x-sf-api-name": "eventProperties{discount}",
+      "x-sf-type": "double",
       "x-origin": "custom",
       "x-pii": "none",
       "x-group": "custom_dimension"
@@ -1835,6 +1894,10 @@
               "price",
               "currency",
               "quantity",
+              "sku",
+              "item_variant",
+              "coupon",
+              "discount",
               "transaction_id",
               "value",
               "social_post_id",
@@ -1955,7 +2018,7 @@
             "string",
             "null"
           ],
-          "description": "Product (sub-brand) id",
+          "description": "Product (sub-brand) id; the pack-level SKU is in sku",
           "x-sf-api-name": "eventProperties{product_id}",
           "x-sf-type": "string",
           "x-origin": "custom",
@@ -2053,6 +2116,61 @@
           "description": "Quantity",
           "x-sf-api-name": "eventProperties{quantity}",
           "x-sf-type": "int",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "sku": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "SKU chosen when adding to cart (pack-level product code)",
+          "x-sf-api-name": "eventProperties{sku}",
+          "x-sf-type": "string",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "item_variant": {
+          "enum": [
+            "single",
+            "mini",
+            "sharing",
+            "family"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Pack size of the SKU (GA4 item_variant)",
+          "x-sf-api-name": "eventProperties{item_variant}",
+          "x-sf-type": "picklist",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "coupon": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Promotion code applied",
+          "x-sf-api-name": "eventProperties{coupon}",
+          "x-sf-type": "string",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "discount": {
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Discount amount on the line",
+          "x-sf-api-name": "eventProperties{discount}",
+          "x-sf-type": "double",
           "x-origin": "custom",
           "x-pii": "none",
           "x-group": "custom_dimension"

@@ -5,7 +5,7 @@
   "x-schema-kind": "canonical",
   "x-layer": "harmonized",
   "x-domain": "engagement",
-  "x-model-version": "0.1.0",
+  "x-model-version": "0.2.0",
   "x-composed-from": [
     "data_model/canonical_model/engagement/entities.json",
     "data_model/canonical_model/engagement/fields.csv"
@@ -55,6 +55,9 @@
     "search_term",
     "search_results_count",
     "product_key",
+    "product_sku",
+    "coupon_code",
+    "discount_amount",
     "product_category",
     "quantity",
     "unit_price",
@@ -312,6 +315,33 @@
       ],
       "description": "Product key (brand-sub_brand) as used by order management",
       "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "product_sku": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Pack-level SKU chosen (cart / purchase lines) = product.sku in commerce",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "coupon_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Promotion code applied",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "discount_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Discount on the line",
+      "x-canonical-type": "number",
       "x-pii": "none"
     },
     "product_category": {

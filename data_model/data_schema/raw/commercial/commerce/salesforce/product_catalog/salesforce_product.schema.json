@@ -1,0 +1,433 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "salesforce_product",
+  "description": "Raw source contract: salesforce Product2 as delivered for client cpg_demo.",
+  "x-schema-kind": "source_contract",
+  "x-layer": "raw",
+  "x-client-id": "cpg_demo",
+  "x-source-system": "salesforce",
+  "x-source-object": "Product2",
+  "x-contract-version": "1.0.0",
+  "x-composed-from": [
+    "data_model/source_contracts/salesforce/standard/product2.fields.csv",
+    "data_model/source_contracts/salesforce/clients/cpg_demo/product2.custom_fields.csv",
+    "data_model/source_contracts/salesforce/clients/cpg_demo/product2.extract.json"
+  ],
+  "x-file-pattern": "salesforce_product_<yyyymmdd>_<n>.csv",
+  "x-delivery": {
+    "format": "csv",
+    "encoding": "UTF-8",
+    "delimiter": ",",
+    "header": true,
+    "null": "empty string",
+    "boolean": "true/false",
+    "date": "YYYY-MM-DD",
+    "datetime": "YYYY-MM-DDThh:mm:ssZ",
+    "number": "plain decimal, '.' separator",
+    "multipicklist_separator": ";",
+    "cadence": "daily full extract"
+  },
+  "x-primary-key": [
+    "Id"
+  ],
+  "x-column-order": [
+    "Id",
+    "Name",
+    "ProductCode",
+    "StockKeepingUnit",
+    "Family",
+    "IsActive",
+    "QuantityUnitOfMeasure",
+    "DisplayUrl",
+    "IsDeleted",
+    "CreatedDate",
+    "CreatedById",
+    "LastModifiedDate",
+    "LastModifiedById",
+    "SystemModstamp",
+    "Product_Key__c",
+    "Brand__c",
+    "Sub_Brand__c",
+    "Category__c",
+    "Product_Line__c",
+    "Indulgence_Tier__c",
+    "Pack_Size__c",
+    "Pack_Count__c",
+    "Net_Quantity__c",
+    "Net_Unit__c",
+    "List_Price__c",
+    "Nutrition_Claims__c",
+    "Sourcing_Claims__c"
+  ],
+  "x-standard-fields-not-delivered": [
+    "Description",
+    "ExternalId"
+  ],
+  "x-known-delivery-issues": [
+    "Coffee products of the earlier extract are out of scope for this client (cookies, chocolate, beauty only)."
+  ],
+  "type": "object",
+  "required": [
+    "Id",
+    "Name",
+    "IsActive",
+    "IsDeleted",
+    "CreatedDate",
+    "CreatedById",
+    "LastModifiedDate",
+    "LastModifiedById",
+    "SystemModstamp",
+    "Product_Key__c",
+    "Brand__c",
+    "Sub_Brand__c",
+    "Category__c",
+    "Indulgence_Tier__c",
+    "Pack_Size__c"
+  ],
+  "properties": {
+    "Id": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
+      "type": "string",
+      "description": "Record Id (key prefix 01t)",
+      "x-sf-api-name": "Id",
+      "x-sf-type": "id",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key"
+    },
+    "Name": {
+      "type": "string",
+      "description": "Product name",
+      "x-sf-api-name": "Name",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "ProductCode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product code",
+      "x-sf-api-name": "ProductCode",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "StockKeepingUnit": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "SKU (unique)",
+      "x-sf-api-name": "StockKeepingUnit",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "Family": {
+      "enum": [
+        "Cookies",
+        "Chocolate",
+        "Beauty"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product family (org-defined values)",
+      "x-sf-api-name": "Family",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "IsActive": {
+      "enum": [
+        "true",
+        "false"
+      ],
+      "type": "string",
+      "description": "Can be sold",
+      "x-sf-api-name": "IsActive",
+      "x-sf-type": "boolean",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "QuantityUnitOfMeasure": {
+      "enum": [
+        "Pack",
+        "Each"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Unit of measure",
+      "x-sf-api-name": "QuantityUnitOfMeasure",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "DisplayUrl": {
+      "format": "uri",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product page URL",
+      "x-sf-api-name": "DisplayUrl",
+      "x-sf-type": "url",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "IsDeleted": {
+      "enum": [
+        "true",
+        "false"
+      ],
+      "type": "string",
+      "description": "In the recycle bin",
+      "x-sf-api-name": "IsDeleted",
+      "x-sf-type": "boolean",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit"
+    },
+    "CreatedDate": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "type": "string",
+      "description": "Created timestamp",
+      "x-sf-api-name": "CreatedDate",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit"
+    },
+    "CreatedById": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
+      "type": "string",
+      "description": "Created by user",
+      "x-sf-api-name": "CreatedById",
+      "x-sf-type": "reference",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit",
+      "x-references": "User"
+    },
+    "LastModifiedDate": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "type": "string",
+      "description": "Last modified timestamp",
+      "x-sf-api-name": "LastModifiedDate",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit"
+    },
+    "LastModifiedById": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
+      "type": "string",
+      "description": "Last modified by user",
+      "x-sf-api-name": "LastModifiedById",
+      "x-sf-type": "reference",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit",
+      "x-references": "User"
+    },
+    "SystemModstamp": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "type": "string",
+      "description": "System modification timestamp",
+      "x-sf-api-name": "SystemModstamp",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit"
+    },
+    "Product_Key__c": {
+      "type": "string",
+      "description": "Product group key brand-sub_brand (shared with web analytics and legacy order descriptions)",
+      "x-sf-api-name": "Product_Key__c",
+      "x-sf-type": "string",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "Brand__c": {
+      "type": "string",
+      "description": "Brand",
+      "x-sf-api-name": "Brand__c",
+      "x-sf-type": "string",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "Sub_Brand__c": {
+      "type": "string",
+      "description": "Sub-brand",
+      "x-sf-api-name": "Sub_Brand__c",
+      "x-sf-type": "string",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "Category__c": {
+      "enum": [
+        "Cookies",
+        "Chocolate",
+        "Beauty"
+      ],
+      "type": "string",
+      "description": "Category",
+      "x-sf-api-name": "Category__c",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "Product_Line__c": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product line (e.g. Serum / Sunscreen)",
+      "x-sf-api-name": "Product_Line__c",
+      "x-sf-type": "string",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "Indulgence_Tier__c": {
+      "enum": [
+        "indulgent",
+        "classic",
+        "better_for_you",
+        "not_applicable"
+      ],
+      "type": "string",
+      "description": "Indulgence positioning (taxonomy on sub-brand)",
+      "x-sf-api-name": "Indulgence_Tier__c",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "Pack_Size__c": {
+      "enum": [
+        "single",
+        "mini",
+        "sharing",
+        "family"
+      ],
+      "type": "string",
+      "description": "Pack format (portion / pack mix)",
+      "x-sf-api-name": "Pack_Size__c",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "Pack_Count__c": {
+      "pattern": "^-?\\d+(\\.\\d+)?$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Units in the pack",
+      "x-sf-api-name": "Pack_Count__c",
+      "x-sf-type": "double",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "Net_Quantity__c": {
+      "pattern": "^-?\\d+(\\.\\d+)?$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Net quantity",
+      "x-sf-api-name": "Net_Quantity__c",
+      "x-sf-type": "double",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "Net_Unit__c": {
+      "enum": [
+        "g",
+        "ml"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Unit of net quantity",
+      "x-sf-api-name": "Net_Unit__c",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "List_Price__c": {
+      "pattern": "^-?\\d+(\\.\\d+)?$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "List price in USD (also in the standard price book)",
+      "x-sf-api-name": "List_Price__c",
+      "x-sf-type": "double",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "Nutrition_Claims__c": {
+      "pattern": "^(wholegrain|source_of_fibre|reduced_sugar|low_sugar|high_protein)(;(wholegrain|source_of_fibre|reduced_sugar|low_sugar|high_protein))*$",
+      "x-picklist-values": [
+        "wholegrain",
+        "source_of_fibre",
+        "reduced_sugar",
+        "low_sugar",
+        "high_protein"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "On-pack nutrition claims (product fact; never the HS answer)",
+      "x-sf-api-name": "Nutrition_Claims__c",
+      "x-sf-type": "multipicklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "Sourcing_Claims__c": {
+      "pattern": "^(responsibly_sourced_cocoa|rainforest_alliance|recyclable_packaging)(;(responsibly_sourced_cocoa|rainforest_alliance|recyclable_packaging))*$",
+      "x-picklist-values": [
+        "responsibly_sourced_cocoa",
+        "rainforest_alliance",
+        "recyclable_packaging"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "On-pack sourcing / sustainability claims",
+      "x-sf-api-name": "Sourcing_Claims__c",
+      "x-sf-type": "multipicklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "product"
+    }
+  },
+  "additionalProperties": false
+}

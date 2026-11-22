@@ -1,0 +1,185 @@
+{
+  "client_id": "cpg_demo",
+  "source_system": "salesforce",
+  "source_object": "Product2",
+  "dataset": "salesforce_product",
+  "source_contract": "data_model/data_schema/raw/commercial/commerce/salesforce/product_catalog/salesforce_product.schema.json",
+  "canonical_domain": "commerce",
+  "canonical_model_version": {
+    "commerce": "0.1.0",
+    "customer": "0.6.0"
+  },
+  "mapping_version": "0.1.0",
+  "record_id": "Id",
+  "value_maps": "data_model/mappings/cpg_demo/value_maps.json",
+  "defaults": {},
+  "notes": [
+    "List price is taken from List_Price__c (USD); price-book entries are not extracted.",
+    "Claims are product facts only - never the Hidden Signals answer."
+  ],
+  "targets": [
+    {
+      "entity": "product",
+      "emit": [
+        {
+          "columns": {
+            "product_id": {
+              "template": "salesforce:Product2:{Id}"
+            },
+            "sku": {
+              "from": "StockKeepingUnit",
+              "transform": [
+                "trim"
+              ]
+            },
+            "product_name": {
+              "from": "Name",
+              "transform": [
+                "trim"
+              ]
+            },
+            "product_group_key": {
+              "from": "Product_Key__c",
+              "transform": [
+                "trim"
+              ]
+            },
+            "brand": {
+              "from": "Brand__c",
+              "transform": [
+                "trim"
+              ]
+            },
+            "sub_brand": {
+              "from": "Sub_Brand__c",
+              "transform": [
+                "trim"
+              ]
+            },
+            "category": {
+              "from": "Category__c",
+              "transform": [
+                "trim",
+                {
+                  "map": "product_category"
+                }
+              ]
+            },
+            "product_line": {
+              "from": "Product_Line__c",
+              "transform": [
+                "trim"
+              ]
+            },
+            "indulgence_tier": {
+              "from": "Indulgence_Tier__c",
+              "transform": [
+                "trim",
+                {
+                  "map": "indulgence_tier"
+                }
+              ]
+            },
+            "pack_size": {
+              "from": "Pack_Size__c",
+              "transform": [
+                "trim",
+                {
+                  "map": "pack_size"
+                }
+              ]
+            },
+            "pack_count": {
+              "from": "Pack_Count__c",
+              "transform": [
+                "to_int"
+              ]
+            },
+            "net_quantity": {
+              "from": "Net_Quantity__c",
+              "transform": [
+                "to_number"
+              ]
+            },
+            "net_unit": {
+              "from": "Net_Unit__c",
+              "transform": [
+                "trim"
+              ]
+            },
+            "list_price": {
+              "from": "List_Price__c",
+              "transform": [
+                "to_number"
+              ]
+            },
+            "currency": {
+              "const": "USD"
+            },
+            "is_active": {
+              "from": "IsActive",
+              "transform": [
+                "to_bool"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entity": "product_claim",
+      "emit": [
+        {
+          "label": "nutrition claims",
+          "when": {
+            "not_null": "Nutrition_Claims__c"
+          },
+          "explode": {
+            "from": "Nutrition_Claims__c",
+            "separator": ";",
+            "as": "value"
+          },
+          "columns": {
+            "product_id": {
+              "template": "salesforce:Product2:{Id}"
+            },
+            "claim_type": {
+              "const": "nutrition"
+            },
+            "claim": {
+              "var": "value",
+              "transform": [
+                "trim"
+              ]
+            }
+          }
+        },
+        {
+          "label": "sourcing claims",
+          "when": {
+            "not_null": "Sourcing_Claims__c"
+          },
+          "explode": {
+            "from": "Sourcing_Claims__c",
+            "separator": ";",
+            "as": "value"
+          },
+          "columns": {
+            "product_id": {
+              "template": "salesforce:Product2:{Id}"
+            },
+            "claim_type": {
+              "const": "sourcing"
+            },
+            "claim": {
+              "var": "value",
+              "transform": [
+                "trim"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

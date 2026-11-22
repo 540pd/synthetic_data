@@ -32,7 +32,8 @@ CONTRACTS = ROOT / "data_model" / "source_contracts"
 RAW_SCHEMA = ROOT / "data_model" / "data_schema" / "raw"
 SAMPLE = ROOT / "data" / "sample"
 
-OBJECTS = [("salesforce", "contact"), ("salesforce", "user"), ("web_analytics", "event")]
+OBJECTS = [("salesforce", "contact"), ("salesforce", "user"), ("salesforce", "order"), ("salesforce", "order_item"),
+           ("salesforce", "product2"), ("web_analytics", "event")]
 CONTAINERS = {"object", "kv_array", "object_array"}
 
 ID_RE = r"^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$"
@@ -266,7 +267,7 @@ def flatten(rec, kv_paths, prefix=""):
 
 
 def load_sample(ext):
-    files = sorted((SAMPLE / ext["raw_path"]).glob(ext["file_pattern"].split("<")[0] + "*"))
+    files = sorted((SAMPLE / ext["raw_path"]).glob(ext["file_pattern"].split("<")[0] + "[0-9]*"))  # digit: salesforce_order_ must not match salesforce_order_item_
     if not files:
         return None, None
     p = files[-1]

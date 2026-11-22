@@ -19,7 +19,7 @@ individual,source_created_at,datetime,false,false,,none,,,When the source record
 individual,source_updated_at,datetime,false,false,,none,,,When the source record was last modified
 individual,is_deleted,boolean,true,false,,none,,,Soft-deleted in the source
 identity_link,client_id,string,true,true,,none,,^[a-z0-9_]+$,Client / tenant
-identity_link,id_namespace,string,true,true,,none,salesforce.contact_id;salesforce.user_id;salesforce.username;order.contact_ref;pega.email;web.user_id;web.ga_client_id;web.device_id;web.visitor_id;social.author_id;email;phone,,Which kind of identifier (system.identifier)
+identity_link,id_namespace,string,true,true,,none,salesforce.contact_id;salesforce.user_id;salesforce.username;order.contact_ref;pega.email;web.user_id;web.ga_client_id;web.device_id;web.visitor_id;social.author_id;email;phone;web.transaction_id,,Which kind of identifier (system.identifier)
 identity_link,id_value,string,true,true,,direct,,,Identifier normalised for matching (ids fixed / emails lower-cased / phones E.164)
 identity_link,id_value_raw,string,false,false,,direct,,,Identifier exactly as delivered
 identity_link,id_type,string,true,false,,none,person_key;login_key;contact_point;transaction_ref;cookie;device;social_handle,,Role of the identifier

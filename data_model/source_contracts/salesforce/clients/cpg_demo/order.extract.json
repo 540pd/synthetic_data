@@ -1,0 +1,90 @@
+{
+  "client_id": "cpg_demo",
+  "source_system": "salesforce",
+  "source_object": "Order",
+  "dataset": "salesforce_order",
+  "contract_version": "1.0.0",
+  "raw_path": "commercial/commerce/salesforce/order_management",
+  "file_pattern": "salesforce_order_<yyyymmdd>_<n>.csv",
+  "delivery": {
+    "format": "csv",
+    "encoding": "UTF-8",
+    "delimiter": ",",
+    "header": true,
+    "null": "empty string",
+    "boolean": "true/false",
+    "date": "YYYY-MM-DD",
+    "datetime": "YYYY-MM-DDThh:mm:ssZ",
+    "number": "plain decimal, '.' separator",
+    "multipicklist_separator": ";",
+    "cadence": "daily full extract"
+  },
+  "primary_key": [
+    "Id"
+  ],
+  "consumer_link": "BillToContactId -> Contact.Id (null = guest checkout); OrderReferenceNumber = web shop transaction id for Sales_Channel__c = web",
+  "field_aliases": {},
+  "picklist_overrides": {
+    "Type": "Web Order;App Order;Customer Care Order",
+    "CurrencyIsoCode": "USD;CAD",
+    "BillingCountryCode": "US;CA;GB",
+    "ShippingCountryCode": "US;CA;GB"
+  },
+  "column_order": [
+    "Id",
+    "OrderNumber",
+    "AccountId",
+    "BillToContactId",
+    "ShipToContactId",
+    "OwnerId",
+    "Pricebook2Id",
+    "OriginalOrderId",
+    "OrderReferenceNumber",
+    "Type",
+    "Status",
+    "StatusCode",
+    "EffectiveDate",
+    "OrderedDate",
+    "ActivatedDate",
+    "TotalAmount",
+    "CurrencyIsoCode",
+    "BillingStreet",
+    "BillingCity",
+    "BillingState",
+    "BillingPostalCode",
+    "BillingCountry",
+    "BillingCountryCode",
+    "ShippingStreet",
+    "ShippingCity",
+    "ShippingState",
+    "ShippingPostalCode",
+    "ShippingCountry",
+    "ShippingCountryCode",
+    "IsDeleted",
+    "CreatedDate",
+    "CreatedById",
+    "LastModifiedDate",
+    "LastModifiedById",
+    "SystemModstamp",
+    "Sales_Channel__c",
+    "Promotion_Code__c"
+  ],
+  "dropped_from_extract": {
+    "fields": [
+      "ActivatedById",
+      "CompanyAuthorizedById",
+      "CompanyAuthorizedDate",
+      "ContractId",
+      "CustomerAuthorizedById",
+      "CustomerAuthorizedDate",
+      "EndDate",
+      "IsReductionOrder"
+    ],
+    "reason": "B2B contract-order fields (contracts, authorizations, end dates, reduction orders) are not used for consumer orders."
+  },
+  "known_delivery_issues": [
+    "Some BillToContactId / ShipToContactId values arrive in the 18-character case-safe Id form; the first 15 characters are the Contact Id.",
+    "Guest checkouts have no BillToContactId; they can only be linked through the web transaction (OrderReferenceNumber).",
+    "Replaces the earlier B2B-style extract (customerauthorizedbyid with malformed 'CN' ids, activateddate before createddate, one product per order in Description)."
+  ]
+}

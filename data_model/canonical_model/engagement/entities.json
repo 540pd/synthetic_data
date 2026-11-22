@@ -1,6 +1,6 @@
 {
   "domain": "engagement",
-  "model_version": "0.1.0",
+  "model_version": "0.2.0",
   "description": "Source-agnostic digital engagement model (harmonized layer, canonical tier): what people do on web / app touchpoints, over time. Any web or app analytics platform maps into these entities; HS logic reads only from here.",
   "conventions": {
     "grain": "One row per source session / event. Exact duplicate deliveries of the same event (same event id) are collapsed; nothing else is aggregated.",
@@ -15,16 +15,24 @@
     "digital_session": {
       "description": "One visit to a web site or app: when it started, how the visitor arrived, on what device, from where.",
       "grain": "one row per visit per source (built from the session block repeated on each raw event; one row per distinct visit id)",
-      "primary_key": ["session_id"],
+      "primary_key": [
+        "session_id"
+      ],
       "data_cloud_equivalent": "Website Engagement (session) / Device Engagement",
-      "fed_by_cpg_demo": ["web_analytics clickstream (session, device, geo blocks)"]
+      "fed_by_cpg_demo": [
+        "web_analytics clickstream (session, device, geo blocks)"
+      ]
     },
     "digital_event": {
       "description": "One thing a visitor did: viewed a page or product, read and scrolled content, searched, added to cart, purchased.",
       "grain": "one row per event (duplicate deliveries of an event id collapsed)",
-      "primary_key": ["event_id"],
+      "primary_key": [
+        "event_id"
+      ],
       "data_cloud_equivalent": "Website Engagement / Engagement Event",
-      "fed_by_cpg_demo": ["web_analytics clickstream (event, page, custom dimensions)"]
+      "fed_by_cpg_demo": [
+        "web_analytics clickstream (event, page, custom dimensions)"
+      ]
     }
   }
 }

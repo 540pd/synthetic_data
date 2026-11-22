@@ -45,6 +45,9 @@ digital_event,content_id,string,false,false,,none,,,Article / recipe / content i
 digital_event,search_term,string,false,false,,none,,,Site search text as typed
 digital_event,search_results_count,integer,false,false,,none,,,Number of search results
 digital_event,product_key,string,false,false,,none,,,Product key (brand-sub_brand) as used by order management
+digital_event,product_sku,string,false,false,,none,,,Pack-level SKU chosen (cart / purchase lines) = product.sku in commerce
+digital_event,coupon_code,string,false,false,,none,,,Promotion code applied
+digital_event,discount_amount,number,false,false,,none,,,Discount on the line
 digital_event,product_category,string,false,false,,none,cookies;chocolate;beauty;other,,Product category
 digital_event,quantity,integer,false,false,,none,,,Quantity (cart / purchase)
 digital_event,unit_price,number,false,false,,none,,,Unit price

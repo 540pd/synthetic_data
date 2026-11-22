@@ -1,0 +1,20 @@
+api_name,sf_type,required,pii,group,references,picklist_values,description
+Id,id,true,none,key,,,Record Id (key prefix 802)
+OrderItemNumber,string,true,none,key,,,Auto-number line number
+OrderId,reference,true,none,key,Order,,Parent order
+Product2Id,reference,true,none,key,Product2,,Product
+PricebookEntryId,reference,true,none,key,PricebookEntry,,Price book entry
+OriginalOrderItemId,reference,false,none,key,OrderItem,,Line this one reduces (returns)
+Quantity,double,true,none,amount,,,Quantity
+UnitPrice,double,true,none,amount,,,Unit selling price
+ListPrice,double,false,none,amount,,,List price
+TotalPrice,double,false,none,amount,,,Quantity x UnitPrice
+Description,textarea,false,none,other,,,Line description
+ServiceDate,date,false,none,other,,,Start date (services / subscriptions)
+EndDate,date,false,none,b2b,,,End date (services / subscriptions)
+IsDeleted,boolean,true,none,audit,,,In the recycle bin
+CreatedDate,datetime,true,none,audit,,,Created timestamp
+CreatedById,reference,true,none,audit,User,,Created by user
+LastModifiedDate,datetime,true,none,audit,,,Last modified timestamp
+LastModifiedById,reference,true,none,audit,User,,Last modified by user
+SystemModstamp,datetime,true,none,audit,,,System modification timestamp

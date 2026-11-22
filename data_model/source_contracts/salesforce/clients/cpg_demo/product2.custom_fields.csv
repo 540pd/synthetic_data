@@ -1,0 +1,14 @@
+api_name,sf_type,required,pii,group,references,picklist_values,description
+Product_Key__c,string,true,none,product,,,Product group key brand-sub_brand (shared with web analytics and legacy order descriptions)
+Brand__c,string,true,none,product,,,Brand
+Sub_Brand__c,string,true,none,product,,,Sub-brand
+Category__c,picklist,true,none,product,,Cookies;Chocolate;Beauty,Category
+Product_Line__c,string,false,none,product,,,Product line (e.g. Serum / Sunscreen)
+Indulgence_Tier__c,picklist,true,none,product,,indulgent;classic;better_for_you;not_applicable,Indulgence positioning (taxonomy on sub-brand)
+Pack_Size__c,picklist,true,none,product,,single;mini;sharing;family,Pack format (portion / pack mix)
+Pack_Count__c,double,false,none,product,,,Units in the pack
+Net_Quantity__c,double,false,none,product,,,Net quantity
+Net_Unit__c,picklist,false,none,product,,g;ml,Unit of net quantity
+List_Price__c,double,false,none,product,,,List price in USD (also in the standard price book)
+Nutrition_Claims__c,multipicklist,false,none,product,,wholegrain;source_of_fibre;reduced_sugar;low_sugar;high_protein,On-pack nutrition claims (product fact; never the HS answer)
+Sourcing_Claims__c,multipicklist,false,none,product,,responsibly_sourced_cocoa;rainforest_alliance;recyclable_packaging,On-pack sourcing / sustainability claims

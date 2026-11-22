@@ -1,0 +1,17 @@
+api_name,sf_type,required,pii,group,references,picklist_values,description
+Id,id,true,none,key,,,Record Id (key prefix 01t)
+Name,string,true,none,product,,,Product name
+ProductCode,string,false,none,product,,,Product code
+StockKeepingUnit,string,false,none,product,,,SKU (unique)
+Family,picklist,false,none,product,,,Product family (org-defined values)
+Description,textarea,false,none,product,,,Description
+IsActive,boolean,true,none,product,,,Can be sold
+QuantityUnitOfMeasure,picklist,false,none,product,,Each;Pack;Case,Unit of measure
+DisplayUrl,url,false,none,product,,,Product page URL
+ExternalId,string,false,none,key,,,External system id
+IsDeleted,boolean,true,none,audit,,,In the recycle bin
+CreatedDate,datetime,true,none,audit,,,Created timestamp
+CreatedById,reference,true,none,audit,User,,Created by user
+LastModifiedDate,datetime,true,none,audit,,,Last modified timestamp
+LastModifiedById,reference,true,none,audit,User,,Last modified by user
+SystemModstamp,datetime,true,none,audit,,,System modification timestamp

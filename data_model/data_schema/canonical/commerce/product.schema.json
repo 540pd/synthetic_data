@@ -1,0 +1,249 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "product",
+  "description": "A sellable item at pack level (SKU) with the attributes Hidden Signals reads: indulgence tier and pack size.",
+  "x-schema-kind": "canonical",
+  "x-layer": "harmonized",
+  "x-domain": "commerce",
+  "x-model-version": "0.1.0",
+  "x-composed-from": [
+    "data_model/canonical_model/commerce/entities.json",
+    "data_model/canonical_model/commerce/fields.csv"
+  ],
+  "x-grain": "one row per product (SKU) per source",
+  "x-primary-key": [
+    "product_id"
+  ],
+  "x-foreign-keys": [],
+  "x-data-cloud-equivalent": "Product (Goods Product)",
+  "x-fed-by": [
+    "salesforce Product2"
+  ],
+  "x-conventions": {
+    "grain": "One row per source order / order line / product. Nothing is aggregated.",
+    "lineage": "Every entity carries client_id, source_system, source_object, source_record_id.",
+    "ids": "Entity ids are source-scoped and deterministic: '<source_system>:<source_object>:<source_record_id>'.",
+    "identity_refs": "The buyer is an identity reference (e.g. salesforce.contact_id:<id>); customer_id is resolved through identity_link in golden. Guest orders carry no buyer ref and are linked through channel_order_ref = the web transaction id.",
+    "taxonomies": "sales_channel, order_status, category, indulgence_tier and pack_size use canonical values owned by this model.",
+    "derived": "No derived measures (purchase frequency, pack mix shares, basket composition flags, spend trends). Those belong in curated.",
+    "money": "Amounts in the order currency as delivered; currency is ISO 4217."
+  },
+  "x-column-order": [
+    "product_id",
+    "client_id",
+    "source_system",
+    "source_object",
+    "source_record_id",
+    "sku",
+    "product_name",
+    "product_group_key",
+    "brand",
+    "sub_brand",
+    "category",
+    "product_line",
+    "indulgence_tier",
+    "pack_size",
+    "pack_count",
+    "net_quantity",
+    "net_unit",
+    "list_price",
+    "currency",
+    "is_active"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "product_id",
+    "client_id",
+    "source_system",
+    "source_object",
+    "source_record_id",
+    "sku",
+    "product_name",
+    "category",
+    "is_active"
+  ],
+  "properties": {
+    "product_id": {
+      "type": "string",
+      "description": "<source_system>:<source_object>:<product id>",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "client_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Client / tenant",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_system": {
+      "type": "string",
+      "description": "Source system",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_object": {
+      "type": "string",
+      "description": "Source object",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_record_id": {
+      "type": "string",
+      "description": "Product id as delivered",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "sku": {
+      "type": "string",
+      "description": "Stock keeping unit (pack-level code)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "product_name": {
+      "type": "string",
+      "description": "Product name",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "product_group_key": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Brand-sub_brand key shared with web analytics (product pages are at this level)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "brand": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Brand",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "sub_brand": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sub-brand",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "cookies",
+        "chocolate",
+        "beauty",
+        "other"
+      ],
+      "description": "Category",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "product_line": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product line",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "indulgence_tier": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "indulgent",
+        "classic",
+        "better_for_you",
+        "not_applicable",
+        null
+      ],
+      "description": "Indulgence positioning",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "pack_size": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "single",
+        "mini",
+        "sharing",
+        "family",
+        "not_applicable",
+        null
+      ],
+      "description": "Pack format",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "pack_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Units in the pack",
+      "x-canonical-type": "integer",
+      "x-pii": "none"
+    },
+    "net_quantity": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Net quantity",
+      "x-canonical-type": "number",
+      "x-pii": "none"
+    },
+    "net_unit": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "g",
+        "ml",
+        null
+      ],
+      "description": "Unit of net quantity",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "list_price": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "List price",
+      "x-canonical-type": "number",
+      "x-pii": "none"
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{3}$",
+      "description": "Currency of list_price",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "is_active": {
+      "type": "boolean",
+      "description": "Currently sold",
+      "x-canonical-type": "boolean",
+      "x-pii": "none"
+    }
+  }
+}

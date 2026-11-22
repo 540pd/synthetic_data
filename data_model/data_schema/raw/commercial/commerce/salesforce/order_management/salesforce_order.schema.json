@@ -1,557 +1,595 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "salesforce_order",
-  "x-source-file": "salesforce_order_20261118_1.csv",
-  "x-file-format": "csv",
-  "x-sample-file": "data/sample/commercial/commerce/salesforce/order_management/salesforce_order_20261118_1.csv",
-  "x-inferred-from-rows": 100,
-  "type": "object",
+  "description": "Raw source contract: salesforce Order as delivered for client cpg_demo.",
+  "x-schema-kind": "source_contract",
+  "x-layer": "raw",
+  "x-client-id": "cpg_demo",
+  "x-source-system": "salesforce",
+  "x-source-object": "Order",
+  "x-contract-version": "1.0.0",
+  "x-composed-from": [
+    "data_model/source_contracts/salesforce/standard/order.fields.csv",
+    "data_model/source_contracts/salesforce/clients/cpg_demo/order.custom_fields.csv",
+    "data_model/source_contracts/salesforce/clients/cpg_demo/order.extract.json"
+  ],
+  "x-file-pattern": "salesforce_order_<yyyymmdd>_<n>.csv",
+  "x-delivery": {
+    "format": "csv",
+    "encoding": "UTF-8",
+    "delimiter": ",",
+    "header": true,
+    "null": "empty string",
+    "boolean": "true/false",
+    "date": "YYYY-MM-DD",
+    "datetime": "YYYY-MM-DDThh:mm:ssZ",
+    "number": "plain decimal, '.' separator",
+    "multipicklist_separator": ";",
+    "cadence": "daily full extract"
+  },
+  "x-primary-key": [
+    "Id"
+  ],
+  "x-consumer-link": "BillToContactId -> Contact.Id (null = guest checkout); OrderReferenceNumber = web shop transaction id for Sales_Channel__c = web",
   "x-column-order": [
-    "accountid",
-    "activatedbyid",
-    "activateddate",
-    "billingcity",
-    "billingcountry",
-    "billinggeocodeaccuracy",
-    "billinglatitude",
-    "billinglongitude",
-    "billingpostalcode",
-    "billingstate",
-    "billingstreet",
-    "companyauthorizedbyid",
-    "contractid",
-    "createdbyid",
-    "createddate",
-    "customerauthorizedbyid",
-    "description",
-    "effectivedate",
-    "enddate",
-    "id",
-    "isdeleted",
-    "isreductionorder",
-    "lastmodifiedbyid",
-    "lastmodifieddate",
-    "lastreferenceddate",
-    "lastvieweddate",
-    "ordernumber",
-    "originalorderid",
-    "ownerid",
-    "pricebook2id",
-    "shippingcity",
-    "shippingcountry",
-    "shippinggeocodeaccuracy",
-    "shippinglatitude",
-    "shippinglongitude",
-    "shippingpostalcode",
-    "shippingstate",
-    "shippingstreet",
-    "status",
-    "statuscode",
-    "systemmodtimestamp",
-    "totalamount",
-    "type"
+    "Id",
+    "OrderNumber",
+    "AccountId",
+    "BillToContactId",
+    "ShipToContactId",
+    "OwnerId",
+    "Pricebook2Id",
+    "OriginalOrderId",
+    "OrderReferenceNumber",
+    "Type",
+    "Status",
+    "StatusCode",
+    "EffectiveDate",
+    "OrderedDate",
+    "ActivatedDate",
+    "TotalAmount",
+    "CurrencyIsoCode",
+    "BillingStreet",
+    "BillingCity",
+    "BillingState",
+    "BillingPostalCode",
+    "BillingCountry",
+    "BillingCountryCode",
+    "ShippingStreet",
+    "ShippingCity",
+    "ShippingState",
+    "ShippingPostalCode",
+    "ShippingCountry",
+    "ShippingCountryCode",
+    "IsDeleted",
+    "CreatedDate",
+    "CreatedById",
+    "LastModifiedDate",
+    "LastModifiedById",
+    "SystemModstamp",
+    "Sales_Channel__c",
+    "Promotion_Code__c"
+  ],
+  "x-standard-fields-not-delivered": [
+    "ActivatedById",
+    "CompanyAuthorizedById",
+    "CompanyAuthorizedDate",
+    "ContractId",
+    "CustomerAuthorizedById",
+    "CustomerAuthorizedDate",
+    "Description",
+    "EndDate",
+    "IsReductionOrder",
+    "LastReferencedDate",
+    "LastViewedDate",
+    "Name"
+  ],
+  "x-dropped-from-extract": {
+    "fields": [
+      "ActivatedById",
+      "CompanyAuthorizedById",
+      "CompanyAuthorizedDate",
+      "ContractId",
+      "CustomerAuthorizedById",
+      "CustomerAuthorizedDate",
+      "EndDate",
+      "IsReductionOrder"
+    ],
+    "reason": "B2B contract-order fields (contracts, authorizations, end dates, reduction orders) are not used for consumer orders."
+  },
+  "x-known-delivery-issues": [
+    "Some BillToContactId / ShipToContactId values arrive in the 18-character case-safe Id form; the first 15 characters are the Contact Id.",
+    "Guest checkouts have no BillToContactId; they can only be linked through the web transaction (OrderReferenceNumber).",
+    "Replaces the earlier B2B-style extract (customerauthorizedbyid with malformed 'CN' ids, activateddate before createddate, one product per order in Description)."
+  ],
+  "type": "object",
+  "required": [
+    "Id",
+    "OrderNumber",
+    "OwnerId",
+    "Status",
+    "EffectiveDate",
+    "IsDeleted",
+    "CreatedDate",
+    "CreatedById",
+    "LastModifiedDate",
+    "LastModifiedById",
+    "SystemModstamp",
+    "Sales_Channel__c"
   ],
   "properties": {
-    "accountid": {
+    "Id": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
       "type": "string",
-      "examples": [
-        "00180000001AC105",
-        "00180000001AC35",
-        "00180000001AC135"
-      ]
+      "description": "Record Id (key prefix 801)",
+      "x-sf-api-name": "Id",
+      "x-sf-type": "id",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key"
     },
-    "activatedbyid": {
+    "OrderNumber": {
       "type": "string",
-      "examples": [
-        "00580000001A001",
-        "00580000001A002",
-        "00580000001A003"
-      ],
-      "enum_observed": [
-        "00580000001A001",
-        "00580000001A002",
-        "00580000001A003"
-      ]
+      "description": "Auto-number order number",
+      "x-sf-api-name": "OrderNumber",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key"
     },
-    "activateddate": {
-      "format": "date-time",
-      "type": "string",
-      "examples": [
-        "2026-01-30 14:30:00",
-        "2025-05-05 14:30:00",
-        "2025-11-01 14:30:00"
-      ]
-    },
-    "billingcity": {
-      "type": "string",
-      "examples": [
-        "New York",
-        "Atlanta",
-        "Miami"
-      ],
-      "enum_observed": [
-        "Atlanta",
-        "Austin",
-        "Chicago",
-        "Dallas",
-        "Denver",
-        "Miami",
-        "New York",
-        "San Francisco",
-        "Seattle"
-      ]
-    },
-    "billingcountry": {
-      "type": "string",
-      "examples": [
-        "USA"
-      ],
-      "enum_observed": [
-        "USA"
-      ]
-    },
-    "billinggeocodeaccuracy": {
-      "type": "string",
-      "examples": [
-        "Address"
-      ],
-      "enum_observed": [
-        "Address"
-      ]
-    },
-    "billinglatitude": {
-      "type": "number",
-      "examples": [
-        "41",
-        "34",
-        "26"
-      ],
-      "minimum_observed": 26.0,
-      "maximum_observed": 48.0
-    },
-    "billinglongitude": {
-      "type": "number",
-      "examples": [
-        "-74",
-        "-84",
-        "-80"
-      ],
-      "minimum_observed": -122.0,
-      "maximum_observed": -74.0
-    },
-    "billingpostalcode": {
-      "type": "string",
-      "examples": [
-        "10001",
-        "30303",
-        "33132"
-      ],
-      "enum_observed": [
-        "10001",
-        "30303",
-        "33132",
-        "60601",
-        "75201",
-        "78701",
-        "80202",
-        "94105",
-        "98101"
-      ]
-    },
-    "billingstate": {
-      "type": "string",
-      "examples": [
-        "NY",
-        "GA",
-        "FL"
-      ],
-      "enum_observed": [
-        "CA",
-        "CO",
-        "FL",
-        "GA",
-        "IL",
-        "NY",
-        "TX",
-        "WA"
-      ]
-    },
-    "billingstreet": {
-      "type": "string",
-      "examples": [
-        "651 Broadway",
-        "561 Broadway",
-        "201 Broadway"
-      ]
-    },
-    "companyauthorizedbyid": {
-      "type": "string",
-      "examples": [
-        "00580000001A001",
-        "00580000001A002",
-        "00580000001A003"
-      ],
-      "enum_observed": [
-        "00580000001A001",
-        "00580000001A002",
-        "00580000001A003"
-      ]
-    },
-    "contractid": {
-      "type": "string",
-      "examples": [
-        "80080000001CT105",
-        "80080000001CT035",
-        "80080000001CT135"
-      ]
-    },
-    "createdbyid": {
-      "type": "string",
-      "examples": [
-        "00580000001A151",
-        "00580000001A061",
-        "00580000001A101"
-      ]
-    },
-    "createddate": {
-      "format": "date",
-      "type": "string",
-      "examples": [
-        "2026-03-29",
-        "2026-04-27",
-        "2026-06-10"
-      ]
-    },
-    "customerauthorizedbyid": {
-      "type": "string",
-      "examples": [
-        "00380000001CN105",
-        "00380000001CN35",
-        "00380000001CN135"
-      ]
-    },
-    "description": {
-      "type": "string",
-      "examples": [
-        "Brand_Chocolate-Chocolate_SB_Indulge",
-        "Brand_Chocolate-Chocolate_SB_Classic",
-        "Brand_Cookies-Cookies_SB_Indulge"
-      ],
-      "enum_observed": [
-        "Brand_Chocolate-Chocolate_SB_Classic",
-        "Brand_Chocolate-Chocolate_SB_Indulge",
-        "Brand_Coffee-Coffee_SB_Essentials",
-        "Brand_Coffee-Coffee_SB_Indulge",
-        "Brand_Cookies-Cookies_SB_Indulge",
-        "Brand_Cookies-Cookies_SB_Wellness",
-        "Brand_Serum-Serum_SB_AgeCare",
-        "Brand_Serum-Serum_SB_Hydra01",
-        "Brand_Sunscreen-Sunscreen_SB_Daily",
-        "Brand_Sunscreen-Sunscreen_SB_Protection"
-      ]
-    },
-    "effectivedate": {
-      "format": "date",
-      "type": "string",
-      "examples": [
-        "2026-03-29",
-        "2026-04-27",
-        "2026-06-10"
-      ]
-    },
-    "enddate": {
-      "format": "date",
-      "type": "string",
-      "examples": [
-        "2027-01-29",
-        "2026-05-04",
-        "2026-10-31"
-      ]
-    },
-    "id": {
-      "type": "string",
-      "examples": [
-        "80180000001O551",
-        "80180000001O461",
-        "80180000001O101"
-      ]
-    },
-    "isdeleted": {
-      "type": "boolean",
-      "examples": [
-        "false"
-      ]
-    },
-    "isreductionorder": {
-      "type": "boolean",
-      "examples": [
-        "false"
-      ]
-    },
-    "lastmodifiedbyid": {
-      "type": "string",
-      "examples": [
-        "00580000001A152",
-        "00580000001A062",
-        "00580000001A102"
-      ]
-    },
-    "lastmodifieddate": {
-      "format": "date-time",
-      "type": "string",
-      "examples": [
-        "2026-01-31 16:45:00",
-        "2025-05-06 16:45:00",
-        "2025-11-02 16:45:00"
-      ]
-    },
-    "lastreferenceddate": {
-      "format": "date-time",
-      "type": "string",
-      "examples": [
-        "2026-02-03 11:20:00",
-        "2025-05-09 11:20:00",
-        "2025-11-05 11:20:00"
-      ]
-    },
-    "lastvieweddate": {
-      "format": "date-time",
-      "type": "string",
-      "examples": [
-        "2026-02-03 11:20:00",
-        "2025-05-09 11:20:00",
-        "2025-11-05 11:20:00"
-      ]
-    },
-    "ordernumber": {
-      "type": "integer",
-      "examples": [
-        "551",
-        "461",
-        "101"
-      ],
-      "minimum_observed": 3.0,
-      "maximum_observed": 593.0
-    },
-    "originalorderid": {
+    "AccountId": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
       "type": [
         "string",
         "null"
       ],
-      "description": "All values null in sample; type assumed string."
+      "description": "Account the order belongs to (B2C: person or bucket account)",
+      "x-sf-api-name": "AccountId",
+      "x-sf-type": "reference",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key",
+      "x-references": "Account"
     },
-    "ownerid": {
+    "BillToContactId": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Contact billed - the consumer link (null for guest checkout)",
+      "x-sf-api-name": "BillToContactId",
+      "x-sf-type": "reference",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key",
+      "x-references": "Contact"
+    },
+    "ShipToContactId": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Contact shipped to",
+      "x-sf-api-name": "ShipToContactId",
+      "x-sf-type": "reference",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key",
+      "x-references": "Contact"
+    },
+    "OwnerId": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
       "type": "string",
-      "examples": [
-        "00580000001A151",
-        "00580000001A061",
-        "00580000001A101"
-      ]
+      "description": "Internal owner",
+      "x-sf-api-name": "OwnerId",
+      "x-sf-type": "reference",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key",
+      "x-references": "User"
     },
-    "pricebook2id": {
+    "Pricebook2Id": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Price book",
+      "x-sf-api-name": "Pricebook2Id",
+      "x-sf-type": "reference",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key",
+      "x-references": "Pricebook2"
+    },
+    "OriginalOrderId": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Order this one reduces (returns / reduction orders)",
+      "x-sf-api-name": "OriginalOrderId",
+      "x-sf-type": "reference",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key",
+      "x-references": "Order"
+    },
+    "OrderReferenceNumber": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "External order reference (e.g. web shop transaction id)",
+      "x-sf-api-name": "OrderReferenceNumber",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key"
+    },
+    "Type": {
+      "enum": [
+        "Web Order",
+        "App Order",
+        "Customer Care Order"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Order type (org-defined values)",
+      "x-sf-api-name": "Type",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "order"
+    },
+    "Status": {
+      "enum": [
+        "Draft",
+        "Activated",
+        "Fulfilled",
+        "Cancelled"
+      ],
       "type": "string",
-      "examples": [
-        "01s80000001PB001"
-      ],
-      "enum_observed": [
-        "01s80000001PB001"
-      ]
+      "description": "Order status",
+      "x-sf-api-name": "Status",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "order"
     },
-    "shippingcity": {
+    "StatusCode": {
+      "enum": [
+        "Draft",
+        "Activated",
+        "Cancelled",
+        "Expired"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "System status category",
+      "x-sf-api-name": "StatusCode",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "order"
+    },
+    "EffectiveDate": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
       "type": "string",
-      "examples": [
-        "New York",
-        "Atlanta",
-        "Miami"
-      ],
-      "enum_observed": [
-        "Atlanta",
-        "Austin",
-        "Chicago",
-        "Dallas",
-        "Denver",
-        "Miami",
-        "New York",
-        "San Francisco",
-        "Seattle"
-      ]
+      "description": "Order start date",
+      "x-sf-api-name": "EffectiveDate",
+      "x-sf-type": "date",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "order"
     },
-    "shippingcountry": {
-      "type": "string",
-      "examples": [
-        "USA"
+    "OrderedDate": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "type": [
+        "string",
+        "null"
       ],
-      "enum_observed": [
-        "USA"
-      ]
+      "description": "When the order was placed",
+      "x-sf-api-name": "OrderedDate",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "order"
     },
-    "shippinggeocodeaccuracy": {
-      "type": "string",
-      "examples": [
-        "Address"
+    "ActivatedDate": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "type": [
+        "string",
+        "null"
       ],
-      "enum_observed": [
-        "Address"
-      ]
+      "description": "When the order was activated",
+      "x-sf-api-name": "ActivatedDate",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "order"
     },
-    "shippinglatitude": {
-      "type": "number",
-      "examples": [
-        "41",
-        "34",
-        "26"
+    "TotalAmount": {
+      "pattern": "^-?\\d+(\\.\\d+)?$",
+      "type": [
+        "string",
+        "null"
       ],
-      "minimum_observed": 26.0,
-      "maximum_observed": 48.0
+      "description": "Sum of order item totals",
+      "x-sf-api-name": "TotalAmount",
+      "x-sf-type": "double",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "amount"
     },
-    "shippinglongitude": {
-      "type": "number",
-      "examples": [
-        "-74",
-        "-84",
-        "-80"
+    "CurrencyIsoCode": {
+      "enum": [
+        "USD",
+        "CAD"
       ],
-      "minimum_observed": -122.0,
-      "maximum_observed": -74.0
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Currency (multi-currency orgs)",
+      "x-sf-api-name": "CurrencyIsoCode",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "amount"
     },
-    "shippingpostalcode": {
-      "type": "string",
-      "examples": [
-        "10001",
-        "30303",
-        "33132"
+    "BillingStreet": {
+      "type": [
+        "string",
+        "null"
       ],
-      "enum_observed": [
-        "10001",
-        "30303",
-        "33132",
-        "60601",
-        "75201",
-        "78701",
-        "80202",
-        "94105",
-        "98101"
-      ]
+      "description": "Billing street",
+      "x-sf-api-name": "BillingStreet",
+      "x-sf-type": "textarea",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "address"
     },
-    "shippingstate": {
-      "type": "string",
-      "examples": [
-        "NY",
-        "GA",
-        "FL"
+    "BillingCity": {
+      "type": [
+        "string",
+        "null"
       ],
-      "enum_observed": [
+      "description": "Billing city",
+      "x-sf-api-name": "BillingCity",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
+    },
+    "BillingState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Billing state",
+      "x-sf-api-name": "BillingState",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
+    },
+    "BillingPostalCode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Billing postal code",
+      "x-sf-api-name": "BillingPostalCode",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
+    },
+    "BillingCountry": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Billing country",
+      "x-sf-api-name": "BillingCountry",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
+    },
+    "BillingCountryCode": {
+      "enum": [
+        "US",
         "CA",
-        "CO",
-        "FL",
-        "GA",
-        "IL",
-        "NY",
-        "TX",
-        "WA"
-      ]
-    },
-    "shippingstreet": {
-      "type": "string",
-      "examples": [
-        "651 Broadway",
-        "561 Broadway",
-        "201 Broadway"
-      ]
-    },
-    "status": {
-      "type": "string",
-      "examples": [
-        "Activated"
+        "GB"
       ],
-      "enum_observed": [
-        "Activated"
-      ]
-    },
-    "statuscode": {
-      "type": "string",
-      "examples": [
-        "A"
+      "type": [
+        "string",
+        "null"
       ],
-      "enum_observed": [
-        "A"
-      ]
+      "description": "Billing country ISO-2",
+      "x-sf-api-name": "BillingCountryCode",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
     },
-    "systemmodtimestamp": {
-      "format": "date-time",
-      "type": "string",
-      "examples": [
-        "2026-01-31 16:45:00+00",
-        "2025-05-06 16:45:00+00",
-        "2025-11-02 16:45:00+00"
-      ]
-    },
-    "totalamount": {
-      "type": "number",
-      "examples": [
-        "40750",
-        "18250",
-        "26250"
+    "ShippingStreet": {
+      "type": [
+        "string",
+        "null"
       ],
-      "minimum_observed": 1000.0,
-      "maximum_observed": 49250.0
+      "description": "Shipping street",
+      "x-sf-api-name": "ShippingStreet",
+      "x-sf-type": "textarea",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "address"
     },
-    "type": {
-      "type": "string",
-      "examples": [
-        "Upgrade",
-        "Renewal",
-        "New"
+    "ShippingCity": {
+      "type": [
+        "string",
+        "null"
       ],
-      "enum_observed": [
-        "New",
-        "Renewal",
-        "Upgrade"
-      ]
+      "description": "Shipping city",
+      "x-sf-api-name": "ShippingCity",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
+    },
+    "ShippingState": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Shipping state",
+      "x-sf-api-name": "ShippingState",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
+    },
+    "ShippingPostalCode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Shipping postal code",
+      "x-sf-api-name": "ShippingPostalCode",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
+    },
+    "ShippingCountry": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Shipping country",
+      "x-sf-api-name": "ShippingCountry",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
+    },
+    "ShippingCountryCode": {
+      "enum": [
+        "US",
+        "CA",
+        "GB"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Shipping country ISO-2",
+      "x-sf-api-name": "ShippingCountryCode",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
+    },
+    "IsDeleted": {
+      "enum": [
+        "true",
+        "false"
+      ],
+      "type": "string",
+      "description": "In the recycle bin",
+      "x-sf-api-name": "IsDeleted",
+      "x-sf-type": "boolean",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit"
+    },
+    "CreatedDate": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "type": "string",
+      "description": "Created timestamp",
+      "x-sf-api-name": "CreatedDate",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit"
+    },
+    "CreatedById": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
+      "type": "string",
+      "description": "Created by user",
+      "x-sf-api-name": "CreatedById",
+      "x-sf-type": "reference",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit",
+      "x-references": "User"
+    },
+    "LastModifiedDate": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "type": "string",
+      "description": "Last modified timestamp",
+      "x-sf-api-name": "LastModifiedDate",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit"
+    },
+    "LastModifiedById": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
+      "type": "string",
+      "description": "Last modified by user",
+      "x-sf-api-name": "LastModifiedById",
+      "x-sf-type": "reference",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit",
+      "x-references": "User"
+    },
+    "SystemModstamp": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "type": "string",
+      "description": "System modification timestamp",
+      "x-sf-api-name": "SystemModstamp",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit"
+    },
+    "Sales_Channel__c": {
+      "enum": [
+        "web",
+        "app",
+        "customer_care"
+      ],
+      "type": "string",
+      "description": "Channel the order was placed through",
+      "x-sf-api-name": "Sales_Channel__c",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "order"
+    },
+    "Promotion_Code__c": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Promotion code applied to the order",
+      "x-sf-api-name": "Promotion_Code__c",
+      "x-sf-type": "string",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "amount"
     }
   },
-  "required": [
-    "accountid",
-    "activatedbyid",
-    "activateddate",
-    "billingcity",
-    "billingcountry",
-    "billinggeocodeaccuracy",
-    "billinglatitude",
-    "billinglongitude",
-    "billingpostalcode",
-    "billingstate",
-    "billingstreet",
-    "companyauthorizedbyid",
-    "contractid",
-    "createdbyid",
-    "createddate",
-    "customerauthorizedbyid",
-    "description",
-    "effectivedate",
-    "enddate",
-    "id",
-    "isdeleted",
-    "isreductionorder",
-    "lastmodifiedbyid",
-    "lastmodifieddate",
-    "lastreferenceddate",
-    "lastvieweddate",
-    "ordernumber",
-    "ownerid",
-    "pricebook2id",
-    "shippingcity",
-    "shippingcountry",
-    "shippinggeocodeaccuracy",
-    "shippinglatitude",
-    "shippinglongitude",
-    "shippingpostalcode",
-    "shippingstate",
-    "shippingstreet",
-    "status",
-    "statuscode",
-    "systemmodtimestamp",
-    "totalamount",
-    "type"
-  ]
+  "additionalProperties": false
 }

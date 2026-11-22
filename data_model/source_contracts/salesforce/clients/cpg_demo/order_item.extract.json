@@ -1,0 +1,55 @@
+{
+  "client_id": "cpg_demo",
+  "source_system": "salesforce",
+  "source_object": "OrderItem",
+  "dataset": "salesforce_order_item",
+  "contract_version": "1.0.0",
+  "raw_path": "commercial/commerce/salesforce/order_management",
+  "file_pattern": "salesforce_order_item_<yyyymmdd>_<n>.csv",
+  "delivery": {
+    "format": "csv",
+    "encoding": "UTF-8",
+    "delimiter": ",",
+    "header": true,
+    "null": "empty string",
+    "boolean": "true/false",
+    "date": "YYYY-MM-DD",
+    "datetime": "YYYY-MM-DDThh:mm:ssZ",
+    "number": "plain decimal, '.' separator",
+    "multipicklist_separator": ";",
+    "cadence": "daily full extract"
+  },
+  "primary_key": [
+    "Id"
+  ],
+  "field_aliases": {},
+  "picklist_overrides": {},
+  "column_order": [
+    "Id",
+    "OrderItemNumber",
+    "OrderId",
+    "Product2Id",
+    "PricebookEntryId",
+    "OriginalOrderItemId",
+    "Quantity",
+    "UnitPrice",
+    "ListPrice",
+    "TotalPrice",
+    "IsDeleted",
+    "CreatedDate",
+    "CreatedById",
+    "LastModifiedDate",
+    "LastModifiedById",
+    "SystemModstamp",
+    "Discount_Amount__c"
+  ],
+  "dropped_from_extract": {
+    "fields": [
+      "EndDate"
+    ],
+    "reason": "Service / subscription end dates are not used for consumer goods."
+  },
+  "known_delivery_issues": [
+    "TotalPrice can disagree with Quantity x UnitPrice on a few lines (rounding / manual edits); TotalPrice is as delivered."
+  ]
+}

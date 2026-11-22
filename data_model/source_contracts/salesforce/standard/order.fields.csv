@@ -1,0 +1,48 @@
+api_name,sf_type,required,pii,group,references,picklist_values,description
+Id,id,true,none,key,,,Record Id (key prefix 801)
+OrderNumber,string,true,none,key,,,Auto-number order number
+AccountId,reference,false,none,key,Account,,Account the order belongs to (B2C: person or bucket account)
+BillToContactId,reference,false,none,key,Contact,,Contact billed - the consumer link (null for guest checkout)
+ShipToContactId,reference,false,none,key,Contact,,Contact shipped to
+OwnerId,reference,true,none,key,User,,Internal owner
+Pricebook2Id,reference,false,none,key,Pricebook2,,Price book
+OriginalOrderId,reference,false,none,key,Order,,Order this one reduces (returns / reduction orders)
+OrderReferenceNumber,string,false,none,key,,,External order reference (e.g. web shop transaction id)
+Name,string,false,none,other,,,Order name
+Description,textarea,false,none,other,,,Free-text description
+Type,picklist,false,none,order,,,Order type (org-defined values)
+Status,picklist,true,none,order,,Draft;Activated;Fulfilled;Cancelled,Order status
+StatusCode,picklist,false,none,order,,Draft;Activated;Cancelled;Expired,System status category
+EffectiveDate,date,true,none,order,,,Order start date
+OrderedDate,datetime,false,none,order,,,When the order was placed
+ActivatedDate,datetime,false,none,order,,,When the order was activated
+TotalAmount,double,false,none,amount,,,Sum of order item totals
+CurrencyIsoCode,picklist,false,none,amount,,USD;CAD;GBP;EUR,Currency (multi-currency orgs)
+BillingStreet,textarea,false,direct,address,,,Billing street
+BillingCity,string,false,quasi,address,,,Billing city
+BillingState,string,false,quasi,address,,,Billing state
+BillingPostalCode,string,false,quasi,address,,,Billing postal code
+BillingCountry,string,false,quasi,address,,,Billing country
+BillingCountryCode,picklist,false,quasi,address,,,Billing country ISO-2
+ShippingStreet,textarea,false,direct,address,,,Shipping street
+ShippingCity,string,false,quasi,address,,,Shipping city
+ShippingState,string,false,quasi,address,,,Shipping state
+ShippingPostalCode,string,false,quasi,address,,,Shipping postal code
+ShippingCountry,string,false,quasi,address,,,Shipping country
+ShippingCountryCode,picklist,false,quasi,address,,,Shipping country ISO-2
+ContractId,reference,false,none,b2b,Contract,,Contract the order is placed against (B2B)
+CustomerAuthorizedById,reference,false,none,b2b,Contact,,Customer contact who authorized the order (B2B)
+CompanyAuthorizedById,reference,false,none,b2b,User,,Company user who authorized the order (B2B)
+ActivatedById,reference,false,none,b2b,User,,User who activated the order
+EndDate,date,false,none,b2b,,,Contract end date (B2B)
+IsReductionOrder,boolean,false,none,b2b,,,Reduction order flag (B2B)
+CustomerAuthorizedDate,date,false,none,b2b,,,Customer authorization date (B2B)
+CompanyAuthorizedDate,date,false,none,b2b,,,Company authorization date (B2B)
+IsDeleted,boolean,true,none,audit,,,In the recycle bin
+CreatedDate,datetime,true,none,audit,,,Created timestamp
+CreatedById,reference,true,none,audit,User,,Created by user
+LastModifiedDate,datetime,true,none,audit,,,Last modified timestamp
+LastModifiedById,reference,true,none,audit,User,,Last modified by user
+SystemModstamp,datetime,true,none,audit,,,System modification timestamp
+LastViewedDate,datetime,false,none,audit,,,Last viewed
+LastReferencedDate,datetime,false,none,audit,,,Last referenced

@@ -5,7 +5,7 @@
   "x-schema-kind": "canonical",
   "x-layer": "harmonized",
   "x-domain": "customer",
-  "x-model-version": "0.5.0",
+  "x-model-version": "0.6.0",
   "x-composed-from": [
     "data_model/canonical_model/customer/entities.json",
     "data_model/canonical_model/customer/fields.csv"

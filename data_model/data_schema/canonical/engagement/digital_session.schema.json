@@ -5,7 +5,7 @@
   "x-schema-kind": "canonical",
   "x-layer": "harmonized",
   "x-domain": "engagement",
-  "x-model-version": "0.1.0",
+  "x-model-version": "0.2.0",
   "x-composed-from": [
     "data_model/canonical_model/engagement/entities.json",
     "data_model/canonical_model/engagement/fields.csv"

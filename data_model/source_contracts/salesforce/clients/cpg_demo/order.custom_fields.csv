@@ -1,0 +1,3 @@
+api_name,sf_type,required,pii,group,references,picklist_values,description
+Sales_Channel__c,picklist,true,none,order,,web;app;customer_care,Channel the order was placed through
+Promotion_Code__c,string,false,none,amount,,,Promotion code applied to the order

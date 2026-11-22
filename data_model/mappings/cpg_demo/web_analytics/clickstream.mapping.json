@@ -6,10 +6,10 @@
   "source_contract": "data_model/data_schema/raw/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.schema.json",
   "canonical_domain": "engagement",
   "canonical_model_version": {
-    "engagement": "0.1.0",
-    "customer": "0.5.0"
+    "engagement": "0.2.0",
+    "customer": "0.6.0"
   },
-  "mapping_version": "0.1.0",
+  "mapping_version": "0.2.0",
   "record_id": "eventId",
   "value_maps": "data_model/mappings/cpg_demo/value_maps.json",
   "defaults": {},
@@ -317,6 +317,24 @@
               "transform": [
                 "to_int"
               ]
+            },
+            "product_sku": {
+              "from": "eventProperties{sku}",
+              "transform": [
+                "trim"
+              ]
+            },
+            "coupon_code": {
+              "from": "eventProperties{coupon}",
+              "transform": [
+                "trim"
+              ]
+            },
+            "discount_amount": {
+              "from": "eventProperties{discount}",
+              "transform": [
+                "to_number"
+              ]
             }
           }
         }
@@ -420,6 +438,42 @@
             },
             "id_type": {
               "const": "device"
+            },
+            "linked_via": {
+              "template": "web.ga_client_id:{gaClientId}"
+            },
+            "first_seen_at": {
+              "from": "event_ts",
+              "transform": [
+                "to_datetime_utc"
+              ]
+            }
+          }
+        },
+        {
+          "label": "web transaction id (purchase)",
+          "when": {
+            "equals": {
+              "field": "eventName",
+              "value": "purchase"
+            }
+          },
+          "distinct_on": "eventProperties{transaction_id}",
+          "columns": {
+            "id_namespace": {
+              "const": "web.transaction_id"
+            },
+            "id_value": {
+              "from": "eventProperties{transaction_id}",
+              "transform": [
+                "trim"
+              ]
+            },
+            "id_value_raw": {
+              "from": "eventProperties{transaction_id}"
+            },
+            "id_type": {
+              "const": "transaction_ref"
             },
             "linked_via": {
               "template": "web.ga_client_id:{gaClientId}"

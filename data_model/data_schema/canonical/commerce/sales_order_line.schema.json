@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sales_order_line",
+  "description": "One product in an order: quantity, price, discount.",
+  "x-schema-kind": "canonical",
+  "x-layer": "harmonized",
+  "x-domain": "commerce",
+  "x-model-version": "0.1.0",
+  "x-composed-from": [
+    "data_model/canonical_model/commerce/entities.json",
+    "data_model/canonical_model/commerce/fields.csv"
+  ],
+  "x-grain": "one row per order line per source",
+  "x-primary-key": [
+    "order_line_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "order_id",
+      "references": "sales_order.order_id"
+    },
+    {
+      "column": "product_id",
+      "references": "product.product_id"
+    }
+  ],
+  "x-data-cloud-equivalent": "Sales Order Product",
+  "x-fed-by": [
+    "salesforce OrderItem"
+  ],
+  "x-conventions": {
+    "grain": "One row per source order / order line / product. Nothing is aggregated.",
+    "lineage": "Every entity carries client_id, source_system, source_object, source_record_id.",
+    "ids": "Entity ids are source-scoped and deterministic: '<source_system>:<source_object>:<source_record_id>'.",
+    "identity_refs": "The buyer is an identity reference (e.g. salesforce.contact_id:<id>); customer_id is resolved through identity_link in golden. Guest orders carry no buyer ref and are linked through channel_order_ref = the web transaction id.",
+    "taxonomies": "sales_channel, order_status, category, indulgence_tier and pack_size use canonical values owned by this model.",
+    "derived": "No derived measures (purchase frequency, pack mix shares, basket composition flags, spend trends). Those belong in curated.",
+    "money": "Amounts in the order currency as delivered; currency is ISO 4217."
+  },
+  "x-column-order": [
+    "order_line_id",
+    "client_id",
+    "source_system",
+    "source_object",
+    "source_record_id",
+    "order_id",
+    "product_id",
+    "quantity",
+    "unit_price",
+    "list_price",
+    "line_amount",
+    "discount_amount"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "order_line_id",
+    "client_id",
+    "source_system",
+    "source_object",
+    "source_record_id",
+    "order_id",
+    "product_id",
+    "quantity"
+  ],
+  "properties": {
+    "order_line_id": {
+      "type": "string",
+      "description": "<source_system>:<source_object>:<line id>",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "client_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Client / tenant",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_system": {
+      "type": "string",
+      "description": "Source system",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_object": {
+      "type": "string",
+      "description": "Source object",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_record_id": {
+      "type": "string",
+      "description": "Line id as delivered",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "order_id": {
+      "type": "string",
+      "description": "Order",
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-references": "sales_order.order_id"
+    },
+    "product_id": {
+      "type": "string",
+      "description": "Product",
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-references": "product.product_id"
+    },
+    "quantity": {
+      "type": "number",
+      "description": "Quantity",
+      "x-canonical-type": "number",
+      "x-pii": "none"
+    },
+    "unit_price": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Unit selling price",
+      "x-canonical-type": "number",
+      "x-pii": "none"
+    },
+    "list_price": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "List price",
+      "x-canonical-type": "number",
+      "x-pii": "none"
+    },
+    "line_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Line total as delivered",
+      "x-canonical-type": "number",
+      "x-pii": "none"
+    },
+    "discount_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Discount on the line",
+      "x-canonical-type": "number",
+      "x-pii": "none"
+    }
+  }
+}

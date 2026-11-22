@@ -1,0 +1,62 @@
+{
+  "client_id": "cpg_demo",
+  "source_system": "salesforce",
+  "source_object": "Product2",
+  "dataset": "salesforce_product",
+  "contract_version": "1.0.0",
+  "raw_path": "commercial/commerce/salesforce/product_catalog",
+  "file_pattern": "salesforce_product_<yyyymmdd>_<n>.csv",
+  "delivery": {
+    "format": "csv",
+    "encoding": "UTF-8",
+    "delimiter": ",",
+    "header": true,
+    "null": "empty string",
+    "boolean": "true/false",
+    "date": "YYYY-MM-DD",
+    "datetime": "YYYY-MM-DDThh:mm:ssZ",
+    "number": "plain decimal, '.' separator",
+    "multipicklist_separator": ";",
+    "cadence": "daily full extract"
+  },
+  "primary_key": [
+    "Id"
+  ],
+  "field_aliases": {},
+  "picklist_overrides": {
+    "Family": "Cookies;Chocolate;Beauty",
+    "QuantityUnitOfMeasure": "Pack;Each"
+  },
+  "column_order": [
+    "Id",
+    "Name",
+    "ProductCode",
+    "StockKeepingUnit",
+    "Family",
+    "IsActive",
+    "QuantityUnitOfMeasure",
+    "DisplayUrl",
+    "IsDeleted",
+    "CreatedDate",
+    "CreatedById",
+    "LastModifiedDate",
+    "LastModifiedById",
+    "SystemModstamp",
+    "Product_Key__c",
+    "Brand__c",
+    "Sub_Brand__c",
+    "Category__c",
+    "Product_Line__c",
+    "Indulgence_Tier__c",
+    "Pack_Size__c",
+    "Pack_Count__c",
+    "Net_Quantity__c",
+    "Net_Unit__c",
+    "List_Price__c",
+    "Nutrition_Claims__c",
+    "Sourcing_Claims__c"
+  ],
+  "known_delivery_issues": [
+    "Coffee products of the earlier extract are out of scope for this client (cookies, chocolate, beauty only)."
+  ]
+}

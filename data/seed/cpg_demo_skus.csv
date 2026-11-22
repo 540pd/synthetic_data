@@ -1,0 +1,17 @@
+product2_id,sku,product_key,brand,sub_brand,category,product_line,product_name,indulgence_tier,pack_size,pack_count,net_quantity,net_unit,list_price_usd,nutrition_claims,sourcing_claims
+01t800000000001,CKI-IND-SGL-060,Brand_Cookies-Cookies_SB_Indulge,Brand_Cookies,Cookies_SB_Indulge,Cookies,Cookies,Cookies SB Indulge Single Pack 60g,indulgent,single,2,60,g,1.49,,
+01t800000000002,CKI-IND-SHR-300,Brand_Cookies-Cookies_SB_Indulge,Brand_Cookies,Cookies_SB_Indulge,Cookies,Cookies,Cookies SB Indulge Sharing Pack 300g,indulgent,sharing,12,300,g,4.99,,
+01t800000000003,CKI-IND-FAM-600,Brand_Cookies-Cookies_SB_Indulge,Brand_Cookies,Cookies_SB_Indulge,Cookies,Cookies,Cookies SB Indulge Family Pack 600g,indulgent,family,24,600,g,8.99,,
+01t800000000004,CKI-WEL-SGL-045,Brand_Cookies-Cookies_SB_Wellness,Brand_Cookies,Cookies_SB_Wellness,Cookies,Cookies,Cookies SB Wellness Single Pack 45g,better_for_you,single,2,45,g,1.29,wholegrain;source_of_fibre;reduced_sugar,
+01t800000000005,CKI-WEL-FAM-500,Brand_Cookies-Cookies_SB_Wellness,Brand_Cookies,Cookies_SB_Wellness,Cookies,Cookies,Cookies SB Wellness Family Pack 500g,better_for_you,family,20,500,g,5.49,wholegrain;source_of_fibre;reduced_sugar,
+01t800000000006,CHO-IND-MIN-150,Brand_Chocolate-Chocolate_SB_Indulge,Brand_Chocolate,Chocolate_SB_Indulge,Chocolate,Chocolate,Chocolate SB Indulge Minis Bag 150g,indulgent,mini,10,150,g,4.49,,
+01t800000000007,CHO-IND-SGL-045,Brand_Chocolate-Chocolate_SB_Indulge,Brand_Chocolate,Chocolate_SB_Indulge,Chocolate,Chocolate,Chocolate SB Indulge Bar 45g,indulgent,single,1,45,g,1.79,,
+01t800000000008,CHO-IND-SHR-200,Brand_Chocolate-Chocolate_SB_Indulge,Brand_Chocolate,Chocolate_SB_Indulge,Chocolate,Chocolate,Chocolate SB Indulge Sharing Bar 200g,indulgent,sharing,1,200,g,6.49,,
+01t800000000009,CHO-CLA-SGL-100,Brand_Chocolate-Chocolate_SB_Classic,Brand_Chocolate,Chocolate_SB_Classic,Chocolate,Chocolate,Chocolate SB Classic Bar 100g,classic,single,1,100,g,3.99,,responsibly_sourced_cocoa
+01t800000000010,CHO-CLA-SHR-300,Brand_Chocolate-Chocolate_SB_Classic,Brand_Chocolate,Chocolate_SB_Classic,Chocolate,Chocolate,Chocolate SB Classic Sharing Box 300g,classic,sharing,3,300,g,7.99,,responsibly_sourced_cocoa
+01t800000000011,SER-HYD-SGL-030,Brand_Serum-Serum_SB_Hydra01,Brand_Serum,Serum_SB_Hydra01,Beauty,Serum,Serum SB Hydra01 30ml,not_applicable,single,1,30,ml,24.00,,
+01t800000000012,SER-AGE-SGL-030,Brand_Serum-Serum_SB_AgeCare,Brand_Serum,Serum_SB_AgeCare,Beauty,Serum,Serum SB AgeCare 30ml,not_applicable,single,1,30,ml,29.50,,
+01t800000000013,SUN-DAY-SGL-050,Brand_Sunscreen-Sunscreen_SB_Daily,Brand_Sunscreen,Sunscreen_SB_Daily,Beauty,Sunscreen,Sunscreen SB Daily SPF30 50ml,not_applicable,single,1,50,ml,14.00,,
+01t800000000014,SUN-PRO-SGL-100,Brand_Sunscreen-Sunscreen_SB_Protection,Brand_Sunscreen,Sunscreen_SB_Protection,Beauty,Sunscreen,Sunscreen SB Protection SPF50 100ml,not_applicable,single,1,100,ml,17.50,,
+01t800000000015,CKI-IND-MIN-180,Brand_Cookies-Cookies_SB_Indulge,Brand_Cookies,Cookies_SB_Indulge,Cookies,Cookies,Cookies SB Indulge Mini Packs 6x30g,indulgent,mini,6,180,g,3.99,,
+01t800000000016,CKI-WEL-SHR-250,Brand_Cookies-Cookies_SB_Wellness,Brand_Cookies,Cookies_SB_Wellness,Cookies,Cookies,Cookies SB Wellness Sharing Pack 250g,better_for_you,sharing,10,250,g,3.49,wholegrain;source_of_fibre;reduced_sugar,

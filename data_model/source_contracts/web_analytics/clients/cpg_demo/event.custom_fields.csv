@@ -7,7 +7,7 @@ eventProperties{results_count},int,false,none,custom_dimension,,,Number of searc
 eventProperties{engagement_time_msec},int,false,none,custom_dimension,,,Foreground time on the page before this event (GA4 engagement_time_msec)
 eventProperties{percent_scrolled},int,false,none,custom_dimension,,,Scroll depth reached (scroll events; 25/50/75/90)
 eventProperties{content_id},string,false,none,custom_dimension,,,Id of the article / recipe / content item (select_content)
-eventProperties{product_id},string,false,none,custom_dimension,,,Product (sub-brand) id
+eventProperties{product_id},string,false,none,custom_dimension,,,Product (sub-brand) id; the pack-level SKU is in sku
 eventProperties{product_name},string,false,none,custom_dimension,,,Product name
 eventProperties{category},picklist,false,none,custom_dimension,,Cookies;Chocolate;Beauty,Product category
 eventProperties{product_family},string,false,none,custom_dimension,,,Brand / product family
@@ -27,3 +27,7 @@ pageProperties{sub_brand},string,false,none,custom_dimension,,,Sub-brand the pag
 pageProperties{content_group},picklist,false,none,custom_dimension,,shop;product;inspiration;nutrition;recipes;occasions;sustainability;account,Site section (GA4 content_group)
 pageProperties{content_topic},picklist,false,none,custom_dimension,,indulgence_treats;mindful_balance;nutrition_facts;portion_guidance;recipes;gifting_ideas;ingredient_sourcing;sustainability;skincare_routine;sun_care;product_range,Editorial topic of the page (client taxonomy; mapped to the canonical content topic list)
 pageProperties{occasion},picklist,false,none,custom_dimension,,coffee_break;after_dinner;tv_evening;sharing;gifting;lunchbox,Consumption occasion the page is about
+eventProperties{sku},string,false,none,custom_dimension,,,SKU chosen when adding to cart (pack-level product code)
+eventProperties{item_variant},picklist,false,none,custom_dimension,,single;mini;sharing;family,Pack size of the SKU (GA4 item_variant)
+eventProperties{coupon},string,false,none,custom_dimension,,,Promotion code applied
+eventProperties{discount},double,false,none,custom_dimension,,,Discount amount on the line

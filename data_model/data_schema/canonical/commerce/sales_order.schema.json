@@ -1,0 +1,230 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "sales_order",
+  "description": "A purchase: who bought, when, through which channel, for how much.",
+  "x-schema-kind": "canonical",
+  "x-layer": "harmonized",
+  "x-domain": "commerce",
+  "x-model-version": "0.1.0",
+  "x-composed-from": [
+    "data_model/canonical_model/commerce/entities.json",
+    "data_model/canonical_model/commerce/fields.csv"
+  ],
+  "x-grain": "one row per order per source",
+  "x-primary-key": [
+    "order_id"
+  ],
+  "x-foreign-keys": [],
+  "x-data-cloud-equivalent": "Sales Order",
+  "x-fed-by": [
+    "salesforce Order"
+  ],
+  "x-conventions": {
+    "grain": "One row per source order / order line / product. Nothing is aggregated.",
+    "lineage": "Every entity carries client_id, source_system, source_object, source_record_id.",
+    "ids": "Entity ids are source-scoped and deterministic: '<source_system>:<source_object>:<source_record_id>'.",
+    "identity_refs": "The buyer is an identity reference (e.g. salesforce.contact_id:<id>); customer_id is resolved through identity_link in golden. Guest orders carry no buyer ref and are linked through channel_order_ref = the web transaction id.",
+    "taxonomies": "sales_channel, order_status, category, indulgence_tier and pack_size use canonical values owned by this model.",
+    "derived": "No derived measures (purchase frequency, pack mix shares, basket composition flags, spend trends). Those belong in curated.",
+    "money": "Amounts in the order currency as delivered; currency is ISO 4217."
+  },
+  "x-column-order": [
+    "order_id",
+    "client_id",
+    "source_system",
+    "source_object",
+    "source_record_id",
+    "order_number",
+    "buyer_ref",
+    "ordered_at",
+    "sales_channel",
+    "order_status",
+    "order_status_raw",
+    "channel_order_ref",
+    "total_amount",
+    "currency",
+    "promotion_code",
+    "ship_to_country_code",
+    "ship_to_region",
+    "ship_to_postal_code",
+    "is_deleted"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "order_id",
+    "client_id",
+    "source_system",
+    "source_object",
+    "source_record_id",
+    "ordered_at",
+    "sales_channel",
+    "order_status",
+    "is_deleted"
+  ],
+  "properties": {
+    "order_id": {
+      "type": "string",
+      "description": "<source_system>:<source_object>:<order id>",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "client_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Client / tenant",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_system": {
+      "type": "string",
+      "description": "Source system",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_object": {
+      "type": "string",
+      "description": "Source object",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_record_id": {
+      "type": "string",
+      "description": "Order id as delivered",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "order_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Order number",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "buyer_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z_]+\\.[a-z_]+:.+$",
+      "description": "Identity ref of the buyer (null = guest)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "ordered_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the order was placed",
+      "x-canonical-type": "datetime",
+      "x-pii": "none"
+    },
+    "sales_channel": {
+      "type": "string",
+      "enum": [
+        "web",
+        "app",
+        "customer_care",
+        "retail",
+        "marketplace",
+        "other"
+      ],
+      "description": "Channel the order was placed through",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "order_status": {
+      "type": "string",
+      "enum": [
+        "placed",
+        "fulfilled",
+        "cancelled",
+        "returned"
+      ],
+      "description": "Order status (canonical)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "order_status_raw": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Status as delivered",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "channel_order_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Order reference in the selling channel (web: transaction id = digital_event.transaction_ref)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "total_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Order total",
+      "x-canonical-type": "number",
+      "x-pii": "none"
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 currency",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "promotion_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Promotion code applied",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "ship_to_country_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{2}$",
+      "description": "Shipping country (ISO-2)",
+      "x-canonical-type": "string",
+      "x-pii": "quasi"
+    },
+    "ship_to_region": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Shipping region / state code",
+      "x-canonical-type": "string",
+      "x-pii": "quasi"
+    },
+    "ship_to_postal_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Shipping postal code",
+      "x-canonical-type": "string",
+      "x-pii": "quasi"
+    },
+    "is_deleted": {
+      "type": "boolean",
+      "description": "Soft-deleted in the source",
+      "x-canonical-type": "boolean",
+      "x-pii": "none"
+    }
+  }
+}

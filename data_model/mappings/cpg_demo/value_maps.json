@@ -160,6 +160,32 @@
     "consented_flag_to_status": {
       "true": "opt_in",
       "false": "opt_out"
+    },
+    "order_status": {
+      "Draft": "placed",
+      "Activated": "placed",
+      "Fulfilled": "fulfilled",
+      "Cancelled": "cancelled",
+      "_default": "placed"
+    },
+    "order_channel": {
+      "web": "web",
+      "app": "app",
+      "customer_care": "customer_care",
+      "_default": "other"
+    },
+    "indulgence_tier": {
+      "indulgent": "indulgent",
+      "classic": "classic",
+      "better_for_you": "better_for_you",
+      "not_applicable": "not_applicable"
+    },
+    "pack_size": {
+      "single": "single",
+      "mini": "mini",
+      "sharing": "sharing",
+      "family": "family",
+      "_default": "not_applicable"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "domain": "customer",
-  "model_version": "0.5.0",
+  "model_version": "0.6.0",
   "description": "Source-agnostic CDP customer model (harmonized layer, canonical tier). Every client maps its sources into these entities; use cases and curated/golden layers read only from here.",
   "conventions": {
     "grain": "Harmonized canonical rows are per SOURCE record (no merging). Merging into one person happens in golden/customer_360 using identity_link.",
@@ -50,7 +50,9 @@
         "web userid",
         "web GA client id (anonymous anchor)",
         "web device / visitor ids",
-        "sprinklr author id (recorded, never resolved)"
+        "sprinklr author id (recorded, never resolved)",
+        "salesforce Order BillToContactId (18-char ids normalised to 15)",
+        "web transaction id seen by both web purchases and orders (links guest orders)"
       ],
       "resolution_columns": [
         "customer_id",
