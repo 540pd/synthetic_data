@@ -1,6 +1,6 @@
 {
   "domain": "customer",
-  "model_version": "0.4.0",
+  "model_version": "0.5.0",
   "description": "Source-agnostic CDP customer model (harmonized layer, canonical tier). Every client maps its sources into these entities; use cases and curated/golden layers read only from here.",
   "conventions": {
     "grain": "Harmonized canonical rows are per SOURCE record (no merging). Merging into one person happens in golden/customer_360 using identity_link.",
@@ -33,11 +33,13 @@
     },
     "identity_link": {
       "description": "Every identifier any source holds for a person, normalised, and the customer it resolves to. Identity is data: changing the anchor or match rules changes rows, not code.",
-      "grain": "one row per identifier value per namespace",
+      "grain": "one row per identifier value per namespace per source object that observed it (the same identifier seen by two sources = two observations; resolution merges them)",
       "primary_key": [
         "client_id",
         "id_namespace",
-        "id_value"
+        "id_value",
+        "source_system",
+        "source_object"
       ],
       "data_cloud_equivalent": "Party Identification + Unified Link Individual",
       "fed_by_cpg_demo": [
@@ -72,15 +74,15 @@
       ]
     },
     "consent": {
-      "description": "A person's permission state for a channel and purpose, with when it was captured.",
-      "grain": "one row per individual x channel x purpose per source record (latest state as delivered)",
+      "description": "A permission state for a channel and purpose, with when it was captured. The subject is a person record or, for web consent, a browser.",
+      "grain": "one row per subject x channel x purpose per source record (latest state as delivered; web: one row per visit x purpose)",
       "primary_key": [
         "consent_id"
       ],
       "data_cloud_equivalent": "Contact Point Type Consent",
       "fed_by_cpg_demo": [
         "salesforce Contact opt-outs and Marketing_Opt_In__c",
-        "web marketing_opt_in (later)"
+        "web_analytics consent manager (per visit, per purpose)"
       ]
     },
     "profile_attribute": {

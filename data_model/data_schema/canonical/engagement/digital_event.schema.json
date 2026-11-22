@@ -1,0 +1,398 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "digital_event",
+  "description": "One thing a visitor did: viewed a page or product, read and scrolled content, searched, added to cart, purchased.",
+  "x-schema-kind": "canonical",
+  "x-layer": "harmonized",
+  "x-domain": "engagement",
+  "x-model-version": "0.1.0",
+  "x-composed-from": [
+    "data_model/canonical_model/engagement/entities.json",
+    "data_model/canonical_model/engagement/fields.csv"
+  ],
+  "x-grain": "one row per event (duplicate deliveries of an event id collapsed)",
+  "x-primary-key": [
+    "event_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "session_id",
+      "references": "digital_session.session_id"
+    }
+  ],
+  "x-data-cloud-equivalent": "Website Engagement / Engagement Event",
+  "x-fed-by": [
+    "web_analytics clickstream (event, page, custom dimensions)"
+  ],
+  "x-conventions": {
+    "grain": "One row per source session / event. Exact duplicate deliveries of the same event (same event id) are collapsed; nothing else is aggregated.",
+    "lineage": "Every entity carries client_id, source_system, source_object, source_record_id.",
+    "ids": "Entity ids are source-scoped and deterministic: '<source_system>:<source_object>:<source_record_id>'.",
+    "identity_refs": "Who did it is recorded as identity references '<id_namespace>:<id_value>' using the identity_link namespaces of the customer domain (e.g. web.ga_client_id:123.456, salesforce.user_id:005...). customer_id is never stored here: it is resolved through identity_link in golden, so anonymous behaviour attaches to a customer retroactively once the browser is identified.",
+    "taxonomies": "content_group, content_topic, occasion, page_type, traffic_medium and event_type use canonical values owned by this model; each client's mapping translates its own page taxonomy. content_topic values and their cross-source signal themes live in content_topic_catalog.csv.",
+    "derived": "No derived measures (session duration, event counts, bounce, engaged-session flags, topic mixes, return-visit counts). Those belong in curated.",
+    "datetime": "ISO 8601 UTC, YYYY-MM-DDThh:mm:ssZ"
+  },
+  "x-column-order": [
+    "event_id",
+    "client_id",
+    "source_system",
+    "source_object",
+    "source_record_id",
+    "session_id",
+    "browser_ref",
+    "login_ref",
+    "event_at",
+    "received_at",
+    "event_type",
+    "page_path",
+    "page_type",
+    "content_group",
+    "content_topic",
+    "content_topic_raw",
+    "occasion",
+    "content_id",
+    "search_term",
+    "search_results_count",
+    "product_key",
+    "product_category",
+    "quantity",
+    "unit_price",
+    "currency",
+    "transaction_ref",
+    "order_value",
+    "engagement_time_ms",
+    "scroll_depth_pct"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "client_id",
+    "source_system",
+    "source_object",
+    "source_record_id",
+    "session_id",
+    "browser_ref",
+    "event_at",
+    "event_type"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "description": "<source_system>:<source_object>:<event id>",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "client_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Client / tenant",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_system": {
+      "type": "string",
+      "description": "Source system",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_object": {
+      "type": "string",
+      "description": "Source object (e.g. event)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_record_id": {
+      "type": "string",
+      "description": "Event id as delivered",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "session_id": {
+      "type": "string",
+      "description": "Visit the event belongs to",
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-references": "digital_session.session_id"
+    },
+    "browser_ref": {
+      "type": "string",
+      "pattern": "^[a-z_]+\\.[a-z_]+:.+$",
+      "description": "Identity ref of the browser / app install",
+      "x-canonical-type": "string",
+      "x-pii": "quasi"
+    },
+    "login_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z_]+\\.[a-z_]+:.+$",
+      "description": "Identity ref of the logged-in account at the time of the event",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "event_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When it happened",
+      "x-canonical-type": "datetime",
+      "x-pii": "none"
+    },
+    "received_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When the platform received it",
+      "x-canonical-type": "datetime",
+      "x-pii": "none"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "page_view",
+        "scroll",
+        "search",
+        "select_content",
+        "view_item",
+        "view_item_list",
+        "add_to_cart",
+        "remove_from_cart",
+        "begin_checkout",
+        "purchase",
+        "login",
+        "sign_up",
+        "share",
+        "view_promotion",
+        "select_promotion"
+      ],
+      "description": "What happened (canonical; GA4 recommended names)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "page_path": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "URL path",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "page_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "home",
+        "listing",
+        "product_detail",
+        "article",
+        "recipe",
+        "nutrition",
+        "search_results",
+        "cart",
+        "checkout",
+        "account",
+        "other",
+        null
+      ],
+      "description": "Page template",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "content_group": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "shop",
+        "product",
+        "inspiration",
+        "nutrition",
+        "recipes",
+        "occasions",
+        "sustainability",
+        "account",
+        "other",
+        null
+      ],
+      "description": "Site section",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "content_topic": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "indulgence",
+        "balance",
+        "nutrition",
+        "portion",
+        "restriction",
+        "occasion_ideas",
+        "recipes",
+        "gifting",
+        "sourcing",
+        "sustainability",
+        "self_care",
+        "product_info",
+        null
+      ],
+      "description": "Editorial topic (canonical; see content_topic_catalog.csv)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "content_topic_raw": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Topic as the client tags it (keeps source detail)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "occasion": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "coffee_break",
+        "after_dinner",
+        "tv_evening",
+        "sharing",
+        "gifting",
+        "lunchbox",
+        "other",
+        null
+      ],
+      "description": "Consumption occasion the content is about",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "content_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Article / recipe / content item id",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "search_term": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Site search text as typed",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "search_results_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Number of search results",
+      "x-canonical-type": "integer",
+      "x-pii": "none"
+    },
+    "product_key": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product key (brand-sub_brand) as used by order management",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "product_category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "cookies",
+        "chocolate",
+        "beauty",
+        "other",
+        null
+      ],
+      "description": "Product category",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "quantity": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Quantity (cart / purchase)",
+      "x-canonical-type": "integer",
+      "x-pii": "none"
+    },
+    "unit_price": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Unit price",
+      "x-canonical-type": "number",
+      "x-pii": "none"
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 currency",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "transaction_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Web order reference (purchase)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "order_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Order value (purchase)",
+      "x-canonical-type": "number",
+      "x-pii": "none"
+    },
+    "engagement_time_ms": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Foreground time on the page before this event",
+      "x-canonical-type": "integer",
+      "x-pii": "none"
+    },
+    "scroll_depth_pct": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Scroll depth reached (scroll events)",
+      "x-canonical-type": "integer",
+      "x-pii": "none"
+    }
+  }
+}

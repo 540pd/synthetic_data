@@ -23,8 +23,8 @@ identity_link,id_namespace,string,true,true,,none,salesforce.contact_id;salesfor
 identity_link,id_value,string,true,true,,direct,,,Identifier normalised for matching (ids fixed / emails lower-cased / phones E.164)
 identity_link,id_value_raw,string,false,false,,direct,,,Identifier exactly as delivered
 identity_link,id_type,string,true,false,,none,person_key;login_key;contact_point;transaction_ref;cookie;device;social_handle,,Role of the identifier
-identity_link,source_system,string,true,false,,none,,,Source the identifier was seen in
-identity_link,source_object,string,true,false,,none,,,Source object it was seen in
+identity_link,source_system,string,true,true,,none,,,Source the identifier was seen in
+identity_link,source_object,string,true,true,,none,,,Source object it was seen in
 identity_link,source_record_id,string,true,false,,none,,,Record it was seen in
 identity_link,customer_id,string,false,false,,none,,^cus_[0-9a-f]{32}$,Resolved customer: 'cus_' + UUIDv5 of the anchor identifier (see conventions); null = unresolved or blocked_by_policy (kept to measure linkage)
 identity_link,is_anchor,boolean,true,false,,none,,,True for the identifier that defines the customer (anchor_precedence: cpg_demo Contact.Id; else GA client id for anonymous visitors)
@@ -57,11 +57,12 @@ contact_point,bounce_reason,string,false,false,,none,,,Bounce reason as delivere
 consent,consent_id,string,true,true,,none,,,<source_system>:<source_object>:<source_record_id>:<channel>_<purpose>
 consent,client_id,string,true,false,,none,,^[a-z0-9_]+$,Client / tenant
 consent,individual_id,string,false,false,individual.individual_id,none,,,Individual the consent belongs to
+consent,subject_ref,string,true,false,,quasi,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of who the consent belongs to (salesforce.contact_id:<id> or web.ga_client_id:<id>)
 consent,source_system,string,true,false,,none,,,Source system
 consent,source_object,string,true,false,,none,,,Source object
 consent,source_record_id,string,true,false,,none,,,Record id as delivered
 consent,channel,string,true,false,,none,email;phone;sms;fax;postal;app;web;all,,Channel the consent covers
-consent,purpose,string,true,false,,none,marketing;service;profiling,,Purpose the consent covers
+consent,purpose,string,true,false,,none,marketing;service;profiling;analytics;personalization;advertising,,Purpose the consent covers
 consent,status,string,true,false,,none,opt_in;opt_out;unknown,,Consent state
 consent,captured_at,datetime,false,false,,none,,,When this state was given / withdrawn (null when the source keeps no timestamp)
 consent,source_field,string,true,false,,none,,,Raw field the state came from (e.g. HasOptedOutOfEmail)

@@ -5,19 +5,37 @@ writes one CSV per canonical entity to --out, and validates every produced row a
 canonical JSON Schema (type, enum, pattern, required, primary-key uniqueness).
 
 It knows nothing about any source: everything comes from the mapping, the contract and the value maps.
-Seed of the generic harmonize engine (step 5).
+Seed of the generic harmonize engine (step 5). Mapping language: data_model/mappings/README.md.
 
 Usage: python scripts/apply_mapping.py --out <dir> [--client cpg_demo]
 """
 import argparse, csv, json, re
 from collections import Counter, defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LINEAGE = ["client_id", "source_system", "source_object", "source_record_id"]
 DT_IN = ["%Y-%m-%dT%H:%M:%SZ", "%Y-%m-%dT%H:%M:%S.%fZ", "%Y-%m-%d %H:%M:%S.%f UTC", "%Y-%m-%d %H:%M:%S UTC", "%Y-%m-%d"]
+PLACEHOLDER = re.compile(r"\{(\$?[A-Za-z_][\w.]*(?:\{\w+\})?)\}")
 issues = Counter()
+
+
+def get(rec, path):
+    """Read a raw field: 'a', 'a.b' (nested object) or 'arr{key}' / 'a.arr{key}' (key-value array)."""
+    if rec is None:
+        return None
+    key = None
+    m = re.fullmatch(r"(.+)\{(\w+)\}", path)
+    if m:
+        path, key = m.group(1), m.group(2)
+    v = rec
+    for part in path.split("."):
+        if not isinstance(v, dict):
+            return None
+        v = v.get(part)
+    if key is not None:
+        return next((x.get("value") for x in (v or []) if isinstance(x, dict) and x.get("key") == key), None)
+    return None if v == "" else v
 
 
 def parse_dt(v):
@@ -26,14 +44,23 @@ def parse_dt(v):
             return datetime.strptime(v, f)
         except ValueError:
             pass
-    return None
+    try:
+        d = datetime.fromisoformat(v)
+        return d.astimezone(timezone.utc).replace(tzinfo=None) if d.tzinfo else d
+    except ValueError:
+        return None
 
 
 def transform(v, t, ctx):
     name = t if isinstance(t, str) else next(iter(t))
     if v is None:
         return None
-    s = v if isinstance(v, str) else str(v)
+    if name == "to_string" or isinstance(v, bool):
+        s = ("true" if v else "false") if isinstance(v, bool) else str(int(v)) if isinstance(v, float) and v.is_integer() else str(v)
+        if name == "to_string":
+            return s
+    else:
+        s = v if isinstance(v, str) else str(v)
     if name == "trim":
         return s.strip() or None
     if name == "lower":
@@ -66,8 +93,6 @@ def transform(v, t, ctx):
             return int(float(s))
         except ValueError:
             return None
-    if name == "to_string":
-        return str(int(v)) if isinstance(v, float) and v.is_integer() else str(v)
     if name == "e164":
         d = re.sub(r"\D", "", s)
         if len(d) == 10 and ctx["defaults"].get("e164_country") in ("US", "CA"):
@@ -81,6 +106,12 @@ def transform(v, t, ctx):
     raise ValueError(name)
 
 
+def scalar_text(v):
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    return str(v)
+
+
 def evaluate(expr, rec, var, ctx):
     if "const" in expr:
         return expr["const"]
@@ -91,22 +122,22 @@ def evaluate(expr, rec, var, ctx):
                 return v
         return None
     if "template" in expr:
-        keys = re.findall(r"{(\w+)}", expr["template"])
-        if any(rec.get(k) in (None, "") for k in keys):
+        vals = {p: (get(var, p.split(".", 1)[1]) if p.startswith("$") else get(rec, p)) for p in PLACEHOLDER.findall(expr["template"])}
+        if any(v in (None, "") for v in vals.values()):
             return None
-        v = expr["template"].format(**{k: rec[k] for k in keys})
+        v = PLACEHOLDER.sub(lambda m: scalar_text(vals[m.group(1)]), expr["template"])
     elif "var" in expr:
-        v = var
+        name, _, rest = expr["var"].partition(".")
+        v = get(var, rest) if rest else var
     else:
-        v = rec.get(expr["from"])
-        v = None if v == "" else v
+        v = get(rec, expr["from"])
     for t in expr.get("transform", []):
         v = transform(v, t, ctx)
     return v
 
 
 def holds(cond, rec):
-    nn = lambda f: rec.get(f) not in (None, "")
+    nn = lambda f: get(rec, f) not in (None, "")
     if not cond:
         return True
     if "not_null" in cond:
@@ -114,10 +145,24 @@ def holds(cond, rec):
     if "any_not_null" in cond:
         return any(nn(f) for f in cond["any_not_null"])
     if "equals" in cond:
-        return str(rec.get(cond["equals"]["field"])).lower() == str(cond["equals"]["value"]).lower()
+        return scalar_text(get(rec, cond["equals"]["field"])).lower() == str(cond["equals"]["value"]).lower()
     if "any" in cond:
         return any(holds(c, rec) for c in cond["any"])
     raise ValueError(cond)
+
+
+def chosen(emit, recs):
+    """Indices of records an emit with distinct_on may use: one per distinct key (first, or first with prefer_not_null)."""
+    d = emit.get("distinct_on")
+    if not d:
+        return None
+    key, prefer = (d, None) if isinstance(d, str) else (d["key"], d.get("prefer_not_null"))
+    pick = {}
+    for i, r in enumerate(recs):
+        k = scalar_text(get(r, key))
+        if k not in pick or (prefer and get(recs[pick[k]], prefer) is None and get(r, prefer) is not None):
+            pick[k] = i
+    return set(pick.values())
 
 
 def load_records(m):
@@ -133,6 +178,8 @@ def load_records(m):
         if bad:
             issues[f"{path.name}: {bad} rows with wrong field count read as-is (no source repair configured)"] += 1
         return path, [dict(zip(header, r)) for r in rows[1:]]
+    if path.suffix == ".ndjson":
+        return path, [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     return path, json.loads(path.read_text(encoding="utf-8"))
 
 
@@ -141,7 +188,7 @@ def type_ok(v, t):
             "number": isinstance(v, (int, float)) and not isinstance(v, bool), "boolean": isinstance(v, bool)}[t]
 
 
-def validate(ent, rows, schema):
+def validate(rows, schema):
     props, req = schema["properties"], set(schema["required"]) - set(schema.get("x-resolution-columns", []))
     errs = Counter()
     for r in rows:
@@ -179,19 +226,30 @@ def main():
         ctx = {"maps": json.loads((ROOT / m["value_maps"]).read_text())["maps"], "defaults": m.get("defaults", {})}
         path, recs = load_records(m)
         before = {k: len(v) for k, v in produced.items()}
-        for rec in recs:
-            lineage = {"client_id": m["client_id"], "source_system": m["source_system"],
-                       "source_object": m["source_object"], "source_record_id": rec.get(m["record_id"])}
-            for target in m["targets"]:
-                ent = target["entity"]
-                if ent not in schemas:
-                    schemas[ent] = json.loads((ROOT / "data_model/data_schema/canonical" / m["canonical_domain"] / f"{ent}.schema.json").read_text())
-                cols = schemas[ent]["x-column-order"]
-                for emit in target["emit"]:
+        for target in m["targets"]:
+            ent = target["entity"]
+            dom = target.get("canonical_domain", m["canonical_domain"])
+            if ent not in schemas:
+                schemas[ent] = json.loads((ROOT / "data_model/data_schema/canonical" / dom / f"{ent}.schema.json").read_text())
+            cols = schemas[ent]["x-column-order"]
+            for emit in target["emit"]:
+                allowed = chosen(emit, recs)
+                lin = emit.get("lineage", {})
+                for i, rec in enumerate(recs):
+                    if allowed is not None and i not in allowed:
+                        continue
                     if not holds(emit.get("when"), rec):
                         continue
+                    lineage = {"client_id": m["client_id"], "source_system": m["source_system"],
+                               "source_object": lin.get("source_object", m["source_object"]),
+                               "source_record_id": scalar_text(get(rec, lin.get("record_id", m["record_id"])))}
                     ex = emit.get("explode")
-                    values = [x for x in (rec.get(ex["from"]) or "").split(ex["separator"]) if x.strip()] if ex else [None]
+                    if ex and "array" in ex:
+                        values = [x for x in (get(rec, ex["array"]) or []) if isinstance(x, dict)]
+                    elif ex:
+                        values = [x for x in (get(rec, ex["from"]) or "").split(ex["separator"]) if x.strip()]
+                    else:
+                        values = [None]
                     for var in values:
                         row = {c: None for c in cols}
                         row.update({k: v for k, v in lineage.items() if k in row})
@@ -207,15 +265,15 @@ def main():
             w = csv.DictWriter(f, fieldnames=schemas[ent]["x-column-order"], lineterminator="\n")
             w.writeheader()
             w.writerows([{k: ("true" if v is True else "false" if v is False else v) for k, v in r.items()} for r in rows])
-        errs = validate(ent, rows, schemas[ent])
+        errs = validate(rows, schemas[ent])
         total_err += sum(errs.values())
-        print(f"{ent:18} rows={len(rows):4}  " + ("valid" if not errs else f"{sum(errs.values())} violations"))
+        print(f"{ent:18} rows={len(rows):5}  " + ("valid" if not errs else f"{sum(errs.values())} violations"))
         for e, n in errs.most_common(8):
-            print(f"    {n:3}x {e}")
+            print(f"    {n:4}x {e}")
     if issues:
         print("\ntransform issues:")
         for e, n in issues.most_common(12):
-            print(f"    {n:3}x {e}")
+            print(f"    {n:4}x {e}")
     print(f"\n{total_err} schema violations; output in {out}")
 
 

@@ -31,14 +31,26 @@ def tname(t):
     return t if isinstance(t, str) else next(iter(t))
 
 
-def walk_expr(expr, fields, maps_used):
+PLACEHOLDER = re.compile(r"\{(\$?[A-Za-z_][\w.]*(?:\{\w+\})?)\}")
+
+
+def walk_expr(expr, fields, maps_used, array=None):
     """Collect source fields read and value maps used by a column expression."""
     if "from" in expr:
         fields.add(expr["from"])
     if "template" in expr:
-        fields.update(re.findall(r"{(\w+)}", expr["template"]))
+        for ph in PLACEHOLDER.findall(expr["template"]):
+            if ph.startswith("$"):
+                walk_expr({"var": ph[1:]}, fields, maps_used, array)
+            else:
+                fields.add(ph)
+    if "var" in expr and "." in expr["var"]:
+        if not array:
+            errors.append(f"var {expr['var']!r} reads a field but the emit does not explode an array")
+        else:
+            fields.add(f"{array}[].{expr['var'].split('.', 1)[1]}")
     for sub in expr.get("coalesce", []):
-        walk_expr(sub, fields, maps_used)
+        walk_expr(sub, fields, maps_used, array)
     for t in expr.get("transform", []):
         if tname(t) not in TRANSFORMS:
             errors.append(f"unknown transform {tname(t)!r}")
@@ -82,20 +94,22 @@ def check(path):
     tag = path.relative_to(ROOT).as_posix()
     contract = json.loads((ROOT / m["source_contract"]).read_text(encoding="utf-8"))
     body = contract.get("items", contract)
+    src_props = contract.get("x-fields") or body["properties"]
     src_cols = set(contract["x-column-order"])
     vmaps = json.loads((ROOT / m["value_maps"]).read_text(encoding="utf-8"))["maps"]
-    cdir = ROOT / "data_model" / "data_schema" / "canonical" / m["canonical_domain"]
     n_emit = 0
     produced = {}
     for target in m["targets"]:
         ent = target["entity"]
-        sp = cdir / f"{ent}.schema.json"
+        sp = ROOT / "data_model" / "data_schema" / "canonical" / target.get("canonical_domain", m["canonical_domain"]) / f"{ent}.schema.json"
         if not sp.exists():
             errors.append(f"{tag}: unknown canonical entity {ent!r}")
             continue
         schema = json.loads(sp.read_text(encoding="utf-8"))
-        if schema.get("x-model-version") != m["canonical_model_version"]:
-            warnings.append(f"{tag}: written for model {m['canonical_model_version']}, schema is {schema.get('x-model-version')}")
+        dom = target.get("canonical_domain", m["canonical_domain"])
+        want = m["canonical_model_version"] if isinstance(m["canonical_model_version"], str) else m["canonical_model_version"].get(dom)
+        if schema.get("x-model-version") != want:
+            warnings.append(f"{tag}: {ent} written for {dom} model {want}, schema is {schema.get('x-model-version')}")
         props = schema["properties"]
         need = set(schema["required"]) - LINEAGE - set(schema.get("x-resolution-columns", []))
         for i, emit in enumerate(target["emit"]):
@@ -109,8 +123,15 @@ def check(path):
             fields.update(w.get("any_not_null", []))
             for c in w.get("any", []):
                 fields.update([c.get("not_null")] if "not_null" in c else [c["equals"]["field"]] if "equals" in c else [])
-            if "explode" in emit:
-                fields.add(emit["explode"]["from"])
+            ex = emit.get("explode", {})
+            if "from" in ex:
+                fields.add(ex["from"])
+            array = ex.get("array")
+            d = emit.get("distinct_on")
+            if d:
+                fields.update([d] if isinstance(d, str) else [d["key"]] + ([d["prefer_not_null"]] if d.get("prefer_not_null") else []))
+            if "record_id" in emit.get("lineage", {}):
+                fields.add(emit["lineage"]["record_id"])
             cols = emit["columns"]
             for col, expr in cols.items():
                 if col not in props:
@@ -118,7 +139,7 @@ def check(path):
                     continue
                 if col in LINEAGE:
                     warnings.append(f"{where}: {col} is automatic lineage; mapping it is redundant")
-                walk_expr(expr, fields, maps_used)
+                walk_expr(expr, fields, maps_used, array)
                 spec = props[col]
                 allowed = spec.get("enum")
                 outs = outputs(expr, vmaps)
@@ -138,7 +159,7 @@ def check(path):
                 if name not in vmaps:
                     errors.append(f"{where}: value map {name!r} not defined")
                     continue
-                src = body["properties"].get(expr.get("from"), {})
+                src = src_props.get(expr.get("from"), {})
                 src_vals = src.get("x-picklist-values") or src.get("enum") or []
                 gaps = [v for v in src_vals if v not in vmaps[name]] if "_default" not in vmaps[name] else []
                 if gaps:

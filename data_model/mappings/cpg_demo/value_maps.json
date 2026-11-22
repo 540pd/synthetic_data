@@ -64,6 +64,102 @@
     "opt_in_flag_to_status": {
       "true": "opt_in",
       "false": "opt_out"
+    },
+    "web_traffic_medium": {
+      "organic": "organic",
+      "cpc": "paid_search",
+      "social": "social",
+      "email": "email",
+      "referral": "referral",
+      "display": "display",
+      "affiliate": "affiliate",
+      "none": "direct",
+      "_default": "unknown"
+    },
+    "web_page_type": {
+      "home": "home",
+      "product_listing": "listing",
+      "product_detail": "product_detail",
+      "article": "article",
+      "recipe": "recipe",
+      "nutrition": "nutrition",
+      "search_results": "search_results",
+      "cart": "cart",
+      "checkout": "checkout",
+      "account": "account",
+      "_default": "other"
+    },
+    "web_content_group": {
+      "shop": "shop",
+      "product": "product",
+      "inspiration": "inspiration",
+      "nutrition": "nutrition",
+      "recipes": "recipes",
+      "occasions": "occasions",
+      "sustainability": "sustainability",
+      "account": "account",
+      "_default": "other"
+    },
+    "web_content_topic": {
+      "indulgence_treats": "indulgence",
+      "mindful_balance": "balance",
+      "nutrition_facts": "nutrition",
+      "portion_guidance": "portion",
+      "recipes": "recipes",
+      "gifting_ideas": "gifting",
+      "ingredient_sourcing": "sourcing",
+      "sustainability": "sustainability",
+      "skincare_routine": "self_care",
+      "sun_care": "self_care",
+      "product_range": "product_info"
+    },
+    "web_occasion": {
+      "coffee_break": "coffee_break",
+      "after_dinner": "after_dinner",
+      "tv_evening": "tv_evening",
+      "sharing": "sharing",
+      "gifting": "gifting",
+      "lunchbox": "lunchbox",
+      "_default": "other"
+    },
+    "web_event_type": {
+      "page_view": "page_view",
+      "scroll": "scroll",
+      "search": "search",
+      "select_content": "select_content",
+      "view_item": "view_item",
+      "view_item_list": "view_item_list",
+      "add_to_cart": "add_to_cart",
+      "remove_from_cart": "remove_from_cart",
+      "begin_checkout": "begin_checkout",
+      "purchase": "purchase",
+      "login": "login",
+      "sign_up": "sign_up",
+      "share": "share",
+      "view_promotion": "view_promotion",
+      "select_promotion": "select_promotion"
+    },
+    "web_device_type": {
+      "mobile": "mobile",
+      "desktop": "desktop",
+      "tablet": "tablet",
+      "_default": "other"
+    },
+    "product_category": {
+      "Cookies": "cookies",
+      "Chocolate": "chocolate",
+      "Beauty": "beauty",
+      "_default": "other"
+    },
+    "web_consent_purpose": {
+      "analytics": "analytics",
+      "personalization": "personalization",
+      "advertising": "advertising",
+      "functional": "service"
+    },
+    "consented_flag_to_status": {
+      "true": "opt_in",
+      "false": "opt_out"
     }
   }
 }

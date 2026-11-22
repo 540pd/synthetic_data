@@ -1,16 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "consent",
-  "description": "A person's permission state for a channel and purpose, with when it was captured.",
+  "description": "A permission state for a channel and purpose, with when it was captured. The subject is a person record or, for web consent, a browser.",
   "x-schema-kind": "canonical",
   "x-layer": "harmonized",
   "x-domain": "customer",
-  "x-model-version": "0.4.0",
+  "x-model-version": "0.5.0",
   "x-composed-from": [
     "data_model/canonical_model/customer/entities.json",
     "data_model/canonical_model/customer/fields.csv"
   ],
-  "x-grain": "one row per individual x channel x purpose per source record (latest state as delivered)",
+  "x-grain": "one row per subject x channel x purpose per source record (latest state as delivered; web: one row per visit x purpose)",
   "x-primary-key": [
     "consent_id"
   ],
@@ -23,7 +23,7 @@
   "x-data-cloud-equivalent": "Contact Point Type Consent",
   "x-fed-by": [
     "salesforce Contact opt-outs and Marketing_Opt_In__c",
-    "web marketing_opt_in (later)"
+    "web_analytics consent manager (per visit, per purpose)"
   ],
   "x-conventions": {
     "grain": "Harmonized canonical rows are per SOURCE record (no merging). Merging into one person happens in golden/customer_360 using identity_link.",
@@ -45,6 +45,7 @@
     "consent_id",
     "client_id",
     "individual_id",
+    "subject_ref",
     "source_system",
     "source_object",
     "source_record_id",
@@ -59,6 +60,7 @@
   "required": [
     "consent_id",
     "client_id",
+    "subject_ref",
     "source_system",
     "source_object",
     "source_record_id",
@@ -90,6 +92,13 @@
       "x-canonical-type": "string",
       "x-pii": "none",
       "x-references": "individual.individual_id"
+    },
+    "subject_ref": {
+      "type": "string",
+      "pattern": "^[a-z_]+\\.[a-z_]+:.+$",
+      "description": "Identity ref of who the consent belongs to (salesforce.contact_id:<id> or web.ga_client_id:<id>)",
+      "x-canonical-type": "string",
+      "x-pii": "quasi"
     },
     "source_system": {
       "type": "string",
@@ -130,7 +139,10 @@
       "enum": [
         "marketing",
         "service",
-        "profiling"
+        "profiling",
+        "analytics",
+        "personalization",
+        "advertising"
       ],
       "description": "Purpose the consent covers",
       "x-canonical-type": "string",

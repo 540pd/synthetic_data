@@ -5,16 +5,18 @@
   "x-schema-kind": "canonical",
   "x-layer": "harmonized",
   "x-domain": "customer",
-  "x-model-version": "0.4.0",
+  "x-model-version": "0.5.0",
   "x-composed-from": [
     "data_model/canonical_model/customer/entities.json",
     "data_model/canonical_model/customer/fields.csv"
   ],
-  "x-grain": "one row per identifier value per namespace",
+  "x-grain": "one row per identifier value per namespace per source object that observed it (the same identifier seen by two sources = two observations; resolution merges them)",
   "x-primary-key": [
     "client_id",
     "id_namespace",
-    "id_value"
+    "id_value",
+    "source_system",
+    "source_object"
   ],
   "x-foreign-keys": [],
   "x-data-cloud-equivalent": "Party Identification + Unified Link Individual",
