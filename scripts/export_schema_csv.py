@@ -15,13 +15,13 @@ OUT = SCHEMAS / "schema_dictionary.csv"
 
 COLS = ["layer", "schema_kind", "client_id", "source_system", "source_object", "dataset", "contract_version",
         "column_position", "column_name", "sf_api_name", "sf_type", "json_type", "required", "primary_key",
-        "origin", "pii", "group", "references", "allowed_values", "pattern", "description", "schema_file"]
+        "origin", "pii", "group", "references", "allowed_values", "pattern", "derivation", "description", "schema_file"]
 
 
 def rows_for(path):
     s = json.loads(path.read_text(encoding="utf-8"))
     kind = s.get("x-schema-kind")
-    if kind not in ("source_contract", "seed_manifest", "canonical"):
+    if kind not in ("source_contract", "seed_manifest", "canonical", "curated"):
         return []
     body = s.get("items", s)
     props = s.get("x-fields") or body["properties"]  # nested contracts keep a flat leaf-path map in x-fields
@@ -39,11 +39,11 @@ def rows_for(path):
             "source_system": s.get("x-source-system", ""), "source_object": s.get("x-source-object", ""),
             "dataset": s["title"], "contract_version": s.get("x-contract-version", ""),
             "column_position": i, "column_name": col, "sf_api_name": p.get("x-sf-api-name", ""),
-            "sf_type": p.get("x-sf-type", "") or p.get("x-canonical-type", ""), "json_type": "|".join(t) if isinstance(t, list) else t,
+            "sf_type": p.get("x-sf-type", "") or p.get("x-canonical-type", "") or p.get("x-curated-type", ""), "json_type": "|".join(t) if isinstance(t, list) else t,
             "required": col in req, "primary_key": col in pk, "origin": p.get("x-origin", ""),
             "pii": p.get("x-pii", ""), "group": p.get("x-group", ""), "references": p.get("x-references", ""),
             "allowed_values": ";".join(v for v in values if v is not None), "pattern": "" if p.get("x-picklist-values") else p.get("pattern", ""),
-            "description": p.get("description", ""), "schema_file": path.relative_to(ROOT).as_posix(),
+            "derivation": p.get("x-derivation", ""), "description": p.get("description", ""), "schema_file": path.relative_to(ROOT).as_posix(),
         })
     return out
 

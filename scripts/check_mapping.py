@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CLIENT = sys.argv[1] if len(sys.argv) > 1 else "cpg_demo"
 MAPDIR = ROOT / "data_model" / "mappings" / CLIENT
-LINEAGE = {"client_id", "source_system", "source_object", "source_record_id"}
+LINEAGE = {"client_id", "source_system", "source_object", "source_record_id", "as_of_date"}
 TRANSFORMS = {"trim", "lower", "upper", "strip", "keep_if", "map", "to_bool", "to_date", "to_datetime_utc",
               "to_number", "to_int", "to_string", "e164", "is_not_null", "left", "prefix"}
 OUT_TYPE = {"to_bool": "boolean", "is_not_null": "boolean", "to_number": "number", "to_int": "integer",

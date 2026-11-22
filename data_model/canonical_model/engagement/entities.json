@@ -1,6 +1,6 @@
 {
   "domain": "engagement",
-  "model_version": "0.2.0",
+  "model_version": "0.3.0",
   "description": "Source-agnostic digital engagement model (harmonized layer, canonical tier): what people do on web / app touchpoints, over time. Any web or app analytics platform maps into these entities; HS logic reads only from here.",
   "conventions": {
     "grain": "One row per source session / event. Exact duplicate deliveries of the same event (same event id) are collapsed; nothing else is aggregated.",
@@ -9,7 +9,8 @@
     "identity_refs": "Who did it is recorded as identity references '<id_namespace>:<id_value>' using the identity_link namespaces of the customer domain (e.g. web.ga_client_id:123.456, salesforce.user_id:005...). customer_id is never stored here: it is resolved through identity_link in golden, so anonymous behaviour attaches to a customer retroactively once the browser is identified.",
     "taxonomies": "content_group, content_topic, occasion, page_type, traffic_medium and event_type use canonical values owned by this model; each client's mapping translates its own page taxonomy. content_topic values and their cross-source signal themes live in content_topic_catalog.csv.",
     "derived": "No derived measures (session duration, event counts, bounce, engaged-session flags, topic mixes, return-visit counts). Those belong in curated.",
-    "datetime": "ISO 8601 UTC, YYYY-MM-DDThh:mm:ssZ"
+    "datetime": "ISO 8601 UTC, YYYY-MM-DDThh:mm:ssZ",
+    "snapshots": "Every row carries as_of_date = extract date of the raw file it came from (lineage, filled automatically). Harmonized files hold the latest extract per source; when daily extracts accumulate, history is kept by adding as_of_date to the key."
   },
   "entities": {
     "digital_session": {

@@ -4,6 +4,7 @@ digital_session,client_id,string,true,false,,none,,^[a-z0-9_]+$,Client / tenant
 digital_session,source_system,string,true,false,,none,,,Source system (e.g. web_analytics)
 digital_session,source_object,string,true,false,,none,,,Source object (e.g. visit)
 digital_session,source_record_id,string,true,false,,none,,,Visit id as delivered
+digital_session,as_of_date,date,true,false,,none,,,Extract (snapshot) date of the raw file the row came from
 digital_session,touchpoint,string,true,false,,none,web;app,,Digital touchpoint
 digital_session,browser_ref,string,true,false,,quasi,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of the browser / app install (e.g. web.ga_client_id:<id>)
 digital_session,device_ref,string,false,false,,quasi,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of the device / platform profile (e.g. web.device_id:<id>)
@@ -29,6 +30,7 @@ digital_event,client_id,string,true,false,,none,,^[a-z0-9_]+$,Client / tenant
 digital_event,source_system,string,true,false,,none,,,Source system
 digital_event,source_object,string,true,false,,none,,,Source object (e.g. event)
 digital_event,source_record_id,string,true,false,,none,,,Event id as delivered
+digital_event,as_of_date,date,true,false,,none,,,Extract (snapshot) date of the raw file the row came from
 digital_event,session_id,string,true,false,digital_session.session_id,none,,,Visit the event belongs to
 digital_event,browser_ref,string,true,false,,quasi,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of the browser / app install
 digital_event,login_ref,string,false,false,,none,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of the logged-in account at the time of the event

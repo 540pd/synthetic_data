@@ -6,8 +6,8 @@
   "source_contract": "data_model/data_schema/raw/commercial/commerce/salesforce/order_management/salesforce_order_item.schema.json",
   "canonical_domain": "commerce",
   "canonical_model_version": {
-    "commerce": "0.1.0",
-    "customer": "0.6.0"
+    "commerce": "0.2.0",
+    "customer": "0.7.0"
   },
   "mapping_version": "0.1.0",
   "record_id": "Id",

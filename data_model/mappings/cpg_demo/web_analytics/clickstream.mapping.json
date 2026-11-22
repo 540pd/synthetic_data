@@ -6,8 +6,8 @@
   "source_contract": "data_model/data_schema/raw/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.schema.json",
   "canonical_domain": "engagement",
   "canonical_model_version": {
-    "engagement": "0.2.0",
-    "customer": "0.6.0"
+    "engagement": "0.3.0",
+    "customer": "0.7.0"
   },
   "mapping_version": "0.2.0",
   "record_id": "eventId",

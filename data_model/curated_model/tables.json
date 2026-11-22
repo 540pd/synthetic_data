@@ -1,0 +1,89 @@
+{
+  "model_version": "0.1.0",
+  "description": "Curated layer for the customer, engagement and commerce domains: identity resolution, monthly behaviour facts per customer, 3-vs-3-month change per indicator, and Hidden Signals evidence. Every derived column states its derivation; indicators and evidence rules are catalogues (data), so new use cases add rows, not code.",
+  "parameters": {
+    "as_of_date": "2026-06-30",
+    "window": "last 3 complete calendar months up to as_of_date (2026-04 .. 2026-06)",
+    "baseline": "the 3 calendar months before the window (2026-01 .. 2026-03)",
+    "month": "calendar month of the event / order timestamp in UTC, 'YYYY-MM'",
+    "customer_id_namespace": "6f1d3c2a-8b4e-5a7f-9c0d-2e4b6a8c0f13 (same as the customer model)",
+    "natural_language_search": "search_term with 4 or more words, or starting with is / how / can / what / why / should / does / which",
+    "content_event": "digital_event with content_group in (inspiration, nutrition, recipes, occasions, sustainability)",
+    "valid_order": "sales_order with order_status <> 'cancelled'"
+  },
+  "conventions": {
+    "files": "data/curated/<domain>/<table>.csv",
+    "inputs": "Curated tables read only harmonized canonical tables and other curated tables - never raw.",
+    "customer_key": "Every per-customer table is keyed by customer_id from customer_identity_map; behaviour reaches a customer through its identity refs (login_ref / browser_ref / buyer_ref).",
+    "ground_truth": "The seed manifest is never an input; it is only used afterwards to test that evidence separates seeded roles.",
+    "inference": "Curated stops at evidence. Labels (Understanding Need, Brand Act, confidence, alternative readings) belong to the Hidden Signals inference layer."
+  },
+  "tables": {
+    "customer_identity_map": {
+      "domain": "customer",
+      "description": "Every identifier any source holds, merged across observing sources and resolved to a customer.",
+      "grain": "one row per identifier (client_id x id_namespace x id_value)",
+      "primary_key": ["client_id", "id_namespace", "id_value"],
+      "source_tables": ["harmonized.customer.identity_link", "harmonized.customer.individual"],
+      "resolution_rules": [
+        "1 Anchors: salesforce.contact_id seen on a Contact (individual not deleted) -> customer_id = 'cus_' + uuid5(namespace, client_id|salesforce.contact_id|value). match_rule anchor, confidence 1.0.",
+        "2 Same id seen by another source (e.g. Order buyer ids after 15-char normalisation) -> exact_key to that anchor, confidence 1.0.",
+        "3 linked_via chains are followed until an anchor is reached (web.user_id -> salesforce.user_id -> salesforce.contact_id; web.device_id -> web.ga_client_id -> ...; web.transaction_id -> buyer contact or browser). match_rule via_linked_record, confidence 0.95 per hop (min 0.8).",
+        "4 email / phone observed on a Contact resolve to that Contact (exact_email / exact_phone, confidence 1.0).",
+        "5 A browser (web.ga_client_id) whose chain never reaches a Contact anchors an anonymous customer: customer_id = 'cus_' + uuid5(namespace, client_id|web.ga_client_id|value), resolution_status anonymous_anchor.",
+        "6 social.* identifiers: blocked_by_policy, never resolved. Anything else not reaching an anchor: unresolved (e.g. internal staff logins)."
+      ]
+    },
+    "customer_registry": {
+      "domain": "customer",
+      "description": "One row per resolved customer: what anchors it and whether it is known or anonymous.",
+      "grain": "one row per customer_id",
+      "primary_key": ["customer_id"],
+      "source_tables": ["curated.customer.customer_identity_map"]
+    },
+    "customer_web_activity_monthly": {
+      "domain": "engagement",
+      "description": "Per customer per month: how often they visit, return, read content, search and convert.",
+      "grain": "one row per customer_id x month with at least one session",
+      "primary_key": ["customer_id", "month"],
+      "source_tables": ["harmonized.engagement.digital_session", "harmonized.engagement.digital_event", "curated.customer.customer_identity_map"],
+      "attribution": "A session belongs to the customer its browser_ref resolves to (so anonymous sessions attach retroactively once the browser is identified); login_ref is used when the browser is unresolved."
+    },
+    "customer_content_theme_monthly": {
+      "domain": "engagement",
+      "description": "Per customer per month per signal theme: how much content of that theme they consumed and whether they mixed it with other themes in the same visit.",
+      "grain": "one row per customer_id x month x signal_theme with at least one content view",
+      "primary_key": ["customer_id", "month", "signal_theme"],
+      "source_tables": ["harmonized.engagement.digital_event", "data_model/canonical_model/engagement/content_topic_catalog.csv", "curated.customer.customer_identity_map"]
+    },
+    "customer_purchase_monthly": {
+      "domain": "commerce",
+      "description": "Per customer per month: orders, spend, channels and basket composition.",
+      "grain": "one row per customer_id x month with at least one valid order",
+      "primary_key": ["customer_id", "month"],
+      "source_tables": ["harmonized.commerce.sales_order", "harmonized.commerce.sales_order_line", "harmonized.commerce.product", "harmonized.commerce.product_claim", "curated.customer.customer_identity_map"],
+      "attribution": "An order belongs to the customer its buyer_ref resolves to; guest orders through the web transaction id -> browser chain."
+    },
+    "customer_purchase_mix_monthly": {
+      "domain": "commerce",
+      "description": "Per customer per month, units and orders by category x indulgence tier x pack size (the pack-mix view).",
+      "grain": "one row per customer_id x month x category x indulgence_tier x pack_size",
+      "primary_key": ["customer_id", "month", "category", "indulgence_tier", "pack_size"],
+      "source_tables": ["harmonized.commerce.sales_order", "harmonized.commerce.sales_order_line", "harmonized.commerce.product", "curated.customer.customer_identity_map"]
+    },
+    "customer_signal_change": {
+      "domain": "signals",
+      "description": "Per customer per indicator: baseline vs window value, change and direction (3 vs 3 months). Indicators are defined in indicator_catalog.csv.",
+      "grain": "one row per customer_id x indicator_code (customers with any activity in baseline or window)",
+      "primary_key": ["customer_id", "indicator_code"],
+      "source_tables": ["curated.engagement.customer_web_activity_monthly", "curated.engagement.customer_content_theme_monthly", "curated.commerce.customer_purchase_monthly", "curated.commerce.customer_purchase_mix_monthly", "data_model/curated_model/indicator_catalog.csv"]
+    },
+    "hs_customer_evidence": {
+      "domain": "signals",
+      "description": "Per customer per Hidden Signal evidence item: the observed value, whether it supports or counters the signal, and where it came from. Evidence items are defined in hs_evidence_catalog.csv (HS01 today). Individual evidence and market context sit side by side; no single row decides.",
+      "grain": "one row per customer_id x use_case x evidence_code",
+      "primary_key": ["customer_id", "use_case", "evidence_code"],
+      "source_tables": ["curated.signals.customer_signal_change", "harmonized.customer.profile_attribute", "curated.intelligence.market_intelligence.search_interest_theme_monthly", "data_model/curated_model/hs_evidence_catalog.csv"]
+    }
+  }
+}

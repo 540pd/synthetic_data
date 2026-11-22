@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "hs_customer_evidence",
+  "description": "Per customer per Hidden Signal evidence item: the observed value, whether it supports or counters the signal, and where it came from. Evidence items are defined in hs_evidence_catalog.csv (HS01 today). Individual evidence and market context sit side by side; no single row decides.",
+  "x-schema-kind": "curated",
+  "x-layer": "curated",
+  "x-domain": "signals",
+  "x-model-version": "0.1.0",
+  "x-file": "data/curated/signals/hs_customer_evidence.csv",
+  "x-grain": "one row per customer_id x use_case x evidence_code",
+  "x-primary-key": [
+    "customer_id",
+    "use_case",
+    "evidence_code"
+  ],
+  "x-source-tables": [
+    "curated.signals.customer_signal_change",
+    "harmonized.customer.profile_attribute",
+    "curated.intelligence.market_intelligence.search_interest_theme_monthly",
+    "data_model/curated_model/hs_evidence_catalog.csv"
+  ],
+  "x-parameters": {
+    "as_of_date": "2026-06-30",
+    "window": "last 3 complete calendar months up to as_of_date (2026-04 .. 2026-06)",
+    "baseline": "the 3 calendar months before the window (2026-01 .. 2026-03)",
+    "month": "calendar month of the event / order timestamp in UTC, 'YYYY-MM'",
+    "customer_id_namespace": "6f1d3c2a-8b4e-5a7f-9c0d-2e4b6a8c0f13 (same as the customer model)",
+    "natural_language_search": "search_term with 4 or more words, or starting with is / how / can / what / why / should / does / which",
+    "content_event": "digital_event with content_group in (inspiration, nutrition, recipes, occasions, sustainability)",
+    "valid_order": "sales_order with order_status <> 'cancelled'"
+  },
+  "x-evidence-catalog": [
+    {
+      "use_case": "HS01",
+      "evidence_code": "HS01_WEB_THEME_MIX",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "brief_requirement": "Repeated movement between indulgence; occasion and nutrition content",
+      "rule": "window(theme_views_treat_occasion) >= 1 AND (window(theme_views_balance) >= 1 OR window(theme_views_wellness) >= 1) AND window(web_multi_theme_sessions) >= 2",
+      "indicators": "theme_views_treat_occasion;theme_views_balance;theme_views_wellness;web_multi_theme_sessions"
+    },
+    {
+      "use_case": "HS01",
+      "evidence_code": "HS01_WEB_UNSETTLED_RETURNS",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "brief_requirement": "Return visits without a settled path",
+      "rule": "window(web_returning_sessions) >= 3 AND window(web_conversion_share) <= 0.5",
+      "indicators": "web_returning_sessions;web_conversion_share"
+    },
+    {
+      "use_case": "HS01",
+      "evidence_code": "HS01_WEB_QUESTIONS",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "brief_requirement": "Natural-language questions about treats and portions",
+      "rule": "window(web_natural_language_searches) >= 1",
+      "indicators": "web_natural_language_searches"
+    },
+    {
+      "use_case": "HS01",
+      "evidence_code": "HS01_ORD_CONTINUED_TREATS",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "brief_requirement": "Continued treat-category purchasing",
+      "rule": "window(indulgent_orders) >= 1",
+      "indicators": "indulgent_orders"
+    },
+    {
+      "use_case": "HS01",
+      "evidence_code": "HS01_ORD_PACK_MIX",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "brief_requirement": "Changing pack mix",
+      "rule": "direction(indulgent_small_pack_share) = rising",
+      "indicators": "indulgent_small_pack_share"
+    },
+    {
+      "use_case": "HS01",
+      "evidence_code": "HS01_ORD_CO_PURCHASE",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "brief_requirement": "Changing co-purchase pattern",
+      "rule": "direction(indulgent_with_bfy_share) = rising",
+      "indicators": "indulgent_with_bfy_share"
+    },
+    {
+      "use_case": "HS01",
+      "evidence_code": "HS01_PROFILE_DECLARED_BALANCE",
+      "evidence_source": "profile",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "brief_requirement": "Declared balance alongside treats (zero-party; weak on its own)",
+      "rule": "profile_attribute declared_preference has balanced_lifestyle AND treats with valid_from in the window",
+      "indicators": ""
+    },
+    {
+      "use_case": "HS01",
+      "evidence_code": "HS01_MARKET_BALANCE_RISING",
+      "evidence_source": "market",
+      "evidence_level": "market",
+      "is_counter_evidence": "false",
+      "brief_requirement": "Growth in balance / mindful indulgence language with stable interest in treat occasions",
+      "rule": "search_interest_theme_monthly for the customer's market (individual mailing country) in the window's last month: balance theme_direction = rising AND treat_occasion theme_direction in (stable; rising)",
+      "indicators": ""
+    },
+    {
+      "use_case": "HS01",
+      "evidence_code": "HS01_COUNTER_CATEGORY_EXIT",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "brief_requirement": "Simple category exit (the brief's contrast case)",
+      "rule": "direction(indulgent_orders) = stopped",
+      "indicators": "indulgent_orders"
+    },
+    {
+      "use_case": "HS01",
+      "evidence_code": "HS01_COUNTER_RESTRICTION",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "brief_requirement": "Restriction-led rather than balance-led content",
+      "rule": "window(theme_views_restriction) > window(theme_views_balance) AND direction(theme_views_restriction) in (rising; new)",
+      "indicators": "theme_views_restriction;theme_views_balance"
+    }
+  ],
+  "x-conventions": {
+    "files": "data/curated/<domain>/<table>.csv",
+    "inputs": "Curated tables read only harmonized canonical tables and other curated tables - never raw.",
+    "customer_key": "Every per-customer table is keyed by customer_id from customer_identity_map; behaviour reaches a customer through its identity refs (login_ref / browser_ref / buyer_ref).",
+    "ground_truth": "The seed manifest is never an input; it is only used afterwards to test that evidence separates seeded roles.",
+    "inference": "Curated stops at evidence. Labels (Understanding Need, Brand Act, confidence, alternative readings) belong to the Hidden Signals inference layer."
+  },
+  "x-column-order": [
+    "customer_id",
+    "use_case",
+    "evidence_code",
+    "evidence_source",
+    "evidence_level",
+    "brief_requirement",
+    "observed_value",
+    "supports",
+    "is_counter_evidence",
+    "provenance",
+    "as_of_date"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "customer_id",
+    "use_case",
+    "evidence_code",
+    "evidence_source",
+    "evidence_level",
+    "brief_requirement",
+    "is_counter_evidence",
+    "provenance",
+    "as_of_date"
+  ],
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "description": "Customer",
+      "x-derivation": "customer in customer_signal_change or with profile attributes",
+      "x-curated-type": "string"
+    },
+    "use_case": {
+      "type": "string",
+      "description": "Hidden Signal",
+      "x-derivation": "hs_evidence_catalog.use_case",
+      "x-curated-type": "string"
+    },
+    "evidence_code": {
+      "type": "string",
+      "description": "Evidence item",
+      "x-derivation": "hs_evidence_catalog.evidence_code",
+      "x-curated-type": "string"
+    },
+    "evidence_source": {
+      "type": "string",
+      "enum": [
+        "web",
+        "orders",
+        "profile",
+        "market"
+      ],
+      "description": "Source platform of the evidence",
+      "x-derivation": "hs_evidence_catalog.evidence_source",
+      "x-curated-type": "string"
+    },
+    "evidence_level": {
+      "type": "string",
+      "enum": [
+        "individual",
+        "market"
+      ],
+      "description": "individual = this customer's own behaviour; market = context for the customer's market (never proof the person holds the belief)",
+      "x-derivation": "hs_evidence_catalog.evidence_level",
+      "x-curated-type": "string"
+    },
+    "brief_requirement": {
+      "type": "string",
+      "description": "What the brief asks this evidence to show",
+      "x-derivation": "hs_evidence_catalog.brief_requirement",
+      "x-curated-type": "string"
+    },
+    "observed_value": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "What was observed",
+      "x-derivation": "value(s) the rule reads (e.g. window_value; direction)",
+      "x-curated-type": "string"
+    },
+    "supports": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Evidence is present",
+      "x-derivation": "hs_evidence_catalog.rule evaluated on the observed values; null when there is no data",
+      "x-curated-type": "boolean"
+    },
+    "is_counter_evidence": {
+      "type": "boolean",
+      "description": "True when presence argues against the signal",
+      "x-derivation": "hs_evidence_catalog.is_counter_evidence",
+      "x-curated-type": "boolean"
+    },
+    "provenance": {
+      "type": "string",
+      "description": "Where to drill down",
+      "x-derivation": "curated tables + indicator codes (or profile attribute / market table keys) the value came from",
+      "x-curated-type": "string"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "As-of date",
+      "x-derivation": "parameters.as_of_date",
+      "x-curated-type": "date"
+    }
+  }
+}

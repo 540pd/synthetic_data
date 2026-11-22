@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customer_registry",
+  "description": "One row per resolved customer: what anchors it and whether it is known or anonymous.",
+  "x-schema-kind": "curated",
+  "x-layer": "curated",
+  "x-domain": "customer",
+  "x-model-version": "0.1.0",
+  "x-file": "data/curated/customer/customer_registry.csv",
+  "x-grain": "one row per customer_id",
+  "x-primary-key": [
+    "customer_id"
+  ],
+  "x-source-tables": [
+    "curated.customer.customer_identity_map"
+  ],
+  "x-parameters": {
+    "as_of_date": "2026-06-30",
+    "window": "last 3 complete calendar months up to as_of_date (2026-04 .. 2026-06)",
+    "baseline": "the 3 calendar months before the window (2026-01 .. 2026-03)",
+    "month": "calendar month of the event / order timestamp in UTC, 'YYYY-MM'",
+    "customer_id_namespace": "6f1d3c2a-8b4e-5a7f-9c0d-2e4b6a8c0f13 (same as the customer model)",
+    "natural_language_search": "search_term with 4 or more words, or starting with is / how / can / what / why / should / does / which",
+    "content_event": "digital_event with content_group in (inspiration, nutrition, recipes, occasions, sustainability)",
+    "valid_order": "sales_order with order_status <> 'cancelled'"
+  },
+  "x-conventions": {
+    "files": "data/curated/<domain>/<table>.csv",
+    "inputs": "Curated tables read only harmonized canonical tables and other curated tables - never raw.",
+    "customer_key": "Every per-customer table is keyed by customer_id from customer_identity_map; behaviour reaches a customer through its identity refs (login_ref / browser_ref / buyer_ref).",
+    "ground_truth": "The seed manifest is never an input; it is only used afterwards to test that evidence separates seeded roles.",
+    "inference": "Curated stops at evidence. Labels (Understanding Need, Brand Act, confidence, alternative readings) belong to the Hidden Signals inference layer."
+  },
+  "x-column-order": [
+    "customer_id",
+    "customer_type",
+    "anchor_namespace",
+    "anchor_value",
+    "identifier_count",
+    "has_web_login",
+    "browser_count",
+    "first_seen_at",
+    "as_of_date"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "customer_id",
+    "customer_type",
+    "anchor_namespace",
+    "anchor_value",
+    "identifier_count",
+    "has_web_login",
+    "browser_count",
+    "as_of_date"
+  ],
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "description": "Customer",
+      "x-derivation": "distinct customer_identity_map.customer_id",
+      "x-curated-type": "string"
+    },
+    "customer_type": {
+      "type": "string",
+      "enum": [
+        "known",
+        "anonymous"
+      ],
+      "description": "Known person or anonymous browser",
+      "x-derivation": "known when anchored on salesforce.contact_id; anonymous when anchored on a browser",
+      "x-curated-type": "string"
+    },
+    "anchor_namespace": {
+      "type": "string",
+      "description": "Anchor kind",
+      "x-derivation": "id_namespace of the anchor identifier",
+      "x-curated-type": "string"
+    },
+    "anchor_value": {
+      "type": "string",
+      "description": "Anchor value",
+      "x-derivation": "id_value of the anchor identifier",
+      "x-curated-type": "string"
+    },
+    "identifier_count": {
+      "type": "integer",
+      "description": "Identifiers resolved to the customer",
+      "x-derivation": "count(customer_identity_map rows of the customer)",
+      "x-curated-type": "integer"
+    },
+    "has_web_login": {
+      "type": "boolean",
+      "description": "Has an online account",
+      "x-derivation": "any identifier with id_namespace salesforce.user_id",
+      "x-curated-type": "boolean"
+    },
+    "browser_count": {
+      "type": "integer",
+      "description": "Browsers linked",
+      "x-derivation": "count(identifiers with id_namespace web.ga_client_id)",
+      "x-curated-type": "integer"
+    },
+    "first_seen_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "First observation of any identifier",
+      "x-derivation": "min(first_seen_at)",
+      "x-curated-type": "datetime"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Snapshot date",
+      "x-derivation": "max(as_of_date)",
+      "x-curated-type": "date"
+    }
+  }
+}

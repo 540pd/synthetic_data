@@ -1,0 +1,287 @@
+"""Mapping engine: applies source -> canonical mapping files to raw files (shared by apply_mapping.py and harmonize.py).
+
+Everything is driven by configuration: the raw source contract (file pattern, repairs), the mapping file and the
+client value maps. Nothing here knows about any particular source. Mapping language: data_model/mappings/README.md.
+"""
+import csv, json, re
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DT_IN = ["%Y-%m-%dT%H:%M:%SZ", "%Y-%m-%dT%H:%M:%S.%fZ", "%Y-%m-%d %H:%M:%S.%f UTC", "%Y-%m-%d %H:%M:%S UTC", "%Y-%m-%d"]
+PLACEHOLDER = re.compile(r"\{(\$?[A-Za-z_][\w.]*(?:\{\w+\})?)\}")
+issues = Counter()
+
+
+def get(rec, path):
+    """Read a raw field: 'a', 'a.b' (nested object) or 'arr{key}' / 'a.arr{key}' (key-value array)."""
+    if rec is None:
+        return None
+    key = None
+    m = re.fullmatch(r"(.+)\{(\w+)\}", path)
+    if m:
+        path, key = m.group(1), m.group(2)
+    v = rec
+    for part in path.split("."):
+        if not isinstance(v, dict):
+            return None
+        v = v.get(part)
+    if key is not None:
+        return next((x.get("value") for x in (v or []) if isinstance(x, dict) and x.get("key") == key), None)
+    return None if v == "" else v
+
+
+def parse_dt(v):
+    for f in DT_IN:
+        try:
+            return datetime.strptime(v, f)
+        except ValueError:
+            pass
+    try:
+        d = datetime.fromisoformat(v)
+        return d.astimezone(timezone.utc).replace(tzinfo=None) if d.tzinfo else d
+    except ValueError:
+        return None
+
+
+def transform(v, t, ctx):
+    name = t if isinstance(t, str) else next(iter(t))
+    if v is None:
+        return None
+    if name == "to_string" or isinstance(v, bool):
+        s = ("true" if v else "false") if isinstance(v, bool) else str(int(v)) if isinstance(v, float) and v.is_integer() else str(v)
+        if name == "to_string":
+            return s
+    else:
+        s = v if isinstance(v, str) else str(v)
+    if name == "trim":
+        return s.strip() or None
+    if name == "lower":
+        return s.lower()
+    if name == "upper":
+        return s.upper()
+    if name == "strip":
+        return s.replace(t["strip"], "")
+    if name == "keep_if":
+        return s if re.match(t["keep_if"], s) else None
+    if name == "map":
+        m = ctx["maps"][t["map"]]
+        return m.get(s, m.get("_default"))
+    if name == "to_bool":
+        return {"true": True, "false": False}.get(s.strip().lower())
+    if name in ("to_date", "to_datetime_utc"):
+        d = parse_dt(s.strip())
+        if d is None:
+            issues[f"unparseable date: {s[:30]!r}"] += 1
+            return None
+        return d.strftime("%Y-%m-%d") if name == "to_date" else d.strftime("%Y-%m-%dT%H:%M:%SZ")
+    if name == "to_number":
+        try:
+            return float(s)
+        except ValueError:
+            issues[f"not a number: {s[:30]!r}"] += 1
+            return None
+    if name == "to_int":
+        try:
+            return int(float(s))
+        except ValueError:
+            return None
+    if name == "e164":
+        d = re.sub(r"\D", "", s)
+        if len(d) == 10 and ctx["defaults"].get("e164_country") in ("US", "CA"):
+            return "+1" + d
+        if len(d) == 11 and d.startswith("1"):
+            return "+" + d
+        issues[f"phone not convertible to E.164: {s[:20]!r}"] += 1
+        return None
+    if name == "is_not_null":
+        return True
+    if name == "left":
+        return s[: t["left"]]
+    if name == "prefix":
+        return t["prefix"] + s
+    raise ValueError(name)
+
+
+def scalar_text(v):
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    return str(v)
+
+
+def evaluate(expr, rec, var, ctx):
+    if "const" in expr:
+        return expr["const"]
+    if "coalesce" in expr:
+        for sub in expr["coalesce"]:
+            v = evaluate(sub, rec, var, ctx)
+            if v is not None:
+                return v
+        return None
+    if "template" in expr:
+        vals = {p: (get(var, p.split(".", 1)[1]) if p.startswith("$") else get(rec, p)) for p in PLACEHOLDER.findall(expr["template"])}
+        if any(v in (None, "") for v in vals.values()):
+            return None
+        v = PLACEHOLDER.sub(lambda m: scalar_text(vals[m.group(1)]), expr["template"])
+    elif "var" in expr:
+        name, _, rest = expr["var"].partition(".")
+        v = get(var, rest) if rest else var
+    else:
+        v = get(rec, expr["from"])
+    for t in expr.get("transform", []):
+        v = transform(v, t, ctx)
+    return v
+
+
+def holds(cond, rec):
+    nn = lambda f: get(rec, f) not in (None, "")
+    if not cond:
+        return True
+    if "not_null" in cond:
+        return nn(cond["not_null"])
+    if "any_not_null" in cond:
+        return any(nn(f) for f in cond["any_not_null"])
+    if "equals" in cond:
+        return scalar_text(get(rec, cond["equals"]["field"])).lower() == str(cond["equals"]["value"]).lower()
+    if "any" in cond:
+        return any(holds(c, rec) for c in cond["any"])
+    raise ValueError(cond)
+
+
+def chosen(emit, recs, ctx):
+    """Indices of records an emit with distinct_on may use: one per distinct key (first, or first with prefer_not_null).
+    The key can be normalised first: {"key": F, "transform": [...]} (e.g. 18-char ids cut to 15)."""
+    d = emit.get("distinct_on")
+    if not d:
+        return None
+    d = {"key": d} if isinstance(d, str) else d
+    key, prefer, tr = d["key"], d.get("prefer_not_null"), d.get("transform", [])
+    pick = {}
+    for i, r in enumerate(recs):
+        k = get(r, key)
+        for t in tr:
+            k = transform(k, t, ctx)
+        k = scalar_text(k)
+        if k not in pick or (prefer and get(recs[pick[k]], prefer) is None and get(r, prefer) is not None):
+            pick[k] = i
+    return set(pick.values())
+
+
+def as_of_date(contract, path):
+    """Extract date from the file name using the contract's file pattern (<yymmdd> or <yyyymmdd>)."""
+    rx = re.escape(contract["x-file-pattern"]).replace(re.escape("<yymmdd>"), r"(?P<d6>\d{6})")
+    rx = rx.replace(re.escape("<yyyymmdd>"), r"(?P<d8>\d{8})").replace(re.escape("<n>"), r"\d+")
+    m = re.fullmatch(rx, path.name)
+    if not m:
+        return None
+    d = m.groupdict().get("d8") or "20" + m.groupdict()["d6"]
+    return f"{d[:4]}-{d[4:6]}-{d[6:]}"
+
+
+def load_records(m, report):
+    """Read the newest raw file of the mapping's source; apply the contract's declared repairs."""
+    contract = json.loads((ROOT / m["source_contract"]).read_text(encoding="utf-8"))
+    raw_dir = ROOT / "data" / "sample" / Path(m["source_contract"]).parent.relative_to("data_model/data_schema/raw")
+    stem = contract["x-file-pattern"].split("<")[0]
+    path = sorted(raw_dir.glob(stem + "[0-9]*"))[-1]
+    repairs = {r["type"]: r for r in contract.get("x-repairs", [])}
+    if path.suffix == ".csv":
+        with path.open(encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.reader(f))
+        header, recs = rows[0], []
+        for r in rows[1:]:
+            if len(r) == len(header) - 1 and "realign_short_rows" in repairs:
+                at = header.index(repairs["realign_short_rows"]["missing_field"])
+                r = r[:at] + [""] + r[at:]
+                report[f"{path.name}: rows realigned (repair realign_short_rows)"] += 1
+            elif len(r) != len(header):
+                report[f"{path.name}: rows with wrong field count read as-is (no repair declared)"] += 1
+            recs.append(dict(zip(header, r)))
+    elif path.suffix == ".ndjson":
+        recs = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    else:
+        recs = json.loads(path.read_text(encoding="utf-8"))
+    return path, recs, as_of_date(contract, path)
+
+
+def type_ok(v, t):
+    return {"string": isinstance(v, str), "integer": isinstance(v, int) and not isinstance(v, bool),
+            "number": isinstance(v, (int, float)) and not isinstance(v, bool), "boolean": isinstance(v, bool)}[t]
+
+
+def row_errors(r, schema):
+    """Reasons a canonical row breaks its schema (empty list = valid). Resolution-owned columns may be null."""
+    props, req = schema["properties"], set(schema["required"]) - set(schema.get("x-resolution-columns", []))
+    out = [f"{c}: required but null" for c in sorted(req) if r.get(c) is None]
+    for col, v in r.items():
+        if v is None:
+            continue
+        p = props[col]
+        t = p["type"] if isinstance(p["type"], str) else p["type"][0]
+        if not type_ok(v, t):
+            out.append(f"{col}: expected {t}, got {type(v).__name__} {str(v)[:25]!r}")
+        elif "enum" in p and v not in p["enum"]:
+            out.append(f"{col}: {v!r} not in enum")
+        elif "pattern" in p and isinstance(v, str) and not re.match(p["pattern"], v):
+            out.append(f"{col}: {v[:30]!r} fails pattern")
+    return out
+
+
+def validate(rows, schema):
+    errs = Counter(e for r in rows for e in row_errors(r, schema))
+    keys = Counter(tuple(r.get(k) for k in schema["x-primary-key"]) for r in rows)
+    dup = sum(n - 1 for n in keys.values() if n > 1)
+    if dup:
+        errs[f"primary key {schema['x-primary-key']}: {dup} duplicate rows"] += 1
+    return errs
+
+
+def run(client):
+    """Apply every mapping of a client. Returns (rows by entity, schemas by entity, domain by entity, log lines, report)."""
+    produced, schemas, domains, log, report = defaultdict(list), {}, {}, [], Counter()
+    for mp in sorted((ROOT / "data_model" / "mappings" / client).rglob("*.mapping.json")):
+        m = json.loads(mp.read_text(encoding="utf-8"))
+        ctx = {"maps": json.loads((ROOT / m["value_maps"]).read_text())["maps"], "defaults": m.get("defaults", {})}
+        path, recs, as_of = load_records(m, report)
+        before = {k: len(v) for k, v in produced.items()}
+        for target in m["targets"]:
+            ent = target["entity"]
+            dom = target.get("canonical_domain", m["canonical_domain"])
+            if ent not in schemas:
+                schemas[ent] = json.loads((ROOT / "data_model/data_schema/canonical" / dom / f"{ent}.schema.json").read_text())
+                domains[ent] = dom
+            cols = schemas[ent]["x-column-order"]
+            for emit in target["emit"]:
+                allowed = chosen(emit, recs, ctx)
+                lin = emit.get("lineage", {})
+                for i, rec in enumerate(recs):
+                    if allowed is not None and i not in allowed:
+                        continue
+                    if not holds(emit.get("when"), rec):
+                        continue
+                    lineage = {"client_id": m["client_id"], "source_system": m["source_system"],
+                               "source_object": lin.get("source_object", m["source_object"]),
+                               "source_record_id": scalar_text(get(rec, lin.get("record_id", m["record_id"]))),
+                               "as_of_date": as_of}
+                    ex = emit.get("explode")
+                    if ex and "array" in ex:
+                        values = [x for x in (get(rec, ex["array"]) or []) if isinstance(x, dict)]
+                    elif ex:
+                        values = [x for x in (get(rec, ex["from"]) or "").split(ex["separator"]) if x.strip()]
+                    else:
+                        values = [None]
+                    for var in values:
+                        row = {c: None for c in cols}
+                        row.update({k: v for k, v in lineage.items() if k in row})
+                        for col, expr in emit["columns"].items():
+                            row[col] = evaluate(expr, rec, var, ctx)
+                        produced[ent].append(row)
+        made = {k: len(v) - before.get(k, 0) for k, v in produced.items() if len(v) - before.get(k, 0)}
+        log.append(f"{mp.relative_to(ROOT)}: {len(recs)} records from {path.name} (as of {as_of}) -> {made}")
+    report.update(issues)
+    return produced, schemas, domains, log, report
+
+
+def csv_value(v):
+    return "true" if v is True else "false" if v is False else v

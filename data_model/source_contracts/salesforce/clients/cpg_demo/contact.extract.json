@@ -3,7 +3,7 @@
   "source_system": "salesforce",
   "source_object": "Contact",
   "dataset": "contact",
-  "contract_version": "1.2.0",
+  "contract_version": "1.3.0",
   "raw_path": "consumer/user_management/salesforce/user_directory",
   "file_pattern": "contact_<yymmdd>_<n>.csv",
   "delivery": {
@@ -116,5 +116,14 @@
       "Title"
     ],
     "reason": "B2B fields (and fax consent) are not used by a consumer org; excluded from this client's extract. They remain in the standard dictionary for other clients."
-  }
+  },
+  "repairs": [
+    {
+      "type": "realign_short_rows",
+      "missing_field": "OtherPhone",
+      "applies_when": "a data row has exactly one field fewer than the header",
+      "action": "insert an empty value at missing_field so later fields return to their columns",
+      "reason": "the source drops the empty OtherPhone field on some rows (known delivery issue)"
+    }
+  ]
 }

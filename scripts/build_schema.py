@@ -229,6 +229,8 @@ if LAYER == "harmonized":
     OUTDIR = ROOT / "data_model" / "data_schema" / "harmonized"
     OUTDIR.mkdir(parents=True, exist_ok=True)
     for path in sorted(HARM.rglob("*.csv")):
+        if path.relative_to(HARM).parts[0] in ("customer", "engagement", "commerce") or path.relative_to(HARM).parts[0].startswith("_"):
+            continue  # canonical entities: schemas are authored in data_model/canonical_model (build_canonical_schema.py)
         with path.open(encoding="utf-8", newline="") as f:
             reader = csv.reader(f)
             cols = next(reader)
@@ -258,7 +260,7 @@ if LAYER == "harmonized":
             "x-layer": "harmonized",
             "x-file": f"data/harmonized/{path.relative_to(HARM).as_posix()}",
             "x-file-format": "csv (UTF-8, header row, comma-delimited, empty string = null)",
-            "x-lineage": (" / ".join(f"data/sample/{s.relative_to(ROOT / 'data' / 'sample').as_posix()}" for s in (ROOT / "data" / "sample").rglob(f"{path.stem}.*")) + " -> scripts/harmonize.py") if any((ROOT / "data" / "sample").rglob(f"{path.stem}.*")) else "Manually maintained reference file (no upstream source); edit the CSV directly.",
+            "x-lineage": (" / ".join(f"data/sample/{s.relative_to(ROOT / 'data' / 'sample').as_posix()}" for s in (ROOT / "data" / "sample").rglob(f"{path.stem}.*")) + " -> scripts/harmonize_legacy.py") if any((ROOT / "data" / "sample").rglob(f"{path.stem}.*")) else "Manually maintained reference file (no upstream source); edit the CSV directly.",
             "x-inferred-from-rows": len(rows),
             "x-primary-key": pk,
             "x-primary-key-unique-in-sample": (len(set(keys)) == len(keys)) if keys else None,

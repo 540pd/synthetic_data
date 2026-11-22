@@ -4,6 +4,7 @@ individual,client_id,string,true,false,,none,,^[a-z0-9_]+$,Client / tenant
 individual,source_system,string,true,false,,none,,,Source system (e.g. salesforce)
 individual,source_object,string,true,false,,none,,,Source object (e.g. Contact)
 individual,source_record_id,string,true,false,,none,,,Record id as delivered in raw
+individual,as_of_date,date,true,false,,none,,,Extract (snapshot) date of the raw file the row came from
 individual,salutation,string,false,false,,none,mr;ms;mrs;mx;dr;prof,,Salutation without punctuation
 individual,first_name,string,false,false,,direct,,,First name
 individual,middle_name,string,false,false,,direct,,,Middle name or initial
@@ -26,6 +27,7 @@ identity_link,id_type,string,true,false,,none,person_key;login_key;contact_point
 identity_link,source_system,string,true,true,,none,,,Source the identifier was seen in
 identity_link,source_object,string,true,true,,none,,,Source object it was seen in
 identity_link,source_record_id,string,true,false,,none,,,Record it was seen in
+identity_link,as_of_date,date,true,false,,none,,,Extract (snapshot) date of the raw file the row came from
 identity_link,customer_id,string,false,false,,none,,^cus_[0-9a-f]{32}$,Resolved customer: 'cus_' + UUIDv5 of the anchor identifier (see conventions); null = unresolved or blocked_by_policy (kept to measure linkage)
 identity_link,is_anchor,boolean,true,false,,none,,,True for the identifier that defines the customer (anchor_precedence: cpg_demo Contact.Id; else GA client id for anonymous visitors)
 identity_link,match_rule,string,true,false,,none,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record;unresolved;blocked_by_policy,,How the identifier was linked to the customer
@@ -38,6 +40,7 @@ contact_point,individual_id,string,false,false,individual.individual_id,none,,,O
 contact_point,source_system,string,true,false,,none,,,Source system
 contact_point,source_object,string,true,false,,none,,,Source object
 contact_point,source_record_id,string,true,false,,none,,,Record id as delivered
+contact_point,as_of_date,date,true,false,,none,,,Extract (snapshot) date of the raw file the row came from
 contact_point,channel,string,true,false,,none,email;phone;postal_address,,Kind of contact point
 contact_point,usage,string,true,false,,none,primary;mobile;home;other;mailing;billing;shipping,,What the contact point is used for
 contact_point,email_address,string,false,false,,direct,,^[^@\s]+@[^@\s]+\.[^@\s]+$,Lower-cased trimmed email (channel = email)
@@ -61,6 +64,7 @@ consent,subject_ref,string,true,false,,quasi,,^[a-z_]+\.[a-z_]+:.+$,Identity ref
 consent,source_system,string,true,false,,none,,,Source system
 consent,source_object,string,true,false,,none,,,Source object
 consent,source_record_id,string,true,false,,none,,,Record id as delivered
+consent,as_of_date,date,true,false,,none,,,Extract (snapshot) date of the raw file the row came from
 consent,channel,string,true,false,,none,email;phone;sms;fax;postal;app;web;all,,Channel the consent covers
 consent,purpose,string,true,false,,none,marketing;service;profiling;analytics;personalization;advertising,,Purpose the consent covers
 consent,status,string,true,false,,none,opt_in;opt_out;unknown,,Consent state
@@ -71,6 +75,7 @@ profile_attribute,client_id,string,true,false,,none,,^[a-z0-9_]+$,Client / tenan
 profile_attribute,source_system,string,true,false,,none,,,Source system
 profile_attribute,source_object,string,true,false,,none,,,Source object
 profile_attribute,source_record_id,string,true,false,,none,,,Record id as delivered
+profile_attribute,as_of_date,date,true,false,,none,,,Extract (snapshot) date of the raw file the row came from
 profile_attribute,attribute_group,string,true,false,,none,preference;category_interest;household;life_stage;channel_preference,,Group from profile_attribute_catalog.csv
 profile_attribute,attribute_name,string,true,true,,none,,,Attribute from profile_attribute_catalog.csv
 profile_attribute,attribute_value,string,true,true,,none,,,One value (multi-select fields give one row per value)
@@ -82,6 +87,7 @@ login,client_id,string,true,false,,none,,^[a-z0-9_]+$,Client / tenant
 login,source_system,string,true,false,,none,,,Source system
 login,source_object,string,true,false,,none,,,Source object
 login,source_record_id,string,true,false,,none,,,Record id as delivered (e.g. User.Id)
+login,as_of_date,date,true,false,,none,,,Extract (snapshot) date of the raw file the row came from
 login,linked_record_ref,string,false,false,,none,,,Person record the source links the login to (salesforce.contact_id:<ContactId>)
 login,username,string,false,false,,direct,,,Login name
 login,account_type,string,true,false,,none,consumer;internal;partner;guest,,Kind of account (canonical; from UserType)
@@ -98,6 +104,7 @@ loyalty_membership,individual_id,string,true,false,individual.individual_id,none
 loyalty_membership,source_system,string,true,false,,none,,,Source system
 loyalty_membership,source_object,string,true,false,,none,,,Source object
 loyalty_membership,source_record_id,string,true,false,,none,,,Record id as delivered
+loyalty_membership,as_of_date,date,true,false,,none,,,Extract (snapshot) date of the raw file the row came from
 loyalty_membership,program_code,string,true,false,,none,,^[a-z0-9_]+$,Programme identifier (e.g. cpg_demo_rewards)
 loyalty_membership,program_scope,string,true,false,,none,corporate;brand,,Whether the programme spans the company or one brand
 loyalty_membership,brand_code,string,false,false,,none,,,Brand for brand-level programmes

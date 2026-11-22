@@ -1,0 +1,199 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customer_identity_map",
+  "description": "Every identifier any source holds, merged across observing sources and resolved to a customer.",
+  "x-schema-kind": "curated",
+  "x-layer": "curated",
+  "x-domain": "customer",
+  "x-model-version": "0.1.0",
+  "x-file": "data/curated/customer/customer_identity_map.csv",
+  "x-grain": "one row per identifier (client_id x id_namespace x id_value)",
+  "x-primary-key": [
+    "client_id",
+    "id_namespace",
+    "id_value"
+  ],
+  "x-source-tables": [
+    "harmonized.customer.identity_link",
+    "harmonized.customer.individual"
+  ],
+  "x-parameters": {
+    "as_of_date": "2026-06-30",
+    "window": "last 3 complete calendar months up to as_of_date (2026-04 .. 2026-06)",
+    "baseline": "the 3 calendar months before the window (2026-01 .. 2026-03)",
+    "month": "calendar month of the event / order timestamp in UTC, 'YYYY-MM'",
+    "customer_id_namespace": "6f1d3c2a-8b4e-5a7f-9c0d-2e4b6a8c0f13 (same as the customer model)",
+    "natural_language_search": "search_term with 4 or more words, or starting with is / how / can / what / why / should / does / which",
+    "content_event": "digital_event with content_group in (inspiration, nutrition, recipes, occasions, sustainability)",
+    "valid_order": "sales_order with order_status <> 'cancelled'"
+  },
+  "x-resolution-rules": [
+    "1 Anchors: salesforce.contact_id seen on a Contact (individual not deleted) -> customer_id = 'cus_' + uuid5(namespace, client_id|salesforce.contact_id|value). match_rule anchor, confidence 1.0.",
+    "2 Same id seen by another source (e.g. Order buyer ids after 15-char normalisation) -> exact_key to that anchor, confidence 1.0.",
+    "3 linked_via chains are followed until an anchor is reached (web.user_id -> salesforce.user_id -> salesforce.contact_id; web.device_id -> web.ga_client_id -> ...; web.transaction_id -> buyer contact or browser). match_rule via_linked_record, confidence 0.95 per hop (min 0.8).",
+    "4 email / phone observed on a Contact resolve to that Contact (exact_email / exact_phone, confidence 1.0).",
+    "5 A browser (web.ga_client_id) whose chain never reaches a Contact anchors an anonymous customer: customer_id = 'cus_' + uuid5(namespace, client_id|web.ga_client_id|value), resolution_status anonymous_anchor.",
+    "6 social.* identifiers: blocked_by_policy, never resolved. Anything else not reaching an anchor: unresolved (e.g. internal staff logins)."
+  ],
+  "x-conventions": {
+    "files": "data/curated/<domain>/<table>.csv",
+    "inputs": "Curated tables read only harmonized canonical tables and other curated tables - never raw.",
+    "customer_key": "Every per-customer table is keyed by customer_id from customer_identity_map; behaviour reaches a customer through its identity refs (login_ref / browser_ref / buyer_ref).",
+    "ground_truth": "The seed manifest is never an input; it is only used afterwards to test that evidence separates seeded roles.",
+    "inference": "Curated stops at evidence. Labels (Understanding Need, Brand Act, confidence, alternative readings) belong to the Hidden Signals inference layer."
+  },
+  "x-column-order": [
+    "client_id",
+    "id_namespace",
+    "id_value",
+    "id_type",
+    "customer_id",
+    "resolution_status",
+    "is_anchor",
+    "match_rule",
+    "match_confidence",
+    "resolution_path",
+    "observed_in",
+    "observation_count",
+    "first_seen_at",
+    "as_of_date"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "client_id",
+    "id_namespace",
+    "id_value",
+    "id_type",
+    "resolution_status",
+    "is_anchor",
+    "match_rule",
+    "observed_in",
+    "observation_count",
+    "as_of_date"
+  ],
+  "properties": {
+    "client_id": {
+      "type": "string",
+      "description": "Client / tenant",
+      "x-derivation": "identity_link.client_id",
+      "x-curated-type": "string"
+    },
+    "id_namespace": {
+      "type": "string",
+      "description": "Kind of identifier",
+      "x-derivation": "identity_link.id_namespace",
+      "x-curated-type": "string"
+    },
+    "id_value": {
+      "type": "string",
+      "description": "Normalised identifier",
+      "x-derivation": "identity_link.id_value",
+      "x-curated-type": "string"
+    },
+    "id_type": {
+      "type": "string",
+      "enum": [
+        "person_key",
+        "login_key",
+        "contact_point",
+        "transaction_ref",
+        "cookie",
+        "device",
+        "social_handle"
+      ],
+      "description": "Role of the identifier",
+      "x-derivation": "identity_link.id_type (first observation)",
+      "x-curated-type": "string"
+    },
+    "customer_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Resolved customer ('cus_' + 32 hex)",
+      "x-derivation": "resolution_rules 1-5; null when unresolved or blocked",
+      "x-curated-type": "string"
+    },
+    "resolution_status": {
+      "type": "string",
+      "enum": [
+        "resolved",
+        "anonymous_anchor",
+        "unresolved",
+        "blocked_by_policy"
+      ],
+      "description": "Outcome of resolution",
+      "x-derivation": "resolution_rules",
+      "x-curated-type": "string"
+    },
+    "is_anchor": {
+      "type": "boolean",
+      "description": "Identifier defines the customer",
+      "x-derivation": "true when this identifier defines its customer (rule 1 or 5)",
+      "x-curated-type": "boolean"
+    },
+    "match_rule": {
+      "type": "string",
+      "enum": [
+        "anchor",
+        "exact_key",
+        "exact_email",
+        "exact_phone",
+        "via_linked_record",
+        "unresolved",
+        "blocked_by_policy"
+      ],
+      "description": "How it was linked",
+      "x-derivation": "rule that resolved the identifier",
+      "x-curated-type": "string"
+    },
+    "match_confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Confidence of the link",
+      "x-derivation": "1.0 for anchor / exact rules; 0.95 per linked_via hop (floor 0.8); null when unresolved",
+      "x-curated-type": "number"
+    },
+    "resolution_path": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Provenance of the link",
+      "x-derivation": "identifiers followed from this one to the anchor joined with ' > '",
+      "x-curated-type": "string"
+    },
+    "observed_in": {
+      "type": "string",
+      "description": "Sources that saw the identifier",
+      "x-derivation": "distinct source_system:source_object of the identity_link observations joined with ';'",
+      "x-curated-type": "string"
+    },
+    "observation_count": {
+      "type": "integer",
+      "description": "Number of observations",
+      "x-derivation": "count(identity_link observations)",
+      "x-curated-type": "integer"
+    },
+    "first_seen_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "First observation",
+      "x-derivation": "min(identity_link.first_seen_at)",
+      "x-curated-type": "datetime"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Snapshot date",
+      "x-derivation": "max(identity_link.as_of_date)",
+      "x-curated-type": "date"
+    }
+  }
+}

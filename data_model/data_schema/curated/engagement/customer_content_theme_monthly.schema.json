@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customer_content_theme_monthly",
+  "description": "Per customer per month per signal theme: how much content of that theme they consumed and whether they mixed it with other themes in the same visit.",
+  "x-schema-kind": "curated",
+  "x-layer": "curated",
+  "x-domain": "engagement",
+  "x-model-version": "0.1.0",
+  "x-file": "data/curated/engagement/customer_content_theme_monthly.csv",
+  "x-grain": "one row per customer_id x month x signal_theme with at least one content view",
+  "x-primary-key": [
+    "customer_id",
+    "month",
+    "signal_theme"
+  ],
+  "x-source-tables": [
+    "harmonized.engagement.digital_event",
+    "data_model/canonical_model/engagement/content_topic_catalog.csv",
+    "curated.customer.customer_identity_map"
+  ],
+  "x-parameters": {
+    "as_of_date": "2026-06-30",
+    "window": "last 3 complete calendar months up to as_of_date (2026-04 .. 2026-06)",
+    "baseline": "the 3 calendar months before the window (2026-01 .. 2026-03)",
+    "month": "calendar month of the event / order timestamp in UTC, 'YYYY-MM'",
+    "customer_id_namespace": "6f1d3c2a-8b4e-5a7f-9c0d-2e4b6a8c0f13 (same as the customer model)",
+    "natural_language_search": "search_term with 4 or more words, or starting with is / how / can / what / why / should / does / which",
+    "content_event": "digital_event with content_group in (inspiration, nutrition, recipes, occasions, sustainability)",
+    "valid_order": "sales_order with order_status <> 'cancelled'"
+  },
+  "x-conventions": {
+    "files": "data/curated/<domain>/<table>.csv",
+    "inputs": "Curated tables read only harmonized canonical tables and other curated tables - never raw.",
+    "customer_key": "Every per-customer table is keyed by customer_id from customer_identity_map; behaviour reaches a customer through its identity refs (login_ref / browser_ref / buyer_ref).",
+    "ground_truth": "The seed manifest is never an input; it is only used afterwards to test that evidence separates seeded roles.",
+    "inference": "Curated stops at evidence. Labels (Understanding Need, Brand Act, confidence, alternative readings) belong to the Hidden Signals inference layer."
+  },
+  "x-column-order": [
+    "customer_id",
+    "month",
+    "signal_theme",
+    "content_views",
+    "engaged_seconds",
+    "sessions_with_theme",
+    "sessions_mixing_themes",
+    "share_of_content_views",
+    "as_of_date"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "customer_id",
+    "month",
+    "signal_theme",
+    "content_views",
+    "engaged_seconds",
+    "sessions_with_theme",
+    "sessions_mixing_themes",
+    "share_of_content_views",
+    "as_of_date"
+  ],
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "description": "Customer",
+      "x-derivation": "customer of the session",
+      "x-curated-type": "string"
+    },
+    "month": {
+      "type": "string",
+      "description": "Calendar month",
+      "x-derivation": "format(event_at; 'YYYY-MM')",
+      "x-curated-type": "string"
+    },
+    "signal_theme": {
+      "type": "string",
+      "enum": [
+        "treat_occasion",
+        "balance",
+        "wellness",
+        "restriction",
+        "self_care",
+        "none"
+      ],
+      "description": "Signal theme",
+      "x-derivation": "content_topic_catalog.signal_theme of digital_event.content_topic ('none' when the topic has no theme)",
+      "x-curated-type": "string"
+    },
+    "content_views": {
+      "type": "integer",
+      "description": "Content views of the theme",
+      "x-derivation": "count(content_event page_view of the theme)",
+      "x-curated-type": "integer"
+    },
+    "engaged_seconds": {
+      "type": "number",
+      "description": "Time on the theme",
+      "x-derivation": "sum(engagement_time_ms) / 1000 of the theme's content_event",
+      "x-curated-type": "number"
+    },
+    "sessions_with_theme": {
+      "type": "integer",
+      "description": "Visits touching the theme",
+      "x-derivation": "count(distinct session_id with a content_event of the theme)",
+      "x-curated-type": "integer"
+    },
+    "sessions_mixing_themes": {
+      "type": "integer",
+      "description": "Visits combining the theme with another",
+      "x-derivation": "count(sessions with this theme AND at least one other theme <> none)",
+      "x-curated-type": "integer"
+    },
+    "share_of_content_views": {
+      "type": "number",
+      "description": "Theme share of the month's content",
+      "x-derivation": "content_views / customer's content views in the month",
+      "x-curated-type": "number"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Snapshot date",
+      "x-derivation": "max(as_of_date)",
+      "x-curated-type": "date"
+    }
+  }
+}

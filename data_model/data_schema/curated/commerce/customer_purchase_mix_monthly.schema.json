@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customer_purchase_mix_monthly",
+  "description": "Per customer per month, units and orders by category x indulgence tier x pack size (the pack-mix view).",
+  "x-schema-kind": "curated",
+  "x-layer": "curated",
+  "x-domain": "commerce",
+  "x-model-version": "0.1.0",
+  "x-file": "data/curated/commerce/customer_purchase_mix_monthly.csv",
+  "x-grain": "one row per customer_id x month x category x indulgence_tier x pack_size",
+  "x-primary-key": [
+    "customer_id",
+    "month",
+    "category",
+    "indulgence_tier",
+    "pack_size"
+  ],
+  "x-source-tables": [
+    "harmonized.commerce.sales_order",
+    "harmonized.commerce.sales_order_line",
+    "harmonized.commerce.product",
+    "curated.customer.customer_identity_map"
+  ],
+  "x-parameters": {
+    "as_of_date": "2026-06-30",
+    "window": "last 3 complete calendar months up to as_of_date (2026-04 .. 2026-06)",
+    "baseline": "the 3 calendar months before the window (2026-01 .. 2026-03)",
+    "month": "calendar month of the event / order timestamp in UTC, 'YYYY-MM'",
+    "customer_id_namespace": "6f1d3c2a-8b4e-5a7f-9c0d-2e4b6a8c0f13 (same as the customer model)",
+    "natural_language_search": "search_term with 4 or more words, or starting with is / how / can / what / why / should / does / which",
+    "content_event": "digital_event with content_group in (inspiration, nutrition, recipes, occasions, sustainability)",
+    "valid_order": "sales_order with order_status <> 'cancelled'"
+  },
+  "x-conventions": {
+    "files": "data/curated/<domain>/<table>.csv",
+    "inputs": "Curated tables read only harmonized canonical tables and other curated tables - never raw.",
+    "customer_key": "Every per-customer table is keyed by customer_id from customer_identity_map; behaviour reaches a customer through its identity refs (login_ref / browser_ref / buyer_ref).",
+    "ground_truth": "The seed manifest is never an input; it is only used afterwards to test that evidence separates seeded roles.",
+    "inference": "Curated stops at evidence. Labels (Understanding Need, Brand Act, confidence, alternative readings) belong to the Hidden Signals inference layer."
+  },
+  "x-column-order": [
+    "customer_id",
+    "month",
+    "category",
+    "indulgence_tier",
+    "pack_size",
+    "orders",
+    "units",
+    "spend",
+    "as_of_date"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "customer_id",
+    "month",
+    "category",
+    "indulgence_tier",
+    "pack_size",
+    "orders",
+    "units",
+    "spend",
+    "as_of_date"
+  ],
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "description": "Customer",
+      "x-derivation": "customer of the order",
+      "x-curated-type": "string"
+    },
+    "month": {
+      "type": "string",
+      "description": "Calendar month",
+      "x-derivation": "format(ordered_at; 'YYYY-MM')",
+      "x-curated-type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "cookies",
+        "chocolate",
+        "beauty",
+        "other"
+      ],
+      "description": "Category",
+      "x-derivation": "product.category",
+      "x-curated-type": "string"
+    },
+    "indulgence_tier": {
+      "type": "string",
+      "enum": [
+        "indulgent",
+        "classic",
+        "better_for_you",
+        "not_applicable"
+      ],
+      "description": "Indulgence tier",
+      "x-derivation": "product.indulgence_tier",
+      "x-curated-type": "string"
+    },
+    "pack_size": {
+      "type": "string",
+      "enum": [
+        "single",
+        "mini",
+        "sharing",
+        "family",
+        "not_applicable"
+      ],
+      "description": "Pack size",
+      "x-derivation": "product.pack_size",
+      "x-curated-type": "string"
+    },
+    "orders": {
+      "type": "integer",
+      "description": "Orders with this mix cell",
+      "x-derivation": "count(distinct valid_order)",
+      "x-curated-type": "integer"
+    },
+    "units": {
+      "type": "number",
+      "description": "Units",
+      "x-derivation": "sum(quantity)",
+      "x-curated-type": "number"
+    },
+    "spend": {
+      "type": "number",
+      "description": "Spend on the cell",
+      "x-derivation": "sum(line_amount)",
+      "x-curated-type": "number"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Snapshot date",
+      "x-derivation": "max(as_of_date)",
+      "x-curated-type": "date"
+    }
+  }
+}
