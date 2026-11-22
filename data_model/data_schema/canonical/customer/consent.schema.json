@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "consent",
+  "description": "A person's permission state for a channel and purpose, with when it was captured.",
+  "x-schema-kind": "canonical",
+  "x-layer": "harmonized",
+  "x-domain": "customer",
+  "x-model-version": "0.4.0",
+  "x-composed-from": [
+    "data_model/canonical_model/customer/entities.json",
+    "data_model/canonical_model/customer/fields.csv"
+  ],
+  "x-grain": "one row per individual x channel x purpose per source record (latest state as delivered)",
+  "x-primary-key": [
+    "consent_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "individual_id",
+      "references": "individual.individual_id"
+    }
+  ],
+  "x-data-cloud-equivalent": "Contact Point Type Consent",
+  "x-fed-by": [
+    "salesforce Contact opt-outs and Marketing_Opt_In__c",
+    "web marketing_opt_in (later)"
+  ],
+  "x-conventions": {
+    "grain": "Harmonized canonical rows are per SOURCE record (no merging). Merging into one person happens in golden/customer_360 using identity_link.",
+    "lineage": "Every entity carries client_id, source_system, source_object, source_record_id so each value traces back to the raw record it came from.",
+    "ids": "Entity ids are source-scoped and deterministic: '<source_system>:<source_object>:<source_record_id>' (+ ':<suffix>' when one record yields several rows).",
+    "customer_id": "Neutral, deterministic surrogate minted by identity resolution and carried only in identity_link: customer_id = 'cus_' + UUIDv5(CUSTOMER_ID_NAMESPACE, '<client_id>|<anchor id_namespace>|<anchor id_value>') as 32 lower-case hex. Same input -> same id on every run. Anchor for client cpg_demo: salesforce.contact_id (one customer per Contact).",
+    "datetime": "ISO 8601 UTC, YYYY-MM-DDThh:mm:ssZ",
+    "date": "YYYY-MM-DD",
+    "codes": "Country ISO 3166-1 alpha-2, state ISO 3166-2 subdivision part, phone E.164, email lower-cased and trimmed",
+    "enums": "Canonical values are snake_case and owned by this model; each client's mapping file translates source values into them.",
+    "derived": "No derived variables (ages, tenure, segments, scores). Those belong in curated / golden.",
+    "customer_id_namespace": "6f1d3c2a-8b4e-5a7f-9c0d-2e4b6a8c0f13 (fixed UUID namespace for this CDP; never change it, or every customer_id changes)",
+    "customer_id_survivorship": "First minted id wins and ids are never reused: on a merge (e.g. Contact.MasterRecordId) or when an anonymous visitor is identified, the absorbed identifiers re-point to the surviving customer_id and the absorbed id is retired, not recomputed. Retired / superseded ids are recorded by identity resolution in golden.",
+    "anchor_precedence": "Per client, an ordered list of namespaces that can anchor a customer. cpg_demo: [salesforce.contact_id, web.ga_client_id]. A person with a Contact is anchored on it; a web visitor never linked to a Contact becomes an anonymous customer anchored on its GA client id. When that visitor is later linked (login / email), its identifiers re-point to the Contact customer and the anonymous customer_id is retired (survivorship rule).",
+    "resolution_policy": "social.* identifiers are recorded in identity_link but never resolved to a customer (match_rule = blocked_by_policy, customer_id null): Sprinklr is market / topic context, not proof that a known individual holds a belief (brief guardrail). Session-level ids (visit / session) are not identities and are not recorded here."
+  },
+  "x-column-order": [
+    "consent_id",
+    "client_id",
+    "individual_id",
+    "source_system",
+    "source_object",
+    "source_record_id",
+    "channel",
+    "purpose",
+    "status",
+    "captured_at",
+    "source_field"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "consent_id",
+    "client_id",
+    "source_system",
+    "source_object",
+    "source_record_id",
+    "channel",
+    "purpose",
+    "status",
+    "source_field"
+  ],
+  "properties": {
+    "consent_id": {
+      "type": "string",
+      "description": "<source_system>:<source_object>:<source_record_id>:<channel>_<purpose>",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "client_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Client / tenant",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "individual_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Individual the consent belongs to",
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-references": "individual.individual_id"
+    },
+    "source_system": {
+      "type": "string",
+      "description": "Source system",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_object": {
+      "type": "string",
+      "description": "Source object",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_record_id": {
+      "type": "string",
+      "description": "Record id as delivered",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "email",
+        "phone",
+        "sms",
+        "fax",
+        "postal",
+        "app",
+        "web",
+        "all"
+      ],
+      "description": "Channel the consent covers",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "purpose": {
+      "type": "string",
+      "enum": [
+        "marketing",
+        "service",
+        "profiling"
+      ],
+      "description": "Purpose the consent covers",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "opt_in",
+        "opt_out",
+        "unknown"
+      ],
+      "description": "Consent state",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "captured_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When this state was given / withdrawn (null when the source keeps no timestamp)",
+      "x-canonical-type": "datetime",
+      "x-pii": "none"
+    },
+    "source_field": {
+      "type": "string",
+      "description": "Raw field the state came from (e.g. HasOptedOutOfEmail)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    }
+  }
+}

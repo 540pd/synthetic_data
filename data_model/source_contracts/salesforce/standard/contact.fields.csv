@@ -1,0 +1,69 @@
+api_name,sf_type,required,pii,group,references,picklist_values,description
+Id,id,true,none,key,,,Record Id (15/18-char Salesforce Id; key prefix 003)
+IsDeleted,boolean,true,none,audit,,,True if the record is in the recycle bin
+MasterRecordId,reference,false,none,key,Contact,,Surviving record Id when this contact was merged away
+AccountId,reference,false,none,key,Account,,Parent account (B2C orgs often use a household or person account)
+OwnerId,reference,true,none,key,User,,Internal user who owns the record (not the consumer)
+ReportsToId,reference,false,none,b2b,Contact,,Manager contact (B2B)
+IndividualId,reference,false,none,key,Individual,,Individual (data privacy / consent) record
+Name,string,true,direct,name,,,Read-only compound full name
+Salutation,picklist,false,none,name,,Mr.;Ms.;Mrs.;Dr.;Prof.;Mx.,Salutation
+FirstName,string,false,direct,name,,,First name
+MiddleName,string,false,direct,name,,,Middle name
+LastName,string,true,direct,name,,,Last name
+Suffix,string,false,direct,name,,,Name suffix
+GenderIdentity,picklist,false,quasi,demographic,,Male;Female;Nonbinary;Not Listed,Gender identity
+Pronouns,picklist,false,quasi,demographic,,He/Him;She/Her;They/Them;He/They;She/They;Not Listed,Pronouns
+Birthdate,date,false,quasi,demographic,,,Date of birth
+Title,string,false,none,b2b,,,Job title (B2B)
+Department,string,false,none,b2b,,,Department (B2B)
+AssistantName,string,false,direct,b2b,,,Assistant name (B2B)
+LeadSource,picklist,false,none,acquisition,,Web;Phone Inquiry;Partner Referral;Purchased List;Other,How the contact was acquired
+Description,textarea,false,none,other,,,Free-text description
+Email,email,false,direct,contact_point,,,Primary email
+Phone,phone,false,direct,contact_point,,,Primary phone
+MobilePhone,phone,false,direct,contact_point,,,Mobile phone
+HomePhone,phone,false,direct,contact_point,,,Home phone
+OtherPhone,phone,false,direct,contact_point,,,Other phone
+Fax,phone,false,direct,b2b,,,Fax (B2B)
+AssistantPhone,phone,false,direct,b2b,,,Assistant phone (B2B)
+HasOptedOutOfEmail,boolean,false,none,consent,,,Email opt-out
+HasOptedOutOfFax,boolean,false,none,consent,,,Fax opt-out
+DoNotCall,boolean,false,none,consent,,,Do-not-call flag
+IsEmailBounced,boolean,false,none,consent,,,True if email has bounced
+EmailBouncedReason,string,false,none,consent,,,Bounce reason
+EmailBouncedDate,datetime,false,none,consent,,,Bounce timestamp
+MailingStreet,textarea,false,direct,address,,,Mailing street
+MailingCity,string,false,quasi,address,,,Mailing city
+MailingState,string,false,quasi,address,,,Mailing state (free text)
+MailingStateCode,picklist,false,quasi,address,,,Mailing state ISO 3166-2 subdivision code (state/country picklists enabled)
+MailingPostalCode,string,false,quasi,address,,,Mailing postal code
+MailingCountry,string,false,quasi,address,,,Mailing country (free text)
+MailingCountryCode,picklist,false,quasi,address,,,Mailing country ISO 3166-1 alpha-2 (state/country picklists enabled)
+MailingLatitude,double,false,quasi,address,,,Mailing latitude
+MailingLongitude,double,false,quasi,address,,,Mailing longitude
+MailingGeocodeAccuracy,picklist,false,none,address,,Address;NearAddress;Block;Street;ExtendedZip;Zip;Neighborhood;City;County;State;Unknown,Geocode accuracy
+OtherStreet,textarea,false,direct,address,,,Other street
+OtherCity,string,false,quasi,address,,,Other city
+OtherState,string,false,quasi,address,,,Other state
+OtherStateCode,picklist,false,quasi,address,,,Other state code
+OtherPostalCode,string,false,quasi,address,,,Other postal code
+OtherCountry,string,false,quasi,address,,,Other country
+OtherCountryCode,picklist,false,quasi,address,,,Other country ISO-2
+OtherLatitude,double,false,quasi,address,,,Other latitude
+OtherLongitude,double,false,quasi,address,,,Other longitude
+OtherGeocodeAccuracy,picklist,false,none,address,,Address;NearAddress;Block;Street;ExtendedZip;Zip;Neighborhood;City;County;State;Unknown,Geocode accuracy
+PhotoUrl,url,false,none,other,,,Social photo URL
+CleanStatus,picklist,false,none,other,,Matched;Different;Acknowledged;NotFound;Inactive;Pending;SelectMatch;Skipped,Data.com clean status
+Jigsaw,string,false,none,other,,,Data.com key
+JigsawContactId,string,false,none,other,,,Data.com contact Id
+CreatedDate,datetime,true,none,audit,,,Created timestamp
+CreatedById,reference,true,none,audit,User,,Created by user
+LastModifiedDate,datetime,true,none,audit,,,Last modified timestamp
+LastModifiedById,reference,true,none,audit,User,,Last modified by user
+SystemModstamp,datetime,true,none,audit,,,System modification timestamp
+LastActivityDate,date,false,none,engagement,,,Latest task/event due date
+LastCURequestDate,datetime,false,none,audit,,,Last stay-in-touch request
+LastCUUpdateDate,datetime,false,none,audit,,,Last stay-in-touch update
+LastViewedDate,datetime,false,none,audit,,,Last viewed by current user
+LastReferencedDate,datetime,false,none,audit,,,Last referenced by current user

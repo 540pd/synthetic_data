@@ -1,0 +1,16 @@
+api_name,sf_type,required,pii,group,references,picklist_values,description
+Declared_Preferences__c,multipicklist,false,none,profile_attribute,,balanced_lifestyle;treats;low_sugar;high_protein;natural_ingredients;sustainability;premium;value,Zero-party preferences stated by the consumer (preference centre / signup)
+Preferences_Updated_Date__c,datetime,false,none,profile_attribute,,,When Declared_Preferences__c last changed (preserves time for change detection)
+Preferred_Category__c,multipicklist,false,none,profile_attribute,,cookies;chocolate;beauty,Categories the consumer said they are interested in
+Household_Type__c,picklist,false,quasi,profile_attribute,,single;couple;family_young_children;family_teens;empty_nester;shared,Self-reported household composition
+Household_Size__c,double,false,quasi,profile_attribute,,,Self-reported number of people in household
+Life_Stage__c,picklist,false,quasi,profile_attribute,,student;young_professional;new_parent;established_family;pre_retirement;retired,Self-reported life stage
+Life_Stage_Updated_Date__c,date,false,quasi,profile_attribute,,,When Life_Stage__c last changed (life-transition signals)
+Loyalty_Member__c,boolean,false,none,loyalty,,,Enrolled in the loyalty programme
+Loyalty_Tier__c,picklist,false,none,loyalty,,none;bronze;silver;gold,Current loyalty tier
+Loyalty_Enrolled_Date__c,date,false,none,loyalty,,,Loyalty enrolment date
+Loyalty_Status__c,picklist,false,none,loyalty,,active;lapsed;cancelled,Membership state (distinguishes lapsed from never enrolled)
+Loyalty_Status_Updated_Date__c,datetime,false,none,loyalty,,,When Loyalty_Status__c or Loyalty_Tier__c last changed
+Marketing_Opt_In__c,boolean,false,none,consent,,,Explicit marketing consent (opt-in)
+Marketing_Opt_In_Date__c,datetime,false,none,consent,,,When marketing consent was last given or withdrawn
+Preferred_Channel__c,picklist,false,none,consent,,email;sms;app;none,Preferred marketing channel

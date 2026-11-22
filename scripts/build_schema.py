@@ -333,6 +333,9 @@ for path in sorted(p for p in RAW.rglob("*") if p.is_file()):
     if dataset_name(path) in NOTES:
         schema["x-data-quality-notes"] = NOTES[dataset_name(path)]
     out = SCHEMA / path.parent.relative_to(RAW) / f"{dataset_name(path)}.schema.json"
+    # Never overwrite a composed source contract (scripts/build_raw_contract.py); keep the inferred one beside it.
+    if out.exists() and json.loads(out.read_text(encoding="utf-8")).get("x-schema-kind") == "source_contract":
+        out = out.with_name(f"{dataset_name(path)}.inferred.schema.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(schema, indent=2, ensure_ascii=False), encoding="utf-8")
     nprops = len(schema.get("properties") or schema.get("items", {}).get("properties", {}))

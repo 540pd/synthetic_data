@@ -1,11 +1,35 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "contact",
-  "x-source-file": "contact_261119_1.csv",
-  "x-file-format": "csv",
-  "x-sample-file": "data/sample/consumer/user_management/salesforce/user_directory/contact_261119_1.csv",
-  "x-inferred-from-rows": 100,
-  "type": "object",
+  "description": "Raw source contract: salesforce Contact as delivered for client cpg_demo.",
+  "x-schema-kind": "source_contract",
+  "x-layer": "raw",
+  "x-client-id": "cpg_demo",
+  "x-source-system": "salesforce",
+  "x-source-object": "Contact",
+  "x-contract-version": "1.1.0",
+  "x-composed-from": [
+    "data_model/source_contracts/salesforce/standard/contact.fields.csv",
+    "data_model/source_contracts/salesforce/clients/cpg_demo/contact.custom_fields.csv",
+    "data_model/source_contracts/salesforce/clients/cpg_demo/contact.extract.json"
+  ],
+  "x-file-pattern": "contact_<yymmdd>_<n>.csv",
+  "x-delivery": {
+    "format": "csv",
+    "encoding": "UTF-8 (BOM tolerated)",
+    "delimiter": ",",
+    "header": true,
+    "null": "empty string",
+    "boolean": "true/false",
+    "date": "YYYY-MM-DD",
+    "datetime": "YYYY-MM-DDThh:mm:ssZ",
+    "number": "plain decimal, '.' separator",
+    "multipicklist_separator": ";",
+    "cadence": "daily full extract"
+  },
+  "x-primary-key": [
+    "Id"
+  ],
   "x-column-order": [
     "Id",
     "AccountId",
@@ -62,571 +86,1073 @@
     "SystemModstamp",
     "LastActivityDate",
     "LastViewedDate",
-    "LastReferencedDate"
+    "LastReferencedDate",
+    "MailingStateCode",
+    "MailingCountryCode",
+    "Declared_Preferences__c",
+    "Preferences_Updated_Date__c",
+    "Preferred_Category__c",
+    "Household_Type__c",
+    "Household_Size__c",
+    "Life_Stage__c",
+    "Life_Stage_Updated_Date__c",
+    "Loyalty_Member__c",
+    "Loyalty_Tier__c",
+    "Loyalty_Enrolled_Date__c",
+    "Loyalty_Status__c",
+    "Loyalty_Status_Updated_Date__c",
+    "Marketing_Opt_In__c",
+    "Marketing_Opt_In_Date__c",
+    "Preferred_Channel__c"
+  ],
+  "x-standard-fields-not-delivered": [
+    "CleanStatus",
+    "IsEmailBounced",
+    "Jigsaw",
+    "JigsawContactId",
+    "LastCURequestDate",
+    "LastCUUpdateDate",
+    "OtherCountryCode",
+    "OtherStateCode",
+    "PhotoUrl",
+    "Pronouns"
+  ],
+  "x-known-delivery-issues": [
+    "Column shift: most data rows have one field fewer than the header (an empty phone/fax/assistant field is dropped), so AssistantPhone..LastReferencedDate land one column left. harmonize.py realigns rows; sample keeps the defect as a test case.",
+    "Source exports gender under the non-API name 'Gender'; aliased to GenderIdentity.",
+    "MailingCountry is free text (USA / Canada); MailingCountryCode (ISO-2) is the governed field.",
+    "Some Id / AccountId values are 16 characters (e.g. 00180000001AC130) and fail the Salesforce Id pattern."
+  ],
+  "type": "object",
+  "required": [
+    "Id",
+    "OwnerId",
+    "Name",
+    "LastName",
+    "IsDeleted",
+    "CreatedDate",
+    "CreatedById",
+    "LastModifiedDate",
+    "LastModifiedById",
+    "SystemModstamp"
   ],
   "properties": {
     "Id": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
       "type": "string",
-      "examples": [
-        "00380000001C001",
-        "00380000001C002",
-        "00380000001C003"
-      ]
+      "description": "Record Id (15/18-char Salesforce Id; key prefix 003)",
+      "x-sf-api-name": "Id",
+      "x-sf-type": "id",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key"
     },
     "AccountId": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        "00180000001AC50",
-        "00180000001AC90",
-        "00180000001AC130"
-      ]
+      "description": "Parent account (B2C orgs often use a household or person account)",
+      "x-sf-api-name": "AccountId",
+      "x-sf-type": "reference",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key",
+      "x-references": "Account"
     },
     "OwnerId": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
       "type": "string",
-      "examples": [
-        "00580000001A026",
-        "00580000001A066",
-        "00580000001A106"
-      ]
+      "description": "Internal user who owns the record (not the consumer)",
+      "x-sf-api-name": "OwnerId",
+      "x-sf-type": "reference",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key",
+      "x-references": "User"
     },
     "ReportsToId": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        "00380000001C016"
-      ]
+      "description": "Manager contact (B2B)",
+      "x-sf-api-name": "ReportsToId",
+      "x-sf-type": "reference",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "b2b",
+      "x-references": "Contact"
     },
     "IndividualId": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        "0PK80000001I001",
-        "0PK80000001I016"
-      ]
+      "description": "Individual (data privacy / consent) record",
+      "x-sf-api-name": "IndividualId",
+      "x-sf-type": "reference",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key",
+      "x-references": "Individual"
     },
     "MasterRecordId": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        "00380000001C001"
-      ]
+      "description": "Surviving record Id when this contact was merged away",
+      "x-sf-api-name": "MasterRecordId",
+      "x-sf-type": "reference",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key",
+      "x-references": "Contact"
     },
     "Name": {
       "type": "string",
-      "examples": [
-        "Ms. Ananya R Nair",
-        "Mr. Marcus J Vance",
-        "Dr. Elena Rostova"
-      ]
+      "description": "Read-only compound full name",
+      "x-sf-api-name": "Name",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "name"
     },
     "Salutation": {
-      "type": "string",
-      "examples": [
-        "Ms.",
+      "enum": [
         "Mr.",
-        "Dr."
-      ],
-      "enum_observed": [
+        "Ms.",
+        "Mrs.",
         "Dr.",
-        "Mr.",
-        "Ms.",
+        "Prof.",
         "Mx."
-      ]
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Salutation",
+      "x-sf-api-name": "Salutation",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "name"
     },
     "FirstName": {
-      "type": "string",
-      "examples": [
-        "Ananya",
-        "Marcus",
-        "Elena"
-      ]
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "First name",
+      "x-sf-api-name": "FirstName",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "name"
     },
     "MiddleName": {
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        "R",
-        "J",
-        "K"
-      ]
+      "description": "Middle name",
+      "x-sf-api-name": "MiddleName",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "name"
     },
     "LastName": {
       "type": "string",
-      "examples": [
-        "Nair",
-        "Vance",
-        "Rostova"
-      ]
+      "description": "Last name",
+      "x-sf-api-name": "LastName",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "name"
     },
     "Suffix": {
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        "Jr.",
-        "III"
-      ]
+      "description": "Name suffix",
+      "x-sf-api-name": "Suffix",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "name"
     },
     "Gender": {
-      "type": "string",
-      "examples": [
-        "Female",
+      "enum": [
         "Male",
-        "Nonbinary"
+        "Female",
+        "Nonbinary",
+        "Not Listed",
+        "Undisclosed"
       ],
-      "enum_observed": [
-        "Female",
-        "Male",
-        "Nonbinary"
-      ]
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Gender identity",
+      "x-sf-api-name": "GenderIdentity",
+      "x-sf-type": "picklist",
+      "x-origin": "standard_aliased",
+      "x-pii": "quasi",
+      "x-group": "demographic"
     },
     "Title": {
-      "type": "string",
-      "examples": [
-        "VP of Marketing",
-        "Director of Operations",
-        "Chief Data Officer"
-      ]
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Job title (B2B)",
+      "x-sf-api-name": "Title",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "b2b"
     },
     "Department": {
-      "type": "string",
-      "examples": [
-        "Marketing",
-        "Operations",
-        "Analytics"
-      ]
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Department (B2B)",
+      "x-sf-api-name": "Department",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "b2b"
     },
     "Birthdate": {
-      "format": "date",
-      "type": "string",
-      "examples": [
-        "1984-03-12",
-        "1979-07-24",
-        "1982-11-05"
-      ]
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Date of birth",
+      "x-sf-api-name": "Birthdate",
+      "x-sf-type": "date",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "demographic"
     },
     "LeadSource": {
-      "type": "string",
-      "examples": [
-        "Web",
-        "Partner Referral",
-        "Trade Show"
+      "enum": [
+        "Website Signup",
+        "Social",
+        "Promotion",
+        "Retail Partner",
+        "Referral",
+        "Sampling Event",
+        "Customer Care",
+        "Other"
       ],
-      "enum_observed": [
-        "External Referral",
-        "Partner Referral",
-        "Phone Inquiry",
-        "Public Relations",
-        "Purchased List",
-        "Trade Show",
-        "Web"
-      ]
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "How the contact was acquired",
+      "x-sf-api-name": "LeadSource",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "acquisition"
     },
     "Description": {
-      "type": "string",
-      "examples": [
-        "Key inbound marketing lead",
-        "Referred by regional partner",
-        "Met at Cloud Summit"
-      ]
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Free-text description",
+      "x-sf-api-name": "Description",
+      "x-sf-type": "textarea",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "other"
     },
     "Email": {
-      "type": "string",
-      "examples": [
-        "ananya.nair1@example.com",
-        "marcus.vance2@example.com",
-        "elena.rostova3@example.com"
-      ]
+      "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary email",
+      "x-sf-api-name": "Email",
+      "x-sf-type": "email",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "contact_point"
     },
     "Phone": {
-      "type": "string",
-      "examples": [
-        "415-555-0101",
-        "212-555-0102",
-        "617-555-0103"
-      ]
+      "pattern": "^[+0-9 ().\\-x]{7,25}$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary phone",
+      "x-sf-api-name": "Phone",
+      "x-sf-type": "phone",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "contact_point"
     },
     "MobilePhone": {
-      "type": "string",
-      "examples": [
-        "415-555-0501",
-        "212-555-0502",
-        "617-555-0503"
-      ]
+      "pattern": "^[+0-9 ().\\-x]{7,25}$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mobile phone",
+      "x-sf-api-name": "MobilePhone",
+      "x-sf-type": "phone",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "contact_point"
     },
     "HomePhone": {
+      "pattern": "^[+0-9 ().\\-x]{7,25}$",
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        "312-555-0704"
-      ]
+      "description": "Home phone",
+      "x-sf-api-name": "HomePhone",
+      "x-sf-type": "phone",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "contact_point"
     },
     "OtherPhone": {
+      "pattern": "^[+0-9 ().\\-x]{7,25}$",
       "type": [
         "string",
         "null"
       ],
-      "description": "All values null in sample; type assumed string."
+      "description": "Other phone",
+      "x-sf-api-name": "OtherPhone",
+      "x-sf-type": "phone",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "contact_point"
     },
     "Fax": {
+      "pattern": "^[+0-9 ().\\-x]{7,25}$",
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        "415-555-0901",
-        "215-555-0916",
-        "212-555-0958"
-      ]
+      "description": "Fax (B2B)",
+      "x-sf-api-name": "Fax",
+      "x-sf-type": "phone",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "b2b"
     },
     "AssistantName": {
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        " Tara Roy",
-        "Ben Hall",
-        "Samir Patel"
-      ]
+      "description": "Assistant name (B2B)",
+      "x-sf-api-name": "AssistantName",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "b2b"
     },
     "AssistantPhone": {
+      "pattern": "^[+0-9 ().\\-x]{7,25}$",
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        "415-555-0801",
-        "215-555-0816",
-        "212-555-0858"
-      ]
+      "description": "Assistant phone (B2B)",
+      "x-sf-api-name": "AssistantPhone",
+      "x-sf-type": "phone",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "b2b"
     },
     "HasOptedOutOfEmail": {
-      "type": "boolean",
-      "examples": [
-        "false",
-        "true"
-      ]
+      "enum": [
+        "true",
+        "false"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Email opt-out",
+      "x-sf-api-name": "HasOptedOutOfEmail",
+      "x-sf-type": "boolean",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "consent"
     },
     "DoNotCall": {
-      "type": "boolean",
-      "examples": [
-        "false",
-        "true"
-      ]
+      "enum": [
+        "true",
+        "false"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Do-not-call flag",
+      "x-sf-api-name": "DoNotCall",
+      "x-sf-type": "boolean",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "consent"
     },
     "HasOptedOutOfFax": {
-      "type": "boolean",
-      "examples": [
-        "false",
-        "true"
-      ]
+      "enum": [
+        "true",
+        "false"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Fax opt-out",
+      "x-sf-api-name": "HasOptedOutOfFax",
+      "x-sf-type": "boolean",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "consent"
     },
     "EmailBouncedReason": {
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        "Mailbox full",
-        "Invalid domain",
-        "User unknown"
-      ]
+      "description": "Bounce reason",
+      "x-sf-api-name": "EmailBouncedReason",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "consent"
     },
     "EmailBouncedDate": {
-      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        "2026-07-01T06:00:00Z",
-        "2026-05-12T08:00:00Z",
-        "2026-06-19T07:30:00Z"
-      ]
+      "description": "Bounce timestamp",
+      "x-sf-api-name": "EmailBouncedDate",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "consent"
     },
     "MailingStreet": {
-      "type": "string",
-      "examples": [
-        "101 Market St",
-        "350 Fifth Ave",
-        "200 Clarendon St"
-      ]
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mailing street",
+      "x-sf-api-name": "MailingStreet",
+      "x-sf-type": "textarea",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "address"
     },
     "MailingCity": {
-      "type": "string",
-      "examples": [
-        "San Francisco",
-        "New York",
-        "Boston"
-      ]
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mailing city",
+      "x-sf-api-name": "MailingCity",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
     },
     "MailingState": {
-      "type": "string",
-      "examples": [
-        "CA",
-        "NY",
-        "MA"
-      ]
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mailing state (free text)",
+      "x-sf-api-name": "MailingState",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
     },
     "MailingPostalCode": {
-      "type": "string",
-      "examples": [
-        "94105",
-        "10118",
-        "02116"
-      ]
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mailing postal code",
+      "x-sf-api-name": "MailingPostalCode",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
     },
     "MailingCountry": {
-      "type": "string",
-      "examples": [
-        "USA",
-        "Canada"
+      "type": [
+        "string",
+        "null"
       ],
-      "enum_observed": [
-        "Canada",
-        "USA"
-      ]
+      "description": "Mailing country (free text)",
+      "x-sf-api-name": "MailingCountry",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
     },
     "MailingLatitude": {
-      "type": "number",
-      "examples": [
-        "37.7936",
-        "40.7484",
-        "42.3493"
+      "pattern": "^-?\\d+(\\.\\d+)?$",
+      "type": [
+        "string",
+        "null"
       ],
-      "minimum_observed": 25.7602,
-      "maximum_observed": 49.2856
+      "description": "Mailing latitude",
+      "x-sf-api-name": "MailingLatitude",
+      "x-sf-type": "double",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
     },
     "MailingLongitude": {
-      "type": "number",
-      "examples": [
-        "-122.3958",
-        "-73.9857",
-        "-71.0754"
+      "pattern": "^-?\\d+(\\.\\d+)?$",
+      "type": [
+        "string",
+        "null"
       ],
-      "minimum_observed": -123.1213,
-      "maximum_observed": -71.0565
+      "description": "Mailing longitude",
+      "x-sf-api-name": "MailingLongitude",
+      "x-sf-type": "double",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
     },
     "MailingGeocodeAccuracy": {
-      "type": "string",
-      "examples": [
-        "Address"
+      "enum": [
+        "Address",
+        "NearAddress",
+        "Block",
+        "Street",
+        "ExtendedZip",
+        "Zip",
+        "Neighborhood",
+        "City",
+        "County",
+        "State",
+        "Unknown"
       ],
-      "enum_observed": [
-        "Address"
-      ]
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Geocode accuracy",
+      "x-sf-api-name": "MailingGeocodeAccuracy",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "address"
     },
     "OtherStreet": {
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        "120 Lavaca St"
-      ]
+      "description": "Other street",
+      "x-sf-api-name": "OtherStreet",
+      "x-sf-type": "textarea",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "address"
     },
     "OtherCity": {
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        "Austin"
-      ]
+      "description": "Other city",
+      "x-sf-api-name": "OtherCity",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
     },
     "OtherState": {
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        "TX"
-      ]
+      "description": "Other state",
+      "x-sf-api-name": "OtherState",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
     },
     "OtherPostalCode": {
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        "78701"
-      ]
+      "description": "Other postal code",
+      "x-sf-api-name": "OtherPostalCode",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
     },
     "OtherCountry": {
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        "USA"
-      ]
+      "description": "Other country",
+      "x-sf-api-name": "OtherCountry",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
     },
     "OtherLatitude": {
+      "pattern": "^-?\\d+(\\.\\d+)?$",
       "type": [
-        "number",
+        "string",
         "null"
       ],
-      "examples": [
-        "30.2651"
-      ],
-      "minimum_observed": 30.2651,
-      "maximum_observed": 30.2651
+      "description": "Other latitude",
+      "x-sf-api-name": "OtherLatitude",
+      "x-sf-type": "double",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
     },
     "OtherLongitude": {
+      "pattern": "^-?\\d+(\\.\\d+)?$",
       "type": [
-        "number",
+        "string",
         "null"
       ],
-      "examples": [
-        "-97.7468"
-      ],
-      "minimum_observed": -97.7468,
-      "maximum_observed": -97.7468
+      "description": "Other longitude",
+      "x-sf-api-name": "OtherLongitude",
+      "x-sf-type": "double",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
     },
     "OtherGeocodeAccuracy": {
+      "enum": [
+        "Address",
+        "NearAddress",
+        "Block",
+        "Street",
+        "ExtendedZip",
+        "Zip",
+        "Neighborhood",
+        "City",
+        "County",
+        "State",
+        "Unknown"
+      ],
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        "Address"
-      ]
+      "description": "Geocode accuracy",
+      "x-sf-api-name": "OtherGeocodeAccuracy",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "address"
     },
     "IsDeleted": {
-      "type": "boolean",
-      "examples": [
-        "false",
-        "true"
-      ]
+      "enum": [
+        "true",
+        "false"
+      ],
+      "type": "string",
+      "description": "True if the record is in the recycle bin",
+      "x-sf-api-name": "IsDeleted",
+      "x-sf-type": "boolean",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit"
     },
     "CreatedDate": {
-      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
       "type": "string",
-      "examples": [
-        "2025-01-10T09:15:00Z",
-        "2025-01-11T10:00:00Z",
-        "2025-01-12T13:30:00Z"
-      ]
+      "description": "Created timestamp",
+      "x-sf-api-name": "CreatedDate",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit"
     },
     "CreatedById": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
       "type": "string",
-      "examples": [
-        "00580000001A026",
-        "00580000001A066",
-        "00580000001A106"
-      ]
+      "description": "Created by user",
+      "x-sf-api-name": "CreatedById",
+      "x-sf-type": "reference",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit",
+      "x-references": "User"
     },
     "LastModifiedDate": {
-      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
       "type": "string",
-      "examples": [
-        "2026-08-14T11:20:00Z",
-        "2026-07-20T14:05:00Z",
-        "2026-09-01T09:00:00Z"
-      ]
+      "description": "Last modified timestamp",
+      "x-sf-api-name": "LastModifiedDate",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit"
     },
     "LastModifiedById": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
       "type": "string",
-      "examples": [
-        "00580000001A026",
-        "00580000001A066",
-        "00580000001A106"
-      ]
+      "description": "Last modified by user",
+      "x-sf-api-name": "LastModifiedById",
+      "x-sf-type": "reference",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit",
+      "x-references": "User"
     },
     "SystemModstamp": {
-      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
       "type": "string",
-      "examples": [
-        "2026-08-14T11:20:00Z",
-        "2026-07-20T14:05:00Z",
-        "2026-09-01T09:00:00Z"
-      ]
+      "description": "System modification timestamp",
+      "x-sf-api-name": "SystemModstamp",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit"
     },
     "LastActivityDate": {
-      "format": "date",
-      "type": "string",
-      "examples": [
-        "2026-08-10",
-        "2026-07-18",
-        "2026-08-29"
-      ]
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Latest task/event due date",
+      "x-sf-api-name": "LastActivityDate",
+      "x-sf-type": "date",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "engagement"
     },
     "LastViewedDate": {
-      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        "2026-08-14T11:20:00Z",
-        "2026-09-01T09:00:00Z",
-        "2026-09-10T17:10:00Z"
-      ]
+      "description": "Last viewed by current user",
+      "x-sf-api-name": "LastViewedDate",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit"
     },
     "LastReferencedDate": {
-      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
       "type": [
         "string",
         "null"
       ],
-      "examples": [
-        "2026-08-14T11:20:00Z",
-        "2026-09-10T17:10:00Z",
-        "2026-10-15T10:10:00Z"
-      ]
+      "description": "Last referenced by current user",
+      "x-sf-api-name": "LastReferencedDate",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "audit"
+    },
+    "MailingStateCode": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mailing state ISO 3166-2 subdivision code (state/country picklists enabled)",
+      "x-sf-api-name": "MailingStateCode",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
+    },
+    "MailingCountryCode": {
+      "enum": [
+        "US",
+        "CA",
+        "GB"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mailing country ISO 3166-1 alpha-2 (state/country picklists enabled)",
+      "x-sf-api-name": "MailingCountryCode",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "address"
+    },
+    "Declared_Preferences__c": {
+      "pattern": "^(balanced_lifestyle|treats|low_sugar|high_protein|natural_ingredients|sustainability|premium|value)(;(balanced_lifestyle|treats|low_sugar|high_protein|natural_ingredients|sustainability|premium|value))*$",
+      "x-picklist-values": [
+        "balanced_lifestyle",
+        "treats",
+        "low_sugar",
+        "high_protein",
+        "natural_ingredients",
+        "sustainability",
+        "premium",
+        "value"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Zero-party preferences stated by the consumer (preference centre / signup)",
+      "x-sf-api-name": "Declared_Preferences__c",
+      "x-sf-type": "multipicklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "profile_attribute"
+    },
+    "Preferences_Updated_Date__c": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "When Declared_Preferences__c last changed (preserves time for change detection)",
+      "x-sf-api-name": "Preferences_Updated_Date__c",
+      "x-sf-type": "datetime",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "profile_attribute"
+    },
+    "Preferred_Category__c": {
+      "pattern": "^(cookies|chocolate|beauty)(;(cookies|chocolate|beauty))*$",
+      "x-picklist-values": [
+        "cookies",
+        "chocolate",
+        "beauty"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Categories the consumer said they are interested in",
+      "x-sf-api-name": "Preferred_Category__c",
+      "x-sf-type": "multipicklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "profile_attribute"
+    },
+    "Household_Type__c": {
+      "enum": [
+        "single",
+        "couple",
+        "family_young_children",
+        "family_teens",
+        "empty_nester",
+        "shared"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Self-reported household composition",
+      "x-sf-api-name": "Household_Type__c",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "quasi",
+      "x-group": "profile_attribute"
+    },
+    "Household_Size__c": {
+      "pattern": "^-?\\d+(\\.\\d+)?$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Self-reported number of people in household",
+      "x-sf-api-name": "Household_Size__c",
+      "x-sf-type": "double",
+      "x-origin": "custom",
+      "x-pii": "quasi",
+      "x-group": "profile_attribute"
+    },
+    "Life_Stage__c": {
+      "enum": [
+        "student",
+        "young_professional",
+        "new_parent",
+        "established_family",
+        "pre_retirement",
+        "retired"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Self-reported life stage",
+      "x-sf-api-name": "Life_Stage__c",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "quasi",
+      "x-group": "profile_attribute"
+    },
+    "Life_Stage_Updated_Date__c": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "When Life_Stage__c last changed (life-transition signals)",
+      "x-sf-api-name": "Life_Stage_Updated_Date__c",
+      "x-sf-type": "date",
+      "x-origin": "custom",
+      "x-pii": "quasi",
+      "x-group": "profile_attribute"
+    },
+    "Loyalty_Member__c": {
+      "enum": [
+        "true",
+        "false"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Enrolled in the loyalty programme",
+      "x-sf-api-name": "Loyalty_Member__c",
+      "x-sf-type": "boolean",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "loyalty"
+    },
+    "Loyalty_Tier__c": {
+      "enum": [
+        "none",
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Current loyalty tier",
+      "x-sf-api-name": "Loyalty_Tier__c",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "loyalty"
+    },
+    "Loyalty_Enrolled_Date__c": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Loyalty enrolment date",
+      "x-sf-api-name": "Loyalty_Enrolled_Date__c",
+      "x-sf-type": "date",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "loyalty"
+    },
+    "Loyalty_Status__c": {
+      "enum": [
+        "active",
+        "lapsed",
+        "cancelled"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Membership state (distinguishes lapsed from never enrolled)",
+      "x-sf-api-name": "Loyalty_Status__c",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "loyalty"
+    },
+    "Loyalty_Status_Updated_Date__c": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "When Loyalty_Status__c or Loyalty_Tier__c last changed",
+      "x-sf-api-name": "Loyalty_Status_Updated_Date__c",
+      "x-sf-type": "datetime",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "loyalty"
+    },
+    "Marketing_Opt_In__c": {
+      "enum": [
+        "true",
+        "false"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Explicit marketing consent (opt-in)",
+      "x-sf-api-name": "Marketing_Opt_In__c",
+      "x-sf-type": "boolean",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "consent"
+    },
+    "Marketing_Opt_In_Date__c": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "When marketing consent was last given or withdrawn",
+      "x-sf-api-name": "Marketing_Opt_In_Date__c",
+      "x-sf-type": "datetime",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "consent"
+    },
+    "Preferred_Channel__c": {
+      "enum": [
+        "email",
+        "sms",
+        "app",
+        "none"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Preferred marketing channel",
+      "x-sf-api-name": "Preferred_Channel__c",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "consent"
     }
   },
-  "required": [
-    "Id",
-    "OwnerId",
-    "Name",
-    "Salutation",
-    "FirstName",
-    "LastName",
-    "Gender",
-    "Title",
-    "Department",
-    "Birthdate",
-    "LeadSource",
-    "Description",
-    "Email",
-    "Phone",
-    "MobilePhone",
-    "HasOptedOutOfEmail",
-    "DoNotCall",
-    "HasOptedOutOfFax",
-    "MailingStreet",
-    "MailingCity",
-    "MailingState",
-    "MailingPostalCode",
-    "MailingCountry",
-    "MailingLatitude",
-    "MailingLongitude",
-    "MailingGeocodeAccuracy",
-    "IsDeleted",
-    "CreatedDate",
-    "CreatedById",
-    "LastModifiedDate",
-    "LastModifiedById",
-    "SystemModstamp",
-    "LastActivityDate"
-  ],
-  "x-data-quality-notes": [
-    "Header has 56 columns but most data rows have 55: one of the empty HomePhone/OtherPhone/Fax/AssistantName/AssistantPhone fields is missing, shifting AssistantPhone..LastReferencedDate one position left. Schema types were inferred after realigning short rows (empty value inserted at AssistantPhone). Sample file is an unmodified copy of raw."
-  ]
+  "additionalProperties": false
 }

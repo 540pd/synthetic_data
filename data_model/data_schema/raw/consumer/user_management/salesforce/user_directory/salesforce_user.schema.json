@@ -1,1589 +1,2815 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "salesforce_user",
-  "x-source-file": "salesforce_user_261119_1.json",
-  "x-file-format": "json (array of records)",
-  "x-sample-file": "data/sample/consumer/user_management/salesforce/user_directory/salesforce_user_261119_1.json",
-  "x-inferred-from-rows": 100,
+  "description": "Raw source contract: salesforce User as delivered for client cpg_demo.",
+  "x-schema-kind": "source_contract",
+  "x-layer": "raw",
+  "x-client-id": "cpg_demo",
+  "x-source-system": "salesforce",
+  "x-source-object": "User",
+  "x-contract-version": "1.0.0",
+  "x-composed-from": [
+    "data_model/source_contracts/salesforce/standard/user.fields.csv",
+    "data_model/source_contracts/salesforce/clients/cpg_demo/user.extract.json"
+  ],
+  "x-file-pattern": "salesforce_user_<yymmdd>_<n>.json",
+  "x-delivery": {
+    "format": "json (array of records, Salesforce REST style)",
+    "encoding": "UTF-8",
+    "null": "JSON null",
+    "boolean": "\"true\"/\"false\" strings (flag families may be JSON null)",
+    "date": "YYYY-MM-DD",
+    "datetime": "YYYY-MM-DD hh:mm:ss.ffffff UTC",
+    "number": "numeric strings",
+    "cadence": "daily full extract"
+  },
+  "x-primary-key": [
+    "Id"
+  ],
+  "x-consumer-link": "ContactId -> Contact.Id (only external users: UserType in CspLitePortal / CustomerSuccess / PowerCustomerSuccess)",
+  "x-column-order": [
+    "UserPreferencesUseUserRoleIdrDebugModePref",
+    "UserPreferencesUserDebugModePref",
+    "UserPreferencesSuppressTaskSFXReminders",
+    "UserPreferencesSuppressEventSFXReminders",
+    "UserPreferencesShowTitleToGuestUsers",
+    "UserPreferencesShowStreetAddressToGuestUsers",
+    "UserPreferencesShowStateToGuestUsers",
+    "UserPreferencesShowProfilePicToGuestUsers",
+    "UserPreferencesShowPostalCodeToGuestUsers",
+    "UserPreferencesShowFaxToGuestUsers",
+    "UserPreferencesShowFaxToExternalUsers",
+    "UserPreferencesShowCountryToGuestUsers",
+    "UserPreferencesShowCountryToExternalUsers",
+    "UserPreferencesShowCityToExternalUsers",
+    "UserPreferencesReminderSoundOff",
+    "UserPreferencesRecordHomeSectionCollapseWTShown",
+    "UserPreferencesRecordHomeReservedWTShown",
+    "UserPreferencesReceiveNoNotificationsAsApprover",
+    "UserPreferencesPreviewLightning",
+    "UserPreferencesPreviewCustomTheme",
+    "UserPreferencesLightningExperiencePreferred",
+    "UserPreferencesHideSfxWelcomeMat",
+    "UserPreferencesHideSecondChatterOnboardingSplash",
+    "UserPreferencesHideS1BrowserUI",
+    "UserPreferencesHideCSNGetChatterMobileTask",
+    "UserPreferencesShowPostalCodeToExternalUsers",
+    "UserPreferencesHideBiggerPhotoCallout",
+    "UserPreferencesHasSentWarningEmail",
+    "UserPreferencesSortFeedByComment",
+    "UserPreferencesGlobalNavGridMenuWTShown",
+    "UserPreferencesGlobalNavBarWTShown",
+    "UserPreferencesFavoritesWTShown",
+    "UserPreferencesExcludeMailAppAttachments",
+    "UserPreferencesDisProfPostCommentEmail",
+    "UserPreferencesHideOnlineSalesAppWelcomeMat",
+    "UserPreferencesDisCommentAfterLikeEmail",
+    "UserPreferencesShowWorkPhoneToExternalUsers",
+    "UserPreferencesDisableProfilePostEmail",
+    "UserPreferencesDisMentionsCommentEmail",
+    "UserPreferencesDisableMessageEmail",
+    "UserPreferencesDisableMentionsPostEmail",
+    "UserPreferencesDisableLaterCommentEmail",
+    "UserPreferencesEventRemindersCheckboxDefault",
+    "UserPreferencesDisableFollowersEmail",
+    "UserPreferencesHideEndUserOnboardingAssistantModal",
+    "UserPreferencesDisableFileShareNotificationsForApi",
+    "UserPreferencesTaskRemindersCheckboxDefault",
+    "UserPreferencesDisableChangeCommentEmail",
+    "UserPreferencesDisableAllFeedsEmail",
+    "UserRoleId",
+    "UserPreferencesActivityRemindersPopup",
+    "UserPreferencesApexPagesDeveloperMode",
+    "LastViewedDate",
+    "UserPermissionsSupportUser",
+    "UserPreferencesHasSentWarningEmail240",
+    "MediumBannerPhotoUrl",
+    "UserPermissionsSiteforcePublisherUser",
+    "ForecastEnabled",
+    "UserPermissionsSiteforceContributorUser",
+    "UserPermissionsKnowledgeUser",
+    "UserPreferencesReverseOpenActivitiesView",
+    "UserPreferencesDisableSharePostEmail",
+    "UserPermissionsInteractionUser",
+    "Username",
+    "TimeZoneSidKey",
+    "UserPreferencesShowTitleToExternalUsers",
+    "UserPreferencesShowEmailToExternalUsers",
+    "UserPermissionsWorkDotComUserFeature",
+    "UserPermissionsMarketingUser",
+    "SystemModstamp",
+    "UserPreferencesContentEmailAsAndWhen",
+    "SmallPhotoUrl",
+    "UserPreferencesShowForecastingChangeSignals",
+    "SenderName",
+    "Title",
+    "AboutMe",
+    "SenderEmail",
+    "UserPreferencesEnableAutoSubForFeeds",
+    "AccountId",
+    "OutOfOfficeMessage",
+    "FullPhotoUrl",
+    "attributes",
+    "OfflinePdaTrialExpirationDate",
+    "SmallBannerPhotoUrl",
+    "ReceivesAdminInfoEmails",
+    "NumberOfFailedLogins",
+    "UserPreferencesSRHOverrideActivities",
+    "UserPreferencesHasSentWarningEmail238",
+    "MediumPhotoUrl",
+    "ManagerId",
+    "Signature",
+    "ReceivesInfoEmails",
+    "UserPreferencesNewLightningReportRunPageEnabled",
+    "UserPermissionsAvantgoUser",
+    "DelegatedApproverId",
+    "IndividualId",
+    "LastReferencedDate",
+    "UserPermissionsCallCenterAutoLogin",
+    "LastPasswordChangeDate",
+    "LastModifiedById",
+    "LanguageLocaleKey",
+    "UserPreferencesHideCSNDesktopTask",
+    "UserPreferencesDisableBookmarkEmail",
+    "Division",
+    "UserPermissionsOfflineUser",
+    "BadgeText",
+    "UserPreferencesHideBrowseProductRedirectConfirmation",
+    "UserPreferencesFavoritesShowTopFavorites",
+    "IsProfilePhotoActive",
+    "UserPreferencesNativeEmailClient",
+    "UserPreferencesContentNoEmail",
+    "PostalCode",
+    "IsActive",
+    "UserPreferencesShowEmailToGuestUsers",
+    "UserPreferencesCreateLEXAppsWTShown",
+    "Extension",
+    "UserPreferencesHideLightningMigrationModal",
+    "EmployeeNumber",
+    "StayInTouchSignature",
+    "ProfileId",
+    "UserPreferencesShowWorkPhoneToGuestUsers",
+    "EmailPreferencesAutoBccStayInTouch",
+    "UserPreferencesShowManagerToGuestUsers",
+    "GeocodeAccuracy",
+    "EmailEncodingKey",
+    "DigestFrequency",
+    "DefaultGroupNotificationFrequency",
+    "UserPreferencesHasCelebrationBadge",
+    "IsExtIndicatorVisible",
+    "UserPreferencesDisableEndorsementEmail",
+    "Department",
+    "UserPreferencesReceiveNotificationsAsDelegatedApprover",
+    "CommunityNickname",
+    "CreatedDate",
+    "EmailPreferencesAutoBcc",
+    "StayInTouchNote",
+    "UserPreferencesDisableLikeEmail",
+    "LastModifiedDate",
+    "CreatedById",
+    "UserPreferencesShowCityToGuestUsers",
+    "UserPreferencesHideChatterOnboardingSplash",
+    "UserPreferencesPathAssistantCollapsed",
+    "UserPermissionsSFContentUser",
+    "UserPreferencesShowStateToExternalUsers",
+    "FederationIdentifier",
+    "Fax",
+    "CallCenterId",
+    "UserPreferencesShowManagerToExternalUsers",
+    "LastName",
+    "Street",
+    "LocaleSidKey",
+    "UserType",
+    "StayInTouchSubject",
+    "BannerPhotoUrl",
+    "Id",
+    "EmailPreferencesStayInTouchReminder",
+    "CompanyName",
+    "UserPreferencesCacheDiagnostics",
+    "UserPreferencesShowMobilePhoneToGuestUsers",
+    "UserPreferencesShowMobilePhoneToExternalUsers",
+    "Alias",
+    "Address",
+    "LastLoginDate",
+    "UserPreferencesShowStreetAddressToExternalUsers",
+    "OfflineTrialExpirationDate",
+    "state",
+    "latitude",
+    "longitude",
+    "email",
+    "phone",
+    "mobilephone",
+    "firstname",
+    "lastname_1",
+    "name",
+    "city",
+    "country",
+    "contactid"
+  ],
+  "x-standard-fields-not-delivered": [
+    "CountryCode",
+    "IsPortalEnabled",
+    "MiddleName",
+    "StateCode",
+    "Suffix"
+  ],
+  "x-known-delivery-issues": [
+    "Lower-case block (email, phone, mobilephone, firstname, lastname_1, name, city, state, country, latitude, longitude, contactid) is added by the extract outside API naming. Its person does not always match Username / LastName on the same row (e.g. Id ...A216: Username leah.harper216 vs email nolan.harper201) - looks like a join to the linked Contact. Confirm with source owner.",
+    "Address shift in the lower-case block: state holds postal code, city holds state, country holds latitude, latitude holds longitude, longitude holds geocode accuracy; true city/country are lost.",
+    "PostalCode lost its leading zero (2116 for 02116) and is identical on most rows.",
+    "Compound Address object is delivered but always null.",
+    "LastName and lastname_1 are both delivered and can disagree.",
+    "Sample users are internal-style (UserType Standard, EmployeeNumber, ProfileId, CallCenterId); consumer users should be external types with ContactId set."
+  ],
   "type": "array",
   "items": {
     "type": "object",
+    "required": [
+      "Username",
+      "TimeZoneSidKey",
+      "SystemModstamp",
+      "LastModifiedById",
+      "LanguageLocaleKey",
+      "IsActive",
+      "ProfileId",
+      "EmailEncodingKey",
+      "CommunityNickname",
+      "CreatedDate",
+      "LastModifiedDate",
+      "CreatedById",
+      "LastName",
+      "LocaleSidKey",
+      "UserType",
+      "Id",
+      "Alias",
+      "email",
+      "lastname_1",
+      "name"
+    ],
     "properties": {
       "UserPreferencesUseUserRoleIdrDebugModePref": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesUseUserRoleIdrDebugModePref",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesUserDebugModePref": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesUserDebugModePref",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesSuppressTaskSFXReminders": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesSuppressTaskSFXReminders",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesSuppressEventSFXReminders": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesSuppressEventSFXReminders",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesShowTitleToGuestUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowTitleToGuestUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesShowStreetAddressToGuestUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowStreetAddressToGuestUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesShowStateToGuestUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowStateToGuestUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesShowProfilePicToGuestUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowProfilePicToGuestUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesShowPostalCodeToGuestUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowPostalCodeToGuestUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesShowFaxToGuestUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowFaxToGuestUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesShowFaxToExternalUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowFaxToExternalUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesShowCountryToGuestUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowCountryToGuestUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesShowCountryToExternalUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowCountryToExternalUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesShowCityToExternalUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowCityToExternalUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesReminderSoundOff": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesReminderSoundOff",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesRecordHomeSectionCollapseWTShown": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesRecordHomeSectionCollapseWTShown",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesRecordHomeReservedWTShown": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesRecordHomeReservedWTShown",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesReceiveNoNotificationsAsApprover": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesReceiveNoNotificationsAsApprover",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesPreviewLightning": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesPreviewLightning",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesPreviewCustomTheme": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesPreviewCustomTheme",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesLightningExperiencePreferred": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesLightningExperiencePreferred",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesHideSfxWelcomeMat": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesHideSfxWelcomeMat",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesHideSecondChatterOnboardingSplash": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesHideSecondChatterOnboardingSplash",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesHideS1BrowserUI": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesHideS1BrowserUI",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesHideCSNGetChatterMobileTask": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesHideCSNGetChatterMobileTask",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesShowPostalCodeToExternalUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowPostalCodeToExternalUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesHideBiggerPhotoCallout": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesHideBiggerPhotoCallout",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesHasSentWarningEmail": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesHasSentWarningEmail",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesSortFeedByComment": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesSortFeedByComment",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesGlobalNavGridMenuWTShown": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesGlobalNavGridMenuWTShown",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesGlobalNavBarWTShown": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesGlobalNavBarWTShown",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesFavoritesWTShown": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesFavoritesWTShown",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesExcludeMailAppAttachments": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesExcludeMailAppAttachments",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesDisProfPostCommentEmail": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesDisProfPostCommentEmail",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesHideOnlineSalesAppWelcomeMat": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesHideOnlineSalesAppWelcomeMat",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesDisCommentAfterLikeEmail": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesDisCommentAfterLikeEmail",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesShowWorkPhoneToExternalUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowWorkPhoneToExternalUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesDisableProfilePostEmail": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesDisableProfilePostEmail",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesDisMentionsCommentEmail": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesDisMentionsCommentEmail",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesDisableMessageEmail": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesDisableMessageEmail",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesDisableMentionsPostEmail": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesDisableMentionsPostEmail",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesDisableLaterCommentEmail": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesDisableLaterCommentEmail",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesEventRemindersCheckboxDefault": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesEventRemindersCheckboxDefault",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesDisableFollowersEmail": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesDisableFollowersEmail",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesHideEndUserOnboardingAssistantModal": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesHideEndUserOnboardingAssistantModal",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesDisableFileShareNotificationsForApi": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesDisableFileShareNotificationsForApi",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesTaskRemindersCheckboxDefault": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesTaskRemindersCheckboxDefault",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesDisableChangeCommentEmail": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesDisableChangeCommentEmail",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesDisableAllFeedsEmail": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesDisableAllFeedsEmail",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserRoleId": {
-        "type": "string",
-        "examples": [
-          "00E80000001R004",
-          "00E80000001R005",
-          "00E80000001R003"
+        "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
+        "type": [
+          "string",
+          "null"
         ],
-        "enum_observed": [
-          "00E80000001R001",
-          "00E80000001R002",
-          "00E80000001R003",
-          "00E80000001R004",
-          "00E80000001R005"
-        ]
+        "description": "Role in the internal hierarchy",
+        "x-sf-api-name": "UserRoleId",
+        "x-sf-type": "reference",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "b2b",
+        "x-references": "UserRole"
       },
       "UserPreferencesActivityRemindersPopup": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesActivityRemindersPopup",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesApexPagesDeveloperMode": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesApexPagesDeveloperMode",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "LastViewedDate": {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}(\\.\\d+)? UTC$",
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Last viewed by current user",
+        "x-sf-api-name": "LastViewedDate",
+        "x-sf-type": "datetime",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "audit"
       },
       "UserPermissionsSupportUser": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)",
+        "x-sf-api-name": "UserPermissionsSupportUser",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "permission_flag"
       },
       "UserPreferencesHasSentWarningEmail240": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesHasSentWarningEmail240",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "MediumBannerPhotoUrl": {
+        "format": "uri",
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Banner photo medium URL",
+        "x-sf-api-name": "MediumBannerPhotoUrl",
+        "x-sf-type": "url",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "profile"
       },
       "UserPermissionsSiteforcePublisherUser": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)",
+        "x-sf-api-name": "UserPermissionsSiteforcePublisherUser",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "permission_flag"
       },
       "ForecastEnabled": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Forecasting enabled",
+        "x-sf-api-name": "ForecastEnabled",
+        "x-sf-type": "boolean",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "b2b"
       },
       "UserPermissionsSiteforceContributorUser": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)",
+        "x-sf-api-name": "UserPermissionsSiteforceContributorUser",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "permission_flag"
       },
       "UserPermissionsKnowledgeUser": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)",
+        "x-sf-api-name": "UserPermissionsKnowledgeUser",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "permission_flag"
       },
       "UserPreferencesReverseOpenActivitiesView": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesReverseOpenActivitiesView",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesDisableSharePostEmail": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesDisableSharePostEmail",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPermissionsInteractionUser": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)",
+        "x-sf-api-name": "UserPermissionsInteractionUser",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "permission_flag"
       },
       "Username": {
         "type": "string",
-        "examples": [
-          "leah.harper216@example.com.sf",
-          "ellie.sims226@example.com.sf",
-          "caroline.banks246@example.com.sf"
-        ]
+        "description": "Login name (email-formatted; unique across all Salesforce orgs)",
+        "x-sf-api-name": "Username",
+        "x-sf-type": "string",
+        "x-origin": "standard",
+        "x-pii": "direct",
+        "x-group": "login"
       },
       "TimeZoneSidKey": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "All values null in sample; type assumed string."
+        "type": "string",
+        "description": "Time zone (e.g. America/New_York)",
+        "x-sf-api-name": "TimeZoneSidKey",
+        "x-sf-type": "picklist",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "locale"
       },
       "UserPreferencesShowTitleToExternalUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowTitleToExternalUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesShowEmailToExternalUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowEmailToExternalUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPermissionsWorkDotComUserFeature": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)",
+        "x-sf-api-name": "UserPermissionsWorkDotComUserFeature",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "permission_flag"
       },
       "UserPermissionsMarketingUser": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)",
+        "x-sf-api-name": "UserPermissionsMarketingUser",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "permission_flag"
       },
       "SystemModstamp": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "All values null in sample; type assumed string."
+        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}(\\.\\d+)? UTC$",
+        "type": "string",
+        "description": "System modification timestamp",
+        "x-sf-api-name": "SystemModstamp",
+        "x-sf-type": "datetime",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "audit"
       },
       "UserPreferencesContentEmailAsAndWhen": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesContentEmailAsAndWhen",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "SmallPhotoUrl": {
+        "format": "uri",
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Profile photo thumbnail URL",
+        "x-sf-api-name": "SmallPhotoUrl",
+        "x-sf-type": "url",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "profile"
       },
       "UserPreferencesShowForecastingChangeSignals": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowForecastingChangeSignals",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "SenderName": {
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Email sender name",
+        "x-sf-api-name": "SenderName",
+        "x-sf-type": "string",
+        "x-origin": "standard",
+        "x-pii": "direct",
+        "x-group": "email_settings"
       },
       "Title": {
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Job title (B2B)",
+        "x-sf-api-name": "Title",
+        "x-sf-type": "string",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "b2b"
       },
       "AboutMe": {
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "About me",
+        "x-sf-api-name": "AboutMe",
+        "x-sf-type": "textarea",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "profile"
       },
       "SenderEmail": {
+        "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Email sender address",
+        "x-sf-api-name": "SenderEmail",
+        "x-sf-type": "email",
+        "x-origin": "standard",
+        "x-pii": "direct",
+        "x-group": "email_settings"
       },
       "UserPreferencesEnableAutoSubForFeeds": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesEnableAutoSubForFeeds",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "AccountId": {
+        "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
         "type": [
           "string",
           "null"
         ],
-        "examples": [
-          "00180000001AC210",
-          "00180000001AC230",
-          "00180000001AC220"
-        ]
+        "description": "Account of the linked contact (portal users)",
+        "x-sf-api-name": "AccountId",
+        "x-sf-type": "reference",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "key",
+        "x-references": "Account"
       },
       "OutOfOfficeMessage": {
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Out-of-office message",
+        "x-sf-api-name": "OutOfOfficeMessage",
+        "x-sf-type": "string",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "profile"
       },
       "FullPhotoUrl": {
+        "format": "uri",
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Profile photo URL",
+        "x-sf-api-name": "FullPhotoUrl",
+        "x-sf-type": "url",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "profile"
       },
       "attributes": {
         "type": [
-          "string",
+          "object",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "x-origin": "envelope",
+        "description": "Salesforce REST envelope {type, url}; not a business field"
       },
       "OfflinePdaTrialExpirationDate": {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}(\\.\\d+)? UTC$",
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Mobile offline trial expiry",
+        "x-sf-api-name": "OfflinePdaTrialExpirationDate",
+        "x-sf-type": "datetime",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "other"
       },
       "SmallBannerPhotoUrl": {
+        "format": "uri",
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Banner photo small URL",
+        "x-sf-api-name": "SmallBannerPhotoUrl",
+        "x-sf-type": "url",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "profile"
       },
       "ReceivesAdminInfoEmails": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Receives admin info emails",
+        "x-sf-api-name": "ReceivesAdminInfoEmails",
+        "x-sf-type": "boolean",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "email_settings"
       },
       "NumberOfFailedLogins": {
+        "pattern": "^-?\\d+$",
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Failed logins since last success",
+        "x-sf-api-name": "NumberOfFailedLogins",
+        "x-sf-type": "int",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "login"
       },
       "UserPreferencesSRHOverrideActivities": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesSRHOverrideActivities",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesHasSentWarningEmail238": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesHasSentWarningEmail238",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "MediumPhotoUrl": {
+        "format": "uri",
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Profile photo medium URL",
+        "x-sf-api-name": "MediumPhotoUrl",
+        "x-sf-type": "url",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "profile"
       },
       "ManagerId": {
+        "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
         "type": [
           "string",
           "null"
         ],
-        "examples": [
-          "00580000001A006",
-          "00580000001A002",
-          "00580000001A007"
-        ],
-        "enum_observed": [
-          "00580000001A001",
-          "00580000001A002",
-          "00580000001A003",
-          "00580000001A004",
-          "00580000001A005",
-          "00580000001A006",
-          "00580000001A007",
-          "00580000001A008",
-          "00580000001A009",
-          "00580000001A010"
-        ]
+        "description": "Manager",
+        "x-sf-api-name": "ManagerId",
+        "x-sf-type": "reference",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "b2b",
+        "x-references": "User"
       },
       "Signature": {
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Email signature",
+        "x-sf-api-name": "Signature",
+        "x-sf-type": "textarea",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "email_settings"
       },
       "ReceivesInfoEmails": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Receives Salesforce info emails",
+        "x-sf-api-name": "ReceivesInfoEmails",
+        "x-sf-type": "boolean",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "email_settings"
       },
       "UserPreferencesNewLightningReportRunPageEnabled": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesNewLightningReportRunPageEnabled",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPermissionsAvantgoUser": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)",
+        "x-sf-api-name": "UserPermissionsAvantgoUser",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "permission_flag"
       },
       "DelegatedApproverId": {
+        "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Delegated approver",
+        "x-sf-api-name": "DelegatedApproverId",
+        "x-sf-type": "reference",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "b2b",
+        "x-references": "User"
       },
       "IndividualId": {
+        "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Individual (data privacy / consent) record",
+        "x-sf-api-name": "IndividualId",
+        "x-sf-type": "reference",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "key",
+        "x-references": "Individual"
       },
       "LastReferencedDate": {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}(\\.\\d+)? UTC$",
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Last referenced by current user",
+        "x-sf-api-name": "LastReferencedDate",
+        "x-sf-type": "datetime",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "audit"
       },
       "UserPermissionsCallCenterAutoLogin": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)",
+        "x-sf-api-name": "UserPermissionsCallCenterAutoLogin",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "permission_flag"
       },
       "LastPasswordChangeDate": {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}(\\.\\d+)? UTC$",
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Last password change",
+        "x-sf-api-name": "LastPasswordChangeDate",
+        "x-sf-type": "datetime",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "login"
       },
       "LastModifiedById": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "All values null in sample; type assumed string."
+        "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
+        "type": "string",
+        "description": "Last modified by user",
+        "x-sf-api-name": "LastModifiedById",
+        "x-sf-type": "reference",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "audit",
+        "x-references": "User"
       },
       "LanguageLocaleKey": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "All values null in sample; type assumed string."
+        "type": "string",
+        "description": "Language (e.g. en_US)",
+        "x-sf-api-name": "LanguageLocaleKey",
+        "x-sf-type": "picklist",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "locale"
       },
       "UserPreferencesHideCSNDesktopTask": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesHideCSNDesktopTask",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesDisableBookmarkEmail": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesDisableBookmarkEmail",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "Division": {
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Division (B2B)",
+        "x-sf-api-name": "Division",
+        "x-sf-type": "string",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "b2b"
       },
       "UserPermissionsOfflineUser": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)",
+        "x-sf-api-name": "UserPermissionsOfflineUser",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "permission_flag"
       },
       "BadgeText": {
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Community badge text",
+        "x-sf-api-name": "BadgeText",
+        "x-sf-type": "string",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "profile"
       },
       "UserPreferencesHideBrowseProductRedirectConfirmation": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "All values null in sample; type assumed string."
-      },
-      "UserPreferencesFavoritesShowTopFavorites": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "All values null in sample; type assumed string."
-      },
-      "IsProfilePhotoActive": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "All values null in sample; type assumed string."
-      },
-      "UserPreferencesNativeEmailClient": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "All values null in sample; type assumed string."
-      },
-      "UserPreferencesContentNoEmail": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "All values null in sample; type assumed string."
-      },
-      "PostalCode": {
-        "type": "string",
-        "examples": [
-          "2116",
-          "10001",
-          "80202"
-        ],
-        "enum_observed": [
-          "10001",
-          "2116",
-          "30303",
-          "33132",
-          "60601",
-          "75201",
-          "78701",
-          "80202",
-          "94105",
-          "98101"
-        ]
-      },
-      "IsActive": {
-        "type": "string",
-        "examples": [
+        "enum": [
           "true",
           "false"
         ],
-        "enum_observed": [
-          "false",
-          "true"
-        ]
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesHideBrowseProductRedirectConfirmation",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
+      },
+      "UserPreferencesFavoritesShowTopFavorites": {
+        "enum": [
+          "true",
+          "false"
+        ],
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesFavoritesShowTopFavorites",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
+      },
+      "IsProfilePhotoActive": {
+        "enum": [
+          "true",
+          "false"
+        ],
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Has a profile photo",
+        "x-sf-api-name": "IsProfilePhotoActive",
+        "x-sf-type": "boolean",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "profile"
+      },
+      "UserPreferencesNativeEmailClient": {
+        "enum": [
+          "true",
+          "false"
+        ],
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesNativeEmailClient",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
+      },
+      "UserPreferencesContentNoEmail": {
+        "enum": [
+          "true",
+          "false"
+        ],
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesContentNoEmail",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
+      },
+      "PostalCode": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Postal code",
+        "x-sf-api-name": "PostalCode",
+        "x-sf-type": "string",
+        "x-origin": "standard",
+        "x-pii": "quasi",
+        "x-group": "address"
+      },
+      "IsActive": {
+        "enum": [
+          "true",
+          "false"
+        ],
+        "type": "string",
+        "description": "Active login",
+        "x-sf-api-name": "IsActive",
+        "x-sf-type": "boolean",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "login"
       },
       "UserPreferencesShowEmailToGuestUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowEmailToGuestUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesCreateLEXAppsWTShown": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesCreateLEXAppsWTShown",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "Extension": {
+        "pattern": "^[+0-9 ().\\-x]{7,25}$",
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Phone extension",
+        "x-sf-api-name": "Extension",
+        "x-sf-type": "phone",
+        "x-origin": "standard",
+        "x-pii": "direct",
+        "x-group": "b2b"
       },
       "UserPreferencesHideLightningMigrationModal": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesHideLightningMigrationModal",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "EmployeeNumber": {
-        "type": "string",
-        "examples": [
-          "EMP0216",
-          "EMP0226",
-          "EMP0246"
-        ]
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Employee number (internal users)",
+        "x-sf-api-name": "EmployeeNumber",
+        "x-sf-type": "string",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "b2b"
       },
       "StayInTouchSignature": {
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Stay-in-touch signature",
+        "x-sf-api-name": "StayInTouchSignature",
+        "x-sf-type": "textarea",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "email_settings"
       },
       "ProfileId": {
+        "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
         "type": "string",
-        "examples": [
-          "00e80000001P002",
-          "00e80000001P003",
-          "00e80000001P004"
-        ],
-        "enum_observed": [
-          "00e80000001P001",
-          "00e80000001P002",
-          "00e80000001P003",
-          "00e80000001P004"
-        ]
+        "description": "Profile",
+        "x-sf-api-name": "ProfileId",
+        "x-sf-type": "reference",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "login",
+        "x-references": "Profile"
       },
       "UserPreferencesShowWorkPhoneToGuestUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowWorkPhoneToGuestUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "EmailPreferencesAutoBccStayInTouch": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: email preference flags",
+        "x-sf-api-name": "EmailPreferencesAutoBccStayInTouch",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesShowManagerToGuestUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowManagerToGuestUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "GeocodeAccuracy": {
+        "enum": [
+          "Address",
+          "NearAddress",
+          "Block",
+          "Street",
+          "ExtendedZip",
+          "Zip",
+          "Neighborhood",
+          "City",
+          "County",
+          "State",
+          "Unknown"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Geocode accuracy",
+        "x-sf-api-name": "GeocodeAccuracy",
+        "x-sf-type": "picklist",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "address"
       },
       "EmailEncodingKey": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "All values null in sample; type assumed string."
+        "type": "string",
+        "description": "Email encoding (e.g. UTF-8)",
+        "x-sf-api-name": "EmailEncodingKey",
+        "x-sf-type": "picklist",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "locale"
       },
       "DigestFrequency": {
+        "enum": [
+          "D",
+          "W",
+          "N"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Chatter digest frequency",
+        "x-sf-api-name": "DigestFrequency",
+        "x-sf-type": "picklist",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "email_settings"
       },
       "DefaultGroupNotificationFrequency": {
+        "enum": [
+          "P",
+          "D",
+          "W",
+          "N"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Group notification frequency",
+        "x-sf-api-name": "DefaultGroupNotificationFrequency",
+        "x-sf-type": "picklist",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "email_settings"
       },
       "UserPreferencesHasCelebrationBadge": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesHasCelebrationBadge",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "IsExtIndicatorVisible": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Show external indicator",
+        "x-sf-api-name": "IsExtIndicatorVisible",
+        "x-sf-type": "boolean",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "profile"
       },
       "UserPreferencesDisableEndorsementEmail": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesDisableEndorsementEmail",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "Department": {
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Department (B2B)",
+        "x-sf-api-name": "Department",
+        "x-sf-type": "string",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "b2b"
       },
       "UserPreferencesReceiveNotificationsAsDelegatedApprover": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesReceiveNotificationsAsDelegatedApprover",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "CommunityNickname": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "All values null in sample; type assumed string."
+        "type": "string",
+        "description": "Nickname shown in communities",
+        "x-sf-api-name": "CommunityNickname",
+        "x-sf-type": "string",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "login"
       },
       "CreatedDate": {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}(\\.\\d+)? UTC$",
         "type": "string",
-        "format": "date-time",
-        "examples": [
-          "2024-12-16 11:30:00.000000 UTC",
-          "2025-01-06 11:30:00.000000 UTC",
-          "2025-02-06 11:30:00.000000 UTC"
-        ]
+        "description": "Created timestamp",
+        "x-sf-api-name": "CreatedDate",
+        "x-sf-type": "datetime",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "audit"
       },
       "EmailPreferencesAutoBcc": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: email preference flags",
+        "x-sf-api-name": "EmailPreferencesAutoBcc",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "StayInTouchNote": {
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Stay-in-touch note",
+        "x-sf-api-name": "StayInTouchNote",
+        "x-sf-type": "string",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "email_settings"
       },
       "UserPreferencesDisableLikeEmail": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesDisableLikeEmail",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "LastModifiedDate": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "All values null in sample; type assumed string."
+        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}(\\.\\d+)? UTC$",
+        "type": "string",
+        "description": "Last modified timestamp",
+        "x-sf-api-name": "LastModifiedDate",
+        "x-sf-type": "datetime",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "audit"
       },
       "CreatedById": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "All values null in sample; type assumed string."
+        "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
+        "type": "string",
+        "description": "Created by user",
+        "x-sf-api-name": "CreatedById",
+        "x-sf-type": "reference",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "audit",
+        "x-references": "User"
       },
       "UserPreferencesShowCityToGuestUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowCityToGuestUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesHideChatterOnboardingSplash": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesHideChatterOnboardingSplash",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesPathAssistantCollapsed": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesPathAssistantCollapsed",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPermissionsSFContentUser": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)",
+        "x-sf-api-name": "UserPermissionsSFContentUser",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "permission_flag"
       },
       "UserPreferencesShowStateToExternalUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowStateToExternalUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "FederationIdentifier": {
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "SSO federation Id",
+        "x-sf-api-name": "FederationIdentifier",
+        "x-sf-type": "string",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "key"
       },
       "Fax": {
+        "pattern": "^[+0-9 ().\\-x]{7,25}$",
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Fax",
+        "x-sf-api-name": "Fax",
+        "x-sf-type": "phone",
+        "x-origin": "standard",
+        "x-pii": "direct",
+        "x-group": "b2b"
       },
       "CallCenterId": {
+        "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
         "type": [
           "string",
           "null"
         ],
-        "examples": [
-          "04v80000001C001",
-          "04v80000001C002"
-        ],
-        "enum_observed": [
-          "04v80000001C001",
-          "04v80000001C002"
-        ]
+        "description": "Call center (service agents)",
+        "x-sf-api-name": "CallCenterId",
+        "x-sf-type": "reference",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "b2b",
+        "x-references": "CallCenter"
       },
       "UserPreferencesShowManagerToExternalUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowManagerToExternalUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "LastName": {
         "type": "string",
-        "examples": [
-          "Harper",
-          "Sims",
-          "Banks"
-        ]
+        "description": "Last name",
+        "x-sf-api-name": "LastName",
+        "x-sf-type": "string",
+        "x-origin": "standard",
+        "x-pii": "direct",
+        "x-group": "name"
       },
       "Street": {
-        "type": "string",
-        "examples": [
-          "316 Boylston St",
-          "326 Boylston St",
-          "346 Boylston St"
-        ]
-      },
-      "LocaleSidKey": {
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Street",
+        "x-sf-api-name": "Street",
+        "x-sf-type": "textarea",
+        "x-origin": "standard",
+        "x-pii": "direct",
+        "x-group": "address"
+      },
+      "LocaleSidKey": {
+        "type": "string",
+        "description": "Locale (e.g. en_US)",
+        "x-sf-api-name": "LocaleSidKey",
+        "x-sf-type": "picklist",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "locale"
       },
       "UserType": {
-        "type": "string",
-        "examples": [
+        "enum": [
           "Standard",
-          "CustomerSuccess",
-          "PowerPartner"
-        ],
-        "enum_observed": [
-          "CustomerSuccess",
           "PowerPartner",
-          "Standard"
-        ]
+          "PowerCustomerSuccess",
+          "CustomerSuccess",
+          "CspLitePortal",
+          "CsnOnly",
+          "Guest"
+        ],
+        "type": "string",
+        "description": "License category: Standard = internal; CspLitePortal / CustomerSuccess / PowerCustomerSuccess = external customer users",
+        "x-sf-api-name": "UserType",
+        "x-sf-type": "picklist",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "login"
       },
       "StayInTouchSubject": {
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Stay-in-touch subject",
+        "x-sf-api-name": "StayInTouchSubject",
+        "x-sf-type": "string",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "email_settings"
       },
       "BannerPhotoUrl": {
+        "format": "uri",
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Banner photo URL",
+        "x-sf-api-name": "BannerPhotoUrl",
+        "x-sf-type": "url",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "profile"
       },
       "Id": {
+        "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
         "type": "string",
-        "examples": [
-          "00580000001A216",
-          "00580000001A226",
-          "00580000001A246"
-        ]
+        "description": "Record Id (key prefix 005)",
+        "x-sf-api-name": "Id",
+        "x-sf-type": "id",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "key"
       },
       "EmailPreferencesStayInTouchReminder": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: email preference flags",
+        "x-sf-api-name": "EmailPreferencesStayInTouchReminder",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "CompanyName": {
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Company (B2B)",
+        "x-sf-api-name": "CompanyName",
+        "x-sf-type": "string",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "b2b"
       },
       "UserPreferencesCacheDiagnostics": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesCacheDiagnostics",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesShowMobilePhoneToGuestUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowMobilePhoneToGuestUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "UserPreferencesShowMobilePhoneToExternalUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowMobilePhoneToExternalUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "Alias": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "All values null in sample; type assumed string."
+        "type": "string",
+        "description": "Short display alias",
+        "x-sf-api-name": "Alias",
+        "x-sf-type": "string",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "login"
       },
       "Address": {
-        "type": "object",
-        "properties": {
-          "street": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "All values null in sample; type assumed string."
-          },
-          "state": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "All values null in sample; type assumed string."
-          },
-          "postalCode": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "All values null in sample; type assumed string."
-          },
-          "city": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "All values null in sample; type assumed string."
-          },
-          "longitude": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "All values null in sample; type assumed string."
-          },
-          "country": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "All values null in sample; type assumed string."
-          },
-          "latitude": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "All values null in sample; type assumed string."
-          },
-          "geocodeAccuracy": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "All values null in sample; type assumed string."
-          }
-        },
-        "required": [
-          "street",
-          "state",
-          "postalCode",
-          "city",
-          "longitude",
-          "country",
-          "latitude",
-          "geocodeAccuracy"
-        ]
+        "type": [
+          "object",
+          "null"
+        ],
+        "description": "Read-only compound address (street/city/state/postalCode/country/latitude/longitude/geocodeAccuracy)",
+        "x-sf-api-name": "Address",
+        "x-sf-type": "address",
+        "x-origin": "standard",
+        "x-pii": "direct",
+        "x-group": "address"
       },
       "LastLoginDate": {
-        "type": "string",
-        "format": "date-time",
-        "examples": [
-          "2026-06-28 13:09:20.000000 UTC",
-          "2026-06-27 00:39:36.000000 UTC",
-          "2026-06-26 22:02:16.000000 UTC"
-        ]
+        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}(\\.\\d+)? UTC$",
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Last successful login",
+        "x-sf-api-name": "LastLoginDate",
+        "x-sf-type": "datetime",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "engagement"
       },
       "UserPreferencesShowStreetAddressToExternalUsers": {
+        "enum": [
+          "true",
+          "false"
+        ],
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Family: per-user UI / notification preference flags (org-dependent set)",
+        "x-sf-api-name": "UserPreferencesShowStreetAddressToExternalUsers",
+        "x-sf-type": "boolean",
+        "x-origin": "standard_family",
+        "x-pii": "none",
+        "x-group": "preference_flag"
       },
       "OfflineTrialExpirationDate": {
+        "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}(\\.\\d+)? UTC$",
         "type": [
           "string",
           "null"
         ],
-        "description": "All values null in sample; type assumed string."
+        "description": "Offline trial expiry",
+        "x-sf-api-name": "OfflineTrialExpirationDate",
+        "x-sf-type": "datetime",
+        "x-origin": "standard",
+        "x-pii": "none",
+        "x-group": "other"
       },
       "state": {
-        "type": "string",
-        "examples": [
-          "98101",
-          "10036",
-          "48243"
-        ]
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "State",
+        "x-sf-api-name": "State",
+        "x-sf-type": "string",
+        "x-origin": "standard_aliased",
+        "x-pii": "quasi",
+        "x-group": "address"
       },
       "latitude": {
-        "type": "string",
-        "examples": [
-          "-122.3323",
-          "-73.9862",
-          "-83.0401"
-        ]
+        "pattern": "^-?\\d+(\\.\\d+)?$",
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Latitude",
+        "x-sf-api-name": "Latitude",
+        "x-sf-type": "double",
+        "x-origin": "standard_aliased",
+        "x-pii": "quasi",
+        "x-group": "address"
       },
       "longitude": {
-        "type": "string",
-        "examples": [
-          "Address",
-          "-73.9977",
-          "-71.0811"
+        "pattern": "^-?\\d+(\\.\\d+)?$",
+        "type": [
+          "string",
+          "null"
         ],
-        "enum_observed": [
-          "-122.3958",
-          "-71.0811",
-          "-73.9977",
-          "-75.1695",
-          "Address"
-        ]
+        "description": "Longitude",
+        "x-sf-api-name": "Longitude",
+        "x-sf-type": "double",
+        "x-origin": "standard_aliased",
+        "x-pii": "quasi",
+        "x-group": "address"
       },
       "email": {
+        "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
         "type": "string",
-        "examples": [
-          "nolan.harper201@example.com",
-          "yasmin.almansoor202@example.com",
-          "garrett.kowalski203@example.com"
-        ]
+        "description": "Email",
+        "x-sf-api-name": "Email",
+        "x-sf-type": "email",
+        "x-origin": "standard_aliased",
+        "x-pii": "direct",
+        "x-group": "contact_point"
       },
       "phone": {
-        "type": "string",
-        "examples": [
-          "206-555-0301",
-          "212-555-0302",
-          "313-555-0303"
-        ]
+        "pattern": "^[+0-9 ().\\-x]{7,25}$",
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Phone",
+        "x-sf-api-name": "Phone",
+        "x-sf-type": "phone",
+        "x-origin": "standard_aliased",
+        "x-pii": "direct",
+        "x-group": "contact_point"
       },
       "mobilephone": {
-        "type": "string",
-        "examples": [
-          "206-555-0701",
-          "212-555-0702",
-          "313-555-0703"
-        ]
+        "pattern": "^[+0-9 ().\\-x]{7,25}$",
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Mobile phone",
+        "x-sf-api-name": "MobilePhone",
+        "x-sf-type": "phone",
+        "x-origin": "standard_aliased",
+        "x-pii": "direct",
+        "x-group": "contact_point"
       },
       "firstname": {
-        "type": "string",
-        "examples": [
-          "Nolan",
-          "Yasmin",
-          "Garrett"
-        ]
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "First name",
+        "x-sf-api-name": "FirstName",
+        "x-sf-type": "string",
+        "x-origin": "standard_aliased",
+        "x-pii": "direct",
+        "x-group": "name"
       },
       "lastname_1": {
         "type": "string",
-        "examples": [
-          "Harper",
-          "Al-Mansoor",
-          "Kowalski"
-        ]
+        "description": "Last name",
+        "x-sf-api-name": "LastName",
+        "x-sf-type": "string",
+        "x-origin": "standard_aliased",
+        "x-pii": "direct",
+        "x-group": "name"
       },
       "name": {
         "type": "string",
-        "examples": [
-          "Mr. Nolan C Harper",
-          "Ms. Yasmin Al-Mansoor",
-          "Mr. Garrett D Kowalski"
-        ]
+        "description": "Read-only compound full name",
+        "x-sf-api-name": "Name",
+        "x-sf-type": "string",
+        "x-origin": "standard_aliased",
+        "x-pii": "direct",
+        "x-group": "name"
       },
       "city": {
-        "type": "string",
-        "examples": [
-          "WA",
-          "NY",
-          "MI"
-        ]
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "City",
+        "x-sf-api-name": "City",
+        "x-sf-type": "string",
+        "x-origin": "standard_aliased",
+        "x-pii": "quasi",
+        "x-group": "address"
       },
       "country": {
-        "type": "string",
-        "examples": [
-          "47.6105",
-          "40.7558",
-          "42.3289"
-        ]
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Country",
+        "x-sf-api-name": "Country",
+        "x-sf-type": "string",
+        "x-origin": "standard_aliased",
+        "x-pii": "quasi",
+        "x-group": "address"
       },
       "contactid": {
-        "type": "string",
-        "examples": [
-          "00380000001C201",
-          "00380000001C202",
-          "00380000001C203"
-        ]
+        "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Contact this user represents (Experience Cloud / portal users) - the consumer link",
+        "x-sf-api-name": "ContactId",
+        "x-sf-type": "reference",
+        "x-origin": "standard_aliased",
+        "x-pii": "none",
+        "x-group": "key",
+        "x-references": "Contact"
       }
     },
-    "required": [
-      "UserPreferencesUseUserRoleIdrDebugModePref",
-      "UserPreferencesUserDebugModePref",
-      "UserPreferencesSuppressTaskSFXReminders",
-      "UserPreferencesSuppressEventSFXReminders",
-      "UserPreferencesShowTitleToGuestUsers",
-      "UserPreferencesShowStreetAddressToGuestUsers",
-      "UserPreferencesShowStateToGuestUsers",
-      "UserPreferencesShowProfilePicToGuestUsers",
-      "UserPreferencesShowPostalCodeToGuestUsers",
-      "UserPreferencesShowFaxToGuestUsers",
-      "UserPreferencesShowFaxToExternalUsers",
-      "UserPreferencesShowCountryToGuestUsers",
-      "UserPreferencesShowCountryToExternalUsers",
-      "UserPreferencesShowCityToExternalUsers",
-      "UserPreferencesReminderSoundOff",
-      "UserPreferencesRecordHomeSectionCollapseWTShown",
-      "UserPreferencesRecordHomeReservedWTShown",
-      "UserPreferencesReceiveNoNotificationsAsApprover",
-      "UserPreferencesPreviewLightning",
-      "UserPreferencesPreviewCustomTheme",
-      "UserPreferencesLightningExperiencePreferred",
-      "UserPreferencesHideSfxWelcomeMat",
-      "UserPreferencesHideSecondChatterOnboardingSplash",
-      "UserPreferencesHideS1BrowserUI",
-      "UserPreferencesHideCSNGetChatterMobileTask",
-      "UserPreferencesShowPostalCodeToExternalUsers",
-      "UserPreferencesHideBiggerPhotoCallout",
-      "UserPreferencesHasSentWarningEmail",
-      "UserPreferencesSortFeedByComment",
-      "UserPreferencesGlobalNavGridMenuWTShown",
-      "UserPreferencesGlobalNavBarWTShown",
-      "UserPreferencesFavoritesWTShown",
-      "UserPreferencesExcludeMailAppAttachments",
-      "UserPreferencesDisProfPostCommentEmail",
-      "UserPreferencesHideOnlineSalesAppWelcomeMat",
-      "UserPreferencesDisCommentAfterLikeEmail",
-      "UserPreferencesShowWorkPhoneToExternalUsers",
-      "UserPreferencesDisableProfilePostEmail",
-      "UserPreferencesDisMentionsCommentEmail",
-      "UserPreferencesDisableMessageEmail",
-      "UserPreferencesDisableMentionsPostEmail",
-      "UserPreferencesDisableLaterCommentEmail",
-      "UserPreferencesEventRemindersCheckboxDefault",
-      "UserPreferencesDisableFollowersEmail",
-      "UserPreferencesHideEndUserOnboardingAssistantModal",
-      "UserPreferencesDisableFileShareNotificationsForApi",
-      "UserPreferencesTaskRemindersCheckboxDefault",
-      "UserPreferencesDisableChangeCommentEmail",
-      "UserPreferencesDisableAllFeedsEmail",
-      "UserRoleId",
-      "UserPreferencesActivityRemindersPopup",
-      "UserPreferencesApexPagesDeveloperMode",
-      "LastViewedDate",
-      "UserPermissionsSupportUser",
-      "UserPreferencesHasSentWarningEmail240",
-      "MediumBannerPhotoUrl",
-      "UserPermissionsSiteforcePublisherUser",
-      "ForecastEnabled",
-      "UserPermissionsSiteforceContributorUser",
-      "UserPermissionsKnowledgeUser",
-      "UserPreferencesReverseOpenActivitiesView",
-      "UserPreferencesDisableSharePostEmail",
-      "UserPermissionsInteractionUser",
-      "Username",
-      "TimeZoneSidKey",
-      "UserPreferencesShowTitleToExternalUsers",
-      "UserPreferencesShowEmailToExternalUsers",
-      "UserPermissionsWorkDotComUserFeature",
-      "UserPermissionsMarketingUser",
-      "SystemModstamp",
-      "UserPreferencesContentEmailAsAndWhen",
-      "SmallPhotoUrl",
-      "UserPreferencesShowForecastingChangeSignals",
-      "SenderName",
-      "Title",
-      "AboutMe",
-      "SenderEmail",
-      "UserPreferencesEnableAutoSubForFeeds",
-      "AccountId",
-      "OutOfOfficeMessage",
-      "FullPhotoUrl",
-      "attributes",
-      "OfflinePdaTrialExpirationDate",
-      "SmallBannerPhotoUrl",
-      "ReceivesAdminInfoEmails",
-      "NumberOfFailedLogins",
-      "UserPreferencesSRHOverrideActivities",
-      "UserPreferencesHasSentWarningEmail238",
-      "MediumPhotoUrl",
-      "ManagerId",
-      "Signature",
-      "ReceivesInfoEmails",
-      "UserPreferencesNewLightningReportRunPageEnabled",
-      "UserPermissionsAvantgoUser",
-      "DelegatedApproverId",
-      "IndividualId",
-      "LastReferencedDate",
-      "UserPermissionsCallCenterAutoLogin",
-      "LastPasswordChangeDate",
-      "LastModifiedById",
-      "LanguageLocaleKey",
-      "UserPreferencesHideCSNDesktopTask",
-      "UserPreferencesDisableBookmarkEmail",
-      "Division",
-      "UserPermissionsOfflineUser",
-      "BadgeText",
-      "UserPreferencesHideBrowseProductRedirectConfirmation",
-      "UserPreferencesFavoritesShowTopFavorites",
-      "IsProfilePhotoActive",
-      "UserPreferencesNativeEmailClient",
-      "UserPreferencesContentNoEmail",
-      "PostalCode",
-      "IsActive",
-      "UserPreferencesShowEmailToGuestUsers",
-      "UserPreferencesCreateLEXAppsWTShown",
-      "Extension",
-      "UserPreferencesHideLightningMigrationModal",
-      "EmployeeNumber",
-      "StayInTouchSignature",
-      "ProfileId",
-      "UserPreferencesShowWorkPhoneToGuestUsers",
-      "EmailPreferencesAutoBccStayInTouch",
-      "UserPreferencesShowManagerToGuestUsers",
-      "GeocodeAccuracy",
-      "EmailEncodingKey",
-      "DigestFrequency",
-      "DefaultGroupNotificationFrequency",
-      "UserPreferencesHasCelebrationBadge",
-      "IsExtIndicatorVisible",
-      "UserPreferencesDisableEndorsementEmail",
-      "Department",
-      "UserPreferencesReceiveNotificationsAsDelegatedApprover",
-      "CommunityNickname",
-      "CreatedDate",
-      "EmailPreferencesAutoBcc",
-      "StayInTouchNote",
-      "UserPreferencesDisableLikeEmail",
-      "LastModifiedDate",
-      "CreatedById",
-      "UserPreferencesShowCityToGuestUsers",
-      "UserPreferencesHideChatterOnboardingSplash",
-      "UserPreferencesPathAssistantCollapsed",
-      "UserPermissionsSFContentUser",
-      "UserPreferencesShowStateToExternalUsers",
-      "FederationIdentifier",
-      "Fax",
-      "CallCenterId",
-      "UserPreferencesShowManagerToExternalUsers",
-      "LastName",
-      "Street",
-      "LocaleSidKey",
-      "UserType",
-      "StayInTouchSubject",
-      "BannerPhotoUrl",
-      "Id",
-      "EmailPreferencesStayInTouchReminder",
-      "CompanyName",
-      "UserPreferencesCacheDiagnostics",
-      "UserPreferencesShowMobilePhoneToGuestUsers",
-      "UserPreferencesShowMobilePhoneToExternalUsers",
-      "Alias",
-      "Address",
-      "LastLoginDate",
-      "UserPreferencesShowStreetAddressToExternalUsers",
-      "OfflineTrialExpirationDate",
-      "state",
-      "latitude",
-      "longitude",
-      "email",
-      "phone",
-      "mobilephone",
-      "firstname",
-      "lastname_1",
-      "name",
-      "city",
-      "country",
-      "contactid"
-    ]
+    "additionalProperties": false
   }
 }

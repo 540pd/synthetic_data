@@ -1,0 +1,84 @@
+api_name,sf_type,required,pii,group,references,picklist_values,description
+Id,id,true,none,key,,,Record Id (key prefix 005)
+Username,string,true,direct,login,,,Login name (email-formatted; unique across all Salesforce orgs)
+ContactId,reference,false,none,key,Contact,,Contact this user represents (Experience Cloud / portal users) - the consumer link
+AccountId,reference,false,none,key,Account,,Account of the linked contact (portal users)
+IndividualId,reference,false,none,key,Individual,,Individual (data privacy / consent) record
+FederationIdentifier,string,false,none,key,,,SSO federation Id
+Name,string,true,direct,name,,,Read-only compound full name
+FirstName,string,false,direct,name,,,First name
+MiddleName,string,false,direct,name,,,Middle name
+LastName,string,true,direct,name,,,Last name
+Suffix,string,false,direct,name,,,Name suffix
+Alias,string,true,none,login,,,Short display alias
+CommunityNickname,string,true,none,login,,,Nickname shown in communities
+Email,email,true,direct,contact_point,,,Email
+Phone,phone,false,direct,contact_point,,,Phone
+MobilePhone,phone,false,direct,contact_point,,,Mobile phone
+Fax,phone,false,direct,b2b,,,Fax
+Extension,phone,false,direct,b2b,,,Phone extension
+Street,textarea,false,direct,address,,,Street
+City,string,false,quasi,address,,,City
+State,string,false,quasi,address,,,State
+StateCode,picklist,false,quasi,address,,,State ISO 3166-2 code
+PostalCode,string,false,quasi,address,,,Postal code
+Country,string,false,quasi,address,,,Country
+CountryCode,picklist,false,quasi,address,,,Country ISO 3166-1 alpha-2
+Latitude,double,false,quasi,address,,,Latitude
+Longitude,double,false,quasi,address,,,Longitude
+GeocodeAccuracy,picklist,false,none,address,,Address;NearAddress;Block;Street;ExtendedZip;Zip;Neighborhood;City;County;State;Unknown,Geocode accuracy
+Address,address,false,direct,address,,,Read-only compound address (street/city/state/postalCode/country/latitude/longitude/geocodeAccuracy)
+UserType,picklist,true,none,login,,Standard;PowerPartner;PowerCustomerSuccess;CustomerSuccess;CspLitePortal;CsnOnly;Guest,License category: Standard = internal; CspLitePortal / CustomerSuccess / PowerCustomerSuccess = external customer users
+IsActive,boolean,true,none,login,,,Active login
+IsPortalEnabled,boolean,false,none,login,,,True for external (portal / Experience Cloud) users
+ProfileId,reference,true,none,login,Profile,,Profile
+UserRoleId,reference,false,none,b2b,UserRole,,Role in the internal hierarchy
+LastLoginDate,datetime,false,none,engagement,,,Last successful login
+LastPasswordChangeDate,datetime,false,none,login,,,Last password change
+NumberOfFailedLogins,int,false,none,login,,,Failed logins since last success
+TimeZoneSidKey,picklist,true,none,locale,,,Time zone (e.g. America/New_York)
+LocaleSidKey,picklist,true,none,locale,,,Locale (e.g. en_US)
+LanguageLocaleKey,picklist,true,none,locale,,,Language (e.g. en_US)
+EmailEncodingKey,picklist,true,none,locale,,,Email encoding (e.g. UTF-8)
+CompanyName,string,false,none,b2b,,,Company (B2B)
+Division,string,false,none,b2b,,,Division (B2B)
+Department,string,false,none,b2b,,,Department (B2B)
+Title,string,false,none,b2b,,,Job title (B2B)
+EmployeeNumber,string,false,none,b2b,,,Employee number (internal users)
+ManagerId,reference,false,none,b2b,User,,Manager
+DelegatedApproverId,reference,false,none,b2b,User,,Delegated approver
+CallCenterId,reference,false,none,b2b,CallCenter,,Call center (service agents)
+ForecastEnabled,boolean,false,none,b2b,,,Forecasting enabled
+AboutMe,textarea,false,none,profile,,,About me
+BadgeText,string,false,none,profile,,,Community badge text
+IsProfilePhotoActive,boolean,false,none,profile,,,Has a profile photo
+FullPhotoUrl,url,false,none,profile,,,Profile photo URL
+SmallPhotoUrl,url,false,none,profile,,,Profile photo thumbnail URL
+MediumPhotoUrl,url,false,none,profile,,,Profile photo medium URL
+BannerPhotoUrl,url,false,none,profile,,,Banner photo URL
+SmallBannerPhotoUrl,url,false,none,profile,,,Banner photo small URL
+MediumBannerPhotoUrl,url,false,none,profile,,,Banner photo medium URL
+IsExtIndicatorVisible,boolean,false,none,profile,,,Show external indicator
+OutOfOfficeMessage,string,false,none,profile,,,Out-of-office message
+SenderEmail,email,false,direct,email_settings,,,Email sender address
+SenderName,string,false,direct,email_settings,,,Email sender name
+Signature,textarea,false,none,email_settings,,,Email signature
+StayInTouchSubject,string,false,none,email_settings,,,Stay-in-touch subject
+StayInTouchSignature,textarea,false,none,email_settings,,,Stay-in-touch signature
+StayInTouchNote,string,false,none,email_settings,,,Stay-in-touch note
+ReceivesInfoEmails,boolean,false,none,email_settings,,,Receives Salesforce info emails
+ReceivesAdminInfoEmails,boolean,false,none,email_settings,,,Receives admin info emails
+DigestFrequency,picklist,false,none,email_settings,,D;W;N,Chatter digest frequency
+DefaultGroupNotificationFrequency,picklist,false,none,email_settings,,P;D;W;N,Group notification frequency
+OfflineTrialExpirationDate,datetime,false,none,other,,,Offline trial expiry
+OfflinePdaTrialExpirationDate,datetime,false,none,other,,,Mobile offline trial expiry
+CreatedDate,datetime,true,none,audit,,,Created timestamp
+CreatedById,reference,true,none,audit,User,,Created by user
+LastModifiedDate,datetime,true,none,audit,,,Last modified timestamp
+LastModifiedById,reference,true,none,audit,User,,Last modified by user
+SystemModstamp,datetime,true,none,audit,,,System modification timestamp
+LastViewedDate,datetime,false,none,audit,,,Last viewed by current user
+LastReferencedDate,datetime,false,none,audit,,,Last referenced by current user
+UserPermissions*,boolean,false,none,permission_flag,,,Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)
+UserPreferences*,boolean,false,none,preference_flag,,,Family: per-user UI / notification preference flags (org-dependent set)
+EmailPreferences*,boolean,false,none,preference_flag,,,Family: email preference flags

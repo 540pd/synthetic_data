@@ -1,0 +1,7 @@
+attribute_group,attribute_name,value_type,multi_value,allowed_values,description,used_by
+preference,declared_preference,string,true,balanced_lifestyle;treats;low_sugar;high_protein;natural_ingredients;sustainability;premium;value,Zero-party preferences the person stated,HS01;HS04
+category_interest,preferred_category,string,true,cookies;chocolate;beauty,Categories the person said they are interested in,HS05
+household,household_type,string,false,single;couple;family_young_children;family_teens;empty_nester;shared,Self-reported household composition,HS07;HS10
+household,household_size,number,false,,Self-reported number of people in household,HS10
+life_stage,life_stage,string,false,student;young_professional;new_parent;established_family;pre_retirement;retired,Self-reported life stage,HS10;HS03
+channel_preference,preferred_channel,string,false,email;sms;app;none,Preferred marketing channel,activation

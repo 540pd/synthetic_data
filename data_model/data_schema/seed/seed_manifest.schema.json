@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "seed_manifest",
+  "description": "Ground truth for synthetic test data: which persona each seeded record represents and which Hidden Signal scenario it was seeded for. Kept OUTSIDE raw so raw stays identical in shape to a real client delivery. Used only by validation (join on source_system + source_object + source_id); never a pipeline or model input.",
+  "x-schema-kind": "seed_manifest",
+  "x-layer": "seed",
+  "x-file": "data/seed/seed_manifest.csv",
+  "x-file-format": "csv (UTF-8, header row, comma-delimited, empty string = null)",
+  "x-grain": "one row per seeded source record per use case",
+  "x-primary-key": ["client_id", "source_system", "source_object", "source_id", "use_case"],
+  "x-rules": [
+    "seed_persona is a property of the person: it must be identical on every row with the same (client_id, source_system, source_object, source_id).",
+    "Persona is seeded on the identity record (salesforce Contact). Other sources inherit it through identity resolution; rows for non-Contact objects are only needed for records with no Contact (e.g. anonymous clickstream visitors).",
+    "seed_role = 'ambiguous' requires alternative_use_case (the second plausible reading, e.g. HS01 vs HS04).",
+    "Records that are not part of any scenario use use_case = 'none' and seed_role = 'none' (background population)."
+  ],
+  "x-derived-label": "seed_scenario = use_case + '_' + seed_role (e.g. HS01_positive, HS01_negative_control) - the label used in use_case_variable_map.csv",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["client_id", "source_system", "source_object", "source_id", "use_case", "seed_persona", "seed_role"],
+  "properties": {
+    "client_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "examples": ["cpg_demo"],
+      "description": "Client / tenant the seed belongs to"
+    },
+    "source_system": {
+      "type": "string",
+      "enum": ["salesforce", "pega", "web_analytics", "salesforce_order", "sprinklr", "google_trends"],
+      "description": "Source system of the seeded record"
+    },
+    "source_object": {
+      "type": "string",
+      "examples": ["Contact", "User", "visitor"],
+      "description": "Object / entity within the source system"
+    },
+    "source_id": {
+      "type": "string",
+      "examples": ["00380000001C001"],
+      "description": "Record id as delivered in raw (e.g. Contact.Id)"
+    },
+    "use_case": {
+      "type": "string",
+      "pattern": "^(HS(0[1-9]|10)|none)$",
+      "description": "Hidden Signal the record was seeded for"
+    },
+    "seed_role": {
+      "type": "string",
+      "enum": ["positive", "negative_control", "ambiguous", "none"],
+      "description": "positive = full convergent pattern; negative_control = shows one signal but not the convergent pattern; ambiguous = two Understanding Needs plausible"
+    },
+    "alternative_use_case": {
+      "type": ["string", "null"],
+      "pattern": "^HS(0[1-9]|10)$",
+      "description": "Competing interpretation for ambiguous seeds"
+    },
+    "seed_persona": {
+      "type": "string",
+      "enum": [
+        "loyal_premium_buyer",
+        "promotion_driven_family_shopper",
+        "digital_first_new_customer",
+        "health_and_wellness_seeker",
+        "indulgence_seeker",
+        "lapsed_customer",
+        "socially_influenced_prospect",
+        "brand_advocate",
+        "at_risk_customer",
+        "unknown_or_anonymous_visitor"
+      ],
+      "description": "One of the 10 brief personas"
+    },
+    "expected_understanding_need": {
+      "type": ["string", "null"],
+      "pattern": "^UN(0[1-9]|10)$",
+      "examples": ["UN06"],
+      "description": "Expected UN for positive / ambiguous seeds (traceability to golden queries)"
+    },
+    "expected_brand_act": {
+      "type": ["string", "null"],
+      "pattern": "^AU(0[1-9]|1[0-5])$",
+      "examples": ["AU02"],
+      "description": "Expected Brand Act for positive / ambiguous seeds"
+    },
+    "notes": {
+      "type": ["string", "null"],
+      "description": "What was seeded and where, in plain language"
+    }
+  }
+}

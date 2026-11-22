@@ -1,0 +1,108 @@
+entity,column,type,required,primary_key,references,pii,allowed_values,pattern,description
+individual,individual_id,string,true,true,,none,,,Source-scoped id: <source_system>:<source_object>:<source_record_id>
+individual,client_id,string,true,false,,none,,^[a-z0-9_]+$,Client / tenant
+individual,source_system,string,true,false,,none,,,Source system (e.g. salesforce)
+individual,source_object,string,true,false,,none,,,Source object (e.g. Contact)
+individual,source_record_id,string,true,false,,none,,,Record id as delivered in raw
+individual,salutation,string,false,false,,none,mr;ms;mrs;mx;dr;prof,,Salutation without punctuation
+individual,first_name,string,false,false,,direct,,,First name
+individual,middle_name,string,false,false,,direct,,,Middle name or initial
+individual,last_name,string,false,false,,direct,,,Last name
+individual,name_suffix,string,false,false,,direct,,,Suffix (Jr. / III)
+individual,full_name,string,false,false,,direct,,,Full name as delivered by the source
+individual,birth_date,date,false,false,,quasi,,,Date of birth
+individual,gender_identity,string,false,false,,quasi,female;male;nonbinary;not_listed;undisclosed,,Gender identity
+individual,preferred_language,string,false,false,,none,,^[a-z]{2}(_[A-Z]{2})?$,Language / locale code (e.g. en or en_US)
+individual,acquisition_channel,string,false,false,,none,website_signup;social;promotion;retail_partner;referral;sampling_event;customer_care;other;unknown,,How the person was first acquired (canonical)
+individual,acquisition_channel_raw,string,false,false,,none,,,Acquisition value exactly as delivered (keeps source detail)
+individual,source_created_at,datetime,false,false,,none,,,When the source record was created
+individual,source_updated_at,datetime,false,false,,none,,,When the source record was last modified
+individual,is_deleted,boolean,true,false,,none,,,Soft-deleted in the source
+identity_link,client_id,string,true,true,,none,,^[a-z0-9_]+$,Client / tenant
+identity_link,id_namespace,string,true,true,,none,salesforce.contact_id;salesforce.user_id;salesforce.username;order.contact_ref;pega.email;web.user_id;web.ga_client_id;web.device_id;web.visitor_id;social.author_id;email;phone,,Which kind of identifier (system.identifier)
+identity_link,id_value,string,true,true,,direct,,,Identifier normalised for matching (ids fixed / emails lower-cased / phones E.164)
+identity_link,id_value_raw,string,false,false,,direct,,,Identifier exactly as delivered
+identity_link,id_type,string,true,false,,none,person_key;login_key;contact_point;transaction_ref;cookie;device;social_handle,,Role of the identifier
+identity_link,source_system,string,true,false,,none,,,Source the identifier was seen in
+identity_link,source_object,string,true,false,,none,,,Source object it was seen in
+identity_link,source_record_id,string,true,false,,none,,,Record it was seen in
+identity_link,customer_id,string,false,false,,none,,^cus_[0-9a-f]{32}$,Resolved customer: 'cus_' + UUIDv5 of the anchor identifier (see conventions); null = unresolved or blocked_by_policy (kept to measure linkage)
+identity_link,is_anchor,boolean,true,false,,none,,,True for the identifier that defines the customer (anchor_precedence: cpg_demo Contact.Id; else GA client id for anonymous visitors)
+identity_link,match_rule,string,true,false,,none,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record;unresolved;blocked_by_policy,,How the identifier was linked to the customer
+identity_link,match_confidence,number,false,false,,none,,,0 to 1; 1 for anchor and exact keys
+identity_link,linked_via,string,false,false,,none,,,Identifier used as the bridge when match_rule = via_linked_record (e.g. salesforce.contact_id:003...)
+identity_link,first_seen_at,datetime,false,false,,none,,,First time this identifier was observed
+contact_point,contact_point_id,string,true,true,,none,,,<source_system>:<source_object>:<source_record_id>:<channel>_<usage>
+contact_point,client_id,string,true,false,,none,,^[a-z0-9_]+$,Client / tenant
+contact_point,individual_id,string,false,false,individual.individual_id,none,,,Owning individual when the source record is a person record
+contact_point,source_system,string,true,false,,none,,,Source system
+contact_point,source_object,string,true,false,,none,,,Source object
+contact_point,source_record_id,string,true,false,,none,,,Record id as delivered
+contact_point,channel,string,true,false,,none,email;phone;postal_address,,Kind of contact point
+contact_point,usage,string,true,false,,none,primary;mobile;home;other;mailing;billing;shipping,,What the contact point is used for
+contact_point,email_address,string,false,false,,direct,,^[^@\s]+@[^@\s]+\.[^@\s]+$,Lower-cased trimmed email (channel = email)
+contact_point,phone_number,string,false,false,,direct,,"^\+[1-9][0-9]{6,14}$",E.164 phone (channel = phone)
+contact_point,phone_raw,string,false,false,,direct,,,Phone as delivered
+contact_point,address_line,string,false,false,,direct,,,Street lines (channel = postal_address)
+contact_point,city,string,false,false,,quasi,,,City
+contact_point,state_code,string,false,false,,quasi,,"^[A-Z0-9]{1,3}$",State / province subdivision code (e.g. CA)
+contact_point,postal_code,string,false,false,,quasi,,,Postal code (leading zeros kept)
+contact_point,country_code,string,false,false,,quasi,,^[A-Z]{2}$,ISO 3166-1 alpha-2
+contact_point,latitude,number,false,false,,quasi,,,Latitude
+contact_point,longitude,number,false,false,,quasi,,,Longitude
+contact_point,is_primary,boolean,false,false,,none,,,Primary contact point of its channel for this record
+contact_point,is_bounced,boolean,false,false,,none,,,Delivery has failed (email bounce)
+contact_point,bounced_at,datetime,false,false,,none,,,When delivery failed
+contact_point,bounce_reason,string,false,false,,none,,,Bounce reason as delivered
+consent,consent_id,string,true,true,,none,,,<source_system>:<source_object>:<source_record_id>:<channel>_<purpose>
+consent,client_id,string,true,false,,none,,^[a-z0-9_]+$,Client / tenant
+consent,individual_id,string,false,false,individual.individual_id,none,,,Individual the consent belongs to
+consent,source_system,string,true,false,,none,,,Source system
+consent,source_object,string,true,false,,none,,,Source object
+consent,source_record_id,string,true,false,,none,,,Record id as delivered
+consent,channel,string,true,false,,none,email;phone;sms;fax;postal;app;web;all,,Channel the consent covers
+consent,purpose,string,true,false,,none,marketing;service;profiling,,Purpose the consent covers
+consent,status,string,true,false,,none,opt_in;opt_out;unknown,,Consent state
+consent,captured_at,datetime,false,false,,none,,,When this state was given / withdrawn (null when the source keeps no timestamp)
+consent,source_field,string,true,false,,none,,,Raw field the state came from (e.g. HasOptedOutOfEmail)
+profile_attribute,individual_id,string,true,true,individual.individual_id,none,,,Individual the attribute describes
+profile_attribute,client_id,string,true,false,,none,,^[a-z0-9_]+$,Client / tenant
+profile_attribute,source_system,string,true,false,,none,,,Source system
+profile_attribute,source_object,string,true,false,,none,,,Source object
+profile_attribute,source_record_id,string,true,false,,none,,,Record id as delivered
+profile_attribute,attribute_group,string,true,false,,none,preference;category_interest;household;life_stage;channel_preference,,Group from profile_attribute_catalog.csv
+profile_attribute,attribute_name,string,true,true,,none,,,Attribute from profile_attribute_catalog.csv
+profile_attribute,attribute_value,string,true,true,,none,,,One value (multi-select fields give one row per value)
+profile_attribute,value_type,string,true,false,,none,string;number;boolean;date,,How to read attribute_value
+profile_attribute,valid_from,datetime,true,true,,none,,,When the value took effect (source *_Updated_Date field; else source_updated_at)
+profile_attribute,source_field,string,true,false,,none,,,Raw field the value came from
+login,login_id,string,true,true,,none,,,<source_system>:<source_object>:<source_record_id>
+login,client_id,string,true,false,,none,,^[a-z0-9_]+$,Client / tenant
+login,source_system,string,true,false,,none,,,Source system
+login,source_object,string,true,false,,none,,,Source object
+login,source_record_id,string,true,false,,none,,,Record id as delivered (e.g. User.Id)
+login,linked_record_ref,string,false,false,,none,,,Person record the source links the login to (salesforce.contact_id:<ContactId>)
+login,username,string,false,false,,direct,,,Login name
+login,account_type,string,true,false,,none,consumer;internal;partner;guest,,Kind of account (canonical; from UserType)
+login,account_type_raw,string,false,false,,none,,,Account type as delivered
+login,is_active,boolean,true,false,,none,,,Login is active
+login,registered_at,datetime,false,false,,none,,,When the account was created
+login,last_login_at,datetime,false,false,,none,,,Last successful login
+login,failed_login_count,integer,false,false,,none,,,Failed logins since last success
+login,locale,string,false,false,,none,,,Locale (e.g. en_US)
+login,time_zone,string,false,false,,none,,,IANA time zone (e.g. America/New_York)
+loyalty_membership,membership_id,string,true,true,,none,,,<source_system>:<source_object>:<source_record_id>:<program_code>
+loyalty_membership,client_id,string,true,false,,none,,^[a-z0-9_]+$,Client / tenant
+loyalty_membership,individual_id,string,true,false,individual.individual_id,none,,,Member
+loyalty_membership,source_system,string,true,false,,none,,,Source system
+loyalty_membership,source_object,string,true,false,,none,,,Source object
+loyalty_membership,source_record_id,string,true,false,,none,,,Record id as delivered
+loyalty_membership,program_code,string,true,false,,none,,^[a-z0-9_]+$,Programme identifier (e.g. cpg_demo_rewards)
+loyalty_membership,program_scope,string,true,false,,none,corporate;brand,,Whether the programme spans the company or one brand
+loyalty_membership,brand_code,string,false,false,,none,,,Brand for brand-level programmes
+loyalty_membership,member_status,string,true,false,,none,active;lapsed;cancelled,,Membership state from this valid_from
+loyalty_membership,tier,string,false,false,,none,,,Tier name as the programme calls it (programme-specific; e.g. gold)
+loyalty_membership,tier_rank,integer,false,false,,none,,,Tier position within the programme: 0 = entry level; comparable across programmes and clients
+loyalty_membership,enrolled_at,date,false,false,,none,,,First enrolment date
+loyalty_membership,valid_from,datetime,true,true,,none,,,When this status / tier took effect
+loyalty_membership,points_balance,number,false,false,,none,,,Points balance at valid_from (null when the source does not send it)
