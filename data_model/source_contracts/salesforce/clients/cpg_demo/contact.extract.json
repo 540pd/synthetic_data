@@ -3,7 +3,7 @@
   "source_system": "salesforce",
   "source_object": "Contact",
   "dataset": "contact",
-  "contract_version": "1.1.0",
+  "contract_version": "1.2.0",
   "raw_path": "consumer/user_management/salesforce/user_directory",
   "file_pattern": "contact_<yymmdd>_<n>.csv",
   "delivery": {
@@ -35,7 +35,6 @@
     "Id",
     "AccountId",
     "OwnerId",
-    "ReportsToId",
     "IndividualId",
     "MasterRecordId",
     "Name",
@@ -45,8 +44,6 @@
     "LastName",
     "Suffix",
     "Gender",
-    "Title",
-    "Department",
     "Birthdate",
     "LeadSource",
     "Description",
@@ -55,12 +52,8 @@
     "MobilePhone",
     "HomePhone",
     "OtherPhone",
-    "Fax",
-    "AssistantName",
-    "AssistantPhone",
     "HasOptedOutOfEmail",
     "DoNotCall",
-    "HasOptedOutOfFax",
     "EmailBouncedReason",
     "EmailBouncedDate",
     "MailingStreet",
@@ -107,9 +100,21 @@
     "Preferred_Channel__c"
   ],
   "known_delivery_issues": [
-    "Column shift: most data rows have one field fewer than the header (an empty phone/fax/assistant field is dropped), so AssistantPhone..LastReferencedDate land one column left. harmonize.py realigns rows; sample keeps the defect as a test case.",
+    "Column shift: some data rows have one field fewer than the header (the empty OtherPhone field is dropped), so every later field lands one column left. Sample keeps the defect on 5 background rows as a test case; the harmonize engine needs a declarative repair for it.",
     "Source exports gender under the non-API name 'Gender'; aliased to GenderIdentity.",
     "MailingCountry is free text (USA / Canada); MailingCountryCode (ISO-2) is the governed field.",
     "Some Id / AccountId values are 16 characters (e.g. 00180000001AC130) and fail the Salesforce Id pattern."
-  ]
+  ],
+  "dropped_from_extract": {
+    "fields": [
+      "AssistantName",
+      "AssistantPhone",
+      "Department",
+      "Fax",
+      "HasOptedOutOfFax",
+      "ReportsToId",
+      "Title"
+    ],
+    "reason": "B2B fields (and fax consent) are not used by a consumer org; excluded from this client's extract. They remain in the standard dictionary for other clients."
+  }
 }

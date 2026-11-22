@@ -1,1 +1,131 @@
 client_id,source_system,source_object,source_id,use_case,seed_role,alternative_use_case,seed_persona,expected_understanding_need,expected_brand_act,notes
+cpg_demo,salesforce,Contact,00380000001C001,none,none,,lapsed_customer,,,
+cpg_demo,salesforce,Contact,00380000001C002,HS01,positive,,health_and_wellness_seeker,UN06,AU02,"Declared balance + treats, preferences changed Mar-Jun 2026, US. Seed convergent web / order / Pega behaviour."
+cpg_demo,salesforce,Contact,00380000001C003,none,none,,at_risk_customer,,,
+cpg_demo,salesforce,Contact,00380000001C004,none,none,,socially_influenced_prospect,,,
+cpg_demo,salesforce,Contact,00380000001C005,HS01,ambiguous,HS04,loyal_premium_buyer,UN06,AU02,"Declared balance + sustainability / natural ingredients, changed Mar-Jun 2026: values alignment could be HS01 or HS04."
+cpg_demo,salesforce,Contact,00380000001C006,HS01,positive,,indulgence_seeker,UN06,AU02,"Declared balance + treats, preferences changed Mar-Jun 2026, US. Seed convergent web / order / Pega behaviour."
+cpg_demo,salesforce,Contact,00380000001C007,none,none,,brand_advocate,,,
+cpg_demo,salesforce,Contact,00380000001C008,none,none,,brand_advocate,,,
+cpg_demo,salesforce,Contact,00380000001C009,HS01,negative_control,,indulgence_seeker,,,Negative control: treats only; no wellness tension.
+cpg_demo,salesforce,Contact,00380000001C010,HS01,ambiguous,HS04,loyal_premium_buyer,UN06,AU02,"Declared balance + sustainability / natural ingredients, changed Mar-Jun 2026: values alignment could be HS01 or HS04."
+cpg_demo,salesforce,Contact,00380000001C011,HS01,positive,,loyal_premium_buyer,UN06,AU02,"Declared balance + treats, preferences changed Mar-Jun 2026, US. Seed convergent web / order / Pega behaviour."
+cpg_demo,salesforce,Contact,00380000001C012,none,none,,digital_first_new_customer,,,
+cpg_demo,salesforce,Contact,00380000001C013,HS01,positive,,loyal_premium_buyer,UN06,AU02,"Declared balance + treats, preferences changed Mar-Jun 2026, US. Seed convergent web / order / Pega behaviour."
+cpg_demo,salesforce,Contact,00380000001C014,HS01,positive,,indulgence_seeker,UN06,AU02,"Declared balance + treats, preferences changed Mar-Jun 2026, US. Seed convergent web / order / Pega behaviour."
+cpg_demo,salesforce,Contact,00380000001C015,HS01,negative_control,,health_and_wellness_seeker,,,"Negative control: restriction-only preferences (low sugar, high protein); no indulgence renegotiation."
+cpg_demo,salesforce,Contact,00380000001C016,none,none,,promotion_driven_family_shopper,,,
+cpg_demo,salesforce,Contact,00380000001C017,HS01,positive,,indulgence_seeker,UN06,AU02,"Declared balance + treats, preferences changed Mar-Jun 2026, US. Seed convergent web / order / Pega behaviour."
+cpg_demo,salesforce,Contact,00380000001C018,HS01,positive,,loyal_premium_buyer,UN06,AU02,"Declared balance + treats, preferences changed Mar-Jun 2026, US. Seed convergent web / order / Pega behaviour."
+cpg_demo,salesforce,Contact,00380000001C019,none,none,,digital_first_new_customer,,,
+cpg_demo,salesforce,Contact,00380000001C020,HS01,negative_control,,health_and_wellness_seeker,,,"Negative control: restriction-only preferences (low sugar, high protein); no indulgence renegotiation."
+cpg_demo,salesforce,Contact,00380000001C021,HS01,negative_control,,indulgence_seeker,,,Negative control: balance + treats declared but changed in 2024-25; no recent convergent behaviour to seed.
+cpg_demo,salesforce,Contact,00380000001C022,none,none,,lapsed_customer,,,
+cpg_demo,salesforce,Contact,00380000001C023,HS01,positive,,health_and_wellness_seeker,UN06,AU02,"Declared balance + treats, preferences changed Mar-Jun 2026, US. Seed convergent web / order / Pega behaviour."
+cpg_demo,salesforce,Contact,00380000001C024,HS01,ambiguous,HS04,brand_advocate,UN06,AU02,"Declared balance + sustainability / natural ingredients, changed Mar-Jun 2026: values alignment could be HS01 or HS04."
+cpg_demo,salesforce,Contact,00380000001C025,none,none,,loyal_premium_buyer,,,
+cpg_demo,salesforce,Contact,00380000001C026,none,none,,digital_first_new_customer,,,
+cpg_demo,salesforce,Contact,00380000001C027,none,none,,digital_first_new_customer,,,
+cpg_demo,salesforce,Contact,00380000001C028,none,none,,at_risk_customer,,,
+cpg_demo,salesforce,Contact,00380000001C029,none,none,,lapsed_customer,,,
+cpg_demo,salesforce,Contact,00380000001C030,none,none,,lapsed_customer,,,
+cpg_demo,salesforce,Contact,00380000001C031,HS01,negative_control,,promotion_driven_family_shopper,,,Negative control: balance + treats declared but changed in 2024-25; no recent convergent behaviour to seed.
+cpg_demo,salesforce,Contact,00380000001C032,none,none,,digital_first_new_customer,,,
+cpg_demo,salesforce,Contact,00380000001C033,none,none,,at_risk_customer,,,
+cpg_demo,salesforce,Contact,00380000001C034,HS01,negative_control,,health_and_wellness_seeker,,,Negative control: balance + treats declared but changed in 2024-25; no recent convergent behaviour to seed.
+cpg_demo,salesforce,Contact,00380000001C035,HS01,negative_control,,indulgence_seeker,,,Negative control: treats only; no wellness tension.
+cpg_demo,salesforce,Contact,00380000001C036,none,none,,brand_advocate,,,
+cpg_demo,salesforce,Contact,00380000001C037,HS01,ambiguous,HS04,brand_advocate,UN06,AU02,"Declared balance + sustainability / natural ingredients, changed Mar-Jun 2026: values alignment could be HS01 or HS04."
+cpg_demo,salesforce,Contact,00380000001C038,HS01,negative_control,,promotion_driven_family_shopper,,,Negative control: treats only; no wellness tension.
+cpg_demo,salesforce,Contact,00380000001C039,none,none,,socially_influenced_prospect,,,
+cpg_demo,salesforce,Contact,00380000001C040,HS01,ambiguous,HS04,health_and_wellness_seeker,UN06,AU02,"Declared balance + sustainability / natural ingredients, changed Mar-Jun 2026: values alignment could be HS01 or HS04."
+cpg_demo,salesforce,Contact,00380000001C041,none,none,,lapsed_customer,,,
+cpg_demo,salesforce,Contact,00380000001C042,none,none,,promotion_driven_family_shopper,,,
+cpg_demo,salesforce,Contact,00380000001C043,none,none,,socially_influenced_prospect,,,
+cpg_demo,salesforce,Contact,00380000001C044,none,none,,loyal_premium_buyer,,,
+cpg_demo,salesforce,Contact,00380000001C045,none,none,,indulgence_seeker,,,
+cpg_demo,salesforce,Contact,00380000001C046,none,none,,promotion_driven_family_shopper,,,
+cpg_demo,salesforce,Contact,00380000001C047,none,none,,brand_advocate,,,
+cpg_demo,salesforce,Contact,00380000001C048,HS01,positive,,health_and_wellness_seeker,UN06,AU02,"Declared balance + treats, preferences changed Mar-Jun 2026, US. Seed convergent web / order / Pega behaviour."
+cpg_demo,salesforce,Contact,00380000001C049,HS01,positive,,health_and_wellness_seeker,UN06,AU02,"Declared balance + treats, preferences changed Mar-Jun 2026, US. Seed convergent web / order / Pega behaviour."
+cpg_demo,salesforce,Contact,00380000001C050,none,none,,lapsed_customer,,,
+cpg_demo,salesforce,Contact,00380000001C051,none,none,,health_and_wellness_seeker,,,
+cpg_demo,salesforce,Contact,00380000001C052,none,none,,indulgence_seeker,,,
+cpg_demo,salesforce,Contact,00380000001C053,HS01,positive,,health_and_wellness_seeker,UN06,AU02,"Declared balance + treats, preferences changed Mar-Jun 2026, US. Seed convergent web / order / Pega behaviour."
+cpg_demo,salesforce,Contact,00380000001C054,none,none,,loyal_premium_buyer,,,
+cpg_demo,salesforce,Contact,00380000001C055,none,none,,digital_first_new_customer,,,
+cpg_demo,salesforce,Contact,00380000001C056,none,none,,promotion_driven_family_shopper,,,
+cpg_demo,salesforce,Contact,00380000001C057,none,none,,brand_advocate,,,
+cpg_demo,salesforce,Contact,00380000001C058,none,none,,loyal_premium_buyer,,,
+cpg_demo,salesforce,Contact,00380000001C059,none,none,,digital_first_new_customer,,,
+cpg_demo,salesforce,Contact,00380000001C060,none,none,,promotion_driven_family_shopper,,,
+cpg_demo,salesforce,Contact,00380000001C061,none,none,,digital_first_new_customer,,,
+cpg_demo,salesforce,Contact,00380000001C062,none,none,,at_risk_customer,,,
+cpg_demo,salesforce,Contact,00380000001C063,none,none,,socially_influenced_prospect,,,
+cpg_demo,salesforce,Contact,00380000001C064,none,none,,loyal_premium_buyer,,,
+cpg_demo,salesforce,Contact,00380000001C065,none,none,,socially_influenced_prospect,,,
+cpg_demo,salesforce,Contact,00380000001C066,HS01,negative_control,,promotion_driven_family_shopper,,,"Negative control: restriction-only preferences (low sugar, high protein); no indulgence renegotiation."
+cpg_demo,salesforce,Contact,00380000001C067,none,none,,at_risk_customer,,,
+cpg_demo,salesforce,Contact,00380000001C068,none,none,,promotion_driven_family_shopper,,,
+cpg_demo,salesforce,Contact,00380000001C069,none,none,,promotion_driven_family_shopper,,,
+cpg_demo,salesforce,Contact,00380000001C070,HS01,ambiguous,HS04,health_and_wellness_seeker,UN06,AU02,"Declared balance + sustainability / natural ingredients, changed Mar-Jun 2026: values alignment could be HS01 or HS04."
+cpg_demo,salesforce,Contact,00380000001C071,none,none,,socially_influenced_prospect,,,
+cpg_demo,salesforce,Contact,00380000001C072,none,none,,socially_influenced_prospect,,,
+cpg_demo,salesforce,Contact,00380000001C073,none,none,,at_risk_customer,,,
+cpg_demo,salesforce,Contact,00380000001C074,none,none,,health_and_wellness_seeker,,,
+cpg_demo,salesforce,Contact,00380000001C075,none,none,,digital_first_new_customer,,,
+cpg_demo,salesforce,Contact,00380000001C076,none,none,,indulgence_seeker,,,
+cpg_demo,salesforce,Contact,00380000001C077,none,none,,promotion_driven_family_shopper,,,
+cpg_demo,salesforce,Contact,00380000001C078,none,none,,brand_advocate,,,
+cpg_demo,salesforce,Contact,00380000001C079,none,none,,at_risk_customer,,,
+cpg_demo,salesforce,Contact,00380000001C080,none,none,,promotion_driven_family_shopper,,,
+cpg_demo,salesforce,Contact,00380000001C081,HS01,positive,,health_and_wellness_seeker,UN06,AU02,"Declared balance + treats, preferences changed Mar-Jun 2026, US. Seed convergent web / order / Pega behaviour."
+cpg_demo,salesforce,Contact,00380000001C082,none,none,,indulgence_seeker,,,
+cpg_demo,salesforce,Contact,00380000001C083,HS01,positive,,indulgence_seeker,UN06,AU02,"Declared balance + treats, preferences changed Mar-Jun 2026, US. Seed convergent web / order / Pega behaviour."
+cpg_demo,salesforce,Contact,00380000001C084,none,none,,digital_first_new_customer,,,
+cpg_demo,salesforce,Contact,00380000001C085,none,none,,digital_first_new_customer,,,
+cpg_demo,salesforce,Contact,00380000001C086,none,none,,socially_influenced_prospect,,,
+cpg_demo,salesforce,Contact,00380000001C087,none,none,,loyal_premium_buyer,,,
+cpg_demo,salesforce,Contact,00380000001C088,none,none,,lapsed_customer,,,
+cpg_demo,salesforce,Contact,00380000001C089,none,none,,at_risk_customer,,,
+cpg_demo,salesforce,Contact,00380000001C090,HS01,positive,,indulgence_seeker,UN06,AU02,"Declared balance + treats, preferences changed Mar-Jun 2026, US. Seed convergent web / order / Pega behaviour."
+cpg_demo,salesforce,Contact,00380000001C091,none,none,,at_risk_customer,,,
+cpg_demo,salesforce,Contact,00380000001C092,none,none,,at_risk_customer,,,
+cpg_demo,salesforce,Contact,00380000001C093,HS01,positive,,loyal_premium_buyer,UN06,AU02,"Declared balance + treats, preferences changed Mar-Jun 2026, US. Seed convergent web / order / Pega behaviour."
+cpg_demo,salesforce,Contact,00380000001C094,HS01,negative_control,,health_and_wellness_seeker,,,Negative control: treats only; no wellness tension.
+cpg_demo,salesforce,Contact,00380000001C095,none,none,,lapsed_customer,,,
+cpg_demo,salesforce,Contact,00380000001C096,none,none,,promotion_driven_family_shopper,,,
+cpg_demo,salesforce,Contact,00380000001C097,none,none,,lapsed_customer,,,
+cpg_demo,salesforce,Contact,00380000001C098,none,none,,promotion_driven_family_shopper,,,
+cpg_demo,salesforce,Contact,00380000001C099,none,none,,digital_first_new_customer,,,
+cpg_demo,salesforce,Contact,00380000001C100,none,none,,lapsed_customer,,,
+cpg_demo,web_analytics,visitor,1125310766.1742763298,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,223806391.1735368815,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,1387094552.1739482750,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,1782774863.1745185963,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,1169412837.1747944289,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,1768683418.1744771101,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,1973895804.1748018435,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,1606001038.1749116789,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,770056646.1735036442,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,991030806.1745176588,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,981724244.1747440086,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,1916548879.1739569970,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,1655201078.1744709975,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,136733364.1735899502,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,632193240.1736499472,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,859039164.1748204977,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,446817136.1746520804,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,1208949686.1744492112,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,1122046688.1740432030,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,424131569.1740538194,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,1169812407.1748168544,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,625164689.1745187564,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,1702218485.1743676885,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,1876870774.1746411002,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,134185258.1746131546,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,1164683583.1738861818,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,1886727779.1738275292,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,742199374.1736014532,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,1601054908.1745038757,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.
+cpg_demo,web_analytics,visitor,150160769.1745538959,none,none,,unknown_or_anonymous_visitor,,,Anonymous browser (gaClientId); never logs in.

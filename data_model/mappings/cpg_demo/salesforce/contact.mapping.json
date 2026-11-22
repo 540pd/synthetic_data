@@ -1,0 +1,1034 @@
+{
+  "client_id": "cpg_demo",
+  "source_system": "salesforce",
+  "source_object": "Contact",
+  "dataset": "contact",
+  "source_contract": "data_model/data_schema/raw/consumer/user_management/salesforce/user_directory/contact.schema.json",
+  "canonical_domain": "customer",
+  "canonical_model_version": "0.4.0",
+  "mapping_version": "0.2.0",
+  "record_id": "Id",
+  "value_maps": "data_model/mappings/cpg_demo/value_maps.json",
+  "defaults": {
+    "e164_country": "US"
+  },
+  "notes": [
+    "Lineage columns (client_id, source_system, source_object, source_record_id) are filled automatically for every emitted row.",
+    "B2B fields and fax consent are not in this client's extract (contract 1.2.0).",
+    "HasOptedOutOfEmail / DoNotCall = false maps to consent status 'unknown' (absence of an opt-out is not an opt-in); explicit opt-in comes only from Marketing_Opt_In__c."
+  ],
+  "targets": [
+    {
+      "entity": "individual",
+      "emit": [
+        {
+          "columns": {
+            "individual_id": {
+              "template": "salesforce:Contact:{Id}"
+            },
+            "salutation": {
+              "from": "Salutation",
+              "transform": [
+                "trim",
+                "lower",
+                {
+                  "strip": "."
+                }
+              ]
+            },
+            "first_name": {
+              "from": "FirstName",
+              "transform": [
+                "trim"
+              ]
+            },
+            "middle_name": {
+              "from": "MiddleName",
+              "transform": [
+                "trim"
+              ]
+            },
+            "last_name": {
+              "from": "LastName",
+              "transform": [
+                "trim"
+              ]
+            },
+            "name_suffix": {
+              "from": "Suffix",
+              "transform": [
+                "trim"
+              ]
+            },
+            "full_name": {
+              "from": "Name",
+              "transform": [
+                "trim"
+              ]
+            },
+            "birth_date": {
+              "from": "Birthdate",
+              "transform": [
+                "to_date"
+              ]
+            },
+            "gender_identity": {
+              "from": "Gender",
+              "transform": [
+                "trim",
+                {
+                  "map": "gender_identity"
+                }
+              ]
+            },
+            "acquisition_channel": {
+              "from": "LeadSource",
+              "transform": [
+                "trim",
+                {
+                  "map": "acquisition_channel"
+                }
+              ]
+            },
+            "acquisition_channel_raw": {
+              "from": "LeadSource"
+            },
+            "source_created_at": {
+              "from": "CreatedDate",
+              "transform": [
+                "to_datetime_utc"
+              ]
+            },
+            "source_updated_at": {
+              "from": "LastModifiedDate",
+              "transform": [
+                "to_datetime_utc"
+              ]
+            },
+            "is_deleted": {
+              "from": "IsDeleted",
+              "transform": [
+                "to_bool"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entity": "identity_link",
+      "emit": [
+        {
+          "label": "contact id (anchor namespace)",
+          "columns": {
+            "id_namespace": {
+              "const": "salesforce.contact_id"
+            },
+            "id_value": {
+              "from": "Id",
+              "transform": [
+                "trim"
+              ]
+            },
+            "id_value_raw": {
+              "from": "Id"
+            },
+            "id_type": {
+              "const": "person_key"
+            },
+            "first_seen_at": {
+              "from": "CreatedDate",
+              "transform": [
+                "to_datetime_utc"
+              ]
+            }
+          }
+        },
+        {
+          "label": "email",
+          "when": {
+            "not_null": "Email"
+          },
+          "columns": {
+            "id_namespace": {
+              "const": "email"
+            },
+            "id_value": {
+              "from": "Email",
+              "transform": [
+                "trim",
+                "lower"
+              ]
+            },
+            "id_value_raw": {
+              "from": "Email"
+            },
+            "id_type": {
+              "const": "contact_point"
+            },
+            "linked_via": {
+              "template": "salesforce.contact_id:{Id}"
+            },
+            "first_seen_at": {
+              "from": "CreatedDate",
+              "transform": [
+                "to_datetime_utc"
+              ]
+            }
+          }
+        },
+        {
+          "label": "mobile phone",
+          "when": {
+            "not_null": "MobilePhone"
+          },
+          "columns": {
+            "id_namespace": {
+              "const": "phone"
+            },
+            "id_value": {
+              "from": "MobilePhone",
+              "transform": [
+                "e164"
+              ]
+            },
+            "id_value_raw": {
+              "from": "MobilePhone"
+            },
+            "id_type": {
+              "const": "contact_point"
+            },
+            "linked_via": {
+              "template": "salesforce.contact_id:{Id}"
+            },
+            "first_seen_at": {
+              "from": "CreatedDate",
+              "transform": [
+                "to_datetime_utc"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entity": "contact_point",
+      "emit": [
+        {
+          "label": "primary email",
+          "when": {
+            "not_null": "Email"
+          },
+          "columns": {
+            "contact_point_id": {
+              "template": "salesforce:Contact:{Id}:email_primary"
+            },
+            "individual_id": {
+              "template": "salesforce:Contact:{Id}"
+            },
+            "channel": {
+              "const": "email"
+            },
+            "usage": {
+              "const": "primary"
+            },
+            "email_address": {
+              "from": "Email",
+              "transform": [
+                "trim",
+                "lower"
+              ]
+            },
+            "is_primary": {
+              "const": true
+            },
+            "is_bounced": {
+              "from": "EmailBouncedDate",
+              "transform": [
+                "is_not_null"
+              ]
+            },
+            "bounced_at": {
+              "from": "EmailBouncedDate",
+              "transform": [
+                "to_datetime_utc"
+              ]
+            },
+            "bounce_reason": {
+              "from": "EmailBouncedReason",
+              "transform": [
+                "trim"
+              ]
+            }
+          }
+        },
+        {
+          "label": "phone",
+          "when": {
+            "not_null": "Phone"
+          },
+          "columns": {
+            "contact_point_id": {
+              "template": "salesforce:Contact:{Id}:phone_primary"
+            },
+            "individual_id": {
+              "template": "salesforce:Contact:{Id}"
+            },
+            "channel": {
+              "const": "phone"
+            },
+            "usage": {
+              "const": "primary"
+            },
+            "phone_number": {
+              "from": "Phone",
+              "transform": [
+                "e164"
+              ]
+            },
+            "phone_raw": {
+              "from": "Phone"
+            },
+            "is_primary": {
+              "const": true
+            }
+          }
+        },
+        {
+          "label": "mobile",
+          "when": {
+            "not_null": "MobilePhone"
+          },
+          "columns": {
+            "contact_point_id": {
+              "template": "salesforce:Contact:{Id}:phone_mobile"
+            },
+            "individual_id": {
+              "template": "salesforce:Contact:{Id}"
+            },
+            "channel": {
+              "const": "phone"
+            },
+            "usage": {
+              "const": "mobile"
+            },
+            "phone_number": {
+              "from": "MobilePhone",
+              "transform": [
+                "e164"
+              ]
+            },
+            "phone_raw": {
+              "from": "MobilePhone"
+            },
+            "is_primary": {
+              "const": false
+            }
+          }
+        },
+        {
+          "label": "home phone",
+          "when": {
+            "not_null": "HomePhone"
+          },
+          "columns": {
+            "contact_point_id": {
+              "template": "salesforce:Contact:{Id}:phone_home"
+            },
+            "individual_id": {
+              "template": "salesforce:Contact:{Id}"
+            },
+            "channel": {
+              "const": "phone"
+            },
+            "usage": {
+              "const": "home"
+            },
+            "phone_number": {
+              "from": "HomePhone",
+              "transform": [
+                "e164"
+              ]
+            },
+            "phone_raw": {
+              "from": "HomePhone"
+            },
+            "is_primary": {
+              "const": false
+            }
+          }
+        },
+        {
+          "label": "other phone",
+          "when": {
+            "not_null": "OtherPhone"
+          },
+          "columns": {
+            "contact_point_id": {
+              "template": "salesforce:Contact:{Id}:phone_other"
+            },
+            "individual_id": {
+              "template": "salesforce:Contact:{Id}"
+            },
+            "channel": {
+              "const": "phone"
+            },
+            "usage": {
+              "const": "other"
+            },
+            "phone_number": {
+              "from": "OtherPhone",
+              "transform": [
+                "e164"
+              ]
+            },
+            "phone_raw": {
+              "from": "OtherPhone"
+            },
+            "is_primary": {
+              "const": false
+            }
+          }
+        },
+        {
+          "label": "mailing address",
+          "when": {
+            "any_not_null": [
+              "MailingStreet",
+              "MailingCity",
+              "MailingPostalCode",
+              "MailingCountryCode",
+              "MailingCountry"
+            ]
+          },
+          "columns": {
+            "contact_point_id": {
+              "template": "salesforce:Contact:{Id}:postal_address_mailing"
+            },
+            "individual_id": {
+              "template": "salesforce:Contact:{Id}"
+            },
+            "channel": {
+              "const": "postal_address"
+            },
+            "usage": {
+              "const": "mailing"
+            },
+            "address_line": {
+              "from": "MailingStreet",
+              "transform": [
+                "trim"
+              ]
+            },
+            "city": {
+              "from": "MailingCity",
+              "transform": [
+                "trim"
+              ]
+            },
+            "state_code": {
+              "coalesce": [
+                {
+                  "from": "MailingStateCode",
+                  "transform": [
+                    "trim",
+                    "upper"
+                  ]
+                },
+                {
+                  "from": "MailingState",
+                  "transform": [
+                    "trim",
+                    "upper",
+                    {
+                      "keep_if": "^[A-Z0-9]{1,3}$"
+                    }
+                  ]
+                }
+              ]
+            },
+            "postal_code": {
+              "from": "MailingPostalCode",
+              "transform": [
+                "trim"
+              ]
+            },
+            "country_code": {
+              "coalesce": [
+                {
+                  "from": "MailingCountryCode",
+                  "transform": [
+                    "trim",
+                    "upper"
+                  ]
+                },
+                {
+                  "from": "MailingCountry",
+                  "transform": [
+                    "trim",
+                    {
+                      "map": "country_name_to_iso2"
+                    }
+                  ]
+                }
+              ]
+            },
+            "latitude": {
+              "from": "MailingLatitude",
+              "transform": [
+                "to_number"
+              ]
+            },
+            "longitude": {
+              "from": "MailingLongitude",
+              "transform": [
+                "to_number"
+              ]
+            },
+            "is_primary": {
+              "const": true
+            }
+          }
+        },
+        {
+          "label": "other address",
+          "when": {
+            "any_not_null": [
+              "OtherStreet",
+              "OtherCity",
+              "OtherPostalCode",
+              "OtherCountry"
+            ]
+          },
+          "columns": {
+            "contact_point_id": {
+              "template": "salesforce:Contact:{Id}:postal_address_other"
+            },
+            "individual_id": {
+              "template": "salesforce:Contact:{Id}"
+            },
+            "channel": {
+              "const": "postal_address"
+            },
+            "usage": {
+              "const": "other"
+            },
+            "address_line": {
+              "from": "OtherStreet",
+              "transform": [
+                "trim"
+              ]
+            },
+            "city": {
+              "from": "OtherCity",
+              "transform": [
+                "trim"
+              ]
+            },
+            "state_code": {
+              "from": "OtherState",
+              "transform": [
+                "trim",
+                "upper",
+                {
+                  "keep_if": "^[A-Z0-9]{1,3}$"
+                }
+              ]
+            },
+            "postal_code": {
+              "from": "OtherPostalCode",
+              "transform": [
+                "trim"
+              ]
+            },
+            "country_code": {
+              "from": "OtherCountry",
+              "transform": [
+                "trim",
+                {
+                  "map": "country_name_to_iso2"
+                }
+              ]
+            },
+            "latitude": {
+              "from": "OtherLatitude",
+              "transform": [
+                "to_number"
+              ]
+            },
+            "longitude": {
+              "from": "OtherLongitude",
+              "transform": [
+                "to_number"
+              ]
+            },
+            "is_primary": {
+              "const": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entity": "consent",
+      "emit": [
+        {
+          "label": "email marketing (opt-out flag)",
+          "when": {
+            "not_null": "HasOptedOutOfEmail"
+          },
+          "columns": {
+            "consent_id": {
+              "template": "salesforce:Contact:{Id}:email_marketing"
+            },
+            "individual_id": {
+              "template": "salesforce:Contact:{Id}"
+            },
+            "channel": {
+              "const": "email"
+            },
+            "purpose": {
+              "const": "marketing"
+            },
+            "status": {
+              "from": "HasOptedOutOfEmail",
+              "transform": [
+                "trim",
+                "lower",
+                {
+                  "map": "opt_out_flag_to_status"
+                }
+              ]
+            },
+            "source_field": {
+              "const": "HasOptedOutOfEmail"
+            }
+          }
+        },
+        {
+          "label": "phone marketing (do not call)",
+          "when": {
+            "not_null": "DoNotCall"
+          },
+          "columns": {
+            "consent_id": {
+              "template": "salesforce:Contact:{Id}:phone_marketing"
+            },
+            "individual_id": {
+              "template": "salesforce:Contact:{Id}"
+            },
+            "channel": {
+              "const": "phone"
+            },
+            "purpose": {
+              "const": "marketing"
+            },
+            "status": {
+              "from": "DoNotCall",
+              "transform": [
+                "trim",
+                "lower",
+                {
+                  "map": "opt_out_flag_to_status"
+                }
+              ]
+            },
+            "source_field": {
+              "const": "DoNotCall"
+            }
+          }
+        },
+        {
+          "label": "marketing opt-in (all channels)",
+          "when": {
+            "not_null": "Marketing_Opt_In__c"
+          },
+          "columns": {
+            "consent_id": {
+              "template": "salesforce:Contact:{Id}:all_marketing"
+            },
+            "individual_id": {
+              "template": "salesforce:Contact:{Id}"
+            },
+            "channel": {
+              "const": "all"
+            },
+            "purpose": {
+              "const": "marketing"
+            },
+            "status": {
+              "from": "Marketing_Opt_In__c",
+              "transform": [
+                "trim",
+                "lower",
+                {
+                  "map": "opt_in_flag_to_status"
+                }
+              ]
+            },
+            "captured_at": {
+              "from": "Marketing_Opt_In_Date__c",
+              "transform": [
+                "to_datetime_utc"
+              ]
+            },
+            "source_field": {
+              "const": "Marketing_Opt_In__c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entity": "profile_attribute",
+      "emit": [
+        {
+          "label": "declared preferences (multi-select)",
+          "when": {
+            "not_null": "Declared_Preferences__c"
+          },
+          "explode": {
+            "from": "Declared_Preferences__c",
+            "separator": ";",
+            "as": "value"
+          },
+          "columns": {
+            "individual_id": {
+              "template": "salesforce:Contact:{Id}"
+            },
+            "attribute_group": {
+              "const": "preference"
+            },
+            "attribute_name": {
+              "const": "declared_preference"
+            },
+            "attribute_value": {
+              "var": "value",
+              "transform": [
+                "trim"
+              ]
+            },
+            "value_type": {
+              "const": "string"
+            },
+            "valid_from": {
+              "coalesce": [
+                {
+                  "from": "Preferences_Updated_Date__c",
+                  "transform": [
+                    "to_datetime_utc"
+                  ]
+                },
+                {
+                  "from": "LastModifiedDate",
+                  "transform": [
+                    "to_datetime_utc"
+                  ]
+                }
+              ]
+            },
+            "source_field": {
+              "const": "Declared_Preferences__c"
+            }
+          }
+        },
+        {
+          "label": "preferred categories (multi-select)",
+          "when": {
+            "not_null": "Preferred_Category__c"
+          },
+          "explode": {
+            "from": "Preferred_Category__c",
+            "separator": ";",
+            "as": "value"
+          },
+          "columns": {
+            "individual_id": {
+              "template": "salesforce:Contact:{Id}"
+            },
+            "attribute_group": {
+              "const": "category_interest"
+            },
+            "attribute_name": {
+              "const": "preferred_category"
+            },
+            "attribute_value": {
+              "var": "value",
+              "transform": [
+                "trim"
+              ]
+            },
+            "value_type": {
+              "const": "string"
+            },
+            "valid_from": {
+              "coalesce": [
+                {
+                  "from": "Preferences_Updated_Date__c",
+                  "transform": [
+                    "to_datetime_utc"
+                  ]
+                },
+                {
+                  "from": "LastModifiedDate",
+                  "transform": [
+                    "to_datetime_utc"
+                  ]
+                }
+              ]
+            },
+            "source_field": {
+              "const": "Preferred_Category__c"
+            }
+          }
+        },
+        {
+          "label": "household type",
+          "when": {
+            "not_null": "Household_Type__c"
+          },
+          "columns": {
+            "individual_id": {
+              "template": "salesforce:Contact:{Id}"
+            },
+            "attribute_group": {
+              "const": "household"
+            },
+            "attribute_name": {
+              "const": "household_type"
+            },
+            "attribute_value": {
+              "from": "Household_Type__c",
+              "transform": [
+                "trim"
+              ]
+            },
+            "value_type": {
+              "const": "string"
+            },
+            "valid_from": {
+              "from": "LastModifiedDate",
+              "transform": [
+                "to_datetime_utc"
+              ]
+            },
+            "source_field": {
+              "const": "Household_Type__c"
+            }
+          }
+        },
+        {
+          "label": "household size",
+          "when": {
+            "not_null": "Household_Size__c"
+          },
+          "columns": {
+            "individual_id": {
+              "template": "salesforce:Contact:{Id}"
+            },
+            "attribute_group": {
+              "const": "household"
+            },
+            "attribute_name": {
+              "const": "household_size"
+            },
+            "attribute_value": {
+              "from": "Household_Size__c",
+              "transform": [
+                "to_number",
+                "to_string"
+              ]
+            },
+            "value_type": {
+              "const": "number"
+            },
+            "valid_from": {
+              "from": "LastModifiedDate",
+              "transform": [
+                "to_datetime_utc"
+              ]
+            },
+            "source_field": {
+              "const": "Household_Size__c"
+            }
+          }
+        },
+        {
+          "label": "life stage",
+          "when": {
+            "not_null": "Life_Stage__c"
+          },
+          "columns": {
+            "individual_id": {
+              "template": "salesforce:Contact:{Id}"
+            },
+            "attribute_group": {
+              "const": "life_stage"
+            },
+            "attribute_name": {
+              "const": "life_stage"
+            },
+            "attribute_value": {
+              "from": "Life_Stage__c",
+              "transform": [
+                "trim"
+              ]
+            },
+            "value_type": {
+              "const": "string"
+            },
+            "valid_from": {
+              "coalesce": [
+                {
+                  "from": "Life_Stage_Updated_Date__c",
+                  "transform": [
+                    "to_datetime_utc"
+                  ]
+                },
+                {
+                  "from": "LastModifiedDate",
+                  "transform": [
+                    "to_datetime_utc"
+                  ]
+                }
+              ]
+            },
+            "source_field": {
+              "const": "Life_Stage__c"
+            }
+          }
+        },
+        {
+          "label": "preferred channel",
+          "when": {
+            "not_null": "Preferred_Channel__c"
+          },
+          "columns": {
+            "individual_id": {
+              "template": "salesforce:Contact:{Id}"
+            },
+            "attribute_group": {
+              "const": "channel_preference"
+            },
+            "attribute_name": {
+              "const": "preferred_channel"
+            },
+            "attribute_value": {
+              "from": "Preferred_Channel__c",
+              "transform": [
+                "trim"
+              ]
+            },
+            "value_type": {
+              "const": "string"
+            },
+            "valid_from": {
+              "from": "LastModifiedDate",
+              "transform": [
+                "to_datetime_utc"
+              ]
+            },
+            "source_field": {
+              "const": "Preferred_Channel__c"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entity": "loyalty_membership",
+      "emit": [
+        {
+          "label": "cpg_demo rewards membership (current state on Contact)",
+          "when": {
+            "any": [
+              {
+                "equals": {
+                  "field": "Loyalty_Member__c",
+                  "value": "true"
+                }
+              },
+              {
+                "not_null": "Loyalty_Status__c"
+              }
+            ]
+          },
+          "columns": {
+            "membership_id": {
+              "template": "salesforce:Contact:{Id}:cpg_demo_rewards"
+            },
+            "individual_id": {
+              "template": "salesforce:Contact:{Id}"
+            },
+            "program_code": {
+              "const": "cpg_demo_rewards"
+            },
+            "program_scope": {
+              "const": "corporate"
+            },
+            "member_status": {
+              "coalesce": [
+                {
+                  "from": "Loyalty_Status__c",
+                  "transform": [
+                    "trim",
+                    "lower"
+                  ]
+                },
+                {
+                  "const": "active"
+                }
+              ]
+            },
+            "tier": {
+              "from": "Loyalty_Tier__c",
+              "transform": [
+                "trim",
+                "lower"
+              ]
+            },
+            "tier_rank": {
+              "from": "Loyalty_Tier__c",
+              "transform": [
+                "trim",
+                "lower",
+                {
+                  "map": "loyalty_tier_rank"
+                },
+                "to_int"
+              ]
+            },
+            "enrolled_at": {
+              "from": "Loyalty_Enrolled_Date__c",
+              "transform": [
+                "to_date"
+              ]
+            },
+            "valid_from": {
+              "coalesce": [
+                {
+                  "from": "Loyalty_Status_Updated_Date__c",
+                  "transform": [
+                    "to_datetime_utc"
+                  ]
+                },
+                {
+                  "from": "Loyalty_Enrolled_Date__c",
+                  "transform": [
+                    "to_datetime_utc"
+                  ]
+                },
+                {
+                  "from": "LastModifiedDate",
+                  "transform": [
+                    "to_datetime_utc"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,713 +1,2305 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "clickstream_events",
-  "x-source-file": "clickstream_events_20261118_1.ndjson",
-  "x-file-format": "ndjson",
-  "x-sample-file": "data/sample/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events_20261118_1.ndjson",
-  "x-inferred-from-rows": 100,
-  "type": "object",
-  "properties": {
+  "description": "Raw source contract: web_analytics event as delivered for client cpg_demo.",
+  "x-schema-kind": "source_contract",
+  "x-layer": "raw",
+  "x-client-id": "cpg_demo",
+  "x-source-system": "web_analytics",
+  "x-source-object": "event",
+  "x-contract-version": "1.0.0",
+  "x-composed-from": [
+    "data_model/source_contracts/web_analytics/standard/event.fields.csv",
+    "data_model/source_contracts/web_analytics/clients/cpg_demo/event.custom_fields.csv",
+    "data_model/source_contracts/web_analytics/clients/cpg_demo/event.extract.json"
+  ],
+  "x-file-pattern": "clickstream_events_<yyyymmdd>_<n>.ndjson",
+  "x-delivery": {
+    "format": "ndjson",
+    "structure": "nested",
+    "value_encoding": "native",
+    "encoding": "UTF-8",
+    "null": "JSON null; optional key-value entries are simply absent",
+    "datetime": "YYYY-MM-DDThh:mm:ssZ",
+    "key_value_arrays": "[{\"key\": ..., \"value\": ...}]; values are always strings",
+    "cadence": "daily file of the previous day's events"
+  },
+  "x-primary-key": [
+    "eventId"
+  ],
+  "x-identity-fields": {
+    "userProperties{userid}": "salesforce.user_id - login link to the customer (present only when logged in)",
+    "userId": "web.user_id - platform user id (present only when identified)",
+    "customerId": "copy of userId; not used as a separate identifier",
+    "gaClientId": "web.ga_client_id - browser cookie, stable across visits; anchors anonymous visitors",
+    "rdUserId": "web.device_id - assumed device / profile id (meaning to be confirmed with the platform owner)"
+  },
+  "x-column-order": [
+    "event_ts",
+    "ingestion_ts",
+    "eventId",
+    "eventName",
+    "eventCategory",
+    "eventHitCount",
+    "userId",
+    "customerId",
+    "gaClientId",
+    "rdUserId",
+    "visitId",
+    "session.startTime",
+    "session.sessionNumber",
+    "session.source",
+    "session.medium",
+    "session.campaign",
+    "session.content",
+    "session.firstPage",
+    "session.firstTimeUser",
+    "page.pageUrl",
+    "page.pageTitle",
+    "page.pageReferrer",
+    "page.pagePath",
+    "page.pageHostname",
+    "page.pageLanguage",
+    "page.pageLoadTime",
+    "page.pageContentType",
+    "page.pageName",
+    "page.environment",
+    "device.browser",
+    "device.browserversion",
+    "device.deviceType",
+    "device.os",
+    "device.osVersion",
+    "device.screenHeight",
+    "device.screenWidth",
+    "geo.country",
+    "geo.region",
+    "geo.city",
+    "consents.status",
+    "consents.vendors[].name",
+    "consents.vendors[].isConsented",
+    "consents.vendors[].id",
+    "consents.purposes[].name",
+    "consents.purposes[].isConsented",
+    "consents.purposes[].id",
+    "userProperties{userid}",
+    "eventProperties{page_type}",
+    "eventProperties{page_section}",
+    "eventProperties{search_term}",
+    "eventProperties{results_count}",
+    "eventProperties{engagement_time_msec}",
+    "eventProperties{percent_scrolled}",
+    "eventProperties{content_id}",
+    "eventProperties{product_id}",
+    "eventProperties{product_name}",
+    "eventProperties{category}",
+    "eventProperties{product_family}",
+    "eventProperties{order_product_key}",
+    "eventProperties{price}",
+    "eventProperties{currency}",
+    "eventProperties{quantity}",
+    "eventProperties{transaction_id}",
+    "eventProperties{value}",
+    "eventProperties{social_post_id}",
+    "eventProperties{social_message_id}",
+    "eventProperties{social_platform}",
+    "pageProperties{brand}",
+    "pageProperties{market}",
+    "pageProperties{category}",
+    "pageProperties{sub_brand}",
+    "pageProperties{content_group}",
+    "pageProperties{content_topic}",
+    "pageProperties{occasion}"
+  ],
+  "x-standard-fields-not-delivered": [],
+  "x-dropped-from-extract": {
+    "fields": [
+      "userProperties{engagement_level}",
+      "userProperties{age_group}",
+      "userProperties{marketing_opt_in}",
+      "userProperties{customer_type}",
+      "userProperties{preferred_language}",
+      "userProperties{preferred_device_type}"
+    ],
+    "reason": "CRM / profile values pushed into analytics. Analytics carries behaviour, CRM carries profile: these duplicate (and can contradict) Salesforce, and engagement_level is a pre-computed signal."
+  },
+  "x-known-delivery-issues": [
+    "session.startTime uses 'YYYY-MM-DD hh:mm:ss+00:00' while event_ts uses ISO 8601 'Z' (platform quirk; both UTC).",
+    "gaClientId is occasionally exported as a JSON number instead of a string; numbers can lose digits.",
+    "customerId duplicates userId.",
+    "eventId can repeat (at-least-once streaming); deduplicate on eventId.",
+    "Only a few social_post_id values existed in the Sprinklr extract in the original sample; regenerated sample uses Sprinklr post ids."
+  ],
+  "x-fields": {
     "event_ts": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
       "type": "string",
-      "format": "date-time",
-      "examples": [
-        "2026-04-10T05:57:10Z",
-        "2026-04-10T06:00:10Z",
-        "2026-02-22T00:24:56Z"
-      ]
+      "description": "When the event happened (UTC)",
+      "x-sf-api-name": "event_ts",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "event"
     },
-    "userId": {
+    "ingestion_ts": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
       "type": "string",
-      "examples": [
-        "WEB-00001",
-        "WEB-00002",
-        "WEB-00003"
-      ]
-    },
-    "customerId": {
-      "type": "string",
-      "examples": [
-        "WEB-00001",
-        "WEB-00002",
-        "WEB-00003"
-      ]
-    },
-    "gaClientId": {
-      "type": "number",
-      "examples": [
-        765452536.1323107,
-        643244403.1297611,
-        266927471.10134026
-      ],
-      "minimum_observed": 120171021.15107468,
-      "maximum_observed": 986522639.1944647
-    },
-    "visitId": {
-      "type": "string",
-      "examples": [
-        "VIS-0000001",
-        "VIS-0000002",
-        "VIS-0000003"
-      ]
+      "description": "When the platform received the event",
+      "x-sf-api-name": "ingestion_ts",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "event"
     },
     "eventId": {
       "type": "string",
-      "examples": [
-        "EVT-00000001",
-        "EVT-00000002",
-        "EVT-00000003"
-      ]
-    },
-    "rdUserId": {
-      "type": "string",
-      "examples": [
-        "RD-00001",
-        "RD-00002",
-        "RD-00003"
-      ]
+      "description": "Event id (unique per event; at-least-once delivery may repeat it)",
+      "x-sf-api-name": "eventId",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "event"
     },
     "eventName": {
-      "type": "string",
-      "examples": [
+      "enum": [
         "page_view",
         "view_item",
-        "search"
-      ],
-      "enum_observed": [
-        "add_to_cart",
-        "page_view",
+        "view_item_list",
         "search",
-        "view_item"
-      ]
+        "select_content",
+        "scroll",
+        "add_to_cart",
+        "remove_from_cart",
+        "begin_checkout",
+        "purchase",
+        "login",
+        "sign_up",
+        "share",
+        "view_promotion",
+        "select_promotion"
+      ],
+      "type": "string",
+      "description": "Event name (GA4-style recommended names)",
+      "x-sf-api-name": "eventName",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "event"
     },
     "eventCategory": {
-      "type": "string",
-      "examples": [
+      "enum": [
         "navigation",
-        "commerce",
-        "discovery"
-      ],
-      "enum_observed": [
-        "commerce",
         "discovery",
-        "navigation"
-      ]
+        "engagement",
+        "commerce",
+        "account"
+      ],
+      "type": "string",
+      "description": "Event category",
+      "x-sf-api-name": "eventCategory",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "event"
     },
     "eventHitCount": {
       "type": "integer",
-      "examples": [
-        1
+      "description": "Hits aggregated into this event",
+      "x-sf-api-name": "eventHitCount",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "event"
+    },
+    "userId": {
+      "type": [
+        "string",
+        "null"
       ],
-      "minimum_observed": 1,
-      "maximum_observed": 1
+      "description": "Platform user id; set only when the visitor is identified",
+      "x-sf-api-name": "userId",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "identity"
+    },
+    "customerId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Platform customer id (often a copy of userId)",
+      "x-sf-api-name": "customerId",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "identity"
+    },
+    "gaClientId": {
+      "pattern": "^\\d{6,12}\\.\\d{6,12}$",
+      "type": "string",
+      "description": "Browser cookie id; stable per browser across visits",
+      "x-sf-api-name": "gaClientId",
+      "x-sf-type": "ga_client_id",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "identity"
+    },
+    "rdUserId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Platform device / profile id",
+      "x-sf-api-name": "rdUserId",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "identity"
+    },
+    "visitId": {
+      "type": "string",
+      "description": "Visit (session) id",
+      "x-sf-api-name": "visitId",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "identity"
+    },
+    "session.startTime": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}(\\.\\d+)?[+-]\\d{2}:\\d{2}$",
+      "type": "string",
+      "description": "Session start",
+      "x-sf-api-name": "session.startTime",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "session"
+    },
+    "session.sessionNumber": {
+      "type": "integer",
+      "description": "Nth session of this browser (GA4 ga_session_number)",
+      "x-sf-api-name": "session.sessionNumber",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "session"
+    },
+    "session.source": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Traffic source (e.g. google / newsletter / instagram)",
+      "x-sf-api-name": "session.source",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "session"
+    },
+    "session.medium": {
+      "enum": [
+        "organic",
+        "cpc",
+        "social",
+        "email",
+        "referral",
+        "display",
+        "affiliate",
+        "none"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Traffic medium",
+      "x-sf-api-name": "session.medium",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "session"
+    },
+    "session.campaign": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Campaign name",
+      "x-sf-api-name": "session.campaign",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "session"
+    },
+    "session.content": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Campaign content / creative id",
+      "x-sf-api-name": "session.content",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "session"
+    },
+    "session.firstPage": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Landing page path",
+      "x-sf-api-name": "session.firstPage",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "session"
+    },
+    "session.firstTimeUser": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "First session of this browser",
+      "x-sf-api-name": "session.firstTimeUser",
+      "x-sf-type": "boolean",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "session"
+    },
+    "page.pageUrl": {
+      "format": "uri",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Full URL",
+      "x-sf-api-name": "page.pageUrl",
+      "x-sf-type": "url",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "page"
+    },
+    "page.pageTitle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Page title",
+      "x-sf-api-name": "page.pageTitle",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "page"
+    },
+    "page.pageReferrer": {
+      "format": "uri",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Referrer URL",
+      "x-sf-api-name": "page.pageReferrer",
+      "x-sf-type": "url",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "page"
+    },
+    "page.pagePath": {
+      "type": "string",
+      "description": "URL path",
+      "x-sf-api-name": "page.pagePath",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "page"
+    },
+    "page.pageHostname": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Hostname",
+      "x-sf-api-name": "page.pageHostname",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "page"
+    },
+    "page.pageLanguage": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Page language (e.g. en-US)",
+      "x-sf-api-name": "page.pageLanguage",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "page"
+    },
+    "page.pageLoadTime": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Load time in seconds",
+      "x-sf-api-name": "page.pageLoadTime",
+      "x-sf-type": "double",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "page"
+    },
+    "page.pageContentType": {
+      "enum": [
+        "content",
+        "product",
+        "listing",
+        "search",
+        "account",
+        "checkout"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Page type",
+      "x-sf-api-name": "page.pageContentType",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "page"
+    },
+    "page.pageName": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Page name",
+      "x-sf-api-name": "page.pageName",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "page"
+    },
+    "page.environment": {
+      "enum": [
+        "production",
+        "staging"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Site environment",
+      "x-sf-api-name": "page.environment",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "page"
+    },
+    "device.browser": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Browser",
+      "x-sf-api-name": "device.browser",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "device"
+    },
+    "device.browserversion": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Browser version",
+      "x-sf-api-name": "device.browserversion",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "device"
+    },
+    "device.deviceType": {
+      "enum": [
+        "mobile",
+        "desktop",
+        "tablet"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Device type",
+      "x-sf-api-name": "device.deviceType",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "device"
+    },
+    "device.os": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Operating system",
+      "x-sf-api-name": "device.os",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "device"
+    },
+    "device.osVersion": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "OS version",
+      "x-sf-api-name": "device.osVersion",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "device"
+    },
+    "device.screenHeight": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Screen height (px)",
+      "x-sf-api-name": "device.screenHeight",
+      "x-sf-type": "double",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "device"
+    },
+    "device.screenWidth": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Screen width (px)",
+      "x-sf-api-name": "device.screenWidth",
+      "x-sf-type": "double",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "device"
+    },
+    "geo.country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Country name",
+      "x-sf-api-name": "geo.country",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "geo"
+    },
+    "geo.region": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Region / state code",
+      "x-sf-api-name": "geo.region",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "geo"
+    },
+    "geo.city": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "City",
+      "x-sf-api-name": "geo.city",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "geo"
+    },
+    "consents.status": {
+      "enum": [
+        "granted",
+        "partial",
+        "denied"
+      ],
+      "type": "string",
+      "description": "Overall consent state",
+      "x-sf-api-name": "consents.status",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "consent"
+    },
+    "consents.vendors[].name": {
+      "type": "string",
+      "description": "Vendor name",
+      "x-sf-api-name": "consents.vendors[].name",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "consent"
+    },
+    "consents.vendors[].isConsented": {
+      "type": "boolean",
+      "description": "Vendor consented",
+      "x-sf-api-name": "consents.vendors[].isConsented",
+      "x-sf-type": "boolean",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "consent"
+    },
+    "consents.vendors[].id": {
+      "type": "string",
+      "description": "Vendor id",
+      "x-sf-api-name": "consents.vendors[].id",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "consent"
+    },
+    "consents.purposes[].name": {
+      "enum": [
+        "analytics",
+        "personalization",
+        "advertising",
+        "functional"
+      ],
+      "type": "string",
+      "description": "Purpose",
+      "x-sf-api-name": "consents.purposes[].name",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "consent"
+    },
+    "consents.purposes[].isConsented": {
+      "type": "boolean",
+      "description": "Purpose consented",
+      "x-sf-api-name": "consents.purposes[].isConsented",
+      "x-sf-type": "boolean",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "consent"
+    },
+    "consents.purposes[].id": {
+      "type": "string",
+      "description": "Purpose id",
+      "x-sf-api-name": "consents.purposes[].id",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "consent"
+    },
+    "userProperties{userid}": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Salesforce User Id of the logged-in consumer (login link to the customer)",
+      "x-sf-api-name": "userProperties{userid}",
+      "x-sf-type": "reference",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "identity",
+      "x-references": "User"
+    },
+    "eventProperties{page_type}": {
+      "enum": [
+        "home",
+        "product_listing",
+        "product_detail",
+        "article",
+        "recipe",
+        "nutrition",
+        "search_results",
+        "cart",
+        "checkout",
+        "account"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Template of the page the event fired on",
+      "x-sf-api-name": "eventProperties{page_type}",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{page_section}": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Section within the page (e.g. featured_products)",
+      "x-sf-api-name": "eventProperties{page_section}",
+      "x-sf-type": "string",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{search_term}": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Site search text as typed",
+      "x-sf-api-name": "eventProperties{search_term}",
+      "x-sf-type": "string",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{results_count}": {
+      "pattern": "^-?\\d+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Number of search results",
+      "x-sf-api-name": "eventProperties{results_count}",
+      "x-sf-type": "int",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{engagement_time_msec}": {
+      "pattern": "^-?\\d+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Foreground time on the page before this event (GA4 engagement_time_msec)",
+      "x-sf-api-name": "eventProperties{engagement_time_msec}",
+      "x-sf-type": "int",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{percent_scrolled}": {
+      "pattern": "^-?\\d+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Scroll depth reached (scroll events; 25/50/75/90)",
+      "x-sf-api-name": "eventProperties{percent_scrolled}",
+      "x-sf-type": "int",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{content_id}": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Id of the article / recipe / content item (select_content)",
+      "x-sf-api-name": "eventProperties{content_id}",
+      "x-sf-type": "string",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{product_id}": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product (sub-brand) id",
+      "x-sf-api-name": "eventProperties{product_id}",
+      "x-sf-type": "string",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{product_name}": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product name",
+      "x-sf-api-name": "eventProperties{product_name}",
+      "x-sf-type": "string",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{category}": {
+      "enum": [
+        "Cookies",
+        "Chocolate",
+        "Beauty"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product category",
+      "x-sf-api-name": "eventProperties{category}",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{product_family}": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Brand / product family",
+      "x-sf-api-name": "eventProperties{product_family}",
+      "x-sf-type": "string",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{order_product_key}": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product key as used by order management (brand-sub_brand)",
+      "x-sf-api-name": "eventProperties{order_product_key}",
+      "x-sf-type": "string",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{price}": {
+      "pattern": "^-?\\d+(\\.\\d+)?$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Unit price",
+      "x-sf-api-name": "eventProperties{price}",
+      "x-sf-type": "double",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{currency}": {
+      "enum": [
+        "USD",
+        "CAD"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Currency",
+      "x-sf-api-name": "eventProperties{currency}",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{quantity}": {
+      "pattern": "^-?\\d+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Quantity",
+      "x-sf-api-name": "eventProperties{quantity}",
+      "x-sf-type": "int",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{transaction_id}": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Web order id (purchase)",
+      "x-sf-api-name": "eventProperties{transaction_id}",
+      "x-sf-type": "string",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{value}": {
+      "pattern": "^-?\\d+(\\.\\d+)?$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Order value (purchase)",
+      "x-sf-api-name": "eventProperties{value}",
+      "x-sf-type": "double",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{social_post_id}": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sprinklr post id the visit came from (social sessions)",
+      "x-sf-api-name": "eventProperties{social_post_id}",
+      "x-sf-type": "string",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{social_message_id}": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sprinklr message id",
+      "x-sf-api-name": "eventProperties{social_message_id}",
+      "x-sf-type": "string",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "eventProperties{social_platform}": {
+      "enum": [
+        "Instagram",
+        "Facebook",
+        "X",
+        "YouTube",
+        "TikTok"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Social platform",
+      "x-sf-api-name": "eventProperties{social_platform}",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "pageProperties{brand}": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Brand the page belongs to",
+      "x-sf-api-name": "pageProperties{brand}",
+      "x-sf-type": "string",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "pageProperties{market}": {
+      "enum": [
+        "US",
+        "CA"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Site market",
+      "x-sf-api-name": "pageProperties{market}",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "pageProperties{category}": {
+      "enum": [
+        "Cookies",
+        "Chocolate",
+        "Beauty",
+        "Brand"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Page category (Brand = corporate / cross-category content)",
+      "x-sf-api-name": "pageProperties{category}",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "pageProperties{sub_brand}": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sub-brand the page belongs to",
+      "x-sf-api-name": "pageProperties{sub_brand}",
+      "x-sf-type": "string",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "pageProperties{content_group}": {
+      "enum": [
+        "shop",
+        "product",
+        "inspiration",
+        "nutrition",
+        "recipes",
+        "occasions",
+        "sustainability",
+        "account"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Site section (GA4 content_group)",
+      "x-sf-api-name": "pageProperties{content_group}",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "pageProperties{content_topic}": {
+      "enum": [
+        "indulgence_treats",
+        "mindful_balance",
+        "nutrition_facts",
+        "portion_guidance",
+        "recipes",
+        "gifting_ideas",
+        "ingredient_sourcing",
+        "sustainability",
+        "skincare_routine",
+        "sun_care",
+        "product_range"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Editorial topic of the page (client taxonomy; mapped to the canonical content topic list)",
+      "x-sf-api-name": "pageProperties{content_topic}",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "pageProperties{occasion}": {
+      "enum": [
+        "coffee_break",
+        "after_dinner",
+        "tv_evening",
+        "sharing",
+        "gifting",
+        "lunchbox"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consumption occasion the page is about",
+      "x-sf-api-name": "pageProperties{occasion}",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    }
+  },
+  "type": "object",
+  "properties": {
+    "event_ts": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "type": "string",
+      "description": "When the event happened (UTC)",
+      "x-sf-api-name": "event_ts",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "event"
     },
     "ingestion_ts": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
       "type": "string",
-      "format": "date-time",
-      "examples": [
-        "2026-04-10T05:57:40Z",
-        "2026-04-10T06:00:40Z",
-        "2026-02-22T00:25:26Z"
-      ]
+      "description": "When the platform received the event",
+      "x-sf-api-name": "ingestion_ts",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "event"
+    },
+    "eventId": {
+      "type": "string",
+      "description": "Event id (unique per event; at-least-once delivery may repeat it)",
+      "x-sf-api-name": "eventId",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "event"
+    },
+    "eventName": {
+      "enum": [
+        "page_view",
+        "view_item",
+        "view_item_list",
+        "search",
+        "select_content",
+        "scroll",
+        "add_to_cart",
+        "remove_from_cart",
+        "begin_checkout",
+        "purchase",
+        "login",
+        "sign_up",
+        "share",
+        "view_promotion",
+        "select_promotion"
+      ],
+      "type": "string",
+      "description": "Event name (GA4-style recommended names)",
+      "x-sf-api-name": "eventName",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "event"
+    },
+    "eventCategory": {
+      "enum": [
+        "navigation",
+        "discovery",
+        "engagement",
+        "commerce",
+        "account"
+      ],
+      "type": "string",
+      "description": "Event category",
+      "x-sf-api-name": "eventCategory",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "event"
+    },
+    "eventHitCount": {
+      "type": "integer",
+      "description": "Hits aggregated into this event",
+      "x-sf-api-name": "eventHitCount",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "event"
+    },
+    "userId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Platform user id; set only when the visitor is identified",
+      "x-sf-api-name": "userId",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "identity"
+    },
+    "customerId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Platform customer id (often a copy of userId)",
+      "x-sf-api-name": "customerId",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "identity"
+    },
+    "gaClientId": {
+      "pattern": "^\\d{6,12}\\.\\d{6,12}$",
+      "type": "string",
+      "description": "Browser cookie id; stable per browser across visits",
+      "x-sf-api-name": "gaClientId",
+      "x-sf-type": "ga_client_id",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "identity"
+    },
+    "rdUserId": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Platform device / profile id",
+      "x-sf-api-name": "rdUserId",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "identity"
+    },
+    "visitId": {
+      "type": "string",
+      "description": "Visit (session) id",
+      "x-sf-api-name": "visitId",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "identity"
     },
     "session": {
       "type": "object",
+      "description": "Session the event belongs to",
+      "x-container": "object",
       "properties": {
         "startTime": {
+          "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}(\\.\\d+)?[+-]\\d{2}:\\d{2}$",
           "type": "string",
-          "format": "date-time",
-          "examples": [
-            "2026-04-10 05:57:10+00:00",
-            "2026-02-22 00:24:56+00:00",
-            "2026-02-19 16:03:48+00:00"
-          ]
+          "description": "Session start",
+          "x-sf-api-name": "session.startTime",
+          "x-sf-type": "datetime",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "session"
+        },
+        "sessionNumber": {
+          "type": "integer",
+          "description": "Nth session of this browser (GA4 ga_session_number)",
+          "x-sf-api-name": "session.sessionNumber",
+          "x-sf-type": "int",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "session"
         },
         "source": {
-          "type": "string",
-          "examples": [
-            "twitter",
-            "newsletter",
-            "tiktok"
+          "type": [
+            "string",
+            "null"
           ],
-          "enum_observed": [
-            "blogs",
-            "direct",
-            "facebook",
-            "google",
-            "instagram",
-            "newsletter",
-            "reddit",
-            "tiktok",
-            "twitter",
-            "youtube"
-          ]
+          "description": "Traffic source (e.g. google / newsletter / instagram)",
+          "x-sf-api-name": "session.source",
+          "x-sf-type": "string",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "session"
         },
         "medium": {
-          "type": "string",
-          "examples": [
+          "enum": [
+            "organic",
+            "cpc",
             "social",
             "email",
+            "referral",
+            "display",
+            "affiliate",
             "none"
           ],
-          "enum_observed": [
-            "email",
-            "none",
-            "organic",
-            "social"
-          ]
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Traffic medium",
+          "x-sf-api-name": "session.medium",
+          "x-sf-type": "picklist",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "session"
         },
         "campaign": {
-          "type": "string",
-          "examples": [
-            "Chocolate_SB_Indulge",
-            "Sunscreen_SB_Protection",
-            "Serum_SB_Hydra01"
+          "type": [
+            "string",
+            "null"
           ],
-          "enum_observed": [
-            "Chocolate_SB_Classic",
-            "Chocolate_SB_Indulge",
-            "Coffee_SB_Essentials",
-            "Coffee_SB_Indulge",
-            "Cookies_SB_Indulge",
-            "Cookies_SB_Wellness",
-            "Serum_SB_AgeCare",
-            "Serum_SB_Hydra01",
-            "Sunscreen_SB_Daily",
-            "Sunscreen_SB_Protection"
-          ]
+          "description": "Campaign name",
+          "x-sf-api-name": "session.campaign",
+          "x-sf-type": "string",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "session"
         },
         "content": {
-          "type": "string",
-          "examples": [
-            "TWITTER_SYN_CPG_000341",
-            "product_discovery",
-            "TIKTOK_SYN_CPG_000552"
-          ]
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Campaign content / creative id",
+          "x-sf-api-name": "session.content",
+          "x-sf-type": "string",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "session"
         },
         "firstPage": {
-          "type": "string",
-          "examples": [
-            "/shop"
+          "type": [
+            "string",
+            "null"
           ],
-          "enum_observed": [
-            "/shop"
-          ]
+          "description": "Landing page path",
+          "x-sf-api-name": "session.firstPage",
+          "x-sf-type": "string",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "session"
         },
         "firstTimeUser": {
-          "type": "boolean"
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "First session of this browser",
+          "x-sf-api-name": "session.firstTimeUser",
+          "x-sf-type": "boolean",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "session"
         }
       },
       "required": [
         "startTime",
-        "source",
-        "medium",
-        "campaign",
-        "content",
-        "firstPage",
-        "firstTimeUser"
-      ]
+        "sessionNumber"
+      ],
+      "additionalProperties": false
     },
     "page": {
       "type": "object",
+      "description": "Page the event happened on",
+      "x-container": "object",
       "properties": {
         "pageUrl": {
-          "type": "string",
-          "examples": [
-            "https://www.synthetic-cpg.example/shop",
-            "https://www.synthetic-cpg.example/products/chocolate_sb_indulge",
-            "https://www.synthetic-cpg.example/products/serum_sb_hydra01"
+          "format": "uri",
+          "type": [
+            "string",
+            "null"
           ],
-          "enum_observed": [
-            "https://www.synthetic-cpg.example/products/chocolate_sb_indulge",
-            "https://www.synthetic-cpg.example/products/coffee_sb_essentials",
-            "https://www.synthetic-cpg.example/products/coffee_sb_indulge",
-            "https://www.synthetic-cpg.example/products/cookies_sb_indulge",
-            "https://www.synthetic-cpg.example/products/serum_sb_agecare",
-            "https://www.synthetic-cpg.example/products/serum_sb_hydra01",
-            "https://www.synthetic-cpg.example/products/sunscreen_sb_daily",
-            "https://www.synthetic-cpg.example/shop"
-          ]
+          "description": "Full URL",
+          "x-sf-api-name": "page.pageUrl",
+          "x-sf-type": "url",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "page"
         },
         "pageTitle": {
-          "type": "string",
-          "examples": [
-            "Chocolate SB Indulge | Synthetic CPG",
-            "Sunscreen SB Protection | Synthetic CPG",
-            "Serum SB Hydra01 | Synthetic CPG"
+          "type": [
+            "string",
+            "null"
           ],
-          "enum_observed": [
-            "Chocolate SB Classic | Synthetic CPG",
-            "Chocolate SB Indulge | Synthetic CPG",
-            "Coffee SB Essentials | Synthetic CPG",
-            "Coffee SB Indulge | Synthetic CPG",
-            "Cookies SB Indulge | Synthetic CPG",
-            "Cookies SB Wellness | Synthetic CPG",
-            "Serum SB AgeCare | Synthetic CPG",
-            "Serum SB Hydra01 | Synthetic CPG",
-            "Sunscreen SB Daily | Synthetic CPG",
-            "Sunscreen SB Protection | Synthetic CPG"
-          ]
+          "description": "Page title",
+          "x-sf-api-name": "page.pageTitle",
+          "x-sf-type": "string",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "page"
         },
         "pageReferrer": {
-          "type": "string",
-          "examples": [
-            "https://social.example/",
-            ""
+          "format": "uri",
+          "type": [
+            "string",
+            "null"
           ],
-          "enum_observed": [
-            "",
-            "https://social.example/"
-          ]
+          "description": "Referrer URL",
+          "x-sf-api-name": "page.pageReferrer",
+          "x-sf-type": "url",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "page"
         },
         "pagePath": {
           "type": "string",
-          "examples": [
-            "/shop",
-            "/products/chocolate_sb_indulge",
-            "/products/serum_sb_hydra01"
-          ],
-          "enum_observed": [
-            "/products/chocolate_sb_indulge",
-            "/products/coffee_sb_essentials",
-            "/products/coffee_sb_indulge",
-            "/products/cookies_sb_indulge",
-            "/products/serum_sb_agecare",
-            "/products/serum_sb_hydra01",
-            "/products/sunscreen_sb_daily",
-            "/shop"
-          ]
+          "description": "URL path",
+          "x-sf-api-name": "page.pagePath",
+          "x-sf-type": "string",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "page"
         },
         "pageHostname": {
-          "type": "string",
-          "examples": [
-            "www.synthetic-cpg.example"
+          "type": [
+            "string",
+            "null"
           ],
-          "enum_observed": [
-            "www.synthetic-cpg.example"
-          ]
+          "description": "Hostname",
+          "x-sf-api-name": "page.pageHostname",
+          "x-sf-type": "string",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "page"
         },
         "pageLanguage": {
-          "type": "string",
-          "examples": [
-            "en-US"
+          "type": [
+            "string",
+            "null"
           ],
-          "enum_observed": [
-            "en-US"
-          ]
+          "description": "Page language (e.g. en-US)",
+          "x-sf-api-name": "page.pageLanguage",
+          "x-sf-type": "string",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "page"
         },
         "pageLoadTime": {
-          "type": "number",
-          "examples": [
-            2.22,
-            0.79,
-            2.71
+          "type": [
+            "number",
+            "null"
           ],
-          "minimum_observed": 0.46,
-          "maximum_observed": 2.99
+          "description": "Load time in seconds",
+          "x-sf-api-name": "page.pageLoadTime",
+          "x-sf-type": "double",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "page"
         },
         "pageContentType": {
-          "type": "string",
-          "examples": [
+          "enum": [
             "content",
-            "product"
+            "product",
+            "listing",
+            "search",
+            "account",
+            "checkout"
           ],
-          "enum_observed": [
-            "content",
-            "product"
-          ]
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page type",
+          "x-sf-api-name": "page.pageContentType",
+          "x-sf-type": "picklist",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "page"
         },
         "pageName": {
-          "type": "string",
-          "examples": [
-            "Chocolate SB Indulge",
-            "Sunscreen SB Protection",
-            "Serum SB Hydra01"
+          "type": [
+            "string",
+            "null"
           ],
-          "enum_observed": [
-            "Chocolate SB Classic",
-            "Chocolate SB Indulge",
-            "Coffee SB Essentials",
-            "Coffee SB Indulge",
-            "Cookies SB Indulge",
-            "Cookies SB Wellness",
-            "Serum SB AgeCare",
-            "Serum SB Hydra01",
-            "Sunscreen SB Daily",
-            "Sunscreen SB Protection"
-          ]
+          "description": "Page name",
+          "x-sf-api-name": "page.pageName",
+          "x-sf-type": "string",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "page"
         },
         "environment": {
-          "type": "string",
-          "examples": [
-            "production"
+          "enum": [
+            "production",
+            "staging"
           ],
-          "enum_observed": [
-            "production"
-          ]
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Site environment",
+          "x-sf-api-name": "page.environment",
+          "x-sf-type": "picklist",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "page"
         }
       },
       "required": [
-        "pageUrl",
-        "pageTitle",
-        "pageReferrer",
-        "pagePath",
-        "pageHostname",
-        "pageLanguage",
-        "pageLoadTime",
-        "pageContentType",
-        "pageName",
-        "environment"
-      ]
+        "pagePath"
+      ],
+      "additionalProperties": false
     },
     "device": {
       "type": "object",
+      "description": "Device and browser",
+      "x-container": "object",
       "properties": {
         "browser": {
-          "type": "string",
-          "examples": [
-            "Chrome"
+          "type": [
+            "string",
+            "null"
           ],
-          "enum_observed": [
-            "Chrome"
-          ]
+          "description": "Browser",
+          "x-sf-api-name": "device.browser",
+          "x-sf-type": "string",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "device"
         },
         "browserversion": {
-          "type": "string",
-          "examples": [
-            "130.0"
+          "type": [
+            "string",
+            "null"
           ],
-          "enum_observed": [
-            "130.0"
-          ]
+          "description": "Browser version",
+          "x-sf-api-name": "device.browserversion",
+          "x-sf-type": "string",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "device"
         },
         "deviceType": {
-          "type": "string",
-          "examples": [
+          "enum": [
             "mobile",
             "desktop",
             "tablet"
           ],
-          "enum_observed": [
-            "desktop",
-            "mobile",
-            "tablet"
-          ]
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Device type",
+          "x-sf-api-name": "device.deviceType",
+          "x-sf-type": "picklist",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "device"
         },
         "os": {
-          "type": "string",
-          "examples": [
-            "Android",
-            "Windows"
+          "type": [
+            "string",
+            "null"
           ],
-          "enum_observed": [
-            "Android",
-            "Windows"
-          ]
+          "description": "Operating system",
+          "x-sf-api-name": "device.os",
+          "x-sf-type": "string",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "device"
         },
         "osVersion": {
-          "type": "string",
-          "examples": [
-            "15",
-            "11"
+          "type": [
+            "string",
+            "null"
           ],
-          "enum_observed": [
-            "11",
-            "15"
-          ]
+          "description": "OS version",
+          "x-sf-api-name": "device.osVersion",
+          "x-sf-type": "string",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "device"
         },
         "screenHeight": {
-          "type": "number",
-          "examples": [
-            915.0,
-            1080.0,
-            1180.0
+          "type": [
+            "number",
+            "null"
           ],
-          "minimum_observed": 915.0,
-          "maximum_observed": 1180.0
+          "description": "Screen height (px)",
+          "x-sf-api-name": "device.screenHeight",
+          "x-sf-type": "double",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "device"
         },
         "screenWidth": {
-          "type": "number",
-          "examples": [
-            412.0,
-            1920.0,
-            820.0
+          "type": [
+            "number",
+            "null"
           ],
-          "minimum_observed": 412.0,
-          "maximum_observed": 1920.0
+          "description": "Screen width (px)",
+          "x-sf-api-name": "device.screenWidth",
+          "x-sf-type": "double",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "device"
         }
       },
-      "required": [
-        "browser",
-        "browserversion",
-        "deviceType",
-        "os",
-        "osVersion",
-        "screenHeight",
-        "screenWidth"
-      ]
+      "required": [],
+      "additionalProperties": false
     },
     "geo": {
       "type": "object",
+      "description": "IP-derived location",
+      "x-container": "object",
       "properties": {
         "country": {
-          "type": "string",
-          "examples": [
-            "United States"
+          "type": [
+            "string",
+            "null"
           ],
-          "enum_observed": [
-            "United States"
-          ]
+          "description": "Country name",
+          "x-sf-api-name": "geo.country",
+          "x-sf-type": "string",
+          "x-origin": "standard",
+          "x-pii": "quasi",
+          "x-group": "geo"
         },
         "region": {
-          "type": "string",
-          "examples": [
-            "CA",
-            "CO",
-            "TX"
+          "type": [
+            "string",
+            "null"
           ],
-          "enum_observed": [
-            "CA",
-            "CO",
-            "FL",
-            "GA",
-            "IL",
-            "NY",
-            "TX",
-            "WA"
-          ]
+          "description": "Region / state code",
+          "x-sf-api-name": "geo.region",
+          "x-sf-type": "string",
+          "x-origin": "standard",
+          "x-pii": "quasi",
+          "x-group": "geo"
         },
         "city": {
-          "type": "string",
-          "examples": [
-            "San Francisco",
-            "Denver",
-            "Dallas"
+          "type": [
+            "string",
+            "null"
           ],
-          "enum_observed": [
-            "Atlanta",
-            "Austin",
-            "Chicago",
-            "Dallas",
-            "Denver",
-            "Miami",
-            "New York",
-            "San Francisco",
-            "Seattle"
-          ]
+          "description": "City",
+          "x-sf-api-name": "geo.city",
+          "x-sf-type": "string",
+          "x-origin": "standard",
+          "x-pii": "quasi",
+          "x-group": "geo"
         }
       },
-      "required": [
-        "country",
-        "region",
-        "city"
-      ]
-    },
-    "userProperties": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "key": {
-            "type": "string",
-            "examples": [
-              "userid",
-              "engagement_level",
-              "age_group"
-            ],
-            "enum_observed": [
-              "age_group",
-              "customer_type",
-              "engagement_level",
-              "marketing_opt_in",
-              "preferred_device_type",
-              "preferred_language",
-              "userid"
-            ]
-          },
-          "value": {
-            "type": "string",
-            "examples": [
-              "00580000001A026",
-              "low",
-              "45-54"
-            ]
-          }
-        },
-        "required": [
-          "key",
-          "value"
-        ]
-      }
-    },
-    "eventProperties": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "key": {
-            "type": "string",
-            "examples": [
-              "page_type",
-              "page_section",
-              "social_post_id"
-            ]
-          },
-          "value": {
-            "type": "string",
-            "examples": [
-              "product_listing",
-              "featured_products",
-              "TWITTER_SYN_CPG_000341"
-            ]
-          }
-        },
-        "required": [
-          "key",
-          "value"
-        ]
-      }
+      "required": [],
+      "additionalProperties": false
     },
     "consents": {
       "type": "object",
+      "description": "Consent state captured by the site's consent manager",
+      "x-container": "object",
       "properties": {
         "status": {
-          "type": "string",
-          "examples": [
-            "granted"
+          "enum": [
+            "granted",
+            "partial",
+            "denied"
           ],
-          "enum_observed": [
-            "granted"
-          ]
+          "type": "string",
+          "description": "Overall consent state",
+          "x-sf-api-name": "consents.status",
+          "x-sf-type": "picklist",
+          "x-origin": "standard",
+          "x-pii": "none",
+          "x-group": "consent"
         },
         "vendors": {
           "type": "array",
+          "description": "Per-vendor consent",
+          "x-container": "object_array",
           "items": {
             "type": "object",
             "properties": {
               "name": {
                 "type": "string",
-                "examples": [
-                  "Analytics Platform"
-                ],
-                "enum_observed": [
-                  "Analytics Platform"
-                ]
+                "description": "Vendor name",
+                "x-sf-api-name": "consents.vendors[].name",
+                "x-sf-type": "string",
+                "x-origin": "standard",
+                "x-pii": "none",
+                "x-group": "consent"
               },
               "isConsented": {
-                "type": "boolean"
+                "type": "boolean",
+                "description": "Vendor consented",
+                "x-sf-api-name": "consents.vendors[].isConsented",
+                "x-sf-type": "boolean",
+                "x-origin": "standard",
+                "x-pii": "none",
+                "x-group": "consent"
               },
               "id": {
                 "type": "string",
-                "examples": [
-                  "vendor-analytics"
-                ],
-                "enum_observed": [
-                  "vendor-analytics"
-                ]
+                "description": "Vendor id",
+                "x-sf-api-name": "consents.vendors[].id",
+                "x-sf-type": "string",
+                "x-origin": "standard",
+                "x-pii": "none",
+                "x-group": "consent"
               }
             },
             "required": [
               "name",
               "isConsented",
               "id"
-            ]
+            ],
+            "additionalProperties": false
           }
         },
         "purposes": {
           "type": "array",
+          "description": "Per-purpose consent",
+          "x-container": "object_array",
           "items": {
             "type": "object",
             "properties": {
               "name": {
-                "type": "string",
-                "examples": [
-                  "analytics"
+                "enum": [
+                  "analytics",
+                  "personalization",
+                  "advertising",
+                  "functional"
                 ],
-                "enum_observed": [
-                  "analytics"
-                ]
+                "type": "string",
+                "description": "Purpose",
+                "x-sf-api-name": "consents.purposes[].name",
+                "x-sf-type": "picklist",
+                "x-origin": "standard",
+                "x-pii": "none",
+                "x-group": "consent"
               },
               "isConsented": {
-                "type": "boolean"
+                "type": "boolean",
+                "description": "Purpose consented",
+                "x-sf-api-name": "consents.purposes[].isConsented",
+                "x-sf-type": "boolean",
+                "x-origin": "standard",
+                "x-pii": "none",
+                "x-group": "consent"
               },
               "id": {
                 "type": "string",
-                "examples": [
-                  "purpose-analytics"
-                ],
-                "enum_observed": [
-                  "purpose-analytics"
-                ]
+                "description": "Purpose id",
+                "x-sf-api-name": "consents.purposes[].id",
+                "x-sf-type": "string",
+                "x-origin": "standard",
+                "x-pii": "none",
+                "x-group": "consent"
               }
             },
             "required": [
               "name",
               "isConsented",
               "id"
-            ]
+            ],
+            "additionalProperties": false
           }
         }
       },
       "required": [
-        "status",
-        "vendors",
-        "purposes"
-      ]
+        "status"
+      ],
+      "additionalProperties": false
     },
-    "pageProperties": {
+    "userProperties": {
       "type": "array",
+      "description": "User-scoped custom dimensions [{key; value}] - keys registered per client",
+      "x-container": "kv_array",
       "items": {
         "type": "object",
-        "properties": {
-          "key": {
-            "type": "string",
-            "examples": [
-              "brand",
-              "market",
-              "category"
-            ],
-            "enum_observed": [
-              "brand",
-              "category",
-              "market",
-              "sub_brand"
-            ]
-          },
-          "value": {
-            "type": "string",
-            "examples": [
-              "Brand_Chocolate",
-              "US",
-              "Chocolate"
-            ]
-          }
-        },
         "required": [
           "key",
           "value"
-        ]
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "userid"
+            ]
+          },
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "x-kv-keys": {
+        "userid": {
+          "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Salesforce User Id of the logged-in consumer (login link to the customer)",
+          "x-sf-api-name": "userProperties{userid}",
+          "x-sf-type": "reference",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "identity",
+          "x-references": "User"
+        }
+      }
+    },
+    "eventProperties": {
+      "type": "array",
+      "description": "Event-scoped custom dimensions [{key; value}] - keys registered per client",
+      "x-container": "kv_array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "value"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "page_type",
+              "page_section",
+              "search_term",
+              "results_count",
+              "engagement_time_msec",
+              "percent_scrolled",
+              "content_id",
+              "product_id",
+              "product_name",
+              "category",
+              "product_family",
+              "order_product_key",
+              "price",
+              "currency",
+              "quantity",
+              "transaction_id",
+              "value",
+              "social_post_id",
+              "social_message_id",
+              "social_platform"
+            ]
+          },
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "x-kv-keys": {
+        "page_type": {
+          "enum": [
+            "home",
+            "product_listing",
+            "product_detail",
+            "article",
+            "recipe",
+            "nutrition",
+            "search_results",
+            "cart",
+            "checkout",
+            "account"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Template of the page the event fired on",
+          "x-sf-api-name": "eventProperties{page_type}",
+          "x-sf-type": "picklist",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "page_section": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Section within the page (e.g. featured_products)",
+          "x-sf-api-name": "eventProperties{page_section}",
+          "x-sf-type": "string",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "search_term": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Site search text as typed",
+          "x-sf-api-name": "eventProperties{search_term}",
+          "x-sf-type": "string",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "results_count": {
+          "pattern": "^-?\\d+$",
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Number of search results",
+          "x-sf-api-name": "eventProperties{results_count}",
+          "x-sf-type": "int",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "engagement_time_msec": {
+          "pattern": "^-?\\d+$",
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Foreground time on the page before this event (GA4 engagement_time_msec)",
+          "x-sf-api-name": "eventProperties{engagement_time_msec}",
+          "x-sf-type": "int",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "percent_scrolled": {
+          "pattern": "^-?\\d+$",
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Scroll depth reached (scroll events; 25/50/75/90)",
+          "x-sf-api-name": "eventProperties{percent_scrolled}",
+          "x-sf-type": "int",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "content_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Id of the article / recipe / content item (select_content)",
+          "x-sf-api-name": "eventProperties{content_id}",
+          "x-sf-type": "string",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "product_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Product (sub-brand) id",
+          "x-sf-api-name": "eventProperties{product_id}",
+          "x-sf-type": "string",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "product_name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Product name",
+          "x-sf-api-name": "eventProperties{product_name}",
+          "x-sf-type": "string",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "category": {
+          "enum": [
+            "Cookies",
+            "Chocolate",
+            "Beauty"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Product category",
+          "x-sf-api-name": "eventProperties{category}",
+          "x-sf-type": "picklist",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "product_family": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Brand / product family",
+          "x-sf-api-name": "eventProperties{product_family}",
+          "x-sf-type": "string",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "order_product_key": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Product key as used by order management (brand-sub_brand)",
+          "x-sf-api-name": "eventProperties{order_product_key}",
+          "x-sf-type": "string",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "price": {
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Unit price",
+          "x-sf-api-name": "eventProperties{price}",
+          "x-sf-type": "double",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "currency": {
+          "enum": [
+            "USD",
+            "CAD"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Currency",
+          "x-sf-api-name": "eventProperties{currency}",
+          "x-sf-type": "picklist",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "quantity": {
+          "pattern": "^-?\\d+$",
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Quantity",
+          "x-sf-api-name": "eventProperties{quantity}",
+          "x-sf-type": "int",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "transaction_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Web order id (purchase)",
+          "x-sf-api-name": "eventProperties{transaction_id}",
+          "x-sf-type": "string",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "value": {
+          "pattern": "^-?\\d+(\\.\\d+)?$",
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Order value (purchase)",
+          "x-sf-api-name": "eventProperties{value}",
+          "x-sf-type": "double",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "social_post_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Sprinklr post id the visit came from (social sessions)",
+          "x-sf-api-name": "eventProperties{social_post_id}",
+          "x-sf-type": "string",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "social_message_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Sprinklr message id",
+          "x-sf-api-name": "eventProperties{social_message_id}",
+          "x-sf-type": "string",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "social_platform": {
+          "enum": [
+            "Instagram",
+            "Facebook",
+            "X",
+            "YouTube",
+            "TikTok"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Social platform",
+          "x-sf-api-name": "eventProperties{social_platform}",
+          "x-sf-type": "picklist",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        }
+      }
+    },
+    "pageProperties": {
+      "type": "array",
+      "description": "Page-scoped custom dimensions [{key; value}] - keys registered per client",
+      "x-container": "kv_array",
+      "items": {
+        "type": "object",
+        "required": [
+          "key",
+          "value"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "brand",
+              "market",
+              "category",
+              "sub_brand",
+              "content_group",
+              "content_topic",
+              "occasion"
+            ]
+          },
+          "value": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "x-kv-keys": {
+        "brand": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Brand the page belongs to",
+          "x-sf-api-name": "pageProperties{brand}",
+          "x-sf-type": "string",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "market": {
+          "enum": [
+            "US",
+            "CA"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Site market",
+          "x-sf-api-name": "pageProperties{market}",
+          "x-sf-type": "picklist",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "category": {
+          "enum": [
+            "Cookies",
+            "Chocolate",
+            "Beauty",
+            "Brand"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Page category (Brand = corporate / cross-category content)",
+          "x-sf-api-name": "pageProperties{category}",
+          "x-sf-type": "picklist",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "sub_brand": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Sub-brand the page belongs to",
+          "x-sf-api-name": "pageProperties{sub_brand}",
+          "x-sf-type": "string",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "content_group": {
+          "enum": [
+            "shop",
+            "product",
+            "inspiration",
+            "nutrition",
+            "recipes",
+            "occasions",
+            "sustainability",
+            "account"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Site section (GA4 content_group)",
+          "x-sf-api-name": "pageProperties{content_group}",
+          "x-sf-type": "picklist",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "content_topic": {
+          "enum": [
+            "indulgence_treats",
+            "mindful_balance",
+            "nutrition_facts",
+            "portion_guidance",
+            "recipes",
+            "gifting_ideas",
+            "ingredient_sourcing",
+            "sustainability",
+            "skincare_routine",
+            "sun_care",
+            "product_range"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Editorial topic of the page (client taxonomy; mapped to the canonical content topic list)",
+          "x-sf-api-name": "pageProperties{content_topic}",
+          "x-sf-type": "picklist",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "occasion": {
+          "enum": [
+            "coffee_break",
+            "after_dinner",
+            "tv_evening",
+            "sharing",
+            "gifting",
+            "lunchbox"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Consumption occasion the page is about",
+          "x-sf-api-name": "pageProperties{occasion}",
+          "x-sf-type": "picklist",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        }
       }
     }
   },
   "required": [
     "event_ts",
-    "userId",
-    "customerId",
-    "gaClientId",
-    "visitId",
+    "ingestion_ts",
     "eventId",
-    "rdUserId",
     "eventName",
     "eventCategory",
     "eventHitCount",
-    "ingestion_ts",
+    "gaClientId",
+    "visitId",
     "session",
     "page",
-    "device",
-    "geo",
-    "userProperties",
-    "eventProperties",
-    "consents",
-    "pageProperties"
-  ]
+    "consents"
+  ],
+  "additionalProperties": false
 }

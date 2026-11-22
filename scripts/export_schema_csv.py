@@ -24,7 +24,9 @@ def rows_for(path):
     if kind not in ("source_contract", "seed_manifest", "canonical"):
         return []
     body = s.get("items", s)
-    props, req = body["properties"], set(body.get("required", []))
+    props = s.get("x-fields") or body["properties"]  # nested contracts keep a flat leaf-path map in x-fields
+    req = set(body.get("required", [])) if "x-fields" not in s else {
+        c for c, p in props.items() if "null" not in (p["type"] if isinstance(p["type"], list) else [p["type"]])}
     order = s.get("x-column-order") or list(props)
     pk = set(s.get("x-primary-key", []))
     out = []

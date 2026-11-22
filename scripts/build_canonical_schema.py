@@ -67,6 +67,7 @@ for name, ent in meta["entities"].items():
         "x-foreign-keys": fks,
         "x-data-cloud-equivalent": ent["data_cloud_equivalent"],
         "x-fed-by": ent.get("fed_by_cpg_demo", []),
+        **({"x-resolution-columns": ent["resolution_columns"]} if "resolution_columns" in ent else {}),
         "x-conventions": meta["conventions"],
         "x-column-order": [r["column"] for r in cols],
         "type": "object",

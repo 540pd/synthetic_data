@@ -1,0 +1,57 @@
+api_name,sf_type,required,pii,group,references,picklist_values,description
+event_ts,datetime,true,none,event,,,When the event happened (UTC)
+ingestion_ts,datetime,true,none,event,,,When the platform received the event
+eventId,string,true,none,event,,,Event id (unique per event; at-least-once delivery may repeat it)
+eventName,picklist,true,none,event,,page_view;view_item;view_item_list;search;select_content;scroll;add_to_cart;remove_from_cart;begin_checkout;purchase;login;sign_up;share;view_promotion;select_promotion,Event name (GA4-style recommended names)
+eventCategory,picklist,true,none,event,,navigation;discovery;engagement;commerce;account,Event category
+eventHitCount,int,true,none,event,,,Hits aggregated into this event
+userId,string,false,none,identity,,,Platform user id; set only when the visitor is identified
+customerId,string,false,none,identity,,,Platform customer id (often a copy of userId)
+gaClientId,ga_client_id,true,quasi,identity,,,Browser cookie id; stable per browser across visits
+rdUserId,string,false,quasi,identity,,,Platform device / profile id
+visitId,string,true,none,identity,,,Visit (session) id
+session,object,true,none,session,,,Session the event belongs to
+session.startTime,datetime,true,none,session,,,Session start
+session.sessionNumber,int,true,none,session,,,Nth session of this browser (GA4 ga_session_number)
+session.source,string,false,none,session,,,Traffic source (e.g. google / newsletter / instagram)
+session.medium,picklist,false,none,session,,organic;cpc;social;email;referral;display;affiliate;none,Traffic medium
+session.campaign,string,false,none,session,,,Campaign name
+session.content,string,false,none,session,,,Campaign content / creative id
+session.firstPage,string,false,none,session,,,Landing page path
+session.firstTimeUser,boolean,false,none,session,,,First session of this browser
+page,object,true,none,page,,,Page the event happened on
+page.pageUrl,url,false,none,page,,,Full URL
+page.pageTitle,string,false,none,page,,,Page title
+page.pageReferrer,url,false,none,page,,,Referrer URL
+page.pagePath,string,true,none,page,,,URL path
+page.pageHostname,string,false,none,page,,,Hostname
+page.pageLanguage,string,false,none,page,,,Page language (e.g. en-US)
+page.pageLoadTime,double,false,none,page,,,Load time in seconds
+page.pageContentType,picklist,false,none,page,,content;product;listing;search;account;checkout,Page type
+page.pageName,string,false,none,page,,,Page name
+page.environment,picklist,false,none,page,,production;staging,Site environment
+device,object,false,none,device,,,Device and browser
+device.browser,string,false,none,device,,,Browser
+device.browserversion,string,false,none,device,,,Browser version
+device.deviceType,picklist,false,none,device,,mobile;desktop;tablet,Device type
+device.os,string,false,none,device,,,Operating system
+device.osVersion,string,false,none,device,,,OS version
+device.screenHeight,double,false,none,device,,,Screen height (px)
+device.screenWidth,double,false,none,device,,,Screen width (px)
+geo,object,false,none,geo,,,IP-derived location
+geo.country,string,false,quasi,geo,,,Country name
+geo.region,string,false,quasi,geo,,,Region / state code
+geo.city,string,false,quasi,geo,,,City
+userProperties,kv_array,false,none,custom_dimension,,,User-scoped custom dimensions [{key; value}] - keys registered per client
+eventProperties,kv_array,false,none,custom_dimension,,,Event-scoped custom dimensions [{key; value}] - keys registered per client
+pageProperties,kv_array,false,none,custom_dimension,,,Page-scoped custom dimensions [{key; value}] - keys registered per client
+consents,object,true,none,consent,,,Consent state captured by the site's consent manager
+consents.status,picklist,true,none,consent,,granted;partial;denied,Overall consent state
+consents.vendors,object_array,false,none,consent,,,Per-vendor consent
+consents.vendors[].name,string,true,none,consent,,,Vendor name
+consents.vendors[].isConsented,boolean,true,none,consent,,,Vendor consented
+consents.vendors[].id,string,true,none,consent,,,Vendor id
+consents.purposes,object_array,false,none,consent,,,Per-purpose consent
+consents.purposes[].name,picklist,true,none,consent,,analytics;personalization;advertising;functional,Purpose
+consents.purposes[].isConsented,boolean,true,none,consent,,,Purpose consented
+consents.purposes[].id,string,true,none,consent,,,Purpose id

@@ -1,0 +1,9 @@
+product_key,brand,sub_brand,category,product_line,product_name,indulgence_tier,price_usd,page_path
+Brand_Cookies-Cookies_SB_Indulge,Brand_Cookies,Cookies_SB_Indulge,Cookies,Cookies,Cookies SB Indulge,indulgent,4.99,/products/cookies_sb_indulge
+Brand_Cookies-Cookies_SB_Wellness,Brand_Cookies,Cookies_SB_Wellness,Cookies,Cookies,Cookies SB Wellness,better_for_you,5.49,/products/cookies_sb_wellness
+Brand_Chocolate-Chocolate_SB_Indulge,Brand_Chocolate,Chocolate_SB_Indulge,Chocolate,Chocolate,Chocolate SB Indulge,indulgent,6.49,/products/chocolate_sb_indulge
+Brand_Chocolate-Chocolate_SB_Classic,Brand_Chocolate,Chocolate_SB_Classic,Chocolate,Chocolate,Chocolate SB Classic,classic,3.99,/products/chocolate_sb_classic
+Brand_Serum-Serum_SB_Hydra01,Brand_Serum,Serum_SB_Hydra01,Beauty,Serum,Serum SB Hydra01,not_applicable,24.00,/products/serum_sb_hydra01
+Brand_Serum-Serum_SB_AgeCare,Brand_Serum,Serum_SB_AgeCare,Beauty,Serum,Serum SB AgeCare,not_applicable,29.50,/products/serum_sb_agecare
+Brand_Sunscreen-Sunscreen_SB_Daily,Brand_Sunscreen,Sunscreen_SB_Daily,Beauty,Sunscreen,Sunscreen SB Daily,not_applicable,14.00,/products/sunscreen_sb_daily
+Brand_Sunscreen-Sunscreen_SB_Protection,Brand_Sunscreen,Sunscreen_SB_Protection,Beauty,Sunscreen,Sunscreen SB Protection,not_applicable,17.50,/products/sunscreen_sb_protection

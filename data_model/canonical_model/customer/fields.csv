@@ -30,7 +30,7 @@ identity_link,customer_id,string,false,false,,none,,^cus_[0-9a-f]{32}$,Resolved 
 identity_link,is_anchor,boolean,true,false,,none,,,True for the identifier that defines the customer (anchor_precedence: cpg_demo Contact.Id; else GA client id for anonymous visitors)
 identity_link,match_rule,string,true,false,,none,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record;unresolved;blocked_by_policy,,How the identifier was linked to the customer
 identity_link,match_confidence,number,false,false,,none,,,0 to 1; 1 for anchor and exact keys
-identity_link,linked_via,string,false,false,,none,,,Identifier used as the bridge when match_rule = via_linked_record (e.g. salesforce.contact_id:003...)
+identity_link,linked_via,string,false,false,,none,,,Set by the source mapping: identifier of the record the source links this one to (e.g. salesforce.contact_id:003...); resolution uses it for match_rule = via_linked_record
 identity_link,first_seen_at,datetime,false,false,,none,,,First time this identifier was observed
 contact_point,contact_point_id,string,true,true,,none,,,<source_system>:<source_object>:<source_record_id>:<channel>_<usage>
 contact_point,client_id,string,true,false,,none,,^[a-z0-9_]+$,Client / tenant

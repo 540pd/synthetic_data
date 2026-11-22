@@ -7,7 +7,7 @@
   "x-client-id": "cpg_demo",
   "x-source-system": "salesforce",
   "x-source-object": "Contact",
-  "x-contract-version": "1.1.0",
+  "x-contract-version": "1.2.0",
   "x-composed-from": [
     "data_model/source_contracts/salesforce/standard/contact.fields.csv",
     "data_model/source_contracts/salesforce/clients/cpg_demo/contact.custom_fields.csv",
@@ -34,7 +34,6 @@
     "Id",
     "AccountId",
     "OwnerId",
-    "ReportsToId",
     "IndividualId",
     "MasterRecordId",
     "Name",
@@ -44,8 +43,6 @@
     "LastName",
     "Suffix",
     "Gender",
-    "Title",
-    "Department",
     "Birthdate",
     "LeadSource",
     "Description",
@@ -54,12 +51,8 @@
     "MobilePhone",
     "HomePhone",
     "OtherPhone",
-    "Fax",
-    "AssistantName",
-    "AssistantPhone",
     "HasOptedOutOfEmail",
     "DoNotCall",
-    "HasOptedOutOfFax",
     "EmailBouncedReason",
     "EmailBouncedDate",
     "MailingStreet",
@@ -106,7 +99,12 @@
     "Preferred_Channel__c"
   ],
   "x-standard-fields-not-delivered": [
+    "AssistantName",
+    "AssistantPhone",
     "CleanStatus",
+    "Department",
+    "Fax",
+    "HasOptedOutOfFax",
     "IsEmailBounced",
     "Jigsaw",
     "JigsawContactId",
@@ -115,10 +113,24 @@
     "OtherCountryCode",
     "OtherStateCode",
     "PhotoUrl",
-    "Pronouns"
+    "Pronouns",
+    "ReportsToId",
+    "Title"
   ],
+  "x-dropped-from-extract": {
+    "fields": [
+      "AssistantName",
+      "AssistantPhone",
+      "Department",
+      "Fax",
+      "HasOptedOutOfFax",
+      "ReportsToId",
+      "Title"
+    ],
+    "reason": "B2B fields (and fax consent) are not used by a consumer org; excluded from this client's extract. They remain in the standard dictionary for other clients."
+  },
   "x-known-delivery-issues": [
-    "Column shift: most data rows have one field fewer than the header (an empty phone/fax/assistant field is dropped), so AssistantPhone..LastReferencedDate land one column left. harmonize.py realigns rows; sample keeps the defect as a test case.",
+    "Column shift: some data rows have one field fewer than the header (the empty OtherPhone field is dropped), so every later field lands one column left. Sample keeps the defect on 5 background rows as a test case; the harmonize engine needs a declarative repair for it.",
     "Source exports gender under the non-API name 'Gender'; aliased to GenderIdentity.",
     "MailingCountry is free text (USA / Canada); MailingCountryCode (ISO-2) is the governed field.",
     "Some Id / AccountId values are 16 characters (e.g. 00180000001AC130) and fail the Salesforce Id pattern."
@@ -171,20 +183,6 @@
       "x-pii": "none",
       "x-group": "key",
       "x-references": "User"
-    },
-    "ReportsToId": {
-      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Manager contact (B2B)",
-      "x-sf-api-name": "ReportsToId",
-      "x-sf-type": "reference",
-      "x-origin": "standard",
-      "x-pii": "none",
-      "x-group": "b2b",
-      "x-references": "Contact"
     },
     "IndividualId": {
       "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
@@ -307,30 +305,6 @@
       "x-pii": "quasi",
       "x-group": "demographic"
     },
-    "Title": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Job title (B2B)",
-      "x-sf-api-name": "Title",
-      "x-sf-type": "string",
-      "x-origin": "standard",
-      "x-pii": "none",
-      "x-group": "b2b"
-    },
-    "Department": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Department (B2B)",
-      "x-sf-api-name": "Department",
-      "x-sf-type": "string",
-      "x-origin": "standard",
-      "x-pii": "none",
-      "x-group": "b2b"
-    },
     "Birthdate": {
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
       "type": [
@@ -443,44 +417,6 @@
       "x-pii": "direct",
       "x-group": "contact_point"
     },
-    "Fax": {
-      "pattern": "^[+0-9 ().\\-x]{7,25}$",
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Fax (B2B)",
-      "x-sf-api-name": "Fax",
-      "x-sf-type": "phone",
-      "x-origin": "standard",
-      "x-pii": "direct",
-      "x-group": "b2b"
-    },
-    "AssistantName": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Assistant name (B2B)",
-      "x-sf-api-name": "AssistantName",
-      "x-sf-type": "string",
-      "x-origin": "standard",
-      "x-pii": "direct",
-      "x-group": "b2b"
-    },
-    "AssistantPhone": {
-      "pattern": "^[+0-9 ().\\-x]{7,25}$",
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Assistant phone (B2B)",
-      "x-sf-api-name": "AssistantPhone",
-      "x-sf-type": "phone",
-      "x-origin": "standard",
-      "x-pii": "direct",
-      "x-group": "b2b"
-    },
     "HasOptedOutOfEmail": {
       "enum": [
         "true",
@@ -508,22 +444,6 @@
       ],
       "description": "Do-not-call flag",
       "x-sf-api-name": "DoNotCall",
-      "x-sf-type": "boolean",
-      "x-origin": "standard",
-      "x-pii": "none",
-      "x-group": "consent"
-    },
-    "HasOptedOutOfFax": {
-      "enum": [
-        "true",
-        "false"
-      ],
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Fax opt-out",
-      "x-sf-api-name": "HasOptedOutOfFax",
       "x-sf-type": "boolean",
       "x-origin": "standard",
       "x-pii": "none",

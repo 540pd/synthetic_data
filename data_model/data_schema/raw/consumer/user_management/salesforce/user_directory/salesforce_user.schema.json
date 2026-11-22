@@ -7,7 +7,7 @@
   "x-client-id": "cpg_demo",
   "x-source-system": "salesforce",
   "x-source-object": "User",
-  "x-contract-version": "1.0.0",
+  "x-contract-version": "1.1.0",
   "x-composed-from": [
     "data_model/source_contracts/salesforce/standard/user.fields.csv",
     "data_model/source_contracts/salesforce/clients/cpg_demo/user.extract.json"
@@ -77,7 +77,6 @@
     "UserPreferencesTaskRemindersCheckboxDefault",
     "UserPreferencesDisableChangeCommentEmail",
     "UserPreferencesDisableAllFeedsEmail",
-    "UserRoleId",
     "UserPreferencesActivityRemindersPopup",
     "UserPreferencesApexPagesDeveloperMode",
     "LastViewedDate",
@@ -85,7 +84,6 @@
     "UserPreferencesHasSentWarningEmail240",
     "MediumBannerPhotoUrl",
     "UserPermissionsSiteforcePublisherUser",
-    "ForecastEnabled",
     "UserPermissionsSiteforceContributorUser",
     "UserPermissionsKnowledgeUser",
     "UserPreferencesReverseOpenActivitiesView",
@@ -102,7 +100,6 @@
     "SmallPhotoUrl",
     "UserPreferencesShowForecastingChangeSignals",
     "SenderName",
-    "Title",
     "AboutMe",
     "SenderEmail",
     "UserPreferencesEnableAutoSubForFeeds",
@@ -117,12 +114,10 @@
     "UserPreferencesSRHOverrideActivities",
     "UserPreferencesHasSentWarningEmail238",
     "MediumPhotoUrl",
-    "ManagerId",
     "Signature",
     "ReceivesInfoEmails",
     "UserPreferencesNewLightningReportRunPageEnabled",
     "UserPermissionsAvantgoUser",
-    "DelegatedApproverId",
     "IndividualId",
     "LastReferencedDate",
     "UserPermissionsCallCenterAutoLogin",
@@ -131,7 +126,6 @@
     "LanguageLocaleKey",
     "UserPreferencesHideCSNDesktopTask",
     "UserPreferencesDisableBookmarkEmail",
-    "Division",
     "UserPermissionsOfflineUser",
     "BadgeText",
     "UserPreferencesHideBrowseProductRedirectConfirmation",
@@ -143,9 +137,7 @@
     "IsActive",
     "UserPreferencesShowEmailToGuestUsers",
     "UserPreferencesCreateLEXAppsWTShown",
-    "Extension",
     "UserPreferencesHideLightningMigrationModal",
-    "EmployeeNumber",
     "StayInTouchSignature",
     "ProfileId",
     "UserPreferencesShowWorkPhoneToGuestUsers",
@@ -158,7 +150,6 @@
     "UserPreferencesHasCelebrationBadge",
     "IsExtIndicatorVisible",
     "UserPreferencesDisableEndorsementEmail",
-    "Department",
     "UserPreferencesReceiveNotificationsAsDelegatedApprover",
     "CommunityNickname",
     "CreatedDate",
@@ -173,8 +164,6 @@
     "UserPermissionsSFContentUser",
     "UserPreferencesShowStateToExternalUsers",
     "FederationIdentifier",
-    "Fax",
-    "CallCenterId",
     "UserPreferencesShowManagerToExternalUsers",
     "LastName",
     "Street",
@@ -184,7 +173,6 @@
     "BannerPhotoUrl",
     "Id",
     "EmailPreferencesStayInTouchReminder",
-    "CompanyName",
     "UserPreferencesCacheDiagnostics",
     "UserPreferencesShowMobilePhoneToGuestUsers",
     "UserPreferencesShowMobilePhoneToExternalUsers",
@@ -207,19 +195,47 @@
     "contactid"
   ],
   "x-standard-fields-not-delivered": [
+    "CallCenterId",
+    "CompanyName",
     "CountryCode",
+    "DelegatedApproverId",
+    "Department",
+    "Division",
+    "EmployeeNumber",
+    "Extension",
+    "Fax",
+    "ForecastEnabled",
     "IsPortalEnabled",
+    "ManagerId",
     "MiddleName",
     "StateCode",
-    "Suffix"
+    "Suffix",
+    "Title",
+    "UserRoleId"
   ],
+  "x-dropped-from-extract": {
+    "fields": [
+      "CallCenterId",
+      "CompanyName",
+      "DelegatedApproverId",
+      "Department",
+      "Division",
+      "EmployeeNumber",
+      "Extension",
+      "Fax",
+      "ForecastEnabled",
+      "ManagerId",
+      "Title",
+      "UserRoleId"
+    ],
+    "reason": "Internal-staff / B2B fields excluded from this client's extract; internal users still appear (UserType Standard) without HR detail. They remain in the standard dictionary for other clients."
+  },
   "x-known-delivery-issues": [
     "Lower-case block (email, phone, mobilephone, firstname, lastname_1, name, city, state, country, latitude, longitude, contactid) is added by the extract outside API naming. Its person does not always match Username / LastName on the same row (e.g. Id ...A216: Username leah.harper216 vs email nolan.harper201) - looks like a join to the linked Contact. Confirm with source owner.",
     "Address shift in the lower-case block: state holds postal code, city holds state, country holds latitude, latitude holds longitude, longitude holds geocode accuracy; true city/country are lost.",
     "PostalCode lost its leading zero (2116 for 02116) and is identical on most rows.",
     "Compound Address object is delivered but always null.",
-    "LastName and lastname_1 are both delivered and can disagree.",
-    "Sample users are internal-style (UserType Standard, EmployeeNumber, ProfileId, CallCenterId); consumer users should be external types with ContactId set."
+    "LastName and lastname_1 are both delivered and can disagree."
   ],
   "type": "array",
   "items": {
@@ -1031,20 +1047,6 @@
         "x-pii": "none",
         "x-group": "preference_flag"
       },
-      "UserRoleId": {
-        "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "Role in the internal hierarchy",
-        "x-sf-api-name": "UserRoleId",
-        "x-sf-type": "reference",
-        "x-origin": "standard",
-        "x-pii": "none",
-        "x-group": "b2b",
-        "x-references": "UserRole"
-      },
       "UserPreferencesActivityRemindersPopup": {
         "enum": [
           "true",
@@ -1150,22 +1152,6 @@
         "x-origin": "standard_family",
         "x-pii": "none",
         "x-group": "permission_flag"
-      },
-      "ForecastEnabled": {
-        "enum": [
-          "true",
-          "false"
-        ],
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "Forecasting enabled",
-        "x-sf-api-name": "ForecastEnabled",
-        "x-sf-type": "boolean",
-        "x-origin": "standard",
-        "x-pii": "none",
-        "x-group": "b2b"
       },
       "UserPermissionsSiteforceContributorUser": {
         "enum": [
@@ -1396,18 +1382,6 @@
         "x-pii": "direct",
         "x-group": "email_settings"
       },
-      "Title": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "Job title (B2B)",
-        "x-sf-api-name": "Title",
-        "x-sf-type": "string",
-        "x-origin": "standard",
-        "x-pii": "none",
-        "x-group": "b2b"
-      },
       "AboutMe": {
         "type": [
           "string",
@@ -1596,20 +1570,6 @@
         "x-pii": "none",
         "x-group": "profile"
       },
-      "ManagerId": {
-        "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "Manager",
-        "x-sf-api-name": "ManagerId",
-        "x-sf-type": "reference",
-        "x-origin": "standard",
-        "x-pii": "none",
-        "x-group": "b2b",
-        "x-references": "User"
-      },
       "Signature": {
         "type": [
           "string",
@@ -1669,20 +1629,6 @@
         "x-origin": "standard_family",
         "x-pii": "none",
         "x-group": "permission_flag"
-      },
-      "DelegatedApproverId": {
-        "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "Delegated approver",
-        "x-sf-api-name": "DelegatedApproverId",
-        "x-sf-type": "reference",
-        "x-origin": "standard",
-        "x-pii": "none",
-        "x-group": "b2b",
-        "x-references": "User"
       },
       "IndividualId": {
         "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
@@ -1791,18 +1737,6 @@
         "x-origin": "standard_family",
         "x-pii": "none",
         "x-group": "preference_flag"
-      },
-      "Division": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "Division (B2B)",
-        "x-sf-api-name": "Division",
-        "x-sf-type": "string",
-        "x-origin": "standard",
-        "x-pii": "none",
-        "x-group": "b2b"
       },
       "UserPermissionsOfflineUser": {
         "enum": [
@@ -1969,19 +1903,6 @@
         "x-pii": "none",
         "x-group": "preference_flag"
       },
-      "Extension": {
-        "pattern": "^[+0-9 ().\\-x]{7,25}$",
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "Phone extension",
-        "x-sf-api-name": "Extension",
-        "x-sf-type": "phone",
-        "x-origin": "standard",
-        "x-pii": "direct",
-        "x-group": "b2b"
-      },
       "UserPreferencesHideLightningMigrationModal": {
         "enum": [
           "true",
@@ -1997,18 +1918,6 @@
         "x-origin": "standard_family",
         "x-pii": "none",
         "x-group": "preference_flag"
-      },
-      "EmployeeNumber": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "Employee number (internal users)",
-        "x-sf-api-name": "EmployeeNumber",
-        "x-sf-type": "string",
-        "x-origin": "standard",
-        "x-pii": "none",
-        "x-group": "b2b"
       },
       "StayInTouchSignature": {
         "type": [
@@ -2197,18 +2106,6 @@
         "x-origin": "standard_family",
         "x-pii": "none",
         "x-group": "preference_flag"
-      },
-      "Department": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "Department (B2B)",
-        "x-sf-api-name": "Department",
-        "x-sf-type": "string",
-        "x-origin": "standard",
-        "x-pii": "none",
-        "x-group": "b2b"
       },
       "UserPreferencesReceiveNotificationsAsDelegatedApprover": {
         "enum": [
@@ -2402,33 +2299,6 @@
         "x-pii": "none",
         "x-group": "key"
       },
-      "Fax": {
-        "pattern": "^[+0-9 ().\\-x]{7,25}$",
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "Fax",
-        "x-sf-api-name": "Fax",
-        "x-sf-type": "phone",
-        "x-origin": "standard",
-        "x-pii": "direct",
-        "x-group": "b2b"
-      },
-      "CallCenterId": {
-        "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "Call center (service agents)",
-        "x-sf-api-name": "CallCenterId",
-        "x-sf-type": "reference",
-        "x-origin": "standard",
-        "x-pii": "none",
-        "x-group": "b2b",
-        "x-references": "CallCenter"
-      },
       "UserPreferencesShowManagerToExternalUsers": {
         "enum": [
           "true",
@@ -2543,18 +2413,6 @@
         "x-origin": "standard_family",
         "x-pii": "none",
         "x-group": "preference_flag"
-      },
-      "CompanyName": {
-        "type": [
-          "string",
-          "null"
-        ],
-        "description": "Company (B2B)",
-        "x-sf-api-name": "CompanyName",
-        "x-sf-type": "string",
-        "x-origin": "standard",
-        "x-pii": "none",
-        "x-group": "b2b"
       },
       "UserPreferencesCacheDiagnostics": {
         "enum": [

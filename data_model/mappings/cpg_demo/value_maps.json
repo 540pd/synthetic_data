@@ -1,0 +1,69 @@
+{
+  "client_id": "cpg_demo",
+  "description": "Client value maps: source values -> canonical values. Keys are matched after the transforms that precede `map` in a column expression. `_default` applies to any non-null value with no key; null stays null.",
+  "maps": {
+    "gender_identity": {
+      "Male": "male",
+      "Female": "female",
+      "Nonbinary": "nonbinary",
+      "Not Listed": "not_listed",
+      "Undisclosed": "undisclosed",
+      "_default": "not_listed"
+    },
+    "acquisition_channel": {
+      "Website Signup": "website_signup",
+      "Social": "social",
+      "Promotion": "promotion",
+      "Retail Partner": "retail_partner",
+      "Referral": "referral",
+      "Sampling Event": "sampling_event",
+      "Customer Care": "customer_care",
+      "Other": "other",
+      "Web": "website_signup",
+      "Partner Referral": "referral",
+      "Phone Inquiry": "customer_care",
+      "Purchased List": "other",
+      "Trade Show": "other",
+      "Event": "sampling_event",
+      "Employee Referral": "referral",
+      "_default": "unknown",
+      "External Referral": "referral",
+      "Public Relations": "other"
+    },
+    "country_name_to_iso2": {
+      "USA": "US",
+      "US": "US",
+      "United States": "US",
+      "United States of America": "US",
+      "Canada": "CA",
+      "CA": "CA",
+      "United Kingdom": "GB",
+      "UK": "GB",
+      "GB": "GB",
+      "Great Britain": "GB"
+    },
+    "user_type_to_account_type": {
+      "CspLitePortal": "consumer",
+      "CustomerSuccess": "consumer",
+      "PowerCustomerSuccess": "consumer",
+      "Standard": "internal",
+      "CsnOnly": "internal",
+      "PowerPartner": "partner",
+      "Guest": "guest"
+    },
+    "loyalty_tier_rank": {
+      "none": "0",
+      "bronze": "1",
+      "silver": "2",
+      "gold": "3"
+    },
+    "opt_out_flag_to_status": {
+      "true": "opt_out",
+      "false": "unknown"
+    },
+    "opt_in_flag_to_status": {
+      "true": "opt_in",
+      "false": "opt_out"
+    }
+  }
+}
