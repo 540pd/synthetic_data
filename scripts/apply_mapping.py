@@ -1,7 +1,7 @@
 """Dry run of the source -> canonical mappings: apply them, write one CSV per entity to --out, report violations.
 
 Same engine as scripts/harmonize.py (scripts/mapping_engine.py), but writes to a scratch folder and never
-quarantines: it shows every violation. Usage: python scripts/apply_mapping.py --out <dir> [--client cpg_demo]
+quarantines: it shows every violation. Usage: python scripts/apply_mapping.py --out <dir> [--stage harmonized|curated] [--client cpg_demo]
 """
 import argparse, csv
 from pathlib import Path
@@ -13,10 +13,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--client", default="cpg_demo")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--stage", default="curated", choices=["harmonized", "curated"],
+                    help="harmonized: raw -> harmonized; curated: harmonized -> domain (reads data/harmonized)")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    produced, schemas, _, log, report = run(a.client)
+    produced, schemas, _, log, report = run(a.client, a.stage)
     print("\n".join(log) + "\n")
     total_err = 0
     for ent, rows in produced.items():

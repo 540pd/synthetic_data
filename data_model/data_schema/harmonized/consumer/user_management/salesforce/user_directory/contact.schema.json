@@ -1,0 +1,1319 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "contact",
+  "description": "Harmonized (cleaned, standardised) salesforce Contact: one row per source record.",
+  "x-schema-kind": "harmonized",
+  "x-layer": "harmonized",
+  "x-client-id": "cpg_demo",
+  "x-source-system": "salesforce",
+  "x-source-object": "Contact",
+  "x-source-contract": "data_model/data_schema/raw/consumer/user_management/salesforce/user_directory/contact.schema.json",
+  "x-composed-from": [
+    "data_model/mappings/cpg_demo/harmonized/salesforce/contact.harmonize.json",
+    "data_model/data_schema/raw/consumer/user_management/salesforce/user_directory/contact.schema.json"
+  ],
+  "x-file": "data/harmonized/consumer/user_management/salesforce/user_directory/contact.csv",
+  "x-grain": "one row per source record",
+  "x-primary-key": [
+    "contact_id"
+  ],
+  "x-column-order": [
+    "client_id",
+    "as_of_date",
+    "contact_id",
+    "account_id",
+    "owner_id",
+    "individual_id",
+    "master_record_id",
+    "full_name",
+    "first_name",
+    "middle_name",
+    "last_name",
+    "suffix",
+    "gender",
+    "birth_date",
+    "lead_source",
+    "description",
+    "email",
+    "phone",
+    "mobile_phone",
+    "home_phone",
+    "other_phone",
+    "has_opted_out_of_email",
+    "do_not_call",
+    "email_bounced_reason",
+    "email_bounced_date",
+    "mailing_street",
+    "mailing_city",
+    "mailing_state",
+    "mailing_postal_code",
+    "mailing_country",
+    "mailing_latitude",
+    "mailing_longitude",
+    "mailing_geocode_accuracy",
+    "other_street",
+    "other_city",
+    "other_state",
+    "other_postal_code",
+    "other_country",
+    "other_latitude",
+    "other_longitude",
+    "other_geocode_accuracy",
+    "is_deleted",
+    "created_date",
+    "created_by_id",
+    "last_modified_date",
+    "last_modified_by_id",
+    "system_modstamp",
+    "last_activity_date",
+    "last_viewed_date",
+    "last_referenced_date",
+    "declared_preferences",
+    "preferences_updated_date",
+    "preferred_category",
+    "household_type",
+    "life_stage",
+    "life_stage_updated_date",
+    "loyalty_member",
+    "loyalty_enrolled_date",
+    "loyalty_status_updated_date",
+    "marketing_opt_in",
+    "marketing_opt_in_date",
+    "preferred_channel",
+    "salutation",
+    "gender_identity",
+    "acquisition_channel",
+    "mailing_state_code",
+    "mailing_country_code",
+    "household_size",
+    "loyalty_tier",
+    "loyalty_status",
+    "phone_raw",
+    "mobile_phone_raw",
+    "home_phone_raw",
+    "other_phone_raw"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "client_id",
+    "as_of_date",
+    "contact_id",
+    "owner_id",
+    "full_name",
+    "last_name",
+    "is_deleted",
+    "created_date",
+    "created_by_id",
+    "last_modified_date",
+    "last_modified_by_id",
+    "system_modstamp"
+  ],
+  "properties": {
+    "client_id": {
+      "type": "string",
+      "description": "Client / tenant",
+      "x-harmonized-type": "string"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Extract (snapshot) date of the raw file",
+      "x-harmonized-type": "date"
+    },
+    "contact_id": {
+      "type": "string",
+      "description": "Record Id (15/18-char Salesforce Id; key prefix 003)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Id",
+      "x-standardization": {
+        "from": "Id",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Parent account (B2C orgs often use a household or person account)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "AccountId",
+      "x-standardization": {
+        "from": "AccountId",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "owner_id": {
+      "type": "string",
+      "description": "Internal user who owns the record (not the consumer)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "OwnerId",
+      "x-standardization": {
+        "from": "OwnerId",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "individual_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Individual (data privacy / consent) record",
+      "x-harmonized-type": "string",
+      "x-raw-field": "IndividualId",
+      "x-standardization": {
+        "from": "IndividualId",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "master_record_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Surviving record Id when this contact was merged away",
+      "x-harmonized-type": "string",
+      "x-raw-field": "MasterRecordId",
+      "x-standardization": {
+        "from": "MasterRecordId",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "full_name": {
+      "type": "string",
+      "description": "Read-only compound full name",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Name",
+      "x-standardization": {
+        "from": "Name",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "first_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "First name",
+      "x-harmonized-type": "string",
+      "x-raw-field": "FirstName",
+      "x-standardization": {
+        "from": "FirstName",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "middle_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Middle name",
+      "x-harmonized-type": "string",
+      "x-raw-field": "MiddleName",
+      "x-standardization": {
+        "from": "MiddleName",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "last_name": {
+      "type": "string",
+      "description": "Last name",
+      "x-harmonized-type": "string",
+      "x-raw-field": "LastName",
+      "x-standardization": {
+        "from": "LastName",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "suffix": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Name suffix",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Suffix",
+      "x-standardization": {
+        "from": "Suffix",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "gender": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Gender identity",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Gender",
+      "x-raw-allowed-values": [
+        "Male",
+        "Female",
+        "Nonbinary",
+        "Not Listed",
+        "Undisclosed"
+      ],
+      "x-standardization": {
+        "from": "Gender",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "birth_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Date of birth",
+      "x-harmonized-type": "date",
+      "x-raw-field": "Birthdate",
+      "x-standardization": {
+        "from": "Birthdate",
+        "transform": [
+          "to_date"
+        ]
+      }
+    },
+    "lead_source": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "How the contact was acquired",
+      "x-harmonized-type": "string",
+      "x-raw-field": "LeadSource",
+      "x-raw-allowed-values": [
+        "Website Signup",
+        "Social",
+        "Promotion",
+        "Retail Partner",
+        "Referral",
+        "Sampling Event",
+        "Customer Care",
+        "Other"
+      ],
+      "x-standardization": {
+        "from": "LeadSource",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Free-text description",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Description",
+      "x-standardization": {
+        "from": "Description",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "email": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary email",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Email",
+      "x-standardization": {
+        "from": "Email",
+        "transform": [
+          "trim",
+          "lower"
+        ]
+      }
+    },
+    "phone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Primary phone",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Phone",
+      "x-standardization": {
+        "from": "Phone",
+        "transform": [
+          "e164"
+        ]
+      }
+    },
+    "mobile_phone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mobile phone",
+      "x-harmonized-type": "string",
+      "x-raw-field": "MobilePhone",
+      "x-standardization": {
+        "from": "MobilePhone",
+        "transform": [
+          "e164"
+        ]
+      }
+    },
+    "home_phone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Home phone",
+      "x-harmonized-type": "string",
+      "x-raw-field": "HomePhone",
+      "x-standardization": {
+        "from": "HomePhone",
+        "transform": [
+          "e164"
+        ]
+      }
+    },
+    "other_phone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Other phone",
+      "x-harmonized-type": "string",
+      "x-raw-field": "OtherPhone",
+      "x-standardization": {
+        "from": "OtherPhone",
+        "transform": [
+          "e164"
+        ]
+      }
+    },
+    "has_opted_out_of_email": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Email opt-out",
+      "x-harmonized-type": "boolean",
+      "x-raw-field": "HasOptedOutOfEmail",
+      "x-standardization": {
+        "from": "HasOptedOutOfEmail",
+        "transform": [
+          "to_bool"
+        ]
+      }
+    },
+    "do_not_call": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Do-not-call flag",
+      "x-harmonized-type": "boolean",
+      "x-raw-field": "DoNotCall",
+      "x-standardization": {
+        "from": "DoNotCall",
+        "transform": [
+          "to_bool"
+        ]
+      }
+    },
+    "email_bounced_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Bounce reason",
+      "x-harmonized-type": "string",
+      "x-raw-field": "EmailBouncedReason",
+      "x-standardization": {
+        "from": "EmailBouncedReason",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "email_bounced_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Bounce timestamp",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "EmailBouncedDate",
+      "x-standardization": {
+        "from": "EmailBouncedDate",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "mailing_street": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mailing street",
+      "x-harmonized-type": "string",
+      "x-raw-field": "MailingStreet",
+      "x-standardization": {
+        "from": "MailingStreet",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "mailing_city": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mailing city",
+      "x-harmonized-type": "string",
+      "x-raw-field": "MailingCity",
+      "x-standardization": {
+        "from": "MailingCity",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "mailing_state": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mailing state (free text)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "MailingState",
+      "x-standardization": {
+        "from": "MailingState",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "mailing_postal_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mailing postal code",
+      "x-harmonized-type": "string",
+      "x-raw-field": "MailingPostalCode",
+      "x-standardization": {
+        "from": "MailingPostalCode",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "mailing_country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mailing country (free text)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "MailingCountry",
+      "x-standardization": {
+        "from": "MailingCountry",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "mailing_latitude": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Mailing latitude",
+      "x-harmonized-type": "number",
+      "x-raw-field": "MailingLatitude",
+      "x-standardization": {
+        "from": "MailingLatitude",
+        "transform": [
+          "to_number"
+        ]
+      }
+    },
+    "mailing_longitude": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Mailing longitude",
+      "x-harmonized-type": "number",
+      "x-raw-field": "MailingLongitude",
+      "x-standardization": {
+        "from": "MailingLongitude",
+        "transform": [
+          "to_number"
+        ]
+      }
+    },
+    "mailing_geocode_accuracy": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Geocode accuracy",
+      "x-harmonized-type": "string",
+      "x-raw-field": "MailingGeocodeAccuracy",
+      "x-raw-allowed-values": [
+        "Address",
+        "NearAddress",
+        "Block",
+        "Street",
+        "ExtendedZip",
+        "Zip",
+        "Neighborhood",
+        "City",
+        "County",
+        "State",
+        "Unknown"
+      ],
+      "x-standardization": {
+        "from": "MailingGeocodeAccuracy",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "other_street": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Other street",
+      "x-harmonized-type": "string",
+      "x-raw-field": "OtherStreet",
+      "x-standardization": {
+        "from": "OtherStreet",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "other_city": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Other city",
+      "x-harmonized-type": "string",
+      "x-raw-field": "OtherCity",
+      "x-standardization": {
+        "from": "OtherCity",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "other_state": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Other state",
+      "x-harmonized-type": "string",
+      "x-raw-field": "OtherState",
+      "x-standardization": {
+        "from": "OtherState",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "other_postal_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Other postal code",
+      "x-harmonized-type": "string",
+      "x-raw-field": "OtherPostalCode",
+      "x-standardization": {
+        "from": "OtherPostalCode",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "other_country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Other country",
+      "x-harmonized-type": "string",
+      "x-raw-field": "OtherCountry",
+      "x-standardization": {
+        "from": "OtherCountry",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "other_latitude": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Other latitude",
+      "x-harmonized-type": "number",
+      "x-raw-field": "OtherLatitude",
+      "x-standardization": {
+        "from": "OtherLatitude",
+        "transform": [
+          "to_number"
+        ]
+      }
+    },
+    "other_longitude": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Other longitude",
+      "x-harmonized-type": "number",
+      "x-raw-field": "OtherLongitude",
+      "x-standardization": {
+        "from": "OtherLongitude",
+        "transform": [
+          "to_number"
+        ]
+      }
+    },
+    "other_geocode_accuracy": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Geocode accuracy",
+      "x-harmonized-type": "string",
+      "x-raw-field": "OtherGeocodeAccuracy",
+      "x-raw-allowed-values": [
+        "Address",
+        "NearAddress",
+        "Block",
+        "Street",
+        "ExtendedZip",
+        "Zip",
+        "Neighborhood",
+        "City",
+        "County",
+        "State",
+        "Unknown"
+      ],
+      "x-standardization": {
+        "from": "OtherGeocodeAccuracy",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "is_deleted": {
+      "type": "boolean",
+      "description": "True if the record is in the recycle bin",
+      "x-harmonized-type": "boolean",
+      "x-raw-field": "IsDeleted",
+      "x-standardization": {
+        "from": "IsDeleted",
+        "transform": [
+          "to_bool"
+        ]
+      }
+    },
+    "created_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Created timestamp",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "CreatedDate",
+      "x-standardization": {
+        "from": "CreatedDate",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "created_by_id": {
+      "type": "string",
+      "description": "Created by user",
+      "x-harmonized-type": "string",
+      "x-raw-field": "CreatedById",
+      "x-standardization": {
+        "from": "CreatedById",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "last_modified_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last modified timestamp",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "LastModifiedDate",
+      "x-standardization": {
+        "from": "LastModifiedDate",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "last_modified_by_id": {
+      "type": "string",
+      "description": "Last modified by user",
+      "x-harmonized-type": "string",
+      "x-raw-field": "LastModifiedById",
+      "x-standardization": {
+        "from": "LastModifiedById",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "system_modstamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "System modification timestamp",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "SystemModstamp",
+      "x-standardization": {
+        "from": "SystemModstamp",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "last_activity_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Latest task/event due date",
+      "x-harmonized-type": "date",
+      "x-raw-field": "LastActivityDate",
+      "x-standardization": {
+        "from": "LastActivityDate",
+        "transform": [
+          "to_date"
+        ]
+      }
+    },
+    "last_viewed_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Last viewed by current user",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "LastViewedDate",
+      "x-standardization": {
+        "from": "LastViewedDate",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "last_referenced_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Last referenced by current user",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "LastReferencedDate",
+      "x-standardization": {
+        "from": "LastReferencedDate",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "declared_preferences": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Zero-party preferences stated by the consumer (preference centre / signup)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Declared_Preferences__c",
+      "x-standardization": {
+        "from": "Declared_Preferences__c",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "preferences_updated_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When Declared_Preferences__c last changed (preserves time for change detection)",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "Preferences_Updated_Date__c",
+      "x-standardization": {
+        "from": "Preferences_Updated_Date__c",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "preferred_category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Categories the consumer said they are interested in",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Preferred_Category__c",
+      "x-standardization": {
+        "from": "Preferred_Category__c",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "household_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Self-reported household composition",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Household_Type__c",
+      "x-raw-allowed-values": [
+        "single",
+        "couple",
+        "family_young_children",
+        "family_teens",
+        "empty_nester",
+        "shared"
+      ],
+      "x-standardization": {
+        "from": "Household_Type__c",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "life_stage": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Self-reported life stage",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Life_Stage__c",
+      "x-raw-allowed-values": [
+        "student",
+        "young_professional",
+        "new_parent",
+        "established_family",
+        "pre_retirement",
+        "retired"
+      ],
+      "x-standardization": {
+        "from": "Life_Stage__c",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "life_stage_updated_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "When Life_Stage__c last changed (life-transition signals)",
+      "x-harmonized-type": "date",
+      "x-raw-field": "Life_Stage_Updated_Date__c",
+      "x-standardization": {
+        "from": "Life_Stage_Updated_Date__c",
+        "transform": [
+          "to_date"
+        ]
+      }
+    },
+    "loyalty_member": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Enrolled in the loyalty programme",
+      "x-harmonized-type": "boolean",
+      "x-raw-field": "Loyalty_Member__c",
+      "x-standardization": {
+        "from": "Loyalty_Member__c",
+        "transform": [
+          "to_bool"
+        ]
+      }
+    },
+    "loyalty_enrolled_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Loyalty enrolment date",
+      "x-harmonized-type": "date",
+      "x-raw-field": "Loyalty_Enrolled_Date__c",
+      "x-standardization": {
+        "from": "Loyalty_Enrolled_Date__c",
+        "transform": [
+          "to_date"
+        ]
+      }
+    },
+    "loyalty_status_updated_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When Loyalty_Status__c or Loyalty_Tier__c last changed",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "Loyalty_Status_Updated_Date__c",
+      "x-standardization": {
+        "from": "Loyalty_Status_Updated_Date__c",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "marketing_opt_in": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Explicit marketing consent (opt-in)",
+      "x-harmonized-type": "boolean",
+      "x-raw-field": "Marketing_Opt_In__c",
+      "x-standardization": {
+        "from": "Marketing_Opt_In__c",
+        "transform": [
+          "to_bool"
+        ]
+      }
+    },
+    "marketing_opt_in_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When marketing consent was last given or withdrawn",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "Marketing_Opt_In_Date__c",
+      "x-standardization": {
+        "from": "Marketing_Opt_In_Date__c",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "preferred_channel": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Preferred marketing channel",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Preferred_Channel__c",
+      "x-raw-allowed-values": [
+        "email",
+        "sms",
+        "app",
+        "none"
+      ],
+      "x-standardization": {
+        "from": "Preferred_Channel__c",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "salutation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "mr",
+        "ms",
+        "mrs",
+        "mx",
+        "dr",
+        "prof",
+        null
+      ],
+      "description": "Salutation without punctuation",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Salutation",
+      "x-standardization": {
+        "from": "Salutation",
+        "transform": [
+          "trim",
+          "lower",
+          {
+            "strip": "."
+          }
+        ]
+      }
+    },
+    "gender_identity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "female",
+        "male",
+        "nonbinary",
+        "not_listed",
+        "undisclosed",
+        null
+      ],
+      "description": "Gender identity (shared value list)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "Gender",
+        "transform": [
+          "trim",
+          {
+            "map": "gender_identity"
+          }
+        ]
+      }
+    },
+    "acquisition_channel": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "website_signup",
+        "social",
+        "promotion",
+        "retail_partner",
+        "referral",
+        "sampling_event",
+        "customer_care",
+        "other",
+        "unknown",
+        null
+      ],
+      "description": "Acquisition channel (shared value list)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "LeadSource",
+        "transform": [
+          "trim",
+          {
+            "map": "acquisition_channel"
+          }
+        ]
+      }
+    },
+    "mailing_state_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mailing state / province code",
+      "x-harmonized-type": "string",
+      "x-raw-field": "MailingStateCode",
+      "x-standardization": {
+        "coalesce": [
+          {
+            "from": "MailingStateCode",
+            "transform": [
+              "trim",
+              "upper"
+            ]
+          },
+          {
+            "from": "MailingState",
+            "transform": [
+              "trim",
+              "upper",
+              {
+                "keep_if": "^[A-Z0-9]{1,3}$"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "mailing_country_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mailing country ISO-2 (code, else mapped from the free-text country)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "MailingCountryCode",
+      "x-standardization": {
+        "coalesce": [
+          {
+            "from": "MailingCountryCode",
+            "transform": [
+              "trim",
+              "upper"
+            ]
+          },
+          {
+            "from": "MailingCountry",
+            "transform": [
+              "trim",
+              {
+                "map": "country_name_to_iso2"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "household_size": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Self-reported number of people in household",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "Household_Size__c",
+      "x-standardization": {
+        "from": "Household_Size__c",
+        "transform": [
+          "to_int"
+        ]
+      }
+    },
+    "loyalty_tier": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "none",
+        "bronze",
+        "silver",
+        "gold",
+        null
+      ],
+      "description": "Loyalty tier",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Loyalty_Tier__c",
+      "x-standardization": {
+        "from": "Loyalty_Tier__c",
+        "transform": [
+          "trim",
+          "lower"
+        ]
+      }
+    },
+    "loyalty_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "active",
+        "lapsed",
+        "cancelled",
+        null
+      ],
+      "description": "Loyalty membership status",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Loyalty_Status__c",
+      "x-standardization": {
+        "from": "Loyalty_Status__c",
+        "transform": [
+          "trim",
+          "lower"
+        ]
+      }
+    },
+    "phone_raw": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Phone exactly as delivered (the standardised E.164 value is in the matching column)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "Phone"
+      }
+    },
+    "mobile_phone_raw": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "MobilePhone exactly as delivered (the standardised E.164 value is in the matching column)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "MobilePhone"
+      }
+    },
+    "home_phone_raw": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "HomePhone exactly as delivered (the standardised E.164 value is in the matching column)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "HomePhone"
+      }
+    },
+    "other_phone_raw": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "OtherPhone exactly as delivered (the standardised E.164 value is in the matching column)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "OtherPhone"
+      }
+    }
+  }
+}

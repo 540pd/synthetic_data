@@ -1,0 +1,89 @@
+{
+  "dataset": "salesforce_product",
+  "source_contract": "data_model/data_schema/raw/commercial/commerce/salesforce/product_catalog/salesforce_product.schema.json",
+  "record_id": "Id",
+  "primary_key": [
+    "product_id"
+  ],
+  "rename": {
+    "Id": "product_id",
+    "StockKeepingUnit": "sku",
+    "Category__c": "category_raw"
+  },
+  "columns": {
+    "category": {
+      "expr": {
+        "from": "Category__c",
+        "transform": [
+          "trim",
+          {
+            "map": "product_category"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Category (shared value list)",
+      "allowed_values": [
+        "cookies",
+        "chocolate",
+        "beauty",
+        "other"
+      ],
+      "required": true
+    },
+    "indulgence_tier": {
+      "expr": {
+        "from": "Indulgence_Tier__c",
+        "transform": [
+          "trim",
+          {
+            "map": "indulgence_tier"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Indulgence tier",
+      "allowed_values": [
+        "indulgent",
+        "classic",
+        "better_for_you",
+        "not_applicable"
+      ],
+      "replaces": "Indulgence_Tier__c",
+      "required": true
+    },
+    "pack_size": {
+      "expr": {
+        "from": "Pack_Size__c",
+        "transform": [
+          "trim",
+          {
+            "map": "pack_size"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Pack size",
+      "allowed_values": [
+        "single",
+        "mini",
+        "sharing",
+        "family",
+        "not_applicable"
+      ],
+      "replaces": "Pack_Size__c",
+      "required": true
+    },
+    "pack_count": {
+      "expr": {
+        "from": "Pack_Count__c",
+        "transform": [
+          "to_int"
+        ]
+      },
+      "type": "integer",
+      "description": "Units in the pack",
+      "replaces": "Pack_Count__c"
+    }
+  }
+}

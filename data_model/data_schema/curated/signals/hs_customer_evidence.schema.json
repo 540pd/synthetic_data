@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "hs_customer_evidence",
   "description": "Per customer per Hidden Signal evidence item: the observed value, whether it supports or counters the signal, and where it came from. Evidence items are defined in hs_evidence_catalog.csv (HS01 today). Individual evidence and market context sit side by side; no single row decides.",
-  "x-schema-kind": "curated",
+  "x-schema-kind": "signal",
   "x-layer": "curated",
   "x-domain": "signals",
   "x-model-version": "0.1.0",
@@ -15,7 +15,7 @@
   ],
   "x-source-tables": [
     "curated.signals.customer_signal_change",
-    "harmonized.customer.profile_attribute",
+    "curated.customer.profile_attribute",
     "curated.intelligence.market_intelligence.search_interest_theme_monthly",
     "data_model/curated_model/hs_evidence_catalog.csv"
   ],
@@ -132,8 +132,8 @@
     }
   ],
   "x-conventions": {
-    "files": "data/curated/<domain>/<table>.csv",
-    "inputs": "Curated tables read only harmonized canonical tables and other curated tables - never raw.",
+    "files": "data/curated/signals/<table>.csv",
+    "inputs": "Signal tables read only curated domain tables (customer, engagement, commerce) and other signal tables - never raw or harmonized.",
     "customer_key": "Every per-customer table is keyed by customer_id from customer_identity_map; behaviour reaches a customer through its identity refs (login_ref / browser_ref / buyer_ref).",
     "ground_truth": "The seed manifest is never an input; it is only used afterwards to test that evidence separates seeded roles.",
     "inference": "Curated stops at evidence. Labels (Understanding Need, Brand Act, confidence, alternative readings) belong to the Hidden Signals inference layer."

@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CLIENT = sys.argv[1] if len(sys.argv) > 1 else "cpg_demo"
-MAPDIR = ROOT / "data_model" / "mappings" / CLIENT
+MAPDIR = ROOT / "data_model" / "mappings" / CLIENT  # both stages: harmonized/ (generated) and curated/
 LINEAGE = {"client_id", "source_system", "source_object", "source_record_id", "as_of_date"}
 TRANSFORMS = {"trim", "lower", "upper", "strip", "keep_if", "map", "to_bool", "to_date", "to_datetime_utc",
               "to_number", "to_int", "to_string", "e164", "is_not_null", "left", "prefix"}
@@ -72,6 +72,9 @@ def outputs(expr, vmaps):
     return None
 
 
+SRC_TYPES = {}  # column -> type of the current mapping's source (harmonized schemas are typed)
+
+
 def final_type(expr):
     if "const" in expr:
         v = expr["const"]
@@ -82,6 +85,10 @@ def final_type(expr):
     for t in reversed(expr.get("transform", [])):
         if tname(t) in OUT_TYPE:
             return OUT_TYPE[tname(t)]
+        if tname(t) in ("map", "prefix", "left", "strip", "trim", "lower", "upper", "keep_if", "e164"):
+            return "string"
+    if "from" in expr and expr["from"] in SRC_TYPES:
+        return SRC_TYPES[expr["from"]]
     return "string"
 
 
@@ -92,23 +99,28 @@ TYPE_OK = {"string": {"string"}, "date": {"date", "string"}, "datetime": {"datet
 def check(path):
     m = json.loads(path.read_text(encoding="utf-8"))
     tag = path.relative_to(ROOT).as_posix()
-    contract = json.loads((ROOT / m["source_contract"]).read_text(encoding="utf-8"))
+    contract = json.loads((ROOT / (m.get("source_schema") or m["source_contract"])).read_text(encoding="utf-8"))
     body = contract.get("items", contract)
     src_props = contract.get("x-fields") or body["properties"]
+    SRC_TYPES.clear()
+    if contract.get("x-schema-kind") == "harmonized":
+        SRC_TYPES.update({k: v.get("x-harmonized-type") for k, v in src_props.items()})
     src_cols = set(contract["x-column-order"])
     vmaps = json.loads((ROOT / m["value_maps"]).read_text(encoding="utf-8"))["maps"]
     n_emit = 0
     produced = {}
     for target in m["targets"]:
         ent = target["entity"]
-        sp = ROOT / "data_model" / "data_schema" / "canonical" / target.get("canonical_domain", m["canonical_domain"]) / f"{ent}.schema.json"
+        sp = ROOT / target["schema"] if "schema" in target else \
+            ROOT / "data_model" / "data_schema" / "curated" / target.get("canonical_domain", m["canonical_domain"]) / f"{ent}.schema.json"
         if not sp.exists():
             errors.append(f"{tag}: unknown canonical entity {ent!r}")
             continue
         schema = json.loads(sp.read_text(encoding="utf-8"))
-        dom = target.get("canonical_domain", m["canonical_domain"])
-        want = m["canonical_model_version"] if isinstance(m["canonical_model_version"], str) else m["canonical_model_version"].get(dom)
-        if schema.get("x-model-version") != want:
+        dom = target.get("canonical_domain", m.get("canonical_domain"))
+        want = m.get("canonical_model_version")
+        want = want if isinstance(want, str) or want is None else want.get(dom)
+        if want and schema.get("x-model-version") != want:
             warnings.append(f"{tag}: {ent} written for {dom} model {want}, schema is {schema.get('x-model-version')}")
         props = schema["properties"]
         need = set(schema["required"]) - LINEAGE - set(schema.get("x-resolution-columns", []))
@@ -153,7 +165,8 @@ def check(path):
             missing = need - set(cols)
             if missing:
                 errors.append(f"{where}: required canonical columns not produced: {sorted(missing)}")
-            for f in sorted(fields - src_cols):
+            for f in sorted(f for f in fields - src_cols if re.sub(r"\[\w+=[\w-]+\]", "[]", f).rsplit(".", 1)[0] + "[]" not in
+                            {c.rsplit(".", 1)[0] + "[]" if "[]" in c else c for c in src_cols} or "[" not in f):
                 errors.append(f"{where}: source field {f!r} not in raw contract {contract['title']}")
             for name, expr in maps_used:
                 if name not in vmaps:
@@ -161,7 +174,7 @@ def check(path):
                     continue
                 src = src_props.get(expr.get("from"), {})
                 src_vals = src.get("x-picklist-values") or src.get("enum") or []
-                gaps = [v for v in src_vals if v not in vmaps[name]] if "_default" not in vmaps[name] else []
+                gaps = [v for v in src_vals if v is not None and v not in vmaps[name]] if "_default" not in vmaps[name] else []
                 if gaps:
                     warnings.append(f"{where}: value map {name!r} has no entry for raw values {gaps}")
             produced.setdefault(ent, 0)

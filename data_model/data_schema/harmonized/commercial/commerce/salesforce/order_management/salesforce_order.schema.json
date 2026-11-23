@@ -1,0 +1,717 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "salesforce_order",
+  "description": "Harmonized (cleaned, standardised) salesforce Order: one row per source record.",
+  "x-schema-kind": "harmonized",
+  "x-layer": "harmonized",
+  "x-client-id": "cpg_demo",
+  "x-source-system": "salesforce",
+  "x-source-object": "Order",
+  "x-source-contract": "data_model/data_schema/raw/commercial/commerce/salesforce/order_management/salesforce_order.schema.json",
+  "x-composed-from": [
+    "data_model/mappings/cpg_demo/harmonized/salesforce/order.harmonize.json",
+    "data_model/data_schema/raw/commercial/commerce/salesforce/order_management/salesforce_order.schema.json"
+  ],
+  "x-file": "data/harmonized/commercial/commerce/salesforce/order_management/salesforce_order.csv",
+  "x-grain": "one row per source record",
+  "x-primary-key": [
+    "order_id"
+  ],
+  "x-column-order": [
+    "client_id",
+    "as_of_date",
+    "order_id",
+    "order_number",
+    "account_id",
+    "owner_id",
+    "pricebook2_id",
+    "original_order_id",
+    "order_reference_number",
+    "type",
+    "status",
+    "status_code",
+    "effective_date",
+    "ordered_date",
+    "activated_date",
+    "total_amount",
+    "currency_iso_code",
+    "billing_street",
+    "billing_city",
+    "billing_state",
+    "billing_postal_code",
+    "billing_country",
+    "shipping_street",
+    "shipping_city",
+    "shipping_state",
+    "shipping_postal_code",
+    "shipping_country",
+    "is_deleted",
+    "created_date",
+    "created_by_id",
+    "last_modified_date",
+    "last_modified_by_id",
+    "system_modstamp",
+    "promotion_code",
+    "bill_to_contact_id",
+    "ship_to_contact_id",
+    "order_status",
+    "sales_channel",
+    "billing_country_code",
+    "shipping_country_code",
+    "bill_to_contact_id_raw"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "client_id",
+    "as_of_date",
+    "order_id",
+    "order_number",
+    "owner_id",
+    "status",
+    "effective_date",
+    "is_deleted",
+    "created_date",
+    "created_by_id",
+    "last_modified_date",
+    "last_modified_by_id",
+    "system_modstamp",
+    "order_status",
+    "sales_channel"
+  ],
+  "properties": {
+    "client_id": {
+      "type": "string",
+      "description": "Client / tenant",
+      "x-harmonized-type": "string"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Extract (snapshot) date of the raw file",
+      "x-harmonized-type": "date"
+    },
+    "order_id": {
+      "type": "string",
+      "description": "Record Id (key prefix 801)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Id",
+      "x-standardization": {
+        "from": "Id",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "order_number": {
+      "type": "string",
+      "description": "Auto-number order number",
+      "x-harmonized-type": "string",
+      "x-raw-field": "OrderNumber",
+      "x-standardization": {
+        "from": "OrderNumber",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Account the order belongs to (B2C: person or bucket account)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "AccountId",
+      "x-standardization": {
+        "from": "AccountId",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "owner_id": {
+      "type": "string",
+      "description": "Internal owner",
+      "x-harmonized-type": "string",
+      "x-raw-field": "OwnerId",
+      "x-standardization": {
+        "from": "OwnerId",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "pricebook2_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Price book",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Pricebook2Id",
+      "x-standardization": {
+        "from": "Pricebook2Id",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "original_order_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Order this one reduces (returns / reduction orders)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "OriginalOrderId",
+      "x-standardization": {
+        "from": "OriginalOrderId",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "order_reference_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "External order reference (e.g. web shop transaction id)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "OrderReferenceNumber",
+      "x-standardization": {
+        "from": "OrderReferenceNumber",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Order type (org-defined values)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Type",
+      "x-raw-allowed-values": [
+        "Web Order",
+        "App Order",
+        "Customer Care Order"
+      ],
+      "x-standardization": {
+        "from": "Type",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "status": {
+      "type": "string",
+      "description": "Order status",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Status",
+      "x-raw-allowed-values": [
+        "Draft",
+        "Activated",
+        "Fulfilled",
+        "Cancelled"
+      ],
+      "x-standardization": {
+        "from": "Status",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "status_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "System status category",
+      "x-harmonized-type": "string",
+      "x-raw-field": "StatusCode",
+      "x-raw-allowed-values": [
+        "Draft",
+        "Activated",
+        "Cancelled",
+        "Expired"
+      ],
+      "x-standardization": {
+        "from": "StatusCode",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "effective_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Order start date",
+      "x-harmonized-type": "date",
+      "x-raw-field": "EffectiveDate",
+      "x-standardization": {
+        "from": "EffectiveDate",
+        "transform": [
+          "to_date"
+        ]
+      }
+    },
+    "ordered_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When the order was placed",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "OrderedDate",
+      "x-standardization": {
+        "from": "OrderedDate",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "activated_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When the order was activated",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "ActivatedDate",
+      "x-standardization": {
+        "from": "ActivatedDate",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "total_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Sum of order item totals",
+      "x-harmonized-type": "number",
+      "x-raw-field": "TotalAmount",
+      "x-standardization": {
+        "from": "TotalAmount",
+        "transform": [
+          "to_number"
+        ]
+      }
+    },
+    "currency_iso_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Currency (multi-currency orgs)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "CurrencyIsoCode",
+      "x-raw-allowed-values": [
+        "USD",
+        "CAD"
+      ],
+      "x-standardization": {
+        "from": "CurrencyIsoCode",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "billing_street": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Billing street",
+      "x-harmonized-type": "string",
+      "x-raw-field": "BillingStreet",
+      "x-standardization": {
+        "from": "BillingStreet",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "billing_city": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Billing city",
+      "x-harmonized-type": "string",
+      "x-raw-field": "BillingCity",
+      "x-standardization": {
+        "from": "BillingCity",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "billing_state": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Billing state",
+      "x-harmonized-type": "string",
+      "x-raw-field": "BillingState",
+      "x-standardization": {
+        "from": "BillingState",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "billing_postal_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Billing postal code",
+      "x-harmonized-type": "string",
+      "x-raw-field": "BillingPostalCode",
+      "x-standardization": {
+        "from": "BillingPostalCode",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "billing_country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Billing country",
+      "x-harmonized-type": "string",
+      "x-raw-field": "BillingCountry",
+      "x-standardization": {
+        "from": "BillingCountry",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "shipping_street": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Shipping street",
+      "x-harmonized-type": "string",
+      "x-raw-field": "ShippingStreet",
+      "x-standardization": {
+        "from": "ShippingStreet",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "shipping_city": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Shipping city",
+      "x-harmonized-type": "string",
+      "x-raw-field": "ShippingCity",
+      "x-standardization": {
+        "from": "ShippingCity",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "shipping_state": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Shipping state",
+      "x-harmonized-type": "string",
+      "x-raw-field": "ShippingState",
+      "x-standardization": {
+        "from": "ShippingState",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "shipping_postal_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Shipping postal code",
+      "x-harmonized-type": "string",
+      "x-raw-field": "ShippingPostalCode",
+      "x-standardization": {
+        "from": "ShippingPostalCode",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "shipping_country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Shipping country",
+      "x-harmonized-type": "string",
+      "x-raw-field": "ShippingCountry",
+      "x-standardization": {
+        "from": "ShippingCountry",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "is_deleted": {
+      "type": "boolean",
+      "description": "In the recycle bin",
+      "x-harmonized-type": "boolean",
+      "x-raw-field": "IsDeleted",
+      "x-standardization": {
+        "from": "IsDeleted",
+        "transform": [
+          "to_bool"
+        ]
+      }
+    },
+    "created_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Created timestamp",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "CreatedDate",
+      "x-standardization": {
+        "from": "CreatedDate",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "created_by_id": {
+      "type": "string",
+      "description": "Created by user",
+      "x-harmonized-type": "string",
+      "x-raw-field": "CreatedById",
+      "x-standardization": {
+        "from": "CreatedById",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "last_modified_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last modified timestamp",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "LastModifiedDate",
+      "x-standardization": {
+        "from": "LastModifiedDate",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "last_modified_by_id": {
+      "type": "string",
+      "description": "Last modified by user",
+      "x-harmonized-type": "string",
+      "x-raw-field": "LastModifiedById",
+      "x-standardization": {
+        "from": "LastModifiedById",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "system_modstamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "System modification timestamp",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "SystemModstamp",
+      "x-standardization": {
+        "from": "SystemModstamp",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "promotion_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Promotion code applied to the order",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Promotion_Code__c",
+      "x-standardization": {
+        "from": "Promotion_Code__c",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "bill_to_contact_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Billed contact id (18-char ids normalised to 15)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "BillToContactId",
+      "x-standardization": {
+        "from": "BillToContactId",
+        "transform": [
+          "trim",
+          {
+            "left": 15
+          }
+        ]
+      }
+    },
+    "ship_to_contact_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Shipped-to contact id (normalised to 15 chars)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "ShipToContactId",
+      "x-standardization": {
+        "from": "ShipToContactId",
+        "transform": [
+          "trim",
+          {
+            "left": 15
+          }
+        ]
+      }
+    },
+    "order_status": {
+      "type": "string",
+      "enum": [
+        "placed",
+        "fulfilled",
+        "cancelled",
+        "returned"
+      ],
+      "description": "Order status (shared value list)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "Status",
+        "transform": [
+          "trim",
+          {
+            "map": "order_status"
+          }
+        ]
+      }
+    },
+    "sales_channel": {
+      "type": "string",
+      "enum": [
+        "web",
+        "app",
+        "customer_care",
+        "retail",
+        "marketplace",
+        "other"
+      ],
+      "description": "Sales channel (shared value list)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Sales_Channel__c",
+      "x-standardization": {
+        "from": "Sales_Channel__c",
+        "transform": [
+          "trim",
+          {
+            "map": "order_channel"
+          }
+        ]
+      }
+    },
+    "billing_country_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Billing country ISO-2",
+      "x-harmonized-type": "string",
+      "x-raw-field": "BillingCountryCode",
+      "x-standardization": {
+        "coalesce": [
+          {
+            "from": "BillingCountryCode",
+            "transform": [
+              "trim",
+              "upper"
+            ]
+          },
+          {
+            "from": "BillingCountry",
+            "transform": [
+              "trim",
+              {
+                "map": "country_name_to_iso2"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "shipping_country_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Shipping country ISO-2",
+      "x-harmonized-type": "string",
+      "x-raw-field": "ShippingCountryCode",
+      "x-standardization": {
+        "coalesce": [
+          {
+            "from": "ShippingCountryCode",
+            "transform": [
+              "trim",
+              "upper"
+            ]
+          },
+          {
+            "from": "ShippingCountry",
+            "transform": [
+              "trim",
+              {
+                "map": "country_name_to_iso2"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "bill_to_contact_id_raw": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "BillToContactId exactly as delivered (15 or 18 characters)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "BillToContactId"
+      }
+    }
+  }
+}

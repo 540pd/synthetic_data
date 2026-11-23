@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "salesforce_order_item",
+  "description": "Harmonized (cleaned, standardised) salesforce OrderItem: one row per source record.",
+  "x-schema-kind": "harmonized",
+  "x-layer": "harmonized",
+  "x-client-id": "cpg_demo",
+  "x-source-system": "salesforce",
+  "x-source-object": "OrderItem",
+  "x-source-contract": "data_model/data_schema/raw/commercial/commerce/salesforce/order_management/salesforce_order_item.schema.json",
+  "x-composed-from": [
+    "data_model/mappings/cpg_demo/harmonized/salesforce/order_item.harmonize.json",
+    "data_model/data_schema/raw/commercial/commerce/salesforce/order_management/salesforce_order_item.schema.json"
+  ],
+  "x-file": "data/harmonized/commercial/commerce/salesforce/order_management/salesforce_order_item.csv",
+  "x-grain": "one row per source record",
+  "x-primary-key": [
+    "order_item_id"
+  ],
+  "x-column-order": [
+    "client_id",
+    "as_of_date",
+    "order_item_id",
+    "order_item_number",
+    "order_id",
+    "product_id",
+    "pricebook_entry_id",
+    "original_order_item_id",
+    "quantity",
+    "unit_price",
+    "list_price",
+    "total_price",
+    "is_deleted",
+    "created_date",
+    "created_by_id",
+    "last_modified_date",
+    "last_modified_by_id",
+    "system_modstamp",
+    "discount_amount"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "client_id",
+    "as_of_date",
+    "order_item_id",
+    "order_item_number",
+    "order_id",
+    "product_id",
+    "pricebook_entry_id",
+    "quantity",
+    "unit_price",
+    "is_deleted",
+    "created_date",
+    "created_by_id",
+    "last_modified_date",
+    "last_modified_by_id",
+    "system_modstamp"
+  ],
+  "properties": {
+    "client_id": {
+      "type": "string",
+      "description": "Client / tenant",
+      "x-harmonized-type": "string"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Extract (snapshot) date of the raw file",
+      "x-harmonized-type": "date"
+    },
+    "order_item_id": {
+      "type": "string",
+      "description": "Record Id (key prefix 802)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Id",
+      "x-standardization": {
+        "from": "Id",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "order_item_number": {
+      "type": "string",
+      "description": "Auto-number line number",
+      "x-harmonized-type": "string",
+      "x-raw-field": "OrderItemNumber",
+      "x-standardization": {
+        "from": "OrderItemNumber",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "order_id": {
+      "type": "string",
+      "description": "Parent order",
+      "x-harmonized-type": "string",
+      "x-raw-field": "OrderId",
+      "x-standardization": {
+        "from": "OrderId",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "product_id": {
+      "type": "string",
+      "description": "Product",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Product2Id",
+      "x-standardization": {
+        "from": "Product2Id",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "pricebook_entry_id": {
+      "type": "string",
+      "description": "Price book entry",
+      "x-harmonized-type": "string",
+      "x-raw-field": "PricebookEntryId",
+      "x-standardization": {
+        "from": "PricebookEntryId",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "original_order_item_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Line this one reduces (returns)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "OriginalOrderItemId",
+      "x-standardization": {
+        "from": "OriginalOrderItemId",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "quantity": {
+      "type": "number",
+      "description": "Quantity",
+      "x-harmonized-type": "number",
+      "x-raw-field": "Quantity",
+      "x-standardization": {
+        "from": "Quantity",
+        "transform": [
+          "to_number"
+        ]
+      }
+    },
+    "unit_price": {
+      "type": "number",
+      "description": "Unit selling price",
+      "x-harmonized-type": "number",
+      "x-raw-field": "UnitPrice",
+      "x-standardization": {
+        "from": "UnitPrice",
+        "transform": [
+          "to_number"
+        ]
+      }
+    },
+    "list_price": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "List price",
+      "x-harmonized-type": "number",
+      "x-raw-field": "ListPrice",
+      "x-standardization": {
+        "from": "ListPrice",
+        "transform": [
+          "to_number"
+        ]
+      }
+    },
+    "total_price": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Quantity x UnitPrice",
+      "x-harmonized-type": "number",
+      "x-raw-field": "TotalPrice",
+      "x-standardization": {
+        "from": "TotalPrice",
+        "transform": [
+          "to_number"
+        ]
+      }
+    },
+    "is_deleted": {
+      "type": "boolean",
+      "description": "In the recycle bin",
+      "x-harmonized-type": "boolean",
+      "x-raw-field": "IsDeleted",
+      "x-standardization": {
+        "from": "IsDeleted",
+        "transform": [
+          "to_bool"
+        ]
+      }
+    },
+    "created_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Created timestamp",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "CreatedDate",
+      "x-standardization": {
+        "from": "CreatedDate",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "created_by_id": {
+      "type": "string",
+      "description": "Created by user",
+      "x-harmonized-type": "string",
+      "x-raw-field": "CreatedById",
+      "x-standardization": {
+        "from": "CreatedById",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "last_modified_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last modified timestamp",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "LastModifiedDate",
+      "x-standardization": {
+        "from": "LastModifiedDate",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "last_modified_by_id": {
+      "type": "string",
+      "description": "Last modified by user",
+      "x-harmonized-type": "string",
+      "x-raw-field": "LastModifiedById",
+      "x-standardization": {
+        "from": "LastModifiedById",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "system_modstamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "System modification timestamp",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "SystemModstamp",
+      "x-standardization": {
+        "from": "SystemModstamp",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "discount_amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Discount applied to this line (promotions)",
+      "x-harmonized-type": "number",
+      "x-raw-field": "Discount_Amount__c",
+      "x-standardization": {
+        "from": "Discount_Amount__c",
+        "transform": [
+          "to_number"
+        ]
+      }
+    }
+  }
+}

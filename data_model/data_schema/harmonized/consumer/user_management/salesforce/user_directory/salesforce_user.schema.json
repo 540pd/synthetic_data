@@ -1,0 +1,682 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "salesforce_user",
+  "description": "Harmonized (cleaned, standardised) salesforce User: one row per source record.",
+  "x-schema-kind": "harmonized",
+  "x-layer": "harmonized",
+  "x-client-id": "cpg_demo",
+  "x-source-system": "salesforce",
+  "x-source-object": "User",
+  "x-source-contract": "data_model/data_schema/raw/consumer/user_management/salesforce/user_directory/salesforce_user.schema.json",
+  "x-composed-from": [
+    "data_model/mappings/cpg_demo/harmonized/salesforce/user.harmonize.json",
+    "data_model/data_schema/raw/consumer/user_management/salesforce/user_directory/salesforce_user.schema.json"
+  ],
+  "x-file": "data/harmonized/consumer/user_management/salesforce/user_directory/salesforce_user.csv",
+  "x-grain": "one row per source record",
+  "x-primary-key": [
+    "user_id"
+  ],
+  "x-column-order": [
+    "client_id",
+    "as_of_date",
+    "last_viewed_date",
+    "time_zone_sid_key",
+    "system_modstamp",
+    "account_id",
+    "number_of_failed_logins",
+    "individual_id",
+    "last_referenced_date",
+    "last_password_change_date",
+    "last_modified_by_id",
+    "language_locale_key",
+    "postal_code",
+    "is_active",
+    "profile_id",
+    "geocode_accuracy",
+    "email_encoding_key",
+    "community_nickname",
+    "created_date",
+    "last_modified_date",
+    "created_by_id",
+    "federation_identifier",
+    "last_name",
+    "street",
+    "locale_sid_key",
+    "user_type",
+    "user_id",
+    "alias",
+    "last_login_date",
+    "state",
+    "latitude",
+    "longitude",
+    "email",
+    "phone",
+    "mobile_phone",
+    "first_name",
+    "full_name",
+    "city",
+    "country",
+    "contact_id",
+    "username",
+    "account_type"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "client_id",
+    "as_of_date",
+    "time_zone_sid_key",
+    "system_modstamp",
+    "last_modified_by_id",
+    "language_locale_key",
+    "is_active",
+    "profile_id",
+    "email_encoding_key",
+    "community_nickname",
+    "created_date",
+    "last_modified_date",
+    "created_by_id",
+    "last_name",
+    "locale_sid_key",
+    "user_type",
+    "user_id",
+    "alias",
+    "email",
+    "full_name",
+    "username",
+    "account_type"
+  ],
+  "properties": {
+    "client_id": {
+      "type": "string",
+      "description": "Client / tenant",
+      "x-harmonized-type": "string"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Extract (snapshot) date of the raw file",
+      "x-harmonized-type": "date"
+    },
+    "last_viewed_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Last viewed by current user",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "LastViewedDate",
+      "x-standardization": {
+        "from": "LastViewedDate",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "time_zone_sid_key": {
+      "type": "string",
+      "description": "Time zone (e.g. America/New_York)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "TimeZoneSidKey",
+      "x-standardization": {
+        "from": "TimeZoneSidKey",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "system_modstamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "System modification timestamp",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "SystemModstamp",
+      "x-standardization": {
+        "from": "SystemModstamp",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "account_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Account of the linked contact (portal users)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "AccountId",
+      "x-standardization": {
+        "from": "AccountId",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "number_of_failed_logins": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Failed logins since last success",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "NumberOfFailedLogins",
+      "x-standardization": {
+        "from": "NumberOfFailedLogins",
+        "transform": [
+          "to_int"
+        ]
+      }
+    },
+    "individual_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Individual (data privacy / consent) record",
+      "x-harmonized-type": "string",
+      "x-raw-field": "IndividualId",
+      "x-standardization": {
+        "from": "IndividualId",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "last_referenced_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Last referenced by current user",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "LastReferencedDate",
+      "x-standardization": {
+        "from": "LastReferencedDate",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "last_password_change_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Last password change",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "LastPasswordChangeDate",
+      "x-standardization": {
+        "from": "LastPasswordChangeDate",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "last_modified_by_id": {
+      "type": "string",
+      "description": "Last modified by user",
+      "x-harmonized-type": "string",
+      "x-raw-field": "LastModifiedById",
+      "x-standardization": {
+        "from": "LastModifiedById",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "language_locale_key": {
+      "type": "string",
+      "description": "Language (e.g. en_US)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "LanguageLocaleKey",
+      "x-standardization": {
+        "from": "LanguageLocaleKey",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "postal_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Postal code",
+      "x-harmonized-type": "string",
+      "x-raw-field": "PostalCode",
+      "x-standardization": {
+        "from": "PostalCode",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "is_active": {
+      "type": "boolean",
+      "description": "Active login",
+      "x-harmonized-type": "boolean",
+      "x-raw-field": "IsActive",
+      "x-standardization": {
+        "from": "IsActive",
+        "transform": [
+          "to_bool"
+        ]
+      }
+    },
+    "profile_id": {
+      "type": "string",
+      "description": "Profile",
+      "x-harmonized-type": "string",
+      "x-raw-field": "ProfileId",
+      "x-standardization": {
+        "from": "ProfileId",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "geocode_accuracy": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Geocode accuracy",
+      "x-harmonized-type": "string",
+      "x-raw-field": "GeocodeAccuracy",
+      "x-raw-allowed-values": [
+        "Address",
+        "NearAddress",
+        "Block",
+        "Street",
+        "ExtendedZip",
+        "Zip",
+        "Neighborhood",
+        "City",
+        "County",
+        "State",
+        "Unknown"
+      ],
+      "x-standardization": {
+        "from": "GeocodeAccuracy",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "email_encoding_key": {
+      "type": "string",
+      "description": "Email encoding (e.g. UTF-8)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "EmailEncodingKey",
+      "x-standardization": {
+        "from": "EmailEncodingKey",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "community_nickname": {
+      "type": "string",
+      "description": "Nickname shown in communities",
+      "x-harmonized-type": "string",
+      "x-raw-field": "CommunityNickname",
+      "x-standardization": {
+        "from": "CommunityNickname",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "created_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Created timestamp",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "CreatedDate",
+      "x-standardization": {
+        "from": "CreatedDate",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "last_modified_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last modified timestamp",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "LastModifiedDate",
+      "x-standardization": {
+        "from": "LastModifiedDate",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "created_by_id": {
+      "type": "string",
+      "description": "Created by user",
+      "x-harmonized-type": "string",
+      "x-raw-field": "CreatedById",
+      "x-standardization": {
+        "from": "CreatedById",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "federation_identifier": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "SSO federation Id",
+      "x-harmonized-type": "string",
+      "x-raw-field": "FederationIdentifier",
+      "x-standardization": {
+        "from": "FederationIdentifier",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "last_name": {
+      "type": "string",
+      "description": "Last name",
+      "x-harmonized-type": "string",
+      "x-raw-field": "LastName",
+      "x-standardization": {
+        "from": "LastName",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "street": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Street",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Street",
+      "x-standardization": {
+        "from": "Street",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "locale_sid_key": {
+      "type": "string",
+      "description": "Locale (e.g. en_US)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "LocaleSidKey",
+      "x-standardization": {
+        "from": "LocaleSidKey",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "user_type": {
+      "type": "string",
+      "description": "License category: Standard = internal; CspLitePortal / CustomerSuccess / PowerCustomerSuccess = external customer users",
+      "x-harmonized-type": "string",
+      "x-raw-field": "UserType",
+      "x-raw-allowed-values": [
+        "Standard",
+        "PowerPartner",
+        "PowerCustomerSuccess",
+        "CustomerSuccess",
+        "CspLitePortal",
+        "CsnOnly",
+        "Guest"
+      ],
+      "x-standardization": {
+        "from": "UserType",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "user_id": {
+      "type": "string",
+      "description": "Record Id (key prefix 005)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Id",
+      "x-standardization": {
+        "from": "Id",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "alias": {
+      "type": "string",
+      "description": "Short display alias",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Alias",
+      "x-standardization": {
+        "from": "Alias",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "last_login_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Last successful login",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "LastLoginDate",
+      "x-standardization": {
+        "from": "LastLoginDate",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "state": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "State",
+      "x-harmonized-type": "string",
+      "x-raw-field": "state",
+      "x-standardization": {
+        "from": "state",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "latitude": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Latitude",
+      "x-harmonized-type": "number",
+      "x-raw-field": "latitude",
+      "x-standardization": {
+        "from": "latitude",
+        "transform": [
+          "to_number"
+        ]
+      }
+    },
+    "longitude": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Longitude",
+      "x-harmonized-type": "number",
+      "x-raw-field": "longitude",
+      "x-standardization": {
+        "from": "longitude",
+        "transform": [
+          "to_number"
+        ]
+      }
+    },
+    "email": {
+      "type": "string",
+      "description": "Email",
+      "x-harmonized-type": "string",
+      "x-raw-field": "email",
+      "x-standardization": {
+        "from": "email",
+        "transform": [
+          "trim",
+          "lower"
+        ]
+      }
+    },
+    "phone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Phone",
+      "x-harmonized-type": "string",
+      "x-raw-field": "phone",
+      "x-standardization": {
+        "from": "phone",
+        "transform": [
+          "e164"
+        ]
+      }
+    },
+    "mobile_phone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mobile phone",
+      "x-harmonized-type": "string",
+      "x-raw-field": "mobilephone",
+      "x-standardization": {
+        "from": "mobilephone",
+        "transform": [
+          "e164"
+        ]
+      }
+    },
+    "first_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "First name",
+      "x-harmonized-type": "string",
+      "x-raw-field": "firstname",
+      "x-standardization": {
+        "from": "firstname",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "full_name": {
+      "type": "string",
+      "description": "Read-only compound full name",
+      "x-harmonized-type": "string",
+      "x-raw-field": "name",
+      "x-standardization": {
+        "from": "name",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "city": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "City",
+      "x-harmonized-type": "string",
+      "x-raw-field": "city",
+      "x-standardization": {
+        "from": "city",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Country",
+      "x-harmonized-type": "string",
+      "x-raw-field": "country",
+      "x-standardization": {
+        "from": "country",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "contact_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Contact this user represents (Experience Cloud / portal users) - the consumer link",
+      "x-harmonized-type": "string",
+      "x-raw-field": "contactid",
+      "x-standardization": {
+        "from": "contactid",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "username": {
+      "type": "string",
+      "description": "Login name (lower-case)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Username",
+      "x-standardization": {
+        "from": "Username",
+        "transform": [
+          "trim",
+          "lower"
+        ]
+      }
+    },
+    "account_type": {
+      "type": "string",
+      "enum": [
+        "consumer",
+        "internal",
+        "partner",
+        "guest"
+      ],
+      "description": "Account type (shared value list)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "UserType",
+        "transform": [
+          "trim",
+          {
+            "map": "user_type_to_account_type"
+          }
+        ]
+      }
+    }
+  }
+}

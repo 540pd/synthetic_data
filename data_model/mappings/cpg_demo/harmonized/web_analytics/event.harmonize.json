@@ -1,0 +1,249 @@
+{
+  "dataset": "clickstream_events",
+  "source_contract": "data_model/data_schema/raw/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.schema.json",
+  "record_id": "eventId",
+  "primary_key": [
+    "event_id"
+  ],
+  "distinct_on": "eventId",
+  "grain": "one row per event (exact duplicate deliveries of an eventId collapsed)",
+  "exclude": [
+    "customerId"
+  ],
+  "rename": {
+    "eventId": "event_id",
+    "userId": "web_user_id",
+    "rdUserId": "device_id",
+    "gaClientId": "ga_client_id",
+    "visitId": "visit_id",
+    "eventName": "event_name",
+    "eventCategory": "event_category",
+    "eventHitCount": "event_hit_count",
+    "userProperties{userid}": "login_user_id",
+    "event_ts": "event_ts",
+    "ingestion_ts": "ingestion_ts"
+  },
+  "columns": {
+    "event_type": {
+      "expr": {
+        "from": "eventName",
+        "transform": [
+          "trim",
+          {
+            "map": "web_event_type"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Event type (shared value list)",
+      "required": true
+    },
+    "traffic_medium": {
+      "expr": {
+        "from": "session.medium",
+        "transform": [
+          "trim",
+          "lower",
+          {
+            "map": "web_traffic_medium"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Traffic medium (shared value list)",
+      "allowed_values": [
+        "organic",
+        "paid_search",
+        "social",
+        "email",
+        "referral",
+        "display",
+        "affiliate",
+        "direct",
+        "unknown"
+      ]
+    },
+    "device_type": {
+      "expr": {
+        "from": "device.deviceType",
+        "transform": [
+          "trim",
+          "lower",
+          {
+            "map": "web_device_type"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Device type",
+      "allowed_values": [
+        "mobile",
+        "desktop",
+        "tablet",
+        "other"
+      ],
+      "replaces": "device.deviceType"
+    },
+    "geo_country_code": {
+      "expr": {
+        "from": "geo.country",
+        "transform": [
+          "trim",
+          {
+            "map": "country_name_to_iso2"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "IP country ISO-2"
+    },
+    "page_type": {
+      "expr": {
+        "from": "eventProperties{page_type}",
+        "transform": [
+          "trim",
+          {
+            "map": "web_page_type"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Page template (shared value list)",
+      "allowed_values": [
+        "home",
+        "listing",
+        "product_detail",
+        "article",
+        "recipe",
+        "nutrition",
+        "search_results",
+        "cart",
+        "checkout",
+        "account",
+        "other"
+      ]
+    },
+    "content_group": {
+      "expr": {
+        "from": "pageProperties{content_group}",
+        "transform": [
+          "trim",
+          {
+            "map": "web_content_group"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Site section (shared value list)",
+      "allowed_values": [
+        "shop",
+        "product",
+        "inspiration",
+        "nutrition",
+        "recipes",
+        "occasions",
+        "sustainability",
+        "account",
+        "other"
+      ]
+    },
+    "content_topic": {
+      "expr": {
+        "from": "pageProperties{content_topic}",
+        "transform": [
+          "trim",
+          {
+            "map": "web_content_topic"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Content topic (shared catalogue)",
+      "allowed_values": [
+        "indulgence",
+        "balance",
+        "nutrition",
+        "portion",
+        "restriction",
+        "occasion_ideas",
+        "recipes",
+        "gifting",
+        "sourcing",
+        "sustainability",
+        "self_care",
+        "product_info"
+      ]
+    },
+    "occasion": {
+      "expr": {
+        "from": "pageProperties{occasion}",
+        "transform": [
+          "trim",
+          {
+            "map": "web_occasion"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Occasion (shared value list)",
+      "allowed_values": [
+        "coffee_break",
+        "after_dinner",
+        "tv_evening",
+        "sharing",
+        "gifting",
+        "lunchbox",
+        "other"
+      ]
+    },
+    "product_category": {
+      "expr": {
+        "from": "eventProperties{category}",
+        "transform": [
+          "trim",
+          {
+            "map": "product_category"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Product category (shared value list)",
+      "allowed_values": [
+        "cookies",
+        "chocolate",
+        "beauty",
+        "other"
+      ]
+    },
+    "consent_analytics": {
+      "expr": {
+        "from": "consents.purposes[name=analytics].isConsented",
+        "transform": [
+          "to_bool"
+        ]
+      },
+      "type": "boolean",
+      "description": "Analytics purpose consented"
+    },
+    "consent_personalization": {
+      "expr": {
+        "from": "consents.purposes[name=personalization].isConsented",
+        "transform": [
+          "to_bool"
+        ]
+      },
+      "type": "boolean",
+      "description": "Personalization purpose consented"
+    },
+    "consent_advertising": {
+      "expr": {
+        "from": "consents.purposes[name=advertising].isConsented",
+        "transform": [
+          "to_bool"
+        ]
+      },
+      "type": "boolean",
+      "description": "Advertising purpose consented"
+    }
+  }
+}

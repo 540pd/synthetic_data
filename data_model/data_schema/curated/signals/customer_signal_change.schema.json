@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "customer_signal_change",
   "description": "Per customer per indicator: baseline vs window value, change and direction (3 vs 3 months). Indicators are defined in indicator_catalog.csv.",
-  "x-schema-kind": "curated",
+  "x-schema-kind": "signal",
   "x-layer": "curated",
   "x-domain": "signals",
   "x-model-version": "0.1.0",
@@ -13,10 +13,10 @@
     "indicator_code"
   ],
   "x-source-tables": [
-    "curated.engagement.customer_web_activity_monthly",
-    "curated.engagement.customer_content_theme_monthly",
-    "curated.commerce.customer_purchase_monthly",
-    "curated.commerce.customer_purchase_mix_monthly",
+    "curated.signals.customer_web_activity_monthly",
+    "curated.signals.customer_content_theme_monthly",
+    "curated.signals.customer_purchase_monthly",
+    "curated.signals.customer_purchase_mix_monthly",
     "data_model/curated_model/indicator_catalog.csv"
   ],
   "x-parameters": {
@@ -192,8 +192,8 @@
     }
   ],
   "x-conventions": {
-    "files": "data/curated/<domain>/<table>.csv",
-    "inputs": "Curated tables read only harmonized canonical tables and other curated tables - never raw.",
+    "files": "data/curated/signals/<table>.csv",
+    "inputs": "Signal tables read only curated domain tables (customer, engagement, commerce) and other signal tables - never raw or harmonized.",
     "customer_key": "Every per-customer table is keyed by customer_id from customer_identity_map; behaviour reaches a customer through its identity refs (login_ref / browser_ref / buyer_ref).",
     "ground_truth": "The seed manifest is never an input; it is only used afterwards to test that evidence separates seeded roles.",
     "inference": "Curated stops at evidence. Labels (Understanding Need, Brand Act, confidence, alternative readings) belong to the Hidden Signals inference layer."

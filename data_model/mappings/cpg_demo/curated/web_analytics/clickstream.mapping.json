@@ -1,0 +1,454 @@
+{
+  "client_id": "cpg_demo",
+  "source_system": "web_analytics",
+  "source_object": "event",
+  "dataset": "clickstream_events",
+  "stage": "curated",
+  "source_schema": "data_model/data_schema/harmonized/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.schema.json",
+  "canonical_domain": "engagement",
+  "canonical_model_version": {
+    "engagement": "0.4.0",
+    "customer": "0.8.0"
+  },
+  "mapping_version": "0.3.0",
+  "record_id": "event_id",
+  "value_maps": "data_model/mappings/cpg_demo/value_maps.json",
+  "defaults": {},
+  "notes": [
+    "One raw record = one event. Sessions, browsers and consent are taken once per visit / browser with distinct_on.",
+    "Duplicate deliveries of an eventId collapse to one digital_event row (distinct_on eventId).",
+    "Identity is recorded as refs (web.ga_client_id / salesforce.user_id / web.device_id); customer_id is resolved in golden.",
+    "gaClientId delivered as a JSON number (known defect) is read as text and may have lost digits: such events get a different browser_ref.",
+    "customerId duplicates userId and is not mapped."
+  ],
+  "targets": [
+    {
+      "entity": "digital_session",
+      "emit": [
+        {
+          "label": "one row per visit",
+          "distinct_on": "visit_id",
+          "lineage": {
+            "source_object": "visit",
+            "record_id": "visit_id"
+          },
+          "columns": {
+            "session_id": {
+              "template": "web_analytics:visit:{visit_id}"
+            },
+            "touchpoint": {
+              "const": "web"
+            },
+            "browser_ref": {
+              "template": "web.ga_client_id:{ga_client_id}"
+            },
+            "device_ref": {
+              "template": "web.device_id:{device_id}"
+            },
+            "login_ref": {
+              "template": "salesforce.user_id:{login_user_id}"
+            },
+            "session_start_at": {
+              "from": "session_start_time"
+            },
+            "session_number": {
+              "from": "session_number"
+            },
+            "is_first_session": {
+              "from": "session_first_time_user"
+            },
+            "traffic_medium": {
+              "from": "traffic_medium"
+            },
+            "traffic_source": {
+              "from": "session_source"
+            },
+            "campaign": {
+              "from": "session_campaign"
+            },
+            "campaign_content": {
+              "from": "session_content"
+            },
+            "social_post_ref": {
+              "template": "sprinklr.post_id:{event_social_post_id}"
+            },
+            "landing_page_path": {
+              "from": "session_first_page"
+            },
+            "device_type": {
+              "from": "device_type"
+            },
+            "os": {
+              "from": "device_os"
+            },
+            "browser": {
+              "from": "device_browser"
+            },
+            "geo_country_code": {
+              "from": "geo_country_code"
+            },
+            "geo_region": {
+              "from": "geo_region",
+              "transform": [
+                "upper"
+              ]
+            },
+            "geo_city": {
+              "from": "geo_city"
+            },
+            "market": {
+              "from": "page_market",
+              "transform": [
+                "upper"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entity": "digital_event",
+      "emit": [
+        {
+          "label": "one row per event (duplicates collapsed)",
+          "distinct_on": "event_id",
+          "columns": {
+            "event_id": {
+              "template": "web_analytics:event:{event_id}"
+            },
+            "session_id": {
+              "template": "web_analytics:visit:{visit_id}"
+            },
+            "browser_ref": {
+              "template": "web.ga_client_id:{ga_client_id}"
+            },
+            "login_ref": {
+              "template": "salesforce.user_id:{login_user_id}"
+            },
+            "event_at": {
+              "from": "event_ts"
+            },
+            "received_at": {
+              "from": "ingestion_ts"
+            },
+            "event_type": {
+              "from": "event_type"
+            },
+            "page_path": {
+              "from": "page_path"
+            },
+            "page_type": {
+              "from": "page_type"
+            },
+            "content_group": {
+              "from": "content_group"
+            },
+            "content_topic": {
+              "from": "content_topic"
+            },
+            "content_topic_raw": {
+              "from": "page_content_topic"
+            },
+            "occasion": {
+              "from": "occasion"
+            },
+            "content_id": {
+              "from": "event_content_id"
+            },
+            "search_term": {
+              "from": "event_search_term"
+            },
+            "search_results_count": {
+              "from": "event_results_count"
+            },
+            "product_key": {
+              "from": "event_order_product_key"
+            },
+            "product_category": {
+              "from": "product_category"
+            },
+            "quantity": {
+              "from": "event_quantity"
+            },
+            "unit_price": {
+              "from": "event_price"
+            },
+            "currency": {
+              "from": "event_currency",
+              "transform": [
+                "upper"
+              ]
+            },
+            "transaction_ref": {
+              "from": "event_transaction_id"
+            },
+            "order_value": {
+              "from": "event_value"
+            },
+            "engagement_time_ms": {
+              "from": "event_engagement_time_msec"
+            },
+            "scroll_depth_pct": {
+              "from": "event_percent_scrolled"
+            },
+            "product_sku": {
+              "from": "event_sku"
+            },
+            "coupon_code": {
+              "from": "event_coupon"
+            },
+            "discount_amount": {
+              "from": "event_discount"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entity": "identity_link",
+      "canonical_domain": "customer",
+      "emit": [
+        {
+          "label": "browser (GA client id); prefers a logged-in event so the login link is captured",
+          "distinct_on": {
+            "key": "ga_client_id",
+            "prefer_not_null": "login_user_id"
+          },
+          "columns": {
+            "id_namespace": {
+              "const": "web.ga_client_id"
+            },
+            "id_value": {
+              "from": "ga_client_id"
+            },
+            "id_value_raw": {
+              "from": "ga_client_id"
+            },
+            "id_type": {
+              "const": "cookie"
+            },
+            "linked_via": {
+              "template": "salesforce.user_id:{login_user_id}"
+            },
+            "first_seen_at": {
+              "from": "event_ts"
+            }
+          }
+        },
+        {
+          "label": "platform user id",
+          "when": {
+            "not_null": "web_user_id"
+          },
+          "distinct_on": "web_user_id",
+          "columns": {
+            "id_namespace": {
+              "const": "web.user_id"
+            },
+            "id_value": {
+              "from": "web_user_id"
+            },
+            "id_value_raw": {
+              "from": "web_user_id"
+            },
+            "id_type": {
+              "const": "person_key"
+            },
+            "linked_via": {
+              "template": "salesforce.user_id:{login_user_id}"
+            },
+            "first_seen_at": {
+              "from": "event_ts"
+            }
+          }
+        },
+        {
+          "label": "device / platform profile",
+          "when": {
+            "not_null": "device_id"
+          },
+          "distinct_on": {
+            "key": "device_id",
+            "prefer_not_null": "login_user_id"
+          },
+          "columns": {
+            "id_namespace": {
+              "const": "web.device_id"
+            },
+            "id_value": {
+              "from": "device_id"
+            },
+            "id_value_raw": {
+              "from": "device_id"
+            },
+            "id_type": {
+              "const": "device"
+            },
+            "linked_via": {
+              "template": "web.ga_client_id:{ga_client_id}"
+            },
+            "first_seen_at": {
+              "from": "event_ts"
+            }
+          }
+        },
+        {
+          "label": "web transaction id (purchase)",
+          "when": {
+            "equals": {
+              "field": "event_name",
+              "value": "purchase"
+            }
+          },
+          "distinct_on": "event_transaction_id",
+          "columns": {
+            "id_namespace": {
+              "const": "web.transaction_id"
+            },
+            "id_value": {
+              "from": "event_transaction_id"
+            },
+            "id_value_raw": {
+              "from": "event_transaction_id"
+            },
+            "id_type": {
+              "const": "transaction_ref"
+            },
+            "linked_via": {
+              "template": "web.ga_client_id:{ga_client_id}"
+            },
+            "first_seen_at": {
+              "from": "event_ts"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entity": "consent",
+      "canonical_domain": "customer",
+      "emit": [
+        {
+          "label": "web consent per visit: analytics",
+          "distinct_on": "visit_id",
+          "lineage": {
+            "source_object": "visit",
+            "record_id": "visit_id"
+          },
+          "when": {
+            "not_null": "consent_analytics"
+          },
+          "columns": {
+            "consent_id": {
+              "template": "web_analytics:visit:{visit_id}:web_analytics"
+            },
+            "subject_ref": {
+              "template": "web.ga_client_id:{ga_client_id}"
+            },
+            "channel": {
+              "const": "web"
+            },
+            "purpose": {
+              "const": "analytics"
+            },
+            "status": {
+              "from": "consent_analytics",
+              "transform": [
+                "to_string",
+                {
+                  "map": "consented_flag_to_status"
+                }
+              ]
+            },
+            "captured_at": {
+              "from": "session_start_time"
+            },
+            "source_field": {
+              "const": "consents.purposes"
+            }
+          }
+        },
+        {
+          "label": "web consent per visit: personalization",
+          "distinct_on": "visit_id",
+          "lineage": {
+            "source_object": "visit",
+            "record_id": "visit_id"
+          },
+          "when": {
+            "not_null": "consent_personalization"
+          },
+          "columns": {
+            "consent_id": {
+              "template": "web_analytics:visit:{visit_id}:web_personalization"
+            },
+            "subject_ref": {
+              "template": "web.ga_client_id:{ga_client_id}"
+            },
+            "channel": {
+              "const": "web"
+            },
+            "purpose": {
+              "const": "personalization"
+            },
+            "status": {
+              "from": "consent_personalization",
+              "transform": [
+                "to_string",
+                {
+                  "map": "consented_flag_to_status"
+                }
+              ]
+            },
+            "captured_at": {
+              "from": "session_start_time"
+            },
+            "source_field": {
+              "const": "consents.purposes"
+            }
+          }
+        },
+        {
+          "label": "web consent per visit: advertising",
+          "distinct_on": "visit_id",
+          "lineage": {
+            "source_object": "visit",
+            "record_id": "visit_id"
+          },
+          "when": {
+            "not_null": "consent_advertising"
+          },
+          "columns": {
+            "consent_id": {
+              "template": "web_analytics:visit:{visit_id}:web_advertising"
+            },
+            "subject_ref": {
+              "template": "web.ga_client_id:{ga_client_id}"
+            },
+            "channel": {
+              "const": "web"
+            },
+            "purpose": {
+              "const": "advertising"
+            },
+            "status": {
+              "from": "consent_advertising",
+              "transform": [
+                "to_string",
+                {
+                  "map": "consented_flag_to_status"
+                }
+              ]
+            },
+            "captured_at": {
+              "from": "session_start_time"
+            },
+            "source_field": {
+              "const": "consents.purposes"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

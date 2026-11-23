@@ -1,0 +1,63 @@
+{
+  "dataset": "salesforce_user",
+  "source_contract": "data_model/data_schema/raw/consumer/user_management/salesforce/user_directory/salesforce_user.schema.json",
+  "record_id": "Id",
+  "primary_key": [
+    "user_id"
+  ],
+  "exclude_groups": [
+    "preference_flag",
+    "permission_flag",
+    "profile",
+    "email_settings",
+    "other"
+  ],
+  "exclude": [
+    "lastname_1"
+  ],
+  "rename": {
+    "Id": "user_id",
+    "contactid": "contact_id",
+    "firstname": "first_name",
+    "name": "full_name",
+    "mobilephone": "mobile_phone"
+  },
+  "columns": {
+    "username": {
+      "expr": {
+        "from": "Username",
+        "transform": [
+          "trim",
+          "lower"
+        ]
+      },
+      "type": "string",
+      "description": "Login name (lower-case)",
+      "replaces": "Username",
+      "required": true
+    },
+    "account_type": {
+      "expr": {
+        "from": "UserType",
+        "transform": [
+          "trim",
+          {
+            "map": "user_type_to_account_type"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Account type (shared value list)",
+      "allowed_values": [
+        "consumer",
+        "internal",
+        "partner",
+        "guest"
+      ],
+      "required": true
+    }
+  },
+  "defaults": {
+    "e164_country": "US"
+  }
+}

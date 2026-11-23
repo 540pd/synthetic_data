@@ -1,0 +1,13 @@
+{
+  "dataset": "salesforce_order_item",
+  "source_contract": "data_model/data_schema/raw/commercial/commerce/salesforce/order_management/salesforce_order_item.schema.json",
+  "record_id": "Id",
+  "primary_key": [
+    "order_item_id"
+  ],
+  "rename": {
+    "Id": "order_item_id",
+    "OrderId": "order_id",
+    "Product2Id": "product_id"
+  }
+}

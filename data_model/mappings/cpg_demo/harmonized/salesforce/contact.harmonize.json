@@ -1,0 +1,211 @@
+{
+  "dataset": "contact",
+  "source_contract": "data_model/data_schema/raw/consumer/user_management/salesforce/user_directory/contact.schema.json",
+  "record_id": "Id",
+  "primary_key": [
+    "contact_id"
+  ],
+  "rename": {
+    "Id": "contact_id",
+    "Name": "full_name",
+    "Birthdate": "birth_date",
+    "Gender": "gender"
+  },
+  "columns": {
+    "salutation": {
+      "expr": {
+        "from": "Salutation",
+        "transform": [
+          "trim",
+          "lower",
+          {
+            "strip": "."
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Salutation without punctuation",
+      "allowed_values": [
+        "mr",
+        "ms",
+        "mrs",
+        "mx",
+        "dr",
+        "prof"
+      ],
+      "replaces": "Salutation"
+    },
+    "gender_identity": {
+      "expr": {
+        "from": "Gender",
+        "transform": [
+          "trim",
+          {
+            "map": "gender_identity"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Gender identity (shared value list)",
+      "allowed_values": [
+        "female",
+        "male",
+        "nonbinary",
+        "not_listed",
+        "undisclosed"
+      ]
+    },
+    "acquisition_channel": {
+      "expr": {
+        "from": "LeadSource",
+        "transform": [
+          "trim",
+          {
+            "map": "acquisition_channel"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Acquisition channel (shared value list)",
+      "allowed_values": [
+        "website_signup",
+        "social",
+        "promotion",
+        "retail_partner",
+        "referral",
+        "sampling_event",
+        "customer_care",
+        "other",
+        "unknown"
+      ]
+    },
+    "mailing_state_code": {
+      "expr": {
+        "coalesce": [
+          {
+            "from": "MailingStateCode",
+            "transform": [
+              "trim",
+              "upper"
+            ]
+          },
+          {
+            "from": "MailingState",
+            "transform": [
+              "trim",
+              "upper",
+              {
+                "keep_if": "^[A-Z0-9]{1,3}$"
+              }
+            ]
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Mailing state / province code",
+      "replaces": "MailingStateCode"
+    },
+    "mailing_country_code": {
+      "expr": {
+        "coalesce": [
+          {
+            "from": "MailingCountryCode",
+            "transform": [
+              "trim",
+              "upper"
+            ]
+          },
+          {
+            "from": "MailingCountry",
+            "transform": [
+              "trim",
+              {
+                "map": "country_name_to_iso2"
+              }
+            ]
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Mailing country ISO-2 (code, else mapped from the free-text country)",
+      "replaces": "MailingCountryCode"
+    },
+    "household_size": {
+      "expr": {
+        "from": "Household_Size__c",
+        "transform": [
+          "to_int"
+        ]
+      },
+      "type": "integer",
+      "description": "Self-reported number of people in household",
+      "replaces": "Household_Size__c"
+    },
+    "loyalty_tier": {
+      "expr": {
+        "from": "Loyalty_Tier__c",
+        "transform": [
+          "trim",
+          "lower"
+        ]
+      },
+      "type": "string",
+      "description": "Loyalty tier",
+      "allowed_values": [
+        "none",
+        "bronze",
+        "silver",
+        "gold"
+      ],
+      "replaces": "Loyalty_Tier__c"
+    },
+    "loyalty_status": {
+      "expr": {
+        "from": "Loyalty_Status__c",
+        "transform": [
+          "trim",
+          "lower"
+        ]
+      },
+      "type": "string",
+      "description": "Loyalty membership status",
+      "allowed_values": [
+        "active",
+        "lapsed",
+        "cancelled"
+      ],
+      "replaces": "Loyalty_Status__c"
+    },
+    "phone_raw": {
+      "expr": {
+        "from": "Phone"
+      },
+      "type": "string",
+      "description": "Phone exactly as delivered (the standardised E.164 value is in the matching column)"
+    },
+    "mobile_phone_raw": {
+      "expr": {
+        "from": "MobilePhone"
+      },
+      "type": "string",
+      "description": "MobilePhone exactly as delivered (the standardised E.164 value is in the matching column)"
+    },
+    "home_phone_raw": {
+      "expr": {
+        "from": "HomePhone"
+      },
+      "type": "string",
+      "description": "HomePhone exactly as delivered (the standardised E.164 value is in the matching column)"
+    },
+    "other_phone_raw": {
+      "expr": {
+        "from": "OtherPhone"
+      },
+      "type": "string",
+      "description": "OtherPhone exactly as delivered (the standardised E.164 value is in the matching column)"
+    }
+  },
+  "defaults": {
+    "e164_country": "US"
+  }
+}

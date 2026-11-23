@@ -1,0 +1,1534 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "clickstream_events",
+  "description": "Harmonized (cleaned, standardised) web_analytics event: one row per source record.",
+  "x-schema-kind": "harmonized",
+  "x-layer": "harmonized",
+  "x-client-id": "cpg_demo",
+  "x-source-system": "web_analytics",
+  "x-source-object": "event",
+  "x-source-contract": "data_model/data_schema/raw/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.schema.json",
+  "x-composed-from": [
+    "data_model/mappings/cpg_demo/harmonized/web_analytics/event.harmonize.json",
+    "data_model/data_schema/raw/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.schema.json"
+  ],
+  "x-file": "data/harmonized/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.csv",
+  "x-grain": "one row per event (exact duplicate deliveries of an eventId collapsed)",
+  "x-primary-key": [
+    "event_id"
+  ],
+  "x-deduplication": "exact duplicate deliveries collapsed on eventId",
+  "x-column-order": [
+    "client_id",
+    "as_of_date",
+    "event_ts",
+    "ingestion_ts",
+    "event_id",
+    "event_name",
+    "event_category",
+    "event_hit_count",
+    "web_user_id",
+    "ga_client_id",
+    "device_id",
+    "visit_id",
+    "session_start_time",
+    "session_number",
+    "session_source",
+    "session_medium",
+    "session_campaign",
+    "session_content",
+    "session_first_page",
+    "session_first_time_user",
+    "page_url",
+    "page_title",
+    "page_referrer",
+    "page_path",
+    "page_hostname",
+    "page_language",
+    "page_load_time",
+    "page_content_type",
+    "page_name",
+    "page_environment",
+    "device_browser",
+    "device_browserversion",
+    "device_os",
+    "device_os_version",
+    "device_screen_height",
+    "device_screen_width",
+    "geo_country",
+    "geo_region",
+    "geo_city",
+    "consents_status",
+    "login_user_id",
+    "event_page_type",
+    "event_page_section",
+    "event_search_term",
+    "event_results_count",
+    "event_engagement_time_msec",
+    "event_percent_scrolled",
+    "event_content_id",
+    "event_product_id",
+    "event_product_name",
+    "event_product_family",
+    "event_order_product_key",
+    "event_price",
+    "event_currency",
+    "event_quantity",
+    "event_sku",
+    "event_item_variant",
+    "event_coupon",
+    "event_discount",
+    "event_transaction_id",
+    "event_value",
+    "event_social_post_id",
+    "event_social_message_id",
+    "event_social_platform",
+    "page_brand",
+    "page_market",
+    "page_category",
+    "page_sub_brand",
+    "page_content_group",
+    "page_content_topic",
+    "page_occasion",
+    "event_type",
+    "traffic_medium",
+    "device_type",
+    "geo_country_code",
+    "page_type",
+    "content_group",
+    "content_topic",
+    "occasion",
+    "product_category",
+    "consent_analytics",
+    "consent_personalization",
+    "consent_advertising"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "client_id",
+    "as_of_date",
+    "event_ts",
+    "ingestion_ts",
+    "event_id",
+    "event_name",
+    "event_hit_count",
+    "ga_client_id",
+    "visit_id",
+    "session_start_time",
+    "session_number",
+    "page_path",
+    "consents_status",
+    "event_type"
+  ],
+  "properties": {
+    "client_id": {
+      "type": "string",
+      "description": "Client / tenant",
+      "x-harmonized-type": "string"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Extract (snapshot) date of the raw file",
+      "x-harmonized-type": "date"
+    },
+    "event_ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the event happened (UTC)",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "event_ts",
+      "x-standardization": {
+        "from": "event_ts",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "ingestion_ts": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the platform received the event",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "ingestion_ts",
+      "x-standardization": {
+        "from": "ingestion_ts",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "event_id": {
+      "type": "string",
+      "description": "Event id (unique per event; at-least-once delivery may repeat it)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventId",
+      "x-standardization": {
+        "from": "eventId",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_name": {
+      "type": "string",
+      "description": "Event name (GA4-style recommended names)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventName",
+      "x-raw-allowed-values": [
+        "page_view",
+        "view_item",
+        "view_item_list",
+        "search",
+        "select_content",
+        "scroll",
+        "add_to_cart",
+        "remove_from_cart",
+        "begin_checkout",
+        "purchase",
+        "login",
+        "sign_up",
+        "share",
+        "view_promotion",
+        "select_promotion"
+      ],
+      "x-standardization": {
+        "from": "eventName",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product category",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventProperties{category}",
+      "x-raw-allowed-values": [
+        "Cookies",
+        "Chocolate",
+        "Beauty"
+      ],
+      "x-standardization": {
+        "from": "eventProperties{category}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_hit_count": {
+      "type": "integer",
+      "description": "Hits aggregated into this event",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "eventHitCount",
+      "x-standardization": {
+        "from": "eventHitCount",
+        "transform": [
+          "to_int"
+        ]
+      }
+    },
+    "web_user_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Platform user id; set only when the visitor is identified",
+      "x-harmonized-type": "string",
+      "x-raw-field": "userId",
+      "x-standardization": {
+        "from": "userId",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "ga_client_id": {
+      "type": "string",
+      "description": "Browser cookie id; stable per browser across visits",
+      "x-harmonized-type": "string",
+      "x-raw-field": "gaClientId",
+      "x-standardization": {
+        "from": "gaClientId",
+        "transform": [
+          "to_string",
+          "trim"
+        ]
+      }
+    },
+    "device_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Platform device / profile id",
+      "x-harmonized-type": "string",
+      "x-raw-field": "rdUserId",
+      "x-standardization": {
+        "from": "rdUserId",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "visit_id": {
+      "type": "string",
+      "description": "Visit (session) id",
+      "x-harmonized-type": "string",
+      "x-raw-field": "visitId",
+      "x-standardization": {
+        "from": "visitId",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "session_start_time": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Session start",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "session.startTime",
+      "x-standardization": {
+        "from": "session.startTime",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "session_number": {
+      "type": "integer",
+      "description": "Nth session of this browser (GA4 ga_session_number)",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "session.sessionNumber",
+      "x-standardization": {
+        "from": "session.sessionNumber",
+        "transform": [
+          "to_int"
+        ]
+      }
+    },
+    "session_source": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Traffic source (e.g. google / newsletter / instagram)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "session.source",
+      "x-standardization": {
+        "from": "session.source",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "session_medium": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Traffic medium",
+      "x-harmonized-type": "string",
+      "x-raw-field": "session.medium",
+      "x-raw-allowed-values": [
+        "organic",
+        "cpc",
+        "social",
+        "email",
+        "referral",
+        "display",
+        "affiliate",
+        "none"
+      ],
+      "x-standardization": {
+        "from": "session.medium",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "session_campaign": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Campaign name",
+      "x-harmonized-type": "string",
+      "x-raw-field": "session.campaign",
+      "x-standardization": {
+        "from": "session.campaign",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "session_content": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Campaign content / creative id",
+      "x-harmonized-type": "string",
+      "x-raw-field": "session.content",
+      "x-standardization": {
+        "from": "session.content",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "session_first_page": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Landing page path",
+      "x-harmonized-type": "string",
+      "x-raw-field": "session.firstPage",
+      "x-standardization": {
+        "from": "session.firstPage",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "session_first_time_user": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "First session of this browser",
+      "x-harmonized-type": "boolean",
+      "x-raw-field": "session.firstTimeUser",
+      "x-standardization": {
+        "from": "session.firstTimeUser",
+        "transform": [
+          "to_bool"
+        ]
+      }
+    },
+    "page_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Full URL",
+      "x-harmonized-type": "string",
+      "x-raw-field": "page.pageUrl",
+      "x-standardization": {
+        "from": "page.pageUrl",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "page_title": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Page title",
+      "x-harmonized-type": "string",
+      "x-raw-field": "page.pageTitle",
+      "x-standardization": {
+        "from": "page.pageTitle",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "page_referrer": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Referrer URL",
+      "x-harmonized-type": "string",
+      "x-raw-field": "page.pageReferrer",
+      "x-standardization": {
+        "from": "page.pageReferrer",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "page_path": {
+      "type": "string",
+      "description": "URL path",
+      "x-harmonized-type": "string",
+      "x-raw-field": "page.pagePath",
+      "x-standardization": {
+        "from": "page.pagePath",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "page_hostname": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Hostname",
+      "x-harmonized-type": "string",
+      "x-raw-field": "page.pageHostname",
+      "x-standardization": {
+        "from": "page.pageHostname",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "page_language": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Page language (e.g. en-US)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "page.pageLanguage",
+      "x-standardization": {
+        "from": "page.pageLanguage",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "page_load_time": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Load time in seconds",
+      "x-harmonized-type": "number",
+      "x-raw-field": "page.pageLoadTime",
+      "x-standardization": {
+        "from": "page.pageLoadTime",
+        "transform": [
+          "to_number"
+        ]
+      }
+    },
+    "page_content_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Page type",
+      "x-harmonized-type": "string",
+      "x-raw-field": "page.pageContentType",
+      "x-raw-allowed-values": [
+        "content",
+        "product",
+        "listing",
+        "search",
+        "account",
+        "checkout"
+      ],
+      "x-standardization": {
+        "from": "page.pageContentType",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "page_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Page name",
+      "x-harmonized-type": "string",
+      "x-raw-field": "page.pageName",
+      "x-standardization": {
+        "from": "page.pageName",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "page_environment": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Site environment",
+      "x-harmonized-type": "string",
+      "x-raw-field": "page.environment",
+      "x-raw-allowed-values": [
+        "production",
+        "staging"
+      ],
+      "x-standardization": {
+        "from": "page.environment",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "device_browser": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Browser",
+      "x-harmonized-type": "string",
+      "x-raw-field": "device.browser",
+      "x-standardization": {
+        "from": "device.browser",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "device_browserversion": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Browser version",
+      "x-harmonized-type": "string",
+      "x-raw-field": "device.browserversion",
+      "x-standardization": {
+        "from": "device.browserversion",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "device_os": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Operating system",
+      "x-harmonized-type": "string",
+      "x-raw-field": "device.os",
+      "x-standardization": {
+        "from": "device.os",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "device_os_version": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "OS version",
+      "x-harmonized-type": "string",
+      "x-raw-field": "device.osVersion",
+      "x-standardization": {
+        "from": "device.osVersion",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "device_screen_height": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Screen height (px)",
+      "x-harmonized-type": "number",
+      "x-raw-field": "device.screenHeight",
+      "x-standardization": {
+        "from": "device.screenHeight",
+        "transform": [
+          "to_number"
+        ]
+      }
+    },
+    "device_screen_width": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Screen width (px)",
+      "x-harmonized-type": "number",
+      "x-raw-field": "device.screenWidth",
+      "x-standardization": {
+        "from": "device.screenWidth",
+        "transform": [
+          "to_number"
+        ]
+      }
+    },
+    "geo_country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Country name",
+      "x-harmonized-type": "string",
+      "x-raw-field": "geo.country",
+      "x-standardization": {
+        "from": "geo.country",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "geo_region": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Region / state code",
+      "x-harmonized-type": "string",
+      "x-raw-field": "geo.region",
+      "x-standardization": {
+        "from": "geo.region",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "geo_city": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "City",
+      "x-harmonized-type": "string",
+      "x-raw-field": "geo.city",
+      "x-standardization": {
+        "from": "geo.city",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "consents_status": {
+      "type": "string",
+      "description": "Overall consent state",
+      "x-harmonized-type": "string",
+      "x-raw-field": "consents.status",
+      "x-raw-allowed-values": [
+        "granted",
+        "partial",
+        "denied"
+      ],
+      "x-standardization": {
+        "from": "consents.status",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "login_user_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Salesforce User Id of the logged-in consumer (login link to the customer)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "userProperties{userid}",
+      "x-standardization": {
+        "from": "userProperties{userid}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_page_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Template of the page the event fired on",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventProperties{page_type}",
+      "x-raw-allowed-values": [
+        "home",
+        "product_listing",
+        "product_detail",
+        "article",
+        "recipe",
+        "nutrition",
+        "search_results",
+        "cart",
+        "checkout",
+        "account"
+      ],
+      "x-standardization": {
+        "from": "eventProperties{page_type}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_page_section": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Section within the page (e.g. featured_products)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventProperties{page_section}",
+      "x-standardization": {
+        "from": "eventProperties{page_section}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_search_term": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Site search text as typed",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventProperties{search_term}",
+      "x-standardization": {
+        "from": "eventProperties{search_term}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_results_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Number of search results",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "eventProperties{results_count}",
+      "x-standardization": {
+        "from": "eventProperties{results_count}",
+        "transform": [
+          "to_int"
+        ]
+      }
+    },
+    "event_engagement_time_msec": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Foreground time on the page before this event (GA4 engagement_time_msec)",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "eventProperties{engagement_time_msec}",
+      "x-standardization": {
+        "from": "eventProperties{engagement_time_msec}",
+        "transform": [
+          "to_int"
+        ]
+      }
+    },
+    "event_percent_scrolled": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Scroll depth reached (scroll events; 25/50/75/90)",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "eventProperties{percent_scrolled}",
+      "x-standardization": {
+        "from": "eventProperties{percent_scrolled}",
+        "transform": [
+          "to_int"
+        ]
+      }
+    },
+    "event_content_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Id of the article / recipe / content item (select_content)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventProperties{content_id}",
+      "x-standardization": {
+        "from": "eventProperties{content_id}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_product_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product (sub-brand) id; the pack-level SKU is in sku",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventProperties{product_id}",
+      "x-standardization": {
+        "from": "eventProperties{product_id}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_product_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product name",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventProperties{product_name}",
+      "x-standardization": {
+        "from": "eventProperties{product_name}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_product_family": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Brand / product family",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventProperties{product_family}",
+      "x-standardization": {
+        "from": "eventProperties{product_family}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_order_product_key": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product key as used by order management (brand-sub_brand)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventProperties{order_product_key}",
+      "x-standardization": {
+        "from": "eventProperties{order_product_key}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_price": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Unit price",
+      "x-harmonized-type": "number",
+      "x-raw-field": "eventProperties{price}",
+      "x-standardization": {
+        "from": "eventProperties{price}",
+        "transform": [
+          "to_number"
+        ]
+      }
+    },
+    "event_currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Currency",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventProperties{currency}",
+      "x-raw-allowed-values": [
+        "USD",
+        "CAD"
+      ],
+      "x-standardization": {
+        "from": "eventProperties{currency}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_quantity": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Quantity",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "eventProperties{quantity}",
+      "x-standardization": {
+        "from": "eventProperties{quantity}",
+        "transform": [
+          "to_int"
+        ]
+      }
+    },
+    "event_sku": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "SKU chosen when adding to cart (pack-level product code)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventProperties{sku}",
+      "x-standardization": {
+        "from": "eventProperties{sku}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_item_variant": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Pack size of the SKU (GA4 item_variant)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventProperties{item_variant}",
+      "x-raw-allowed-values": [
+        "single",
+        "mini",
+        "sharing",
+        "family"
+      ],
+      "x-standardization": {
+        "from": "eventProperties{item_variant}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_coupon": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Promotion code applied",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventProperties{coupon}",
+      "x-standardization": {
+        "from": "eventProperties{coupon}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_discount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Discount amount on the line",
+      "x-harmonized-type": "number",
+      "x-raw-field": "eventProperties{discount}",
+      "x-standardization": {
+        "from": "eventProperties{discount}",
+        "transform": [
+          "to_number"
+        ]
+      }
+    },
+    "event_transaction_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Web order id (purchase)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventProperties{transaction_id}",
+      "x-standardization": {
+        "from": "eventProperties{transaction_id}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Order value (purchase)",
+      "x-harmonized-type": "number",
+      "x-raw-field": "eventProperties{value}",
+      "x-standardization": {
+        "from": "eventProperties{value}",
+        "transform": [
+          "to_number"
+        ]
+      }
+    },
+    "event_social_post_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sprinklr post id the visit came from (social sessions)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventProperties{social_post_id}",
+      "x-standardization": {
+        "from": "eventProperties{social_post_id}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_social_message_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sprinklr message id",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventProperties{social_message_id}",
+      "x-standardization": {
+        "from": "eventProperties{social_message_id}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_social_platform": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Social platform",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventProperties{social_platform}",
+      "x-raw-allowed-values": [
+        "Instagram",
+        "Facebook",
+        "X",
+        "YouTube",
+        "TikTok"
+      ],
+      "x-standardization": {
+        "from": "eventProperties{social_platform}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "page_brand": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Brand the page belongs to",
+      "x-harmonized-type": "string",
+      "x-raw-field": "pageProperties{brand}",
+      "x-standardization": {
+        "from": "pageProperties{brand}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "page_market": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Site market",
+      "x-harmonized-type": "string",
+      "x-raw-field": "pageProperties{market}",
+      "x-raw-allowed-values": [
+        "US",
+        "CA"
+      ],
+      "x-standardization": {
+        "from": "pageProperties{market}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "page_category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Page category (Brand = corporate / cross-category content)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "pageProperties{category}",
+      "x-raw-allowed-values": [
+        "Cookies",
+        "Chocolate",
+        "Beauty",
+        "Brand"
+      ],
+      "x-standardization": {
+        "from": "pageProperties{category}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "page_sub_brand": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sub-brand the page belongs to",
+      "x-harmonized-type": "string",
+      "x-raw-field": "pageProperties{sub_brand}",
+      "x-standardization": {
+        "from": "pageProperties{sub_brand}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "page_content_group": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Site section (GA4 content_group)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "pageProperties{content_group}",
+      "x-raw-allowed-values": [
+        "shop",
+        "product",
+        "inspiration",
+        "nutrition",
+        "recipes",
+        "occasions",
+        "sustainability",
+        "account"
+      ],
+      "x-standardization": {
+        "from": "pageProperties{content_group}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "page_content_topic": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Editorial topic of the page (client taxonomy; mapped to the canonical content topic list)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "pageProperties{content_topic}",
+      "x-raw-allowed-values": [
+        "indulgence_treats",
+        "mindful_balance",
+        "nutrition_facts",
+        "portion_guidance",
+        "recipes",
+        "gifting_ideas",
+        "ingredient_sourcing",
+        "sustainability",
+        "skincare_routine",
+        "sun_care",
+        "product_range"
+      ],
+      "x-standardization": {
+        "from": "pageProperties{content_topic}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "page_occasion": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consumption occasion the page is about",
+      "x-harmonized-type": "string",
+      "x-raw-field": "pageProperties{occasion}",
+      "x-raw-allowed-values": [
+        "coffee_break",
+        "after_dinner",
+        "tv_evening",
+        "sharing",
+        "gifting",
+        "lunchbox"
+      ],
+      "x-standardization": {
+        "from": "pageProperties{occasion}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_type": {
+      "type": "string",
+      "description": "Event type (shared value list)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "eventName",
+        "transform": [
+          "trim",
+          {
+            "map": "web_event_type"
+          }
+        ]
+      }
+    },
+    "traffic_medium": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "organic",
+        "paid_search",
+        "social",
+        "email",
+        "referral",
+        "display",
+        "affiliate",
+        "direct",
+        "unknown",
+        null
+      ],
+      "description": "Traffic medium (shared value list)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "session.medium",
+        "transform": [
+          "trim",
+          "lower",
+          {
+            "map": "web_traffic_medium"
+          }
+        ]
+      }
+    },
+    "device_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "mobile",
+        "desktop",
+        "tablet",
+        "other",
+        null
+      ],
+      "description": "Device type",
+      "x-harmonized-type": "string",
+      "x-raw-field": "device.deviceType",
+      "x-standardization": {
+        "from": "device.deviceType",
+        "transform": [
+          "trim",
+          "lower",
+          {
+            "map": "web_device_type"
+          }
+        ]
+      }
+    },
+    "geo_country_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "IP country ISO-2",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "geo.country",
+        "transform": [
+          "trim",
+          {
+            "map": "country_name_to_iso2"
+          }
+        ]
+      }
+    },
+    "page_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "home",
+        "listing",
+        "product_detail",
+        "article",
+        "recipe",
+        "nutrition",
+        "search_results",
+        "cart",
+        "checkout",
+        "account",
+        "other",
+        null
+      ],
+      "description": "Page template (shared value list)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "eventProperties{page_type}",
+        "transform": [
+          "trim",
+          {
+            "map": "web_page_type"
+          }
+        ]
+      }
+    },
+    "content_group": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "shop",
+        "product",
+        "inspiration",
+        "nutrition",
+        "recipes",
+        "occasions",
+        "sustainability",
+        "account",
+        "other",
+        null
+      ],
+      "description": "Site section (shared value list)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "pageProperties{content_group}",
+        "transform": [
+          "trim",
+          {
+            "map": "web_content_group"
+          }
+        ]
+      }
+    },
+    "content_topic": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "indulgence",
+        "balance",
+        "nutrition",
+        "portion",
+        "restriction",
+        "occasion_ideas",
+        "recipes",
+        "gifting",
+        "sourcing",
+        "sustainability",
+        "self_care",
+        "product_info",
+        null
+      ],
+      "description": "Content topic (shared catalogue)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "pageProperties{content_topic}",
+        "transform": [
+          "trim",
+          {
+            "map": "web_content_topic"
+          }
+        ]
+      }
+    },
+    "occasion": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "coffee_break",
+        "after_dinner",
+        "tv_evening",
+        "sharing",
+        "gifting",
+        "lunchbox",
+        "other",
+        null
+      ],
+      "description": "Occasion (shared value list)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "pageProperties{occasion}",
+        "transform": [
+          "trim",
+          {
+            "map": "web_occasion"
+          }
+        ]
+      }
+    },
+    "product_category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "cookies",
+        "chocolate",
+        "beauty",
+        "other",
+        null
+      ],
+      "description": "Product category (shared value list)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "eventProperties{category}",
+        "transform": [
+          "trim",
+          {
+            "map": "product_category"
+          }
+        ]
+      }
+    },
+    "consent_analytics": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Analytics purpose consented",
+      "x-harmonized-type": "boolean",
+      "x-standardization": {
+        "from": "consents.purposes[name=analytics].isConsented",
+        "transform": [
+          "to_bool"
+        ]
+      }
+    },
+    "consent_personalization": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Personalization purpose consented",
+      "x-harmonized-type": "boolean",
+      "x-standardization": {
+        "from": "consents.purposes[name=personalization].isConsented",
+        "transform": [
+          "to_bool"
+        ]
+      }
+    },
+    "consent_advertising": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Advertising purpose consented",
+      "x-harmonized-type": "boolean",
+      "x-standardization": {
+        "from": "consents.purposes[name=advertising].isConsented",
+        "transform": [
+          "to_bool"
+        ]
+      }
+    }
+  }
+}

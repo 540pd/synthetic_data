@@ -1,0 +1,119 @@
+{
+  "client_id": "cpg_demo",
+  "source_system": "salesforce",
+  "source_object": "User",
+  "dataset": "salesforce_user",
+  "stage": "curated",
+  "source_schema": "data_model/data_schema/harmonized/consumer/user_management/salesforce/user_directory/salesforce_user.schema.json",
+  "canonical_domain": "customer",
+  "canonical_model_version": "0.8.0",
+  "mapping_version": "0.2.0",
+  "record_id": "user_id",
+  "value_maps": "data_model/mappings/cpg_demo/value_maps.json",
+  "defaults": {
+    "e164_country": "US"
+  },
+  "notes": [
+    "A User is a login, not a person: it feeds login and identity_link only; the person comes from the linked Contact (contactid).",
+    "The lower-case block (email, phone, name, city...) is an extract-added join whose person can differ from the User row (known delivery issue), so no individual or contact_point rows are taken from User.",
+    "Internal-style users (UserType Standard) map to account_type internal; only consumer accounts should carry contactid."
+  ],
+  "targets": [
+    {
+      "entity": "login",
+      "emit": [
+        {
+          "columns": {
+            "login_id": {
+              "template": "salesforce:User:{user_id}"
+            },
+            "linked_record_ref": {
+              "template": "salesforce.contact_id:{contact_id}"
+            },
+            "username": {
+              "from": "username"
+            },
+            "account_type": {
+              "from": "account_type"
+            },
+            "account_type_raw": {
+              "from": "user_type"
+            },
+            "is_active": {
+              "from": "is_active"
+            },
+            "registered_at": {
+              "from": "created_date"
+            },
+            "last_login_at": {
+              "from": "last_login_date"
+            },
+            "failed_login_count": {
+              "from": "number_of_failed_logins"
+            },
+            "locale": {
+              "from": "locale_sid_key"
+            },
+            "time_zone": {
+              "from": "time_zone_sid_key"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entity": "identity_link",
+      "emit": [
+        {
+          "label": "user id",
+          "columns": {
+            "id_namespace": {
+              "const": "salesforce.user_id"
+            },
+            "id_value": {
+              "from": "user_id"
+            },
+            "id_value_raw": {
+              "from": "user_id"
+            },
+            "id_type": {
+              "const": "login_key"
+            },
+            "linked_via": {
+              "template": "salesforce.contact_id:{contact_id}"
+            },
+            "first_seen_at": {
+              "from": "created_date"
+            }
+          }
+        },
+        {
+          "label": "username",
+          "when": {
+            "not_null": "username"
+          },
+          "columns": {
+            "id_namespace": {
+              "const": "salesforce.username"
+            },
+            "id_value": {
+              "from": "username"
+            },
+            "id_value_raw": {
+              "from": "username"
+            },
+            "id_type": {
+              "const": "login_key"
+            },
+            "linked_via": {
+              "template": "salesforce.contact_id:{contact_id}"
+            },
+            "first_seen_at": {
+              "from": "created_date"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

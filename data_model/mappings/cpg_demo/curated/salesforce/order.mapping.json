@@ -1,0 +1,170 @@
+{
+  "client_id": "cpg_demo",
+  "source_system": "salesforce",
+  "source_object": "Order",
+  "dataset": "salesforce_order",
+  "stage": "curated",
+  "source_schema": "data_model/data_schema/harmonized/commercial/commerce/salesforce/order_management/salesforce_order.schema.json",
+  "canonical_domain": "commerce",
+  "canonical_model_version": {
+    "commerce": "0.3.0",
+    "customer": "0.8.0"
+  },
+  "mapping_version": "0.2.0",
+  "record_id": "order_id",
+  "value_maps": "data_model/mappings/cpg_demo/value_maps.json",
+  "defaults": {},
+  "notes": [
+    "BillToContactId may arrive as an 18-char Id; the first 15 characters are the Contact Id.",
+    "Guest orders have no buyer_ref; their web transaction id links them to the browser that bought."
+  ],
+  "targets": [
+    {
+      "entity": "sales_order",
+      "emit": [
+        {
+          "columns": {
+            "order_id": {
+              "template": "salesforce:Order:{order_id}"
+            },
+            "order_number": {
+              "from": "order_number"
+            },
+            "buyer_ref": {
+              "from": "bill_to_contact_id",
+              "transform": [
+                {
+                  "prefix": "salesforce.contact_id:"
+                }
+              ]
+            },
+            "ordered_at": {
+              "coalesce": [
+                {
+                  "from": "ordered_date"
+                },
+                {
+                  "from": "effective_date",
+                  "transform": [
+                    "to_datetime_utc"
+                  ]
+                }
+              ]
+            },
+            "sales_channel": {
+              "from": "sales_channel"
+            },
+            "order_status": {
+              "from": "order_status"
+            },
+            "order_status_raw": {
+              "from": "status"
+            },
+            "channel_order_ref": {
+              "from": "order_reference_number"
+            },
+            "total_amount": {
+              "from": "total_amount"
+            },
+            "currency": {
+              "from": "currency_iso_code",
+              "transform": [
+                "upper"
+              ]
+            },
+            "promotion_code": {
+              "from": "promotion_code"
+            },
+            "ship_to_country_code": {
+              "from": "shipping_country_code"
+            },
+            "ship_to_region": {
+              "from": "shipping_state",
+              "transform": [
+                "upper"
+              ]
+            },
+            "ship_to_postal_code": {
+              "from": "shipping_postal_code"
+            },
+            "is_deleted": {
+              "from": "is_deleted"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entity": "identity_link",
+      "canonical_domain": "customer",
+      "emit": [
+        {
+          "label": "buyer contact id (18-char ids normalised)",
+          "when": {
+            "not_null": "bill_to_contact_id"
+          },
+          "distinct_on": {
+            "key": "bill_to_contact_id",
+            "transform": [
+              "trim",
+              {
+                "left": 15
+              }
+            ]
+          },
+          "columns": {
+            "id_namespace": {
+              "const": "salesforce.contact_id"
+            },
+            "id_value": {
+              "from": "bill_to_contact_id"
+            },
+            "id_value_raw": {
+              "from": "bill_to_contact_id_raw"
+            },
+            "id_type": {
+              "const": "person_key"
+            },
+            "first_seen_at": {
+              "from": "ordered_date"
+            }
+          }
+        },
+        {
+          "label": "web transaction id (links guest web orders through the browser)",
+          "when": {
+            "equals": {
+              "field": "sales_channel",
+              "value": "web"
+            }
+          },
+          "columns": {
+            "id_namespace": {
+              "const": "web.transaction_id"
+            },
+            "id_value": {
+              "from": "order_reference_number"
+            },
+            "id_value_raw": {
+              "from": "order_reference_number"
+            },
+            "id_type": {
+              "const": "transaction_ref"
+            },
+            "linked_via": {
+              "from": "bill_to_contact_id",
+              "transform": [
+                {
+                  "prefix": "salesforce.contact_id:"
+                }
+              ]
+            },
+            "first_seen_at": {
+              "from": "ordered_date"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+entity,column,type,required,primary_key,references,pii,allowed_values,pattern,derivation,description
+product,product_id,string,true,true,,none,,,,<source_system>:<source_object>:<product id>
+product,client_id,string,true,false,,none,,^[a-z0-9_]+$,,Client / tenant
+product,source_system,string,true,false,,none,,,,Source system
+product,source_object,string,true,false,,none,,,,Source object
+product,source_record_id,string,true,false,,none,,,,Product id as delivered
+product,as_of_date,date,true,false,,none,,,,Extract (snapshot) date of the raw file the row came from
+product,sku,string,true,false,,none,,,,Stock keeping unit (pack-level code)
+product,product_name,string,true,false,,none,,,,Product name
+product,product_group_key,string,false,false,,none,,,,Brand-sub_brand key shared with web analytics (product pages are at this level)
+product,brand,string,false,false,,none,,,,Brand
+product,sub_brand,string,false,false,,none,,,,Sub-brand
+product,category,string,true,false,,none,cookies;chocolate;beauty;other,,,Category
+product,product_line,string,false,false,,none,,,,Product line
+product,indulgence_tier,string,false,false,,none,indulgent;classic;better_for_you;not_applicable,,,Indulgence positioning
+product,pack_size,string,false,false,,none,single;mini;sharing;family;not_applicable,,,Pack format
+product,pack_count,integer,false,false,,none,,,,Units in the pack
+product,net_quantity,number,false,false,,none,,,,Net quantity
+product,net_unit,string,false,false,,none,g;ml,,,Unit of net quantity
+product,list_price,number,false,false,,none,,,,List price
+product,currency,string,false,false,,none,,^[A-Z]{3}$,,Currency of list_price
+product,is_active,boolean,true,false,,none,,,,Currently sold
+product_claim,product_id,string,true,true,product.product_id,none,,,,Product
+product_claim,client_id,string,true,false,,none,,^[a-z0-9_]+$,,Client / tenant
+product_claim,source_system,string,true,false,,none,,,,Source system
+product_claim,source_object,string,true,false,,none,,,,Source object
+product_claim,source_record_id,string,true,false,,none,,,,Product id as delivered
+product_claim,as_of_date,date,true,false,,none,,,,Extract (snapshot) date of the raw file the row came from
+product_claim,claim_type,string,true,true,,none,nutrition;sourcing,,,Kind of claim
+product_claim,claim,string,true,true,,none,,,,Claim as stated (e.g. reduced_sugar / responsibly_sourced_cocoa)
+sales_order,order_id,string,true,true,,none,,,,<source_system>:<source_object>:<order id>
+sales_order,client_id,string,true,false,,none,,^[a-z0-9_]+$,,Client / tenant
+sales_order,source_system,string,true,false,,none,,,,Source system
+sales_order,source_object,string,true,false,,none,,,,Source object
+sales_order,source_record_id,string,true,false,,none,,,,Order id as delivered
+sales_order,as_of_date,date,true,false,,none,,,,Extract (snapshot) date of the raw file the row came from
+sales_order,order_number,string,false,false,,none,,,,Order number
+sales_order,buyer_ref,string,false,false,,none,,^[a-z_]+\.[a-z_]+:.+$,,Identity ref of the buyer (null = guest)
+sales_order,ordered_at,datetime,true,false,,none,,,,When the order was placed
+sales_order,sales_channel,string,true,false,,none,web;app;customer_care;retail;marketplace;other,,,Channel the order was placed through
+sales_order,order_status,string,true,false,,none,placed;fulfilled;cancelled;returned,,,Order status (canonical)
+sales_order,order_status_raw,string,false,false,,none,,,,Status as delivered
+sales_order,channel_order_ref,string,false,false,,none,,,,Order reference in the selling channel (web: transaction id = digital_event.transaction_ref)
+sales_order,total_amount,number,false,false,,none,,,,Order total
+sales_order,currency,string,false,false,,none,,^[A-Z]{3}$,,ISO 4217 currency
+sales_order,promotion_code,string,false,false,,none,,,,Promotion code applied
+sales_order,ship_to_country_code,string,false,false,,quasi,,^[A-Z]{2}$,,Shipping country (ISO-2)
+sales_order,ship_to_region,string,false,false,,quasi,,,,Shipping region / state code
+sales_order,ship_to_postal_code,string,false,false,,quasi,,,,Shipping postal code
+sales_order,is_deleted,boolean,true,false,,none,,,,Soft-deleted in the source
+sales_order_line,order_line_id,string,true,true,,none,,,,<source_system>:<source_object>:<line id>
+sales_order_line,client_id,string,true,false,,none,,^[a-z0-9_]+$,,Client / tenant
+sales_order_line,source_system,string,true,false,,none,,,,Source system
+sales_order_line,source_object,string,true,false,,none,,,,Source object
+sales_order_line,source_record_id,string,true,false,,none,,,,Line id as delivered
+sales_order_line,as_of_date,date,true,false,,none,,,,Extract (snapshot) date of the raw file the row came from
+sales_order_line,order_id,string,true,false,sales_order.order_id,none,,,,Order
+sales_order_line,product_id,string,true,false,product.product_id,none,,,,Product
+sales_order_line,quantity,number,true,false,,none,,,,Quantity
+sales_order_line,unit_price,number,false,false,,none,,,,Unit selling price
+sales_order_line,list_price,number,false,false,,none,,,,List price
+sales_order_line,line_amount,number,false,false,,none,,,,Line total as delivered
+sales_order_line,discount_amount,number,false,false,,none,,,,Discount on the line

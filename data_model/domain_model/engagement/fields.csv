@@ -1,0 +1,60 @@
+entity,column,type,required,primary_key,references,pii,allowed_values,pattern,derivation,description
+digital_session,session_id,string,true,true,,none,,,,<source_system>:<source_object>:<visit id>
+digital_session,client_id,string,true,false,,none,,^[a-z0-9_]+$,,Client / tenant
+digital_session,source_system,string,true,false,,none,,,,Source system (e.g. web_analytics)
+digital_session,source_object,string,true,false,,none,,,,Source object (e.g. visit)
+digital_session,source_record_id,string,true,false,,none,,,,Visit id as delivered
+digital_session,as_of_date,date,true,false,,none,,,,Extract (snapshot) date of the raw file the row came from
+digital_session,touchpoint,string,true,false,,none,web;app,,,Digital touchpoint
+digital_session,browser_ref,string,true,false,,quasi,,^[a-z_]+\.[a-z_]+:.+$,,Identity ref of the browser / app install (e.g. web.ga_client_id:<id>)
+digital_session,device_ref,string,false,false,,quasi,,^[a-z_]+\.[a-z_]+:.+$,,Identity ref of the device / platform profile (e.g. web.device_id:<id>)
+digital_session,login_ref,string,false,false,,none,,^[a-z_]+\.[a-z_]+:.+$,,Identity ref of the logged-in account at the start of the visit (e.g. salesforce.user_id:<id>); later logins show on digital_event.login_ref
+digital_session,session_start_at,datetime,true,false,,none,,,,When the visit started
+digital_session,session_number,integer,false,false,,none,,,,Nth visit of this browser as counted by the source
+digital_session,is_first_session,boolean,false,false,,none,,,,First visit of this browser
+digital_session,traffic_medium,string,false,false,,none,organic;paid_search;social;email;referral;display;affiliate;direct;unknown,,,How the visitor arrived (canonical)
+digital_session,traffic_source,string,false,false,,none,,,,Source as delivered (e.g. google / newsletter / instagram)
+digital_session,campaign,string,false,false,,none,,,,Campaign name
+digital_session,campaign_content,string,false,false,,none,,,,Campaign content / creative id
+digital_session,social_post_ref,string,false,false,,none,,^[a-z_]+\.[a-z_]+:.+$,,Social post the visit came from (e.g. sprinklr.post_id:<id>) - context link only
+digital_session,landing_page_path,string,false,false,,none,,,,First page of the visit
+digital_session,device_type,string,false,false,,none,mobile;desktop;tablet;other,,,Device type
+digital_session,os,string,false,false,,none,,,,Operating system
+digital_session,browser,string,false,false,,none,,,,Browser
+digital_session,geo_country_code,string,false,false,,quasi,,^[A-Z]{2}$,,IP country (ISO 3166-1 alpha-2)
+digital_session,geo_region,string,false,false,,quasi,,,,IP region / state code
+digital_session,geo_city,string,false,false,,quasi,,,,IP city
+digital_session,market,string,false,false,,none,,^[A-Z]{2}$,,Site market the visit happened on (ISO-2)
+digital_event,event_id,string,true,true,,none,,,,<source_system>:<source_object>:<event id>
+digital_event,client_id,string,true,false,,none,,^[a-z0-9_]+$,,Client / tenant
+digital_event,source_system,string,true,false,,none,,,,Source system
+digital_event,source_object,string,true,false,,none,,,,Source object (e.g. event)
+digital_event,source_record_id,string,true,false,,none,,,,Event id as delivered
+digital_event,as_of_date,date,true,false,,none,,,,Extract (snapshot) date of the raw file the row came from
+digital_event,session_id,string,true,false,digital_session.session_id,none,,,,Visit the event belongs to
+digital_event,browser_ref,string,true,false,,quasi,,^[a-z_]+\.[a-z_]+:.+$,,Identity ref of the browser / app install
+digital_event,login_ref,string,false,false,,none,,^[a-z_]+\.[a-z_]+:.+$,,Identity ref of the logged-in account at the time of the event
+digital_event,event_at,datetime,true,false,,none,,,,When it happened
+digital_event,received_at,datetime,false,false,,none,,,,When the platform received it
+digital_event,event_type,string,true,false,,none,page_view;scroll;search;select_content;view_item;view_item_list;add_to_cart;remove_from_cart;begin_checkout;purchase;login;sign_up;share;view_promotion;select_promotion,,,What happened (canonical; GA4 recommended names)
+digital_event,page_path,string,false,false,,none,,,,URL path
+digital_event,page_type,string,false,false,,none,home;listing;product_detail;article;recipe;nutrition;search_results;cart;checkout;account;other,,,Page template
+digital_event,content_group,string,false,false,,none,shop;product;inspiration;nutrition;recipes;occasions;sustainability;account;other,,,Site section
+digital_event,content_topic,string,false,false,,none,indulgence;balance;nutrition;portion;restriction;occasion_ideas;recipes;gifting;sourcing;sustainability;self_care;product_info,,,Editorial topic (canonical; see content_topic_catalog.csv)
+digital_event,content_topic_raw,string,false,false,,none,,,,Topic as the client tags it (keeps source detail)
+digital_event,occasion,string,false,false,,none,coffee_break;after_dinner;tv_evening;sharing;gifting;lunchbox;other,,,Consumption occasion the content is about
+digital_event,content_id,string,false,false,,none,,,,Article / recipe / content item id
+digital_event,search_term,string,false,false,,none,,,,Site search text as typed
+digital_event,search_results_count,integer,false,false,,none,,,,Number of search results
+digital_event,product_key,string,false,false,,none,,,,Product key (brand-sub_brand) as used by order management
+digital_event,product_sku,string,false,false,,none,,,,Pack-level SKU chosen (cart / purchase lines) = product.sku in commerce
+digital_event,coupon_code,string,false,false,,none,,,,Promotion code applied
+digital_event,discount_amount,number,false,false,,none,,,,Discount on the line
+digital_event,product_category,string,false,false,,none,cookies;chocolate;beauty;other,,,Product category
+digital_event,quantity,integer,false,false,,none,,,,Quantity (cart / purchase)
+digital_event,unit_price,number,false,false,,none,,,,Unit price
+digital_event,currency,string,false,false,,none,,^[A-Z]{3}$,,ISO 4217 currency
+digital_event,transaction_ref,string,false,false,,none,,,,Web order reference (purchase)
+digital_event,order_value,number,false,false,,none,,,,Order value (purchase)
+digital_event,engagement_time_ms,integer,false,false,,none,,,,Foreground time on the page before this event
+digital_event,scroll_depth_pct,integer,false,false,,none,,,,Scroll depth reached (scroll events)

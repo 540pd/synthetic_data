@@ -1,0 +1,507 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "salesforce_product",
+  "description": "Harmonized (cleaned, standardised) salesforce Product2: one row per source record.",
+  "x-schema-kind": "harmonized",
+  "x-layer": "harmonized",
+  "x-client-id": "cpg_demo",
+  "x-source-system": "salesforce",
+  "x-source-object": "Product2",
+  "x-source-contract": "data_model/data_schema/raw/commercial/commerce/salesforce/product_catalog/salesforce_product.schema.json",
+  "x-composed-from": [
+    "data_model/mappings/cpg_demo/harmonized/salesforce/product2.harmonize.json",
+    "data_model/data_schema/raw/commercial/commerce/salesforce/product_catalog/salesforce_product.schema.json"
+  ],
+  "x-file": "data/harmonized/commercial/commerce/salesforce/product_catalog/salesforce_product.csv",
+  "x-grain": "one row per source record",
+  "x-primary-key": [
+    "product_id"
+  ],
+  "x-column-order": [
+    "client_id",
+    "as_of_date",
+    "product_id",
+    "name",
+    "product_code",
+    "sku",
+    "family",
+    "is_active",
+    "quantity_unit_of_measure",
+    "display_url",
+    "is_deleted",
+    "created_date",
+    "created_by_id",
+    "last_modified_date",
+    "last_modified_by_id",
+    "system_modstamp",
+    "product_key",
+    "brand",
+    "sub_brand",
+    "category_raw",
+    "product_line",
+    "net_quantity",
+    "net_unit",
+    "list_price",
+    "nutrition_claims",
+    "sourcing_claims",
+    "category",
+    "indulgence_tier",
+    "pack_size",
+    "pack_count"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "client_id",
+    "as_of_date",
+    "product_id",
+    "name",
+    "is_active",
+    "is_deleted",
+    "created_date",
+    "created_by_id",
+    "last_modified_date",
+    "last_modified_by_id",
+    "system_modstamp",
+    "product_key",
+    "brand",
+    "sub_brand",
+    "category_raw",
+    "category",
+    "indulgence_tier",
+    "pack_size"
+  ],
+  "properties": {
+    "client_id": {
+      "type": "string",
+      "description": "Client / tenant",
+      "x-harmonized-type": "string"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Extract (snapshot) date of the raw file",
+      "x-harmonized-type": "date"
+    },
+    "product_id": {
+      "type": "string",
+      "description": "Record Id (key prefix 01t)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Id",
+      "x-standardization": {
+        "from": "Id",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "name": {
+      "type": "string",
+      "description": "Product name",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Name",
+      "x-standardization": {
+        "from": "Name",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "product_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product code",
+      "x-harmonized-type": "string",
+      "x-raw-field": "ProductCode",
+      "x-standardization": {
+        "from": "ProductCode",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "sku": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "SKU (unique)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "StockKeepingUnit",
+      "x-standardization": {
+        "from": "StockKeepingUnit",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "family": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product family (org-defined values)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Family",
+      "x-raw-allowed-values": [
+        "Cookies",
+        "Chocolate",
+        "Beauty"
+      ],
+      "x-standardization": {
+        "from": "Family",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "is_active": {
+      "type": "boolean",
+      "description": "Can be sold",
+      "x-harmonized-type": "boolean",
+      "x-raw-field": "IsActive",
+      "x-standardization": {
+        "from": "IsActive",
+        "transform": [
+          "to_bool"
+        ]
+      }
+    },
+    "quantity_unit_of_measure": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Unit of measure",
+      "x-harmonized-type": "string",
+      "x-raw-field": "QuantityUnitOfMeasure",
+      "x-raw-allowed-values": [
+        "Pack",
+        "Each"
+      ],
+      "x-standardization": {
+        "from": "QuantityUnitOfMeasure",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "display_url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product page URL",
+      "x-harmonized-type": "string",
+      "x-raw-field": "DisplayUrl",
+      "x-standardization": {
+        "from": "DisplayUrl",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "is_deleted": {
+      "type": "boolean",
+      "description": "In the recycle bin",
+      "x-harmonized-type": "boolean",
+      "x-raw-field": "IsDeleted",
+      "x-standardization": {
+        "from": "IsDeleted",
+        "transform": [
+          "to_bool"
+        ]
+      }
+    },
+    "created_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Created timestamp",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "CreatedDate",
+      "x-standardization": {
+        "from": "CreatedDate",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "created_by_id": {
+      "type": "string",
+      "description": "Created by user",
+      "x-harmonized-type": "string",
+      "x-raw-field": "CreatedById",
+      "x-standardization": {
+        "from": "CreatedById",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "last_modified_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Last modified timestamp",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "LastModifiedDate",
+      "x-standardization": {
+        "from": "LastModifiedDate",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "last_modified_by_id": {
+      "type": "string",
+      "description": "Last modified by user",
+      "x-harmonized-type": "string",
+      "x-raw-field": "LastModifiedById",
+      "x-standardization": {
+        "from": "LastModifiedById",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "system_modstamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "System modification timestamp",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "SystemModstamp",
+      "x-standardization": {
+        "from": "SystemModstamp",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "product_key": {
+      "type": "string",
+      "description": "Product group key brand-sub_brand (shared with web analytics and legacy order descriptions)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Product_Key__c",
+      "x-standardization": {
+        "from": "Product_Key__c",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "brand": {
+      "type": "string",
+      "description": "Brand",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Brand__c",
+      "x-standardization": {
+        "from": "Brand__c",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "sub_brand": {
+      "type": "string",
+      "description": "Sub-brand",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Sub_Brand__c",
+      "x-standardization": {
+        "from": "Sub_Brand__c",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "category_raw": {
+      "type": "string",
+      "description": "Category",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Category__c",
+      "x-raw-allowed-values": [
+        "Cookies",
+        "Chocolate",
+        "Beauty"
+      ],
+      "x-standardization": {
+        "from": "Category__c",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "product_line": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product line (e.g. Serum / Sunscreen)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Product_Line__c",
+      "x-standardization": {
+        "from": "Product_Line__c",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "net_quantity": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Net quantity",
+      "x-harmonized-type": "number",
+      "x-raw-field": "Net_Quantity__c",
+      "x-standardization": {
+        "from": "Net_Quantity__c",
+        "transform": [
+          "to_number"
+        ]
+      }
+    },
+    "net_unit": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Unit of net quantity",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Net_Unit__c",
+      "x-raw-allowed-values": [
+        "g",
+        "ml"
+      ],
+      "x-standardization": {
+        "from": "Net_Unit__c",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "list_price": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "List price in USD (also in the standard price book)",
+      "x-harmonized-type": "number",
+      "x-raw-field": "List_Price__c",
+      "x-standardization": {
+        "from": "List_Price__c",
+        "transform": [
+          "to_number"
+        ]
+      }
+    },
+    "nutrition_claims": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "On-pack nutrition claims (product fact; never the HS answer)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Nutrition_Claims__c",
+      "x-standardization": {
+        "from": "Nutrition_Claims__c",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "sourcing_claims": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "On-pack sourcing / sustainability claims",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Sourcing_Claims__c",
+      "x-standardization": {
+        "from": "Sourcing_Claims__c",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "cookies",
+        "chocolate",
+        "beauty",
+        "other"
+      ],
+      "description": "Category (shared value list)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "Category__c",
+        "transform": [
+          "trim",
+          {
+            "map": "product_category"
+          }
+        ]
+      }
+    },
+    "indulgence_tier": {
+      "type": "string",
+      "enum": [
+        "indulgent",
+        "classic",
+        "better_for_you",
+        "not_applicable"
+      ],
+      "description": "Indulgence tier",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Indulgence_Tier__c",
+      "x-standardization": {
+        "from": "Indulgence_Tier__c",
+        "transform": [
+          "trim",
+          {
+            "map": "indulgence_tier"
+          }
+        ]
+      }
+    },
+    "pack_size": {
+      "type": "string",
+      "enum": [
+        "single",
+        "mini",
+        "sharing",
+        "family",
+        "not_applicable"
+      ],
+      "description": "Pack size",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Pack_Size__c",
+      "x-standardization": {
+        "from": "Pack_Size__c",
+        "transform": [
+          "trim",
+          {
+            "map": "pack_size"
+          }
+        ]
+      }
+    },
+    "pack_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Units in the pack",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "Pack_Count__c",
+      "x-standardization": {
+        "from": "Pack_Count__c",
+        "transform": [
+          "to_int"
+        ]
+      }
+    }
+  }
+}

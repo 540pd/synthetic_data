@@ -2,34 +2,40 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "customer_registry",
   "description": "One row per resolved customer: what anchors it and whether it is known or anonymous.",
-  "x-schema-kind": "curated",
+  "x-schema-kind": "domain",
   "x-layer": "curated",
-  "x-domain": "customer",
-  "x-model-version": "0.1.0",
   "x-file": "data/curated/customer/customer_registry.csv",
+  "x-domain": "customer",
+  "x-model-version": "0.8.0",
+  "x-composed-from": [
+    "data_model/domain_model/customer/entities.json",
+    "data_model/domain_model/customer/fields.csv"
+  ],
   "x-grain": "one row per customer_id",
   "x-primary-key": [
     "customer_id"
   ],
-  "x-source-tables": [
+  "x-foreign-keys": [],
+  "x-data-cloud-equivalent": "Unified Individual",
+  "x-fed-by": [
     "curated.customer.customer_identity_map"
   ],
-  "x-parameters": {
-    "as_of_date": "2026-06-30",
-    "window": "last 3 complete calendar months up to as_of_date (2026-04 .. 2026-06)",
-    "baseline": "the 3 calendar months before the window (2026-01 .. 2026-03)",
-    "month": "calendar month of the event / order timestamp in UTC, 'YYYY-MM'",
-    "customer_id_namespace": "6f1d3c2a-8b4e-5a7f-9c0d-2e4b6a8c0f13 (same as the customer model)",
-    "natural_language_search": "search_term with 4 or more words, or starting with is / how / can / what / why / should / does / which",
-    "content_event": "digital_event with content_group in (inspiration, nutrition, recipes, occasions, sustainability)",
-    "valid_order": "sales_order with order_status <> 'cancelled'"
-  },
   "x-conventions": {
-    "files": "data/curated/<domain>/<table>.csv",
-    "inputs": "Curated tables read only harmonized canonical tables and other curated tables - never raw.",
-    "customer_key": "Every per-customer table is keyed by customer_id from customer_identity_map; behaviour reaches a customer through its identity refs (login_ref / browser_ref / buyer_ref).",
-    "ground_truth": "The seed manifest is never an input; it is only used afterwards to test that evidence separates seeded roles.",
-    "inference": "Curated stops at evidence. Labels (Understanding Need, Brand Act, confidence, alternative readings) belong to the Hidden Signals inference layer."
+    "grain": "Harmonized canonical rows are per SOURCE record (no merging). Merging into one person happens in golden/customer_360 using identity_link. Built from harmonized source tables; each row keeps the lineage of the source record it came from.",
+    "lineage": "Every entity carries client_id, source_system, source_object, source_record_id so each value traces back to the raw record it came from.",
+    "ids": "Entity ids are source-scoped and deterministic: '<source_system>:<source_object>:<source_record_id>' (+ ':<suffix>' when one record yields several rows).",
+    "customer_id": "Neutral, deterministic surrogate minted by identity resolution and carried only in identity_link: customer_id = 'cus_' + UUIDv5(CUSTOMER_ID_NAMESPACE, '<client_id>|<anchor id_namespace>|<anchor id_value>') as 32 lower-case hex. Same input -> same id on every run. Anchor for client cpg_demo: salesforce.contact_id (one customer per Contact).",
+    "datetime": "ISO 8601 UTC, YYYY-MM-DDThh:mm:ssZ",
+    "date": "YYYY-MM-DD",
+    "codes": "Country ISO 3166-1 alpha-2, state ISO 3166-2 subdivision part, phone E.164, email lower-cased and trimmed",
+    "enums": "Canonical values are snake_case and owned by this model; each client's mapping file translates source values into them.",
+    "derived": "No derived variables (ages, tenure, segments, scores). Those belong in curated / golden.",
+    "customer_id_namespace": "6f1d3c2a-8b4e-5a7f-9c0d-2e4b6a8c0f13 (fixed UUID namespace for this CDP; never change it, or every customer_id changes)",
+    "customer_id_survivorship": "First minted id wins and ids are never reused: on a merge (e.g. Contact.MasterRecordId) or when an anonymous visitor is identified, the absorbed identifiers re-point to the surviving customer_id and the absorbed id is retired, not recomputed. Retired / superseded ids are recorded by identity resolution in golden.",
+    "anchor_precedence": "Per client, an ordered list of namespaces that can anchor a customer. cpg_demo: [salesforce.contact_id, web.ga_client_id]. A person with a Contact is anchored on it; a web visitor never linked to a Contact becomes an anonymous customer anchored on its GA client id. When that visitor is later linked (login / email), its identifiers re-point to the Contact customer and the anonymous customer_id is retired (survivorship rule).",
+    "resolution_policy": "social.* identifiers are recorded in identity_link but never resolved to a customer (match_rule = blocked_by_policy, customer_id null): Sprinklr is market / topic context, not proof that a known individual holds a belief (brief guardrail). Session-level ids (visit / session) are not identities and are not recorded here.",
+    "identity_flow": "Source mappings emit identifier observations into identity_link (namespace, value, type, source record, linked_via hint). The identity resolution step then fills the resolution_columns (customer_id, is_anchor, match_rule, match_confidence) using anchor_precedence and resolution_policy.",
+    "snapshots": "Every row carries as_of_date = extract date of the raw file it came from (lineage, filled automatically). Harmonized files hold the latest extract per source; when daily extracts accumulate, history is kept by adding as_of_date to the key."
   },
   "x-column-order": [
     "customer_id",
@@ -57,9 +63,11 @@
   "properties": {
     "customer_id": {
       "type": "string",
+      "pattern": "^cus_[0-9a-f]{32}$",
       "description": "Customer",
-      "x-derivation": "distinct customer_identity_map.customer_id",
-      "x-curated-type": "string"
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-derivation": "distinct customer_identity_map.customer_id"
     },
     "customer_type": {
       "type": "string",
@@ -68,38 +76,44 @@
         "anonymous"
       ],
       "description": "Known person or anonymous browser",
-      "x-derivation": "known when anchored on salesforce.contact_id; anonymous when anchored on a browser",
-      "x-curated-type": "string"
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-derivation": "known when anchored on salesforce.contact_id; anonymous when anchored on a browser"
     },
     "anchor_namespace": {
       "type": "string",
       "description": "Anchor kind",
-      "x-derivation": "id_namespace of the anchor identifier",
-      "x-curated-type": "string"
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-derivation": "id_namespace of the anchor identifier"
     },
     "anchor_value": {
       "type": "string",
       "description": "Anchor value",
-      "x-derivation": "id_value of the anchor identifier",
-      "x-curated-type": "string"
+      "x-canonical-type": "string",
+      "x-pii": "direct",
+      "x-derivation": "id_value of the anchor identifier"
     },
     "identifier_count": {
       "type": "integer",
       "description": "Identifiers resolved to the customer",
-      "x-derivation": "count(customer_identity_map rows of the customer)",
-      "x-curated-type": "integer"
+      "x-canonical-type": "integer",
+      "x-pii": "none",
+      "x-derivation": "count(customer_identity_map rows of the customer)"
     },
     "has_web_login": {
       "type": "boolean",
       "description": "Has an online account",
-      "x-derivation": "any identifier with id_namespace salesforce.user_id",
-      "x-curated-type": "boolean"
+      "x-canonical-type": "boolean",
+      "x-pii": "none",
+      "x-derivation": "any identifier with id_namespace salesforce.user_id"
     },
     "browser_count": {
       "type": "integer",
       "description": "Browsers linked",
-      "x-derivation": "count(identifiers with id_namespace web.ga_client_id)",
-      "x-curated-type": "integer"
+      "x-canonical-type": "integer",
+      "x-pii": "none",
+      "x-derivation": "count(identifiers with id_namespace web.ga_client_id)"
     },
     "first_seen_at": {
       "type": [
@@ -108,15 +122,17 @@
       ],
       "format": "date-time",
       "description": "First observation of any identifier",
-      "x-derivation": "min(first_seen_at)",
-      "x-curated-type": "datetime"
+      "x-canonical-type": "datetime",
+      "x-pii": "none",
+      "x-derivation": "min(first_seen_at)"
     },
     "as_of_date": {
       "type": "string",
       "format": "date",
       "description": "Snapshot date",
-      "x-derivation": "max(as_of_date)",
-      "x-curated-type": "date"
+      "x-canonical-type": "date",
+      "x-pii": "none",
+      "x-derivation": "max(as_of_date)"
     }
   }
 }

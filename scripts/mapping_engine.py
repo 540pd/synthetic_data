@@ -24,6 +24,11 @@ def get(rec, path):
         path, key = m.group(1), m.group(2)
     v = rec
     for part in path.split("."):
+        lk = re.fullmatch(r"(\w+)\[(\w+)=([\w-]+)\]", part)  # arr[name=analytics]: element of an object array
+        if lk:
+            arr = v.get(lk.group(1)) if isinstance(v, dict) else None
+            v = next((x for x in (arr or []) if isinstance(x, dict) and str(x.get(lk.group(2))) == lk.group(3)), None)
+            continue
         if not isinstance(v, dict):
             return None
         v = v.get(part)
@@ -73,14 +78,14 @@ def transform(v, t, ctx):
     if name in ("to_date", "to_datetime_utc"):
         d = parse_dt(s.strip())
         if d is None:
-            issues[f"unparseable date: {s[:30]!r}"] += 1
+            issues["unparseable date"] += 1
             return None
         return d.strftime("%Y-%m-%d") if name == "to_date" else d.strftime("%Y-%m-%dT%H:%M:%SZ")
     if name == "to_number":
         try:
             return float(s)
         except ValueError:
-            issues[f"not a number: {s[:30]!r}"] += 1
+            issues["not a number"] += 1
             return None
     if name == "to_int":
         try:
@@ -93,7 +98,7 @@ def transform(v, t, ctx):
             return "+1" + d
         if len(d) == 11 and d.startswith("1"):
             return "+" + d
-        issues[f"phone not convertible to E.164: {s[:20]!r}"] += 1
+        issues["phone not convertible to E.164"] += 1
         return None
     if name == "is_not_null":
         return True
@@ -179,8 +184,22 @@ def as_of_date(contract, path):
     return f"{d[:4]}-{d[4:6]}-{d[6:]}"
 
 
+CAST = {"boolean": lambda v: {"true": True, "false": False}.get(v), "integer": int, "number": float}
+
+
+def load_harmonized(schema):
+    """Read a harmonized table, turning CSV text back into typed values (empty = null)."""
+    path = ROOT / schema["x-file"]
+    types = {k: p.get("x-harmonized-type") for k, p in schema["properties"].items()}
+    with path.open(encoding="utf-8", newline="") as f:
+        recs = [{k: (None if v == "" else CAST.get(types.get(k), str)(v)) for k, v in r.items()} for r in csv.DictReader(f)]
+    return path, recs, (recs[0].get("as_of_date") if recs else None)
+
+
 def load_records(m, report):
-    """Read the newest raw file of the mapping's source; apply the contract's declared repairs."""
+    """Read the source of a mapping: a harmonized table, or the newest raw file (with the contract's repairs)."""
+    if "source_schema" in m:
+        return load_harmonized(json.loads((ROOT / m["source_schema"]).read_text(encoding="utf-8")))
     contract = json.loads((ROOT / m["source_contract"]).read_text(encoding="utf-8"))
     raw_dir = ROOT / "data" / "sample" / Path(m["source_contract"]).parent.relative_to("data_model/data_schema/raw")
     stem = contract["x-file-pattern"].split("<")[0]
@@ -237,19 +256,21 @@ def validate(rows, schema):
     return errs
 
 
-def run(client):
-    """Apply every mapping of a client. Returns (rows by entity, schemas by entity, domain by entity, log lines, report)."""
+def run(client, stage):
+    """Apply every mapping of one stage of a client (stage = 'harmonized': raw -> harmonized; 'curated':
+    harmonized -> curated domain). Returns (rows by entity, schemas by entity, domain by entity, log lines, report)."""
     produced, schemas, domains, log, report = defaultdict(list), {}, {}, [], Counter()
-    for mp in sorted((ROOT / "data_model" / "mappings" / client).rglob("*.mapping.json")):
+    for mp in sorted((ROOT / "data_model" / "mappings" / client / stage).rglob("*.mapping.json")):
         m = json.loads(mp.read_text(encoding="utf-8"))
         ctx = {"maps": json.loads((ROOT / m["value_maps"]).read_text())["maps"], "defaults": m.get("defaults", {})}
         path, recs, as_of = load_records(m, report)
         before = {k: len(v) for k, v in produced.items()}
         for target in m["targets"]:
             ent = target["entity"]
-            dom = target.get("canonical_domain", m["canonical_domain"])
+            dom = target.get("canonical_domain", m.get("canonical_domain", "harmonized"))
             if ent not in schemas:
-                schemas[ent] = json.loads((ROOT / "data_model/data_schema/canonical" / dom / f"{ent}.schema.json").read_text())
+                sp = ROOT / target["schema"] if "schema" in target else ROOT / "data_model/data_schema/curated" / dom / f"{ent}.schema.json"
+                schemas[ent] = json.loads(sp.read_text())
                 domains[ent] = dom
             cols = schemas[ent]["x-column-order"]
             for emit in target["emit"]:
@@ -263,7 +284,7 @@ def run(client):
                     lineage = {"client_id": m["client_id"], "source_system": m["source_system"],
                                "source_object": lin.get("source_object", m["source_object"]),
                                "source_record_id": scalar_text(get(rec, lin.get("record_id", m["record_id"]))),
-                               "as_of_date": as_of}
+                               "as_of_date": rec.get("as_of_date") or as_of}
                     ex = emit.get("explode")
                     if ex and "array" in ex:
                         values = [x for x in (get(rec, ex["array"]) or []) if isinstance(x, dict)]

@@ -1,0 +1,135 @@
+{
+  "client_id": "cpg_demo",
+  "source_system": "salesforce",
+  "source_object": "Product2",
+  "dataset": "salesforce_product",
+  "stage": "curated",
+  "source_schema": "data_model/data_schema/harmonized/commercial/commerce/salesforce/product_catalog/salesforce_product.schema.json",
+  "canonical_domain": "commerce",
+  "canonical_model_version": {
+    "commerce": "0.3.0",
+    "customer": "0.8.0"
+  },
+  "mapping_version": "0.2.0",
+  "record_id": "product_id",
+  "value_maps": "data_model/mappings/cpg_demo/value_maps.json",
+  "defaults": {},
+  "notes": [
+    "List price is taken from List_Price__c (USD); price-book entries are not extracted.",
+    "Claims are product facts only - never the Hidden Signals answer."
+  ],
+  "targets": [
+    {
+      "entity": "product",
+      "emit": [
+        {
+          "columns": {
+            "product_id": {
+              "template": "salesforce:Product2:{product_id}"
+            },
+            "sku": {
+              "from": "sku"
+            },
+            "product_name": {
+              "from": "name"
+            },
+            "product_group_key": {
+              "from": "product_key"
+            },
+            "brand": {
+              "from": "brand"
+            },
+            "sub_brand": {
+              "from": "sub_brand"
+            },
+            "category": {
+              "from": "category"
+            },
+            "product_line": {
+              "from": "product_line"
+            },
+            "indulgence_tier": {
+              "from": "indulgence_tier"
+            },
+            "pack_size": {
+              "from": "pack_size"
+            },
+            "pack_count": {
+              "from": "pack_count"
+            },
+            "net_quantity": {
+              "from": "net_quantity"
+            },
+            "net_unit": {
+              "from": "net_unit"
+            },
+            "list_price": {
+              "from": "list_price"
+            },
+            "currency": {
+              "const": "USD"
+            },
+            "is_active": {
+              "from": "is_active"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "entity": "product_claim",
+      "emit": [
+        {
+          "label": "nutrition claims",
+          "when": {
+            "not_null": "nutrition_claims"
+          },
+          "explode": {
+            "from": "nutrition_claims",
+            "separator": ";",
+            "as": "value"
+          },
+          "columns": {
+            "product_id": {
+              "template": "salesforce:Product2:{product_id}"
+            },
+            "claim_type": {
+              "const": "nutrition"
+            },
+            "claim": {
+              "var": "value",
+              "transform": [
+                "trim"
+              ]
+            }
+          }
+        },
+        {
+          "label": "sourcing claims",
+          "when": {
+            "not_null": "sourcing_claims"
+          },
+          "explode": {
+            "from": "sourcing_claims",
+            "separator": ";",
+            "as": "value"
+          },
+          "columns": {
+            "product_id": {
+              "template": "salesforce:Product2:{product_id}"
+            },
+            "claim_type": {
+              "const": "sourcing"
+            },
+            "claim": {
+              "var": "value",
+              "transform": [
+                "trim"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

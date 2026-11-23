@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "individual",
+  "description": "A person as one source system knows them: name and stable demographics.",
+  "x-schema-kind": "domain",
+  "x-layer": "curated",
+  "x-file": "data/curated/customer/individual.csv",
+  "x-domain": "customer",
+  "x-model-version": "0.8.0",
+  "x-composed-from": [
+    "data_model/domain_model/customer/entities.json",
+    "data_model/domain_model/customer/fields.csv"
+  ],
+  "x-grain": "one row per person record per source",
+  "x-primary-key": [
+    "individual_id"
+  ],
+  "x-foreign-keys": [],
+  "x-data-cloud-equivalent": "Individual",
+  "x-fed-by": [
+    "salesforce Contact",
+    "pega consumer fields (later)"
+  ],
+  "x-conventions": {
+    "grain": "Harmonized canonical rows are per SOURCE record (no merging). Merging into one person happens in golden/customer_360 using identity_link. Built from harmonized source tables; each row keeps the lineage of the source record it came from.",
+    "lineage": "Every entity carries client_id, source_system, source_object, source_record_id so each value traces back to the raw record it came from.",
+    "ids": "Entity ids are source-scoped and deterministic: '<source_system>:<source_object>:<source_record_id>' (+ ':<suffix>' when one record yields several rows).",
+    "customer_id": "Neutral, deterministic surrogate minted by identity resolution and carried only in identity_link: customer_id = 'cus_' + UUIDv5(CUSTOMER_ID_NAMESPACE, '<client_id>|<anchor id_namespace>|<anchor id_value>') as 32 lower-case hex. Same input -> same id on every run. Anchor for client cpg_demo: salesforce.contact_id (one customer per Contact).",
+    "datetime": "ISO 8601 UTC, YYYY-MM-DDThh:mm:ssZ",
+    "date": "YYYY-MM-DD",
+    "codes": "Country ISO 3166-1 alpha-2, state ISO 3166-2 subdivision part, phone E.164, email lower-cased and trimmed",
+    "enums": "Canonical values are snake_case and owned by this model; each client's mapping file translates source values into them.",
+    "derived": "No derived variables (ages, tenure, segments, scores). Those belong in curated / golden.",
+    "customer_id_namespace": "6f1d3c2a-8b4e-5a7f-9c0d-2e4b6a8c0f13 (fixed UUID namespace for this CDP; never change it, or every customer_id changes)",
+    "customer_id_survivorship": "First minted id wins and ids are never reused: on a merge (e.g. Contact.MasterRecordId) or when an anonymous visitor is identified, the absorbed identifiers re-point to the surviving customer_id and the absorbed id is retired, not recomputed. Retired / superseded ids are recorded by identity resolution in golden.",
+    "anchor_precedence": "Per client, an ordered list of namespaces that can anchor a customer. cpg_demo: [salesforce.contact_id, web.ga_client_id]. A person with a Contact is anchored on it; a web visitor never linked to a Contact becomes an anonymous customer anchored on its GA client id. When that visitor is later linked (login / email), its identifiers re-point to the Contact customer and the anonymous customer_id is retired (survivorship rule).",
+    "resolution_policy": "social.* identifiers are recorded in identity_link but never resolved to a customer (match_rule = blocked_by_policy, customer_id null): Sprinklr is market / topic context, not proof that a known individual holds a belief (brief guardrail). Session-level ids (visit / session) are not identities and are not recorded here.",
+    "identity_flow": "Source mappings emit identifier observations into identity_link (namespace, value, type, source record, linked_via hint). The identity resolution step then fills the resolution_columns (customer_id, is_anchor, match_rule, match_confidence) using anchor_precedence and resolution_policy.",
+    "snapshots": "Every row carries as_of_date = extract date of the raw file it came from (lineage, filled automatically). Harmonized files hold the latest extract per source; when daily extracts accumulate, history is kept by adding as_of_date to the key."
+  },
+  "x-column-order": [
+    "individual_id",
+    "client_id",
+    "source_system",
+    "source_object",
+    "source_record_id",
+    "as_of_date",
+    "salutation",
+    "first_name",
+    "middle_name",
+    "last_name",
+    "name_suffix",
+    "full_name",
+    "birth_date",
+    "gender_identity",
+    "preferred_language",
+    "acquisition_channel",
+    "acquisition_channel_raw",
+    "source_created_at",
+    "source_updated_at",
+    "is_deleted"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "individual_id",
+    "client_id",
+    "source_system",
+    "source_object",
+    "source_record_id",
+    "as_of_date",
+    "is_deleted"
+  ],
+  "properties": {
+    "individual_id": {
+      "type": "string",
+      "description": "Source-scoped id: <source_system>:<source_object>:<source_record_id>",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "client_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Client / tenant",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_system": {
+      "type": "string",
+      "description": "Source system (e.g. salesforce)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_object": {
+      "type": "string",
+      "description": "Source object (e.g. Contact)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_record_id": {
+      "type": "string",
+      "description": "Record id as delivered in raw",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Extract (snapshot) date of the raw file the row came from",
+      "x-canonical-type": "date",
+      "x-pii": "none"
+    },
+    "salutation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "mr",
+        "ms",
+        "mrs",
+        "mx",
+        "dr",
+        "prof",
+        null
+      ],
+      "description": "Salutation without punctuation",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "first_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "First name",
+      "x-canonical-type": "string",
+      "x-pii": "direct"
+    },
+    "middle_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Middle name or initial",
+      "x-canonical-type": "string",
+      "x-pii": "direct"
+    },
+    "last_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Last name",
+      "x-canonical-type": "string",
+      "x-pii": "direct"
+    },
+    "name_suffix": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Suffix (Jr. / III)",
+      "x-canonical-type": "string",
+      "x-pii": "direct"
+    },
+    "full_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Full name as delivered by the source",
+      "x-canonical-type": "string",
+      "x-pii": "direct"
+    },
+    "birth_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Date of birth",
+      "x-canonical-type": "date",
+      "x-pii": "quasi"
+    },
+    "gender_identity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "female",
+        "male",
+        "nonbinary",
+        "not_listed",
+        "undisclosed",
+        null
+      ],
+      "description": "Gender identity",
+      "x-canonical-type": "string",
+      "x-pii": "quasi"
+    },
+    "preferred_language": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z]{2}(_[A-Z]{2})?$",
+      "description": "Language / locale code (e.g. en or en_US)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "acquisition_channel": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "website_signup",
+        "social",
+        "promotion",
+        "retail_partner",
+        "referral",
+        "sampling_event",
+        "customer_care",
+        "other",
+        "unknown",
+        null
+      ],
+      "description": "How the person was first acquired (canonical)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "acquisition_channel_raw": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Acquisition value exactly as delivered (keeps source detail)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_created_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When the source record was created",
+      "x-canonical-type": "datetime",
+      "x-pii": "none"
+    },
+    "source_updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When the source record was last modified",
+      "x-canonical-type": "datetime",
+      "x-pii": "none"
+    },
+    "is_deleted": {
+      "type": "boolean",
+      "description": "Soft-deleted in the source",
+      "x-canonical-type": "boolean",
+      "x-pii": "none"
+    }
+  }
+}

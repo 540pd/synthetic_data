@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "digital_session",
+  "description": "One visit to a web site or app: when it started, how the visitor arrived, on what device, from where.",
+  "x-schema-kind": "domain",
+  "x-layer": "curated",
+  "x-file": "data/curated/engagement/digital_session.csv",
+  "x-domain": "engagement",
+  "x-model-version": "0.4.0",
+  "x-composed-from": [
+    "data_model/domain_model/engagement/entities.json",
+    "data_model/domain_model/engagement/fields.csv"
+  ],
+  "x-grain": "one row per visit per source (built from the session block repeated on each raw event; one row per distinct visit id)",
+  "x-primary-key": [
+    "session_id"
+  ],
+  "x-foreign-keys": [],
+  "x-data-cloud-equivalent": "Website Engagement (session) / Device Engagement",
+  "x-fed-by": [
+    "web_analytics clickstream (session, device, geo blocks)"
+  ],
+  "x-conventions": {
+    "grain": "One row per source session / event. Exact duplicate deliveries of the same event (same event id) are collapsed; nothing else is aggregated. Built from harmonized source tables; each row keeps the lineage of the source record it came from.",
+    "lineage": "Every entity carries client_id, source_system, source_object, source_record_id.",
+    "ids": "Entity ids are source-scoped and deterministic: '<source_system>:<source_object>:<source_record_id>'.",
+    "identity_refs": "Who did it is recorded as identity references '<id_namespace>:<id_value>' using the identity_link namespaces of the customer domain (e.g. web.ga_client_id:123.456, salesforce.user_id:005...). customer_id is never stored here: it is resolved through identity_link in golden, so anonymous behaviour attaches to a customer retroactively once the browser is identified.",
+    "taxonomies": "content_group, content_topic, occasion, page_type, traffic_medium and event_type use canonical values owned by this model; each client's mapping translates its own page taxonomy. content_topic values and their cross-source signal themes live in content_topic_catalog.csv.",
+    "derived": "No derived measures (session duration, event counts, bounce, engaged-session flags, topic mixes, return-visit counts). Those belong in curated.",
+    "datetime": "ISO 8601 UTC, YYYY-MM-DDThh:mm:ssZ",
+    "snapshots": "Every row carries as_of_date = extract date of the raw file it came from (lineage, filled automatically). Harmonized files hold the latest extract per source; when daily extracts accumulate, history is kept by adding as_of_date to the key."
+  },
+  "x-column-order": [
+    "session_id",
+    "client_id",
+    "source_system",
+    "source_object",
+    "source_record_id",
+    "as_of_date",
+    "touchpoint",
+    "browser_ref",
+    "device_ref",
+    "login_ref",
+    "session_start_at",
+    "session_number",
+    "is_first_session",
+    "traffic_medium",
+    "traffic_source",
+    "campaign",
+    "campaign_content",
+    "social_post_ref",
+    "landing_page_path",
+    "device_type",
+    "os",
+    "browser",
+    "geo_country_code",
+    "geo_region",
+    "geo_city",
+    "market"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "session_id",
+    "client_id",
+    "source_system",
+    "source_object",
+    "source_record_id",
+    "as_of_date",
+    "touchpoint",
+    "browser_ref",
+    "session_start_at"
+  ],
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "<source_system>:<source_object>:<visit id>",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "client_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Client / tenant",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_system": {
+      "type": "string",
+      "description": "Source system (e.g. web_analytics)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_object": {
+      "type": "string",
+      "description": "Source object (e.g. visit)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_record_id": {
+      "type": "string",
+      "description": "Visit id as delivered",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Extract (snapshot) date of the raw file the row came from",
+      "x-canonical-type": "date",
+      "x-pii": "none"
+    },
+    "touchpoint": {
+      "type": "string",
+      "enum": [
+        "web",
+        "app"
+      ],
+      "description": "Digital touchpoint",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "browser_ref": {
+      "type": "string",
+      "pattern": "^[a-z_]+\\.[a-z_]+:.+$",
+      "description": "Identity ref of the browser / app install (e.g. web.ga_client_id:<id>)",
+      "x-canonical-type": "string",
+      "x-pii": "quasi"
+    },
+    "device_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z_]+\\.[a-z_]+:.+$",
+      "description": "Identity ref of the device / platform profile (e.g. web.device_id:<id>)",
+      "x-canonical-type": "string",
+      "x-pii": "quasi"
+    },
+    "login_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z_]+\\.[a-z_]+:.+$",
+      "description": "Identity ref of the logged-in account at the start of the visit (e.g. salesforce.user_id:<id>); later logins show on digital_event.login_ref",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "session_start_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the visit started",
+      "x-canonical-type": "datetime",
+      "x-pii": "none"
+    },
+    "session_number": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Nth visit of this browser as counted by the source",
+      "x-canonical-type": "integer",
+      "x-pii": "none"
+    },
+    "is_first_session": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "First visit of this browser",
+      "x-canonical-type": "boolean",
+      "x-pii": "none"
+    },
+    "traffic_medium": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "organic",
+        "paid_search",
+        "social",
+        "email",
+        "referral",
+        "display",
+        "affiliate",
+        "direct",
+        "unknown",
+        null
+      ],
+      "description": "How the visitor arrived (canonical)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "traffic_source": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Source as delivered (e.g. google / newsletter / instagram)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "campaign": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Campaign name",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "campaign_content": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Campaign content / creative id",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "social_post_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[a-z_]+\\.[a-z_]+:.+$",
+      "description": "Social post the visit came from (e.g. sprinklr.post_id:<id>) - context link only",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "landing_page_path": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "First page of the visit",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "device_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "mobile",
+        "desktop",
+        "tablet",
+        "other",
+        null
+      ],
+      "description": "Device type",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "os": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Operating system",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "browser": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Browser",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "geo_country_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{2}$",
+      "description": "IP country (ISO 3166-1 alpha-2)",
+      "x-canonical-type": "string",
+      "x-pii": "quasi"
+    },
+    "geo_region": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "IP region / state code",
+      "x-canonical-type": "string",
+      "x-pii": "quasi"
+    },
+    "geo_city": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "IP city",
+      "x-canonical-type": "string",
+      "x-pii": "quasi"
+    },
+    "market": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{2}$",
+      "description": "Site market the visit happened on (ISO-2)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    }
+  }
+}

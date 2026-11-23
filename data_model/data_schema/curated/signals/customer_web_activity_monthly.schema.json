@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customer_web_activity_monthly",
+  "description": "Per customer per month: how often they visit, return, read content, search and convert.",
+  "x-schema-kind": "signal",
+  "x-layer": "curated",
+  "x-domain": "signals",
+  "x-model-version": "0.1.0",
+  "x-file": "data/curated/signals/customer_web_activity_monthly.csv",
+  "x-grain": "one row per customer_id x month with at least one session",
+  "x-primary-key": [
+    "customer_id",
+    "month"
+  ],
+  "x-source-tables": [
+    "curated.engagement.digital_session",
+    "curated.engagement.digital_event",
+    "curated.customer.customer_identity_map"
+  ],
+  "x-parameters": {
+    "as_of_date": "2026-06-30",
+    "window": "last 3 complete calendar months up to as_of_date (2026-04 .. 2026-06)",
+    "baseline": "the 3 calendar months before the window (2026-01 .. 2026-03)",
+    "month": "calendar month of the event / order timestamp in UTC, 'YYYY-MM'",
+    "customer_id_namespace": "6f1d3c2a-8b4e-5a7f-9c0d-2e4b6a8c0f13 (same as the customer model)",
+    "natural_language_search": "search_term with 4 or more words, or starting with is / how / can / what / why / should / does / which",
+    "content_event": "digital_event with content_group in (inspiration, nutrition, recipes, occasions, sustainability)",
+    "valid_order": "sales_order with order_status <> 'cancelled'"
+  },
+  "x-attribution": "A session belongs to the customer its browser_ref resolves to (so anonymous sessions attach retroactively once the browser is identified); login_ref is used when the browser is unresolved.",
+  "x-conventions": {
+    "files": "data/curated/signals/<table>.csv",
+    "inputs": "Signal tables read only curated domain tables (customer, engagement, commerce) and other signal tables - never raw or harmonized.",
+    "customer_key": "Every per-customer table is keyed by customer_id from customer_identity_map; behaviour reaches a customer through its identity refs (login_ref / browser_ref / buyer_ref).",
+    "ground_truth": "The seed manifest is never an input; it is only used afterwards to test that evidence separates seeded roles.",
+    "inference": "Curated stops at evidence. Labels (Understanding Need, Brand Act, confidence, alternative readings) belong to the Hidden Signals inference layer."
+  },
+  "x-column-order": [
+    "customer_id",
+    "month",
+    "sessions",
+    "active_days",
+    "returning_sessions",
+    "anonymous_sessions",
+    "content_sessions",
+    "content_views",
+    "content_engaged_seconds",
+    "distinct_content_topics",
+    "multi_theme_sessions",
+    "searches",
+    "natural_language_searches",
+    "product_views",
+    "cart_adds",
+    "purchase_sessions",
+    "conversion_session_share",
+    "as_of_date"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "customer_id",
+    "month",
+    "sessions",
+    "active_days",
+    "returning_sessions",
+    "anonymous_sessions",
+    "content_sessions",
+    "content_views",
+    "content_engaged_seconds",
+    "distinct_content_topics",
+    "multi_theme_sessions",
+    "searches",
+    "natural_language_searches",
+    "product_views",
+    "cart_adds",
+    "purchase_sessions",
+    "conversion_session_share",
+    "as_of_date"
+  ],
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "description": "Customer",
+      "x-derivation": "customer of the session (table attribution)",
+      "x-curated-type": "string"
+    },
+    "month": {
+      "type": "string",
+      "description": "Calendar month",
+      "x-derivation": "format(session_start_at; 'YYYY-MM')",
+      "x-curated-type": "string"
+    },
+    "sessions": {
+      "type": "integer",
+      "description": "Visits",
+      "x-derivation": "count(distinct session_id)",
+      "x-curated-type": "integer"
+    },
+    "active_days": {
+      "type": "integer",
+      "description": "Days with a visit",
+      "x-derivation": "count(distinct date(session_start_at))",
+      "x-curated-type": "integer"
+    },
+    "returning_sessions": {
+      "type": "integer",
+      "description": "Visits by a returning browser",
+      "x-derivation": "count(sessions where is_first_session = false)",
+      "x-curated-type": "integer"
+    },
+    "anonymous_sessions": {
+      "type": "integer",
+      "description": "Visits made before / without logging in (attributed through the browser)",
+      "x-derivation": "count(sessions with no login_ref on any event)",
+      "x-curated-type": "integer"
+    },
+    "content_sessions": {
+      "type": "integer",
+      "description": "Visits that read content",
+      "x-derivation": "count(sessions with at least one content_event)",
+      "x-curated-type": "integer"
+    },
+    "content_views": {
+      "type": "integer",
+      "description": "Content pages viewed",
+      "x-derivation": "count(content_event where event_type = page_view)",
+      "x-curated-type": "integer"
+    },
+    "content_engaged_seconds": {
+      "type": "number",
+      "description": "Time spent on content",
+      "x-derivation": "sum(engagement_time_ms of content_event) / 1000",
+      "x-curated-type": "number"
+    },
+    "distinct_content_topics": {
+      "type": "integer",
+      "description": "Breadth of content",
+      "x-derivation": "count(distinct content_topic of content_event)",
+      "x-curated-type": "integer"
+    },
+    "multi_theme_sessions": {
+      "type": "integer",
+      "description": "Visits moving between themes",
+      "x-derivation": "count(sessions whose content_events cover 2 or more distinct signal themes <> none)",
+      "x-curated-type": "integer"
+    },
+    "searches": {
+      "type": "integer",
+      "description": "Site searches",
+      "x-derivation": "count(event_type = search)",
+      "x-curated-type": "integer"
+    },
+    "natural_language_searches": {
+      "type": "integer",
+      "description": "Question-like searches",
+      "x-derivation": "count(search where search_term is a natural_language_search)",
+      "x-curated-type": "integer"
+    },
+    "product_views": {
+      "type": "integer",
+      "description": "Product pages viewed",
+      "x-derivation": "count(event_type = view_item)",
+      "x-curated-type": "integer"
+    },
+    "cart_adds": {
+      "type": "integer",
+      "description": "Items added to cart",
+      "x-derivation": "count(event_type = add_to_cart)",
+      "x-curated-type": "integer"
+    },
+    "purchase_sessions": {
+      "type": "integer",
+      "description": "Visits that ended in a purchase",
+      "x-derivation": "count(sessions with event_type = purchase)",
+      "x-curated-type": "integer"
+    },
+    "conversion_session_share": {
+      "type": "number",
+      "description": "Share of visits that settled on a purchase",
+      "x-derivation": "purchase_sessions / sessions",
+      "x-curated-type": "number"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Snapshot date",
+      "x-derivation": "max(as_of_date of contributing rows)",
+      "x-curated-type": "date"
+    }
+  }
+}
