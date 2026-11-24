@@ -21,7 +21,7 @@ COLS = ["layer", "schema_kind", "client_id", "source_system", "source_object", "
 def rows_for(path):
     s = json.loads(path.read_text(encoding="utf-8"))
     kind = s.get("x-schema-kind")
-    if kind not in ("source_contract", "seed_manifest", "seed_master", "harmonized", "domain", "signal"):
+    if kind not in ("source_contract", "seed_manifest", "seed_master", "harmonized", "domain", "signal", "golden"):
         return []
     body = s.get("items", s)
     props = s.get("x-fields") or body["properties"]  # nested contracts keep a flat leaf-path map in x-fields
@@ -39,7 +39,7 @@ def rows_for(path):
             "source_system": s.get("x-source-system", ""), "source_object": s.get("x-source-object", ""),
             "dataset": s["title"], "contract_version": s.get("x-contract-version", ""),
             "column_position": i, "column_name": col, "sf_api_name": p.get("x-sf-api-name", ""),
-            "sf_type": p.get("x-sf-type", "") or p.get("x-canonical-type", "") or p.get("x-curated-type", ""), "json_type": "|".join(t) if isinstance(t, list) else t,
+            "sf_type": p.get("x-sf-type", "") or p.get("x-canonical-type", "") or p.get("x-curated-type", "") or p.get("x-golden-type", ""), "json_type": "|".join(t) if isinstance(t, list) else t,
             "required": col in req, "primary_key": col in pk, "origin": p.get("x-origin", ""),
             "pii": p.get("x-pii", ""), "group": p.get("x-group", ""), "references": p.get("x-references", ""),
             "allowed_values": ";".join(v for v in values if v is not None), "pattern": "" if p.get("x-picklist-values") else p.get("pattern", ""),

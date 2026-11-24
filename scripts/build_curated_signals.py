@@ -22,7 +22,23 @@ SM = ROOT / "data_model" / "signal_model"
 meta = json.loads((SM / "tables.json").read_text(encoding="utf-8"))
 P = meta["parameters"]
 AS_OF = P["as_of_date"]
-BASELINE, WINDOW = ["2026-01", "2026-02", "2026-03"], ["2026-04", "2026-05", "2026-06"]
+
+
+def _months_back(as_of, n0, n1):
+    """Calendar months n0..n1 back from the month of as_of (1 = the month before), oldest first, as 'YYYY-MM'."""
+    y, m = int(as_of[:4]), int(as_of[5:7])
+    out = []
+    for k in range(n1, n0 - 1, -1):
+        yy, mm = y, m - k
+        while mm < 1:
+            yy, mm = yy - 1, mm + 12
+        out.append(f"{yy:04d}-{mm:02d}")
+    return out
+
+
+# window = the 3 complete months before as_of's month; baseline = the 3 months before the window
+WINDOW, BASELINE = _months_back(AS_OF, 1, 3), _months_back(AS_OF, 4, 6)
+BASELINE_PERIOD, WINDOW_PERIOD = f"{BASELINE[0]}..{BASELINE[-1]}", f"{WINDOW[0]}..{WINDOW[-1]}"
 CONTENT_GROUPS = {"inspiration", "nutrition", "recipes", "occasions", "sustainability"}
 QUESTION_WORDS = {"is", "how", "can", "what", "why", "should", "does", "which"}
 
@@ -193,7 +209,7 @@ for cust in active:
         change_rows.append({"customer_id": cust, "indicator_code": ind["indicator_code"], "source_domain": ind["source_domain"],
                             "baseline_value": b, "window_value": w, "change": round(w - b, 4) if b is not None and w is not None else None,
                             "direction": direction(ind, b, w), "threshold": float(ind["threshold"]),
-                            "baseline_period": "2026-01..2026-03", "window_period": "2026-04..2026-06", "as_of_date": AS_OF})
+                            "baseline_period": BASELINE_PERIOD, "window_period": WINDOW_PERIOD, "as_of_date": AS_OF})
 
 # ---------------------------------------------------------------- Hidden Signals evidence
 evidence = list(csv.DictReader((SM / "hs_evidence_catalog.csv").open(encoding="utf-8")))

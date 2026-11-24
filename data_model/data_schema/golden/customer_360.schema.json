@@ -1,0 +1,716 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customer_360",
+  "description": "One trusted row per customer: survived profile, reachability and consent flags, loyalty state, commerce and web summaries, Hidden Signal status.",
+  "x-schema-kind": "golden",
+  "x-layer": "golden",
+  "x-model-version": "0.1.0",
+  "x-file": "data/golden/customer_360.csv",
+  "x-grain": "one row per customer_id per as_of_date",
+  "x-primary-key": [
+    "customer_id",
+    "as_of_date"
+  ],
+  "x-source-tables": [
+    "curated.customer.customer_registry",
+    "curated.customer.customer_identity_map",
+    "curated.customer.individual",
+    "curated.customer.contact_point",
+    "curated.customer.consent",
+    "curated.customer.loyalty_membership",
+    "curated.customer.login",
+    "curated.commerce.sales_order",
+    "curated.engagement.digital_session",
+    "curated.signals.customer_purchase_monthly",
+    "curated.signals.customer_purchase_mix_monthly",
+    "curated.signals.customer_web_activity_monthly",
+    "curated.signals.customer_content_theme_monthly",
+    "curated.signals.customer_signal_change",
+    "curated.signals.hs_customer_evidence"
+  ],
+  "x-parameters": {
+    "as_of_date": "same as the signal model (data_model/signal_model/tables.json)",
+    "window": "same window and baseline as the signal model",
+    "valid_order": "sales_order with order_status <> 'cancelled'"
+  },
+  "x-conventions": {
+    "survivorship": "Per attribute: source priority (Contact > User lowercase block > web), then most recent, then most complete; profile_source and profile_source_record_id record the winning record.",
+    "consent_gate": "Reachability is usable for activation only when the matching consent is opt_in; 'unknown' is not consent.",
+    "anonymous_customers": "Anonymous customers (browser-anchored) keep a customer_360 row but are never activatable.",
+    "snapshots": "One row per customer per as_of_date; earlier snapshots are kept by appending (pending the history decision).",
+    "pii": "Direct identifiers are flagged x-pii = direct so a masked view can hide them.",
+    "hs_status": "per use case: counter = any counter-evidence supports; supported = web AND orders evidence support; partial = any other support; none = no support"
+  },
+  "x-column-order": [
+    "customer_id",
+    "as_of_date",
+    "client_id",
+    "customer_type",
+    "anchor_namespace",
+    "anchor_value",
+    "identifier_count",
+    "has_web_login",
+    "browser_count",
+    "first_seen_at",
+    "last_seen_at",
+    "salutation",
+    "first_name",
+    "last_name",
+    "full_name",
+    "gender_identity",
+    "birth_year",
+    "age_band",
+    "preferred_language",
+    "acquisition_channel",
+    "country_code",
+    "state_code",
+    "postal_code",
+    "primary_email",
+    "primary_phone",
+    "email_is_bounced",
+    "can_email",
+    "can_sms",
+    "can_personalize",
+    "can_advertise",
+    "consent_updated_at",
+    "is_loyalty_member",
+    "loyalty_tier",
+    "loyalty_tier_rank",
+    "loyalty_status",
+    "loyalty_enrolled_at",
+    "first_order_at",
+    "last_order_at",
+    "orders_lifetime",
+    "spend_lifetime",
+    "orders_window",
+    "spend_window",
+    "top_category",
+    "indulgent_small_pack_share",
+    "last_visit_at",
+    "visits_window",
+    "top_content_theme",
+    "hs01_status",
+    "hs01_supporting_evidence_count",
+    "hs01_sources_converging",
+    "hs01_counter_evidence",
+    "profile_source",
+    "profile_source_record_id",
+    "built_at"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "customer_id",
+    "as_of_date",
+    "client_id",
+    "customer_type",
+    "identifier_count",
+    "has_web_login",
+    "browser_count",
+    "hs01_status",
+    "built_at"
+  ],
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "description": "Resolved customer id (curated identity resolution)",
+      "x-derivation": "from customer_registry.customer_id: Resolved customer id (curated identity resolution).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "identity"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Snapshot date of the build",
+      "x-derivation": "from signal model parameter as_of_date: Snapshot date of the build.",
+      "x-golden-type": "date",
+      "x-pii": "none",
+      "x-group": "identity"
+    },
+    "client_id": {
+      "type": "string",
+      "description": "Client / tenant ('cpg_demo')",
+      "x-derivation": "from constant: Client / tenant ('cpg_demo').",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "identity"
+    },
+    "customer_type": {
+      "type": "string",
+      "enum": [
+        "known",
+        "anonymous"
+      ],
+      "description": "known | anonymous",
+      "x-derivation": "from customer_registry.customer_type: known | anonymous.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "identity"
+    },
+    "anchor_namespace": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Namespace of the anchor identifier (salesforce.contact_id or web.ga_client_id)",
+      "x-derivation": "from customer_registry.anchor_namespace: Namespace of the anchor identifier (salesforce.contact_id or web.ga_client_id).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "identity"
+    },
+    "anchor_value": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Anchor identifier value (Contact Id for known customers)",
+      "x-derivation": "from customer_registry.anchor_value: Anchor identifier value (Contact Id for known customers).",
+      "x-golden-type": "string",
+      "x-pii": "quasi",
+      "x-group": "identity"
+    },
+    "identifier_count": {
+      "type": "integer",
+      "description": "Identifiers resolved to the customer",
+      "x-derivation": "from customer_registry.identifier_count: Identifiers resolved to the customer.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "identity"
+    },
+    "has_web_login": {
+      "type": "boolean",
+      "description": "Customer has a web login",
+      "x-derivation": "from customer_registry.has_web_login: Customer has a web login.",
+      "x-golden-type": "boolean",
+      "x-pii": "none",
+      "x-group": "identity"
+    },
+    "browser_count": {
+      "type": "integer",
+      "description": "Browsers (GA client ids) linked to the customer",
+      "x-derivation": "from customer_registry.browser_count: Browsers (GA client ids) linked to the customer.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "identity"
+    },
+    "first_seen_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Earliest observation of any identifier",
+      "x-derivation": "from customer_registry.first_seen_at: Earliest observation of any identifier.",
+      "x-golden-type": "datetime",
+      "x-pii": "none",
+      "x-group": "identity"
+    },
+    "last_seen_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Latest event or order across the customer's identifiers",
+      "x-derivation": "from digital_event.event_at; sales_order.ordered_at: Latest event or order across the customer's identifiers.",
+      "x-golden-type": "datetime",
+      "x-pii": "none",
+      "x-group": "identity"
+    },
+    "salutation": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Survived",
+      "x-derivation": "from individual.salutation: Survived: Contact record; when several, the most recently updated (source_updated_at).",
+      "x-golden-type": "string",
+      "x-pii": "direct",
+      "x-group": "profile"
+    },
+    "first_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Survived as salutation",
+      "x-derivation": "from individual.first_name: Survived as salutation.",
+      "x-golden-type": "string",
+      "x-pii": "direct",
+      "x-group": "profile"
+    },
+    "last_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Survived as salutation",
+      "x-derivation": "from individual.last_name: Survived as salutation.",
+      "x-golden-type": "string",
+      "x-pii": "direct",
+      "x-group": "profile"
+    },
+    "full_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Survived as salutation",
+      "x-derivation": "from individual.full_name: Survived as salutation.",
+      "x-golden-type": "string",
+      "x-pii": "direct",
+      "x-group": "profile"
+    },
+    "gender_identity": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Survived as salutation",
+      "x-derivation": "from individual.gender_identity: Survived as salutation.",
+      "x-golden-type": "string",
+      "x-pii": "sensitive",
+      "x-group": "profile"
+    },
+    "birth_year": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "year(birth_date)",
+      "x-derivation": "from individual.birth_date: year(birth_date); full date stays in curated.",
+      "x-golden-type": "integer",
+      "x-pii": "quasi",
+      "x-group": "profile"
+    },
+    "age_band": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "18-24",
+        "25-34",
+        "35-44",
+        "45-54",
+        "55-64",
+        "65+",
+        null
+      ],
+      "description": "Age at as_of_date banded 18-24, 25-34, 35-44, 45-54, 55-64, 65+",
+      "x-derivation": "from individual.birth_date: Age at as_of_date banded 18-24, 25-34, 35-44, 45-54, 55-64, 65+.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "profile"
+    },
+    "preferred_language": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Contact value, else the login locale",
+      "x-derivation": "from individual.preferred_language; login.locale: Contact value, else the login locale.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "profile"
+    },
+    "acquisition_channel": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Canonical acquisition channel",
+      "x-derivation": "from individual.acquisition_channel: Canonical acquisition channel.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "profile"
+    },
+    "country_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mailing address",
+      "x-derivation": "from contact_point (postal_address, mailing); digital_session.geo_country_code: Mailing address; else the most frequent session country.",
+      "x-golden-type": "string",
+      "x-pii": "quasi",
+      "x-group": "profile"
+    },
+    "state_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mailing address state",
+      "x-derivation": "from contact_point.state_code: Mailing address state.",
+      "x-golden-type": "string",
+      "x-pii": "quasi",
+      "x-group": "profile"
+    },
+    "postal_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mailing address postal code",
+      "x-derivation": "from contact_point.postal_code: Mailing address postal code.",
+      "x-golden-type": "string",
+      "x-pii": "quasi",
+      "x-group": "profile"
+    },
+    "primary_email": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Contact primary email, else the email seen on the User lowercase block",
+      "x-derivation": "from contact_point (email, primary); identity_link email (User): Contact primary email, else the email seen on the User lowercase block; never a bounced address.",
+      "x-golden-type": "string",
+      "x-pii": "direct",
+      "x-group": "reachability"
+    },
+    "primary_phone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "E.164",
+      "x-derivation": "from contact_point (phone, mobile > primary): E.164; mobile preferred for SMS.",
+      "x-golden-type": "string",
+      "x-pii": "direct",
+      "x-group": "reachability"
+    },
+    "email_is_bounced": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Primary email has bounced",
+      "x-derivation": "from contact_point.is_bounced: Primary email has bounced.",
+      "x-golden-type": "boolean",
+      "x-pii": "none",
+      "x-group": "reachability"
+    },
+    "can_email": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Latest status = opt_in AND primary_email present AND not bounced. unknown is not consent",
+      "x-derivation": "from consent (email|all, marketing); primary_email: Latest status = opt_in AND primary_email present AND not bounced. unknown is not consent.",
+      "x-golden-type": "boolean",
+      "x-pii": "none",
+      "x-group": "consent"
+    },
+    "can_sms": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Latest status = opt_in AND primary_phone present",
+      "x-derivation": "from consent (phone|all, marketing); primary_phone: Latest status = opt_in AND primary_phone present.",
+      "x-golden-type": "boolean",
+      "x-pii": "none",
+      "x-group": "consent"
+    },
+    "can_personalize": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Latest web consent across the customer's browsers = opt_in",
+      "x-derivation": "from consent (web, personalization): Latest web consent across the customer's browsers = opt_in.",
+      "x-golden-type": "boolean",
+      "x-pii": "none",
+      "x-group": "consent"
+    },
+    "can_advertise": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Latest web consent across the customer's browsers = opt_in",
+      "x-derivation": "from consent (web, advertising): Latest web consent across the customer's browsers = opt_in.",
+      "x-golden-type": "boolean",
+      "x-pii": "none",
+      "x-group": "consent"
+    },
+    "consent_updated_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Most recent consent capture",
+      "x-derivation": "from consent.captured_at: Most recent consent capture.",
+      "x-golden-type": "datetime",
+      "x-pii": "none",
+      "x-group": "consent"
+    },
+    "is_loyalty_member": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Latest membership state = active",
+      "x-derivation": "from loyalty_membership.member_status: Latest membership state = active.",
+      "x-golden-type": "boolean",
+      "x-pii": "none",
+      "x-group": "loyalty"
+    },
+    "loyalty_tier": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Tier on the latest valid_from row",
+      "x-derivation": "from loyalty_membership.tier: Tier on the latest valid_from row.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "loyalty"
+    },
+    "loyalty_tier_rank": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Rank of that tier",
+      "x-derivation": "from loyalty_membership.tier_rank: Rank of that tier.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "loyalty"
+    },
+    "loyalty_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "active",
+        "lapsed",
+        "cancelled",
+        null
+      ],
+      "description": "active | lapsed | cancelled",
+      "x-derivation": "from loyalty_membership.member_status: active | lapsed | cancelled.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "loyalty"
+    },
+    "loyalty_enrolled_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "First enrolment",
+      "x-derivation": "from loyalty_membership.enrolled_at: First enrolment.",
+      "x-golden-type": "date",
+      "x-pii": "none",
+      "x-group": "loyalty"
+    },
+    "first_order_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "min over fulfilled orders whose buyer_ref resolves to the customer",
+      "x-derivation": "from sales_order.ordered_at: min over fulfilled orders whose buyer_ref resolves to the customer.",
+      "x-golden-type": "datetime",
+      "x-pii": "none",
+      "x-group": "commerce"
+    },
+    "last_order_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "max over the same orders",
+      "x-derivation": "from sales_order.ordered_at: max over the same orders.",
+      "x-golden-type": "datetime",
+      "x-pii": "none",
+      "x-group": "commerce"
+    },
+    "orders_lifetime": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "sum over all months",
+      "x-derivation": "from customer_purchase_monthly.orders: sum over all months.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "commerce"
+    },
+    "spend_lifetime": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "sum over all months (order currency)",
+      "x-derivation": "from customer_purchase_monthly.spend: sum over all months (order currency).",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "commerce"
+    },
+    "orders_window": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "sum over the window",
+      "x-derivation": "from customer_purchase_monthly.orders: sum over the window; window = last 3 complete months to as_of_date (signal model parameters).",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "commerce"
+    },
+    "spend_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "sum over the window",
+      "x-derivation": "from customer_purchase_monthly.spend: sum over the window.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "commerce"
+    },
+    "top_category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Category with the most spend in the window",
+      "x-derivation": "from customer_purchase_mix_monthly.category: Category with the most spend in the window.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "commerce"
+    },
+    "indulgent_small_pack_share": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Window value of the indicator",
+      "x-derivation": "from customer_signal_change (indulgent_small_pack_share).window_value: Window value of the indicator.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "commerce"
+    },
+    "last_visit_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "max over the customer's sessions",
+      "x-derivation": "from digital_session.session_start_at: max over the customer's sessions.",
+      "x-golden-type": "datetime",
+      "x-pii": "none",
+      "x-group": "engagement"
+    },
+    "visits_window": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "sum over the window",
+      "x-derivation": "from customer_web_activity_monthly.sessions: sum over the window.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "engagement"
+    },
+    "top_content_theme": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Theme with the most content views in the window",
+      "x-derivation": "from customer_content_theme_monthly.signal_theme: Theme with the most content views in the window.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "engagement"
+    },
+    "hs01_status": {
+      "type": "string",
+      "enum": [
+        "supported",
+        "partial",
+        "counter",
+        "none"
+      ],
+      "description": "supported = web AND orders evidence support, no counter-evidence",
+      "x-derivation": "from hs_customer_evidence (use_case = HS01): supported = web AND orders evidence support, no counter-evidence; counter = any counter-evidence; partial = some support; none = no support.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "signals"
+    },
+    "hs01_supporting_evidence_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "count where supports = true and is_counter_evidence = false",
+      "x-derivation": "from hs_customer_evidence: count where supports = true and is_counter_evidence = false.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "signals"
+    },
+    "hs01_sources_converging": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "distinct evidence_source with supporting evidence",
+      "x-derivation": "from hs_customer_evidence.evidence_source: distinct evidence_source with supporting evidence.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "signals"
+    },
+    "hs01_counter_evidence": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "any row with supports = true and is_counter_evidence = true",
+      "x-derivation": "from hs_customer_evidence: any row with supports = true and is_counter_evidence = true.",
+      "x-golden-type": "boolean",
+      "x-pii": "none",
+      "x-group": "signals"
+    },
+    "profile_source": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Source that won survivorship for the profile block",
+      "x-derivation": "from individual.source_system, source_object: Source that won survivorship for the profile block.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "lineage"
+    },
+    "profile_source_record_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Record that won survivorship",
+      "x-derivation": "from individual.source_record_id: Record that won survivorship.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "lineage"
+    },
+    "built_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Build timestamp (UTC)",
+      "x-derivation": "from pipeline: Build timestamp (UTC).",
+      "x-golden-type": "datetime",
+      "x-pii": "none",
+      "x-group": "lineage"
+    }
+  }
+}

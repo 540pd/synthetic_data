@@ -91,85 +91,10 @@ GOLDEN_TABLES = {
     "customer_features": ("Wide feature set for models and analysis: every indicator's baseline, window and direction per customer.",
                           "one row per customer_id per as_of_date", "customer_id, as_of_date"),
 }
-# (table, column, type, pk, pii, group, source, rule)
-GOLDEN = [
-    ("customer_360", "customer_id", "string", True, "none", "identity", "customer_registry.customer_id", "Resolved customer id (curated identity resolution)."),
-    ("customer_360", "as_of_date", "date", True, "none", "identity", "signal model parameter as_of_date", "Snapshot date of the build."),
-    ("customer_360", "client_id", "string", False, "none", "identity", "constant", f"Client / tenant ('{CLIENT}')."),
-    ("customer_360", "customer_type", "string", False, "none", "identity", "customer_registry.customer_type", "known | anonymous."),
-    ("customer_360", "anchor_namespace", "string", False, "none", "identity", "customer_registry.anchor_namespace", "Namespace of the anchor identifier (salesforce.contact_id or web.ga_client_id)."),
-    ("customer_360", "anchor_value", "string", False, "quasi", "identity", "customer_registry.anchor_value", "Anchor identifier value (Contact Id for known customers)."),
-    ("customer_360", "identifier_count", "integer", False, "none", "identity", "customer_registry.identifier_count", "Identifiers resolved to the customer."),
-    ("customer_360", "has_web_login", "boolean", False, "none", "identity", "customer_registry.has_web_login", "Customer has a web login."),
-    ("customer_360", "browser_count", "integer", False, "none", "identity", "customer_registry.browser_count", "Browsers (GA client ids) linked to the customer."),
-    ("customer_360", "first_seen_at", "datetime", False, "none", "identity", "customer_registry.first_seen_at", "Earliest observation of any identifier."),
-    ("customer_360", "last_seen_at", "datetime", False, "none", "identity", "digital_event.event_at; sales_order.ordered_at", "Latest event or order across the customer's identifiers."),
-    ("customer_360", "salutation", "string", False, "direct", "profile", "individual.salutation", "Survived: Contact record; when several, the most recently updated (source_updated_at)."),
-    ("customer_360", "first_name", "string", False, "direct", "profile", "individual.first_name", "Survived as salutation."),
-    ("customer_360", "last_name", "string", False, "direct", "profile", "individual.last_name", "Survived as salutation."),
-    ("customer_360", "full_name", "string", False, "direct", "profile", "individual.full_name", "Survived as salutation."),
-    ("customer_360", "gender_identity", "string", False, "sensitive", "profile", "individual.gender_identity", "Survived as salutation."),
-    ("customer_360", "birth_year", "integer", False, "quasi", "profile", "individual.birth_date", "year(birth_date); full date stays in curated."),
-    ("customer_360", "age_band", "string", False, "none", "profile", "individual.birth_date", "Age at as_of_date banded 18-24, 25-34, 35-44, 45-54, 55-64, 65+."),
-    ("customer_360", "preferred_language", "string", False, "none", "profile", "individual.preferred_language; login.locale", "Contact value, else the login locale."),
-    ("customer_360", "acquisition_channel", "string", False, "none", "profile", "individual.acquisition_channel", "Canonical acquisition channel."),
-    ("customer_360", "country_code", "string", False, "quasi", "profile", "contact_point (postal_address, mailing); digital_session.geo_country_code", "Mailing address; else the most frequent session country."),
-    ("customer_360", "state_code", "string", False, "quasi", "profile", "contact_point.state_code", "Mailing address state."),
-    ("customer_360", "postal_code", "string", False, "quasi", "profile", "contact_point.postal_code", "Mailing address postal code."),
-    ("customer_360", "primary_email", "string", False, "direct", "reachability", "contact_point (email, primary); identity_link email (User)", "Contact primary email, else the email seen on the User lowercase block; never a bounced address."),
-    ("customer_360", "primary_phone", "string", False, "direct", "reachability", "contact_point (phone, mobile > primary)", "E.164; mobile preferred for SMS."),
-    ("customer_360", "email_is_bounced", "boolean", False, "none", "reachability", "contact_point.is_bounced", "Primary email has bounced."),
-    ("customer_360", "can_email", "boolean", False, "none", "consent", "consent (email|all, marketing); primary_email", "Latest status = opt_in AND primary_email present AND not bounced. unknown is not consent."),
-    ("customer_360", "can_sms", "boolean", False, "none", "consent", "consent (phone|all, marketing); primary_phone", "Latest status = opt_in AND primary_phone present."),
-    ("customer_360", "can_personalize", "boolean", False, "none", "consent", "consent (web, personalization)", "Latest web consent across the customer's browsers = opt_in."),
-    ("customer_360", "can_advertise", "boolean", False, "none", "consent", "consent (web, advertising)", "Latest web consent across the customer's browsers = opt_in."),
-    ("customer_360", "consent_updated_at", "datetime", False, "none", "consent", "consent.captured_at", "Most recent consent capture."),
-    ("customer_360", "is_loyalty_member", "boolean", False, "none", "loyalty", "loyalty_membership.member_status", "Latest membership state = active."),
-    ("customer_360", "loyalty_tier", "string", False, "none", "loyalty", "loyalty_membership.tier", "Tier on the latest valid_from row."),
-    ("customer_360", "loyalty_tier_rank", "integer", False, "none", "loyalty", "loyalty_membership.tier_rank", "Rank of that tier."),
-    ("customer_360", "loyalty_status", "string", False, "none", "loyalty", "loyalty_membership.member_status", "active | lapsed | cancelled."),
-    ("customer_360", "loyalty_enrolled_at", "date", False, "none", "loyalty", "loyalty_membership.enrolled_at", "First enrolment."),
-    ("customer_360", "first_order_at", "datetime", False, "none", "commerce", "sales_order.ordered_at", "min over fulfilled orders whose buyer_ref resolves to the customer."),
-    ("customer_360", "last_order_at", "datetime", False, "none", "commerce", "sales_order.ordered_at", "max over the same orders."),
-    ("customer_360", "orders_lifetime", "integer", False, "none", "commerce", "customer_purchase_monthly.orders", "sum over all months."),
-    ("customer_360", "spend_lifetime", "number", False, "none", "commerce", "customer_purchase_monthly.spend", "sum over all months (order currency)."),
-    ("customer_360", "orders_window", "integer", False, "none", "commerce", "customer_purchase_monthly.orders", f"sum over the window; {W}."),
-    ("customer_360", "spend_window", "number", False, "none", "commerce", "customer_purchase_monthly.spend", "sum over the window."),
-    ("customer_360", "top_category", "string", False, "none", "commerce", "customer_purchase_mix_monthly.category", "Category with the most spend in the window."),
-    ("customer_360", "indulgent_small_pack_share", "number", False, "none", "commerce", "customer_signal_change (indulgent_small_pack_share).window_value", "Window value of the indicator."),
-    ("customer_360", "last_visit_at", "datetime", False, "none", "engagement", "digital_session.session_start_at", "max over the customer's sessions."),
-    ("customer_360", "visits_window", "integer", False, "none", "engagement", "customer_web_activity_monthly.sessions", "sum over the window."),
-    ("customer_360", "top_content_theme", "string", False, "none", "engagement", "customer_content_theme_monthly.signal_theme", "Theme with the most content views in the window."),
-    ("customer_360", "hs01_status", "string", False, "none", "signals", "hs_customer_evidence (use_case = HS01)", "supported = web AND orders evidence support, no counter-evidence; counter = any counter-evidence; partial = some support; none = no support."),
-    ("customer_360", "hs01_supporting_evidence_count", "integer", False, "none", "signals", "hs_customer_evidence", "count where supports = true and is_counter_evidence = false."),
-    ("customer_360", "hs01_sources_converging", "integer", False, "none", "signals", "hs_customer_evidence.evidence_source", "distinct evidence_source with supporting evidence."),
-    ("customer_360", "hs01_counter_evidence", "boolean", False, "none", "signals", "hs_customer_evidence", "any row with supports = true and is_counter_evidence = true."),
-    ("customer_360", "profile_source", "string", False, "none", "lineage", "individual.source_system, source_object", "Source that won survivorship for the profile block."),
-    ("customer_360", "profile_source_record_id", "string", False, "none", "lineage", "individual.source_record_id", "Record that won survivorship."),
-    ("customer_360", "built_at", "datetime", False, "none", "lineage", "pipeline", "Build timestamp (UTC)."),
-    ("customer_audience", "audience_id", "string", True, "none", "audience", "audience definition", "Stable audience key, e.g. hs01_supported."),
-    ("customer_audience", "customer_id", "string", True, "none", "audience", "customer_360.customer_id", "Member."),
-    ("customer_audience", "as_of_date", "date", True, "none", "audience", "customer_360.as_of_date", "Snapshot date."),
-    ("customer_audience", "audience_name", "string", False, "none", "audience", "audience definition", "Readable name."),
-    ("customer_audience", "use_case", "string", False, "none", "audience", "audience definition", "Hidden Signal the audience serves (HS01..HS10)."),
-    ("customer_audience", "rule_version", "string", False, "none", "audience", "audience definition", "Version of the membership rule."),
-    ("customer_audience", "qualifying_evidence", "string", False, "none", "audience", "hs_customer_evidence.evidence_code", "'; '-joined evidence codes that qualified the customer."),
-    ("customer_audience", "entered_at", "date", False, "none", "audience", "customer_audience (previous snapshots)", "First as_of_date the customer appeared in the audience."),
-    ("customer_audience", "customer_type", "string", False, "none", "audience", "customer_360.customer_type", "known | anonymous."),
-    ("customer_audience", "is_activatable", "boolean", False, "none", "audience", "customer_360 consent flags", "customer_type = known AND (can_email OR can_sms OR can_personalize)."),
-    ("customer_audience", "eligible_channels", "string", False, "none", "audience", "customer_360 consent flags", "'; '-joined email, sms, web for which the flag is true."),
-    ("customer_features", "customer_id", "string", True, "none", "keys", "customer_signal_change.customer_id", "Customer."),
-    ("customer_features", "as_of_date", "date", True, "none", "keys", "customer_signal_change.as_of_date", "Snapshot date."),
-    ("customer_features", "baseline_period", "string", False, "none", "keys", "customer_signal_change.baseline_period", "Months of the baseline."),
-    ("customer_features", "window_period", "string", False, "none", "keys", "customer_signal_change.window_period", "Months of the window."),
-]
-for ind in rd(DM / "signal_model" / "indicator_catalog.csv"):
-    c, d, vt = ind["indicator_code"], ind["description"], "number" if ind["value_type"] == "share" else "number"
-    GOLDEN += [
-        ("customer_features", f"{c}_baseline", vt, False, "none", "indicator", f"customer_signal_change ({c}).baseline_value", f"{d}: baseline value."),
-        ("customer_features", f"{c}_window", vt, False, "none", "indicator", f"customer_signal_change ({c}).window_value", f"{d}: window value."),
-        ("customer_features", f"{c}_direction", "string", False, "none", "indicator", f"customer_signal_change ({c}).direction", f"{d}: direction (new, rising, stable, declining, stopped)."),
-    ]
+# (table, column, type, pk, pii, group, source, rule) - read from the golden model (data_model/golden_model/fields.csv)
+GOLDEN = [(r["table"], r["column"], r["type"], r["primary_key"] == "true", r["pii"], r["group"], r["source"], r["derivation"])
+          for r in rd(DM / "golden_model" / "fields.csv")]
+GOLDEN_BUILT = {t: (ROOT / "data" / "golden" / f"{t}.csv").exists() for t in GOLDEN_TABLES}
 
 # ============================================================================ transformation rule catalogue
 T_RULES = [  # id, scope, rule, definition
@@ -433,7 +358,9 @@ for (layer, t), (p, s) in sorted(schemas.items(), key=lambda kv: (str(kv[1][0]))
 GOLDEN_UP = {"customer_360": "Curated: customer_registry; individual; contact_point; consent; loyalty_membership; login; sales_order; digital_session; digital_event; customer_purchase_monthly; customer_purchase_mix_monthly; customer_web_activity_monthly; customer_content_theme_monthly; customer_signal_change; hs_customer_evidence",
              "customer_audience": "Golden: customer_360; Curated: hs_customer_evidence", "customer_features": "Curated: customer_signal_change; indicator catalogue"}
 for t, (desc, grain, pk) in GOLDEN_TABLES.items():
-    catalog.append(["Golden", "customer", t, "Proposed", "", "", desc, grain, pk, "table", "per build", GOLDEN_UP[t], "not yet written (proposed in this workbook)", ""])
+    built = GOLDEN_BUILT[t]
+    catalog.append(["Golden", "customer", t, "Built" if built else "Proposed", "", "", desc, grain, pk, "CSV", "per build", GOLDEN_UP[t],
+                    f"data_model/data_schema/golden/{t}.schema.json", "build_golden.py" if built else ""])
 # downstream = inverse of upstream
 down = defaultdict(list)
 for row in catalog:
@@ -453,7 +380,7 @@ for row in catalog:
 coldict = []  # layer, area, table, #, column, type, source type, required, pk, references, pii, group, allowed, pattern, description, derivation, status
 area_by_table = {(r[0], r[2]): r[1] for r in catalog}
 in_scope_tables = {(r[0], r[2]) for r in catalog if r[3] != "Parked"}
-LAYER_NAME = {"seed": "Seed", "raw": "Raw", "harmonized": "Harmonized", "curated": "Curated"}
+LAYER_NAME = {"seed": "Seed", "raw": "Raw", "harmonized": "Harmonized", "curated": "Curated", "golden": "Golden"}
 for r in dictionary:
     L = LAYER_NAME.get(r["layer"])
     if (L, r["dataset"]) not in in_scope_tables:
@@ -471,10 +398,7 @@ for r in dictionary:
     coldict.append([L, area_by_table.get((L, r["dataset"]), ""), r["dataset"], int(r["column_position"]), r["column_name"], typ, stype,
                     "Y" if r["required"] == "True" else "N", "Y" if r["primary_key"] == "True" else "N", r["references"], pii, r["group"],
                     r["allowed_values"], r["pattern"], r["description"], r["derivation"], "Built"])
-pos = defaultdict(int)
-for t, c, typ, pk, pii, grp, src, rule in GOLDEN:
-    pos[t] += 1
-    coldict.append(["Golden", "customer", t, pos[t], c, typ, "", "Y" if pk else "N", "Y" if pk else "N", "", pii, grp, "", "", rule, f"from {src}", "Proposed"])
+
 
 # ============================================================================ relationships
 RELS = [  # layer, from table, from column(s), to table, to column(s), cardinality, join type, notes
@@ -690,7 +614,7 @@ LAYERS = [
      "data/curated/signals/", "data_model/data_schema/curated/signals/", "build_curated_signals.py"],
     ["Golden", "Consumption layer: one trusted row per customer, activation audiences and model features.", "Survivorship per attribute, consent gating, summaries, audience membership, wide features.",
      "Identity resolution (it consumes curated's), reading raw or harmonized.", "one row per customer per as_of_date", "customer_id, as_of_date",
-     "data/golden/ (proposed)", "not yet written", "proposed"],
+     "data/golden/", "data_model/data_schema/golden/ (from data_model/golden_model/)", "build_golden_schema.py; build_golden.py"],
 ]
 table(ws, ["Layer", "Purpose", "Allowed", "Not allowed", "Grain", "Keys and lineage", "Data path", "Schema path", "Built by"], LAYERS,
       [18, 40, 44, 36, 28, 30, 30, 30, 30], wrap=range(9))
@@ -741,9 +665,9 @@ table(ws, ["Source table", "Source column(s)", "Curated domain", "Curated table"
            "Row condition", "Rule ids"], h2c, [24, 32, 14, 24, 28, 11, 18, 56, 48, 14], wrap={7, 8}, freeze_cols=0)
 
 # ---------------------------------------------------------------- Curated to Golden
-ws = sheet("Curated to Golden", "Curated to golden mapping (proposed)", "Proposed golden tables, their columns, the curated sources and the rule for each. Agreed scope; column design open for review.", "7030A0")
+ws = sheet("Curated to Golden", "Curated to golden mapping", "Golden tables, their columns, the curated sources and the rule for each (data_model/golden_model/fields.csv).", "7030A0")
 table(ws, ["Golden table", "Column", "Data type", "PK", "PII", "Group", "Curated source", "Rule", "Status"],
-      [[t, c, ty, "Y" if pk else "N", pii, g, s, r, "Proposed"] for t, c, ty, pk, pii, g, s, r in GOLDEN],
+      [[t, c, ty, "Y" if pk else "N", pii, g, s, r, "Built" if GOLDEN_BUILT[t] else "Proposed"] for t, c, ty, pk, pii, g, s, r in GOLDEN],
       [20, 34, 11, 6, 10, 14, 52, 70, 11], status_col=8, wrap={6, 7}, freeze_cols=2)
 
 # ---------------------------------------------------------------- Relationships
@@ -903,7 +827,7 @@ for L, col in LAYER_FILL.items():
     ws.cell(row=r, column=1, value=L).fill = fill(col)
     ws.cell(row=r, column=1).font = Font(name=F, size=10)
     ws.cell(row=r, column=2, value={"Seed": "generator input, not in the pipeline", "Raw": "as delivered", "Harmonized": "one clean table per source",
-                                    "Curated": "domain tables and signals", "Golden": "consumption layer (proposed)"}[L]).font = Font(name=F, size=10)
+                                    "Curated": "domain tables and signals", "Golden": "consumption layer"}[L]).font = Font(name=F, size=10)
 for s_, (bg, fg) in [("Built", STATUS_STYLE["Built"]), ("Proposed", STATUS_STYLE["Proposed"]), ("Parked", STATUS_STYLE["Parked"])]:
     r += 1
     c = ws.cell(row=r, column=1, value=s_)
@@ -1000,7 +924,7 @@ CSVS = {
     "05_harmonized_to_curated.csv": (["Source table", "Source column(s)", "Curated domain", "Curated table", "Curated column", "Curated type", "Mapping type",
                                       "Rule", "Row condition", "Rule ids"], h2c),
     "06_curated_to_golden.csv": (["Golden table", "Column", "Data type", "PK", "PII", "Group", "Curated source", "Rule", "Status"],
-                                 [[t, c, ty, "Y" if pk else "N", pii, g, s, r_, "Proposed"] for t, c, ty, pk, pii, g, s, r_ in GOLDEN]),
+                                 [[t, c, ty, "Y" if pk else "N", pii, g, s, r_, "Built" if GOLDEN_BUILT[t] else "Proposed"] for t, c, ty, pk, pii, g, s, r_ in GOLDEN]),
     "07_relationships.csv": (["Layer", "From table", "From column(s)", "To table", "To column(s)", "Cardinality", "Join type", "Notes"], RELS),
     "08_identity_namespaces.csv": (["Namespace", "Id type", "Observed in", "Taken from", "Anchor", "Match rule", "Notes"], identity_rows),
     "09_identity_resolution_steps.csv": (["Step", "Name", "What happens", "Table"], RESOLUTION_STEPS),

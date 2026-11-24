@@ -1,0 +1,227 @@
+"""Build the GOLDEN tables (customer_360, customer_audience, customer_features) from curated tables.
+
+Reads only curated domain and curated signal tables plus the golden model (fields, audiences); consumes customer_id
+from curated identity resolution (customer_identity_map) and never re-resolves identity. Output is validated against
+data_model/data_schema/golden/*.schema.json (run scripts/build_golden_schema.py first); invalid rows go to quarantine.
+
+Usage: python scripts/build_golden.py      (run after scripts/build_curated_signals.py)
+"""
+import csv, json
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
+
+from harmonize import write_valid_and_quarantine
+
+ROOT = Path(__file__).resolve().parent.parent
+CUR = ROOT / "data" / "curated"
+GOLD = ROOT / "data" / "golden"
+GM = ROOT / "data_model" / "golden_model"
+SCHEMAS = ROOT / "data_model" / "data_schema" / "golden"
+P = json.loads((ROOT / "data_model/signal_model/tables.json").read_text(encoding="utf-8"))["parameters"]
+AS_OF = P["as_of_date"]
+CLIENT = "cpg_demo"
+
+rd = lambda p: list(csv.DictReader((CUR / p).open(encoding="utf-8")))
+num = lambda v: float(v) if v not in ("", None) else None
+flag = lambda v: v == "true"
+
+
+def months_back(as_of, n0, n1):
+    y, m = int(as_of[:4]), int(as_of[5:7])
+    out = []
+    for k in range(n1, n0 - 1, -1):
+        yy, mm = y, m - k
+        while mm < 1:
+            yy, mm = yy - 1, mm + 12
+        out.append(f"{yy:04d}-{mm:02d}")
+    return out
+
+
+WINDOW = months_back(AS_OF, 1, 3)        # same rule as the signal model
+
+# ---------------------------------------------------------------- identity: everything reaches a customer through the map
+imap = {(r["id_namespace"], r["id_value"]): r["customer_id"] for r in rd("customer/customer_identity_map.csv") if r["customer_id"]}
+ref = lambda r: imap.get(tuple(r.split(":", 1))) if r else None
+registry = {r["customer_id"]: r for r in rd("customer/customer_registry.csv")}
+of_contact = lambda cid: imap.get(("salesforce.contact_id", cid))
+
+
+def by_customer(rows, key):
+    out = defaultdict(list)
+    for r in rows:
+        c = key(r)
+        if c:
+            out[c].append(r)
+    return out
+
+
+individuals = by_customer(rd("customer/individual.csv"), lambda r: of_contact(r["source_record_id"]))
+points = by_customer(rd("customer/contact_point.csv"), lambda r: of_contact(r["source_record_id"]))
+consents = by_customer(rd("customer/consent.csv"), lambda r: ref(r["subject_ref"]) or of_contact(r["source_record_id"]))
+loyalty = by_customer(rd("customer/loyalty_membership.csv"), lambda r: of_contact(r["source_record_id"]))
+logins = by_customer(rd("customer/login.csv"), lambda r: imap.get(("salesforce.user_id", r["source_record_id"])))
+orders = by_customer([o for o in rd("commerce/sales_order.csv") if o["order_status"] != "cancelled"],
+                     lambda o: ref(o["buyer_ref"]) or (imap.get(("web.transaction_id", o["channel_order_ref"])) if o["channel_order_ref"] else None))
+sessions = by_customer(rd("engagement/digital_session.csv"), lambda s: ref(s["browser_ref"]) or ref(s["login_ref"]))
+buy = by_customer(rd("signals/customer_purchase_monthly.csv"), lambda r: r["customer_id"])
+mix = by_customer(rd("signals/customer_purchase_mix_monthly.csv"), lambda r: r["customer_id"])
+web = by_customer(rd("signals/customer_web_activity_monthly.csv"), lambda r: r["customer_id"])
+themes = by_customer(rd("signals/customer_content_theme_monthly.csv"), lambda r: r["customer_id"])
+change = by_customer(rd("signals/customer_signal_change.csv"), lambda r: r["customer_id"])
+evidence = by_customer(rd("signals/hs_customer_evidence.csv"), lambda r: r["customer_id"])
+use_cases = sorted({r["column"][: -len("_status")] for r in csv.DictReader((GM / "fields.csv").open(encoding="utf-8"))
+                    if r["table"] == "customer_360" and r["column"].endswith("_status") and r["column"].startswith("hs")})
+
+
+# ---------------------------------------------------------------- rules
+def latest(rows, key):
+    rows = [r for r in rows if r.get(key)]
+    return max(rows, key=lambda r: r[key]) if rows else None
+
+
+def consent_ok(rows, channel, purpose):
+    """Channel-specific opt_out wins; then opt_in on the channel or on 'all'; 'unknown' is not consent."""
+    own = latest([r for r in rows if r["channel"] == channel and r["purpose"] == purpose], "captured_at") or \
+        next((r for r in rows if r["channel"] == channel and r["purpose"] == purpose), None)
+    if own and own["status"] == "opt_out":
+        return False
+    if own and own["status"] == "opt_in":
+        return True
+    general = latest([r for r in rows if r["channel"] == "all" and r["purpose"] == purpose], "captured_at")
+    return bool(general and general["status"] == "opt_in")
+
+
+def web_consent(rows, purpose):
+    r = latest([r for r in rows if r["channel"] == "web" and r["purpose"] == purpose], "captured_at")
+    return bool(r and r["status"] == "opt_in")
+
+
+def age_band(birth):
+    if not birth:
+        return None
+    b, a = date.fromisoformat(birth), date.fromisoformat(AS_OF)
+    age = a.year - b.year - ((a.month, a.day) < (b.month, b.day))
+    for lo, hi, label in ((18, 24, "18-24"), (25, 34, "25-34"), (35, 44, "35-44"), (45, 54, "45-54"), (55, 64, "55-64")):
+        if lo <= age <= hi:
+            return label
+    return "65+" if age >= 65 else None
+
+
+def hs_status(rows):
+    sup = [r for r in rows if r["supports"] == "true" and r["is_counter_evidence"] == "false"]
+    if any(r["supports"] == "true" and r["is_counter_evidence"] == "true" for r in rows):
+        return "counter", sup
+    sources = {r["evidence_source"] for r in sup}
+    if {"web", "orders"} <= sources:
+        return "supported", sup
+    return ("partial" if sup else "none"), sup
+
+
+def top(rows, key, value, months):
+    tot = defaultdict(float)
+    for r in rows:
+        if r["month"] in months and r[key] not in ("", "none"):
+            tot[r[key]] += num(r[value]) or 0
+    return max(sorted(tot), key=lambda k: tot[k]) if tot else None
+
+
+# ---------------------------------------------------------------- customer_360
+c360 = []
+for cust, reg in sorted(registry.items()):
+    ind = latest(individuals.get(cust, []), "source_updated_at")
+    pts = points.get(cust, [])
+    mail = next((p for p in pts if p["channel"] == "postal_address" and p["usage"] == "mailing"), None)
+    email = next((p for p in pts if p["channel"] == "email" and p["is_primary"] == "true" and p["is_bounced"] != "true"), None)
+    phone = next((p for p in pts if p["channel"] == "phone" and p["usage"] == "mobile"), None) or \
+        next((p for p in pts if p["channel"] == "phone" and p["usage"] == "primary"), None)
+    cons = consents.get(cust, [])
+    loy = latest(loyalty.get(cust, []), "valid_from")
+    lg = latest(logins.get(cust, []), "last_login_at")
+    os_ = orders.get(cust, [])
+    ss = sessions.get(cust, [])
+    b, w = buy.get(cust, []), web.get(cust, [])
+    sig = {r["indicator_code"]: r for r in change.get(cust, [])}
+    country = (mail or {}).get("country_code") or (max((s["geo_country_code"] for s in ss if s["geo_country_code"]), key=[s["geo_country_code"] for s in ss].count) if ss else None)
+    seen = [o["ordered_at"] for o in os_] + [s["session_start_at"] for s in ss]
+    row = {
+        "customer_id": cust, "as_of_date": AS_OF, "client_id": CLIENT, "customer_type": reg["customer_type"],
+        "anchor_namespace": reg["anchor_namespace"], "anchor_value": reg["anchor_value"], "identifier_count": int(reg["identifier_count"]),
+        "has_web_login": flag(reg["has_web_login"]), "browser_count": int(reg["browser_count"]), "first_seen_at": reg["first_seen_at"] or None,
+        "last_seen_at": max(seen) if seen else None,
+        "salutation": (ind or {}).get("salutation") or None, "first_name": (ind or {}).get("first_name") or None,
+        "last_name": (ind or {}).get("last_name") or None, "full_name": (ind or {}).get("full_name") or None,
+        "gender_identity": (ind or {}).get("gender_identity") or None,
+        "birth_year": int(ind["birth_date"][:4]) if ind and ind["birth_date"] else None, "age_band": age_band((ind or {}).get("birth_date")),
+        "preferred_language": (ind or {}).get("preferred_language") or (lg or {}).get("locale") or None,
+        "acquisition_channel": (ind or {}).get("acquisition_channel") or None,
+        "country_code": country, "state_code": (mail or {}).get("state_code") or None, "postal_code": (mail or {}).get("postal_code") or None,
+        "primary_email": email["email_address"] if email else None, "primary_phone": phone["phone_number"] if phone else None,
+        "email_is_bounced": any(p["is_bounced"] == "true" for p in pts if p["channel"] == "email"),
+        "can_email": bool(email) and consent_ok(cons, "email", "marketing"),
+        "can_sms": bool(phone) and consent_ok(cons, "phone", "marketing"),
+        "can_personalize": web_consent(cons, "personalization"), "can_advertise": web_consent(cons, "advertising"),
+        "consent_updated_at": max((c["captured_at"] for c in cons if c["captured_at"]), default=None),
+        "is_loyalty_member": bool(loy and loy["member_status"] == "active"), "loyalty_tier": (loy or {}).get("tier") or None,
+        "loyalty_tier_rank": int(loy["tier_rank"]) if loy and loy["tier_rank"] else None,
+        "loyalty_status": (loy or {}).get("member_status") or None, "loyalty_enrolled_at": (loy or {}).get("enrolled_at") or None,
+        "first_order_at": min((o["ordered_at"] for o in os_), default=None), "last_order_at": max((o["ordered_at"] for o in os_), default=None),
+        "orders_lifetime": int(sum(num(r["orders"]) for r in b)), "spend_lifetime": round(sum(num(r["spend"]) for r in b), 2),
+        "orders_window": int(sum(num(r["orders"]) for r in b if r["month"] in WINDOW)),
+        "spend_window": round(sum(num(r["spend"]) for r in b if r["month"] in WINDOW), 2),
+        "top_category": top(mix.get(cust, []), "category", "spend", WINDOW),
+        "indulgent_small_pack_share": num(sig.get("indulgent_small_pack_share", {}).get("window_value")),
+        "last_visit_at": max((s["session_start_at"] for s in ss), default=None),
+        "visits_window": int(sum(num(r["sessions"]) for r in w if r["month"] in WINDOW)),
+        "top_content_theme": top(themes.get(cust, []), "signal_theme", "content_views", WINDOW),
+        "profile_source": f"{ind['source_system']}:{ind['source_object']}" if ind else None,
+        "profile_source_record_id": ind["source_record_id"] if ind else None, "built_at": f"{AS_OF}T23:59:59Z",
+    }
+    for uc in use_cases:
+        status, sup = hs_status([e for e in evidence.get(cust, []) if e["use_case"].lower() == uc])
+        row[f"{uc}_status"] = status
+        row[f"{uc}_supporting_evidence_count"] = len(sup)
+        row[f"{uc}_sources_converging"] = len({e["evidence_source"] for e in sup})
+        row[f"{uc}_counter_evidence"] = status == "counter"
+        row[f"_{uc}_codes"] = "; ".join(sorted(e["evidence_code"] for e in sup))
+    c360.append(row)
+
+# ---------------------------------------------------------------- customer_audience (definitions are rows in audiences.csv)
+previous = {}
+prev_path = GOLD / "customer_audience.csv"
+if prev_path.exists():
+    for r in csv.DictReader(prev_path.open(encoding="utf-8")):
+        if r["as_of_date"] < AS_OF:
+            previous[(r["audience_id"], r["customer_id"])] = min(previous.get((r["audience_id"], r["customer_id"]), r["entered_at"]), r["entered_at"])
+audience_rows = []
+for a in csv.DictReader((GM / "audiences.csv").open(encoding="utf-8")):
+    for r in c360:
+        if str(r.get(a["status_column"])) != a["status_value"]:
+            continue
+        channels = [c for c, ok in (("email", r["can_email"]), ("sms", r["can_sms"]), ("web", r["can_personalize"])) if ok]
+        audience_rows.append({
+            "audience_id": a["audience_id"], "customer_id": r["customer_id"], "as_of_date": AS_OF, "audience_name": a["audience_name"],
+            "use_case": a["use_case"], "rule_version": a["rule_version"],
+            "qualifying_evidence": r.get(f"_{a['use_case'].lower()}_codes") or None,
+            "entered_at": previous.get((a["audience_id"], r["customer_id"]), AS_OF), "customer_type": r["customer_type"],
+            "is_activatable": r["customer_type"] == "known" and bool(channels), "eligible_channels": "; ".join(channels) or None})
+for r in c360:
+    for k in [k for k in r if k.startswith("_")]:
+        del r[k]
+
+# ---------------------------------------------------------------- customer_features (one column triple per indicator)
+features = []
+for cust in sorted(change):
+    rows = {r["indicator_code"]: r for r in change[cust]}
+    any_row = next(iter(rows.values()))
+    f = {"customer_id": cust, "as_of_date": AS_OF, "baseline_period": any_row["baseline_period"], "window_period": any_row["window_period"]}
+    for code, r in rows.items():
+        f[f"{code}_baseline"], f[f"{code}_window"], f[f"{code}_direction"] = num(r["baseline_value"]), num(r["window_value"]), r["direction"]
+    features.append(f)
+
+# ---------------------------------------------------------------- write + validate
+produced = {"customer_360": c360, "customer_audience": audience_rows, "customer_features": features}
+schemas = {t: json.loads((SCHEMAS / f"{t}.schema.json").read_text(encoding="utf-8")) for t in produced}
+summary = write_valid_and_quarantine(produced, schemas, lambda t: GOLD / f"{t}.csv", GOLD / "_quarantine")
+for t, s in summary.items():
+    print(f"{t:20} rows={s['rows']:5} quarantined={s['quarantined']:3}")

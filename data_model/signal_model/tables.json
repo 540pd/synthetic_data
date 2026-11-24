@@ -2,9 +2,9 @@
   "model_version": "0.1.0",
   "description": "Curated signal layer: monthly behaviour facts per customer, 3-vs-3-month change per indicator, and Hidden Signals evidence. Every derived column states its derivation; indicators and evidence rules are catalogues (data), so new use cases add rows, not code.",
   "parameters": {
-    "as_of_date": "2026-06-30",
-    "window": "last 3 complete calendar months up to as_of_date (2026-04 .. 2026-06)",
-    "baseline": "the 3 calendar months before the window (2026-01 .. 2026-03)",
+    "as_of_date": "2026-11-23",
+    "window": "the 3 complete calendar months before the month of as_of_date (as_of 2026-11-23 -> 2026-08 .. 2026-10)",
+    "baseline": "the 3 calendar months before the window (2026-05 .. 2026-07)",
     "month": "calendar month of the event / order timestamp in UTC, 'YYYY-MM'",
     "customer_id_namespace": "6f1d3c2a-8b4e-5a7f-9c0d-2e4b6a8c0f13 (same as the customer model)",
     "natural_language_search": "search_term with 4 or more words, or starting with is / how / can / what / why / should / does / which",

@@ -1,0 +1,42 @@
+{
+  "model_version": "0.1.0",
+  "description": "Golden layer: the consumption layer. One trusted row per customer (customer_360), activation audiences (customer_audience) and model features (customer_features). Reads only curated domain and curated signal tables; consumes customer_id from curated identity resolution and never re-resolves identity.",
+  "parameters": {
+    "as_of_date": "same as the signal model (data_model/signal_model/tables.json)",
+    "window": "same window and baseline as the signal model",
+    "valid_order": "sales_order with order_status <> 'cancelled'"
+  },
+  "conventions": {
+    "survivorship": "Per attribute: source priority (Contact > User lowercase block > web), then most recent, then most complete; profile_source and profile_source_record_id record the winning record.",
+    "consent_gate": "Reachability is usable for activation only when the matching consent is opt_in; 'unknown' is not consent.",
+    "anonymous_customers": "Anonymous customers (browser-anchored) keep a customer_360 row but are never activatable.",
+    "snapshots": "One row per customer per as_of_date; earlier snapshots are kept by appending (pending the history decision).",
+    "pii": "Direct identifiers are flagged x-pii = direct so a masked view can hide them.",
+    "hs_status": "per use case: counter = any counter-evidence supports; supported = web AND orders evidence support; partial = any other support; none = no support"
+  },
+  "tables": {
+    "customer_360": {
+      "description": "One trusted row per customer: survived profile, reachability and consent flags, loyalty state, commerce and web summaries, Hidden Signal status.",
+      "grain": "one row per customer_id per as_of_date",
+      "primary_key": ["customer_id", "as_of_date"],
+      "source_tables": ["curated.customer.customer_registry", "curated.customer.customer_identity_map", "curated.customer.individual",
+                        "curated.customer.contact_point", "curated.customer.consent", "curated.customer.loyalty_membership",
+                        "curated.customer.login", "curated.commerce.sales_order", "curated.engagement.digital_session",
+                        "curated.signals.customer_purchase_monthly", "curated.signals.customer_purchase_mix_monthly",
+                        "curated.signals.customer_web_activity_monthly", "curated.signals.customer_content_theme_monthly",
+                        "curated.signals.customer_signal_change", "curated.signals.hs_customer_evidence"]
+    },
+    "customer_audience": {
+      "description": "Activation audiences with the consent gate applied: one row per audience member. Audience definitions are rows in audiences.csv.",
+      "grain": "one row per audience x customer_id x as_of_date",
+      "primary_key": ["audience_id", "customer_id", "as_of_date"],
+      "source_tables": ["golden.customer_360", "curated.signals.hs_customer_evidence", "data_model/golden_model/audiences.csv"]
+    },
+    "customer_features": {
+      "description": "Wide feature set for models and analysis: each indicator's baseline value, window value and direction per customer.",
+      "grain": "one row per customer_id per as_of_date",
+      "primary_key": ["customer_id", "as_of_date"],
+      "source_tables": ["curated.signals.customer_signal_change", "data_model/signal_model/indicator_catalog.csv"]
+    }
+  }
+}

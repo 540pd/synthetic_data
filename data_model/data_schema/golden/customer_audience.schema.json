@@ -1,0 +1,175 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customer_audience",
+  "description": "Activation audiences with the consent gate applied: one row per audience member. Audience definitions are rows in audiences.csv.",
+  "x-schema-kind": "golden",
+  "x-layer": "golden",
+  "x-model-version": "0.1.0",
+  "x-file": "data/golden/customer_audience.csv",
+  "x-grain": "one row per audience x customer_id x as_of_date",
+  "x-primary-key": [
+    "audience_id",
+    "customer_id",
+    "as_of_date"
+  ],
+  "x-source-tables": [
+    "golden.customer_360",
+    "curated.signals.hs_customer_evidence",
+    "data_model/golden_model/audiences.csv"
+  ],
+  "x-parameters": {
+    "as_of_date": "same as the signal model (data_model/signal_model/tables.json)",
+    "window": "same window and baseline as the signal model",
+    "valid_order": "sales_order with order_status <> 'cancelled'"
+  },
+  "x-conventions": {
+    "survivorship": "Per attribute: source priority (Contact > User lowercase block > web), then most recent, then most complete; profile_source and profile_source_record_id record the winning record.",
+    "consent_gate": "Reachability is usable for activation only when the matching consent is opt_in; 'unknown' is not consent.",
+    "anonymous_customers": "Anonymous customers (browser-anchored) keep a customer_360 row but are never activatable.",
+    "snapshots": "One row per customer per as_of_date; earlier snapshots are kept by appending (pending the history decision).",
+    "pii": "Direct identifiers are flagged x-pii = direct so a masked view can hide them.",
+    "hs_status": "per use case: counter = any counter-evidence supports; supported = web AND orders evidence support; partial = any other support; none = no support"
+  },
+  "x-audiences": [
+    {
+      "audience_id": "hs01_balance_treaters",
+      "audience_name": "Balance-seeking treaters",
+      "use_case": "HS01",
+      "profile_id": "P01",
+      "status_column": "hs01_status",
+      "status_value": "supported",
+      "rule_version": "1.0",
+      "description": "Keep buying treats while reading balance and portion content, moving to smaller packs and pairing treats with better-for-you products (Brand Act AU02 Permission Granting)"
+    }
+  ],
+  "x-column-order": [
+    "audience_id",
+    "customer_id",
+    "as_of_date",
+    "audience_name",
+    "use_case",
+    "rule_version",
+    "qualifying_evidence",
+    "entered_at",
+    "customer_type",
+    "is_activatable",
+    "eligible_channels"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "audience_id",
+    "customer_id",
+    "as_of_date",
+    "audience_name",
+    "use_case",
+    "rule_version",
+    "customer_type",
+    "is_activatable"
+  ],
+  "properties": {
+    "audience_id": {
+      "type": "string",
+      "description": "Stable audience key, e.g. hs01_supported",
+      "x-derivation": "from audience definition: Stable audience key, e.g. hs01_supported.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "audience"
+    },
+    "customer_id": {
+      "type": "string",
+      "description": "Member",
+      "x-derivation": "from customer_360.customer_id: Member.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "audience"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Snapshot date",
+      "x-derivation": "from customer_360.as_of_date: Snapshot date.",
+      "x-golden-type": "date",
+      "x-pii": "none",
+      "x-group": "audience"
+    },
+    "audience_name": {
+      "type": "string",
+      "description": "Readable name",
+      "x-derivation": "from audience definition: Readable name.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "audience"
+    },
+    "use_case": {
+      "type": "string",
+      "description": "Hidden Signal the audience serves (HS01..HS10)",
+      "x-derivation": "from audience definition: Hidden Signal the audience serves (HS01..HS10).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "audience"
+    },
+    "rule_version": {
+      "type": "string",
+      "description": "Version of the membership rule",
+      "x-derivation": "from audience definition: Version of the membership rule.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "audience"
+    },
+    "qualifying_evidence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "'",
+      "x-derivation": "from hs_customer_evidence.evidence_code: '; '-joined evidence codes that qualified the customer.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "audience"
+    },
+    "entered_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "First as_of_date the customer appeared in the audience",
+      "x-derivation": "from customer_audience (previous snapshots): First as_of_date the customer appeared in the audience.",
+      "x-golden-type": "date",
+      "x-pii": "none",
+      "x-group": "audience"
+    },
+    "customer_type": {
+      "type": "string",
+      "enum": [
+        "known",
+        "anonymous"
+      ],
+      "description": "known | anonymous",
+      "x-derivation": "from customer_360.customer_type: known | anonymous.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "audience"
+    },
+    "is_activatable": {
+      "type": "boolean",
+      "description": "customer_type = known AND (can_email OR can_sms OR can_personalize)",
+      "x-derivation": "from customer_360 consent flags: customer_type = known AND (can_email OR can_sms OR can_personalize).",
+      "x-golden-type": "boolean",
+      "x-pii": "none",
+      "x-group": "audience"
+    },
+    "eligible_channels": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "'",
+      "x-derivation": "from customer_360 consent flags: '; '-joined email, sms, web for which the flag is true.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "audience"
+    }
+  }
+}

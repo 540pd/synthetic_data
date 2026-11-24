@@ -1,0 +1,816 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customer_features",
+  "description": "Wide feature set for models and analysis: each indicator's baseline value, window value and direction per customer.",
+  "x-schema-kind": "golden",
+  "x-layer": "golden",
+  "x-model-version": "0.1.0",
+  "x-file": "data/golden/customer_features.csv",
+  "x-grain": "one row per customer_id per as_of_date",
+  "x-primary-key": [
+    "customer_id",
+    "as_of_date"
+  ],
+  "x-source-tables": [
+    "curated.signals.customer_signal_change",
+    "data_model/signal_model/indicator_catalog.csv"
+  ],
+  "x-parameters": {
+    "as_of_date": "same as the signal model (data_model/signal_model/tables.json)",
+    "window": "same window and baseline as the signal model",
+    "valid_order": "sales_order with order_status <> 'cancelled'"
+  },
+  "x-conventions": {
+    "survivorship": "Per attribute: source priority (Contact > User lowercase block > web), then most recent, then most complete; profile_source and profile_source_record_id record the winning record.",
+    "consent_gate": "Reachability is usable for activation only when the matching consent is opt_in; 'unknown' is not consent.",
+    "anonymous_customers": "Anonymous customers (browser-anchored) keep a customer_360 row but are never activatable.",
+    "snapshots": "One row per customer per as_of_date; earlier snapshots are kept by appending (pending the history decision).",
+    "pii": "Direct identifiers are flagged x-pii = direct so a masked view can hide them.",
+    "hs_status": "per use case: counter = any counter-evidence supports; supported = web AND orders evidence support; partial = any other support; none = no support"
+  },
+  "x-column-order": [
+    "customer_id",
+    "as_of_date",
+    "baseline_period",
+    "window_period",
+    "web_sessions_baseline",
+    "web_sessions_window",
+    "web_sessions_direction",
+    "web_returning_sessions_baseline",
+    "web_returning_sessions_window",
+    "web_returning_sessions_direction",
+    "web_multi_theme_sessions_baseline",
+    "web_multi_theme_sessions_window",
+    "web_multi_theme_sessions_direction",
+    "web_content_engaged_minutes_baseline",
+    "web_content_engaged_minutes_window",
+    "web_content_engaged_minutes_direction",
+    "web_natural_language_searches_baseline",
+    "web_natural_language_searches_window",
+    "web_natural_language_searches_direction",
+    "web_conversion_share_baseline",
+    "web_conversion_share_window",
+    "web_conversion_share_direction",
+    "theme_views_treat_occasion_baseline",
+    "theme_views_treat_occasion_window",
+    "theme_views_treat_occasion_direction",
+    "theme_views_balance_baseline",
+    "theme_views_balance_window",
+    "theme_views_balance_direction",
+    "theme_views_wellness_baseline",
+    "theme_views_wellness_window",
+    "theme_views_wellness_direction",
+    "theme_views_restriction_baseline",
+    "theme_views_restriction_window",
+    "theme_views_restriction_direction",
+    "orders_total_baseline",
+    "orders_total_window",
+    "orders_total_direction",
+    "indulgent_orders_baseline",
+    "indulgent_orders_window",
+    "indulgent_orders_direction",
+    "indulgent_small_pack_share_baseline",
+    "indulgent_small_pack_share_window",
+    "indulgent_small_pack_share_direction",
+    "indulgent_with_bfy_share_baseline",
+    "indulgent_with_bfy_share_window",
+    "indulgent_with_bfy_share_direction",
+    "better_for_you_units_baseline",
+    "better_for_you_units_window",
+    "better_for_you_units_direction",
+    "sourcing_claim_units_baseline",
+    "sourcing_claim_units_window",
+    "sourcing_claim_units_direction"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "customer_id",
+    "as_of_date",
+    "baseline_period",
+    "window_period"
+  ],
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "description": "Customer",
+      "x-derivation": "from customer_signal_change.customer_id: Customer.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "keys"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Snapshot date",
+      "x-derivation": "from customer_signal_change.as_of_date: Snapshot date.",
+      "x-golden-type": "date",
+      "x-pii": "none",
+      "x-group": "keys"
+    },
+    "baseline_period": {
+      "type": "string",
+      "description": "Months of the baseline",
+      "x-derivation": "from customer_signal_change.baseline_period: Months of the baseline.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "keys"
+    },
+    "window_period": {
+      "type": "string",
+      "description": "Months of the window",
+      "x-derivation": "from customer_signal_change.window_period: Months of the window.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "keys"
+    },
+    "web_sessions_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Visits",
+      "x-derivation": "from customer_signal_change (web_sessions).baseline_value: Visits: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_sessions_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Visits",
+      "x-derivation": "from customer_signal_change (web_sessions).window_value: Visits: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_sessions_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Visits",
+      "x-derivation": "from customer_signal_change (web_sessions).direction: Visits: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_returning_sessions_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Visits by a returning browser",
+      "x-derivation": "from customer_signal_change (web_returning_sessions).baseline_value: Visits by a returning browser: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_returning_sessions_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Visits by a returning browser",
+      "x-derivation": "from customer_signal_change (web_returning_sessions).window_value: Visits by a returning browser: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_returning_sessions_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Visits by a returning browser",
+      "x-derivation": "from customer_signal_change (web_returning_sessions).direction: Visits by a returning browser: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_multi_theme_sessions_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Visits moving between signal themes",
+      "x-derivation": "from customer_signal_change (web_multi_theme_sessions).baseline_value: Visits moving between signal themes: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_multi_theme_sessions_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Visits moving between signal themes",
+      "x-derivation": "from customer_signal_change (web_multi_theme_sessions).window_value: Visits moving between signal themes: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_multi_theme_sessions_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Visits moving between signal themes",
+      "x-derivation": "from customer_signal_change (web_multi_theme_sessions).direction: Visits moving between signal themes: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_content_engaged_minutes_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Minutes reading content",
+      "x-derivation": "from customer_signal_change (web_content_engaged_minutes).baseline_value: Minutes reading content: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_content_engaged_minutes_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Minutes reading content",
+      "x-derivation": "from customer_signal_change (web_content_engaged_minutes).window_value: Minutes reading content: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_content_engaged_minutes_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Minutes reading content",
+      "x-derivation": "from customer_signal_change (web_content_engaged_minutes).direction: Minutes reading content: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_natural_language_searches_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Question-like searches",
+      "x-derivation": "from customer_signal_change (web_natural_language_searches).baseline_value: Question-like searches: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_natural_language_searches_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Question-like searches",
+      "x-derivation": "from customer_signal_change (web_natural_language_searches).window_value: Question-like searches: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_natural_language_searches_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Question-like searches",
+      "x-derivation": "from customer_signal_change (web_natural_language_searches).direction: Question-like searches: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_conversion_share_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of visits ending in a purchase (settled path)",
+      "x-derivation": "from customer_signal_change (web_conversion_share).baseline_value: Share of visits ending in a purchase (settled path): baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_conversion_share_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of visits ending in a purchase (settled path)",
+      "x-derivation": "from customer_signal_change (web_conversion_share).window_value: Share of visits ending in a purchase (settled path): window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_conversion_share_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Share of visits ending in a purchase (settled path)",
+      "x-derivation": "from customer_signal_change (web_conversion_share).direction: Share of visits ending in a purchase (settled path): direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "theme_views_treat_occasion_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Treat / occasion content views",
+      "x-derivation": "from customer_signal_change (theme_views_treat_occasion).baseline_value: Treat / occasion content views: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "theme_views_treat_occasion_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Treat / occasion content views",
+      "x-derivation": "from customer_signal_change (theme_views_treat_occasion).window_value: Treat / occasion content views: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "theme_views_treat_occasion_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Treat / occasion content views",
+      "x-derivation": "from customer_signal_change (theme_views_treat_occasion).direction: Treat / occasion content views: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "theme_views_balance_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Balance / portion content views",
+      "x-derivation": "from customer_signal_change (theme_views_balance).baseline_value: Balance / portion content views: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "theme_views_balance_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Balance / portion content views",
+      "x-derivation": "from customer_signal_change (theme_views_balance).window_value: Balance / portion content views: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "theme_views_balance_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Balance / portion content views",
+      "x-derivation": "from customer_signal_change (theme_views_balance).direction: Balance / portion content views: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "theme_views_wellness_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Nutrition / wellness content views",
+      "x-derivation": "from customer_signal_change (theme_views_wellness).baseline_value: Nutrition / wellness content views: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "theme_views_wellness_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Nutrition / wellness content views",
+      "x-derivation": "from customer_signal_change (theme_views_wellness).window_value: Nutrition / wellness content views: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "theme_views_wellness_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Nutrition / wellness content views",
+      "x-derivation": "from customer_signal_change (theme_views_wellness).direction: Nutrition / wellness content views: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "theme_views_restriction_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Restriction content views",
+      "x-derivation": "from customer_signal_change (theme_views_restriction).baseline_value: Restriction content views: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "theme_views_restriction_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Restriction content views",
+      "x-derivation": "from customer_signal_change (theme_views_restriction).window_value: Restriction content views: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "theme_views_restriction_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Restriction content views",
+      "x-derivation": "from customer_signal_change (theme_views_restriction).direction: Restriction content views: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "orders_total_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders",
+      "x-derivation": "from customer_signal_change (orders_total).baseline_value: Orders: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "orders_total_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders",
+      "x-derivation": "from customer_signal_change (orders_total).window_value: Orders: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "orders_total_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Orders",
+      "x-derivation": "from customer_signal_change (orders_total).direction: Orders: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "indulgent_orders_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders containing an indulgent product",
+      "x-derivation": "from customer_signal_change (indulgent_orders).baseline_value: Orders containing an indulgent product: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "indulgent_orders_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders containing an indulgent product",
+      "x-derivation": "from customer_signal_change (indulgent_orders).window_value: Orders containing an indulgent product: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "indulgent_orders_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Orders containing an indulgent product",
+      "x-derivation": "from customer_signal_change (indulgent_orders).direction: Orders containing an indulgent product: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "indulgent_small_pack_share_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of indulgent units bought in mini / single packs",
+      "x-derivation": "from customer_signal_change (indulgent_small_pack_share).baseline_value: Share of indulgent units bought in mini / single packs: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "indulgent_small_pack_share_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of indulgent units bought in mini / single packs",
+      "x-derivation": "from customer_signal_change (indulgent_small_pack_share).window_value: Share of indulgent units bought in mini / single packs: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "indulgent_small_pack_share_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Share of indulgent units bought in mini / single packs",
+      "x-derivation": "from customer_signal_change (indulgent_small_pack_share).direction: Share of indulgent units bought in mini / single packs: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "indulgent_with_bfy_share_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of indulgent orders that also contain better-for-you",
+      "x-derivation": "from customer_signal_change (indulgent_with_bfy_share).baseline_value: Share of indulgent orders that also contain better-for-you: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "indulgent_with_bfy_share_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of indulgent orders that also contain better-for-you",
+      "x-derivation": "from customer_signal_change (indulgent_with_bfy_share).window_value: Share of indulgent orders that also contain better-for-you: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "indulgent_with_bfy_share_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Share of indulgent orders that also contain better-for-you",
+      "x-derivation": "from customer_signal_change (indulgent_with_bfy_share).direction: Share of indulgent orders that also contain better-for-you: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "better_for_you_units_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Better-for-you units",
+      "x-derivation": "from customer_signal_change (better_for_you_units).baseline_value: Better-for-you units: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "better_for_you_units_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Better-for-you units",
+      "x-derivation": "from customer_signal_change (better_for_you_units).window_value: Better-for-you units: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "better_for_you_units_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Better-for-you units",
+      "x-derivation": "from customer_signal_change (better_for_you_units).direction: Better-for-you units: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "sourcing_claim_units_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Units with a sourcing claim",
+      "x-derivation": "from customer_signal_change (sourcing_claim_units).baseline_value: Units with a sourcing claim: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "sourcing_claim_units_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Units with a sourcing claim",
+      "x-derivation": "from customer_signal_change (sourcing_claim_units).window_value: Units with a sourcing claim: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "sourcing_claim_units_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Units with a sourcing claim",
+      "x-derivation": "from customer_signal_change (sourcing_claim_units).direction: Units with a sourcing claim: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    }
+  }
+}
