@@ -1,0 +1,423 @@
+Raw table,Raw column / path,Raw type,Harmonized table,Harmonized column,Harmonized type,Mapping type,Transformation,Rule ids,PII,Description
+contact,AccountId,reference,contact,account_id,string,Direct,AccountId -> trim,T01,none,Parent account (B2C orgs often use a household or person account)
+contact,LeadSource,picklist,contact,acquisition_channel,string,"Standardized copy, Value mapped",LeadSource -> trim -> map(acquisition_channel),"D08, T01, T08",none,Acquisition channel (shared value list)
+contact,,,contact,as_of_date,date,Load metadata,added by the harmonize engine,D07,none,Extract (snapshot) date of the raw file
+contact,Birthdate,date,contact,birth_date,date,"Renamed, Type cast",Birthdate -> to_date,"D01, T10",quasi,Date of birth
+contact,,,contact,client_id,string,Load metadata,added by the harmonize engine,D07,none,Client / tenant
+contact,Id,id,contact,contact_id,string,Renamed,Id -> trim,"D01, T01",none,Record Id (15/18-char Salesforce Id; key prefix 003)
+contact,CreatedById,reference,contact,created_by_id,string,Direct,CreatedById -> trim,T01,none,Created by user
+contact,CreatedDate,datetime,contact,created_date,datetime,Type cast,CreatedDate -> to_datetime_utc,T11,none,Created timestamp
+contact,Declared_Preferences__c,multipicklist,contact,declared_preferences,string,Direct,Declared_Preferences__c -> trim,T01,none,Zero-party preferences stated by the consumer (preference centre / signup)
+contact,Description,textarea,contact,description,string,Direct,Description -> trim,T01,none,Free-text description
+contact,DoNotCall,boolean,contact,do_not_call,boolean,Type cast,DoNotCall -> to_bool,T09,none,Do-not-call flag
+contact,Email,email,contact,email,string,Standardized,Email -> trim -> lower,"T01, T02",direct,Primary email
+contact,EmailBouncedDate,datetime,contact,email_bounced_date,datetime,Type cast,EmailBouncedDate -> to_datetime_utc,T11,none,Bounce timestamp
+contact,EmailBouncedReason,string,contact,email_bounced_reason,string,Direct,EmailBouncedReason -> trim,T01,none,Bounce reason
+contact,FirstName,string,contact,first_name,string,Direct,FirstName -> trim,T01,direct,First name
+contact,Name,string,contact,full_name,string,Renamed,Name -> trim,"D01, T01",direct,Read-only compound full name
+contact,Gender,picklist,contact,gender,string,Direct,Gender -> trim,T01,quasi,Gender identity
+contact,Gender,picklist,contact,gender_identity,string,"Standardized copy, Value mapped",Gender -> trim -> map(gender_identity),"D08, T01, T08",quasi,Gender identity (shared value list)
+contact,HasOptedOutOfEmail,boolean,contact,has_opted_out_of_email,boolean,Type cast,HasOptedOutOfEmail -> to_bool,T09,none,Email opt-out
+contact,HomePhone,phone,contact,home_phone,string,Standardized,HomePhone -> e164,T15,direct,Home phone
+contact,HomePhone,phone,contact,home_phone_raw,string,Standardized copy,HomePhone,D08,direct,HomePhone exactly as delivered (the standardised E.164 value is in the matching column)
+contact,Household_Size__c,double,contact,household_size,integer,Type cast,Household_Size__c -> to_int,T13,quasi,Self-reported number of people in household
+contact,Household_Type__c,picklist,contact,household_type,string,Direct,Household_Type__c -> trim,T01,quasi,Self-reported household composition
+contact,IndividualId,reference,contact,individual_id,string,Direct,IndividualId -> trim,T01,none,Individual (data privacy / consent) record
+contact,IsDeleted,boolean,contact,is_deleted,boolean,Type cast,IsDeleted -> to_bool,T09,none,True if the record is in the recycle bin
+contact,LastActivityDate,date,contact,last_activity_date,date,Type cast,LastActivityDate -> to_date,T10,none,Latest task/event due date
+contact,LastModifiedById,reference,contact,last_modified_by_id,string,Direct,LastModifiedById -> trim,T01,none,Last modified by user
+contact,LastModifiedDate,datetime,contact,last_modified_date,datetime,Type cast,LastModifiedDate -> to_datetime_utc,T11,none,Last modified timestamp
+contact,LastName,string,contact,last_name,string,Direct,LastName -> trim,T01,direct,Last name
+contact,LastReferencedDate,datetime,contact,last_referenced_date,datetime,Type cast,LastReferencedDate -> to_datetime_utc,T11,none,Last referenced by current user
+contact,LastViewedDate,datetime,contact,last_viewed_date,datetime,Type cast,LastViewedDate -> to_datetime_utc,T11,none,Last viewed by current user
+contact,LeadSource,picklist,contact,lead_source,string,Direct,LeadSource -> trim,T01,none,How the contact was acquired
+contact,Life_Stage__c,picklist,contact,life_stage,string,Direct,Life_Stage__c -> trim,T01,quasi,Self-reported life stage
+contact,Life_Stage_Updated_Date__c,date,contact,life_stage_updated_date,date,Type cast,Life_Stage_Updated_Date__c -> to_date,T10,quasi,When Life_Stage__c last changed (life-transition signals)
+contact,Loyalty_Enrolled_Date__c,date,contact,loyalty_enrolled_date,date,Type cast,Loyalty_Enrolled_Date__c -> to_date,T10,none,Loyalty enrolment date
+contact,Loyalty_Member__c,boolean,contact,loyalty_member,boolean,Type cast,Loyalty_Member__c -> to_bool,T09,none,Enrolled in the loyalty programme
+contact,Loyalty_Status__c,picklist,contact,loyalty_status,string,Standardized,Loyalty_Status__c -> trim -> lower,"T01, T02",none,Loyalty membership status
+contact,Loyalty_Status_Updated_Date__c,datetime,contact,loyalty_status_updated_date,datetime,Type cast,Loyalty_Status_Updated_Date__c -> to_datetime_utc,T11,none,When Loyalty_Status__c or Loyalty_Tier__c last changed
+contact,Loyalty_Tier__c,picklist,contact,loyalty_tier,string,Standardized,Loyalty_Tier__c -> trim -> lower,"T01, T02",none,Loyalty tier
+contact,MailingCity,string,contact,mailing_city,string,Direct,MailingCity -> trim,T01,quasi,Mailing city
+contact,MailingCountry,string,contact,mailing_country,string,Direct,MailingCountry -> trim,T01,quasi,Mailing country (free text)
+contact,MailingCountryCode,picklist,contact,mailing_country_code,string,Direct,first non-null of: MailingCountryCode -> trim -> upper | MailingCountry -> trim -> map(country_name_to_iso2),"C03, T01, T03, T08",quasi,"Mailing country ISO-2 (code, else mapped from the free-text country)"
+contact,MailingGeocodeAccuracy,picklist,contact,mailing_geocode_accuracy,string,Direct,MailingGeocodeAccuracy -> trim,T01,none,Geocode accuracy
+contact,MailingLatitude,double,contact,mailing_latitude,number,Type cast,MailingLatitude -> to_number,T12,quasi,Mailing latitude
+contact,MailingLongitude,double,contact,mailing_longitude,number,Type cast,MailingLongitude -> to_number,T12,quasi,Mailing longitude
+contact,MailingPostalCode,string,contact,mailing_postal_code,string,Direct,MailingPostalCode -> trim,T01,quasi,Mailing postal code
+contact,MailingState,string,contact,mailing_state,string,Direct,MailingState -> trim,T01,quasi,Mailing state (free text)
+contact,MailingStateCode,picklist,contact,mailing_state_code,string,Direct,"first non-null of: MailingStateCode -> trim -> upper | MailingState -> trim -> upper -> keep_if(^[A-Z0-9]{1,3}$)","C03, T01, T03, T07",quasi,Mailing state / province code
+contact,MailingStreet,textarea,contact,mailing_street,string,Direct,MailingStreet -> trim,T01,direct,Mailing street
+contact,Marketing_Opt_In__c,boolean,contact,marketing_opt_in,boolean,Type cast,Marketing_Opt_In__c -> to_bool,T09,none,Explicit marketing consent (opt-in)
+contact,Marketing_Opt_In_Date__c,datetime,contact,marketing_opt_in_date,datetime,Type cast,Marketing_Opt_In_Date__c -> to_datetime_utc,T11,none,When marketing consent was last given or withdrawn
+contact,MasterRecordId,reference,contact,master_record_id,string,Direct,MasterRecordId -> trim,T01,none,Surviving record Id when this contact was merged away
+contact,MiddleName,string,contact,middle_name,string,Direct,MiddleName -> trim,T01,direct,Middle name
+contact,MobilePhone,phone,contact,mobile_phone,string,Standardized,MobilePhone -> e164,T15,direct,Mobile phone
+contact,MobilePhone,phone,contact,mobile_phone_raw,string,Standardized copy,MobilePhone,D08,direct,MobilePhone exactly as delivered (the standardised E.164 value is in the matching column)
+contact,OtherCity,string,contact,other_city,string,Direct,OtherCity -> trim,T01,quasi,Other city
+contact,OtherCountry,string,contact,other_country,string,Direct,OtherCountry -> trim,T01,quasi,Other country
+contact,OtherGeocodeAccuracy,picklist,contact,other_geocode_accuracy,string,Direct,OtherGeocodeAccuracy -> trim,T01,none,Geocode accuracy
+contact,OtherLatitude,double,contact,other_latitude,number,Type cast,OtherLatitude -> to_number,T12,quasi,Other latitude
+contact,OtherLongitude,double,contact,other_longitude,number,Type cast,OtherLongitude -> to_number,T12,quasi,Other longitude
+contact,OtherPhone,phone,contact,other_phone,string,Standardized,OtherPhone -> e164,T15,direct,Other phone
+contact,OtherPhone,phone,contact,other_phone_raw,string,Standardized copy,OtherPhone,D08,direct,OtherPhone exactly as delivered (the standardised E.164 value is in the matching column)
+contact,OtherPostalCode,string,contact,other_postal_code,string,Direct,OtherPostalCode -> trim,T01,quasi,Other postal code
+contact,OtherState,string,contact,other_state,string,Direct,OtherState -> trim,T01,quasi,Other state
+contact,OtherStreet,textarea,contact,other_street,string,Direct,OtherStreet -> trim,T01,direct,Other street
+contact,OwnerId,reference,contact,owner_id,string,Direct,OwnerId -> trim,T01,none,Internal user who owns the record (not the consumer)
+contact,Phone,phone,contact,phone,string,Standardized,Phone -> e164,T15,direct,Primary phone
+contact,Phone,phone,contact,phone_raw,string,Standardized copy,Phone,D08,direct,Phone exactly as delivered (the standardised E.164 value is in the matching column)
+contact,Preferences_Updated_Date__c,datetime,contact,preferences_updated_date,datetime,Type cast,Preferences_Updated_Date__c -> to_datetime_utc,T11,none,When Declared_Preferences__c last changed (preserves time for change detection)
+contact,Preferred_Category__c,multipicklist,contact,preferred_category,string,Direct,Preferred_Category__c -> trim,T01,none,Categories the consumer said they are interested in
+contact,Preferred_Channel__c,picklist,contact,preferred_channel,string,Direct,Preferred_Channel__c -> trim,T01,none,Preferred marketing channel
+contact,Salutation,picklist,contact,salutation,string,Standardized,Salutation -> trim -> lower -> strip(.),"T01, T02, T04",none,Salutation without punctuation
+contact,Suffix,string,contact,suffix,string,Direct,Suffix -> trim,T01,direct,Name suffix
+contact,SystemModstamp,datetime,contact,system_modstamp,datetime,Type cast,SystemModstamp -> to_datetime_utc,T11,none,System modification timestamp
+salesforce_user,AccountId,reference,salesforce_user,account_id,string,Direct,AccountId -> trim,T01,none,Account of the linked contact (portal users)
+salesforce_user,UserType,picklist,salesforce_user,account_type,string,"Standardized copy, Value mapped",UserType -> trim -> map(user_type_to_account_type),"D08, T01, T08",none,Account type (shared value list)
+salesforce_user,Alias,string,salesforce_user,alias,string,Direct,Alias -> trim,T01,none,Short display alias
+salesforce_user,,,salesforce_user,as_of_date,date,Load metadata,added by the harmonize engine,D07,none,Extract (snapshot) date of the raw file
+salesforce_user,city,string,salesforce_user,city,string,Direct,city -> trim,T01,quasi,City
+salesforce_user,,,salesforce_user,client_id,string,Load metadata,added by the harmonize engine,D07,none,Client / tenant
+salesforce_user,CommunityNickname,string,salesforce_user,community_nickname,string,Direct,CommunityNickname -> trim,T01,none,Nickname shown in communities
+salesforce_user,contactid,reference,salesforce_user,contact_id,string,Renamed,contactid -> trim,"D01, T01",none,Contact this user represents (Experience Cloud / portal users) - the consumer link
+salesforce_user,country,string,salesforce_user,country,string,Direct,country -> trim,T01,quasi,Country
+salesforce_user,CreatedById,reference,salesforce_user,created_by_id,string,Direct,CreatedById -> trim,T01,none,Created by user
+salesforce_user,CreatedDate,datetime,salesforce_user,created_date,datetime,Type cast,CreatedDate -> to_datetime_utc,T11,none,Created timestamp
+salesforce_user,email,email,salesforce_user,email,string,Standardized,email -> trim -> lower,"T01, T02",direct,Email
+salesforce_user,EmailEncodingKey,picklist,salesforce_user,email_encoding_key,string,Direct,EmailEncodingKey -> trim,T01,none,Email encoding (e.g. UTF-8)
+salesforce_user,FederationIdentifier,string,salesforce_user,federation_identifier,string,Direct,FederationIdentifier -> trim,T01,none,SSO federation Id
+salesforce_user,firstname,string,salesforce_user,first_name,string,Renamed,firstname -> trim,"D01, T01",direct,First name
+salesforce_user,name,string,salesforce_user,full_name,string,Renamed,name -> trim,"D01, T01",direct,Read-only compound full name
+salesforce_user,GeocodeAccuracy,picklist,salesforce_user,geocode_accuracy,string,Direct,GeocodeAccuracy -> trim,T01,none,Geocode accuracy
+salesforce_user,IndividualId,reference,salesforce_user,individual_id,string,Direct,IndividualId -> trim,T01,none,Individual (data privacy / consent) record
+salesforce_user,IsActive,boolean,salesforce_user,is_active,boolean,Type cast,IsActive -> to_bool,T09,none,Active login
+salesforce_user,LanguageLocaleKey,picklist,salesforce_user,language_locale_key,string,Direct,LanguageLocaleKey -> trim,T01,none,Language (e.g. en_US)
+salesforce_user,LastLoginDate,datetime,salesforce_user,last_login_date,datetime,Type cast,LastLoginDate -> to_datetime_utc,T11,none,Last successful login
+salesforce_user,LastModifiedById,reference,salesforce_user,last_modified_by_id,string,Direct,LastModifiedById -> trim,T01,none,Last modified by user
+salesforce_user,LastModifiedDate,datetime,salesforce_user,last_modified_date,datetime,Type cast,LastModifiedDate -> to_datetime_utc,T11,none,Last modified timestamp
+salesforce_user,LastName,string,salesforce_user,last_name,string,Direct,LastName -> trim,T01,direct,Last name
+salesforce_user,LastPasswordChangeDate,datetime,salesforce_user,last_password_change_date,datetime,Type cast,LastPasswordChangeDate -> to_datetime_utc,T11,none,Last password change
+salesforce_user,LastReferencedDate,datetime,salesforce_user,last_referenced_date,datetime,Type cast,LastReferencedDate -> to_datetime_utc,T11,none,Last referenced by current user
+salesforce_user,LastViewedDate,datetime,salesforce_user,last_viewed_date,datetime,Type cast,LastViewedDate -> to_datetime_utc,T11,none,Last viewed by current user
+salesforce_user,latitude,double,salesforce_user,latitude,number,Type cast,latitude -> to_number,T12,quasi,Latitude
+salesforce_user,LocaleSidKey,picklist,salesforce_user,locale_sid_key,string,Direct,LocaleSidKey -> trim,T01,none,Locale (e.g. en_US)
+salesforce_user,longitude,double,salesforce_user,longitude,number,Type cast,longitude -> to_number,T12,quasi,Longitude
+salesforce_user,mobilephone,phone,salesforce_user,mobile_phone,string,"Renamed, Standardized",mobilephone -> e164,"D01, T15",direct,Mobile phone
+salesforce_user,NumberOfFailedLogins,int,salesforce_user,number_of_failed_logins,integer,Type cast,NumberOfFailedLogins -> to_int,T13,none,Failed logins since last success
+salesforce_user,phone,phone,salesforce_user,phone,string,Standardized,phone -> e164,T15,direct,Phone
+salesforce_user,PostalCode,string,salesforce_user,postal_code,string,Direct,PostalCode -> trim,T01,quasi,Postal code
+salesforce_user,ProfileId,reference,salesforce_user,profile_id,string,Direct,ProfileId -> trim,T01,none,Profile
+salesforce_user,state,string,salesforce_user,state,string,Direct,state -> trim,T01,quasi,State
+salesforce_user,Street,textarea,salesforce_user,street,string,Direct,Street -> trim,T01,direct,Street
+salesforce_user,SystemModstamp,datetime,salesforce_user,system_modstamp,datetime,Type cast,SystemModstamp -> to_datetime_utc,T11,none,System modification timestamp
+salesforce_user,TimeZoneSidKey,picklist,salesforce_user,time_zone_sid_key,string,Direct,TimeZoneSidKey -> trim,T01,none,Time zone (e.g. America/New_York)
+salesforce_user,Id,id,salesforce_user,user_id,string,Renamed,Id -> trim,"D01, T01",none,Record Id (key prefix 005)
+salesforce_user,UserType,picklist,salesforce_user,user_type,string,Direct,UserType -> trim,T01,none,License category: Standard = internal; CspLitePortal / CustomerSuccess / PowerCustomerSuccess = external customer users
+salesforce_user,Username,string,salesforce_user,username,string,Standardized,Username -> trim -> lower,"T01, T02",direct,Login name (lower-case)
+salesforce_user,AboutMe,textarea,,,,Not carried,Excluded: 'profile' field group,D02,none,About me
+salesforce_user,Address,address,,,,Not carried,"Not carried: compound field; its parts (street, city, state, postal code, country, latitude, longitude) are carried",,direct,Read-only compound address (street/city/state/postalCode/country/latitude/longitude/geocodeAccuracy)
+salesforce_user,BadgeText,string,,,,Not carried,Excluded: 'profile' field group,D02,none,Community badge text
+salesforce_user,BannerPhotoUrl,url,,,,Not carried,Excluded: 'profile' field group,D02,none,Banner photo URL
+salesforce_user,DefaultGroupNotificationFrequency,picklist,,,,Not carried,Excluded: 'email_settings' field group,D02,none,Group notification frequency
+salesforce_user,DigestFrequency,picklist,,,,Not carried,Excluded: 'email_settings' field group,D02,none,Chatter digest frequency
+salesforce_user,EmailPreferencesAutoBcc,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: email preference flags
+salesforce_user,EmailPreferencesAutoBccStayInTouch,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: email preference flags
+salesforce_user,EmailPreferencesStayInTouchReminder,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: email preference flags
+salesforce_user,FullPhotoUrl,url,,,,Not carried,Excluded: 'profile' field group,D02,none,Profile photo URL
+salesforce_user,IsExtIndicatorVisible,boolean,,,,Not carried,Excluded: 'profile' field group,D02,none,Show external indicator
+salesforce_user,IsProfilePhotoActive,boolean,,,,Not carried,Excluded: 'profile' field group,D02,none,Has a profile photo
+salesforce_user,MediumBannerPhotoUrl,url,,,,Not carried,Excluded: 'profile' field group,D02,none,Banner photo medium URL
+salesforce_user,MediumPhotoUrl,url,,,,Not carried,Excluded: 'profile' field group,D02,none,Profile photo medium URL
+salesforce_user,OfflinePdaTrialExpirationDate,datetime,,,,Not carried,Excluded: 'other' field group,D02,none,Mobile offline trial expiry
+salesforce_user,OfflineTrialExpirationDate,datetime,,,,Not carried,Excluded: 'other' field group,D02,none,Offline trial expiry
+salesforce_user,OutOfOfficeMessage,string,,,,Not carried,Excluded: 'profile' field group,D02,none,Out-of-office message
+salesforce_user,ReceivesAdminInfoEmails,boolean,,,,Not carried,Excluded: 'email_settings' field group,D02,none,Receives admin info emails
+salesforce_user,ReceivesInfoEmails,boolean,,,,Not carried,Excluded: 'email_settings' field group,D02,none,Receives Salesforce info emails
+salesforce_user,SenderEmail,email,,,,Not carried,Excluded: 'email_settings' field group,D02,direct,Email sender address
+salesforce_user,SenderName,string,,,,Not carried,Excluded: 'email_settings' field group,D02,direct,Email sender name
+salesforce_user,Signature,textarea,,,,Not carried,Excluded: 'email_settings' field group,D02,none,Email signature
+salesforce_user,SmallBannerPhotoUrl,url,,,,Not carried,Excluded: 'profile' field group,D02,none,Banner photo small URL
+salesforce_user,SmallPhotoUrl,url,,,,Not carried,Excluded: 'profile' field group,D02,none,Profile photo thumbnail URL
+salesforce_user,StayInTouchNote,string,,,,Not carried,Excluded: 'email_settings' field group,D02,none,Stay-in-touch note
+salesforce_user,StayInTouchSignature,textarea,,,,Not carried,Excluded: 'email_settings' field group,D02,none,Stay-in-touch signature
+salesforce_user,StayInTouchSubject,string,,,,Not carried,Excluded: 'email_settings' field group,D02,none,Stay-in-touch subject
+salesforce_user,UserPermissionsAvantgoUser,boolean,,,,Not carried,Excluded: 'permission_flag' field group,D02,none,Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)
+salesforce_user,UserPermissionsCallCenterAutoLogin,boolean,,,,Not carried,Excluded: 'permission_flag' field group,D02,none,Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)
+salesforce_user,UserPermissionsInteractionUser,boolean,,,,Not carried,Excluded: 'permission_flag' field group,D02,none,Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)
+salesforce_user,UserPermissionsKnowledgeUser,boolean,,,,Not carried,Excluded: 'permission_flag' field group,D02,none,Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)
+salesforce_user,UserPermissionsMarketingUser,boolean,,,,Not carried,Excluded: 'permission_flag' field group,D02,none,Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)
+salesforce_user,UserPermissionsOfflineUser,boolean,,,,Not carried,Excluded: 'permission_flag' field group,D02,none,Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)
+salesforce_user,UserPermissionsSFContentUser,boolean,,,,Not carried,Excluded: 'permission_flag' field group,D02,none,Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)
+salesforce_user,UserPermissionsSiteforceContributorUser,boolean,,,,Not carried,Excluded: 'permission_flag' field group,D02,none,Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)
+salesforce_user,UserPermissionsSiteforcePublisherUser,boolean,,,,Not carried,Excluded: 'permission_flag' field group,D02,none,Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)
+salesforce_user,UserPermissionsSupportUser,boolean,,,,Not carried,Excluded: 'permission_flag' field group,D02,none,Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)
+salesforce_user,UserPermissionsWorkDotComUserFeature,boolean,,,,Not carried,Excluded: 'permission_flag' field group,D02,none,Family: per-feature permission flags (e.g. UserPermissionsMarketingUser)
+salesforce_user,UserPreferencesActivityRemindersPopup,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesApexPagesDeveloperMode,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesCacheDiagnostics,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesContentEmailAsAndWhen,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesContentNoEmail,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesCreateLEXAppsWTShown,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesDisCommentAfterLikeEmail,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesDisMentionsCommentEmail,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesDisProfPostCommentEmail,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesDisableAllFeedsEmail,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesDisableBookmarkEmail,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesDisableChangeCommentEmail,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesDisableEndorsementEmail,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesDisableFileShareNotificationsForApi,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesDisableFollowersEmail,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesDisableLaterCommentEmail,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesDisableLikeEmail,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesDisableMentionsPostEmail,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesDisableMessageEmail,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesDisableProfilePostEmail,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesDisableSharePostEmail,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesEnableAutoSubForFeeds,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesEventRemindersCheckboxDefault,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesExcludeMailAppAttachments,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesFavoritesShowTopFavorites,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesFavoritesWTShown,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesGlobalNavBarWTShown,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesGlobalNavGridMenuWTShown,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesHasCelebrationBadge,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesHasSentWarningEmail,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesHasSentWarningEmail238,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesHasSentWarningEmail240,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesHideBiggerPhotoCallout,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesHideBrowseProductRedirectConfirmation,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesHideCSNDesktopTask,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesHideCSNGetChatterMobileTask,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesHideChatterOnboardingSplash,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesHideEndUserOnboardingAssistantModal,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesHideLightningMigrationModal,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesHideOnlineSalesAppWelcomeMat,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesHideS1BrowserUI,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesHideSecondChatterOnboardingSplash,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesHideSfxWelcomeMat,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesLightningExperiencePreferred,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesNativeEmailClient,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesNewLightningReportRunPageEnabled,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesPathAssistantCollapsed,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesPreviewCustomTheme,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesPreviewLightning,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesReceiveNoNotificationsAsApprover,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesReceiveNotificationsAsDelegatedApprover,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesRecordHomeReservedWTShown,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesRecordHomeSectionCollapseWTShown,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesReminderSoundOff,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesReverseOpenActivitiesView,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesSRHOverrideActivities,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowCityToExternalUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowCityToGuestUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowCountryToExternalUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowCountryToGuestUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowEmailToExternalUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowEmailToGuestUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowFaxToExternalUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowFaxToGuestUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowForecastingChangeSignals,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowManagerToExternalUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowManagerToGuestUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowMobilePhoneToExternalUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowMobilePhoneToGuestUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowPostalCodeToExternalUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowPostalCodeToGuestUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowProfilePicToGuestUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowStateToExternalUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowStateToGuestUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowStreetAddressToExternalUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowStreetAddressToGuestUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowTitleToExternalUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowTitleToGuestUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowWorkPhoneToExternalUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesShowWorkPhoneToGuestUsers,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesSortFeedByComment,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesSuppressEventSFXReminders,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesSuppressTaskSFXReminders,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesTaskRemindersCheckboxDefault,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesUseUserRoleIdrDebugModePref,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,UserPreferencesUserDebugModePref,boolean,,,,Not carried,Excluded: 'preference_flag' field group,D02,none,Family: per-user UI / notification preference flags (org-dependent set)
+salesforce_user,attributes,object|null,,,,Not carried,"Not carried: Salesforce REST envelope, not a business field",,,"Salesforce REST envelope {type, url}; not a business field"
+salesforce_user,lastname_1,string,,,,Not carried,Excluded by harmonize spec,D02,direct,Last name
+salesforce_product,,,salesforce_product,as_of_date,date,Load metadata,added by the harmonize engine,D07,none,Extract (snapshot) date of the raw file
+salesforce_product,Brand__c,string,salesforce_product,brand,string,Direct,Brand__c -> trim,T01,none,Brand
+salesforce_product,Category__c,picklist,salesforce_product,category,string,"Standardized copy, Value mapped",Category__c -> trim -> map(product_category),"D08, T01, T08",none,Category (shared value list)
+salesforce_product,Category__c,picklist,salesforce_product,category_raw,string,Renamed,Category__c -> trim,"D01, T01",none,Category
+salesforce_product,,,salesforce_product,client_id,string,Load metadata,added by the harmonize engine,D07,none,Client / tenant
+salesforce_product,CreatedById,reference,salesforce_product,created_by_id,string,Direct,CreatedById -> trim,T01,none,Created by user
+salesforce_product,CreatedDate,datetime,salesforce_product,created_date,datetime,Type cast,CreatedDate -> to_datetime_utc,T11,none,Created timestamp
+salesforce_product,DisplayUrl,url,salesforce_product,display_url,string,Direct,DisplayUrl -> trim,T01,none,Product page URL
+salesforce_product,Family,picklist,salesforce_product,family,string,Direct,Family -> trim,T01,none,Product family (org-defined values)
+salesforce_product,Indulgence_Tier__c,picklist,salesforce_product,indulgence_tier,string,Value mapped,Indulgence_Tier__c -> trim -> map(indulgence_tier),"T01, T08",none,Indulgence tier
+salesforce_product,IsActive,boolean,salesforce_product,is_active,boolean,Type cast,IsActive -> to_bool,T09,none,Can be sold
+salesforce_product,IsDeleted,boolean,salesforce_product,is_deleted,boolean,Type cast,IsDeleted -> to_bool,T09,none,In the recycle bin
+salesforce_product,LastModifiedById,reference,salesforce_product,last_modified_by_id,string,Direct,LastModifiedById -> trim,T01,none,Last modified by user
+salesforce_product,LastModifiedDate,datetime,salesforce_product,last_modified_date,datetime,Type cast,LastModifiedDate -> to_datetime_utc,T11,none,Last modified timestamp
+salesforce_product,List_Price__c,double,salesforce_product,list_price,number,Type cast,List_Price__c -> to_number,T12,none,List price in USD (also in the standard price book)
+salesforce_product,Name,string,salesforce_product,name,string,Direct,Name -> trim,T01,none,Product name
+salesforce_product,Net_Quantity__c,double,salesforce_product,net_quantity,number,Type cast,Net_Quantity__c -> to_number,T12,none,Net quantity
+salesforce_product,Net_Unit__c,picklist,salesforce_product,net_unit,string,Direct,Net_Unit__c -> trim,T01,none,Unit of net quantity
+salesforce_product,Nutrition_Claims__c,multipicklist,salesforce_product,nutrition_claims,string,Direct,Nutrition_Claims__c -> trim,T01,none,On-pack nutrition claims (product fact; never the HS answer)
+salesforce_product,Pack_Count__c,double,salesforce_product,pack_count,integer,Type cast,Pack_Count__c -> to_int,T13,none,Units in the pack
+salesforce_product,Pack_Size__c,picklist,salesforce_product,pack_size,string,Value mapped,Pack_Size__c -> trim -> map(pack_size),"T01, T08",none,Pack size
+salesforce_product,ProductCode,string,salesforce_product,product_code,string,Direct,ProductCode -> trim,T01,none,Product code
+salesforce_product,Id,id,salesforce_product,product_id,string,Renamed,Id -> trim,"D01, T01",none,Record Id (key prefix 01t)
+salesforce_product,Product_Key__c,string,salesforce_product,product_key,string,Direct,Product_Key__c -> trim,T01,none,Product group key brand-sub_brand (shared with web analytics and legacy order descriptions)
+salesforce_product,Product_Line__c,string,salesforce_product,product_line,string,Direct,Product_Line__c -> trim,T01,none,Product line (e.g. Serum / Sunscreen)
+salesforce_product,QuantityUnitOfMeasure,picklist,salesforce_product,quantity_unit_of_measure,string,Direct,QuantityUnitOfMeasure -> trim,T01,none,Unit of measure
+salesforce_product,StockKeepingUnit,string,salesforce_product,sku,string,Renamed,StockKeepingUnit -> trim,"D01, T01",none,SKU (unique)
+salesforce_product,Sourcing_Claims__c,multipicklist,salesforce_product,sourcing_claims,string,Direct,Sourcing_Claims__c -> trim,T01,none,On-pack sourcing / sustainability claims
+salesforce_product,Sub_Brand__c,string,salesforce_product,sub_brand,string,Direct,Sub_Brand__c -> trim,T01,none,Sub-brand
+salesforce_product,SystemModstamp,datetime,salesforce_product,system_modstamp,datetime,Type cast,SystemModstamp -> to_datetime_utc,T11,none,System modification timestamp
+salesforce_order,AccountId,reference,salesforce_order,account_id,string,Direct,AccountId -> trim,T01,none,Account the order belongs to (B2C: person or bucket account)
+salesforce_order,ActivatedDate,datetime,salesforce_order,activated_date,datetime,Type cast,ActivatedDate -> to_datetime_utc,T11,none,When the order was activated
+salesforce_order,,,salesforce_order,as_of_date,date,Load metadata,added by the harmonize engine,D07,none,Extract (snapshot) date of the raw file
+salesforce_order,BillToContactId,reference,salesforce_order,bill_to_contact_id,string,Standardized,BillToContactId -> trim -> left(15),"T01, T05",none,Billed contact id (18-char ids normalised to 15)
+salesforce_order,BillToContactId,reference,salesforce_order,bill_to_contact_id_raw,string,Standardized copy,BillToContactId,D08,none,BillToContactId exactly as delivered (15 or 18 characters)
+salesforce_order,BillingCity,string,salesforce_order,billing_city,string,Direct,BillingCity -> trim,T01,quasi,Billing city
+salesforce_order,BillingCountry,string,salesforce_order,billing_country,string,Direct,BillingCountry -> trim,T01,quasi,Billing country
+salesforce_order,BillingCountryCode,picklist,salesforce_order,billing_country_code,string,Direct,first non-null of: BillingCountryCode -> trim -> upper | BillingCountry -> trim -> map(country_name_to_iso2),"C03, T01, T03, T08",quasi,Billing country ISO-2
+salesforce_order,BillingPostalCode,string,salesforce_order,billing_postal_code,string,Direct,BillingPostalCode -> trim,T01,quasi,Billing postal code
+salesforce_order,BillingState,string,salesforce_order,billing_state,string,Direct,BillingState -> trim,T01,quasi,Billing state
+salesforce_order,BillingStreet,textarea,salesforce_order,billing_street,string,Direct,BillingStreet -> trim,T01,direct,Billing street
+salesforce_order,,,salesforce_order,client_id,string,Load metadata,added by the harmonize engine,D07,none,Client / tenant
+salesforce_order,CreatedById,reference,salesforce_order,created_by_id,string,Direct,CreatedById -> trim,T01,none,Created by user
+salesforce_order,CreatedDate,datetime,salesforce_order,created_date,datetime,Type cast,CreatedDate -> to_datetime_utc,T11,none,Created timestamp
+salesforce_order,CurrencyIsoCode,picklist,salesforce_order,currency_iso_code,string,Direct,CurrencyIsoCode -> trim,T01,none,Currency (multi-currency orgs)
+salesforce_order,EffectiveDate,date,salesforce_order,effective_date,date,Type cast,EffectiveDate -> to_date,T10,none,Order start date
+salesforce_order,IsDeleted,boolean,salesforce_order,is_deleted,boolean,Type cast,IsDeleted -> to_bool,T09,none,In the recycle bin
+salesforce_order,LastModifiedById,reference,salesforce_order,last_modified_by_id,string,Direct,LastModifiedById -> trim,T01,none,Last modified by user
+salesforce_order,LastModifiedDate,datetime,salesforce_order,last_modified_date,datetime,Type cast,LastModifiedDate -> to_datetime_utc,T11,none,Last modified timestamp
+salesforce_order,Id,id,salesforce_order,order_id,string,Renamed,Id -> trim,"D01, T01",none,Record Id (key prefix 801)
+salesforce_order,OrderNumber,string,salesforce_order,order_number,string,Direct,OrderNumber -> trim,T01,none,Auto-number order number
+salesforce_order,OrderReferenceNumber,string,salesforce_order,order_reference_number,string,Direct,OrderReferenceNumber -> trim,T01,none,External order reference (e.g. web shop transaction id)
+salesforce_order,Status,picklist,salesforce_order,order_status,string,"Standardized copy, Value mapped",Status -> trim -> map(order_status),"D08, T01, T08",none,Order status (shared value list)
+salesforce_order,OrderedDate,datetime,salesforce_order,ordered_date,datetime,Type cast,OrderedDate -> to_datetime_utc,T11,none,When the order was placed
+salesforce_order,OriginalOrderId,reference,salesforce_order,original_order_id,string,Direct,OriginalOrderId -> trim,T01,none,Order this one reduces (returns / reduction orders)
+salesforce_order,OwnerId,reference,salesforce_order,owner_id,string,Direct,OwnerId -> trim,T01,none,Internal owner
+salesforce_order,Pricebook2Id,reference,salesforce_order,pricebook2_id,string,Direct,Pricebook2Id -> trim,T01,none,Price book
+salesforce_order,Promotion_Code__c,string,salesforce_order,promotion_code,string,Direct,Promotion_Code__c -> trim,T01,none,Promotion code applied to the order
+salesforce_order,Sales_Channel__c,picklist,salesforce_order,sales_channel,string,Value mapped,Sales_Channel__c -> trim -> map(order_channel),"T01, T08",none,Sales channel (shared value list)
+salesforce_order,ShipToContactId,reference,salesforce_order,ship_to_contact_id,string,Standardized,ShipToContactId -> trim -> left(15),"T01, T05",none,Shipped-to contact id (normalised to 15 chars)
+salesforce_order,ShippingCity,string,salesforce_order,shipping_city,string,Direct,ShippingCity -> trim,T01,quasi,Shipping city
+salesforce_order,ShippingCountry,string,salesforce_order,shipping_country,string,Direct,ShippingCountry -> trim,T01,quasi,Shipping country
+salesforce_order,ShippingCountryCode,picklist,salesforce_order,shipping_country_code,string,Direct,first non-null of: ShippingCountryCode -> trim -> upper | ShippingCountry -> trim -> map(country_name_to_iso2),"C03, T01, T03, T08",quasi,Shipping country ISO-2
+salesforce_order,ShippingPostalCode,string,salesforce_order,shipping_postal_code,string,Direct,ShippingPostalCode -> trim,T01,quasi,Shipping postal code
+salesforce_order,ShippingState,string,salesforce_order,shipping_state,string,Direct,ShippingState -> trim,T01,quasi,Shipping state
+salesforce_order,ShippingStreet,textarea,salesforce_order,shipping_street,string,Direct,ShippingStreet -> trim,T01,direct,Shipping street
+salesforce_order,Status,picklist,salesforce_order,status,string,Direct,Status -> trim,T01,none,Order status
+salesforce_order,StatusCode,picklist,salesforce_order,status_code,string,Direct,StatusCode -> trim,T01,none,System status category
+salesforce_order,SystemModstamp,datetime,salesforce_order,system_modstamp,datetime,Type cast,SystemModstamp -> to_datetime_utc,T11,none,System modification timestamp
+salesforce_order,TotalAmount,double,salesforce_order,total_amount,number,Type cast,TotalAmount -> to_number,T12,none,Sum of order item totals
+salesforce_order,Type,picklist,salesforce_order,type,string,Direct,Type -> trim,T01,none,Order type (org-defined values)
+salesforce_order_item,,,salesforce_order_item,as_of_date,date,Load metadata,added by the harmonize engine,D07,none,Extract (snapshot) date of the raw file
+salesforce_order_item,,,salesforce_order_item,client_id,string,Load metadata,added by the harmonize engine,D07,none,Client / tenant
+salesforce_order_item,CreatedById,reference,salesforce_order_item,created_by_id,string,Direct,CreatedById -> trim,T01,none,Created by user
+salesforce_order_item,CreatedDate,datetime,salesforce_order_item,created_date,datetime,Type cast,CreatedDate -> to_datetime_utc,T11,none,Created timestamp
+salesforce_order_item,Discount_Amount__c,double,salesforce_order_item,discount_amount,number,Type cast,Discount_Amount__c -> to_number,T12,none,Discount applied to this line (promotions)
+salesforce_order_item,IsDeleted,boolean,salesforce_order_item,is_deleted,boolean,Type cast,IsDeleted -> to_bool,T09,none,In the recycle bin
+salesforce_order_item,LastModifiedById,reference,salesforce_order_item,last_modified_by_id,string,Direct,LastModifiedById -> trim,T01,none,Last modified by user
+salesforce_order_item,LastModifiedDate,datetime,salesforce_order_item,last_modified_date,datetime,Type cast,LastModifiedDate -> to_datetime_utc,T11,none,Last modified timestamp
+salesforce_order_item,ListPrice,double,salesforce_order_item,list_price,number,Type cast,ListPrice -> to_number,T12,none,List price
+salesforce_order_item,OrderId,reference,salesforce_order_item,order_id,string,Direct,OrderId -> trim,T01,none,Parent order
+salesforce_order_item,Id,id,salesforce_order_item,order_item_id,string,Renamed,Id -> trim,"D01, T01",none,Record Id (key prefix 802)
+salesforce_order_item,OrderItemNumber,string,salesforce_order_item,order_item_number,string,Direct,OrderItemNumber -> trim,T01,none,Auto-number line number
+salesforce_order_item,OriginalOrderItemId,reference,salesforce_order_item,original_order_item_id,string,Direct,OriginalOrderItemId -> trim,T01,none,Line this one reduces (returns)
+salesforce_order_item,PricebookEntryId,reference,salesforce_order_item,pricebook_entry_id,string,Direct,PricebookEntryId -> trim,T01,none,Price book entry
+salesforce_order_item,Product2Id,reference,salesforce_order_item,product_id,string,Renamed,Product2Id -> trim,"D01, T01",none,Product
+salesforce_order_item,Quantity,double,salesforce_order_item,quantity,number,Type cast,Quantity -> to_number,T12,none,Quantity
+salesforce_order_item,SystemModstamp,datetime,salesforce_order_item,system_modstamp,datetime,Type cast,SystemModstamp -> to_datetime_utc,T11,none,System modification timestamp
+salesforce_order_item,TotalPrice,double,salesforce_order_item,total_price,number,Type cast,TotalPrice -> to_number,T12,none,Quantity x UnitPrice
+salesforce_order_item,UnitPrice,double,salesforce_order_item,unit_price,number,Type cast,UnitPrice -> to_number,T12,none,Unit selling price
+clickstream_events,,,clickstream_events,as_of_date,date,Load metadata,added by the harmonize engine,D07,none,Extract (snapshot) date of the raw file
+clickstream_events,,,clickstream_events,client_id,string,Load metadata,added by the harmonize engine,D07,none,Client / tenant
+clickstream_events,consents.purposes[name=advertising].isConsented,boolean,clickstream_events,consent_advertising,boolean,"Pivoted, Flattened, Standardized copy, Type cast",consents.purposes[name=advertising].isConsented -> to_bool,"D08, D03, T09",none,Advertising purpose consented
+clickstream_events,consents.purposes[name=analytics].isConsented,boolean,clickstream_events,consent_analytics,boolean,"Pivoted, Flattened, Standardized copy, Type cast",consents.purposes[name=analytics].isConsented -> to_bool,"D08, D03, T09",none,Analytics purpose consented
+clickstream_events,consents.purposes[name=personalization].isConsented,boolean,clickstream_events,consent_personalization,boolean,"Pivoted, Flattened, Standardized copy, Type cast",consents.purposes[name=personalization].isConsented -> to_bool,"D08, D03, T09",none,Personalization purpose consented
+clickstream_events,consents.status,picklist,clickstream_events,consents_status,string,Flattened,consents.status -> trim,"D03, T01",none,Overall consent state
+clickstream_events,pageProperties{content_group},picklist,clickstream_events,content_group,string,"Flattened, Standardized copy, Value mapped",pageProperties{content_group} -> trim -> map(web_content_group),"D08, D03, T01, T08",none,Site section (shared value list)
+clickstream_events,pageProperties{content_topic},picklist,clickstream_events,content_topic,string,"Flattened, Standardized copy, Value mapped",pageProperties{content_topic} -> trim -> map(web_content_topic),"D08, D03, T01, T08",none,Content topic (shared catalogue)
+clickstream_events,device.browser,string,clickstream_events,device_browser,string,Flattened,device.browser -> trim,"D03, T01",none,Browser
+clickstream_events,device.browserversion,string,clickstream_events,device_browserversion,string,Flattened,device.browserversion -> trim,"D03, T01",none,Browser version
+clickstream_events,rdUserId,string,clickstream_events,device_id,string,Renamed,rdUserId -> trim,"D01, T01",quasi,Platform device / profile id
+clickstream_events,device.os,string,clickstream_events,device_os,string,Flattened,device.os -> trim,"D03, T01",none,Operating system
+clickstream_events,device.osVersion,string,clickstream_events,device_os_version,string,Flattened,device.osVersion -> trim,"D03, T01",none,OS version
+clickstream_events,device.screenHeight,double,clickstream_events,device_screen_height,number,"Flattened, Type cast",device.screenHeight -> to_number,"D03, T12",none,Screen height (px)
+clickstream_events,device.screenWidth,double,clickstream_events,device_screen_width,number,"Flattened, Type cast",device.screenWidth -> to_number,"D03, T12",none,Screen width (px)
+clickstream_events,device.deviceType,picklist,clickstream_events,device_type,string,"Flattened, Value mapped, Standardized",device.deviceType -> trim -> lower -> map(web_device_type),"D03, T01, T02, T08",none,Device type
+clickstream_events,eventProperties{category},picklist,clickstream_events,event_category,string,Flattened,eventProperties{category} -> trim,"D03, T01",none,Product category
+clickstream_events,eventProperties{content_id},string,clickstream_events,event_content_id,string,Flattened,eventProperties{content_id} -> trim,"D03, T01",none,Id of the article / recipe / content item (select_content)
+clickstream_events,eventProperties{coupon},string,clickstream_events,event_coupon,string,Flattened,eventProperties{coupon} -> trim,"D03, T01",none,Promotion code applied
+clickstream_events,eventProperties{currency},picklist,clickstream_events,event_currency,string,Flattened,eventProperties{currency} -> trim,"D03, T01",none,Currency
+clickstream_events,eventProperties{discount},double,clickstream_events,event_discount,number,"Flattened, Type cast",eventProperties{discount} -> to_number,"D03, T12",none,Discount amount on the line
+clickstream_events,eventProperties{engagement_time_msec},int,clickstream_events,event_engagement_time_msec,integer,"Flattened, Type cast",eventProperties{engagement_time_msec} -> to_int,"D03, T13",none,Foreground time on the page before this event (GA4 engagement_time_msec)
+clickstream_events,eventHitCount,int,clickstream_events,event_hit_count,integer,Type cast,eventHitCount -> to_int,T13,none,Hits aggregated into this event
+clickstream_events,eventId,string,clickstream_events,event_id,string,Direct,eventId -> trim,T01,none,Event id (unique per event; at-least-once delivery may repeat it)
+clickstream_events,eventProperties{item_variant},picklist,clickstream_events,event_item_variant,string,Flattened,eventProperties{item_variant} -> trim,"D03, T01",none,Pack size of the SKU (GA4 item_variant)
+clickstream_events,eventName,picklist,clickstream_events,event_name,string,Direct,eventName -> trim,T01,none,Event name (GA4-style recommended names)
+clickstream_events,eventProperties{order_product_key},string,clickstream_events,event_order_product_key,string,Flattened,eventProperties{order_product_key} -> trim,"D03, T01",none,Product key as used by order management (brand-sub_brand)
+clickstream_events,eventProperties{page_section},string,clickstream_events,event_page_section,string,Flattened,eventProperties{page_section} -> trim,"D03, T01",none,Section within the page (e.g. featured_products)
+clickstream_events,eventProperties{page_type},picklist,clickstream_events,event_page_type,string,Flattened,eventProperties{page_type} -> trim,"D03, T01",none,Template of the page the event fired on
+clickstream_events,eventProperties{percent_scrolled},int,clickstream_events,event_percent_scrolled,integer,"Flattened, Type cast",eventProperties{percent_scrolled} -> to_int,"D03, T13",none,Scroll depth reached (scroll events; 25/50/75/90)
+clickstream_events,eventProperties{price},double,clickstream_events,event_price,number,"Flattened, Type cast",eventProperties{price} -> to_number,"D03, T12",none,Unit price
+clickstream_events,eventProperties{product_family},string,clickstream_events,event_product_family,string,Flattened,eventProperties{product_family} -> trim,"D03, T01",none,Brand / product family
+clickstream_events,eventProperties{product_id},string,clickstream_events,event_product_id,string,Flattened,eventProperties{product_id} -> trim,"D03, T01",none,Product (sub-brand) id; the pack-level SKU is in sku
+clickstream_events,eventProperties{product_name},string,clickstream_events,event_product_name,string,Flattened,eventProperties{product_name} -> trim,"D03, T01",none,Product name
+clickstream_events,eventProperties{quantity},int,clickstream_events,event_quantity,integer,"Flattened, Type cast",eventProperties{quantity} -> to_int,"D03, T13",none,Quantity
+clickstream_events,eventProperties{results_count},int,clickstream_events,event_results_count,integer,"Flattened, Type cast",eventProperties{results_count} -> to_int,"D03, T13",none,Number of search results
+clickstream_events,eventProperties{search_term},string,clickstream_events,event_search_term,string,Flattened,eventProperties{search_term} -> trim,"D03, T01",none,Site search text as typed
+clickstream_events,eventProperties{sku},string,clickstream_events,event_sku,string,Flattened,eventProperties{sku} -> trim,"D03, T01",none,SKU chosen when adding to cart (pack-level product code)
+clickstream_events,eventProperties{social_message_id},string,clickstream_events,event_social_message_id,string,Flattened,eventProperties{social_message_id} -> trim,"D03, T01",none,Sprinklr message id
+clickstream_events,eventProperties{social_platform},picklist,clickstream_events,event_social_platform,string,Flattened,eventProperties{social_platform} -> trim,"D03, T01",none,Social platform
+clickstream_events,eventProperties{social_post_id},string,clickstream_events,event_social_post_id,string,Flattened,eventProperties{social_post_id} -> trim,"D03, T01",none,Sprinklr post id the visit came from (social sessions)
+clickstream_events,eventProperties{transaction_id},string,clickstream_events,event_transaction_id,string,Flattened,eventProperties{transaction_id} -> trim,"D03, T01",none,Web order id (purchase)
+clickstream_events,event_ts,datetime,clickstream_events,event_ts,datetime,Type cast,event_ts -> to_datetime_utc,T11,none,When the event happened (UTC)
+clickstream_events,eventName,picklist,clickstream_events,event_type,string,"Standardized copy, Value mapped",eventName -> trim -> map(web_event_type),"D08, T01, T08",none,Event type (shared value list)
+clickstream_events,eventProperties{value},double,clickstream_events,event_value,number,"Flattened, Type cast",eventProperties{value} -> to_number,"D03, T12",none,Order value (purchase)
+clickstream_events,gaClientId,ga_client_id,clickstream_events,ga_client_id,string,Type cast,gaClientId -> to_string -> trim,"T14, T01",quasi,Browser cookie id; stable per browser across visits
+clickstream_events,geo.city,string,clickstream_events,geo_city,string,Flattened,geo.city -> trim,"D03, T01",quasi,City
+clickstream_events,geo.country,string,clickstream_events,geo_country,string,Flattened,geo.country -> trim,"D03, T01",quasi,Country name
+clickstream_events,geo.country,string,clickstream_events,geo_country_code,string,"Flattened, Standardized copy, Value mapped",geo.country -> trim -> map(country_name_to_iso2),"D08, D03, T01, T08",quasi,IP country ISO-2
+clickstream_events,geo.region,string,clickstream_events,geo_region,string,Flattened,geo.region -> trim,"D03, T01",quasi,Region / state code
+clickstream_events,ingestion_ts,datetime,clickstream_events,ingestion_ts,datetime,Type cast,ingestion_ts -> to_datetime_utc,T11,none,When the platform received the event
+clickstream_events,userProperties{userid},reference,clickstream_events,login_user_id,string,Flattened,userProperties{userid} -> trim,"D03, T01",none,Salesforce User Id of the logged-in consumer (login link to the customer)
+clickstream_events,pageProperties{occasion},picklist,clickstream_events,occasion,string,"Flattened, Standardized copy, Value mapped",pageProperties{occasion} -> trim -> map(web_occasion),"D08, D03, T01, T08",none,Occasion (shared value list)
+clickstream_events,pageProperties{brand},string,clickstream_events,page_brand,string,Flattened,pageProperties{brand} -> trim,"D03, T01",none,Brand the page belongs to
+clickstream_events,pageProperties{category},picklist,clickstream_events,page_category,string,Flattened,pageProperties{category} -> trim,"D03, T01",none,Page category (Brand = corporate / cross-category content)
+clickstream_events,pageProperties{content_group},picklist,clickstream_events,page_content_group,string,Flattened,pageProperties{content_group} -> trim,"D03, T01",none,Site section (GA4 content_group)
+clickstream_events,pageProperties{content_topic},picklist,clickstream_events,page_content_topic,string,Flattened,pageProperties{content_topic} -> trim,"D03, T01",none,Editorial topic of the page (client taxonomy; mapped to the canonical content topic list)
+clickstream_events,page.pageContentType,picklist,clickstream_events,page_content_type,string,Flattened,page.pageContentType -> trim,"D03, T01",none,Page type
+clickstream_events,page.environment,picklist,clickstream_events,page_environment,string,Flattened,page.environment -> trim,"D03, T01",none,Site environment
+clickstream_events,page.pageHostname,string,clickstream_events,page_hostname,string,Flattened,page.pageHostname -> trim,"D03, T01",none,Hostname
+clickstream_events,page.pageLanguage,string,clickstream_events,page_language,string,Flattened,page.pageLanguage -> trim,"D03, T01",none,Page language (e.g. en-US)
+clickstream_events,page.pageLoadTime,double,clickstream_events,page_load_time,number,"Flattened, Type cast",page.pageLoadTime -> to_number,"D03, T12",none,Load time in seconds
+clickstream_events,pageProperties{market},picklist,clickstream_events,page_market,string,Flattened,pageProperties{market} -> trim,"D03, T01",none,Site market
+clickstream_events,page.pageName,string,clickstream_events,page_name,string,Flattened,page.pageName -> trim,"D03, T01",none,Page name
+clickstream_events,pageProperties{occasion},picklist,clickstream_events,page_occasion,string,Flattened,pageProperties{occasion} -> trim,"D03, T01",none,Consumption occasion the page is about
+clickstream_events,page.pagePath,string,clickstream_events,page_path,string,Flattened,page.pagePath -> trim,"D03, T01",none,URL path
+clickstream_events,page.pageReferrer,url,clickstream_events,page_referrer,string,Flattened,page.pageReferrer -> trim,"D03, T01",none,Referrer URL
+clickstream_events,pageProperties{sub_brand},string,clickstream_events,page_sub_brand,string,Flattened,pageProperties{sub_brand} -> trim,"D03, T01",none,Sub-brand the page belongs to
+clickstream_events,page.pageTitle,string,clickstream_events,page_title,string,Flattened,page.pageTitle -> trim,"D03, T01",none,Page title
+clickstream_events,eventProperties{page_type},picklist,clickstream_events,page_type,string,"Flattened, Standardized copy, Value mapped",eventProperties{page_type} -> trim -> map(web_page_type),"D08, D03, T01, T08",none,Page template (shared value list)
+clickstream_events,page.pageUrl,url,clickstream_events,page_url,string,Flattened,page.pageUrl -> trim,"D03, T01",none,Full URL
+clickstream_events,eventProperties{category},picklist,clickstream_events,product_category,string,"Flattened, Standardized copy, Value mapped",eventProperties{category} -> trim -> map(product_category),"D08, D03, T01, T08",none,Product category (shared value list)
+clickstream_events,session.campaign,string,clickstream_events,session_campaign,string,Flattened,session.campaign -> trim,"D03, T01",none,Campaign name
+clickstream_events,session.content,string,clickstream_events,session_content,string,Flattened,session.content -> trim,"D03, T01",none,Campaign content / creative id
+clickstream_events,session.firstPage,string,clickstream_events,session_first_page,string,Flattened,session.firstPage -> trim,"D03, T01",none,Landing page path
+clickstream_events,session.firstTimeUser,boolean,clickstream_events,session_first_time_user,boolean,"Flattened, Type cast",session.firstTimeUser -> to_bool,"D03, T09",none,First session of this browser
+clickstream_events,session.medium,picklist,clickstream_events,session_medium,string,Flattened,session.medium -> trim,"D03, T01",none,Traffic medium
+clickstream_events,session.sessionNumber,int,clickstream_events,session_number,integer,"Flattened, Type cast",session.sessionNumber -> to_int,"D03, T13",none,Nth session of this browser (GA4 ga_session_number)
+clickstream_events,session.source,string,clickstream_events,session_source,string,Flattened,session.source -> trim,"D03, T01",none,Traffic source (e.g. google / newsletter / instagram)
+clickstream_events,session.startTime,datetime,clickstream_events,session_start_time,datetime,"Flattened, Type cast",session.startTime -> to_datetime_utc,"D03, T11",none,Session start
+clickstream_events,session.medium,picklist,clickstream_events,traffic_medium,string,"Flattened, Standardized copy, Value mapped, Standardized",session.medium -> trim -> lower -> map(web_traffic_medium),"D08, D03, T01, T02, T08",none,Traffic medium (shared value list)
+clickstream_events,visitId,string,clickstream_events,visit_id,string,Direct,visitId -> trim,T01,none,Visit (session) id
+clickstream_events,userId,string,clickstream_events,web_user_id,string,Renamed,userId -> trim,"D01, T01",none,Platform user id; set only when the visitor is identified
+clickstream_events,consents.purposes[].id,string,,,,Not carried,Not carried: the purpose list is pivoted into consent_<purpose> booleans,,none,Purpose id
+clickstream_events,consents.purposes[].name,picklist,,,,Not carried,Not carried: the purpose list is pivoted into consent_<purpose> booleans,,none,Purpose
+clickstream_events,consents.vendors[].id,string,,,,Not carried,Not carried: vendor-level consent not used,,none,Vendor id
+clickstream_events,consents.vendors[].isConsented,boolean,,,,Not carried,Not carried: vendor-level consent not used,,none,Vendor consented
+clickstream_events,consents.vendors[].name,string,,,,Not carried,Not carried: vendor-level consent not used,,none,Vendor name
+clickstream_events,customerId,string,,,,Not carried,Excluded by harmonize spec,D02,none,Platform customer id (often a copy of userId)
+clickstream_events,eventCategory,picklist,,,,Not carried,Not carried: harmonized event_category is taken from eventProperties{category} (review),,none,Event category

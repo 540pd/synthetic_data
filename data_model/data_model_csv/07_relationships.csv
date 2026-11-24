@@ -1,0 +1,34 @@
+Layer,From table,From column(s),To table,To column(s),Cardinality,Join type,Notes
+Raw,salesforce_order,BillToContactId,contact,Id,many : 0..1,Physical key,18-character ids: compare the first 15 characters. Null = guest checkout.
+Raw,salesforce_order,ShipToContactId,contact,Id,many : 0..1,Physical key,As BillToContactId.
+Raw,salesforce_order,OrderReferenceNumber,clickstream_events,eventProperties{transaction_id},1 : 0..1,Business key,Web orders only (Sales_Channel__c = web); links guest orders to the buying browser.
+Raw,salesforce_order_item,OrderId,salesforce_order,Id,many : 1,Physical key,
+Raw,salesforce_order_item,Product2Id,salesforce_product,Id,many : 1,Physical key,
+Raw,salesforce_user,ContactId / contactid,contact,Id,0..1 : 0..1,Physical key,External users only; the lowercase block's person does not always match the row.
+Raw,clickstream_events,userProperties{userid},salesforce_user,Id,many : 0..1,Physical key,Present only when logged in.
+Raw,clickstream_events,eventProperties{order_product_key},salesforce_product,Product_Key__c,many : many,Conformed attribute,Product key is sub-brand level; several SKUs share it.
+Harmonized,salesforce_order,bill_to_contact_id,contact,contact_id,many : 0..1,Physical key,First 15 characters (curated applies left(15)).
+Harmonized,salesforce_order,order_reference_number,clickstream_events,event_transaction_id,1 : 0..1,Business key,Web orders.
+Harmonized,salesforce_order_item,order_id,salesforce_order,order_id,many : 1,Physical key,
+Harmonized,salesforce_order_item,product_id,salesforce_product,product_id,many : 1,Physical key,
+Harmonized,salesforce_user,contact_id,contact,contact_id,0..1 : 0..1,Physical key,
+Harmonized,clickstream_events,login_user_id,salesforce_user,user_id,many : 0..1,Physical key,
+Harmonized,clickstream_events,event_order_product_key,salesforce_product,product_key,many : many,Conformed attribute,
+Curated,sales_order_line,order_id,sales_order,order_id,many : 1,Physical key,
+Curated,sales_order_line,product_id,product,product_id,many : 1,Physical key,
+Curated,product_claim,product_id,product,product_id,many : 1,Physical key,
+Curated,contact_point,individual_id,individual,individual_id,many : 1,Physical key,
+Curated,consent,individual_id,individual,individual_id,many : 0..1,Physical key,Web consent has a browser subject_ref instead.
+Curated,profile_attribute,individual_id,individual,individual_id,many : 1,Physical key,
+Curated,loyalty_membership,individual_id,individual,individual_id,many : 1,Physical key,
+Curated,digital_event,session_id,digital_session,session_id,many : 1,Physical key,
+Curated,sales_order,buyer_ref,customer_identity_map,id_namespace : id_value,many : 0..1,Identity reference,'salesforce.contact_id:<id>'.
+Curated,sales_order,channel_order_ref,digital_event,transaction_ref,1 : 0..1,Business key,Guest orders reach the browser that bought.
+Curated,digital_session,browser_ref / login_ref / device_ref,customer_identity_map,id_namespace : id_value,many : 0..1,Identity reference,customer_id is never stored on behaviour; anonymous history attaches once the browser is identified.
+Curated,digital_event,browser_ref / login_ref,customer_identity_map,id_namespace : id_value,many : 0..1,Identity reference,
+Curated,identity_link,"id_namespace, id_value",customer_identity_map,"id_namespace, id_value",many : 1,Physical key,One link per observing source; the map merges them.
+Curated,customer_identity_map,customer_id,customer_registry,customer_id,many : 1,Physical key,
+Curated,customer_* signal tables,customer_id,customer_registry,customer_id,many : 1,Physical key,All six signal tables.
+Golden,customer_360,customer_id,customer_registry,customer_id,1 : 1,Physical key,Per as_of_date.
+Golden,customer_audience,"customer_id, as_of_date",customer_360,"customer_id, as_of_date",many : 1,Physical key,
+Golden,customer_features,"customer_id, as_of_date",customer_360,"customer_id, as_of_date",1 : 1,Physical key,

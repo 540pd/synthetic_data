@@ -1,0 +1,10 @@
+Namespace,Id type,Observed in,Taken from,Anchor,Match rule,Notes
+email,contact_point,salesforce Contact,email,N,exact_email,email
+phone,contact_point,salesforce Contact,mobile_phone,N,exact_phone,mobile phone
+salesforce.contact_id,person_key,"salesforce Contact, salesforce Order",bill_to_contact_id; contact_id,Y,anchor,Anchor for known customers (one customer per Contact)
+salesforce.user_id,login_key,salesforce User,user_id,N,via_linked_record,user id
+salesforce.username,login_key,salesforce User,username,N,via_linked_record,username
+web.device_id,device,web_analytics event,device_id,N,via_linked_record,device / platform profile
+web.ga_client_id,cookie,web_analytics event,ga_client_id,Y,via_linked_record,Anchor for anonymous visitors (one customer per browser until identified)
+web.transaction_id,transaction_ref,"salesforce Order, web_analytics event",event_transaction_id; order_reference_number,N,via_linked_record,web transaction id (links guest web orders through the browser)
+web.user_id,person_key,web_analytics event,web_user_id,N,via_linked_record,platform user id

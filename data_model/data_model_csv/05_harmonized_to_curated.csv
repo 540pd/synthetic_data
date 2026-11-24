@@ -1,0 +1,427 @@
+Source table,Source column(s),Curated domain,Curated table,Curated column,Curated type,Mapping type,Rule,Row condition,Rule ids
+(every source),,commerce,product,as_of_date,date,Lineage,added by the curated engine,,C07
+(every source),,commerce,product,client_id,string,Lineage,added by the curated engine,,C07
+(every source),,commerce,product,source_object,string,Lineage,added by the curated engine,,C07
+(every source),,commerce,product,source_record_id,string,Lineage,added by the curated engine,,C07
+(every source),,commerce,product,source_system,string,Lineage,added by the curated engine,,C07
+salesforce_product,brand,commerce,product,brand,string,Direct,brand,,
+salesforce_product,category,commerce,product,category,string,Direct,category,,
+salesforce_product,,commerce,product,currency,string,Constant,"constant ""USD""",,C02
+salesforce_product,indulgence_tier,commerce,product,indulgence_tier,string,Direct,indulgence_tier,,
+salesforce_product,is_active,commerce,product,is_active,boolean,Direct,is_active,,
+salesforce_product,list_price,commerce,product,list_price,number,Direct,list_price,,
+salesforce_product,net_quantity,commerce,product,net_quantity,number,Direct,net_quantity,,
+salesforce_product,net_unit,commerce,product,net_unit,string,Direct,net_unit,,
+salesforce_product,pack_count,commerce,product,pack_count,integer,Direct,pack_count,,
+salesforce_product,pack_size,commerce,product,pack_size,string,Direct,pack_size,,
+salesforce_product,product_key,commerce,product,product_group_key,string,Direct,product_key,,
+salesforce_product,product_id,commerce,product,product_id,string,Generated id,template 'salesforce:Product2:{product_id}',,C01
+salesforce_product,product_line,commerce,product,product_line,string,Direct,product_line,,
+salesforce_product,name,commerce,product,product_name,string,Direct,name,,
+salesforce_product,sku,commerce,product,sku,string,Direct,sku,,
+salesforce_product,sub_brand,commerce,product,sub_brand,string,Direct,sub_brand,,
+(every source),,commerce,product_claim,as_of_date,date,Lineage,added by the curated engine,,C07
+(every source),,commerce,product_claim,client_id,string,Lineage,added by the curated engine,,C07
+(every source),,commerce,product_claim,source_object,string,Lineage,added by the curated engine,,C07
+(every source),,commerce,product_claim,source_record_id,string,Lineage,added by the curated engine,,C07
+(every source),,commerce,product_claim,source_system,string,Lineage,added by the curated engine,,C07
+salesforce_product,,commerce,product_claim,claim,string,Derived, -> trim,nutrition claims | when nutrition_claims is not null | one row per value of nutrition_claims split by ';',"T01, C04, C05"
+salesforce_product,,commerce,product_claim,claim,string,Derived, -> trim,sourcing claims | when sourcing_claims is not null | one row per value of sourcing_claims split by ';',"T01, C04, C05"
+salesforce_product,,commerce,product_claim,claim_type,string,Constant,"constant ""nutrition""",nutrition claims | when nutrition_claims is not null | one row per value of nutrition_claims split by ';',"C02, C04, C05"
+salesforce_product,,commerce,product_claim,claim_type,string,Constant,"constant ""sourcing""",sourcing claims | when sourcing_claims is not null | one row per value of sourcing_claims split by ';',"C02, C04, C05"
+salesforce_product,product_id,commerce,product_claim,product_id,string,Generated id,template 'salesforce:Product2:{product_id}',nutrition claims | when nutrition_claims is not null | one row per value of nutrition_claims split by ';',"C01, C04, C05"
+salesforce_product,product_id,commerce,product_claim,product_id,string,Generated id,template 'salesforce:Product2:{product_id}',sourcing claims | when sourcing_claims is not null | one row per value of sourcing_claims split by ';',"C01, C04, C05"
+(every source),,commerce,sales_order,as_of_date,date,Lineage,added by the curated engine,,C07
+(every source),,commerce,sales_order,client_id,string,Lineage,added by the curated engine,,C07
+(every source),,commerce,sales_order,source_object,string,Lineage,added by the curated engine,,C07
+(every source),,commerce,sales_order,source_record_id,string,Lineage,added by the curated engine,,C07
+(every source),,commerce,sales_order,source_system,string,Lineage,added by the curated engine,,C07
+salesforce_order,bill_to_contact_id,commerce,sales_order,buyer_ref,string,Derived,bill_to_contact_id -> prefix(salesforce.contact_id:),,T06
+salesforce_order,order_reference_number,commerce,sales_order,channel_order_ref,string,Direct,order_reference_number,,
+salesforce_order,currency_iso_code,commerce,sales_order,currency,string,Derived,currency_iso_code -> upper,,T03
+salesforce_order,is_deleted,commerce,sales_order,is_deleted,boolean,Direct,is_deleted,,
+salesforce_order,order_id,commerce,sales_order,order_id,string,Generated id,template 'salesforce:Order:{order_id}',,C01
+salesforce_order,order_number,commerce,sales_order,order_number,string,Direct,order_number,,
+salesforce_order,order_status,commerce,sales_order,order_status,string,Direct,order_status,,
+salesforce_order,status,commerce,sales_order,order_status_raw,string,Direct,status,,
+salesforce_order,"ordered_date, effective_date",commerce,sales_order,ordered_at,datetime,Derived,first non-null of: ordered_date | effective_date -> to_datetime_utc,,"C03, T11"
+salesforce_order,promotion_code,commerce,sales_order,promotion_code,string,Direct,promotion_code,,
+salesforce_order,sales_channel,commerce,sales_order,sales_channel,string,Direct,sales_channel,,
+salesforce_order,shipping_country_code,commerce,sales_order,ship_to_country_code,string,Direct,shipping_country_code,,
+salesforce_order,shipping_postal_code,commerce,sales_order,ship_to_postal_code,string,Direct,shipping_postal_code,,
+salesforce_order,shipping_state,commerce,sales_order,ship_to_region,string,Derived,shipping_state -> upper,,T03
+salesforce_order,total_amount,commerce,sales_order,total_amount,number,Direct,total_amount,,
+(every source),,commerce,sales_order_line,as_of_date,date,Lineage,added by the curated engine,,C07
+(every source),,commerce,sales_order_line,client_id,string,Lineage,added by the curated engine,,C07
+(every source),,commerce,sales_order_line,source_object,string,Lineage,added by the curated engine,,C07
+(every source),,commerce,sales_order_line,source_record_id,string,Lineage,added by the curated engine,,C07
+(every source),,commerce,sales_order_line,source_system,string,Lineage,added by the curated engine,,C07
+salesforce_order_item,discount_amount,commerce,sales_order_line,discount_amount,number,Direct,discount_amount,,
+salesforce_order_item,total_price,commerce,sales_order_line,line_amount,number,Direct,total_price,,
+salesforce_order_item,list_price,commerce,sales_order_line,list_price,number,Direct,list_price,,
+salesforce_order_item,order_id,commerce,sales_order_line,order_id,string,Generated id,template 'salesforce:Order:{order_id}',,C01
+salesforce_order_item,order_item_id,commerce,sales_order_line,order_line_id,string,Generated id,template 'salesforce:OrderItem:{order_item_id}',,C01
+salesforce_order_item,product_id,commerce,sales_order_line,product_id,string,Generated id,template 'salesforce:Product2:{product_id}',,C01
+salesforce_order_item,quantity,commerce,sales_order_line,quantity,number,Direct,quantity,,
+salesforce_order_item,unit_price,commerce,sales_order_line,unit_price,number,Direct,unit_price,,
+(every source),,customer,consent,as_of_date,date,Lineage,added by the curated engine,,C07
+(every source),,customer,consent,client_id,string,Lineage,added by the curated engine,,C07
+(every source),,customer,consent,source_object,string,Lineage,added by the curated engine,,C07
+(every source),,customer,consent,source_record_id,string,Lineage,added by the curated engine,,C07
+(every source),,customer,consent,source_system,string,Lineage,added by the curated engine,,C07
+clickstream_events,session_start_time,customer,consent,captured_at,datetime,Direct,session_start_time,web consent per visit: analytics | when consent_analytics is not null | distinct on visit_id,"C04, C06"
+clickstream_events,session_start_time,customer,consent,captured_at,datetime,Direct,session_start_time,web consent per visit: personalization | when consent_personalization is not null | distinct on visit_id,"C04, C06"
+clickstream_events,session_start_time,customer,consent,captured_at,datetime,Direct,session_start_time,web consent per visit: advertising | when consent_advertising is not null | distinct on visit_id,"C04, C06"
+clickstream_events,,customer,consent,channel,string,Constant,"constant ""web""",web consent per visit: analytics | when consent_analytics is not null | distinct on visit_id,"C02, C04, C06"
+clickstream_events,,customer,consent,channel,string,Constant,"constant ""web""",web consent per visit: personalization | when consent_personalization is not null | distinct on visit_id,"C02, C04, C06"
+clickstream_events,,customer,consent,channel,string,Constant,"constant ""web""",web consent per visit: advertising | when consent_advertising is not null | distinct on visit_id,"C02, C04, C06"
+clickstream_events,visit_id,customer,consent,consent_id,string,Generated id,template 'web_analytics:visit:{visit_id}:web_analytics',web consent per visit: analytics | when consent_analytics is not null | distinct on visit_id,"C01, C04, C06"
+clickstream_events,visit_id,customer,consent,consent_id,string,Generated id,template 'web_analytics:visit:{visit_id}:web_personalization',web consent per visit: personalization | when consent_personalization is not null | distinct on visit_id,"C01, C04, C06"
+clickstream_events,visit_id,customer,consent,consent_id,string,Generated id,template 'web_analytics:visit:{visit_id}:web_advertising',web consent per visit: advertising | when consent_advertising is not null | distinct on visit_id,"C01, C04, C06"
+clickstream_events,,customer,consent,purpose,string,Constant,"constant ""analytics""",web consent per visit: analytics | when consent_analytics is not null | distinct on visit_id,"C02, C04, C06"
+clickstream_events,,customer,consent,purpose,string,Constant,"constant ""personalization""",web consent per visit: personalization | when consent_personalization is not null | distinct on visit_id,"C02, C04, C06"
+clickstream_events,,customer,consent,purpose,string,Constant,"constant ""advertising""",web consent per visit: advertising | when consent_advertising is not null | distinct on visit_id,"C02, C04, C06"
+clickstream_events,,customer,consent,source_field,string,Constant,"constant ""consents.purposes""",web consent per visit: analytics | when consent_analytics is not null | distinct on visit_id,"C02, C04, C06"
+clickstream_events,,customer,consent,source_field,string,Constant,"constant ""consents.purposes""",web consent per visit: personalization | when consent_personalization is not null | distinct on visit_id,"C02, C04, C06"
+clickstream_events,,customer,consent,source_field,string,Constant,"constant ""consents.purposes""",web consent per visit: advertising | when consent_advertising is not null | distinct on visit_id,"C02, C04, C06"
+clickstream_events,consent_analytics,customer,consent,status,string,Derived,consent_analytics -> to_string -> map(consented_flag_to_status),web consent per visit: analytics | when consent_analytics is not null | distinct on visit_id,"T14, T08, C04, C06"
+clickstream_events,consent_personalization,customer,consent,status,string,Derived,consent_personalization -> to_string -> map(consented_flag_to_status),web consent per visit: personalization | when consent_personalization is not null | distinct on visit_id,"T14, T08, C04, C06"
+clickstream_events,consent_advertising,customer,consent,status,string,Derived,consent_advertising -> to_string -> map(consented_flag_to_status),web consent per visit: advertising | when consent_advertising is not null | distinct on visit_id,"T14, T08, C04, C06"
+clickstream_events,ga_client_id,customer,consent,subject_ref,string,Generated id,template 'web.ga_client_id:{ga_client_id}',web consent per visit: analytics | when consent_analytics is not null | distinct on visit_id,"C01, C04, C06"
+clickstream_events,ga_client_id,customer,consent,subject_ref,string,Generated id,template 'web.ga_client_id:{ga_client_id}',web consent per visit: personalization | when consent_personalization is not null | distinct on visit_id,"C01, C04, C06"
+clickstream_events,ga_client_id,customer,consent,subject_ref,string,Generated id,template 'web.ga_client_id:{ga_client_id}',web consent per visit: advertising | when consent_advertising is not null | distinct on visit_id,"C01, C04, C06"
+contact,marketing_opt_in_date,customer,consent,captured_at,datetime,Direct,marketing_opt_in_date,marketing opt-in (all channels) | when marketing_opt_in is not null,C04
+contact,,customer,consent,channel,string,Constant,"constant ""email""",email marketing (opt-out flag) | when has_opted_out_of_email is not null,"C02, C04"
+contact,,customer,consent,channel,string,Constant,"constant ""phone""",phone marketing (do not call) | when do_not_call is not null,"C02, C04"
+contact,,customer,consent,channel,string,Constant,"constant ""all""",marketing opt-in (all channels) | when marketing_opt_in is not null,"C02, C04"
+contact,contact_id,customer,consent,consent_id,string,Generated id,template 'salesforce:Contact:{contact_id}:email_marketing',email marketing (opt-out flag) | when has_opted_out_of_email is not null,"C01, C04"
+contact,contact_id,customer,consent,consent_id,string,Generated id,template 'salesforce:Contact:{contact_id}:phone_marketing',phone marketing (do not call) | when do_not_call is not null,"C01, C04"
+contact,contact_id,customer,consent,consent_id,string,Generated id,template 'salesforce:Contact:{contact_id}:all_marketing',marketing opt-in (all channels) | when marketing_opt_in is not null,"C01, C04"
+contact,contact_id,customer,consent,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',email marketing (opt-out flag) | when has_opted_out_of_email is not null,"C01, C04"
+contact,contact_id,customer,consent,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',phone marketing (do not call) | when do_not_call is not null,"C01, C04"
+contact,contact_id,customer,consent,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',marketing opt-in (all channels) | when marketing_opt_in is not null,"C01, C04"
+contact,,customer,consent,purpose,string,Constant,"constant ""marketing""",email marketing (opt-out flag) | when has_opted_out_of_email is not null,"C02, C04"
+contact,,customer,consent,purpose,string,Constant,"constant ""marketing""",phone marketing (do not call) | when do_not_call is not null,"C02, C04"
+contact,,customer,consent,purpose,string,Constant,"constant ""marketing""",marketing opt-in (all channels) | when marketing_opt_in is not null,"C02, C04"
+contact,,customer,consent,source_field,string,Constant,"constant ""HasOptedOutOfEmail""",email marketing (opt-out flag) | when has_opted_out_of_email is not null,"C02, C04"
+contact,,customer,consent,source_field,string,Constant,"constant ""DoNotCall""",phone marketing (do not call) | when do_not_call is not null,"C02, C04"
+contact,,customer,consent,source_field,string,Constant,"constant ""Marketing_Opt_In__c""",marketing opt-in (all channels) | when marketing_opt_in is not null,"C02, C04"
+contact,has_opted_out_of_email,customer,consent,status,string,Derived,has_opted_out_of_email -> map(opt_out_flag_to_status),email marketing (opt-out flag) | when has_opted_out_of_email is not null,"T08, C04"
+contact,do_not_call,customer,consent,status,string,Derived,do_not_call -> map(opt_out_flag_to_status),phone marketing (do not call) | when do_not_call is not null,"T08, C04"
+contact,marketing_opt_in,customer,consent,status,string,Derived,marketing_opt_in -> map(opt_in_flag_to_status),marketing opt-in (all channels) | when marketing_opt_in is not null,"T08, C04"
+contact,contact_id,customer,consent,subject_ref,string,Generated id,template 'salesforce.contact_id:{contact_id}',email marketing (opt-out flag) | when has_opted_out_of_email is not null,"C01, C04"
+contact,contact_id,customer,consent,subject_ref,string,Generated id,template 'salesforce.contact_id:{contact_id}',phone marketing (do not call) | when do_not_call is not null,"C01, C04"
+contact,contact_id,customer,consent,subject_ref,string,Generated id,template 'salesforce.contact_id:{contact_id}',marketing opt-in (all channels) | when marketing_opt_in is not null,"C01, C04"
+(every source),,customer,contact_point,as_of_date,date,Lineage,added by the curated engine,,C07
+(every source),,customer,contact_point,client_id,string,Lineage,added by the curated engine,,C07
+(every source),,customer,contact_point,source_object,string,Lineage,added by the curated engine,,C07
+(every source),,customer,contact_point,source_record_id,string,Lineage,added by the curated engine,,C07
+(every source),,customer,contact_point,source_system,string,Lineage,added by the curated engine,,C07
+contact,mailing_street,customer,contact_point,address_line,string,Direct,mailing_street,"mailing address | when any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is not null",C04
+contact,other_street,customer,contact_point,address_line,string,Direct,other_street,"other address | when any of other_street, other_city, other_postal_code, other_country is not null",C04
+contact,email_bounced_reason,customer,contact_point,bounce_reason,string,Direct,email_bounced_reason,primary email | when email is not null,C04
+contact,email_bounced_date,customer,contact_point,bounced_at,datetime,Direct,email_bounced_date,primary email | when email is not null,C04
+contact,,customer,contact_point,channel,string,Constant,"constant ""email""",primary email | when email is not null,"C02, C04"
+contact,,customer,contact_point,channel,string,Constant,"constant ""phone""",phone | when phone is not null,"C02, C04"
+contact,,customer,contact_point,channel,string,Constant,"constant ""phone""",mobile | when mobile_phone is not null,"C02, C04"
+contact,,customer,contact_point,channel,string,Constant,"constant ""phone""",home phone | when home_phone is not null,"C02, C04"
+contact,,customer,contact_point,channel,string,Constant,"constant ""phone""",other phone | when other_phone is not null,"C02, C04"
+contact,,customer,contact_point,channel,string,Constant,"constant ""postal_address""","mailing address | when any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is not null","C02, C04"
+contact,,customer,contact_point,channel,string,Constant,"constant ""postal_address""","other address | when any of other_street, other_city, other_postal_code, other_country is not null","C02, C04"
+contact,mailing_city,customer,contact_point,city,string,Direct,mailing_city,"mailing address | when any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is not null",C04
+contact,other_city,customer,contact_point,city,string,Direct,other_city,"other address | when any of other_street, other_city, other_postal_code, other_country is not null",C04
+contact,contact_id,customer,contact_point,contact_point_id,string,Generated id,template 'salesforce:Contact:{contact_id}:email_primary',primary email | when email is not null,"C01, C04"
+contact,contact_id,customer,contact_point,contact_point_id,string,Generated id,template 'salesforce:Contact:{contact_id}:phone_primary',phone | when phone is not null,"C01, C04"
+contact,contact_id,customer,contact_point,contact_point_id,string,Generated id,template 'salesforce:Contact:{contact_id}:phone_mobile',mobile | when mobile_phone is not null,"C01, C04"
+contact,contact_id,customer,contact_point,contact_point_id,string,Generated id,template 'salesforce:Contact:{contact_id}:phone_home',home phone | when home_phone is not null,"C01, C04"
+contact,contact_id,customer,contact_point,contact_point_id,string,Generated id,template 'salesforce:Contact:{contact_id}:phone_other',other phone | when other_phone is not null,"C01, C04"
+contact,contact_id,customer,contact_point,contact_point_id,string,Generated id,template 'salesforce:Contact:{contact_id}:postal_address_mailing',"mailing address | when any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is not null","C01, C04"
+contact,contact_id,customer,contact_point,contact_point_id,string,Generated id,template 'salesforce:Contact:{contact_id}:postal_address_other',"other address | when any of other_street, other_city, other_postal_code, other_country is not null","C01, C04"
+contact,mailing_country_code,customer,contact_point,country_code,string,Direct,mailing_country_code,"mailing address | when any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is not null",C04
+contact,other_country,customer,contact_point,country_code,string,Derived,other_country -> map(country_name_to_iso2),"other address | when any of other_street, other_city, other_postal_code, other_country is not null","T08, C04"
+contact,email,customer,contact_point,email_address,string,Direct,email,primary email | when email is not null,C04
+contact,contact_id,customer,contact_point,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',primary email | when email is not null,"C01, C04"
+contact,contact_id,customer,contact_point,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',phone | when phone is not null,"C01, C04"
+contact,contact_id,customer,contact_point,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',mobile | when mobile_phone is not null,"C01, C04"
+contact,contact_id,customer,contact_point,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',home phone | when home_phone is not null,"C01, C04"
+contact,contact_id,customer,contact_point,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',other phone | when other_phone is not null,"C01, C04"
+contact,contact_id,customer,contact_point,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',"mailing address | when any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is not null","C01, C04"
+contact,contact_id,customer,contact_point,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',"other address | when any of other_street, other_city, other_postal_code, other_country is not null","C01, C04"
+contact,email_bounced_date,customer,contact_point,is_bounced,boolean,Derived,email_bounced_date -> is_not_null,primary email | when email is not null,"T16, C04"
+contact,,customer,contact_point,is_primary,boolean,Constant,constant true,primary email | when email is not null,"C02, C04"
+contact,,customer,contact_point,is_primary,boolean,Constant,constant true,phone | when phone is not null,"C02, C04"
+contact,,customer,contact_point,is_primary,boolean,Constant,constant false,mobile | when mobile_phone is not null,"C02, C04"
+contact,,customer,contact_point,is_primary,boolean,Constant,constant false,home phone | when home_phone is not null,"C02, C04"
+contact,,customer,contact_point,is_primary,boolean,Constant,constant false,other phone | when other_phone is not null,"C02, C04"
+contact,,customer,contact_point,is_primary,boolean,Constant,constant true,"mailing address | when any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is not null","C02, C04"
+contact,,customer,contact_point,is_primary,boolean,Constant,constant false,"other address | when any of other_street, other_city, other_postal_code, other_country is not null","C02, C04"
+contact,mailing_latitude,customer,contact_point,latitude,number,Direct,mailing_latitude,"mailing address | when any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is not null",C04
+contact,other_latitude,customer,contact_point,latitude,number,Direct,other_latitude,"other address | when any of other_street, other_city, other_postal_code, other_country is not null",C04
+contact,mailing_longitude,customer,contact_point,longitude,number,Direct,mailing_longitude,"mailing address | when any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is not null",C04
+contact,other_longitude,customer,contact_point,longitude,number,Direct,other_longitude,"other address | when any of other_street, other_city, other_postal_code, other_country is not null",C04
+contact,phone,customer,contact_point,phone_number,string,Direct,phone,phone | when phone is not null,C04
+contact,mobile_phone,customer,contact_point,phone_number,string,Direct,mobile_phone,mobile | when mobile_phone is not null,C04
+contact,home_phone,customer,contact_point,phone_number,string,Direct,home_phone,home phone | when home_phone is not null,C04
+contact,other_phone,customer,contact_point,phone_number,string,Direct,other_phone,other phone | when other_phone is not null,C04
+contact,phone_raw,customer,contact_point,phone_raw,string,Direct,phone_raw,phone | when phone is not null,C04
+contact,mobile_phone_raw,customer,contact_point,phone_raw,string,Direct,mobile_phone_raw,mobile | when mobile_phone is not null,C04
+contact,home_phone_raw,customer,contact_point,phone_raw,string,Direct,home_phone_raw,home phone | when home_phone is not null,C04
+contact,other_phone_raw,customer,contact_point,phone_raw,string,Direct,other_phone_raw,other phone | when other_phone is not null,C04
+contact,mailing_postal_code,customer,contact_point,postal_code,string,Direct,mailing_postal_code,"mailing address | when any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is not null",C04
+contact,other_postal_code,customer,contact_point,postal_code,string,Direct,other_postal_code,"other address | when any of other_street, other_city, other_postal_code, other_country is not null",C04
+contact,mailing_state_code,customer,contact_point,state_code,string,Direct,mailing_state_code,"mailing address | when any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is not null",C04
+contact,other_state,customer,contact_point,state_code,string,Derived,"other_state -> upper -> keep_if(^[A-Z0-9]{1,3}$)","other address | when any of other_street, other_city, other_postal_code, other_country is not null","T03, T07, C04"
+contact,,customer,contact_point,usage,string,Constant,"constant ""primary""",primary email | when email is not null,"C02, C04"
+contact,,customer,contact_point,usage,string,Constant,"constant ""primary""",phone | when phone is not null,"C02, C04"
+contact,,customer,contact_point,usage,string,Constant,"constant ""mobile""",mobile | when mobile_phone is not null,"C02, C04"
+contact,,customer,contact_point,usage,string,Constant,"constant ""home""",home phone | when home_phone is not null,"C02, C04"
+contact,,customer,contact_point,usage,string,Constant,"constant ""other""",other phone | when other_phone is not null,"C02, C04"
+contact,,customer,contact_point,usage,string,Constant,"constant ""mailing""","mailing address | when any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is not null","C02, C04"
+contact,,customer,contact_point,usage,string,Constant,"constant ""other""","other address | when any of other_street, other_city, other_postal_code, other_country is not null","C02, C04"
+curated.identity_link,,customer,customer_identity_map,as_of_date,date,Identity resolution,Snapshot date,,C08
+curated.identity_link,,customer,customer_identity_map,client_id,string,Identity resolution,Client / tenant,,C08
+curated.identity_link,,customer,customer_identity_map,customer_id,string,Identity resolution,Resolved customer ('cus_' + 32 hex),,C08
+curated.identity_link,,customer,customer_identity_map,first_seen_at,datetime,Identity resolution,First observation,,C08
+curated.identity_link,,customer,customer_identity_map,id_namespace,string,Identity resolution,Kind of identifier,,C08
+curated.identity_link,,customer,customer_identity_map,id_type,string,Identity resolution,Role of the identifier,,C08
+curated.identity_link,,customer,customer_identity_map,id_value,string,Identity resolution,Normalised identifier,,C08
+curated.identity_link,,customer,customer_identity_map,is_anchor,boolean,Identity resolution,Identifier defines the customer,,C08
+curated.identity_link,,customer,customer_identity_map,match_confidence,number,Identity resolution,Confidence of the link,,C08
+curated.identity_link,,customer,customer_identity_map,match_rule,string,Identity resolution,How it was linked,,C08
+curated.identity_link,,customer,customer_identity_map,observation_count,integer,Identity resolution,Number of observations,,C08
+curated.identity_link,,customer,customer_identity_map,observed_in,string,Identity resolution,Sources that saw the identifier,,C08
+curated.identity_link,,customer,customer_identity_map,resolution_path,string,Identity resolution,Provenance of the link,,C08
+curated.identity_link,,customer,customer_identity_map,resolution_status,string,Identity resolution,Outcome of resolution,,C08
+curated.customer_identity_map,,customer,customer_registry,anchor_namespace,string,Identity resolution,Anchor kind,,C08
+curated.customer_identity_map,,customer,customer_registry,anchor_value,string,Identity resolution,Anchor value,,C08
+curated.customer_identity_map,,customer,customer_registry,as_of_date,date,Identity resolution,Snapshot date,,C08
+curated.customer_identity_map,,customer,customer_registry,browser_count,integer,Identity resolution,Browsers linked,,C08
+curated.customer_identity_map,,customer,customer_registry,customer_id,string,Identity resolution,Customer,,C08
+curated.customer_identity_map,,customer,customer_registry,customer_type,string,Identity resolution,Known person or anonymous browser,,C08
+curated.customer_identity_map,,customer,customer_registry,first_seen_at,datetime,Identity resolution,First observation of any identifier,,C08
+curated.customer_identity_map,,customer,customer_registry,has_web_login,boolean,Identity resolution,Has an online account,,C08
+curated.customer_identity_map,,customer,customer_registry,identifier_count,integer,Identity resolution,Identifiers resolved to the customer,,C08
+(every source),,customer,identity_link,as_of_date,date,Lineage,added by the curated engine,,C07
+(every source),,customer,identity_link,client_id,string,Lineage,added by the curated engine,,C07
+(every source),,customer,identity_link,source_object,string,Lineage,added by the curated engine,,C07
+(every source),,customer,identity_link,source_record_id,string,Lineage,added by the curated engine,,C07
+(every source),,customer,identity_link,source_system,string,Lineage,added by the curated engine,,C07
+clickstream_events,event_ts,customer,identity_link,first_seen_at,datetime,Direct,event_ts,browser (GA client id); prefers a logged-in event so the login link is captured | distinct on ga_client_id,C06
+clickstream_events,event_ts,customer,identity_link,first_seen_at,datetime,Direct,event_ts,platform user id | when web_user_id is not null | distinct on web_user_id,"C04, C06"
+clickstream_events,event_ts,customer,identity_link,first_seen_at,datetime,Direct,event_ts,device / platform profile | when device_id is not null | distinct on device_id,"C04, C06"
+clickstream_events,event_ts,customer,identity_link,first_seen_at,datetime,Direct,event_ts,web transaction id (purchase) | when event_name = 'purchase' | distinct on event_transaction_id,"C04, C06"
+clickstream_events,,customer,identity_link,id_namespace,string,Constant,"constant ""web.ga_client_id""",browser (GA client id); prefers a logged-in event so the login link is captured | distinct on ga_client_id,"C02, C06"
+clickstream_events,,customer,identity_link,id_namespace,string,Constant,"constant ""web.user_id""",platform user id | when web_user_id is not null | distinct on web_user_id,"C02, C04, C06"
+clickstream_events,,customer,identity_link,id_namespace,string,Constant,"constant ""web.device_id""",device / platform profile | when device_id is not null | distinct on device_id,"C02, C04, C06"
+clickstream_events,,customer,identity_link,id_namespace,string,Constant,"constant ""web.transaction_id""",web transaction id (purchase) | when event_name = 'purchase' | distinct on event_transaction_id,"C02, C04, C06"
+clickstream_events,,customer,identity_link,id_type,string,Constant,"constant ""cookie""",browser (GA client id); prefers a logged-in event so the login link is captured | distinct on ga_client_id,"C02, C06"
+clickstream_events,,customer,identity_link,id_type,string,Constant,"constant ""person_key""",platform user id | when web_user_id is not null | distinct on web_user_id,"C02, C04, C06"
+clickstream_events,,customer,identity_link,id_type,string,Constant,"constant ""device""",device / platform profile | when device_id is not null | distinct on device_id,"C02, C04, C06"
+clickstream_events,,customer,identity_link,id_type,string,Constant,"constant ""transaction_ref""",web transaction id (purchase) | when event_name = 'purchase' | distinct on event_transaction_id,"C02, C04, C06"
+clickstream_events,ga_client_id,customer,identity_link,id_value,string,Direct,ga_client_id,browser (GA client id); prefers a logged-in event so the login link is captured | distinct on ga_client_id,C06
+clickstream_events,web_user_id,customer,identity_link,id_value,string,Direct,web_user_id,platform user id | when web_user_id is not null | distinct on web_user_id,"C04, C06"
+clickstream_events,device_id,customer,identity_link,id_value,string,Direct,device_id,device / platform profile | when device_id is not null | distinct on device_id,"C04, C06"
+clickstream_events,event_transaction_id,customer,identity_link,id_value,string,Direct,event_transaction_id,web transaction id (purchase) | when event_name = 'purchase' | distinct on event_transaction_id,"C04, C06"
+clickstream_events,ga_client_id,customer,identity_link,id_value_raw,string,Direct,ga_client_id,browser (GA client id); prefers a logged-in event so the login link is captured | distinct on ga_client_id,C06
+clickstream_events,web_user_id,customer,identity_link,id_value_raw,string,Direct,web_user_id,platform user id | when web_user_id is not null | distinct on web_user_id,"C04, C06"
+clickstream_events,device_id,customer,identity_link,id_value_raw,string,Direct,device_id,device / platform profile | when device_id is not null | distinct on device_id,"C04, C06"
+clickstream_events,event_transaction_id,customer,identity_link,id_value_raw,string,Direct,event_transaction_id,web transaction id (purchase) | when event_name = 'purchase' | distinct on event_transaction_id,"C04, C06"
+clickstream_events,login_user_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.user_id:{login_user_id}',browser (GA client id); prefers a logged-in event so the login link is captured | distinct on ga_client_id,"C01, C06"
+clickstream_events,login_user_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.user_id:{login_user_id}',platform user id | when web_user_id is not null | distinct on web_user_id,"C01, C04, C06"
+clickstream_events,ga_client_id,customer,identity_link,linked_via,string,Generated id,template 'web.ga_client_id:{ga_client_id}',device / platform profile | when device_id is not null | distinct on device_id,"C01, C04, C06"
+clickstream_events,ga_client_id,customer,identity_link,linked_via,string,Generated id,template 'web.ga_client_id:{ga_client_id}',web transaction id (purchase) | when event_name = 'purchase' | distinct on event_transaction_id,"C01, C04, C06"
+contact,created_date,customer,identity_link,first_seen_at,datetime,Direct,created_date,contact id (anchor namespace),
+contact,created_date,customer,identity_link,first_seen_at,datetime,Direct,created_date,email | when email is not null,C04
+contact,created_date,customer,identity_link,first_seen_at,datetime,Direct,created_date,mobile phone | when mobile_phone is not null,C04
+contact,,customer,identity_link,id_namespace,string,Constant,"constant ""salesforce.contact_id""",contact id (anchor namespace),C02
+contact,,customer,identity_link,id_namespace,string,Constant,"constant ""email""",email | when email is not null,"C02, C04"
+contact,,customer,identity_link,id_namespace,string,Constant,"constant ""phone""",mobile phone | when mobile_phone is not null,"C02, C04"
+contact,,customer,identity_link,id_type,string,Constant,"constant ""person_key""",contact id (anchor namespace),C02
+contact,,customer,identity_link,id_type,string,Constant,"constant ""contact_point""",email | when email is not null,"C02, C04"
+contact,,customer,identity_link,id_type,string,Constant,"constant ""contact_point""",mobile phone | when mobile_phone is not null,"C02, C04"
+contact,contact_id,customer,identity_link,id_value,string,Direct,contact_id,contact id (anchor namespace),
+contact,email,customer,identity_link,id_value,string,Direct,email,email | when email is not null,C04
+contact,mobile_phone,customer,identity_link,id_value,string,Direct,mobile_phone,mobile phone | when mobile_phone is not null,C04
+contact,contact_id,customer,identity_link,id_value_raw,string,Direct,contact_id,contact id (anchor namespace),
+contact,email,customer,identity_link,id_value_raw,string,Direct,email,email | when email is not null,C04
+contact,mobile_phone_raw,customer,identity_link,id_value_raw,string,Direct,mobile_phone_raw,mobile phone | when mobile_phone is not null,C04
+contact,contact_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.contact_id:{contact_id}',email | when email is not null,"C01, C04"
+contact,contact_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.contact_id:{contact_id}',mobile phone | when mobile_phone is not null,"C01, C04"
+salesforce_order,ordered_date,customer,identity_link,first_seen_at,datetime,Direct,ordered_date,buyer contact id (18-char ids normalised) | when bill_to_contact_id is not null | distinct on bill_to_contact_id,"C04, C06"
+salesforce_order,ordered_date,customer,identity_link,first_seen_at,datetime,Direct,ordered_date,web transaction id (links guest web orders through the browser) | when sales_channel = 'web',C04
+salesforce_order,,customer,identity_link,id_namespace,string,Constant,"constant ""salesforce.contact_id""",buyer contact id (18-char ids normalised) | when bill_to_contact_id is not null | distinct on bill_to_contact_id,"C02, C04, C06"
+salesforce_order,,customer,identity_link,id_namespace,string,Constant,"constant ""web.transaction_id""",web transaction id (links guest web orders through the browser) | when sales_channel = 'web',"C02, C04"
+salesforce_order,,customer,identity_link,id_type,string,Constant,"constant ""person_key""",buyer contact id (18-char ids normalised) | when bill_to_contact_id is not null | distinct on bill_to_contact_id,"C02, C04, C06"
+salesforce_order,,customer,identity_link,id_type,string,Constant,"constant ""transaction_ref""",web transaction id (links guest web orders through the browser) | when sales_channel = 'web',"C02, C04"
+salesforce_order,bill_to_contact_id,customer,identity_link,id_value,string,Direct,bill_to_contact_id,buyer contact id (18-char ids normalised) | when bill_to_contact_id is not null | distinct on bill_to_contact_id,"C04, C06"
+salesforce_order,order_reference_number,customer,identity_link,id_value,string,Direct,order_reference_number,web transaction id (links guest web orders through the browser) | when sales_channel = 'web',C04
+salesforce_order,bill_to_contact_id_raw,customer,identity_link,id_value_raw,string,Direct,bill_to_contact_id_raw,buyer contact id (18-char ids normalised) | when bill_to_contact_id is not null | distinct on bill_to_contact_id,"C04, C06"
+salesforce_order,order_reference_number,customer,identity_link,id_value_raw,string,Direct,order_reference_number,web transaction id (links guest web orders through the browser) | when sales_channel = 'web',C04
+salesforce_order,bill_to_contact_id,customer,identity_link,linked_via,string,Derived,bill_to_contact_id -> prefix(salesforce.contact_id:),web transaction id (links guest web orders through the browser) | when sales_channel = 'web',"T06, C04"
+salesforce_user,created_date,customer,identity_link,first_seen_at,datetime,Direct,created_date,user id,
+salesforce_user,created_date,customer,identity_link,first_seen_at,datetime,Direct,created_date,username | when username is not null,C04
+salesforce_user,,customer,identity_link,id_namespace,string,Constant,"constant ""salesforce.user_id""",user id,C02
+salesforce_user,,customer,identity_link,id_namespace,string,Constant,"constant ""salesforce.username""",username | when username is not null,"C02, C04"
+salesforce_user,,customer,identity_link,id_type,string,Constant,"constant ""login_key""",user id,C02
+salesforce_user,,customer,identity_link,id_type,string,Constant,"constant ""login_key""",username | when username is not null,"C02, C04"
+salesforce_user,user_id,customer,identity_link,id_value,string,Direct,user_id,user id,
+salesforce_user,username,customer,identity_link,id_value,string,Direct,username,username | when username is not null,C04
+salesforce_user,user_id,customer,identity_link,id_value_raw,string,Direct,user_id,user id,
+salesforce_user,username,customer,identity_link,id_value_raw,string,Direct,username,username | when username is not null,C04
+salesforce_user,contact_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.contact_id:{contact_id}',user id,C01
+salesforce_user,contact_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.contact_id:{contact_id}',username | when username is not null,"C01, C04"
+(every source),,customer,individual,as_of_date,date,Lineage,added by the curated engine,,C07
+(every source),,customer,individual,client_id,string,Lineage,added by the curated engine,,C07
+(every source),,customer,individual,source_object,string,Lineage,added by the curated engine,,C07
+(every source),,customer,individual,source_record_id,string,Lineage,added by the curated engine,,C07
+(every source),,customer,individual,source_system,string,Lineage,added by the curated engine,,C07
+contact,acquisition_channel,customer,individual,acquisition_channel,string,Direct,acquisition_channel,,
+contact,lead_source,customer,individual,acquisition_channel_raw,string,Direct,lead_source,,
+contact,birth_date,customer,individual,birth_date,date,Direct,birth_date,,
+contact,first_name,customer,individual,first_name,string,Direct,first_name,,
+contact,full_name,customer,individual,full_name,string,Direct,full_name,,
+contact,gender_identity,customer,individual,gender_identity,string,Direct,gender_identity,,
+contact,contact_id,customer,individual,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',,C01
+contact,is_deleted,customer,individual,is_deleted,boolean,Direct,is_deleted,,
+contact,last_name,customer,individual,last_name,string,Direct,last_name,,
+contact,middle_name,customer,individual,middle_name,string,Direct,middle_name,,
+contact,suffix,customer,individual,name_suffix,string,Direct,suffix,,
+contact,salutation,customer,individual,salutation,string,Direct,salutation,,
+contact,created_date,customer,individual,source_created_at,datetime,Direct,created_date,,
+contact,last_modified_date,customer,individual,source_updated_at,datetime,Direct,last_modified_date,,
+(every source),,customer,login,as_of_date,date,Lineage,added by the curated engine,,C07
+(every source),,customer,login,client_id,string,Lineage,added by the curated engine,,C07
+(every source),,customer,login,source_object,string,Lineage,added by the curated engine,,C07
+(every source),,customer,login,source_record_id,string,Lineage,added by the curated engine,,C07
+(every source),,customer,login,source_system,string,Lineage,added by the curated engine,,C07
+salesforce_user,account_type,customer,login,account_type,string,Direct,account_type,,
+salesforce_user,user_type,customer,login,account_type_raw,string,Direct,user_type,,
+salesforce_user,number_of_failed_logins,customer,login,failed_login_count,integer,Direct,number_of_failed_logins,,
+salesforce_user,is_active,customer,login,is_active,boolean,Direct,is_active,,
+salesforce_user,last_login_date,customer,login,last_login_at,datetime,Direct,last_login_date,,
+salesforce_user,contact_id,customer,login,linked_record_ref,string,Generated id,template 'salesforce.contact_id:{contact_id}',,C01
+salesforce_user,locale_sid_key,customer,login,locale,string,Direct,locale_sid_key,,
+salesforce_user,user_id,customer,login,login_id,string,Generated id,template 'salesforce:User:{user_id}',,C01
+salesforce_user,created_date,customer,login,registered_at,datetime,Direct,created_date,,
+salesforce_user,time_zone_sid_key,customer,login,time_zone,string,Direct,time_zone_sid_key,,
+salesforce_user,username,customer,login,username,string,Direct,username,,
+(every source),,customer,loyalty_membership,as_of_date,date,Lineage,added by the curated engine,,C07
+(every source),,customer,loyalty_membership,client_id,string,Lineage,added by the curated engine,,C07
+(every source),,customer,loyalty_membership,source_object,string,Lineage,added by the curated engine,,C07
+(every source),,customer,loyalty_membership,source_record_id,string,Lineage,added by the curated engine,,C07
+(every source),,customer,loyalty_membership,source_system,string,Lineage,added by the curated engine,,C07
+contact,loyalty_enrolled_date,customer,loyalty_membership,enrolled_at,date,Direct,loyalty_enrolled_date,cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,C04
+contact,contact_id,customer,loyalty_membership,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,"C01, C04"
+contact,loyalty_status,customer,loyalty_membership,member_status,string,Derived,"first non-null of: loyalty_status | constant ""active""",cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,"C03, C02, C04"
+contact,contact_id,customer,loyalty_membership,membership_id,string,Generated id,template 'salesforce:Contact:{contact_id}:cpg_demo_rewards',cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,"C01, C04"
+contact,,customer,loyalty_membership,program_code,string,Constant,"constant ""cpg_demo_rewards""",cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,"C02, C04"
+contact,,customer,loyalty_membership,program_scope,string,Constant,"constant ""corporate""",cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,"C02, C04"
+contact,loyalty_tier,customer,loyalty_membership,tier,string,Direct,loyalty_tier,cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,C04
+contact,loyalty_tier,customer,loyalty_membership,tier_rank,integer,Derived,loyalty_tier -> map(loyalty_tier_rank) -> to_int,cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,"T08, T13, C04"
+contact,"loyalty_status_updated_date, loyalty_enrolled_date, last_modified_date",customer,loyalty_membership,valid_from,datetime,Derived,first non-null of: loyalty_status_updated_date | loyalty_enrolled_date -> to_datetime_utc | last_modified_date,cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,"C03, T11, C04"
+(every source),,customer,profile_attribute,as_of_date,date,Lineage,added by the curated engine,,C07
+(every source),,customer,profile_attribute,client_id,string,Lineage,added by the curated engine,,C07
+(every source),,customer,profile_attribute,source_object,string,Lineage,added by the curated engine,,C07
+(every source),,customer,profile_attribute,source_record_id,string,Lineage,added by the curated engine,,C07
+(every source),,customer,profile_attribute,source_system,string,Lineage,added by the curated engine,,C07
+contact,,customer,profile_attribute,attribute_group,string,Constant,"constant ""preference""",declared preferences (multi-select) | when declared_preferences is not null | one row per value of declared_preferences split by ';',"C02, C04, C05"
+contact,,customer,profile_attribute,attribute_group,string,Constant,"constant ""category_interest""",preferred categories (multi-select) | when preferred_category is not null | one row per value of preferred_category split by ';',"C02, C04, C05"
+contact,,customer,profile_attribute,attribute_group,string,Constant,"constant ""household""",household type | when household_type is not null,"C02, C04"
+contact,,customer,profile_attribute,attribute_group,string,Constant,"constant ""household""",household size | when household_size is not null,"C02, C04"
+contact,,customer,profile_attribute,attribute_group,string,Constant,"constant ""life_stage""",life stage | when life_stage is not null,"C02, C04"
+contact,,customer,profile_attribute,attribute_group,string,Constant,"constant ""channel_preference""",preferred channel | when preferred_channel is not null,"C02, C04"
+contact,,customer,profile_attribute,attribute_name,string,Constant,"constant ""declared_preference""",declared preferences (multi-select) | when declared_preferences is not null | one row per value of declared_preferences split by ';',"C02, C04, C05"
+contact,,customer,profile_attribute,attribute_name,string,Constant,"constant ""preferred_category""",preferred categories (multi-select) | when preferred_category is not null | one row per value of preferred_category split by ';',"C02, C04, C05"
+contact,,customer,profile_attribute,attribute_name,string,Constant,"constant ""household_type""",household type | when household_type is not null,"C02, C04"
+contact,,customer,profile_attribute,attribute_name,string,Constant,"constant ""household_size""",household size | when household_size is not null,"C02, C04"
+contact,,customer,profile_attribute,attribute_name,string,Constant,"constant ""life_stage""",life stage | when life_stage is not null,"C02, C04"
+contact,,customer,profile_attribute,attribute_name,string,Constant,"constant ""preferred_channel""",preferred channel | when preferred_channel is not null,"C02, C04"
+contact,,customer,profile_attribute,attribute_value,string,Derived, -> trim,declared preferences (multi-select) | when declared_preferences is not null | one row per value of declared_preferences split by ';',"T01, C04, C05"
+contact,,customer,profile_attribute,attribute_value,string,Derived, -> trim,preferred categories (multi-select) | when preferred_category is not null | one row per value of preferred_category split by ';',"T01, C04, C05"
+contact,household_type,customer,profile_attribute,attribute_value,string,Direct,household_type,household type | when household_type is not null,C04
+contact,household_size,customer,profile_attribute,attribute_value,string,Derived,household_size -> to_string,household size | when household_size is not null,"T14, C04"
+contact,life_stage,customer,profile_attribute,attribute_value,string,Direct,life_stage,life stage | when life_stage is not null,C04
+contact,preferred_channel,customer,profile_attribute,attribute_value,string,Direct,preferred_channel,preferred channel | when preferred_channel is not null,C04
+contact,contact_id,customer,profile_attribute,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',declared preferences (multi-select) | when declared_preferences is not null | one row per value of declared_preferences split by ';',"C01, C04, C05"
+contact,contact_id,customer,profile_attribute,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',preferred categories (multi-select) | when preferred_category is not null | one row per value of preferred_category split by ';',"C01, C04, C05"
+contact,contact_id,customer,profile_attribute,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',household type | when household_type is not null,"C01, C04"
+contact,contact_id,customer,profile_attribute,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',household size | when household_size is not null,"C01, C04"
+contact,contact_id,customer,profile_attribute,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',life stage | when life_stage is not null,"C01, C04"
+contact,contact_id,customer,profile_attribute,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',preferred channel | when preferred_channel is not null,"C01, C04"
+contact,,customer,profile_attribute,source_field,string,Constant,"constant ""Declared_Preferences__c""",declared preferences (multi-select) | when declared_preferences is not null | one row per value of declared_preferences split by ';',"C02, C04, C05"
+contact,,customer,profile_attribute,source_field,string,Constant,"constant ""Preferred_Category__c""",preferred categories (multi-select) | when preferred_category is not null | one row per value of preferred_category split by ';',"C02, C04, C05"
+contact,,customer,profile_attribute,source_field,string,Constant,"constant ""Household_Type__c""",household type | when household_type is not null,"C02, C04"
+contact,,customer,profile_attribute,source_field,string,Constant,"constant ""Household_Size__c""",household size | when household_size is not null,"C02, C04"
+contact,,customer,profile_attribute,source_field,string,Constant,"constant ""Life_Stage__c""",life stage | when life_stage is not null,"C02, C04"
+contact,,customer,profile_attribute,source_field,string,Constant,"constant ""Preferred_Channel__c""",preferred channel | when preferred_channel is not null,"C02, C04"
+contact,"preferences_updated_date, last_modified_date",customer,profile_attribute,valid_from,datetime,Derived,first non-null of: preferences_updated_date | last_modified_date,declared preferences (multi-select) | when declared_preferences is not null | one row per value of declared_preferences split by ';',"C03, C04, C05"
+contact,"preferences_updated_date, last_modified_date",customer,profile_attribute,valid_from,datetime,Derived,first non-null of: preferences_updated_date | last_modified_date,preferred categories (multi-select) | when preferred_category is not null | one row per value of preferred_category split by ';',"C03, C04, C05"
+contact,last_modified_date,customer,profile_attribute,valid_from,datetime,Direct,last_modified_date,household type | when household_type is not null,C04
+contact,last_modified_date,customer,profile_attribute,valid_from,datetime,Direct,last_modified_date,household size | when household_size is not null,C04
+contact,"life_stage_updated_date, last_modified_date",customer,profile_attribute,valid_from,datetime,Derived,first non-null of: life_stage_updated_date -> to_datetime_utc | last_modified_date,life stage | when life_stage is not null,"C03, T11, C04"
+contact,last_modified_date,customer,profile_attribute,valid_from,datetime,Direct,last_modified_date,preferred channel | when preferred_channel is not null,C04
+contact,,customer,profile_attribute,value_type,string,Constant,"constant ""string""",declared preferences (multi-select) | when declared_preferences is not null | one row per value of declared_preferences split by ';',"C02, C04, C05"
+contact,,customer,profile_attribute,value_type,string,Constant,"constant ""string""",preferred categories (multi-select) | when preferred_category is not null | one row per value of preferred_category split by ';',"C02, C04, C05"
+contact,,customer,profile_attribute,value_type,string,Constant,"constant ""string""",household type | when household_type is not null,"C02, C04"
+contact,,customer,profile_attribute,value_type,string,Constant,"constant ""number""",household size | when household_size is not null,"C02, C04"
+contact,,customer,profile_attribute,value_type,string,Constant,"constant ""string""",life stage | when life_stage is not null,"C02, C04"
+contact,,customer,profile_attribute,value_type,string,Constant,"constant ""string""",preferred channel | when preferred_channel is not null,"C02, C04"
+(every source),,engagement,digital_event,as_of_date,date,Lineage,added by the curated engine,,C07
+(every source),,engagement,digital_event,client_id,string,Lineage,added by the curated engine,,C07
+(every source),,engagement,digital_event,source_object,string,Lineage,added by the curated engine,,C07
+(every source),,engagement,digital_event,source_record_id,string,Lineage,added by the curated engine,,C07
+(every source),,engagement,digital_event,source_system,string,Lineage,added by the curated engine,,C07
+clickstream_events,ga_client_id,engagement,digital_event,browser_ref,string,Generated id,template 'web.ga_client_id:{ga_client_id}',one row per event (duplicates collapsed) | distinct on event_id,"C01, C06"
+clickstream_events,content_group,engagement,digital_event,content_group,string,Direct,content_group,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,event_content_id,engagement,digital_event,content_id,string,Direct,event_content_id,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,content_topic,engagement,digital_event,content_topic,string,Direct,content_topic,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,page_content_topic,engagement,digital_event,content_topic_raw,string,Direct,page_content_topic,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,event_coupon,engagement,digital_event,coupon_code,string,Direct,event_coupon,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,event_currency,engagement,digital_event,currency,string,Derived,event_currency -> upper,one row per event (duplicates collapsed) | distinct on event_id,"T03, C06"
+clickstream_events,event_discount,engagement,digital_event,discount_amount,number,Direct,event_discount,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,event_engagement_time_msec,engagement,digital_event,engagement_time_ms,integer,Direct,event_engagement_time_msec,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,event_ts,engagement,digital_event,event_at,datetime,Direct,event_ts,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,event_id,engagement,digital_event,event_id,string,Generated id,template 'web_analytics:event:{event_id}',one row per event (duplicates collapsed) | distinct on event_id,"C01, C06"
+clickstream_events,event_type,engagement,digital_event,event_type,string,Direct,event_type,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,login_user_id,engagement,digital_event,login_ref,string,Generated id,template 'salesforce.user_id:{login_user_id}',one row per event (duplicates collapsed) | distinct on event_id,"C01, C06"
+clickstream_events,occasion,engagement,digital_event,occasion,string,Direct,occasion,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,event_value,engagement,digital_event,order_value,number,Direct,event_value,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,page_path,engagement,digital_event,page_path,string,Direct,page_path,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,page_type,engagement,digital_event,page_type,string,Direct,page_type,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,product_category,engagement,digital_event,product_category,string,Direct,product_category,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,event_order_product_key,engagement,digital_event,product_key,string,Direct,event_order_product_key,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,event_sku,engagement,digital_event,product_sku,string,Direct,event_sku,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,event_quantity,engagement,digital_event,quantity,integer,Direct,event_quantity,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,ingestion_ts,engagement,digital_event,received_at,datetime,Direct,ingestion_ts,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,event_percent_scrolled,engagement,digital_event,scroll_depth_pct,integer,Direct,event_percent_scrolled,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,event_results_count,engagement,digital_event,search_results_count,integer,Direct,event_results_count,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,event_search_term,engagement,digital_event,search_term,string,Direct,event_search_term,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,visit_id,engagement,digital_event,session_id,string,Generated id,template 'web_analytics:visit:{visit_id}',one row per event (duplicates collapsed) | distinct on event_id,"C01, C06"
+clickstream_events,event_transaction_id,engagement,digital_event,transaction_ref,string,Direct,event_transaction_id,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,event_price,engagement,digital_event,unit_price,number,Direct,event_price,one row per event (duplicates collapsed) | distinct on event_id,C06
+(every source),,engagement,digital_session,as_of_date,date,Lineage,added by the curated engine,,C07
+(every source),,engagement,digital_session,client_id,string,Lineage,added by the curated engine,,C07
+(every source),,engagement,digital_session,source_object,string,Lineage,added by the curated engine,,C07
+(every source),,engagement,digital_session,source_record_id,string,Lineage,added by the curated engine,,C07
+(every source),,engagement,digital_session,source_system,string,Lineage,added by the curated engine,,C07
+clickstream_events,device_browser,engagement,digital_session,browser,string,Direct,device_browser,one row per visit | distinct on visit_id,C06
+clickstream_events,ga_client_id,engagement,digital_session,browser_ref,string,Generated id,template 'web.ga_client_id:{ga_client_id}',one row per visit | distinct on visit_id,"C01, C06"
+clickstream_events,session_campaign,engagement,digital_session,campaign,string,Direct,session_campaign,one row per visit | distinct on visit_id,C06
+clickstream_events,session_content,engagement,digital_session,campaign_content,string,Direct,session_content,one row per visit | distinct on visit_id,C06
+clickstream_events,device_id,engagement,digital_session,device_ref,string,Generated id,template 'web.device_id:{device_id}',one row per visit | distinct on visit_id,"C01, C06"
+clickstream_events,device_type,engagement,digital_session,device_type,string,Direct,device_type,one row per visit | distinct on visit_id,C06
+clickstream_events,geo_city,engagement,digital_session,geo_city,string,Direct,geo_city,one row per visit | distinct on visit_id,C06
+clickstream_events,geo_country_code,engagement,digital_session,geo_country_code,string,Direct,geo_country_code,one row per visit | distinct on visit_id,C06
+clickstream_events,geo_region,engagement,digital_session,geo_region,string,Derived,geo_region -> upper,one row per visit | distinct on visit_id,"T03, C06"
+clickstream_events,session_first_time_user,engagement,digital_session,is_first_session,boolean,Direct,session_first_time_user,one row per visit | distinct on visit_id,C06
+clickstream_events,session_first_page,engagement,digital_session,landing_page_path,string,Direct,session_first_page,one row per visit | distinct on visit_id,C06
+clickstream_events,login_user_id,engagement,digital_session,login_ref,string,Generated id,template 'salesforce.user_id:{login_user_id}',one row per visit | distinct on visit_id,"C01, C06"
+clickstream_events,page_market,engagement,digital_session,market,string,Derived,page_market -> upper,one row per visit | distinct on visit_id,"T03, C06"
+clickstream_events,device_os,engagement,digital_session,os,string,Direct,device_os,one row per visit | distinct on visit_id,C06
+clickstream_events,visit_id,engagement,digital_session,session_id,string,Generated id,template 'web_analytics:visit:{visit_id}',one row per visit | distinct on visit_id,"C01, C06"
+clickstream_events,session_number,engagement,digital_session,session_number,integer,Direct,session_number,one row per visit | distinct on visit_id,C06
+clickstream_events,session_start_time,engagement,digital_session,session_start_at,datetime,Direct,session_start_time,one row per visit | distinct on visit_id,C06
+clickstream_events,event_social_post_id,engagement,digital_session,social_post_ref,string,Generated id,template 'sprinklr.post_id:{event_social_post_id}',one row per visit | distinct on visit_id,"C01, C06"
+clickstream_events,,engagement,digital_session,touchpoint,string,Constant,"constant ""web""",one row per visit | distinct on visit_id,"C02, C06"
+clickstream_events,traffic_medium,engagement,digital_session,traffic_medium,string,Direct,traffic_medium,one row per visit | distinct on visit_id,C06
+clickstream_events,session_source,engagement,digital_session,traffic_source,string,Direct,session_source,one row per visit | distinct on visit_id,C06
