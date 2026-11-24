@@ -32,5 +32,5 @@ C06,Curated,distinct_on,"One row per distinct key, optionally preferring rows wh
 C07,Curated,lineage,"Engine adds client_id, source_system, source_object, source_record_id, as_of_date to every row.",all curated domain tables,0,65
 C08,Curated,identity resolution,identity_link rows are merged per identifier into customer_identity_map and resolved to a customer_id; customer_registry keeps one row per customer.,"customer_identity_map, customer_registry",0,23
 C09,Curated,signal derivation,Signal tables aggregate curated domain tables per customer and month; indicators and evidence rules come from catalogues (sheet Signal Catalog).,all curated signal tables,0,0
-G01,Golden,survivorship,"Per attribute: source priority (Contact > User lowercase block > web), then most recent, then most complete; the winning source is recorded.",customer_360 (proposed),0,0
-G02,Golden,consent gate,Reachability is usable for activation only when the matching consent flag is true; 'unknown' is not consent.,"customer_360, customer_audience (proposed)",0,0
+G01,Golden,survivorship,"Per attribute: source priority (Contact > User lowercase block > web), then most recent, then most complete; the winning source is recorded.",customer_360,0,0
+G02,Golden,consent gate,Reachability is usable for activation only when the matching consent flag is true; 'unknown' is not consent.,"customer_360, customer_audience",0,0

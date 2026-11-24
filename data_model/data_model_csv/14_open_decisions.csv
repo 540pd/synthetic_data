@@ -10,3 +10,7 @@ OD08,Markets,"Add GB customers to match the Google Trends control market, or kee
 OD09,Real client,Confirm what the lowercase User field block is with the source owner.,Open
 OD10,Golden - scope,"Keep golden to customer_360 only, or add customer_audience and customer_features?",Decided
 OD11,Golden - identity wording,Resolution in curated (A) or golden (B)?,Decided
+OD12,Test data volume,Keep 50 customers or scale each profile? Decided: 10 users per profile (170 known + 10 anonymous).,Decided
+OD13,Golden - lifecycle,Add a lifecycle column (new / active / lapsing / lapsed) to customer_360? P07 Drifting Away expects 'lapsed'.,Open
+OD14,Market evidence,"Bring Google Trends back in scope (series ends June 2026, so HS01 market evidence reads 'no market data')?",Open
+OD15,Validation volume,Scale positive profiles toward the brief's 15-25 per scenario when use cases enter validation?,Open

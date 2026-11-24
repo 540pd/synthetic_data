@@ -32,3 +32,9 @@ Curated,customer_* signal tables,customer_id,customer_registry,customer_id,many 
 Golden,customer_360,customer_id,customer_registry,customer_id,1 : 1,Physical key,Per as_of_date.
 Golden,customer_audience,"customer_id, as_of_date",customer_360,"customer_id, as_of_date",many : 1,Physical key,
 Golden,customer_features,"customer_id, as_of_date",customer_360,"customer_id, as_of_date",1 : 1,Physical key,
+Golden,customer_need_state,"customer_id, as_of_date",customer_360,"customer_id, as_of_date",1 : 1,Physical key,"Primary reading, confidence and alternative per customer."
+Golden,customer_need_state,primary_use_case / alternative_use_case,use_case_catalog,use_case,many : 0..1,Reference,Catalogue gives the Understanding Need and Brand Act.
+Golden,customer_audience,audience_id,audiences catalogue,audience_id,many : 1,Reference,data_model/golden_model/audiences.csv
+Curated,customer_signal_change,indicator_code,indicator_catalog,indicator_code,many : 1,Reference,data_model/signal_model/indicator_catalog.csv
+Curated,hs_customer_evidence,evidence_code,hs_evidence_catalog,evidence_code,many : 1,Reference,data_model/signal_model/hs_evidence_catalog.csv
+Curated,digital_event,content_topic,content_topic_catalog,content_topic,many : 0..1,Reference,Gives the signal theme used by customer_content_theme_monthly.

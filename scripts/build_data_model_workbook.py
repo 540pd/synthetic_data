@@ -5,7 +5,9 @@ Everything in the workbook is read from the model files, so it never drifts from
   data_model/data_schema/schema_dictionary.csv
   data_model/mappings/cpg_demo/**      harmonize specs, raw->harmonized and harmonized->curated mappings, value maps
   data_model/domain_model/*/entities.json, data_model/signal_model/*.csv
-The golden layer is a proposal: its columns are specified in GOLDEN below (status "Proposed").
+  data_model/golden_model/*, data_model/quality/plausibility_rules.csv, datagen/realism.yaml, datagen/specs/*.yaml
+Volumetrics are counted from the built data under data/. Version 2.0 adds the conceptual and business views (subject areas,
+glossary, use cases, audiences, evidence lineage, data quality, standards, test coverage).
 
 Scope: Salesforce Contact, User, Product2, Order, OrderItem and web clickstream. Pega, Sprinklr and Google Trends are
 listed as parked and not detailed.
@@ -29,7 +31,7 @@ DM = ROOT / "data_model"
 SCH = DM / "data_schema"
 MAP = DM / "mappings" / "cpg_demo"
 OUT = DM / "CDF_Data_Model_Detailed.xlsx"
-VERSION = "1.0"
+VERSION = "2.0"
 AS_OF = date.today().isoformat()
 DOC_URL = "https://claude.ai/artifact/N278hi3tNujqAwHQEfM8Ak"
 CLIENT = "cpg_demo"
@@ -142,7 +144,7 @@ APPLIES = {
     "D03": "clickstream_events", "D04": "clickstream_events (eventId)", "D05": "contact (missing OtherPhone)",
     "D06": "contact, salesforce_user (e164_country = US)", "D07": "all harmonized tables", "D08": "contact, salesforce_user, salesforce_order, clickstream_events",
     "C07": "all curated domain tables", "C08": "customer_identity_map, customer_registry", "C09": "all curated signal tables",
-    "G01": "customer_360 (proposed)", "G02": "customer_360, customer_audience (proposed)",
+    "G01": "customer_360", "G02": "customer_360, customer_audience",
 }
 
 
@@ -323,8 +325,8 @@ for (layer, t), (p, s) in schemas.items():
 catalog = []  # layer, area, table, status, source system, source object, description, grain, pk, format, cadence, upstream, schema, built by
 SEED_FEEDS = {"cpg_demo_people": ["contact", "salesforce_user", "clickstream_events"], "cpg_demo_products": ["clickstream_events"],
               "cpg_demo_skus": ["salesforce_product", "salesforce_order", "salesforce_order_item"], "seed_manifest": []}
-SEED_BUILT_BY = {"cpg_demo_people": "build_sample_salesforce.py, build_sample_clickstream.py", "cpg_demo_products": "build_sample_clickstream.py",
-                 "cpg_demo_skus": "build_sample_orders.py", "seed_manifest": "sample builders; read by validate_hs_evidence.py"}
+SEED_BUILT_BY = {"cpg_demo_people": "datagen (emit.py)", "cpg_demo_products": "hand-maintained catalogue; read by datagen",
+                 "cpg_demo_skus": "hand-maintained catalogue; read by datagen", "seed_manifest": "datagen (emit.py); read by the tests and validate_hs_evidence.py"}
 up = defaultdict(list)
 for t, (p, s) in sorted((k[1], v) for k, v in schemas.items() if k[0] == "seed"):
     catalog.append(["Seed", "seed", t, "Built", "synthetic", "", s["description"], s.get("x-grain", ""), ", ".join(s.get("x-primary-key", [])),
@@ -335,7 +337,7 @@ for t, (sysl, obj, desc) in RAW_IN_SCOPE.items():
     up[("Raw", t)] = [f"Seed: {k}" for k, v in SEED_FEEDS.items() if t in v]
     catalog.append(["Raw", area_of(p, "raw"), t, "Built", sysl, obj, desc, f"one row per {obj} record as delivered",
                     ", ".join(s.get("x-primary-key", [])), f"{dl.get('format', '')} ({s.get('x-file-pattern', '')})", dl.get("cadence", ""),
-                    "; ".join(up[("Raw", t)]), rel(p), "build_raw_contract.py (contract); build_sample_*.py (sample)"])
+                    "; ".join(up[("Raw", t)]), rel(p), "build_raw_contract.py (contract); datagen (synthetic extract)"])
 for t, (sysl, obj, desc) in RAW_PARKED.items():
     p, s = schemas[("raw", t)]
     catalog.append(["Raw", area_of(p, "raw"), t, "Parked", sysl, obj, desc, "", "", s.get("x-file-format", ""), "", "", rel(p), "build_schema.py (inferred)"])
@@ -438,6 +440,12 @@ RELS = [  # layer, from table, from column(s), to table, to column(s), cardinali
     ("Golden", "customer_360", "customer_id", "customer_registry", "customer_id", "1 : 1", "Physical key", "Per as_of_date."),
     ("Golden", "customer_audience", "customer_id, as_of_date", "customer_360", "customer_id, as_of_date", "many : 1", "Physical key", ""),
     ("Golden", "customer_features", "customer_id, as_of_date", "customer_360", "customer_id, as_of_date", "1 : 1", "Physical key", ""),
+    ("Golden", "customer_need_state", "customer_id, as_of_date", "customer_360", "customer_id, as_of_date", "1 : 1", "Physical key", "Primary reading, confidence and alternative per customer."),
+    ("Golden", "customer_need_state", "primary_use_case / alternative_use_case", "use_case_catalog", "use_case", "many : 0..1", "Reference", "Catalogue gives the Understanding Need and Brand Act."),
+    ("Golden", "customer_audience", "audience_id", "audiences catalogue", "audience_id", "many : 1", "Reference", "data_model/golden_model/audiences.csv"),
+    ("Curated", "customer_signal_change", "indicator_code", "indicator_catalog", "indicator_code", "many : 1", "Reference", "data_model/signal_model/indicator_catalog.csv"),
+    ("Curated", "hs_customer_evidence", "evidence_code", "hs_evidence_catalog", "evidence_code", "many : 1", "Reference", "data_model/signal_model/hs_evidence_catalog.csv"),
+    ("Curated", "digital_event", "content_topic", "content_topic_catalog", "content_topic", "many : 0..1", "Reference", "Gives the signal theme used by customer_content_theme_monthly."),
 ]
 
 # ============================================================================ identity namespaces (from the curated identity_link mapping)
@@ -504,9 +512,19 @@ DECISION_LOG = [
     ("Legacy values", "Old B2B lead sources mapped to canonical channels; unmatched = unknown; gender value Undisclosed kept."),
     ("Sample defects", "Kept only on background records so they never mask HS01 signal tests."),
     ("Scope", "Work continues on User, Contact, Product, Order and clickstream only; Pega, Sprinklr and Google Trends are parked."),
-    ("Sequence", "Finalize schemas first; regenerate data (about 50 customers) only after the schema is final."),
-    ("Golden scope", "Golden holds customer_360, customer_audience and customer_features."),
+    ("Sequence", "Model first: contracts, signal and golden catalogues change before specs and data."),
+    ("Golden scope", "Golden holds customer_360, customer_audience, customer_features and customer_need_state."),
     ("Identity location", "Option A: resolution stays in curated; golden consumes it."),
+    ("Test data volume", "10 users per profile, 18 profiles: 170 known customers + 10 anonymous browsers, generated from one YAML spec per profile (datagen/)."),
+    ("Seasonal baseline", "Seasonally adjusted indicators are judged on the change beyond the population median change for the same months; shares need at least 3 orders / units / sessions per period."),
+    ("Evidence strength", "Each evidence code is core or supporting; 'supported' needs core web AND core orders evidence and no counter; supporting evidence never qualifies alone."),
+    ("Need state", "customer_need_state: primary Hidden Signal (with Understanding Need and Brand Act), confidence high / medium / low / none, credible alternative; score = 2 x core + supporting; two supported readings = ambiguous, low."),
+    ("Credible alternative", "An alternative reading counts only with core web evidence of its own; order changes are often shared between use cases, content tells them apart."),
+    ("Audience gate", "An audience takes a customer only when its status column matches and the use case is primary with high or medium confidence."),
+    ("Required evidence", "use_case_catalog.required_evidence is a brief guardrail: HS10 reads none (not even counter) without a recorded life-stage change."),
+    ("Anonymous browsers", "Specs can declare identity.known = false (no Contact, User or orders); such browsers resolve to anonymous customers and are never activatable."),
+    ("Parked sources", "Pega, Sprinklr and Google Trends harmonized files are frozen inputs; curated Trends tables are rebuilt by build_curated_synthetic.py. Trends data ends June 2026."),
+    ("Reproducibility", "Every generated layer rebuilds from the specs alone and reproduces byte for byte; raw tests restore the full sample when they finish."),
 ]
 OPEN_DECISIONS = [
     ("OD01", "Composable CDP - history", "Does harmonized append every daily extract, or keep a version history per record? as_of_date exists; the accumulation rule does not.", "Open"),
@@ -520,6 +538,220 @@ OPEN_DECISIONS = [
     ("OD09", "Real client", "Confirm what the lowercase User field block is with the source owner.", "Open"),
     ("OD10", "Golden - scope", "Keep golden to customer_360 only, or add customer_audience and customer_features?", "Decided"),
     ("OD11", "Golden - identity wording", "Resolution in curated (A) or golden (B)?", "Decided"),
+    ("OD12", "Test data volume", "Keep 50 customers or scale each profile? Decided: 10 users per profile (170 known + 10 anonymous).", "Decided"),
+    ("OD13", "Golden - lifecycle", "Add a lifecycle column (new / active / lapsing / lapsed) to customer_360? P07 Drifting Away expects 'lapsed'.", "Open"),
+    ("OD14", "Market evidence", "Bring Google Trends back in scope (series ends June 2026, so HS01 market evidence reads 'no market data')?", "Open"),
+    ("OD15", "Validation volume", "Scale positive profiles toward the brief's 15-25 per scenario when use cases enter validation?", "Open"),
+]
+
+# ============================================================================ v2: conceptual and business views
+import sys
+sys.path.insert(0, str(ROOT))
+import yaml
+from datagen.model import load_profiles
+
+SUBJECT_AREAS = [  # subject area, definition, entities (curated / golden), main sources, steward questions answered
+    ("Customer & identity", "Who the customer is: people, how to reach them, what they allowed, what they told us, and how every identifier resolves to one customer.",
+     "individual, contact_point, consent, profile_attribute, loyalty_membership, login, identity_link, customer_identity_map, customer_registry",
+     "Salesforce Contact, User; clickstream (browser, login, consent)", "Who is this? Can we contact them? Which records are the same person?"),
+    ("Commerce", "What is sold and bought: SKU catalogue with claims, orders and order lines across web, app and customer care.",
+     "product, product_claim, sales_order, sales_order_line", "Salesforce Product2, Order, OrderItem", "What did they buy, when, through which channel, at what price?"),
+    ("Engagement", "What the customer does online: visits and events, content read, searches, carts.",
+     "digital_session, digital_event", "Web analytics clickstream", "What did they look at, search for, put in the cart?"),
+    ("Customer signals", "Per-customer monthly facts, baseline-vs-window indicator changes and Hidden Signal evidence.",
+     "customer_web_activity_monthly, customer_content_theme_monthly, customer_purchase_monthly, customer_purchase_mix_monthly, customer_signal_change, hs_customer_evidence",
+     "Curated domain tables + signal catalogues", "What changed for this customer, beyond the season, and what does it point to?"),
+    ("Customer intelligence (golden)", "Consumption layer: the trusted customer view, need state, activation audiences and model features.",
+     "customer_360, customer_need_state, customer_audience, customer_features", "Curated customer domain + curated signals + catalogues",
+     "Which need state is this customer in, how sure are we, and who can be activated?"),
+    ("Reference & catalogues", "Governed lists that drive the rules: content topics, value maps, indicators, evidence rules, use cases, audiences.",
+     "content_topic_catalog, value_maps, indicator_catalog, hs_evidence_catalog, use_case_catalog, audiences", "data_model/ (version controlled)",
+     "What does a value mean, and which rule uses it?"),
+    ("Market intelligence (parked)", "Search interest by theme and market (Google Trends); not in the current scope.",
+     "search_interest_monthly, search_interest_theme_monthly", "Google Trends (frozen harmonized input)", "Is the theme rising in the market?"),
+]
+
+GLOSSARY = [  # term, definition, where it lives
+    ("Customer", "A person (known) or a browser not yet linked to a person (anonymous), identified by customer_id.", "curated.customer_registry"),
+    ("Known customer", "A customer anchored on a Salesforce Contact.", "customer_registry.customer_type = known"),
+    ("Anonymous customer", "A customer anchored on a GA client id that no Contact is linked to. Behaviour attaches to the person once the browser logs in.", "customer_registry.customer_type = anonymous"),
+    ("Anchor", "The identifier a customer_id is minted from: Contact.Id for known customers, GA client id for anonymous ones.", "customer_identity_map"),
+    ("Identity link", "One observation of an identifier (email, phone, login, browser, transaction) on one source record.", "curated.identity_link"),
+    ("customer_id", "'cus_' + UUIDv5(client_id | anchor namespace | anchor value); stable across runs, never reused.", "all customer-level tables"),
+    ("as_of_date", "The extract date a row describes; every curated and golden row carries it.", "lineage column"),
+    ("Lineage columns", "client_id, source_system, source_object, source_record_id, as_of_date on every curated domain row.", "curated domain"),
+    ("Baseline / window / current", "Months M-6..M-4, M-3..M-1 and M0 relative to as_of_date; indicators compare window with baseline.", "signal_model/tables.json"),
+    ("Indicator", "A measure computed for baseline and window with a direction: new, rising, stable, declining, stopped, no_activity, insufficient_data.", "indicator_catalog, customer_signal_change"),
+    ("Seasonal baseline", "The median change of comparable customers over the same months; seasonally adjusted indicators are judged on the excess change.", "customer_signal_change.expected_change / excess_change"),
+    ("Hidden Signal (use case)", "A need-state change from the CPG Golden Signal Brief (HS01-HS10), read from converging evidence.", "use_case_catalog"),
+    ("Evidence", "A rule over indicators or profile attributes that supports a Hidden Signal, or argues against it (counter evidence).", "hs_evidence_catalog, hs_customer_evidence"),
+    ("Core / supporting evidence", "Core evidence is specific to the need; supporting evidence is common behaviour that adds confidence but never qualifies alone.", "hs_evidence_catalog.strength"),
+    ("Counter evidence", "Evidence that the behaviour has another explanation (category exit, promotion, restriction); it makes the status 'counter'.", "hs_evidence_catalog.is_counter_evidence"),
+    ("Status", "supported (core web + core orders, no counter), partial (some core), counter, none - per customer per use case.", "customer_360.hsNN_status"),
+    ("Required evidence", "A brief guardrail: without it the use case reads none (HS10 requires a recorded life-stage change).", "use_case_catalog.required_evidence"),
+    ("Need state", "The customer's primary Hidden Signal with its Understanding Need and Brand Act, confidence and credible alternative.", "golden.customer_need_state"),
+    ("Confidence", "high (supported, no credible alternative), medium (alternative partial), low (two supported readings, or primary only partial), none.", "customer_need_state.confidence"),
+    ("Credible alternative", "The next candidate reading that has core web evidence of its own.", "customer_need_state.alternative_use_case"),
+    ("Understanding Need (UN)", "The consumer need behind a Hidden Signal in the brief (e.g. UN06 Values Alignment).", "use_case_catalog"),
+    ("Brand Act (AU)", "How the brand should respond to the need (e.g. AU02 Permission Granting).", "use_case_catalog"),
+    ("Audience", "An activation list for one use case; members pass the status and need-state gate.", "golden.customer_audience, audiences.csv"),
+    ("Activatable", "A known customer with at least one usable channel (consent-gated).", "customer_audience.is_activatable"),
+    ("Consent gate", "Reachability is usable only when the matching consent flag is true; unknown is not consent.", "rule G02"),
+    ("Survivorship", "Choosing the trusted value per attribute across sources: priority, then recency, then completeness.", "rule G01"),
+    ("Mix shift", "Total variation distance between the baseline and window mix of a basket or of content themes (0 = same, 1 = nothing in common).", "indicators basket_mix_shift, content_mix_shift"),
+    ("Clear favourite", "The baseline category holding at least 60% of a customer's baseline units.", "customer_purchase_monthly.favourite_category_orders"),
+    ("Signal theme", "The theme a content topic counts toward (treat_occasion, balance, wellness, restriction, values, self_care).", "content_topic_catalog"),
+    ("Profile (seed profile)", "A designed customer type (P01-P18) with a spec that generates its synthetic customers and states the expected reading.", "datagen/specs/"),
+    ("Quarantine", "Rows that fail their schema are written to _quarantine with the reason instead of the table.", "every build stage"),
+]
+
+use_cases = rd(DM / "signal_model" / "use_case_catalog.csv")
+audiences = rd(DM / "golden_model" / "audiences.csv")
+PROFILES = load_profiles()
+seeded = defaultdict(list)
+for pr in PROFILES:
+    for uc in {pr.use_case, pr.alternative_use_case} - {None, "none"}:
+        seeded[uc].append(f"{pr.profile_id} ({pr.role.replace('_', ' ')})")
+
+# built data: volumetrics and golden results per profile
+def count_rows(path):
+    if path.suffix == ".csv":
+        with path.open(encoding="utf-8-sig", newline="") as fh:
+            return sum(1 for _ in csv.DictReader(fh))
+    if path.suffix == ".ndjson":
+        return sum(1 for line in path.read_text(encoding="utf-8").splitlines() if line.strip())
+    if path.suffix == ".json":
+        d = json.loads(path.read_text(encoding="utf-8"))
+        return len(d.get("records", d) if isinstance(d, dict) else d)
+    return None
+
+
+def data_file(layer, table_):
+    base = {"Seed": ROOT / "data/seed", "Raw": ROOT / "data/sample", "Harmonized": ROOT / "data/harmonized",
+            "Curated": ROOT / "data/curated", "Golden": ROOT / "data/golden"}[layer]
+    pats = [f"{table_}_*"] if layer == "Raw" else [f"{table_}.csv"]
+    hits = [f for pat in pats for f in base.rglob(pat) if "_quarantine" not in f.parts and f.suffix in (".csv", ".json", ".ndjson")]
+    return sorted(hits)[0] if hits else None
+
+
+volumetrics = []
+for row in catalog:
+    layer_, table_, status_ = row[0], row[2], row[3]
+    f = data_file(layer_, table_) if status_ != "Parked" else None
+    volumetrics.append([layer_, table_, status_, count_rows(f) if f else None, rel(f) if f else ""])
+
+manifest = rd(ROOT / "data/seed/seed_manifest.csv") if (ROOT / "data/seed/seed_manifest.csv").exists() else []
+idmap = {(r["id_namespace"], r["id_value"]): r["customer_id"] for r in rd(ROOT / "data/curated/customer/customer_identity_map.csv")}
+c360 = {r["customer_id"]: r for r in rd(ROOT / "data/golden/customer_360.csv")}
+need = {r["customer_id"]: r for r in rd(ROOT / "data/golden/customer_need_state.csv")}
+aud_members = defaultdict(set)
+for r in rd(ROOT / "data/golden/customer_audience.csv"):
+    aud_members[r["audience_id"]].add(r["customer_id"])
+cust_of_profile = defaultdict(list)
+for r in manifest:
+    ns_ = "salesforce.contact_id" if r["source_object"] == "Contact" else "web.ga_client_id"
+    c = idmap.get((ns_, r["source_id"]))
+    if c:
+        cust_of_profile[r["profile_id"]].append(c)
+
+
+def summarise(values):
+    from collections import Counter
+    return ", ".join(f"{k} {v}" for k, v in sorted(Counter(values).items(), key=lambda kv: (-kv[1], kv[0])))
+
+
+coverage = []
+for pr in PROFILES:
+    custs = cust_of_profile.get(pr.profile_id, [])
+    uc = pr.use_case.lower() if pr.use_case not in ("none", None) else None
+    status = summarise(c360[c][f"{uc}_status"] for c in custs if c in c360) if uc and custs and f"{uc}_status" in next(iter(c360.values())) \
+        else "n/a (control: no use case)"
+    reading = summarise(f"{need[c]['primary_use_case'] or '-'} {need[c]['confidence']}" for c in custs if c in need)
+    in_aud = summarise(a for c in custs for a, m in aud_members.items() if c in m) or "none"
+    exp_g = pr.expect.golden
+    coverage.append([pr.profile_id, pr.name, pr.use_case, pr.alternative_use_case or "", pr.role.replace("_", " "), pr.users.count,
+                     ", ".join(pr.expect.must_trigger), ", ".join(pr.expect.must_not),
+                     "; ".join(f"{k} = {v}" for k, v in exp_g.items() if not str(v).startswith("!")),
+                     status, reading, in_aud])
+
+uc_rows = []
+for u in use_cases:
+    code = u["use_case"]
+    aud = [a for a in audiences if a["use_case"] == code]
+    uc_rows.append([code, u["name"], u["signal_type"], f"{u['understanding_need']} {u['understanding_need_name']}", f"{u['brand_act']} {u['brand_act_name']}",
+                    None, None, None, u.get("required_evidence", ""), ", ".join(a["audience_id"] for a in aud), "; ".join(seeded.get(code, [])),
+                    f"=COUNTIF('Golden Tables'!$A:$A,\"{code}\")" if False else None])
+
+aud_rows = [[a["audience_id"], a["audience_name"], a["use_case"], a["profile_id"], f"{a['status_column']} = {a['status_value']}",
+             "primary_use_case = use case AND confidence in (high, medium)", "known customer with a consent-gated channel", a["rule_version"],
+             len(aud_members.get(a["audience_id"], ())), a["description"]] for a in audiences]
+
+# evidence lineage: evidence -> indicator -> formula -> signal table.column -> derivation from the curated domain
+sig_fields = {(r["table"], r["column"]): r for r in rd(DM / "signal_model" / "fields.csv")}
+ind_by = {i["indicator_code"]: i for i in indicators}
+
+
+def formula_columns(formula):
+    m = re.fullmatch(r"(?:gap_return|mix_shift)\(([\w;]+), (\w+)\)", formula)
+    if m:
+        return [m.group(1).split(";")[0]] if formula.startswith("gap_return") else m.group(1).split(";") + [m.group(2)]
+    cols = []
+    for inner in re.findall(r"sum\(([^)]*)\)", formula):
+        inner = inner.split(" where ")[0]
+        cols += [x.strip() for x in inner.split("+")]
+    return list(dict.fromkeys(cols))
+
+
+lineage = []
+for e in evidence:
+    if e["evidence_source"] == "profile":
+        attr = re.search(r"profile_attribute (\w+) has", e["rule"])
+        lineage.append([e["use_case"], e["evidence_code"], e["strength"], "counter" if e["is_counter_evidence"] == "true" else "support",
+                        e["evidence_source"], "(profile attribute)", e["rule"], "curated.customer.profile_attribute", attr.group(1) if attr else "",
+                        "attribute_value with valid_from in the window", "Salesforce Contact"])
+        continue
+    if e["evidence_source"] == "market":
+        lineage.append([e["use_case"], e["evidence_code"], e["strength"], "support", "market", "(market theme)", e["rule"],
+                        "curated.intelligence.search_interest_theme_monthly", "theme_direction", "parked source", "Google Trends (parked)"])
+        continue
+    for code in [x for x in e["indicators"].split(";") if x]:
+        ind = ind_by[code]
+        for col in formula_columns(ind["formula"]):
+            f_ = sig_fields.get((ind["source_table"], col), {})
+            dom = "web analytics clickstream" if "web" in ind["source_table"] or "content" in ind["source_table"] else "Salesforce Order / OrderItem / Product2"
+            lineage.append([e["use_case"], e["evidence_code"], e["strength"], "counter" if e["is_counter_evidence"] == "true" else "support",
+                            e["evidence_source"], code, ind["formula"], f"curated.signals.{ind['source_table']}", col, f_.get("derivation", ""), dom])
+
+plaus = rd(DM / "quality" / "plausibility_rules.csv")
+realism = yaml.safe_load((ROOT / "datagen" / "realism.yaml").read_text(encoding="utf-8"))["benchmarks"]
+dq_rows = [["Gate 1", "Raw", "Contract check", "all raw extracts", "error", "Every file matches its raw contract: columns, types, picklists, patterns, keys.", "build_raw_contract.py --check; datagen/raw_check.py"],
+           ["Gate 2", "Raw", "Spec fidelity", "synthetic raw", "error", "Each generated user does what its spec says, recomputed from the raw files.", "datagen/tests/test_*_raw.py"]]
+dq_rows += [[f"Gate 3 - {b['id']}", "Raw", "Realism benchmark", b["metric"], "error (99% interval outside range)",
+             f"{b.get('why', '').rstrip('.')}. Expected {b['expect'][0]}-{b['expect'][1]}; at least {b.get('min_n', '')} observations.", "datagen/realism.yaml"] for b in realism]
+dq_rows += [[f"Gate 4 - {r['rule_id']}", r["layer"].capitalize(), "Plausibility rule", r["tables"].replace(";", ", "), r["severity"], f"{r['rule']}. {r['why']}.",
+             "data_model/quality/plausibility_rules.csv"] for r in plaus]
+dq_rows += [["Schema", "Harmonized / Curated / Golden", "Schema validation + quarantine", "every table", "error",
+             "Rows that fail type, required, enum, pattern or primary-key uniqueness go to _quarantine with the reason; the pipeline test requires zero.", "write_valid_and_quarantine (harmonize.py)"],
+            ["Mapping", "Harmonized -> Curated", "Static mapping check", "every mapping", "error", "Every mapped source column exists in the harmonized schema and every target in the curated schema.", "check_mapping.py"],
+            ["Gate 5", "All", "End-to-end expectations", "every profile user", "error", "Evidence that must / must not fire, golden status, need state and audience match each spec's expect block.", "datagen/tests/test_pipeline.py"],
+            ["Rebuild", "All", "Reproducibility", "all generated data", "error", "Two full rebuilds from the specs are byte-identical.", "final regression"]]
+
+STANDARDS = [  # area, standard, example
+    ("Naming", "Tables and columns in snake_case; harmonized keeps source meaning with snake_case names; curated names are source-agnostic business names.", "Contact.MailingPostalCode -> mailing_postal_code -> contact_point.postal_code"),
+    ("Naming", "Signal tables are customer_<subject>_<grain>; golden tables are customer_<purpose>.", "customer_purchase_monthly, customer_need_state"),
+    ("Naming", "Use-case columns are hsNN_<measure>; evidence codes are HSNN_<SOURCE>_<MEANING>; counters are HSNN_COUNTER_<MEANING>.", "hs04_status, HS04_ORD_CLAIM_SHIFT"),
+    ("Keys", "Curated entity ids are deterministic templates '<source_system>:<source_object>:<record id>[:suffix]'.", "salesforce:Contact:00380000P01U001"),
+    ("Keys", "customer_id is minted only by identity resolution; behaviour rows hold identity references, never customer_id.", "digital_session.browser_ref = 'web.ga_client_id:<id>'"),
+    ("Keys", "Every table declares a primary key; golden and signal keys include as_of_date or month.", "customer_360 (customer_id, as_of_date)"),
+    ("Time", "All timestamps are ISO 8601 UTC with Z; dates are YYYY-MM-DD; months are YYYY-MM; local time is used only by the generator.", "2026-10-14T23:05:00Z"),
+    ("Types", "Logical types: string, integer, number, boolean, date, datetime; booleans are true/false; money is a number in the order currency.", "total_amount 12.47"),
+    ("Values", "Canonical values come from value maps or catalogues; unknown source values map to 'unknown' or 'other', never silently dropped.", "web_content_topic map"),
+    ("Lineage", "Every curated domain row carries client_id, source_system, source_object, source_record_id, as_of_date.", "rule C07"),
+    ("PII", "Columns are classed direct, quasi, sensitive or none; direct identifiers sit in clearly named columns so a masked view can hide them.", "email (direct), postal_code (quasi)"),
+    ("Consent", "Absence of an opt-out is unknown, not consent; activation needs a true consent flag for the channel.", "can_email"),
+    ("Layering", "Each layer reads only the layer below it; golden reads curated only; parked sources stay frozen.", "Layers sheet"),
+    ("Change", "Model files are the source of truth; schemas, this workbook and the schema dictionary are generated, never edited by hand.", "scripts/build_*_schema.py, build_data_model_workbook.py"),
+    ("Quality", "No stage may quarantine rows in the reference build; plausibility error rules stop the pipeline; warnings are reported.", "Data Quality sheet"),
 ]
 
 # ============================================================================ workbook styling
@@ -601,10 +833,10 @@ ws = sheet("Layers", "Layers and rules", "What each layer is for, what it may an
 LAYERS = [
     ["Seed", "Generator input and ground truth for synthetic data. Not part of the pipeline.", "Stable people, products, SKUs; persona / HS role per record.",
      "Being read by harmonize, curated or golden; any HS answer in raw.", "one row per person / product / SKU / seeded record", "Seed keys (contact_id, product_key, product2_id)",
-     "data/seed/", "data_model/data_schema/seed/", "hand-maintained; seed_manifest written by the sample builders"],
+     "data/seed/", "data_model/data_schema/seed/", "catalogues hand-maintained; people and seed_manifest written by datagen"],
     ["Raw", "Each source extract exactly as delivered: the source contract.", "Source names, formats, nesting and documented defects.",
      "Renaming, fixing or enriching values.", "one row per source record per extract", "Source primary key (e.g. Id, eventId)",
-     "data/sample/<area>/<system>/<object>/", "data_model/data_schema/raw/", "build_raw_contract.py; build_sample_*.py"],
+     "data/sample/<area>/<system>/<object>/", "data_model/data_schema/raw/", "build_raw_contract.py; datagen (spec-driven generator)"],
     ["Harmonized", "One clean table per source object.", "Rename to snake_case, type casting, identifier normalization, value mapping, flattening, declarative repairs, dedup of exact duplicates, load metadata.",
      "Derived measures, joins across sources, business rules, merging people.", "one row per source record (latest extract)", "Source key renamed (e.g. contact_id) + client_id, as_of_date",
      "data/harmonized/<area>/<system>/<object>/", "data_model/data_schema/harmonized/", "harmonize.py (contract-driven engine)"],
@@ -644,7 +876,7 @@ for i in range(5, last + 1):
 catalog_last = last
 
 # ---------------------------------------------------------------- Column Dictionary
-ws = sheet("Column Dictionary", "Column dictionary", "Every column of every in-scope table, all layers. Golden columns are proposed.", "2F5597")
+ws = sheet("Column Dictionary", "Column dictionary", "Every column of every in-scope table, all layers.", "2F5597")
 cd_hdr = ["Layer", "Area / domain", "Table", "#", "Column", "Data type", "Source type", "Required", "PK", "References", "PII", "Field group",
           "Allowed values", "Pattern", "Description", "Derivation / source", "Status"]
 coldict.sort(key=lambda r: (["Seed", "Raw", "Harmonized", "Curated", "Golden"].index(r[0]), r[1], r[2], r[3]))
@@ -694,12 +926,13 @@ ws.auto_filter.ref = None
 
 # ---------------------------------------------------------------- Signal Catalog
 ws = sheet("Signal Catalog", "Signal catalog", f"Indicators (3-vs-3-month change) and Hidden Signals evidence rules. as_of_date {sig_params.get('as_of_date', '')}; window {sig_params.get('window', '')}; baseline {sig_params.get('baseline', '')}.", "548235")
-ind_rows = [["Indicator", i["indicator_code"], i["source_domain"], i["source_table"], i["value_type"], i["formula"], i["threshold"], i["description"], i["used_by"], "", ""]
-            for i in indicators]
-ev_rows = [["Evidence", e["evidence_code"], e["evidence_source"], e["evidence_level"], "counter" if e["is_counter_evidence"] == "true" else "support",
+ind_rows = [["Indicator", i["indicator_code"], i["source_domain"], i["source_table"], i["value_type"], i["formula"], i["threshold"], i["description"], i["used_by"], "",
+             "seasonally adjusted" if i.get("seasonal_adjust") == "true" else ""] for i in indicators]
+ev_rows = [["Evidence", e["evidence_code"], e["evidence_source"], e["evidence_level"],
+            ("counter" if e["is_counter_evidence"] == "true" else "support") + f" / {e.get('strength', '')}",
             e["rule"], "", e["brief_requirement"], e["use_case"], e["indicators"],
             "Parked source (Google Trends)" if e["evidence_source"] == "market" else ""] for e in evidence]
-table(ws, ["Kind", "Code", "Source domain", "Source table / level", "Value type / role", "Formula / rule", "Threshold", "Description", "Used by",
+table(ws, ["Kind", "Code", "Source domain", "Source table / level", "Value type / role / strength", "Formula / rule", "Threshold", "Description", "Used by",
            "Indicators", "Note"], ind_rows + ev_rows, [11, 32, 13, 30, 14, 70, 10, 50, 14, 34, 26], wrap={5, 7, 9}, freeze_cols=2)
 
 # ---------------------------------------------------------------- Transformation Rules
@@ -745,10 +978,58 @@ ws.conditional_formatting.add(f"D{r0 + 1}:D{r0 + len(OPEN_DECISIONS)}",
                               FormulaRule(formula=[f'D{r0 + 1}="Open"'], fill=fill("FFEB9C"), font=Font(name=F, bold=True, color="9C5700")))
 ws.auto_filter.ref = None
 
+# ---------------------------------------------------------------- v2 sheets
+ws = sheet("Subject Areas", "Subject areas (conceptual model)", "Business subject areas, what each covers, its entities and sources, and the question it answers.", "1F3864")
+table(ws, ["Subject area", "Definition", "Entities", "Main sources", "Business question"], [list(r) for r in SUBJECT_AREAS],
+      [28, 60, 70, 40, 50], wrap={1, 2, 3, 4})
+
+ws = sheet("Use Cases", "Use case catalog", "Hidden Signals HS01-HS10 from the CPG Golden Signal Brief: need, brand act, evidence (counts are formulas over Signal Catalog), audience and seeded profiles.", "7030A0")
+last = table(ws, ["Use case", "Name", "Signal type", "Understanding Need", "Brand Act", "Core evidence", "Supporting evidence", "Counter evidence",
+                  "Required evidence", "Audience", "Seeded profiles"], [r[:11] for r in uc_rows], [10, 40, 28, 30, 30, 11, 12, 11, 30, 26, 44],
+             wrap={1, 3, 4, 10}, freeze_cols=2,
+             notes={"Core evidence": "COUNTIFS over Signal Catalog: Kind = Evidence, Used by = use case, role 'support / core'."})
+for i in range(5, last + 1):
+    for j, crit in ((6, "support / core"), (7, "support / supporting"), (8, "counter*")):
+        ws.cell(row=i, column=j, value=f"=COUNTIFS('Signal Catalog'!$A:$A,\"Evidence\",'Signal Catalog'!$I:$I,$A{i},'Signal Catalog'!$E:$E,\"{crit}\")")
+        ws.cell(row=i, column=j).font, ws.cell(row=i, column=j).border = Font(name=F, size=10), BORDER
+
+ws = sheet("Audiences", "Audiences", "Activation audiences in golden: membership rule, gates and current members (counted from data/golden/customer_audience.csv).", "7030A0")
+table(ws, ["Audience", "Name", "Use case", "Positive profile", "Status rule", "Need-state gate", "Activation gate", "Rule version", "Members", "Description"],
+      aud_rows, [26, 26, 10, 12, 26, 34, 30, 10, 10, 70], wrap={5, 6, 9}, freeze_cols=1)
+
+ws = sheet("Evidence Lineage", "Evidence lineage", "End to end: Hidden Signal evidence -> indicator -> signal table column -> how that column is derived from the curated domain -> original source.", "548235")
+table(ws, ["Use case", "Evidence", "Strength", "Role", "Evidence source", "Indicator", "Formula / rule", "Signal table", "Signal column", "Column derivation",
+           "Original source"], lineage, [10, 32, 11, 9, 12, 28, 46, 38, 30, 60, 30], wrap={6, 9}, freeze_cols=2)
+
+ws = sheet("Data Quality", "Data quality", "Every quality control in the pipeline: contract, spec, realism, plausibility, schema, mapping, end-to-end and reproducibility checks.", "C00000")
+table(ws, ["Control", "Layer", "Kind", "Applies to", "Severity", "Rule", "Defined in"], dq_rows, [16, 18, 26, 40, 22, 80, 40], wrap={3, 5}, freeze_cols=1)
+
+ws = sheet("Volumetrics", "Volumetrics", "Rows in the reference build (counted from data/) and columns and PII columns (formulas over the Column Dictionary).", "2F5597")
+last = table(ws, ["Layer", "Table", "Status", "Rows", "Columns", "Direct / sensitive PII columns", "Data file"],
+             [[r[0], r[1], r[2], r[3], None, None, r[4]] for r in volumetrics], [12, 32, 11, 10, 10, 14, 80], layer_col=0, status_col=2, freeze_cols=2)
+for i in range(5, last + 1):
+    ws.cell(row=i, column=5, value=f"=COUNTIFS('Column Dictionary'!$A:$A,$A{i},'Column Dictionary'!$C:$C,$B{i})")
+    ws.cell(row=i, column=6, value=f"=COUNTIFS('Column Dictionary'!$A:$A,$A{i},'Column Dictionary'!$C:$C,$B{i},'Column Dictionary'!$K:$K,\"direct\")"
+                                    f"+COUNTIFS('Column Dictionary'!$A:$A,$A{i},'Column Dictionary'!$C:$C,$B{i},'Column Dictionary'!$K:$K,\"sensitive\")")
+    ws.cell(row=i, column=4).number_format = "#,##0"
+    for j in (5, 6):
+        ws.cell(row=i, column=j).font, ws.cell(row=i, column=j).border = Font(name=F, size=10), BORDER
+
+ws = sheet("Test Coverage", "Test coverage", "Each seed profile: what it must show and what the reference build produced (status, need state and audience, counted per customer).", "548235")
+table(ws, ["Profile", "Name", "Use case", "Alternative", "Role", "Users", "Must trigger", "Must not trigger", "Expected golden", "Status in build",
+           "Need state in build", "Audience in build"], coverage, [8, 26, 9, 11, 16, 7, 46, 46, 56, 24, 30, 30], wrap={6, 7, 8, 9, 10, 11}, freeze_cols=2)
+
+ws = sheet("Standards", "Modelling standards", "Conventions every table, column and rule in the model follows.", "7F7F7F")
+table(ws, ["Area", "Standard", "Example"], [list(r) for r in STANDARDS], [14, 100, 60], wrap={1, 2})
+
+ws = sheet("Glossary", "Business glossary", "Terms used across the model and the brief, with where each lives in the data.", "7F7F7F")
+table(ws, ["Term", "Definition", "Where in the model"], [list(r) for r in GLOSSARY], [28, 100, 46], wrap={1, 2})
+
 # ---------------------------------------------------------------- Change Log
 ws = sheet("Change Log", "Change log", "Versions of this workbook.", "7F7F7F")
 table(ws, ["Version", "Date", "Change", "Repo commit"],
-      [[VERSION, AS_OF, "First detailed data model: seed, raw, harmonized, curated (domain + signals), golden (proposed); column dictionary, three mapping sheets, relationships, identity, signals, rules, value maps, decisions. Generated by scripts/build_data_model_workbook.py.", f"{BRANCH} @ {COMMIT}"]],
+      [["1.0", "2026-11-24", "First detailed data model: seed, raw, harmonized, curated (domain + signals), golden (proposed); column dictionary, three mapping sheets, relationships, identity, signals, rules, value maps, decisions.", "schema/customer-model @ 119469d"],
+       [VERSION, AS_OF, "Golden built (customer_360, customer_need_state, customer_audience, customer_features) for HS01-HS05 and HS08-HS10. New sheets: Subject Areas, Use Cases, Audiences, Evidence Lineage, Data Quality, Volumetrics, Test Coverage, Standards, Glossary. Signal Catalog shows evidence strength and seasonal adjustment; decisions and relationships brought up to date.", f"{BRANCH} @ {COMMIT}"]],
       [10, 12, 110, 30], wrap={2})
 
 # ---------------------------------------------------------------- README content
@@ -797,17 +1078,26 @@ for j in range(1, 6):
 r += 2
 ws.cell(row=r, column=1, value="Sheets").font = Font(name=F, size=12, bold=True, color=NAVY)
 r += 1
-GUIDE = [("Layers", "Purpose, allowed and not-allowed work, grain, keys and paths for each layer."),
+GUIDE = [("Subject Areas", "Conceptual model: business subject areas, their entities, sources and the question each answers."),
+         ("Layers", "Purpose, allowed and not-allowed work, grain, keys and paths for each layer."),
          ("Table Catalog", "Every table: layer, status, description, grain, key, upstream and downstream, schema file."),
          ("Column Dictionary", "Every column of every in-scope table: type, required, key, references, PII, allowed values, derivation."),
          ("Raw to Harmonized", "Column-level lineage raw -> harmonized, including raw fields that are not carried."),
          ("Harmonized to Curated", "Column-level lineage harmonized -> curated domain tables, with row conditions."),
-         ("Curated to Golden", "Proposed golden columns and the curated source and rule for each."),
+         ("Curated to Golden", "Golden columns and the curated source and rule for each."),
          ("Relationships", "Keys and joins within each layer."),
          ("Identity Model", "Identifier namespaces and the resolution steps to customer_id."),
          ("Signal Catalog", "Indicators and Hidden Signals evidence rules."),
          ("Transformation Rules", "Rule catalogue (T = field, D = dataset, C = curated, G = golden) with usage counts."),
          ("Value Maps", "Source value -> canonical value for every client value map."),
+         ("Use Cases", "Hidden Signals HS01-HS10: need, brand act, evidence counts, required evidence, audience, seeded profiles."),
+         ("Audiences", "Activation audiences: membership rule, gates and current members."),
+         ("Evidence Lineage", "Evidence -> indicator -> signal column -> curated derivation -> original source."),
+         ("Data Quality", "Every quality control: contract, spec, realism, plausibility, schema, mapping, end-to-end, reproducibility."),
+         ("Volumetrics", "Rows, columns and PII columns per table in the reference build."),
+         ("Test Coverage", "Each seed profile's expectations and what the reference build produced."),
+         ("Standards", "Naming, key, time, type, value, lineage, PII, consent, layering and change conventions."),
+         ("Glossary", "Business terms and where they live in the model."),
          ("Decisions", "Decision log and open decisions."),
          ("Change Log", "Workbook versions.")]
 for j, h in enumerate(["Sheet", "What it holds"], 1):
@@ -840,6 +1130,11 @@ r += 1
 ws.cell(row=r, column=1, value="PII in red").font = Font(name=F, size=10, bold=True, color="C00000")
 ws.cell(row=r, column=2, value="direct identifiers and sensitive attributes (Column Dictionary)").font = Font(name=F, size=10)
 
+ORDER = ["README", "Subject Areas", "Layers", "Table Catalog", "Column Dictionary", "Raw to Harmonized", "Harmonized to Curated", "Curated to Golden",
+         "Relationships", "Identity Model", "Use Cases", "Signal Catalog", "Evidence Lineage", "Audiences", "Data Quality", "Volumetrics", "Test Coverage",
+         "Transformation Rules", "Value Maps", "Standards", "Glossary", "Decisions", "Change Log"]
+assert sorted(ORDER) == sorted(wb.sheetnames), set(ORDER) ^ set(wb.sheetnames)
+wb._sheets = [wb[n] for n in ORDER]
 wb.calculation.fullCalcOnLoad = True
 wb.properties.title = "CDF Data Model"
 wb.properties.creator = "CDF data model generator"
@@ -855,14 +1150,21 @@ def col_values(sheet_name, col):
 
 
 def crit_match(val, crit):
-    v = "" if val is None else str(val)
-    if crit.startswith("*") and crit.endswith("*"):
-        return crit[1:-1].lower() in v.lower()
-    return v.lower() == crit.lower()
+    v, c = ("" if val is None else str(val)).lower(), crit.lower()
+    if c.startswith("*") and c.endswith("*") and len(c) > 1:
+        return c[1:-1] in v
+    if c.endswith("*"):
+        return v.startswith(c[:-1])
+    if c.startswith("*"):
+        return v.endswith(c[1:])
+    return v == c
 
 
 def evaluate(ws_, formula, cache):
     f = formula.lstrip("=")
+    terms = re.split(r"\)\+(?=COUNTIFS?\()", f)               # COUNTIFS(...)+COUNTIFS(...): evaluate each term and add
+    if len(terms) > 1:
+        return sum(evaluate(ws_, "=" + x + ("" if i == len(terms) - 1 else ")"), cache) for i, x in enumerate(terms))
     cell = lambda ref: cache.get(ref.replace("$", ""), ws_[ref.replace("$", "")].value)
     m = re.fullmatch(r"COUNTIFS?\((.*)\)", f)
     if m:
@@ -937,6 +1239,20 @@ CSVS = {
     "12_value_maps.csv": (["Map", "Source value", "Canonical value", "Used by"], value_rows),
     "13_decision_log.csv": (["Topic", "Decision"], DECISION_LOG),
     "14_open_decisions.csv": (["Id", "Topic", "Question", "Status"], OPEN_DECISIONS),
+    "15_subject_areas.csv": (["Subject area", "Definition", "Entities", "Main sources", "Business question"], SUBJECT_AREAS),
+    "16_use_cases.csv": (["Use case", "Name", "Signal type", "Understanding Need", "Brand Act", "Core evidence", "Supporting evidence", "Counter evidence",
+                          "Required evidence", "Audience", "Seeded profiles"],
+                         [r[:5] + [sum(e["use_case"] == r[0] and e["is_counter_evidence"] == "false" and e["strength"] == s for e in evidence) for s in ("core", "supporting")]
+                          + [sum(e["use_case"] == r[0] and e["is_counter_evidence"] == "true" for e in evidence)] + r[8:11] for r in uc_rows]),
+    "17_audiences.csv": (["Audience", "Name", "Use case", "Positive profile", "Status rule", "Need-state gate", "Activation gate", "Rule version", "Members", "Description"], aud_rows),
+    "18_evidence_lineage.csv": (["Use case", "Evidence", "Strength", "Role", "Evidence source", "Indicator", "Formula / rule", "Signal table", "Signal column",
+                                 "Column derivation", "Original source"], lineage),
+    "19_data_quality.csv": (["Control", "Layer", "Kind", "Applies to", "Severity", "Rule", "Defined in"], dq_rows),
+    "20_volumetrics.csv": (["Layer", "Table", "Status", "Rows", "Data file"], volumetrics),
+    "21_test_coverage.csv": (["Profile", "Name", "Use case", "Alternative", "Role", "Users", "Must trigger", "Must not trigger", "Expected golden",
+                              "Status in build", "Need state in build", "Audience in build"], coverage),
+    "22_standards.csv": (["Area", "Standard", "Example"], STANDARDS),
+    "23_glossary.csv": (["Term", "Definition", "Where in the model"], GLOSSARY),
 }
 for name, (h, rows_) in CSVS.items():
     with (CSV_DIR / name).open("w", encoding="utf-8", newline="") as fh:

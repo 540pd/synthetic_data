@@ -1,0 +1,32 @@
+Term,Definition,Where in the model
+Customer,"A person (known) or a browser not yet linked to a person (anonymous), identified by customer_id.",curated.customer_registry
+Known customer,A customer anchored on a Salesforce Contact.,customer_registry.customer_type = known
+Anonymous customer,A customer anchored on a GA client id that no Contact is linked to. Behaviour attaches to the person once the browser logs in.,customer_registry.customer_type = anonymous
+Anchor,"The identifier a customer_id is minted from: Contact.Id for known customers, GA client id for anonymous ones.",customer_identity_map
+Identity link,"One observation of an identifier (email, phone, login, browser, transaction) on one source record.",curated.identity_link
+customer_id,"'cus_' + UUIDv5(client_id | anchor namespace | anchor value); stable across runs, never reused.",all customer-level tables
+as_of_date,The extract date a row describes; every curated and golden row carries it.,lineage column
+Lineage columns,"client_id, source_system, source_object, source_record_id, as_of_date on every curated domain row.",curated domain
+Baseline / window / current,"Months M-6..M-4, M-3..M-1 and M0 relative to as_of_date; indicators compare window with baseline.",signal_model/tables.json
+Indicator,"A measure computed for baseline and window with a direction: new, rising, stable, declining, stopped, no_activity, insufficient_data.","indicator_catalog, customer_signal_change"
+Seasonal baseline,The median change of comparable customers over the same months; seasonally adjusted indicators are judged on the excess change.,customer_signal_change.expected_change / excess_change
+Hidden Signal (use case),"A need-state change from the CPG Golden Signal Brief (HS01-HS10), read from converging evidence.",use_case_catalog
+Evidence,"A rule over indicators or profile attributes that supports a Hidden Signal, or argues against it (counter evidence).","hs_evidence_catalog, hs_customer_evidence"
+Core / supporting evidence,Core evidence is specific to the need; supporting evidence is common behaviour that adds confidence but never qualifies alone.,hs_evidence_catalog.strength
+Counter evidence,"Evidence that the behaviour has another explanation (category exit, promotion, restriction); it makes the status 'counter'.",hs_evidence_catalog.is_counter_evidence
+Status,"supported (core web + core orders, no counter), partial (some core), counter, none - per customer per use case.",customer_360.hsNN_status
+Required evidence,A brief guardrail: without it the use case reads none (HS10 requires a recorded life-stage change).,use_case_catalog.required_evidence
+Need state,"The customer's primary Hidden Signal with its Understanding Need and Brand Act, confidence and credible alternative.",golden.customer_need_state
+Confidence,"high (supported, no credible alternative), medium (alternative partial), low (two supported readings, or primary only partial), none.",customer_need_state.confidence
+Credible alternative,The next candidate reading that has core web evidence of its own.,customer_need_state.alternative_use_case
+Understanding Need (UN),The consumer need behind a Hidden Signal in the brief (e.g. UN06 Values Alignment).,use_case_catalog
+Brand Act (AU),How the brand should respond to the need (e.g. AU02 Permission Granting).,use_case_catalog
+Audience,An activation list for one use case; members pass the status and need-state gate.,"golden.customer_audience, audiences.csv"
+Activatable,A known customer with at least one usable channel (consent-gated).,customer_audience.is_activatable
+Consent gate,Reachability is usable only when the matching consent flag is true; unknown is not consent.,rule G02
+Survivorship,"Choosing the trusted value per attribute across sources: priority, then recency, then completeness.",rule G01
+Mix shift,"Total variation distance between the baseline and window mix of a basket or of content themes (0 = same, 1 = nothing in common).","indicators basket_mix_shift, content_mix_shift"
+Clear favourite,The baseline category holding at least 60% of a customer's baseline units.,customer_purchase_monthly.favourite_category_orders
+Signal theme,"The theme a content topic counts toward (treat_occasion, balance, wellness, restriction, values, self_care).",content_topic_catalog
+Profile (seed profile),A designed customer type (P01-P18) with a spec that generates its synthetic customers and states the expected reading.,datagen/specs/
+Quarantine,Rows that fail their schema are written to _quarantine with the reason instead of the table.,every build stage
