@@ -1,0 +1,50 @@
+# P18 Anonymous Explorer - identity control (Segments & profiles tab of the status doc)
+# Browsers that read HS01-like content mixes (indulgence, balance, portions) and never log in. They resolve to anonymous
+# customers anchored on their GA client id: web evidence can accumulate, but with no orders they never reach
+# "supported", and as anonymous customers they are never activatable. (Browsers that later log in are P11.)
+profile_id: P18
+name: Anonymous Explorer
+use_case: none
+role: control
+
+users:
+  count: 10
+  personas: [unknown_or_anonymous_visitor, unknown_or_anonymous_visitor, unknown_or_anonymous_visitor,
+             unknown_or_anonymous_visitor, unknown_or_anonymous_visitor, unknown_or_anonymous_visitor,
+             unknown_or_anonymous_visitor, unknown_or_anonymous_visitor, unknown_or_anonymous_visitor,
+             unknown_or_anonymous_visitor]
+
+identity:
+  known: false
+  market: US
+  web_login: false
+  created_between: [2026-05-01, 2026-05-31]  # first visit
+  marketing_opt_in: false
+  web_advertising_consent: 0.5
+  preferred_channel: none
+  devices: [mobile]
+
+profile_attributes:
+  household:                             # not observed (no profile); needed only to seed the browser's location
+    - [single, 1, young_professional]
+
+phases:
+  baseline: &reading
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {indulgence_treats: 0.4, mindful_balance: 0.35, portion_guidance: 0.25}
+    pages_per_explore: [2, 3]
+    browse_sessions_per_month: [0, 1]
+    traffic: {organic: 0.5, social: 0.3, none: 0.2}
+  window: *reading
+  current: *reading
+
+constraints:
+  window.sessions: ">= 3"
+  window.multi_theme_sessions: ">= 1"
+
+expect:
+  must_not: [HS01_ORD_PACK_MIX, HS01_ORD_CO_PURCHASE, HS01_PROFILE_DECLARED_BALANCE]
+  golden: {customer_type: anonymous, hs01_status: "!supported", hs02_status: "!supported", hs03_status: "!supported",
+           hs04_status: "!supported", hs05_status: "!supported", hs08_status: "!supported", hs09_status: "!supported",
+           hs10_status: "!supported", need_state.confidence: "none|low",
+           audience: "!hs01_balance_treaters, !hs03_routine_builders, !hs04_values_led"}

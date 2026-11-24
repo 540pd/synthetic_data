@@ -68,7 +68,7 @@ def finalize_orders(cfg: Config, users: list[User]):
 # ---------------------------------------------------------------- Salesforce Contact
 def contacts(cfg: Config, users: list[User]) -> list[dict]:
     rows = []
-    for u in users:
+    for u in (u for u in users if u.profile.identity.known):
         p, prof = u.person, u.profile
         rng = np.random.default_rng([prof.number, u.no, 7])
         dp = prof.profile_attributes.declared_preferences
@@ -338,7 +338,7 @@ def seed_people(users: list[User]) -> list[dict]:
              "mobile_phone": u.person["mobile_phone"], "mailing_street": u.person["street"], "mailing_city": u.person["city"],
              "mailing_state": u.person["state"], "mailing_postal_code": u.person["postal_code"], "mailing_country": u.person["country"],
              "mailing_latitude": u.person["latitude"], "mailing_longitude": u.person["longitude"],
-             "web_user_id": u.person["web_user_id"] if u.profile.identity.web_login else ""} for u in users]
+             "web_user_id": u.person["web_user_id"] if u.profile.identity.web_login else ""} for u in users if u.profile.identity.known]
 
 
 def seed_manifest(cfg: Config, users: list[User]) -> list[dict]:
@@ -346,7 +346,9 @@ def seed_manifest(cfg: Config, users: list[User]) -> list[dict]:
     rows = []
     for u in users:
         prof = u.profile
-        rows.append({"client_id": cfg.client_id, "source_system": "salesforce", "source_object": "Contact", "source_id": u.person["contact_id"],
+        src = ("salesforce", "Contact", u.person["contact_id"]) if prof.identity.known else \
+              ("web_analytics", "Browser", u.devices[0].ga_client_id)      # an anonymous browser is seeded by its GA client id
+        rows.append({"client_id": cfg.client_id, "source_system": src[0], "source_object": src[1], "source_id": src[2],
                      "use_case": prof.use_case if prof.role != "control" else "none", "seed_role": role.get(prof.role, prof.role),
                      "alternative_use_case": prof.alternative_use_case or "", "seed_persona": u.persona,
                      "expected_understanding_need": prof.understanding_need or "", "expected_brand_act": prof.brand_act or "",

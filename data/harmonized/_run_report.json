@@ -3,11 +3,11 @@
   "stage": "harmonized",
   "tables": {
     "clickstream_events": {
-      "rows": 7345,
+      "rows": 7979,
       "quarantined": 0,
       "file": "data/harmonized/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.csv",
       "by_source": {
-        "web_analytics:event": 7345
+        "web_analytics:event": 7979
       }
     },
     "contact": {

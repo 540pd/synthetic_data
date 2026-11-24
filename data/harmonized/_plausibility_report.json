@@ -8,7 +8,7 @@
       "severity": "error",
       "rule": "No timestamp after the extract date (contact created_date, order ordered_date, event_ts, session_start_time <= as_of_date)",
       "why": "A record from the future means a clock or extract fault",
-      "checked": 16403,
+      "checked": 17671,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -56,7 +56,7 @@
       "severity": "warning",
       "rule": "A visit has between 1 and 30 events",
       "why": "Very long visits usually mean a stitching or bot problem",
-      "checked": 1897,
+      "checked": 2043,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -68,7 +68,7 @@
       "severity": "warning",
       "rule": "No event in a visit is earlier than the visit's start time",
       "why": "Events out of order point to a timestamp fault",
-      "checked": 7345,
+      "checked": 7979,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -80,7 +80,7 @@
       "severity": "warning",
       "rule": "Engagement time per event is at most 30 minutes",
       "why": "Longer dwell is an idle tab",
-      "checked": 7345,
+      "checked": 7979,
       "violations": 0,
       "status": "pass",
       "examples": []

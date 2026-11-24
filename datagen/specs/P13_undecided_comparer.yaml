@@ -67,5 +67,5 @@ expect:
   must_trigger: [HS09_WEB_CART_NO_BUY, HS09_WEB_ALTERNATING_VIEWS, HS09_WEB_QUESTIONS, HS09_ORD_HESITATION]
   must_not: [HS09_COUNTER_TREATS_CONTINUE, HS01_ORD_CONTINUED_TREATS]
   golden: {hs09_status: supported, audience: hs09_undecided_comparers, need_state.primary_use_case: HS09,
-           need_state.confidence: "high|medium", hs01_status: "!supported", hs02_status: "!supported",
+           need_state.confidence: high, hs01_status: "!supported", hs02_status: "!supported",
            hs03_status: "!supported", hs04_status: "!supported", hs08_status: "!supported", hs05_status: "!supported", hs10_status: "!supported"}

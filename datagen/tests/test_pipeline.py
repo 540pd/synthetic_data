@@ -1,7 +1,7 @@
 """End-to-end acceptance: raw -> harmonized -> curated -> signals -> golden, judged against each spec's `expect` block.
 
 Builds the raw sample from all specs, runs the real pipeline scripts, then checks per profile and user:
-  harmonized / curated: nothing quarantined; every seeded Contact resolves to one known customer
+  harmonized / curated: nothing quarantined; every seeded Contact resolves to one known customer, every seeded browser to an anonymous one
   signals:  every must_trigger evidence code supports; no must_not code supports
   golden:   customer_360 columns equal expect.golden (except `audience`); membership of expect.golden.audience
 New profiles are covered by adding a spec; no new test code.
@@ -33,8 +33,9 @@ def pipeline():
     imap = {(r["id_namespace"], r["id_value"]): r["customer_id"] for r in rd("data/curated/customer/customer_identity_map.csv")}
     customers = {}
     for r in rd("data/seed/seed_manifest.csv"):
-        if r["source_object"] == "Contact":
-            customers[(r["profile_id"], int(r["profile_user"]))] = imap.get(("salesforce.contact_id", r["source_id"]))
+        ns = {"Contact": "salesforce.contact_id", "Browser": "web.ga_client_id"}.get(r["source_object"])
+        if ns:
+            customers[(r["profile_id"], int(r["profile_user"]))] = imap.get((ns, r["source_id"]))
     evidence = {}
     for e in rd("data/curated/signals/hs_customer_evidence.csv"):
         evidence[(e["customer_id"], e["evidence_code"])] = e["supports"] == "true"
@@ -55,10 +56,11 @@ def users(prof):
 
 
 @pytest.mark.parametrize("prof,no", [p for prof in PROFILES for p in users(prof)])
-def test_user_resolves_to_one_known_customer(pipeline, prof, no):
+def test_user_resolves_to_one_customer_of_the_right_type(pipeline, prof, no):
     cust = pipeline["customers"].get((prof.profile_id, no))
-    assert cust, "seeded Contact did not resolve to a customer"
-    assert pipeline["c360"][cust]["customer_type"] == "known"
+    assert cust, "seeded Contact (or anonymous browser) did not resolve to a customer"
+    want = "known" if prof.identity.known else "anonymous"
+    assert pipeline["c360"][cust]["customer_type"] == want
 
 
 @pytest.mark.parametrize("prof,no", [p for prof in PROFILES for p in users(prof)])

@@ -210,7 +210,7 @@ customer_need_state,primary_need,string,N,none,need_state,use_case_catalog.under
 customer_need_state,primary_brand_act,string,N,none,need_state,use_case_catalog.brand_act,Brand Act of the primary use case.,Built
 customer_need_state,primary_score,integer,N,none,need_state,hs_customer_evidence,2 x core + supporting evidence of the primary use case.,Built
 customer_need_state,confidence,string,N,none,need_state,derived,"high = primary supported, no credible alternative; medium = alternative partial; low = two supported readings or primary partial; none = no candidate.",Built
-customer_need_state,alternative_use_case,string,N,none,need_state,customer_360 hsNN_status; hs_customer_evidence,Next candidate with at least one core evidence item.,Built
+customer_need_state,alternative_use_case,string,N,none,need_state,customer_360 hsNN_status; hs_customer_evidence,Next candidate with at least one core web evidence item of its own.,Built
 customer_need_state,alternative_status,string,N,none,need_state,customer_360 hsNN_status,Status of the alternative.,Built
 customer_need_state,alternative_score,integer,N,none,need_state,hs_customer_evidence,2 x core + supporting evidence of the alternative.,Built
 customer_need_state,is_ambiguous,boolean,N,none,need_state,derived,True when the alternative is also supported.,Built

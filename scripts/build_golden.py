@@ -194,6 +194,7 @@ for cust, reg in sorted(registry.items()):
         row[f"{uc}_counter_evidence"] = status == "counter"
         row[f"_{uc}_codes"] = "; ".join(sorted(e["evidence_code"] for e in sup))
         row[f"_{uc}_core"] = sum(e["evidence_strength"] == "core" for e in sup)
+        row[f"_{uc}_core_web"] = sum(e["evidence_strength"] == "core" and e["evidence_source"] == "web" for e in sup)
         row[f"_{uc}_score"] = 2 * row[f"_{uc}_core"] + sum(e["evidence_strength"] == "supporting" for e in sup)
     c360.append(row)
 
@@ -205,7 +206,9 @@ for r in c360:
                     if r[f"{uc}_status"] in ("supported", "partial")),
                    key=lambda c: (c[1] != "supported", -c[2], -c[3], c[0]))
     prim = cands[0] if cands else None
-    alt = next((c for c in cands[1:] if c[3] >= 1), None)
+    # a credible alternative has core web evidence of its own: order changes are often shared between readings,
+    # what the customer reads is what tells them apart
+    alt = next((c for c in cands[1:] if r[f"_{c[0]}_core_web"] >= 1), None)
     if not prim:
         conf = "none"
     elif prim[1] == "supported" and alt and alt[1] == "supported":

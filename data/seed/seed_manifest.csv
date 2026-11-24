@@ -1,4 +1,124 @@
 client_id,source_system,source_object,source_id,use_case,seed_role,alternative_use_case,seed_persona,expected_understanding_need,expected_brand_act,profile_id,profile_user,notes
+cpg_demo,salesforce,Contact,00380000P01U001,HS01,positive,,health_and_wellness_seeker,UN06,AU02,P01,1,Mindful Treater
+cpg_demo,salesforce,Contact,00380000P01U002,HS01,positive,,health_and_wellness_seeker,UN06,AU02,P01,2,Mindful Treater
+cpg_demo,salesforce,Contact,00380000P01U003,HS01,positive,,health_and_wellness_seeker,UN06,AU02,P01,3,Mindful Treater
+cpg_demo,salesforce,Contact,00380000P01U004,HS01,positive,,indulgence_seeker,UN06,AU02,P01,4,Mindful Treater
+cpg_demo,salesforce,Contact,00380000P01U005,HS01,positive,,indulgence_seeker,UN06,AU02,P01,5,Mindful Treater
+cpg_demo,salesforce,Contact,00380000P01U006,HS01,positive,,indulgence_seeker,UN06,AU02,P01,6,Mindful Treater
+cpg_demo,salesforce,Contact,00380000P01U007,HS01,positive,,loyal_premium_buyer,UN06,AU02,P01,7,Mindful Treater
+cpg_demo,salesforce,Contact,00380000P01U008,HS01,positive,,loyal_premium_buyer,UN06,AU02,P01,8,Mindful Treater
+cpg_demo,salesforce,Contact,00380000P01U009,HS01,positive,,brand_advocate,UN06,AU02,P01,9,Mindful Treater
+cpg_demo,salesforce,Contact,00380000P01U010,HS01,positive,,digital_first_new_customer,UN06,AU02,P01,10,Mindful Treater (boundary user)
+cpg_demo,salesforce,Contact,00380000P02U001,HS01,negative_control,,health_and_wellness_seeker,,,P02,1,Cutting Back
+cpg_demo,salesforce,Contact,00380000P02U002,HS01,negative_control,,health_and_wellness_seeker,,,P02,2,Cutting Back
+cpg_demo,salesforce,Contact,00380000P02U003,HS01,negative_control,,health_and_wellness_seeker,,,P02,3,Cutting Back
+cpg_demo,salesforce,Contact,00380000P02U004,HS01,negative_control,,health_and_wellness_seeker,,,P02,4,Cutting Back
+cpg_demo,salesforce,Contact,00380000P02U005,HS01,negative_control,,indulgence_seeker,,,P02,5,Cutting Back
+cpg_demo,salesforce,Contact,00380000P02U006,HS01,negative_control,,indulgence_seeker,,,P02,6,Cutting Back
+cpg_demo,salesforce,Contact,00380000P02U007,HS01,negative_control,,indulgence_seeker,,,P02,7,Cutting Back
+cpg_demo,salesforce,Contact,00380000P02U008,HS01,negative_control,,promotion_driven_family_shopper,,,P02,8,Cutting Back
+cpg_demo,salesforce,Contact,00380000P02U009,HS01,negative_control,,promotion_driven_family_shopper,,,P02,9,Cutting Back
+cpg_demo,salesforce,Contact,00380000P02U010,HS01,negative_control,,at_risk_customer,,,P02,10,Cutting Back (boundary user)
+cpg_demo,salesforce,Contact,00380000P03U001,HS01,ambiguous,HS04,loyal_premium_buyer,UN06,AU02,P03,1,Treat & Values Juggler
+cpg_demo,salesforce,Contact,00380000P03U002,HS01,ambiguous,HS04,loyal_premium_buyer,UN06,AU02,P03,2,Treat & Values Juggler
+cpg_demo,salesforce,Contact,00380000P03U003,HS01,ambiguous,HS04,loyal_premium_buyer,UN06,AU02,P03,3,Treat & Values Juggler
+cpg_demo,salesforce,Contact,00380000P03U004,HS01,ambiguous,HS04,loyal_premium_buyer,UN06,AU02,P03,4,Treat & Values Juggler
+cpg_demo,salesforce,Contact,00380000P03U005,HS01,ambiguous,HS04,loyal_premium_buyer,UN06,AU02,P03,5,Treat & Values Juggler
+cpg_demo,salesforce,Contact,00380000P03U006,HS01,ambiguous,HS04,brand_advocate,UN06,AU02,P03,6,Treat & Values Juggler
+cpg_demo,salesforce,Contact,00380000P03U007,HS01,ambiguous,HS04,brand_advocate,UN06,AU02,P03,7,Treat & Values Juggler
+cpg_demo,salesforce,Contact,00380000P03U008,HS01,ambiguous,HS04,brand_advocate,UN06,AU02,P03,8,Treat & Values Juggler
+cpg_demo,salesforce,Contact,00380000P03U009,HS01,ambiguous,HS04,brand_advocate,UN06,AU02,P03,9,Treat & Values Juggler
+cpg_demo,salesforce,Contact,00380000P03U010,HS01,ambiguous,HS04,brand_advocate,UN06,AU02,P03,10,Treat & Values Juggler
+cpg_demo,salesforce,Contact,00380000P04U001,HS04,positive,,brand_advocate,UN06,AU07,P04,1,Values-Led Switcher
+cpg_demo,salesforce,Contact,00380000P04U002,HS04,positive,,brand_advocate,UN06,AU07,P04,2,Values-Led Switcher
+cpg_demo,salesforce,Contact,00380000P04U003,HS04,positive,,brand_advocate,UN06,AU07,P04,3,Values-Led Switcher
+cpg_demo,salesforce,Contact,00380000P04U004,HS04,positive,,loyal_premium_buyer,UN06,AU07,P04,4,Values-Led Switcher
+cpg_demo,salesforce,Contact,00380000P04U005,HS04,positive,,loyal_premium_buyer,UN06,AU07,P04,5,Values-Led Switcher
+cpg_demo,salesforce,Contact,00380000P04U006,HS04,positive,,loyal_premium_buyer,UN06,AU07,P04,6,Values-Led Switcher
+cpg_demo,salesforce,Contact,00380000P04U007,HS04,positive,,health_and_wellness_seeker,UN06,AU07,P04,7,Values-Led Switcher
+cpg_demo,salesforce,Contact,00380000P04U008,HS04,positive,,health_and_wellness_seeker,UN06,AU07,P04,8,Values-Led Switcher
+cpg_demo,salesforce,Contact,00380000P04U009,HS04,positive,,digital_first_new_customer,UN06,AU07,P04,9,Values-Led Switcher
+cpg_demo,salesforce,Contact,00380000P04U010,HS04,positive,,digital_first_new_customer,UN06,AU07,P04,10,Values-Led Switcher (boundary user)
+cpg_demo,salesforce,Contact,00380000P05U001,HS04,negative_control,,socially_influenced_prospect,,,P05,1,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P05U002,HS04,negative_control,,socially_influenced_prospect,,,P05,2,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P05U003,HS04,negative_control,,socially_influenced_prospect,,,P05,3,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P05U004,HS04,negative_control,,socially_influenced_prospect,,,P05,4,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P05U005,HS04,negative_control,,socially_influenced_prospect,,,P05,5,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P05U006,HS04,negative_control,,socially_influenced_prospect,,,P05,6,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P05U007,HS04,negative_control,,digital_first_new_customer,,,P05,7,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P05U008,HS04,negative_control,,digital_first_new_customer,,,P05,8,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P05U009,HS04,negative_control,,digital_first_new_customer,,,P05,9,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P05U010,HS04,negative_control,,digital_first_new_customer,,,P05,10,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P06U001,HS08,positive,,lapsed_customer,UN08,AU06,P06,1,Restarter
+cpg_demo,salesforce,Contact,00380000P06U002,HS08,positive,,lapsed_customer,UN08,AU06,P06,2,Restarter
+cpg_demo,salesforce,Contact,00380000P06U003,HS08,positive,,lapsed_customer,UN08,AU06,P06,3,Restarter
+cpg_demo,salesforce,Contact,00380000P06U004,HS08,positive,,lapsed_customer,UN08,AU06,P06,4,Restarter
+cpg_demo,salesforce,Contact,00380000P06U005,HS08,positive,,health_and_wellness_seeker,UN08,AU06,P06,5,Restarter
+cpg_demo,salesforce,Contact,00380000P06U006,HS08,positive,,health_and_wellness_seeker,UN08,AU06,P06,6,Restarter
+cpg_demo,salesforce,Contact,00380000P06U007,HS08,positive,,health_and_wellness_seeker,UN08,AU06,P06,7,Restarter
+cpg_demo,salesforce,Contact,00380000P06U008,HS08,positive,,digital_first_new_customer,UN08,AU06,P06,8,Restarter
+cpg_demo,salesforce,Contact,00380000P06U009,HS08,positive,,digital_first_new_customer,UN08,AU06,P06,9,Restarter
+cpg_demo,salesforce,Contact,00380000P06U010,HS08,positive,,digital_first_new_customer,UN08,AU06,P06,10,Restarter (boundary user)
+cpg_demo,salesforce,Contact,00380000P07U001,HS08,negative_control,,at_risk_customer,,,P07,1,Drifting Away
+cpg_demo,salesforce,Contact,00380000P07U002,HS08,negative_control,,at_risk_customer,,,P07,2,Drifting Away
+cpg_demo,salesforce,Contact,00380000P07U003,HS08,negative_control,,at_risk_customer,,,P07,3,Drifting Away
+cpg_demo,salesforce,Contact,00380000P07U004,HS08,negative_control,,at_risk_customer,,,P07,4,Drifting Away
+cpg_demo,salesforce,Contact,00380000P07U005,HS08,negative_control,,at_risk_customer,,,P07,5,Drifting Away
+cpg_demo,salesforce,Contact,00380000P07U006,HS08,negative_control,,lapsed_customer,,,P07,6,Drifting Away
+cpg_demo,salesforce,Contact,00380000P07U007,HS08,negative_control,,lapsed_customer,,,P07,7,Drifting Away
+cpg_demo,salesforce,Contact,00380000P07U008,HS08,negative_control,,lapsed_customer,,,P07,8,Drifting Away
+cpg_demo,salesforce,Contact,00380000P07U009,HS08,negative_control,,lapsed_customer,,,P07,9,Drifting Away
+cpg_demo,salesforce,Contact,00380000P07U010,HS08,negative_control,,lapsed_customer,,,P07,10,Drifting Away
+cpg_demo,salesforce,Contact,00380000P08U001,HS08,ambiguous,,loyal_premium_buyer,,,P08,1,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P08U002,HS08,ambiguous,,loyal_premium_buyer,,,P08,2,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P08U003,HS08,ambiguous,,loyal_premium_buyer,,,P08,3,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P08U004,HS08,ambiguous,,loyal_premium_buyer,,,P08,4,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P08U005,HS08,ambiguous,,loyal_premium_buyer,,,P08,5,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P08U006,HS08,ambiguous,,brand_advocate,,,P08,6,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P08U007,HS08,ambiguous,,brand_advocate,,,P08,7,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P08U008,HS08,ambiguous,,brand_advocate,,,P08,8,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P08U009,HS08,ambiguous,,brand_advocate,,,P08,9,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P08U010,HS08,ambiguous,,brand_advocate,,,P08,10,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P09U001,HS02,positive,,promotion_driven_family_shopper,UN08,AU13,P09,1,Ritual Adapter
+cpg_demo,salesforce,Contact,00380000P09U002,HS02,positive,,promotion_driven_family_shopper,UN08,AU13,P09,2,Ritual Adapter
+cpg_demo,salesforce,Contact,00380000P09U003,HS02,positive,,promotion_driven_family_shopper,UN08,AU13,P09,3,Ritual Adapter
+cpg_demo,salesforce,Contact,00380000P09U004,HS02,positive,,promotion_driven_family_shopper,UN08,AU13,P09,4,Ritual Adapter
+cpg_demo,salesforce,Contact,00380000P09U005,HS02,positive,,loyal_premium_buyer,UN08,AU13,P09,5,Ritual Adapter
+cpg_demo,salesforce,Contact,00380000P09U006,HS02,positive,,loyal_premium_buyer,UN08,AU13,P09,6,Ritual Adapter
+cpg_demo,salesforce,Contact,00380000P09U007,HS02,positive,,loyal_premium_buyer,UN08,AU13,P09,7,Ritual Adapter
+cpg_demo,salesforce,Contact,00380000P09U008,HS02,positive,,brand_advocate,UN08,AU13,P09,8,Ritual Adapter
+cpg_demo,salesforce,Contact,00380000P09U009,HS02,positive,,brand_advocate,UN08,AU13,P09,9,Ritual Adapter
+cpg_demo,salesforce,Contact,00380000P09U010,HS02,positive,,brand_advocate,UN08,AU13,P09,10,Ritual Adapter (boundary user)
+cpg_demo,salesforce,Contact,00380000P10U001,HS02,negative_control,,promotion_driven_family_shopper,,,P10,1,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P10U002,HS02,negative_control,,promotion_driven_family_shopper,,,P10,2,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P10U003,HS02,negative_control,,promotion_driven_family_shopper,,,P10,3,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P10U004,HS02,negative_control,,promotion_driven_family_shopper,,,P10,4,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P10U005,HS02,negative_control,,promotion_driven_family_shopper,,,P10,5,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P10U006,HS02,negative_control,,promotion_driven_family_shopper,,,P10,6,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P10U007,HS02,negative_control,,promotion_driven_family_shopper,,,P10,7,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P10U008,HS02,negative_control,,promotion_driven_family_shopper,,,P10,8,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P10U009,HS02,negative_control,,promotion_driven_family_shopper,,,P10,9,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P10U010,HS02,negative_control,,promotion_driven_family_shopper,,,P10,10,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P11U001,HS03,positive,,digital_first_new_customer,UN01,AU01,P11,1,Routine Builder
+cpg_demo,salesforce,Contact,00380000P11U002,HS03,positive,,digital_first_new_customer,UN01,AU01,P11,2,Routine Builder
+cpg_demo,salesforce,Contact,00380000P11U003,HS03,positive,,digital_first_new_customer,UN01,AU01,P11,3,Routine Builder
+cpg_demo,salesforce,Contact,00380000P11U004,HS03,positive,,digital_first_new_customer,UN01,AU01,P11,4,Routine Builder
+cpg_demo,salesforce,Contact,00380000P11U005,HS03,positive,,socially_influenced_prospect,UN01,AU01,P11,5,Routine Builder
+cpg_demo,salesforce,Contact,00380000P11U006,HS03,positive,,socially_influenced_prospect,UN01,AU01,P11,6,Routine Builder
+cpg_demo,salesforce,Contact,00380000P11U007,HS03,positive,,socially_influenced_prospect,UN01,AU01,P11,7,Routine Builder
+cpg_demo,salesforce,Contact,00380000P11U008,HS03,positive,,health_and_wellness_seeker,UN01,AU01,P11,8,Routine Builder
+cpg_demo,salesforce,Contact,00380000P11U009,HS03,positive,,health_and_wellness_seeker,UN01,AU01,P11,9,Routine Builder
+cpg_demo,salesforce,Contact,00380000P11U010,HS03,positive,,health_and_wellness_seeker,UN01,AU01,P11,10,Routine Builder (boundary user)
+cpg_demo,salesforce,Contact,00380000P12U001,HS03,negative_control,,socially_influenced_prospect,,,P12,1,One-off Browser
+cpg_demo,salesforce,Contact,00380000P12U002,HS03,negative_control,,socially_influenced_prospect,,,P12,2,One-off Browser
+cpg_demo,salesforce,Contact,00380000P12U003,HS03,negative_control,,socially_influenced_prospect,,,P12,3,One-off Browser
+cpg_demo,salesforce,Contact,00380000P12U004,HS03,negative_control,,socially_influenced_prospect,,,P12,4,One-off Browser
+cpg_demo,salesforce,Contact,00380000P12U005,HS03,negative_control,,socially_influenced_prospect,,,P12,5,One-off Browser
+cpg_demo,salesforce,Contact,00380000P12U006,HS03,negative_control,,socially_influenced_prospect,,,P12,6,One-off Browser
+cpg_demo,salesforce,Contact,00380000P12U007,HS03,negative_control,,socially_influenced_prospect,,,P12,7,One-off Browser
+cpg_demo,salesforce,Contact,00380000P12U008,HS03,negative_control,,socially_influenced_prospect,,,P12,8,One-off Browser
+cpg_demo,salesforce,Contact,00380000P12U009,HS03,negative_control,,socially_influenced_prospect,,,P12,9,One-off Browser
+cpg_demo,salesforce,Contact,00380000P12U010,HS03,negative_control,,socially_influenced_prospect,,,P12,10,One-off Browser
 cpg_demo,salesforce,Contact,00380000P13U001,HS09,positive,,health_and_wellness_seeker,UN09,AU04,P13,1,Undecided Comparer
 cpg_demo,salesforce,Contact,00380000P13U002,HS09,positive,,health_and_wellness_seeker,UN09,AU04,P13,2,Undecided Comparer
 cpg_demo,salesforce,Contact,00380000P13U003,HS09,positive,,health_and_wellness_seeker,UN09,AU04,P13,3,Undecided Comparer
@@ -29,3 +149,33 @@ cpg_demo,salesforce,Contact,00380000P15U007,HS05,ambiguous,HS01,brand_advocate,U
 cpg_demo,salesforce,Contact,00380000P15U008,HS05,ambiguous,HS01,brand_advocate,UN09,AU15,P15,8,Fading Favourite
 cpg_demo,salesforce,Contact,00380000P15U009,HS05,ambiguous,HS01,brand_advocate,UN09,AU15,P15,9,Fading Favourite
 cpg_demo,salesforce,Contact,00380000P15U010,HS05,ambiguous,HS01,brand_advocate,UN09,AU15,P15,10,Fading Favourite
+cpg_demo,salesforce,Contact,00380000P16U001,none,none,,loyal_premium_buyer,,,P16,1,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P16U002,none,none,,loyal_premium_buyer,,,P16,2,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P16U003,none,none,,loyal_premium_buyer,,,P16,3,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P16U004,none,none,,loyal_premium_buyer,,,P16,4,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P16U005,none,none,,loyal_premium_buyer,,,P16,5,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P16U006,none,none,,brand_advocate,,,P16,6,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P16U007,none,none,,brand_advocate,,,P16,7,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P16U008,none,none,,brand_advocate,,,P16,8,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P16U009,none,none,,brand_advocate,,,P16,9,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P16U010,none,none,,brand_advocate,,,P16,10,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P17U001,none,none,,promotion_driven_family_shopper,,,P17,1,Promo-Driven Family Shopper
+cpg_demo,salesforce,Contact,00380000P17U002,none,none,,promotion_driven_family_shopper,,,P17,2,Promo-Driven Family Shopper
+cpg_demo,salesforce,Contact,00380000P17U003,none,none,,promotion_driven_family_shopper,,,P17,3,Promo-Driven Family Shopper
+cpg_demo,salesforce,Contact,00380000P17U004,none,none,,promotion_driven_family_shopper,,,P17,4,Promo-Driven Family Shopper
+cpg_demo,salesforce,Contact,00380000P17U005,none,none,,promotion_driven_family_shopper,,,P17,5,Promo-Driven Family Shopper
+cpg_demo,salesforce,Contact,00380000P17U006,none,none,,promotion_driven_family_shopper,,,P17,6,Promo-Driven Family Shopper
+cpg_demo,salesforce,Contact,00380000P17U007,none,none,,promotion_driven_family_shopper,,,P17,7,Promo-Driven Family Shopper
+cpg_demo,salesforce,Contact,00380000P17U008,none,none,,promotion_driven_family_shopper,,,P17,8,Promo-Driven Family Shopper
+cpg_demo,salesforce,Contact,00380000P17U009,none,none,,at_risk_customer,,,P17,9,Promo-Driven Family Shopper
+cpg_demo,salesforce,Contact,00380000P17U010,none,none,,at_risk_customer,,,P17,10,Promo-Driven Family Shopper
+cpg_demo,web_analytics,Browser,786305578.1744229583,none,none,,unknown_or_anonymous_visitor,,,P18,1,Anonymous Explorer
+cpg_demo,web_analytics,Browser,419199058.1739199704,none,none,,unknown_or_anonymous_visitor,,,P18,2,Anonymous Explorer
+cpg_demo,web_analytics,Browser,1183623234.1751422592,none,none,,unknown_or_anonymous_visitor,,,P18,3,Anonymous Explorer
+cpg_demo,web_analytics,Browser,1558672538.1750680444,none,none,,unknown_or_anonymous_visitor,,,P18,4,Anonymous Explorer
+cpg_demo,web_analytics,Browser,891345320.1737413521,none,none,,unknown_or_anonymous_visitor,,,P18,5,Anonymous Explorer
+cpg_demo,web_analytics,Browser,1985431912.1758165683,none,none,,unknown_or_anonymous_visitor,,,P18,6,Anonymous Explorer
+cpg_demo,web_analytics,Browser,1794636656.1750977698,none,none,,unknown_or_anonymous_visitor,,,P18,7,Anonymous Explorer
+cpg_demo,web_analytics,Browser,189214371.1740069562,none,none,,unknown_or_anonymous_visitor,,,P18,8,Anonymous Explorer
+cpg_demo,web_analytics,Browser,328314383.1759520007,none,none,,unknown_or_anonymous_visitor,,,P18,9,Anonymous Explorer
+cpg_demo,web_analytics,Browser,722622010.1739366060,none,none,,unknown_or_anonymous_visitor,,,P18,10,Anonymous Explorer

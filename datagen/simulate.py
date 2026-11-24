@@ -219,7 +219,7 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
         for m0, m1 in cfg.months(name):
             if active and m0 not in active:                 # a gap month: no orders, no visits
                 continue
-            if not phase.anonymous:                         # known activity starts after the account exists
+            if prof.identity.known and not phase.anonymous: # known activity starts after the account exists
                 first = (who["created"] + timedelta(days=1)).date()
                 if first > m1:
                     continue

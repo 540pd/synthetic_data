@@ -151,7 +151,8 @@ class Loyalty(Strict):
 class Identity(Strict):
     market: Literal["US", "CA"] = "US"
     web_login: bool = True
-    created_between: tuple[date, date]
+    known: bool = True                             # false: an anonymous browser - no Contact, no User, no orders, never logs in
+    created_between: tuple[date, date]             # account creation (known) or first visit window (anonymous)
     loyalty: Optional[Loyalty] = None
     marketing_opt_in: bool = True
     web_advertising_consent: float = Field(0.7, ge=0, le=1)
@@ -233,6 +234,15 @@ class Profile(Strict):
     @property
     def number(self) -> int:
         return int(self.profile_id[1:])
+
+    @model_validator(mode="after")
+    def anonymous_has_no_account(self):
+        if not self.identity.known:
+            if self.identity.web_login or self.identity.loyalty:
+                raise ValueError("an anonymous profile (identity.known: false) cannot log in or hold loyalty")
+            if any(ph.orders_per_month[1] or ph.off_promo_orders_per_month[1] for ph in self.phases.values()):
+                raise ValueError("an anonymous profile cannot place orders (orders need a buyer)")
+        return self
 
     def phase_for(self, user_no: int, name: str) -> Phase:
         base = self.phases.get(name, Phase())
