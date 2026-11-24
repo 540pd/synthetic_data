@@ -1,6 +1,11 @@
 client_id,source_system,source_object,source_id,use_case,seed_role,alternative_use_case,seed_persona,expected_understanding_need,expected_brand_act,profile_id,profile_user,notes
 cpg_demo,salesforce,Contact,00380000P01U001,HS01,positive,,health_and_wellness_seeker,UN06,AU02,P01,1,Mindful Treater
 cpg_demo,salesforce,Contact,00380000P01U002,HS01,positive,,health_and_wellness_seeker,UN06,AU02,P01,2,Mindful Treater
-cpg_demo,salesforce,Contact,00380000P01U003,HS01,positive,,indulgence_seeker,UN06,AU02,P01,3,Mindful Treater
+cpg_demo,salesforce,Contact,00380000P01U003,HS01,positive,,health_and_wellness_seeker,UN06,AU02,P01,3,Mindful Treater
 cpg_demo,salesforce,Contact,00380000P01U004,HS01,positive,,indulgence_seeker,UN06,AU02,P01,4,Mindful Treater
-cpg_demo,salesforce,Contact,00380000P01U005,HS01,positive,,loyal_premium_buyer,UN06,AU02,P01,5,Mindful Treater (boundary user)
+cpg_demo,salesforce,Contact,00380000P01U005,HS01,positive,,indulgence_seeker,UN06,AU02,P01,5,Mindful Treater
+cpg_demo,salesforce,Contact,00380000P01U006,HS01,positive,,indulgence_seeker,UN06,AU02,P01,6,Mindful Treater
+cpg_demo,salesforce,Contact,00380000P01U007,HS01,positive,,loyal_premium_buyer,UN06,AU02,P01,7,Mindful Treater
+cpg_demo,salesforce,Contact,00380000P01U008,HS01,positive,,loyal_premium_buyer,UN06,AU02,P01,8,Mindful Treater
+cpg_demo,salesforce,Contact,00380000P01U009,HS01,positive,,brand_advocate,UN06,AU02,P01,9,Mindful Treater
+cpg_demo,salesforce,Contact,00380000P01U010,HS01,positive,,digital_first_new_customer,UN06,AU02,P01,10,Mindful Treater (boundary user)

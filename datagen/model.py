@@ -121,7 +121,7 @@ class Phase(Strict):
 
 
 class Users(Strict):
-    count: int = Field(5, ge=1, le=50)
+    count: int = Field(10, ge=1, le=50)
     personas: list[str]
     boundary_user: Optional[int] = None
 

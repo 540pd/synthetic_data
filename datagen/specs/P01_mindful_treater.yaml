@@ -8,9 +8,10 @@ understanding_need: UN06
 brand_act: AU02
 
 users:
-  count: 5
-  personas: [health_and_wellness_seeker, health_and_wellness_seeker, indulgence_seeker, indulgence_seeker, loyal_premium_buyer]
-  boundary_user: 5                       # sits exactly on the return-visit and question-search thresholds
+  count: 10
+  personas: [health_and_wellness_seeker, health_and_wellness_seeker, health_and_wellness_seeker, indulgence_seeker, indulgence_seeker,
+             indulgence_seeker, loyal_premium_buyer, loyal_premium_buyer, brand_advocate, digital_first_new_customer]
+  boundary_user: 10                      # sits exactly on the return-visit and question-search thresholds
 
 identity:
   market: US

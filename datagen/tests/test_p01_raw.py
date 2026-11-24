@@ -13,8 +13,10 @@ import pytest
 
 from datagen import catalog, emit
 from datagen.build import build
+from datagen.model import load_profiles
 
 PROFILE = "P01"
+SPEC = next(p for p in load_profiles() if p.profile_id == PROFILE)
 QUESTION_WORDS = {"is", "how", "can", "what", "why", "should", "does", "which"}
 CONTENT_GROUPS = {"inspiration", "nutrition", "recipes", "occasions", "sustainability"}
 
@@ -93,9 +95,9 @@ def test_every_file_meets_its_raw_contract(built):
     assert {ds: p for ds, p in problems.items() if p} == {}
 
 
-def test_five_p01_customers_with_logins(raw):
+def test_every_spec_user_is_a_customer_with_a_login(raw):
     p01 = [c for c in raw["contacts"] if c["Id"].startswith("00380000P01U")]
-    assert len(p01) == 5
+    assert len(p01) == SPEC.users.count
     users = {u["contactid"] for u in raw["users"] if u.get("contactid")}
     assert {c["Id"] for c in p01} <= users
     assert len([u for u in raw["users"] if not u.get("contactid")]) == 4      # internal users always delivered
@@ -164,7 +166,7 @@ def test_declared_balance_in_the_window(raw, contacts):
 
 
 def test_boundary_user_sits_on_the_thresholds(measures):
-    w = measures[("00380000P01U005", "window")]
+    w = measures[(f"00380000P01U{SPEC.users.boundary_user:03d}", "window")]
     assert w["returning_sessions"] == 3
     assert w["question_searches"] == 1
 
