@@ -47,6 +47,7 @@
     "content_sessions",
     "content_views",
     "beginner_content_views",
+    "occasion_content_views",
     "content_engaged_seconds",
     "distinct_content_topics",
     "multi_theme_sessions",
@@ -70,6 +71,7 @@
     "content_sessions",
     "content_views",
     "beginner_content_views",
+    "occasion_content_views",
     "content_engaged_seconds",
     "distinct_content_topics",
     "multi_theme_sessions",
@@ -134,6 +136,12 @@
       "type": "integer",
       "description": "Beginner-level content pages viewed",
       "x-derivation": "count(content_event where event_type = page_view and content_level = beginner)",
+      "x-curated-type": "integer"
+    },
+    "occasion_content_views": {
+      "type": "integer",
+      "description": "Occasion-ideas content pages viewed",
+      "x-derivation": "count(content_event where event_type = page_view and content_topic = occasion_ideas)",
       "x-curated-type": "integer"
     },
     "content_engaged_seconds": {

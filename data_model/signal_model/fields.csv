@@ -8,6 +8,7 @@ customer_web_activity_monthly,anonymous_sessions,integer,true,false,,count(sessi
 customer_web_activity_monthly,content_sessions,integer,true,false,,count(sessions with at least one content_event),Visits that read content
 customer_web_activity_monthly,content_views,integer,true,false,,count(content_event where event_type = page_view),Content pages viewed
 customer_web_activity_monthly,beginner_content_views,integer,true,false,,count(content_event where event_type = page_view and content_level = beginner),Beginner-level content pages viewed
+customer_web_activity_monthly,occasion_content_views,integer,true,false,,count(content_event where event_type = page_view and content_topic = occasion_ideas),Occasion-ideas content pages viewed
 customer_web_activity_monthly,content_engaged_seconds,number,true,false,,sum(engagement_time_ms of content_event) / 1000,Time spent on content
 customer_web_activity_monthly,distinct_content_topics,integer,true,false,,count(distinct content_topic of content_event),Breadth of content
 customer_web_activity_monthly,multi_theme_sessions,integer,true,false,,count(sessions whose content_events cover 2 or more distinct signal themes <> none),Visits moving between themes
@@ -41,6 +42,8 @@ customer_purchase_monthly,indulgent_small_pack_units,number,true,false,,sum(quan
 customer_purchase_monthly,indulgent_large_pack_units,number,true,false,,sum(quantity where indulgence_tier = indulgent and pack_size in (sharing; family)),Indulgent units in large packs
 customer_purchase_monthly,better_for_you_units,number,true,false,,sum(quantity where indulgence_tier = better_for_you),Better-for-you units
 customer_purchase_monthly,indulgent_with_better_for_you_orders,integer,true,false,,count(orders with both an indulgent and a better_for_you line),Baskets combining indulgent and better-for-you
+customer_purchase_monthly,family_pack_orders,integer,true,false,,count(orders with a line whose product.pack_size = family),Orders with a family pack
+customer_purchase_monthly,small_format_snack_orders,integer,true,false,,count(orders with a cookies or chocolate line whose pack_size in (mini; single)),Orders with a mini or single snack pack
 customer_purchase_monthly,sourcing_claim_units,number,true,false,,sum(quantity of products with a product_claim of claim_type sourcing),Units with a sourcing claim
 customer_purchase_monthly,as_of_date,date,true,false,,max(as_of_date),Snapshot date
 customer_purchase_mix_monthly,customer_id,string,true,true,,customer of the order,Customer

@@ -1,0 +1,64 @@
+# P10 Promo Pack Switcher - HS02 negative control (Segments & profiles tab of the status doc)
+# The same pack change as P09, but the promotion calendar explains it: family packs on the summer FAMILY20 weekends,
+# sharing and mini packs on the autumn ones. No occasion content.
+profile_id: P10
+name: Promo Pack Switcher
+use_case: HS02
+role: negative_control
+
+users:
+  count: 10
+  personas: [promotion_driven_family_shopper, promotion_driven_family_shopper, promotion_driven_family_shopper,
+             promotion_driven_family_shopper, promotion_driven_family_shopper, promotion_driven_family_shopper,
+             promotion_driven_family_shopper, promotion_driven_family_shopper, promotion_driven_family_shopper,
+             promotion_driven_family_shopper]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2023-04-01, 2025-09-30]
+  loyalty: {tiers: [bronze, silver, none], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [family_young_children, 4, established_family]
+    - [family_teens, 5, established_family]
+    - [family_young_children, 3, new_parent]
+  preferred_category: [cookies]
+
+phases:
+  baseline:                              # May-Jul: family packs on the Memorial Day and July 4 promotions only
+    orders_per_month: [1, 2]
+    promotion_events: [memorial_day, july_4]
+    channel_mix: {app: 0.5, web: 0.3, customer_care: 0.2}
+    basket:
+      - {skus: [CKI-IND-FAM-600, CKI-WEL-FAM-500], qty: [1, 2]}
+    browse_sessions_per_month: [1, 1]
+    traffic: {email: 0.5, organic: 0.3, none: 0.2}
+  window: &autumn                        # Aug-Oct: sharing and mini packs on the Labor Day and Halloween promotions
+    orders_per_month: [2, 3]
+    promotion_events: [labor_day, halloween]
+    channel_mix: {app: 0.5, web: 0.3, customer_care: 0.2}
+    basket:
+      - {skus: [CKI-IND-SHR-300, CKI-IND-MIN-180, CHO-IND-MIN-150], qty: [1, 2]}
+    browse_sessions_per_month: [1, 1]
+    traffic: {email: 0.5, organic: 0.3, none: 0.2}
+  current: *autumn
+
+constraints:
+  baseline.family_pack_orders: ">= 2"
+  window.family_pack_orders: "== 0"
+  baseline.small_format_snack_orders: "== 0"
+  window.small_format_snack_orders: ">= 1"
+  window.orders: ">= 3"                                  # enough orders for the promotion share
+  window.occasion_content_views: "== 0"
+
+expect:
+  must_trigger: [HS02_ORD_FAMILY_PACK_DECLINE, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_COUNTER_PROMO_DRIVEN]
+  must_not: [HS02_WEB_OCCASION_SHIFT]
+  golden: {hs02_status: counter, audience: "!hs02_ritual_adapters", hs01_status: "!supported", hs04_status: "!supported",
+           hs08_status: "!supported"}

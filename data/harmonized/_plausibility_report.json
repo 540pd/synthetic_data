@@ -8,7 +8,7 @@
       "severity": "error",
       "rule": "No timestamp after the extract date (contact created_date, order ordered_date, event_ts, session_start_time <= as_of_date)",
       "why": "A record from the future means a clock or extract fault",
-      "checked": 9146,
+      "checked": 11007,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -20,7 +20,7 @@
       "severity": "error",
       "rule": "An order is not placed before its buyer's Contact was created",
       "why": "Orders cannot predate the customer record that owns them",
-      "checked": 886,
+      "checked": 1133,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -32,7 +32,7 @@
       "severity": "error",
       "rule": "Every purchase event has an add_to_cart earlier in the same visit",
       "why": "A purchase needs something in the cart",
-      "checked": 412,
+      "checked": 474,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -44,7 +44,7 @@
       "severity": "error",
       "rule": "Every web order has a purchase event with its transaction id and every purchase event has a web order",
       "why": "The two systems must agree on what was bought online",
-      "checked": 824,
+      "checked": 948,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -56,7 +56,7 @@
       "severity": "warning",
       "rule": "A visit has between 1 and 30 events",
       "why": "Very long visits usually mean a stitching or bot problem",
-      "checked": 1068,
+      "checked": 1308,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -68,7 +68,7 @@
       "severity": "warning",
       "rule": "No event in a visit is earlier than the visit's start time",
       "why": "Events out of order point to a timestamp fault",
-      "checked": 4080,
+      "checked": 4877,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -80,7 +80,7 @@
       "severity": "warning",
       "rule": "Engagement time per event is at most 30 minutes",
       "why": "Longer dwell is an idle tab",
-      "checked": 4080,
+      "checked": 4877,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -92,7 +92,7 @@
       "severity": "error",
       "rule": "Order total equals the sum of its line totals (within 0.01)",
       "why": "Totals that do not add up break revenue figures",
-      "checked": 886,
+      "checked": 1133,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -104,7 +104,7 @@
       "severity": "warning",
       "rule": "Line total equals quantity x unit price - discount (within 0.01)",
       "why": "Known Salesforce quirk; flag rather than reject",
-      "checked": 1260,
+      "checked": 1591,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -116,7 +116,7 @@
       "severity": "error",
       "rule": "Every order has at least one line and every quantity is a whole number of at least 1",
       "why": "Empty orders and fractional packs are impossible",
-      "checked": 2146,
+      "checked": 2724,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -128,7 +128,7 @@
       "severity": "warning",
       "rule": "Order total is above 0 and at most 500 (order currency)",
       "why": "Outside this range is unusual for consumer snack and beauty orders",
-      "checked": 886,
+      "checked": 1133,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -140,7 +140,7 @@
       "severity": "warning",
       "rule": "Age at the extract date is between 13 and 110 when a birth date is present",
       "why": "Implausible ages are entry errors",
-      "checked": 100,
+      "checked": 120,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -152,7 +152,7 @@
       "severity": "warning",
       "rule": "Phone numbers are E.164 after harmonization (+ and 8-15 digits)",
       "why": "Unparseable numbers cannot be used for contact or matching",
-      "checked": 200,
+      "checked": 240,
       "violations": 0,
       "status": "pass",
       "examples": []

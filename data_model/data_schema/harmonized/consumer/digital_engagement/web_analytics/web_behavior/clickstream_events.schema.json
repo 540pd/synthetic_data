@@ -1218,6 +1218,7 @@
       "x-raw-field": "pageProperties{content_topic}",
       "x-raw-allowed-values": [
         "indulgence_treats",
+        "occasion_ideas",
         "mindful_balance",
         "nutrition_facts",
         "portion_guidance",

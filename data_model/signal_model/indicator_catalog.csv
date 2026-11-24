@@ -22,3 +22,6 @@ beginner_content_views,engagement,customer_web_activity_monthly,count,sum(beginn
 order_gap_return,commerce,customer_purchase_monthly,count,"gap_return(orders, 2)",1,false,"Orders before, 2+ empty months, then an order in the window (1 = yes)",HS08
 avg_order_value,commerce,customer_purchase_monthly,ratio,sum(spend) / sum(orders),5,false,Average order value,HS08
 promotion_orders,commerce,customer_purchase_monthly,count,sum(promotion_orders),1,false,Orders with a promotion code,HS08;HS02
+family_pack_orders,commerce,customer_purchase_monthly,count,sum(family_pack_orders),1,true,Orders with a family pack,HS02
+small_format_snack_orders,commerce,customer_purchase_monthly,count,sum(small_format_snack_orders),1,true,Orders with a mini or single snack pack,HS02
+occasion_content_views,engagement,customer_web_activity_monthly,count,sum(occasion_content_views),2,false,Occasion-ideas content views,HS02

@@ -30,7 +30,9 @@ TOPIC_THEME = {raw: (_theme.get(canon) or None) for raw, canon in _vmap.items() 
 # path: (title, content_group, raw content_topic, occasion, page category)
 CONTENT = {
     "/inspiration/treat-yourself-moments": ("Treat yourself moments", "inspiration", "indulgence_treats", "after_dinner", "Chocolate"),
-    "/occasions/movie-night-snacks": ("Movie night snacks", "occasions", "indulgence_treats", "tv_evening", "Cookies"),
+    "/occasions/movie-night-snacks": ("Movie night snacks", "occasions", "occasion_ideas", "tv_evening", "Cookies"),
+    "/occasions/family-movie-night-ideas": ("Family movie night ideas", "occasions", "occasion_ideas", "tv_evening", "Brand"),
+    "/occasions/quick-shared-treats": ("Quick shared treats for busy weeks", "occasions", "occasion_ideas", "sharing", "Cookies"),
     "/occasions/coffee-break-treats": ("Coffee break treats", "occasions", "indulgence_treats", "coffee_break", "Cookies"),
     "/inspiration/mindful-indulgence": ("Mindful indulgence", "inspiration", "mindful_balance", None, "Brand"),
     "/inspiration/balance-not-restriction": ("Balance, not restriction", "inspiration", "mindful_balance", None, "Brand"),

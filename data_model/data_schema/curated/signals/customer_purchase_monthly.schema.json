@@ -54,6 +54,8 @@
     "indulgent_large_pack_units",
     "better_for_you_units",
     "indulgent_with_better_for_you_orders",
+    "family_pack_orders",
+    "small_format_snack_orders",
     "sourcing_claim_units",
     "as_of_date"
   ],
@@ -74,6 +76,8 @@
     "indulgent_large_pack_units",
     "better_for_you_units",
     "indulgent_with_better_for_you_orders",
+    "family_pack_orders",
+    "small_format_snack_orders",
     "sourcing_claim_units",
     "as_of_date"
   ],
@@ -160,6 +164,18 @@
       "type": "integer",
       "description": "Baskets combining indulgent and better-for-you",
       "x-derivation": "count(orders with both an indulgent and a better_for_you line)",
+      "x-curated-type": "integer"
+    },
+    "family_pack_orders": {
+      "type": "integer",
+      "description": "Orders with a family pack",
+      "x-derivation": "count(orders with a line whose product.pack_size = family)",
+      "x-curated-type": "integer"
+    },
+    "small_format_snack_orders": {
+      "type": "integer",
+      "description": "Orders with a mini or single snack pack",
+      "x-derivation": "count(orders with a cookies or chocolate line whose pack_size in (mini; single))",
       "x-curated-type": "integer"
     },
     "sourcing_claim_units": {

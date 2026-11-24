@@ -86,4 +86,4 @@ expect:
   must_trigger: [HS08_ORD_GAP_AND_RETURN, HS08_WEB_RETURN_TO_BASICS, HS08_ORD_SIMPLER_REENTRY]
   must_not: [HS08_COUNTER_DISCOUNT_RETURN, HS01_WEB_THEME_MIX, HS04_ORD_CLAIM_SHIFT]
   golden: {hs08_status: supported, audience: hs08_restarters, hs01_status: "!supported", hs04_status: "!supported",
-           need_state.primary_use_case: HS08, need_state.confidence: high}
+           need_state.primary_use_case: HS08, need_state.confidence: high, hs02_status: "!supported"}

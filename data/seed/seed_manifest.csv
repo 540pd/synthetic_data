@@ -79,6 +79,26 @@ cpg_demo,salesforce,Contact,00380000P08U007,HS08,ambiguous,,brand_advocate,,,P08
 cpg_demo,salesforce,Contact,00380000P08U008,HS08,ambiguous,,brand_advocate,,,P08,8,Seasonal Pauser
 cpg_demo,salesforce,Contact,00380000P08U009,HS08,ambiguous,,brand_advocate,,,P08,9,Seasonal Pauser
 cpg_demo,salesforce,Contact,00380000P08U010,HS08,ambiguous,,brand_advocate,,,P08,10,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P09U001,HS02,positive,,promotion_driven_family_shopper,UN08,AU13,P09,1,Ritual Adapter
+cpg_demo,salesforce,Contact,00380000P09U002,HS02,positive,,promotion_driven_family_shopper,UN08,AU13,P09,2,Ritual Adapter
+cpg_demo,salesforce,Contact,00380000P09U003,HS02,positive,,promotion_driven_family_shopper,UN08,AU13,P09,3,Ritual Adapter
+cpg_demo,salesforce,Contact,00380000P09U004,HS02,positive,,promotion_driven_family_shopper,UN08,AU13,P09,4,Ritual Adapter
+cpg_demo,salesforce,Contact,00380000P09U005,HS02,positive,,loyal_premium_buyer,UN08,AU13,P09,5,Ritual Adapter
+cpg_demo,salesforce,Contact,00380000P09U006,HS02,positive,,loyal_premium_buyer,UN08,AU13,P09,6,Ritual Adapter
+cpg_demo,salesforce,Contact,00380000P09U007,HS02,positive,,loyal_premium_buyer,UN08,AU13,P09,7,Ritual Adapter
+cpg_demo,salesforce,Contact,00380000P09U008,HS02,positive,,brand_advocate,UN08,AU13,P09,8,Ritual Adapter
+cpg_demo,salesforce,Contact,00380000P09U009,HS02,positive,,brand_advocate,UN08,AU13,P09,9,Ritual Adapter
+cpg_demo,salesforce,Contact,00380000P09U010,HS02,positive,,brand_advocate,UN08,AU13,P09,10,Ritual Adapter (boundary user)
+cpg_demo,salesforce,Contact,00380000P10U001,HS02,negative_control,,promotion_driven_family_shopper,,,P10,1,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P10U002,HS02,negative_control,,promotion_driven_family_shopper,,,P10,2,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P10U003,HS02,negative_control,,promotion_driven_family_shopper,,,P10,3,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P10U004,HS02,negative_control,,promotion_driven_family_shopper,,,P10,4,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P10U005,HS02,negative_control,,promotion_driven_family_shopper,,,P10,5,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P10U006,HS02,negative_control,,promotion_driven_family_shopper,,,P10,6,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P10U007,HS02,negative_control,,promotion_driven_family_shopper,,,P10,7,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P10U008,HS02,negative_control,,promotion_driven_family_shopper,,,P10,8,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P10U009,HS02,negative_control,,promotion_driven_family_shopper,,,P10,9,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P10U010,HS02,negative_control,,promotion_driven_family_shopper,,,P10,10,Promo Pack Switcher
 cpg_demo,salesforce,Contact,00380000P16U001,none,none,,loyal_premium_buyer,,,P16,1,Settled Loyalist
 cpg_demo,salesforce,Contact,00380000P16U002,none,none,,loyal_premium_buyer,,,P16,2,Settled Loyalist
 cpg_demo,salesforce,Contact,00380000P16U003,none,none,,loyal_premium_buyer,,,P16,3,Settled Loyalist

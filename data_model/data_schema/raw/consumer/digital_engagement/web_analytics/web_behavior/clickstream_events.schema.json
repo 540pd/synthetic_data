@@ -1127,6 +1127,7 @@
     "pageProperties{content_topic}": {
       "enum": [
         "indulgence_treats",
+        "occasion_ideas",
         "mindful_balance",
         "nutrition_facts",
         "portion_guidance",
@@ -2381,6 +2382,7 @@
         "content_topic": {
           "enum": [
             "indulgence_treats",
+            "occasion_ideas",
             "mindful_balance",
             "nutrition_facts",
             "portion_guidance",

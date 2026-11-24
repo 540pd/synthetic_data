@@ -284,6 +284,39 @@
       "seasonal_adjust": "false",
       "description": "Orders with a promotion code",
       "used_by": "HS08;HS02"
+    },
+    {
+      "indicator_code": "family_pack_orders",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "count",
+      "formula": "sum(family_pack_orders)",
+      "threshold": "1",
+      "seasonal_adjust": "true",
+      "description": "Orders with a family pack",
+      "used_by": "HS02"
+    },
+    {
+      "indicator_code": "small_format_snack_orders",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "count",
+      "formula": "sum(small_format_snack_orders)",
+      "threshold": "1",
+      "seasonal_adjust": "true",
+      "description": "Orders with a mini or single snack pack",
+      "used_by": "HS02"
+    },
+    {
+      "indicator_code": "occasion_content_views",
+      "source_domain": "engagement",
+      "source_table": "customer_web_activity_monthly",
+      "value_type": "count",
+      "formula": "sum(occasion_content_views)",
+      "threshold": "2",
+      "seasonal_adjust": "false",
+      "description": "Occasion-ideas content views",
+      "used_by": "HS02"
     }
   ],
   "x-conventions": {

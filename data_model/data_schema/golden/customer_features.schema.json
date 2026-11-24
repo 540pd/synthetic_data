@@ -103,7 +103,16 @@
     "avg_order_value_direction",
     "promotion_orders_baseline",
     "promotion_orders_window",
-    "promotion_orders_direction"
+    "promotion_orders_direction",
+    "family_pack_orders_baseline",
+    "family_pack_orders_window",
+    "family_pack_orders_direction",
+    "small_format_snack_orders_baseline",
+    "small_format_snack_orders_window",
+    "small_format_snack_orders_direction",
+    "occasion_content_views_baseline",
+    "occasion_content_views_window",
+    "occasion_content_views_direction"
   ],
   "type": "object",
   "additionalProperties": false,
@@ -1132,6 +1141,135 @@
       ],
       "description": "Orders with a promotion code: direction (new, rising, stable, declining, stopped)",
       "x-derivation": "from customer_signal_change (promotion_orders).direction: Orders with a promotion code: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "family_pack_orders_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders with a family pack: baseline value",
+      "x-derivation": "from customer_signal_change (family_pack_orders).baseline_value: Orders with a family pack: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "family_pack_orders_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders with a family pack: window value",
+      "x-derivation": "from customer_signal_change (family_pack_orders).window_value: Orders with a family pack: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "family_pack_orders_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Orders with a family pack: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (family_pack_orders).direction: Orders with a family pack: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "small_format_snack_orders_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders with a mini or single snack pack: baseline value",
+      "x-derivation": "from customer_signal_change (small_format_snack_orders).baseline_value: Orders with a mini or single snack pack: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "small_format_snack_orders_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders with a mini or single snack pack: window value",
+      "x-derivation": "from customer_signal_change (small_format_snack_orders).window_value: Orders with a mini or single snack pack: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "small_format_snack_orders_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Orders with a mini or single snack pack: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (small_format_snack_orders).direction: Orders with a mini or single snack pack: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "occasion_content_views_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Occasion-ideas content views: baseline value",
+      "x-derivation": "from customer_signal_change (occasion_content_views).baseline_value: Occasion-ideas content views: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "occasion_content_views_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Occasion-ideas content views: window value",
+      "x-derivation": "from customer_signal_change (occasion_content_views).window_value: Occasion-ideas content views: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "occasion_content_views_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Occasion-ideas content views: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (occasion_content_views).direction: Occasion-ideas content views: direction (new, rising, stable, declining, stopped).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

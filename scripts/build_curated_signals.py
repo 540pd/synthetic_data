@@ -81,6 +81,7 @@ for sid, s in sessions.items():
     w["content_sessions"] += bool(content)
     w["content_views"] += sum(e["event_type"] == "page_view" for e in content)
     w["beginner_content_views"] += sum(e["event_type"] == "page_view" and e.get("content_level") == "beginner" for e in content)
+    w["occasion_content_views"] += sum(e["event_type"] == "page_view" and e["content_topic"] == "occasion_ideas" for e in content)
     w["content_engaged_seconds"] += sum(num(e["engagement_time_ms"]) for e in content) / 1000
     w["_topics"] = w.get("_topics", set()) | {e["content_topic"] for e in content if e["content_topic"]}
     w["multi_theme_sessions"] += len(themes) >= 2
@@ -102,7 +103,7 @@ for sid, s in sessions.items():
 web_rows = []
 for (cust, month), w in sorted(web.items()):
     web_rows.append({"customer_id": cust, "month": month, **{c: int(w[c]) for c in (
-        "sessions", "returning_sessions", "anonymous_sessions", "content_sessions", "content_views", "beginner_content_views", "multi_theme_sessions",
+        "sessions", "returning_sessions", "anonymous_sessions", "content_sessions", "content_views", "beginner_content_views", "occasion_content_views", "multi_theme_sessions",
         "searches", "natural_language_searches", "product_views", "cart_adds", "purchase_sessions")},
         "active_days": len(w["_days"]), "content_engaged_seconds": round(w["content_engaged_seconds"], 1),
         "distinct_content_topics": len(w.get("_topics", ())),
@@ -141,6 +142,8 @@ for o in rd("commerce/sales_order.csv"):
     b[f"{o['sales_channel']}_orders"] += 1
     b["promotion_orders"] += bool(o["promotion_code"])
     b["indulgent_orders"] += "indulgent" in tiers
+    b["family_pack_orders"] += any(p["pack_size"] == "family" for _, p in ls)
+    b["small_format_snack_orders"] += any(p["pack_size"] in ("mini", "single") and p["category"] in ("cookies", "chocolate") for _, p in ls)
     b["indulgent_small_pack_units"] += sum(num(l["quantity"]) for l, p in ls if p["indulgence_tier"] == "indulgent" and p["pack_size"] in ("mini", "single"))
     b["indulgent_large_pack_units"] += sum(num(l["quantity"]) for l, p in ls if p["indulgence_tier"] == "indulgent" and p["pack_size"] in ("sharing", "family"))
     b["better_for_you_units"] += sum(num(l["quantity"]) for l, p in ls if p["indulgence_tier"] == "better_for_you")
@@ -154,7 +157,7 @@ for o in rd("commerce/sales_order.csv"):
         mix[mk]["_as_of"] = max(mix[mk].get("_as_of", ""), o["as_of_date"])
         mix_orders[mk].add(o["order_id"])
 COUNT_COLS = ("orders", "web_orders", "app_orders", "customer_care_orders", "promotion_orders", "indulgent_orders",
-              "indulgent_with_better_for_you_orders")
+              "indulgent_with_better_for_you_orders", "family_pack_orders", "small_format_snack_orders")
 buy_rows = [{"customer_id": c, "month": m, **{x: int(b[x]) for x in COUNT_COLS}, "spend": round(b["spend"], 2),
              **{x: b[x] for x in ("units", "indulgent_small_pack_units", "indulgent_large_pack_units", "better_for_you_units",
                                   "sourcing_claim_units")}, "as_of_date": b["_as_of"]} for (c, m), b in sorted(buy.items())]

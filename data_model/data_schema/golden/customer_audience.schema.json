@@ -62,6 +62,16 @@
       "status_value": "supported",
       "rule_version": "1.0",
       "description": "Lapsed after building a routine and coming back through beginner content with a smaller, simpler purchase, without a discount (Brand Act AU06 Recommitment / Restart)"
+    },
+    {
+      "audience_id": "hs02_ritual_adapters",
+      "audience_name": "Ritual adapters",
+      "use_case": "HS02",
+      "profile_id": "P09",
+      "status_column": "hs02_status",
+      "status_value": "supported",
+      "rule_version": "1.0",
+      "description": "Keep a family treat ritual but move from the big pack to formats that fit the week, reading occasion ideas, without a promotion behind the change (Brand Act AU13 Ritual Refresh)"
     }
   ],
   "x-column-order": [

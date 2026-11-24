@@ -251,6 +251,61 @@
       "brief_requirement": "The return is bought back with a discount rather than a restart",
       "rule": "window(order_gap_return) >= 1 AND window(promotion_orders) >= 1",
       "indicators": "order_gap_return;promotion_orders"
+    },
+    {
+      "use_case": "HS02",
+      "evidence_code": "HS02_ORD_FAMILY_PACK_DECLINE",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "The big-pack version of the ritual is bought less",
+      "rule": "direction(family_pack_orders) in (declining; stopped)",
+      "indicators": "family_pack_orders"
+    },
+    {
+      "use_case": "HS02",
+      "evidence_code": "HS02_WEB_OCCASION_SHIFT",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Attention moves to occasion ideas (how to keep the ritual)",
+      "rule": "direction(occasion_content_views) in (rising; new) AND window(occasion_content_views) >= 2",
+      "indicators": "occasion_content_views"
+    },
+    {
+      "use_case": "HS02",
+      "evidence_code": "HS02_ORD_SMALL_FORMAT_TRIAL",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "First mini or single snack packs",
+      "rule": "direction(small_format_snack_orders) = new",
+      "indicators": "small_format_snack_orders"
+    },
+    {
+      "use_case": "HS02",
+      "evidence_code": "HS02_ORD_CATEGORY_KEPT",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "The category stays: the ritual adapts rather than ends",
+      "rule": "direction(indulgent_orders) in (stable; rising; new)",
+      "indicators": "indulgent_orders"
+    },
+    {
+      "use_case": "HS02",
+      "evidence_code": "HS02_COUNTER_PROMO_DRIVEN",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "The format change follows the promotion calendar",
+      "rule": "window(promotion_order_share) >= 0.5 AND direction(family_pack_orders) in (declining; stopped)",
+      "indicators": "promotion_order_share;family_pack_orders"
     }
   ],
   "x-conventions": {

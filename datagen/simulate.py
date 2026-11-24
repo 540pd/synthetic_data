@@ -203,8 +203,10 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
     def when(kind, m0, m1, medium=None, avoid=(), gap=0, only_days=None, exclude_days=()):
         if medium == "email":
             days = [d for d in sends if m0 <= d <= m1]
+            if only_days:                                       # the order still keeps its weekday / promotion constraint
+                days = [d for d in days if d in set(only_days)]
             if days:
-                d = days[int(rng.integers(len(days)))] + timedelta(days=int(rng.choice([0, 0, 0, 1])))
+                d = days[int(rng.integers(len(days)))] + timedelta(days=0 if only_days else int(rng.choice([0, 0, 0, 1])))
                 d = min(d, m1)
                 return us_calendar.pick_datetime(rng, kind, d, d, tz, last_utc=cfg.data_through)
         return us_calendar.pick_datetime(rng, kind, m0, m1, tz, avoid=list(avoid), min_gap_days=gap, last_utc=cfg.data_through,
@@ -228,7 +230,10 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
                 medium = _pick(rng, phase.traffic) if channel == "web" else None
                 # an email-driven web order happens on a send day (or the day after), like the other email visits
                 at = when("order", m0, m1, medium=medium if (medium == "email" and promo is None) else None, avoid=order_days,
-                          gap=prof.min_days_between_orders, only_days=promo_days if promo else None,
+                          gap=prof.min_days_between_orders,
+                          only_days=promo_days if promo else ([m0 + timedelta(days=i) for i in range((m1 - m0).days + 1)
+                                                               if (m0 + timedelta(days=i)).weekday() in phase.order_weekdays]
+                                                              if phase.order_weekdays else None),
                           exclude_days=promo_days if promo is False else ())
                 local_day = us_calendar.local_date(at, tz)
                 order_days.append(local_day)
@@ -333,6 +338,10 @@ def metrics(cfg: Config, u: User) -> dict:
         p["multi_theme_sessions"] = mixed
         p["restriction_views"] = themes.get("restriction", 0)
         p["beginner_content_views"] = sum(st.event == "page_view" and catalog.CONTENT_LEVEL.get(st.path) == "beginner" for s, st in content)
+        p["occasion_content_views"] = sum(st.event == "page_view" and catalog.CONTENT[st.path][2] == "occasion_ideas" for s, st in content)
+        p["family_pack_orders"] = sum(any(sku["pack_size"] == "family" for sku, _, _ in o.items) for o in os_)
+        p["small_format_snack_orders"] = sum(any(sku["pack_size"] in ("mini", "single") and sku["category"] in ("Cookies", "Chocolate")
+                                                 for sku, _, _ in o.items) for o in os_)
         p["avg_order_value"] = round(p["spend"] / len(os_), 2) if os_ else None
         out.update({f"{name}.{k}": v for k, v in p.items()})
     for k in ("indulgent_small_pack_share", "indulgent_with_bfy_share", "spend", "sourcing_claim_units", "avg_order_value"):

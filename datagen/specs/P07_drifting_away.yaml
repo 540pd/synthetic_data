@@ -52,4 +52,4 @@ constraints:
 expect:
   must_trigger: [HS04_COUNTER_CATEGORY_EXIT]            # orders_total stopped
   must_not: [HS08_ORD_GAP_AND_RETURN, HS08_WEB_RETURN_TO_BASICS, HS08_ORD_SIMPLER_REENTRY, HS08_COUNTER_DISCOUNT_RETURN]
-  golden: {hs08_status: none, audience: "!hs08_restarters", need_state.confidence: none}
+  golden: {hs08_status: none, audience: "!hs08_restarters", need_state.confidence: none, hs02_status: "!supported"}

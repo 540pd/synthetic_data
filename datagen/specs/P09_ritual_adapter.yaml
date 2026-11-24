@@ -1,0 +1,83 @@
+# P09 Ritual Adapter - HS02 positive (Segments & profiles tab of the status doc)
+# The Friday family movie night keeps its meaning, but the big-pack version stops fitting a busier week:
+# family packs give way to mini packs on varied weekdays, and attention moves to occasion ideas. No promotion behind it.
+profile_id: P09
+name: Ritual Adapter
+use_case: HS02
+role: positive
+understanding_need: UN08
+brand_act: AU13
+
+users:
+  count: 10
+  personas: [promotion_driven_family_shopper, promotion_driven_family_shopper, promotion_driven_family_shopper,
+             promotion_driven_family_shopper, loyal_premium_buyer, loyal_premium_buyer, loyal_premium_buyer,
+             brand_advocate, brand_advocate, brand_advocate]
+  boundary_user: 10                      # exactly 2 occasion-ideas views in the window (none before): the web evidence just holds
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2022-09-01, 2025-03-31]
+  loyalty: {tiers: [silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: app
+  devices: [mobile, tablet]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [family_teens, 4, established_family]
+    - [family_young_children, 4, established_family]
+  preferred_category: [cookies, chocolate]
+
+min_days_between_orders: 6
+
+phases:
+  baseline:                              # May-Jul: Cookies Indulge Family Pack every 2-3 weeks, ordered Thursday or Friday
+    orders_per_month: [1, 2]
+    order_weekdays: [3, 4]
+    channel_mix: {app: 0.75, web: 0.25}
+    basket:
+      - {skus: [CKI-IND-FAM-600], qty: [1, 1]}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {occasion_ideas: 0.2, indulgence_treats: 0.8}
+    pages_per_explore: [1, 1]
+    browse_sessions_per_month: [1, 1]
+    traffic: {organic: 0.4, email: 0.3, none: 0.3}
+  window: &adapted                       # Aug-Oct: minis on varied weekdays; occasion ideas for quick shared treats
+    orders_per_month: [2, 3]
+    channel_mix: {app: 0.75, web: 0.25}
+    basket:
+      - {skus: [CKI-IND-MIN-180, CHO-IND-MIN-150], qty: [1, 2]}
+      - {skus: [CKI-IND-FAM-600], qty: [1, 1], share_of_orders: 0.1}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {occasion_ideas: 0.75, indulgence_treats: 0.25}
+    pages_per_explore: [1, 2]
+    traffic: {organic: 0.4, email: 0.3, none: 0.3}
+  current: *adapted
+
+constraints:
+  baseline.family_pack_orders: ">= 3"
+  window.family_pack_orders: "<= 1"                      # HS02_ORD_FAMILY_PACK_DECLINE
+  baseline.small_format_snack_orders: "== 0"
+  window.small_format_snack_orders: ">= 3"               # HS02_ORD_SMALL_FORMAT_TRIAL (new)
+  baseline.occasion_content_views: "<= 1"
+  window.occasion_content_views: ">= 4"                  # HS02_WEB_OCCASION_SHIFT (rising, >= 2)
+  window.indulgent_orders: ">= 6"                        # HS02_ORD_CATEGORY_KEPT: the category stays
+  window.promotion_orders: "== 0"                        # must not: promotion-driven
+  window.theme_views.balance_or_wellness: "== 0"
+
+boundary:
+  overrides:
+    baseline: {explore_sessions_per_month: [0, 0]}
+    window: {explore_sessions_per_month: [0, 1], pages_per_explore: [1, 1], explore_topics: {occasion_ideas: 1.0}}
+  constraints:
+    baseline.occasion_content_views: "== 0"
+    window.occasion_content_views: "== 2"
+
+expect:
+  must_trigger: [HS02_ORD_FAMILY_PACK_DECLINE, HS02_WEB_OCCASION_SHIFT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_ORD_CATEGORY_KEPT]
+  must_not: [HS02_COUNTER_PROMO_DRIVEN, HS01_WEB_THEME_MIX, HS01_COUNTER_CATEGORY_EXIT]
+  golden: {hs02_status: supported, audience: hs02_ritual_adapters, need_state.primary_use_case: HS02,
+           need_state.confidence: "high|medium", hs01_status: "!supported", hs04_status: "!supported", hs08_status: "!supported"}
