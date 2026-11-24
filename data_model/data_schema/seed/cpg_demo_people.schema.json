@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cpg_demo_people",
+  "description": "Stable synthetic people for client cpg_demo: the ids and personal details every source sample reuses, so the same person carries the same Contact, login and web ids across Salesforce, orders and clickstream.",
+  "x-schema-kind": "seed_master",
+  "x-layer": "seed",
+  "x-client-id": "cpg_demo",
+  "x-file": "data/seed/cpg_demo_people.csv",
+  "x-file-format": "csv (UTF-8, header row, comma-delimited, empty string = null)",
+  "x-grain": "one row per person",
+  "x-primary-key": [
+    "contact_id"
+  ],
+  "x-used-by": [
+    "scripts/build_sample_salesforce.py",
+    "scripts/build_sample_clickstream.py"
+  ],
+  "x-rules": [
+    "Generator input only: read by the sample builders, never by harmonize, curated or golden.",
+    "contact_id, login_user_id, email and web_user_id are unique per person."
+  ],
+  "x-column-order": [
+    "contact_id",
+    "login_user_id",
+    "salutation",
+    "first_name",
+    "middle_name",
+    "last_name",
+    "suffix",
+    "full_name",
+    "gender",
+    "email",
+    "phone",
+    "mobile_phone",
+    "mailing_street",
+    "mailing_city",
+    "mailing_state",
+    "mailing_postal_code",
+    "mailing_country",
+    "mailing_latitude",
+    "mailing_longitude",
+    "web_user_id"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contact_id",
+    "login_user_id",
+    "salutation",
+    "first_name",
+    "last_name",
+    "full_name",
+    "gender",
+    "email",
+    "phone",
+    "mobile_phone",
+    "mailing_street",
+    "mailing_city",
+    "mailing_state",
+    "mailing_postal_code",
+    "mailing_country",
+    "mailing_latitude",
+    "mailing_longitude"
+  ],
+  "properties": {
+    "contact_id": {
+      "type": "string",
+      "description": "Salesforce Contact.Id the person is delivered under",
+      "pattern": "^003[A-Za-z0-9]{12}$",
+      "x-pii": "none"
+    },
+    "login_user_id": {
+      "type": "string",
+      "description": "Salesforce User.Id of the person's web login",
+      "pattern": "^005[A-Za-z0-9]{12}$",
+      "x-pii": "none"
+    },
+    "salutation": {
+      "type": "string",
+      "description": "Salutation",
+      "enum": [
+        "Dr.",
+        "Mr.",
+        "Ms.",
+        "Mx."
+      ]
+    },
+    "first_name": {
+      "type": "string",
+      "description": "Given name",
+      "x-pii": "direct"
+    },
+    "middle_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Middle initial",
+      "x-pii": "direct"
+    },
+    "last_name": {
+      "type": "string",
+      "description": "Family name",
+      "x-pii": "direct"
+    },
+    "suffix": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Name suffix",
+      "enum": [
+        "Jr.",
+        "III",
+        null
+      ]
+    },
+    "full_name": {
+      "type": "string",
+      "description": "Salutation + first + middle + last (+ suffix)",
+      "x-pii": "direct"
+    },
+    "gender": {
+      "type": "string",
+      "description": "Gender as the source exports it",
+      "enum": [
+        "Female",
+        "Male",
+        "Nonbinary"
+      ]
+    },
+    "email": {
+      "type": "string",
+      "description": "Email address (example.com)",
+      "format": "email",
+      "x-pii": "direct"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Landline, NNN-NNN-NNNN",
+      "pattern": "^\\d{3}-\\d{3}-\\d{4}$",
+      "x-pii": "direct"
+    },
+    "mobile_phone": {
+      "type": "string",
+      "description": "Mobile, NNN-NNN-NNNN",
+      "pattern": "^\\d{3}-\\d{3}-\\d{4}$",
+      "x-pii": "direct"
+    },
+    "mailing_street": {
+      "type": "string",
+      "description": "Street address",
+      "x-pii": "direct"
+    },
+    "mailing_city": {
+      "type": "string",
+      "description": "City"
+    },
+    "mailing_state": {
+      "type": "string",
+      "description": "State / province code",
+      "pattern": "^[A-Z]{2}$"
+    },
+    "mailing_postal_code": {
+      "type": "string",
+      "description": "Postal code",
+      "x-pii": "quasi"
+    },
+    "mailing_country": {
+      "type": "string",
+      "description": "Country as the source exports it",
+      "enum": [
+        "USA",
+        "Canada"
+      ]
+    },
+    "mailing_latitude": {
+      "type": "string",
+      "description": "Latitude, decimal degrees",
+      "pattern": "^-?\\d+\\.\\d+$",
+      "x-pii": "quasi"
+    },
+    "mailing_longitude": {
+      "type": "string",
+      "description": "Longitude, decimal degrees",
+      "pattern": "^-?\\d+\\.\\d+$",
+      "x-pii": "quasi"
+    },
+    "web_user_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Web platform user id (userId) when the person has a web account",
+      "pattern": "^WEB-\\d{5}$"
+    }
+  }
+}

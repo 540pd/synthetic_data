@@ -17,7 +17,7 @@
   "notes": [
     "One raw record = one event. Sessions, browsers and consent are taken once per visit / browser with distinct_on.",
     "Duplicate deliveries of an eventId collapse to one digital_event row (distinct_on eventId).",
-    "Identity is recorded as refs (web.ga_client_id / salesforce.user_id / web.device_id); customer_id is resolved in golden.",
+    "Identity is recorded as refs (web.ga_client_id / salesforce.user_id / web.device_id); customer_id is resolved by identity resolution in the curated customer domain (customer_identity_map).",
     "gaClientId delivered as a JSON number (known defect) is read as text and may have lost digits: such events get a different browser_ref.",
     "customerId duplicates userId and is not mapped."
   ],

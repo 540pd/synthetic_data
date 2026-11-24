@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cpg_demo_products",
+  "description": "Product master for client cpg_demo at sub-brand level (cookies, chocolate, beauty): the product pages and product events the clickstream sample is generated from.",
+  "x-schema-kind": "seed_master",
+  "x-layer": "seed",
+  "x-client-id": "cpg_demo",
+  "x-file": "data/seed/cpg_demo_products.csv",
+  "x-file-format": "csv (UTF-8, header row, comma-delimited, empty string = null)",
+  "x-grain": "one row per product (sub-brand)",
+  "x-primary-key": [
+    "product_key"
+  ],
+  "x-used-by": [
+    "scripts/build_sample_clickstream.py"
+  ],
+  "x-rules": [
+    "Generator input only: read by the sample builders, never by harmonize, curated or golden."
+  ],
+  "x-column-order": [
+    "product_key",
+    "brand",
+    "sub_brand",
+    "category",
+    "product_line",
+    "product_name",
+    "indulgence_tier",
+    "price_usd",
+    "page_path"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "product_key",
+    "brand",
+    "sub_brand",
+    "category",
+    "product_line",
+    "product_name",
+    "indulgence_tier",
+    "price_usd",
+    "page_path"
+  ],
+  "properties": {
+    "product_key": {
+      "type": "string",
+      "description": "Product key '<brand>-<sub_brand>'",
+      "pattern": "^Brand_[A-Za-z]+-[A-Za-z]+_SB_[A-Za-z0-9]+$"
+    },
+    "brand": {
+      "type": "string",
+      "description": "Brand",
+      "enum": [
+        "Brand_Chocolate",
+        "Brand_Cookies",
+        "Brand_Serum",
+        "Brand_Sunscreen"
+      ]
+    },
+    "sub_brand": {
+      "type": "string",
+      "description": "Sub-brand",
+      "enum": [
+        "Chocolate_SB_Classic",
+        "Chocolate_SB_Indulge",
+        "Cookies_SB_Indulge",
+        "Cookies_SB_Wellness",
+        "Serum_SB_AgeCare",
+        "Serum_SB_Hydra01",
+        "Sunscreen_SB_Daily",
+        "Sunscreen_SB_Protection"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "description": "Category",
+      "enum": [
+        "Beauty",
+        "Chocolate",
+        "Cookies"
+      ]
+    },
+    "product_line": {
+      "type": "string",
+      "description": "Product line",
+      "enum": [
+        "Chocolate",
+        "Cookies",
+        "Serum",
+        "Sunscreen"
+      ]
+    },
+    "product_name": {
+      "type": "string",
+      "description": "Display name"
+    },
+    "indulgence_tier": {
+      "type": "string",
+      "description": "Indulgence tier (HS01 reads it)",
+      "enum": [
+        "indulgent",
+        "classic",
+        "better_for_you",
+        "not_applicable"
+      ]
+    },
+    "price_usd": {
+      "type": "string",
+      "description": "Reference web price in USD",
+      "pattern": "^\\d+\\.\\d{2}$"
+    },
+    "page_path": {
+      "type": "string",
+      "description": "Product page path on the web shop",
+      "pattern": "^/products/[a-z0-9_]+$"
+    }
+  }
+}

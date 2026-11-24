@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cpg_demo_skus",
+  "description": "SKU master for client cpg_demo: each product in its pack sizes, with Salesforce Product2 ids, prices and on-pack claims. The Salesforce product and order samples are generated from it.",
+  "x-schema-kind": "seed_master",
+  "x-layer": "seed",
+  "x-client-id": "cpg_demo",
+  "x-file": "data/seed/cpg_demo_skus.csv",
+  "x-file-format": "csv (UTF-8, header row, comma-delimited, empty string = null)",
+  "x-grain": "one row per SKU (product x pack size)",
+  "x-primary-key": [
+    "product2_id"
+  ],
+  "x-used-by": [
+    "scripts/build_sample_orders.py",
+    "scripts/cpg_demo_baskets.py"
+  ],
+  "x-rules": [
+    "Generator input only: read by the sample builders, never by harmonize, curated or golden.",
+    "product_key must exist in cpg_demo_products; brand, sub_brand, category, product_line and indulgence_tier repeat that product's values."
+  ],
+  "x-column-order": [
+    "product2_id",
+    "sku",
+    "product_key",
+    "brand",
+    "sub_brand",
+    "category",
+    "product_line",
+    "product_name",
+    "indulgence_tier",
+    "pack_size",
+    "pack_count",
+    "net_quantity",
+    "net_unit",
+    "list_price_usd",
+    "nutrition_claims",
+    "sourcing_claims"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "product2_id",
+    "sku",
+    "product_key",
+    "brand",
+    "sub_brand",
+    "category",
+    "product_line",
+    "product_name",
+    "indulgence_tier",
+    "pack_size",
+    "pack_count",
+    "net_quantity",
+    "net_unit",
+    "list_price_usd"
+  ],
+  "properties": {
+    "product2_id": {
+      "type": "string",
+      "description": "Salesforce Product2.Id the SKU is delivered under",
+      "pattern": "^01t[A-Za-z0-9]{12}$"
+    },
+    "sku": {
+      "type": "string",
+      "description": "Stock keeping unit '<CAT>-<TIER>-<PACK>-<NNN>'",
+      "pattern": "^[A-Z]{3}-[A-Z]{3}-[A-Z]{3}-\\d{3}$"
+    },
+    "product_key": {
+      "type": "string",
+      "description": "Product key; joins cpg_demo_products.product_key",
+      "pattern": "^Brand_[A-Za-z]+-[A-Za-z]+_SB_[A-Za-z0-9]+$"
+    },
+    "brand": {
+      "type": "string",
+      "description": "Brand",
+      "enum": [
+        "Brand_Chocolate",
+        "Brand_Cookies",
+        "Brand_Serum",
+        "Brand_Sunscreen"
+      ]
+    },
+    "sub_brand": {
+      "type": "string",
+      "description": "Sub-brand",
+      "enum": [
+        "Chocolate_SB_Classic",
+        "Chocolate_SB_Indulge",
+        "Cookies_SB_Indulge",
+        "Cookies_SB_Wellness",
+        "Serum_SB_AgeCare",
+        "Serum_SB_Hydra01",
+        "Sunscreen_SB_Daily",
+        "Sunscreen_SB_Protection"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "description": "Category",
+      "enum": [
+        "Beauty",
+        "Chocolate",
+        "Cookies"
+      ]
+    },
+    "product_line": {
+      "type": "string",
+      "description": "Product line",
+      "enum": [
+        "Chocolate",
+        "Cookies",
+        "Serum",
+        "Sunscreen"
+      ]
+    },
+    "product_name": {
+      "type": "string",
+      "description": "Display name including pack and net quantity"
+    },
+    "indulgence_tier": {
+      "type": "string",
+      "description": "Indulgence tier (HS01 reads it)",
+      "enum": [
+        "indulgent",
+        "classic",
+        "better_for_you",
+        "not_applicable"
+      ]
+    },
+    "pack_size": {
+      "type": "string",
+      "description": "Pack size (HS01 reads it)",
+      "enum": [
+        "mini",
+        "single",
+        "sharing",
+        "family"
+      ]
+    },
+    "pack_count": {
+      "type": "string",
+      "description": "Units in the pack",
+      "pattern": "^\\d+$"
+    },
+    "net_quantity": {
+      "type": "string",
+      "description": "Net quantity per pack",
+      "pattern": "^\\d+(\\.\\d+)?$"
+    },
+    "net_unit": {
+      "type": "string",
+      "description": "Unit of net_quantity",
+      "enum": [
+        "g",
+        "ml"
+      ]
+    },
+    "list_price_usd": {
+      "type": "string",
+      "description": "List price in USD",
+      "pattern": "^\\d+\\.\\d{2}$"
+    },
+    "nutrition_claims": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "On-pack nutrition claims, ';'-separated"
+    },
+    "sourcing_claims": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "On-pack sourcing claims, ';'-separated"
+    }
+  },
+  "x-references": {
+    "product_key": "cpg_demo_products.product_key"
+  }
+}

@@ -21,7 +21,7 @@ COLS = ["layer", "schema_kind", "client_id", "source_system", "source_object", "
 def rows_for(path):
     s = json.loads(path.read_text(encoding="utf-8"))
     kind = s.get("x-schema-kind")
-    if kind not in ("source_contract", "seed_manifest", "harmonized", "domain", "signal"):
+    if kind not in ("source_contract", "seed_manifest", "seed_master", "harmonized", "domain", "signal"):
         return []
     body = s.get("items", s)
     props = s.get("x-fields") or body["properties"]  # nested contracts keep a flat leaf-path map in x-fields

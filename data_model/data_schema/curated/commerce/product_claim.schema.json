@@ -31,7 +31,7 @@
     "grain": "One row per source order / order line / product. Nothing is aggregated. Built from harmonized source tables; each row keeps the lineage of the source record it came from.",
     "lineage": "Every entity carries client_id, source_system, source_object, source_record_id.",
     "ids": "Entity ids are source-scoped and deterministic: '<source_system>:<source_object>:<source_record_id>'.",
-    "identity_refs": "The buyer is an identity reference (e.g. salesforce.contact_id:<id>); customer_id is resolved through identity_link in golden. Guest orders carry no buyer ref and are linked through channel_order_ref = the web transaction id.",
+    "identity_refs": "The buyer is an identity reference (e.g. salesforce.contact_id:<id>); customer_id is resolved through customer_identity_map (identity resolution in the curated customer domain). Guest orders carry no buyer ref and are linked through channel_order_ref = the web transaction id.",
     "taxonomies": "sales_channel, order_status, category, indulgence_tier and pack_size use canonical values owned by this model.",
     "derived": "No derived measures (purchase frequency, pack mix shares, basket composition flags, spend trends). Those belong in curated.",
     "money": "Amounts in the order currency as delivered; currency is ISO 4217.",
