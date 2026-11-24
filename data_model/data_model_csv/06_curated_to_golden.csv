@@ -129,3 +129,17 @@ customer_features,spend_total_direction,string,N,none,indicator,customer_signal_
 customer_features,promotion_order_share_baseline,number,N,none,indicator,customer_signal_change (promotion_order_share).baseline_value,Share of orders with a promotion code: baseline value.,Built
 customer_features,promotion_order_share_window,number,N,none,indicator,customer_signal_change (promotion_order_share).window_value,Share of orders with a promotion code: window value.,Built
 customer_features,promotion_order_share_direction,string,N,none,indicator,customer_signal_change (promotion_order_share).direction,"Share of orders with a promotion code: direction (new, rising, stable, declining, stopped).",Built
+customer_need_state,customer_id,string,Y,none,need_state,customer_360.customer_id,Customer.,Built
+customer_need_state,as_of_date,date,Y,none,need_state,customer_360.as_of_date,Snapshot date.,Built
+customer_need_state,client_id,string,N,none,need_state,customer_360.client_id,Client / tenant.,Built
+customer_need_state,primary_use_case,string,N,none,need_state,customer_360 hsNN_status; hs_customer_evidence,"Best candidate: supported before partial, then score, then core count.",Built
+customer_need_state,primary_status,string,N,none,need_state,customer_360 hsNN_status,Status of the primary use case.,Built
+customer_need_state,primary_need,string,N,none,need_state,use_case_catalog.understanding_need,Understanding Need of the primary use case.,Built
+customer_need_state,primary_brand_act,string,N,none,need_state,use_case_catalog.brand_act,Brand Act of the primary use case.,Built
+customer_need_state,primary_score,integer,N,none,need_state,hs_customer_evidence,2 x core + supporting evidence of the primary use case.,Built
+customer_need_state,confidence,string,N,none,need_state,derived,"high = primary supported, no credible alternative; medium = alternative partial; low = two supported readings or primary partial; none = no candidate.",Built
+customer_need_state,alternative_use_case,string,N,none,need_state,customer_360 hsNN_status; hs_customer_evidence,Next candidate with at least one core evidence item.,Built
+customer_need_state,alternative_status,string,N,none,need_state,customer_360 hsNN_status,Status of the alternative.,Built
+customer_need_state,alternative_score,integer,N,none,need_state,hs_customer_evidence,2 x core + supporting evidence of the alternative.,Built
+customer_need_state,is_ambiguous,boolean,N,none,need_state,derived,True when the alternative is also supported.,Built
+customer_need_state,rationale,string,N,none,need_state,derived,"Readable summary of candidates, scores and the decision.",Built

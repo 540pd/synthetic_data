@@ -69,3 +69,26 @@ def test_claim_curious_browsers_read_but_do_not_switch(raw):
         assert buy[(c, "window")]["claim_units"] == 0, c
         assert buy[(c, "window")]["orders"] >= 2, c
         assert contacts[c]["Declared_Preferences__c"] == "", c
+
+
+def test_juggler_shows_both_readings():
+    """P03: treats move to small packs (HS01) while chocolate moves to responsibly sourced Classic (HS04)."""
+    cfg, _, _, written, problems = build(["P03"], quiet=True)
+    assert {k: v for k, v in problems.items() if v} == {}
+    read = lambda ds: list(csv.DictReader(written[ds][0].open(encoding="utf-8")))
+    products = {p["Id"]: p for p in read("salesforce_product")}
+    lines = defaultdict(list)
+    for li in read("salesforce_order_item"):
+        lines[li["OrderId"]].append((products[li["Product2Id"]], int(li["Quantity"])))
+    phase = lambda s: cfg.phase_of(date.fromisoformat(s[:10]))
+    agg = defaultdict(lambda: defaultdict(int))
+    for o in read("salesforce_order"):
+        k = (o["BillToContactId"], phase(o["OrderedDate"]))
+        for p, q in lines[o["Id"]]:
+            if p["Indulgence_Tier__c"] == "indulgent":
+                agg[k]["small" if p["Pack_Size__c"] in ("mini", "single") else "large"] += q
+            agg[k]["claim"] += q if p["Sourcing_Claims__c"] else 0
+    for c in (r["Id"] for r in read("contact")):
+        b, w = agg[(c, "baseline")], agg[(c, "window")]
+        assert b["small"] == 0 and w["small"] > w["large"], c
+        assert b["claim"] == 0 and w["claim"] >= 3, c

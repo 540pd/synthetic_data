@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customer_need_state",
+  "description": "The customer's most likely need state across all Hidden Signals: primary use case with its Understanding Need and Brand Act, confidence, and the credible alternative reading.",
+  "x-schema-kind": "golden",
+  "x-layer": "golden",
+  "x-model-version": "0.1.0",
+  "x-file": "data/golden/customer_need_state.csv",
+  "x-grain": "one row per customer_id per as_of_date",
+  "x-primary-key": [
+    "customer_id",
+    "as_of_date"
+  ],
+  "x-source-tables": [
+    "golden.customer_360",
+    "curated.signals.hs_customer_evidence",
+    "data_model/signal_model/use_case_catalog.csv"
+  ],
+  "x-parameters": {
+    "as_of_date": "same as the signal model (data_model/signal_model/tables.json)",
+    "window": "same window and baseline as the signal model",
+    "valid_order": "sales_order with order_status <> 'cancelled'"
+  },
+  "x-conventions": {
+    "survivorship": "Per attribute: source priority (Contact > User lowercase block > web), then most recent, then most complete; profile_source and profile_source_record_id record the winning record.",
+    "consent_gate": "Reachability is usable for activation only when the matching consent is opt_in; 'unknown' is not consent.",
+    "anonymous_customers": "Anonymous customers (browser-anchored) keep a customer_360 row but are never activatable.",
+    "snapshots": "One row per customer per as_of_date; earlier snapshots are kept by appending (pending the history decision).",
+    "pii": "Direct identifiers are flagged x-pii = direct so a masked view can hide them.",
+    "hs_status": "per use case: counter = any counter-evidence supports; supported = core web AND core orders evidence support (evidence_strength from hs_evidence_catalog); partial = any core evidence; none = supporting evidence only, or none",
+    "need_state": "Candidates = use cases with status supported or partial (counter rules a reading out). score = 2 x core + supporting evidence. Primary = best candidate (supported before partial, then score, then core count). Alternative = next candidate with at least one core item. Confidence: high = primary supported, no credible alternative; medium = primary supported, alternative partial; low = two supported readings (ambiguous) or primary only partial; none = no candidate.",
+    "audience_gate": "An audience takes a customer only when its status column matches AND customer_need_state names that use case as primary with confidence high or medium; ambiguous customers wait until one reading dominates."
+  },
+  "x-column-order": [
+    "customer_id",
+    "as_of_date",
+    "client_id",
+    "primary_use_case",
+    "primary_status",
+    "primary_need",
+    "primary_brand_act",
+    "primary_score",
+    "confidence",
+    "alternative_use_case",
+    "alternative_status",
+    "alternative_score",
+    "is_ambiguous",
+    "rationale"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "customer_id",
+    "as_of_date",
+    "client_id",
+    "confidence",
+    "is_ambiguous",
+    "rationale"
+  ],
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "description": "Customer",
+      "x-derivation": "from customer_360.customer_id: Customer.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "need_state"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Snapshot date",
+      "x-derivation": "from customer_360.as_of_date: Snapshot date.",
+      "x-golden-type": "date",
+      "x-pii": "none",
+      "x-group": "need_state"
+    },
+    "client_id": {
+      "type": "string",
+      "description": "Client",
+      "x-derivation": "from customer_360.client_id: Client / tenant.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "need_state"
+    },
+    "primary_use_case": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Most likely Hidden Signal",
+      "x-derivation": "from customer_360 hsNN_status; hs_customer_evidence: Best candidate: supported before partial, then score, then core count.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "need_state"
+    },
+    "primary_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "supported",
+        "partial",
+        null
+      ],
+      "description": "Status of the primary use case",
+      "x-derivation": "from customer_360 hsNN_status: Status of the primary use case.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "need_state"
+    },
+    "primary_need": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Understanding Need",
+      "x-derivation": "from use_case_catalog.understanding_need: Understanding Need of the primary use case.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "need_state"
+    },
+    "primary_brand_act": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Brand Act",
+      "x-derivation": "from use_case_catalog.brand_act: Brand Act of the primary use case.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "need_state"
+    },
+    "primary_score": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Evidence score of the primary",
+      "x-derivation": "from hs_customer_evidence: 2 x core + supporting evidence of the primary use case.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "need_state"
+    },
+    "confidence": {
+      "type": "string",
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        "none"
+      ],
+      "description": "Confidence in the primary reading",
+      "x-derivation": "from derived: high = primary supported, no credible alternative; medium = alternative partial; low = two supported readings or primary partial; none = no candidate.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "need_state"
+    },
+    "alternative_use_case": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Credible alternative reading",
+      "x-derivation": "from customer_360 hsNN_status; hs_customer_evidence: Next candidate with at least one core evidence item.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "need_state"
+    },
+    "alternative_status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "supported",
+        "partial",
+        null
+      ],
+      "description": "Status of the alternative",
+      "x-derivation": "from customer_360 hsNN_status: Status of the alternative.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "need_state"
+    },
+    "alternative_score": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Evidence score of the alternative",
+      "x-derivation": "from hs_customer_evidence: 2 x core + supporting evidence of the alternative.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "need_state"
+    },
+    "is_ambiguous": {
+      "type": "boolean",
+      "description": "Two supported readings",
+      "x-derivation": "from derived: True when the alternative is also supported.",
+      "x-golden-type": "boolean",
+      "x-pii": "none",
+      "x-group": "need_state"
+    },
+    "rationale": {
+      "type": "string",
+      "description": "Why this reading",
+      "x-derivation": "from derived: Readable summary of candidates, scores and the decision.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "need_state"
+    }
+  }
+}

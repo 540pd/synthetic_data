@@ -129,3 +129,17 @@ customer_features,spend_total_direction,string,false,false,none,indicator,new;ri
 customer_features,promotion_order_share_baseline,number,false,false,none,indicator,,customer_signal_change (promotion_order_share).baseline_value,Share of orders with a promotion code: baseline value.,Share of orders with a promotion code: baseline value
 customer_features,promotion_order_share_window,number,false,false,none,indicator,,customer_signal_change (promotion_order_share).window_value,Share of orders with a promotion code: window value.,Share of orders with a promotion code: window value
 customer_features,promotion_order_share_direction,string,false,false,none,indicator,new;rising;stable;declining;stopped;no_activity;insufficient_data,customer_signal_change (promotion_order_share).direction,"Share of orders with a promotion code: direction (new, rising, stable, declining, stopped).","Share of orders with a promotion code: direction (new, rising, stable, declining, stopped)"
+customer_need_state,customer_id,string,true,true,none,need_state,,customer_360.customer_id,Customer.,Customer
+customer_need_state,as_of_date,date,true,true,none,need_state,,customer_360.as_of_date,Snapshot date.,Snapshot date
+customer_need_state,client_id,string,true,false,none,need_state,,customer_360.client_id,Client / tenant.,Client
+customer_need_state,primary_use_case,string,false,false,none,need_state,,customer_360 hsNN_status; hs_customer_evidence,"Best candidate: supported before partial, then score, then core count.",Most likely Hidden Signal
+customer_need_state,primary_status,string,false,false,none,need_state,supported;partial,customer_360 hsNN_status,Status of the primary use case.,Status of the primary use case
+customer_need_state,primary_need,string,false,false,none,need_state,,use_case_catalog.understanding_need,Understanding Need of the primary use case.,Understanding Need
+customer_need_state,primary_brand_act,string,false,false,none,need_state,,use_case_catalog.brand_act,Brand Act of the primary use case.,Brand Act
+customer_need_state,primary_score,integer,false,false,none,need_state,,hs_customer_evidence,2 x core + supporting evidence of the primary use case.,Evidence score of the primary
+customer_need_state,confidence,string,true,false,none,need_state,high;medium;low;none,derived,"high = primary supported, no credible alternative; medium = alternative partial; low = two supported readings or primary partial; none = no candidate.",Confidence in the primary reading
+customer_need_state,alternative_use_case,string,false,false,none,need_state,,customer_360 hsNN_status; hs_customer_evidence,Next candidate with at least one core evidence item.,Credible alternative reading
+customer_need_state,alternative_status,string,false,false,none,need_state,supported;partial,customer_360 hsNN_status,Status of the alternative.,Status of the alternative
+customer_need_state,alternative_score,integer,false,false,none,need_state,,hs_customer_evidence,2 x core + supporting evidence of the alternative.,Evidence score of the alternative
+customer_need_state,is_ambiguous,boolean,true,false,none,need_state,,derived,True when the alternative is also supported.,Two supported readings
+customer_need_state,rationale,string,true,false,none,need_state,,derived,"Readable summary of candidates, scores and the decision.",Why this reading

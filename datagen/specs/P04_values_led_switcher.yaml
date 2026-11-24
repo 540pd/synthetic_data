@@ -81,4 +81,4 @@ boundary:
 expect:
   must_trigger: [HS04_WEB_VALUES_CONTENT, HS04_ORD_CLAIM_SHIFT, HS04_PROFILE_DECLARED_VALUES, HS04_ORD_SPEND_HELD]
   must_not: [HS04_COUNTER_PROMO_SWITCH, HS04_COUNTER_CATEGORY_EXIT, HS01_WEB_THEME_MIX, HS01_PROFILE_DECLARED_BALANCE]
-  golden: {hs04_status: supported, audience: hs04_values_led, hs01_status: "!supported"}
+  golden: {hs04_status: supported, audience: hs04_values_led, hs01_status: "!supported", need_state.primary_use_case: HS04, need_state.confidence: high}

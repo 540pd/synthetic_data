@@ -40,6 +40,7 @@ def pipeline():
         evidence[(e["customer_id"], e["evidence_code"])] = e["supports"] == "true"
     return {"logs": logs, "customers": customers, "evidence": evidence,
             "c360": {r["customer_id"]: r for r in rd("data/golden/customer_360.csv")},
+            "need": {r["customer_id"]: r for r in rd("data/golden/customer_need_state.csv")},
             "audience": {(r["audience_id"], r["customer_id"]) for r in rd("data/golden/customer_audience.csv")}}
 
 
@@ -82,9 +83,12 @@ def test_golden_output(pipeline, prof, no):
     cust = pipeline["customers"][(prof.profile_id, no)]
     row = pipeline["c360"][cust]
     for col, want in prof.expect.golden.items():
-        negate, value = want.startswith("!"), want.lstrip("!")
-        if col == "audience":
-            member = (value, cust) in pipeline["audience"]
-            assert member != negate, f"{'in' if member else 'not in'} audience {value}"
-        else:
-            assert (row[col] == value) != negate, f"{col}={row[col]!r}, want {want!r}"
+        if col == "audience":                                   # "a, !b": member of a, not of b
+            for item in (x.strip() for x in want.split(",")):
+                negate, value = item.startswith("!"), item.lstrip("!")
+                member = (value, cust) in pipeline["audience"]
+                assert member != negate, f"{'in' if member else 'not in'} audience {value}"
+            continue
+        negate, options = want.startswith("!"), want.lstrip("!").split("|")   # "a|b" = one of; "!a" = anything but a
+        got = pipeline["need"][cust][col[len("need_state."):]] if col.startswith("need_state.") else row[col]
+        assert (got in options) != negate, f"{col}={got!r}, want {want!r}"

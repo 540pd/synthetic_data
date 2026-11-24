@@ -3,87 +3,87 @@
   "stage": "curated_domain",
   "tables": {
     "consent": {
-      "rows": 2499,
+      "rows": 2934,
       "quarantined": 0,
       "file": "data/curated/customer/consent.csv",
       "by_source": {
-        "salesforce:Contact": 180,
-        "web_analytics:visit": 2319
+        "salesforce:Contact": 210,
+        "web_analytics:visit": 2724
       }
     },
     "contact_point": {
-      "rows": 240,
+      "rows": 280,
       "quarantined": 0,
       "file": "data/curated/customer/contact_point.csv",
       "by_source": {
-        "salesforce:Contact": 240
+        "salesforce:Contact": 280
       }
     },
     "customer_identity_map": {
-      "rows": 815,
+      "rows": 950,
       "quarantined": 0,
       "file": "data/curated/customer/customer_identity_map.csv",
       "by_source": {
-        "None:None": 815
+        "None:None": 950
       }
     },
     "customer_registry": {
-      "rows": 60,
+      "rows": 70,
       "quarantined": 0,
       "file": "data/curated/customer/customer_registry.csv",
       "by_source": {
-        "None:None": 60
+        "None:None": 70
       }
     },
     "digital_event": {
-      "rows": 2864,
+      "rows": 3485,
       "quarantined": 0,
       "file": "data/curated/engagement/digital_event.csv",
       "by_source": {
-        "web_analytics:event": 2864
+        "web_analytics:event": 3485
       }
     },
     "digital_session": {
-      "rows": 773,
+      "rows": 908,
       "quarantined": 0,
       "file": "data/curated/engagement/digital_session.csv",
       "by_source": {
-        "web_analytics:visit": 773
+        "web_analytics:visit": 908
       }
     },
     "identity_link": {
-      "rows": 1168,
+      "rows": 1362,
       "quarantined": 0,
       "file": "data/curated/customer/identity_link.csv",
       "by_source": {
-        "salesforce:Contact": 180,
-        "salesforce:Order": 353,
-        "salesforce:User": 128,
-        "web_analytics:event": 507
+        "salesforce:Contact": 210,
+        "salesforce:Order": 412,
+        "salesforce:User": 148,
+        "web_analytics:event": 592
       }
     },
     "individual": {
-      "rows": 60,
+      "rows": 70,
       "quarantined": 0,
       "file": "data/curated/customer/individual.csv",
       "by_source": {
-        "salesforce:Contact": 60
+        "salesforce:Contact": 70
       }
     },
     "login": {
-      "rows": 64,
+      "rows": 74,
       "quarantined": 0,
       "file": "data/curated/customer/login.csv",
       "by_source": {
-        "salesforce:User": 64
+        "salesforce:User": 74
       }
     },
     "loyalty_membership": {
-      "rows": 50,
+      "rows": 60,
       "quarantined": 0,
       "file": "data/curated/customer/loyalty_membership.csv",
       "by_source": {
-        "salesforce:Contact": 50
+        "salesforce:Contact": 60
       }
     },
     "product": {
@@ -103,32 +103,32 @@
       }
     },
     "profile_attribute": {
-      "rows": 420,
+      "rows": 500,
       "quarantined": 0,
       "file": "data/curated/customer/profile_attribute.csv",
       "by_source": {
-        "salesforce:Contact": 420
+        "salesforce:Contact": 500
       }
     },
     "sales_order": {
-      "rows": 653,
+      "rows": 788,
       "quarantined": 0,
       "file": "data/curated/commerce/sales_order.csv",
       "by_source": {
-        "salesforce:Order": 653
+        "salesforce:Order": 788
       }
     },
     "sales_order_line": {
-      "rows": 934,
+      "rows": 1151,
       "quarantined": 0,
       "file": "data/curated/commerce/sales_order_line.csv",
       "by_source": {
-        "salesforce:OrderItem": 934
+        "salesforce:OrderItem": 1151
       }
     }
   },
   "identity_status": {
-    "resolved": 807,
+    "resolved": 942,
     "unresolved": 8
   },
   "load_notes": {}

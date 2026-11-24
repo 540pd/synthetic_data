@@ -186,7 +186,37 @@ for cust, reg in sorted(registry.items()):
         row[f"{uc}_sources_converging"] = len({e["evidence_source"] for e in sup})
         row[f"{uc}_counter_evidence"] = status == "counter"
         row[f"_{uc}_codes"] = "; ".join(sorted(e["evidence_code"] for e in sup))
+        row[f"_{uc}_core"] = sum(e["evidence_strength"] == "core" for e in sup)
+        row[f"_{uc}_score"] = 2 * row[f"_{uc}_core"] + sum(e["evidence_strength"] == "supporting" for e in sup)
     c360.append(row)
+
+# ---------------------------------------------------------------- customer_need_state (primary reading, confidence, alternative)
+catalog = {r["use_case"].lower(): r for r in csv.DictReader((ROOT / "data_model/signal_model/use_case_catalog.csv").open(encoding="utf-8"))}
+need_state, primary_of = [], {}
+for r in c360:
+    cands = sorted(((uc, r[f"{uc}_status"], r[f"_{uc}_score"], r[f"_{uc}_core"]) for uc in use_cases
+                    if r[f"{uc}_status"] in ("supported", "partial")),
+                   key=lambda c: (c[1] != "supported", -c[2], -c[3], c[0]))
+    prim = cands[0] if cands else None
+    alt = next((c for c in cands[1:] if c[3] >= 1), None)
+    if not prim:
+        conf = "none"
+    elif prim[1] == "supported" and alt and alt[1] == "supported":
+        conf = "low"
+    elif prim[1] == "supported":
+        conf = "medium" if alt else "high"
+    else:
+        conf = "low"
+    up = lambda uc: uc.upper() if uc else None
+    primary_of[r["customer_id"]] = (up(prim[0]) if prim else None, conf)
+    need_state.append({
+        "customer_id": r["customer_id"], "as_of_date": AS_OF, "client_id": CLIENT,
+        "primary_use_case": up(prim[0]) if prim else None, "primary_status": prim[1] if prim else None,
+        "primary_need": catalog[prim[0]]["understanding_need"] if prim else None,
+        "primary_brand_act": catalog[prim[0]]["brand_act"] if prim else None, "primary_score": prim[2] if prim else None,
+        "confidence": conf, "alternative_use_case": up(alt[0]) if alt else None, "alternative_status": alt[1] if alt else None,
+        "alternative_score": alt[2] if alt else None, "is_ambiguous": bool(prim and alt and prim[1] == alt[1] == "supported"),
+        "rationale": "; ".join(f"{up(c[0])} {c[1]} score {c[2]} (core {c[3]})" for c in cands) or "no supported or partial reading"})
 
 # ---------------------------------------------------------------- customer_audience (definitions are rows in audiences.csv)
 previous = {}
@@ -199,6 +229,9 @@ audience_rows = []
 for a in csv.DictReader((GM / "audiences.csv").open(encoding="utf-8")):
     for r in c360:
         if str(r.get(a["status_column"])) != a["status_value"]:
+            continue
+        prim, conf = primary_of[r["customer_id"]]
+        if prim != a["use_case"] or conf not in ("high", "medium"):     # ambiguous or weaker reading: wait
             continue
         channels = [c for c, ok in (("email", r["can_email"]), ("sms", r["can_sms"]), ("web", r["can_personalize"])) if ok]
         audience_rows.append({
@@ -222,7 +255,8 @@ for cust in sorted(change):
     features.append(f)
 
 # ---------------------------------------------------------------- write + validate
-produced = {"customer_360": c360, "customer_audience": audience_rows, "customer_features": features}
+produced = {"customer_360": c360, "customer_audience": audience_rows, "customer_features": features,
+            "customer_need_state": need_state}
 schemas = {t: json.loads((SCHEMAS / f"{t}.schema.json").read_text(encoding="utf-8")) for t in produced}
 summary = write_valid_and_quarantine(produced, schemas, lambda t: GOLD / f"{t}.csv", GOLD / "_quarantine")
 for t, s in summary.items():

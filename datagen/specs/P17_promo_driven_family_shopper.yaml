@@ -56,4 +56,4 @@ expect:
   must_not: [HS01_WEB_THEME_MIX, HS01_WEB_QUESTIONS, HS01_PROFILE_DECLARED_BALANCE, HS01_ORD_PACK_MIX,
              HS01_ORD_CO_PURCHASE, HS01_COUNTER_RESTRICTION]
   chance_tolerance: {HS01_ORD_PACK_MIX: 0.2, HS01_ORD_CO_PURCHASE: 0.2}   # noisy order items: at most 2 of 10 users by chance
-  golden: {hs01_status: "!supported", audience: "!hs01_balance_treaters", hs04_status: "!supported"}
+  golden: {hs01_status: "!supported", audience: "!hs01_balance_treaters", hs04_status: "!supported", need_state.confidence: "none|low"}

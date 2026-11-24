@@ -19,6 +19,16 @@ cpg_demo,salesforce,Contact,00380000P02U007,HS01,negative_control,,indulgence_se
 cpg_demo,salesforce,Contact,00380000P02U008,HS01,negative_control,,promotion_driven_family_shopper,,,P02,8,Cutting Back
 cpg_demo,salesforce,Contact,00380000P02U009,HS01,negative_control,,promotion_driven_family_shopper,,,P02,9,Cutting Back
 cpg_demo,salesforce,Contact,00380000P02U010,HS01,negative_control,,at_risk_customer,,,P02,10,Cutting Back (boundary user)
+cpg_demo,salesforce,Contact,00380000P03U001,HS01,ambiguous,HS04,loyal_premium_buyer,UN06,AU02,P03,1,Treat & Values Juggler
+cpg_demo,salesforce,Contact,00380000P03U002,HS01,ambiguous,HS04,loyal_premium_buyer,UN06,AU02,P03,2,Treat & Values Juggler
+cpg_demo,salesforce,Contact,00380000P03U003,HS01,ambiguous,HS04,loyal_premium_buyer,UN06,AU02,P03,3,Treat & Values Juggler
+cpg_demo,salesforce,Contact,00380000P03U004,HS01,ambiguous,HS04,loyal_premium_buyer,UN06,AU02,P03,4,Treat & Values Juggler
+cpg_demo,salesforce,Contact,00380000P03U005,HS01,ambiguous,HS04,loyal_premium_buyer,UN06,AU02,P03,5,Treat & Values Juggler
+cpg_demo,salesforce,Contact,00380000P03U006,HS01,ambiguous,HS04,brand_advocate,UN06,AU02,P03,6,Treat & Values Juggler
+cpg_demo,salesforce,Contact,00380000P03U007,HS01,ambiguous,HS04,brand_advocate,UN06,AU02,P03,7,Treat & Values Juggler
+cpg_demo,salesforce,Contact,00380000P03U008,HS01,ambiguous,HS04,brand_advocate,UN06,AU02,P03,8,Treat & Values Juggler
+cpg_demo,salesforce,Contact,00380000P03U009,HS01,ambiguous,HS04,brand_advocate,UN06,AU02,P03,9,Treat & Values Juggler
+cpg_demo,salesforce,Contact,00380000P03U010,HS01,ambiguous,HS04,brand_advocate,UN06,AU02,P03,10,Treat & Values Juggler
 cpg_demo,salesforce,Contact,00380000P04U001,HS04,positive,,brand_advocate,UN06,AU07,P04,1,Values-Led Switcher
 cpg_demo,salesforce,Contact,00380000P04U002,HS04,positive,,brand_advocate,UN06,AU07,P04,2,Values-Led Switcher
 cpg_demo,salesforce,Contact,00380000P04U003,HS04,positive,,brand_advocate,UN06,AU07,P04,3,Values-Led Switcher

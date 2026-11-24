@@ -12,7 +12,9 @@
     "anonymous_customers": "Anonymous customers (browser-anchored) keep a customer_360 row but are never activatable.",
     "snapshots": "One row per customer per as_of_date; earlier snapshots are kept by appending (pending the history decision).",
     "pii": "Direct identifiers are flagged x-pii = direct so a masked view can hide them.",
-    "hs_status": "per use case: counter = any counter-evidence supports; supported = core web AND core orders evidence support (evidence_strength from hs_evidence_catalog); partial = any core evidence; none = supporting evidence only, or none"
+    "hs_status": "per use case: counter = any counter-evidence supports; supported = core web AND core orders evidence support (evidence_strength from hs_evidence_catalog); partial = any core evidence; none = supporting evidence only, or none",
+    "need_state": "Candidates = use cases with status supported or partial (counter rules a reading out). score = 2 x core + supporting evidence. Primary = best candidate (supported before partial, then score, then core count). Alternative = next candidate with at least one core item. Confidence: high = primary supported, no credible alternative; medium = primary supported, alternative partial; low = two supported readings (ambiguous) or primary only partial; none = no candidate.",
+    "audience_gate": "An audience takes a customer only when its status column matches AND customer_need_state names that use case as primary with confidence high or medium; ambiguous customers wait until one reading dominates."
   },
   "tables": {
     "customer_360": {
@@ -64,6 +66,19 @@
       "source_tables": [
         "curated.signals.customer_signal_change",
         "data_model/signal_model/indicator_catalog.csv"
+      ]
+    },
+    "customer_need_state": {
+      "description": "The customer's most likely need state across all Hidden Signals: primary use case with its Understanding Need and Brand Act, confidence, and the credible alternative reading.",
+      "grain": "one row per customer_id per as_of_date",
+      "primary_key": [
+        "customer_id",
+        "as_of_date"
+      ],
+      "source_tables": [
+        "golden.customer_360",
+        "curated.signals.hs_customer_evidence",
+        "data_model/signal_model/use_case_catalog.csv"
       ]
     }
   }

@@ -94,6 +94,8 @@ GOLDEN_TABLES = {
 # (table, column, type, pk, pii, group, source, rule) - read from the golden model (data_model/golden_model/fields.csv)
 GOLDEN = [(r["table"], r["column"], r["type"], r["primary_key"] == "true", r["pii"], r["group"], r["source"], r["derivation"])
           for r in rd(DM / "golden_model" / "fields.csv")]
+_gm = json.loads((DM / "golden_model" / "tables.json").read_text(encoding="utf-8"))["tables"]
+GOLDEN_TABLES = {t: (v["description"], v["grain"], ", ".join(v["primary_key"])) for t, v in _gm.items()}
 GOLDEN_BUILT = {t: (ROOT / "data" / "golden" / f"{t}.csv").exists() for t in GOLDEN_TABLES}
 
 # ============================================================================ transformation rule catalogue
@@ -356,7 +358,8 @@ for (layer, t), (p, s) in sorted(schemas.items(), key=lambda kv: (str(kv[1][0]))
     catalog.append(["Curated", dom, t, "Built", "", "", desc, grain, ", ".join(s.get("x-primary-key", [])), "CSV", "per build", upstream, rel(p),
                     "build_curated_signals.py" if kind == "signal" else "build_curated_domain.py"])
 GOLDEN_UP = {"customer_360": "Curated: customer_registry; individual; contact_point; consent; loyalty_membership; login; sales_order; digital_session; digital_event; customer_purchase_monthly; customer_purchase_mix_monthly; customer_web_activity_monthly; customer_content_theme_monthly; customer_signal_change; hs_customer_evidence",
-             "customer_audience": "Golden: customer_360; Curated: hs_customer_evidence", "customer_features": "Curated: customer_signal_change; indicator catalogue"}
+             "customer_audience": "Golden: customer_360; customer_need_state; Curated: hs_customer_evidence", "customer_features": "Curated: customer_signal_change; indicator catalogue",
+             "customer_need_state": "Golden: customer_360; Curated: hs_customer_evidence; use case catalogue"}
 for t, (desc, grain, pk) in GOLDEN_TABLES.items():
     built = GOLDEN_BUILT[t]
     catalog.append(["Golden", "customer", t, "Built" if built else "Proposed", "", "", desc, grain, pk, "CSV", "per build", GOLDEN_UP[t],
