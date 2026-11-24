@@ -103,6 +103,7 @@ class Phase(Strict):
     explore_topics: dict[str, float] = {}
     pages_per_explore: Range = (2, 3)
     question_searches: Range = (0, 0)          # over the whole phase
+    search_terms: str = "hs01_question"        # vocabulary the phase's searches come from (catalog.SEARCH)
     promotion_events: list[str] = []           # orders_per_month are placed inside these US events' windows, at the promo price
     off_promo_orders_per_month: Range = (0, 0) # full-price orders outside the promotion windows
     traffic: dict[Literal["organic", "cpc", "email", "none", "social"], float] = {"organic": 0.6, "none": 0.25, "email": 0.15}

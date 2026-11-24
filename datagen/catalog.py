@@ -37,7 +37,8 @@ CONTENT = {
     "/nutrition/chocolate-portion-guide": ("Chocolate portion guide", "nutrition", "portion_guidance", None, "Chocolate"),
     "/nutrition/what-is-in-a-serving": ("What is in a serving", "nutrition", "portion_guidance", None, "Brand"),
     "/nutrition/cookies-nutrition": ("Cookies nutrition", "nutrition", "nutrition_facts", None, "Cookies"),
-    "/nutrition/low-sugar-choices": ("Low sugar choices", "nutrition", "nutrition_facts", None, "Cookies"),
+    "/nutrition/low-sugar-choices": ("Low sugar choices", "nutrition", "sugar_reduction", None, "Cookies"),
+    "/nutrition/cutting-back-on-sugar": ("Cutting back on sugar", "nutrition", "sugar_reduction", None, "Brand"),
     "/occasions/sharing-boxes": ("Sharing boxes", "occasions", "gifting_ideas", "sharing", "Chocolate"),
     "/occasions/gift-ideas": ("Gift ideas", "occasions", "gifting_ideas", "gifting", "Chocolate"),
     "/recipes/easy-cookie-recipes": ("Easy cookie recipes", "recipes", "recipes", "sharing", "Cookies"),
@@ -56,6 +57,7 @@ SEARCH = {
     "hs01_question": ["is a daily treat ok", "how many cookies is a portion", "can i still enjoy chocolate",
                       "what is a mindful treat", "how to enjoy treats and stay balanced", "should i stop eating chocolate"],
     "shop": ["cookies", "dark chocolate", "chocolate", "sharing box"],
+    "restriction": ["low sugar cookies", "sugar free chocolate", "no sugar snacks", "how to cut out sugar", "high protein snack"],
 }
 
 # Places used for addresses: city, state, postal code, latitude, longitude, time zone

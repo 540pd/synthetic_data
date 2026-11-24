@@ -1,0 +1,81 @@
+# P02 Cutting Back - HS01 negative control (Segments & profiles tab of the status doc)
+# Looks like HS01 at first (nutrition interest, fewer treats) but is leaving the category in a restriction-led way.
+profile_id: P02
+name: Cutting Back
+use_case: HS01
+role: negative_control
+
+users:
+  count: 10
+  personas: [health_and_wellness_seeker, health_and_wellness_seeker, health_and_wellness_seeker, health_and_wellness_seeker,
+             indulgence_seeker, indulgence_seeker, indulgence_seeker, promotion_driven_family_shopper,
+             promotion_driven_family_shopper, at_risk_customer]
+  boundary_user: 10                      # exactly 2 restriction views and no balance views: the counter just holds
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2023-06-01, 2025-10-31]
+  loyalty: {tiers: [bronze], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [single, 1, young_professional]
+    - [couple, 2, established_family]
+    - [family_teens, 4, established_family]
+  declared_preferences: {values: [low_sugar], updated: M-3}   # declared as the cutting back starts
+  preferred_category: [cookies]
+
+# Cutting back on treats does not extend to buying Halloween candy or holiday treats for the household
+seasonal_effects: {halloween: 0.0, back_to_school: 0.0, thanksgiving: 0.1, labor_day: 0.0}
+
+phases:
+  baseline:                              # M-6..M-4: regular treat buying
+    orders_per_month: [1, 2]
+    channel_mix: {app: 0.5, web: 0.5}
+    basket:
+      - {skus: [CKI-IND-FAM-600, CKI-IND-SHR-300, CHO-IND-SGL-045], qty: [1, 2]}
+    browse_sessions_per_month: [1, 1]
+  window:                                # M-3..M-1: treats stop; at most a Wellness pack; restriction-led content
+    orders_per_month: [0, 1]
+    channel_mix: {app: 0.6, web: 0.4}
+    basket:
+      - {skus: [CKI-WEL-SGL-045, CKI-WEL-SHR-250], qty: [1, 1]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {sugar_reduction: 0.7, nutrition_facts: 0.3}
+    pages_per_explore: [1, 2]
+    question_searches: [1, 2]
+    search_terms: restriction
+  current:
+    orders_per_month: [0, 1]
+    channel_mix: {app: 0.6, web: 0.4}
+    basket:
+      - {skus: [CKI-WEL-SGL-045, CKI-WEL-SHR-250], qty: [1, 1]}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {sugar_reduction: 0.7, nutrition_facts: 0.3}
+    pages_per_explore: [1, 2]
+    search_terms: restriction
+
+constraints:
+  baseline.indulgent_orders: ">= 3"                      # treats were part of the routine
+  window.indulgent_orders: "== 0"                        # HS01_COUNTER_CATEGORY_EXIT (stopped)
+  baseline.restriction_views: "== 0"                     # restriction content is new in the window
+  window.restriction_views: ">= 2"                       # HS01_COUNTER_RESTRICTION (new, and above balance views)
+  window.theme_views.balance: "== 0"
+  window.promotion_orders: "== 0"
+  profile.declared_balance_in_window: "false"
+
+boundary:
+  overrides:
+    window: {explore_sessions_per_month: [0, 1], pages_per_explore: [1, 1], explore_topics: {sugar_reduction: 1.0}}
+  constraints:
+    window.restriction_views: "== 2"
+
+expect:
+  must_trigger: [HS01_COUNTER_CATEGORY_EXIT, HS01_COUNTER_RESTRICTION]
+  must_not: [HS01_ORD_CONTINUED_TREATS, HS01_ORD_PACK_MIX, HS01_ORD_CO_PURCHASE, HS01_PROFILE_DECLARED_BALANCE]
+  golden: {hs01_status: counter, audience: "!hs01_balance_treaters"}

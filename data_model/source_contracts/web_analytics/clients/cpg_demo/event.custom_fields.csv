@@ -25,7 +25,7 @@ pageProperties{market},picklist,false,none,custom_dimension,,US;CA,Site market
 pageProperties{category},picklist,false,none,custom_dimension,,Cookies;Chocolate;Beauty;Brand,Page category (Brand = corporate / cross-category content)
 pageProperties{sub_brand},string,false,none,custom_dimension,,,Sub-brand the page belongs to
 pageProperties{content_group},picklist,false,none,custom_dimension,,shop;product;inspiration;nutrition;recipes;occasions;sustainability;account,Site section (GA4 content_group)
-pageProperties{content_topic},picklist,false,none,custom_dimension,,indulgence_treats;mindful_balance;nutrition_facts;portion_guidance;recipes;gifting_ideas;ingredient_sourcing;sustainability;skincare_routine;sun_care;product_range,Editorial topic of the page (client taxonomy; mapped to the canonical content topic list)
+pageProperties{content_topic},picklist,false,none,custom_dimension,,indulgence_treats;mindful_balance;nutrition_facts;portion_guidance;sugar_reduction;recipes;gifting_ideas;ingredient_sourcing;sustainability;skincare_routine;sun_care;product_range,Editorial topic of the page (client taxonomy; mapped to the canonical content topic list)
 pageProperties{occasion},picklist,false,none,custom_dimension,,coffee_break;after_dinner;tv_evening;sharing;gifting;lunchbox,Consumption occasion the page is about
 eventProperties{sku},string,false,none,custom_dimension,,,SKU chosen when adding to cart (pack-level product code)
 eventProperties{item_variant},picklist,false,none,custom_dimension,,single;mini;sharing;family,Pack size of the SKU (GA4 item_variant)

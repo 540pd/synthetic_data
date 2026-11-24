@@ -270,7 +270,7 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
         hosts = [s for s in phase_sessions if s.kind == "explore"] or phase_sessions
         for _ in range(n_q if hosts else 0):
             s = hosts[int(rng.integers(len(hosts)))]
-            s.steps.insert(min(2, len(s.steps)), Step("search", "/search", {"term": str(rng.choice(catalog.SEARCH["hs01_question"]))}))
+            s.steps.insert(min(2, len(s.steps)), Step("search", "/search", {"term": str(rng.choice(catalog.SEARCH[phase.search_terms]))}))
         sessions += phase_sessions
     # phases follow the UTC month the pipeline will see; devices follow local time; session numbers count per device
     for s in sessions:
