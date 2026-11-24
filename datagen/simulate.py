@@ -215,7 +215,9 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
         for m0, m1 in cfg.months(name):
             for _ in range(int(rng.integers(phase.orders_per_month[0], phase.orders_per_month[1] + 1))):
                 channel = _pick(rng, phase.channel_mix)
-                at = when("order", m0, m1, avoid=order_days, gap=prof.min_days_between_orders)
+                medium = _pick(rng, phase.traffic) if channel == "web" else None
+                # an email-driven web order happens on a send day (or the day after), like the other email visits
+                at = when("order", m0, m1, medium=medium if medium == "email" else None, avoid=order_days, gap=prof.min_days_between_orders)
                 local_day = us_calendar.local_date(at, tz)
                 order_days.append(local_day)
                 items = _basket(rng, cfg, phase, local_day.month) + _seasonal_adds(rng, cfg, prof, phase, who["household_type"], local_day)
@@ -227,7 +229,7 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
                         steps += [_product_step(sku), Step("add_to_cart", catalog.PRODUCTS[sku["sub_brand"]]["page_path"],
                                                            {"product": catalog.PRODUCTS[sku["sub_brand"]], "sku": sku, "qty": qty, "discount": disc})]
                     steps.append(Step("purchase", "/checkout", {"order": o}))
-                    s = Session(at - timedelta(minutes=int(rng.integers(3, 25))), name, "buy", devices[0], _pick(rng, phase.traffic), steps)
+                    s = Session(at - timedelta(minutes=int(rng.integers(3, 25))), name, "buy", devices[0], medium, steps)
                     s.order, o.session = o, s
                     phase_sessions.append(s)
             for _ in range(int(rng.integers(phase.explore_sessions_per_month[0], phase.explore_sessions_per_month[1] + 1))):

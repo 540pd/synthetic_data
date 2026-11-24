@@ -3,12 +3,12 @@
   "stage": "curated_domain",
   "tables": {
     "consent": {
-      "rows": 426,
+      "rows": 393,
       "quarantined": 0,
       "file": "data/curated/customer/consent.csv",
       "by_source": {
         "salesforce:Contact": 30,
-        "web_analytics:visit": 396
+        "web_analytics:visit": 363
       }
     },
     "contact_point": {
@@ -20,11 +20,11 @@
       }
     },
     "customer_identity_map": {
-      "rows": 143,
+      "rows": 135,
       "quarantined": 0,
       "file": "data/curated/customer/customer_identity_map.csv",
       "by_source": {
-        "None:None": 143
+        "None:None": 135
       }
     },
     "customer_registry": {
@@ -36,30 +36,30 @@
       }
     },
     "digital_event": {
-      "rows": 579,
+      "rows": 527,
       "quarantined": 0,
       "file": "data/curated/engagement/digital_event.csv",
       "by_source": {
-        "web_analytics:event": 579
+        "web_analytics:event": 527
       }
     },
     "digital_session": {
-      "rows": 132,
+      "rows": 121,
       "quarantined": 0,
       "file": "data/curated/engagement/digital_session.csv",
       "by_source": {
-        "web_analytics:visit": 132
+        "web_analytics:visit": 121
       }
     },
     "identity_link": {
-      "rows": 198,
+      "rows": 184,
       "quarantined": 0,
       "file": "data/curated/customer/identity_link.csv",
       "by_source": {
         "salesforce:Contact": 30,
-        "salesforce:Order": 55,
+        "salesforce:Order": 49,
         "salesforce:User": 28,
-        "web_analytics:event": 85
+        "web_analytics:event": 77
       }
     },
     "individual": {
@@ -119,16 +119,16 @@
       }
     },
     "sales_order_line": {
-      "rows": 176,
+      "rows": 171,
       "quarantined": 0,
       "file": "data/curated/commerce/sales_order_line.csv",
       "by_source": {
-        "salesforce:OrderItem": 176
+        "salesforce:OrderItem": 171
       }
     }
   },
   "identity_status": {
-    "resolved": 135,
+    "resolved": 127,
     "unresolved": 8
   },
   "load_notes": {}

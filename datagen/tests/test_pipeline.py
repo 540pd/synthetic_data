@@ -17,7 +17,7 @@ from datagen.catalog import REPO
 from datagen.model import load_profiles
 
 PROFILES = load_profiles()
-STAGES = ["scripts/harmonize.py", "scripts/build_curated_domain.py", "scripts/build_curated_signals.py",
+STAGES = ["scripts/harmonize.py", "scripts/check_plausibility.py", "scripts/build_curated_domain.py", "scripts/build_curated_signals.py",
           "scripts/build_golden_schema.py", "scripts/build_golden.py"]
 rd = lambda p: list(csv.DictReader((REPO / p).open(encoding="utf-8")))
 

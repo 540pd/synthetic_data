@@ -14,6 +14,7 @@ from . import emit
 from .model import load_config, load_profiles
 from .raw_check import check_file
 from .simulate import generate
+from .realism import evaluate, report
 
 
 def build(only: list[str] | None = None, quiet: bool = False):
@@ -33,6 +34,8 @@ def build(only: list[str] | None = None, quiet: bool = False):
         for dataset, (path, n) in written.items():
             status = "contract ok" if not problems[dataset] else f"{len(problems[dataset])} contract issue(s): {problems[dataset][:3]}"
             print(f"  {dataset:22s} {n:5d} rows  {path.relative_to(emit.REPO)}  {status}")
+        print("realism benchmarks (gate 3):")
+        print(report(evaluate(cfg)))
         for u in users:
             m = u.metrics
             tag = " boundary" if u.is_boundary else ""

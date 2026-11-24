@@ -1,0 +1,14 @@
+rule_id,layer,tables,severity,rule,why
+PL01,harmonized,contact;salesforce_order;clickstream_events,error,"No timestamp after the extract date (contact created_date, order ordered_date, event_ts, session_start_time <= as_of_date)",A record from the future means a clock or extract fault
+PL02,harmonized,salesforce_order;contact,error,An order is not placed before its buyer's Contact was created,Orders cannot predate the customer record that owns them
+PL03,harmonized,clickstream_events,error,Every purchase event has an add_to_cart earlier in the same visit,A purchase needs something in the cart
+PL04,harmonized,salesforce_order;clickstream_events,error,Every web order has a purchase event with its transaction id and every purchase event has a web order,The two systems must agree on what was bought online
+PL05,harmonized,clickstream_events,warning,A visit has between 1 and 30 events,Very long visits usually mean a stitching or bot problem
+PL06,harmonized,clickstream_events,warning,No event in a visit is earlier than the visit's start time,Events out of order point to a timestamp fault
+PL07,harmonized,clickstream_events,warning,Engagement time per event is at most 30 minutes,Longer dwell is an idle tab
+PL08,harmonized,salesforce_order;salesforce_order_item,error,Order total equals the sum of its line totals (within 0.01),Totals that do not add up break revenue figures
+PL09,harmonized,salesforce_order_item,warning,Line total equals quantity x unit price - discount (within 0.01),Known Salesforce quirk; flag rather than reject
+PL10,harmonized,salesforce_order;salesforce_order_item,error,Every order has at least one line and every quantity is a whole number of at least 1,Empty orders and fractional packs are impossible
+PL11,harmonized,salesforce_order,warning,Order total is above 0 and at most 500 (order currency),Outside this range is unusual for consumer snack and beauty orders
+PL12,harmonized,contact,warning,Age at the extract date is between 13 and 110 when a birth date is present,Implausible ages are entry errors
+PL13,harmonized,contact,warning,Phone numbers are E.164 after harmonization (+ and 8-15 digits),Unparseable numbers cannot be used for contact or matching

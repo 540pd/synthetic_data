@@ -1,0 +1,29 @@
+# Realism benchmarks (gate 3): does the whole synthetic dataset behave like US consumers?
+# Measured from the raw files only. A proportion fails only when its 99% Wilson interval lies entirely outside the
+# expected range, so small samples are not failed by chance; fewer than min_n observations = "insufficient".
+# Design values come from datagen/us_calendar.py weights (orders: weekend 34%, 0-5am 1.2%, 5-10pm 52.5%).
+benchmarks:
+  - {id: R01, metric: weekend_order_share,        kind: proportion, expect: [0.25, 0.45], min_n: 30,
+     why: "US snack orders lean to the weekend (design 34%)"}
+  - {id: R02, metric: night_order_share,          kind: proportion, expect: [0.00, 0.05], min_n: 30,
+     why: "Almost no orders between midnight and 6am local"}
+  - {id: R03, metric: night_visit_share,          kind: proportion, expect: [0.00, 0.05], min_n: 30,
+     why: "Almost no visits between midnight and 6am local"}
+  - {id: R04, metric: evening_order_share,        kind: proportion, expect: [0.40, 0.65], min_n: 30,
+     why: "Orders peak 5-10pm local (design 52.5%)"}
+  - {id: R05, metric: evening_visit_share,        kind: proportion, expect: [0.35, 0.60], min_n: 30,
+     why: "Visits peak 5-10pm local (design 46%)"}
+  - {id: R06, metric: pre_holiday_order_uplift,   kind: ratio,      expect: [1.10, 3.00], min_n: 20,
+     why: "Build-up weeks of Memorial Day, July 4, Labor Day and Halloween carry more orders per day than other days"}
+  - {id: R07, metric: sunscreen_summer_share,     kind: proportion, expect: [0.70, 1.00], min_n: 20,
+     why: "Sunscreen sells mostly May-Aug"}
+  - {id: R08, metric: email_visits_on_send_days,  kind: proportion, expect: [0.90, 1.00], min_n: 10,
+     why: "Email visits land on a send day (Tue / Thu / pre-holiday) or the day after"}
+  - {id: R09, metric: mobile_share_evening_visits, kind: proportion, expect: [0.50, 1.00], min_n: 30,
+     why: "Evening browsing is mostly mobile"}
+  - {id: R10, metric: median_days_between_orders, kind: value,      expect: [5, 45], min_n: 20,
+     why: "Customers replenish on a rhythm, not daily and not twice a year"}
+  - {id: R11, metric: lines_per_order,            kind: value,      expect: [1.0, 4.0], min_n: 30,
+     why: "Snack and beauty baskets are small"}
+  - {id: R12, metric: visits_per_active_month,    kind: value,      expect: [1.0, 20.0], min_n: 20,
+     why: "Engaged but not obsessive browsing"}
