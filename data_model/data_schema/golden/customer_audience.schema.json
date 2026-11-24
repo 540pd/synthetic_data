@@ -72,6 +72,16 @@
       "status_value": "supported",
       "rule_version": "1.0",
       "description": "Keep a family treat ritual but move from the big pack to formats that fit the week, reading occasion ideas, without a promotion behind the change (Brand Act AU13 Ritual Refresh)"
+    },
+    {
+      "audience_id": "hs03_routine_builders",
+      "audience_name": "Routine builders",
+      "use_case": "HS03",
+      "profile_id": "P11",
+      "status_column": "hs03_status",
+      "status_value": "supported",
+      "rule_version": "1.0",
+      "description": "Learning a new self-care routine over several weeks and trying products across sub-brands before settling, after arriving anonymously (Brand Act AU01 Identity Affirmation)"
     }
   ],
   "x-column-order": [

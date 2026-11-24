@@ -87,4 +87,4 @@ expect:
   must_not: [HS01_COUNTER_CATEGORY_EXIT, HS01_COUNTER_RESTRICTION]
   # medium when HS02 reads the same pack change (family pack stopped, singles new) as a partial alternative;
   # only the web evidence (balance content, not occasion ideas) separates the two readings
-  golden: {hs01_status: supported, audience: hs01_balance_treaters, hs04_status: "!supported", need_state.primary_use_case: HS01, need_state.confidence: "high|medium", hs08_status: "!supported", hs02_status: "!supported"}
+  golden: {hs01_status: supported, audience: hs01_balance_treaters, hs04_status: "!supported", need_state.primary_use_case: HS01, need_state.confidence: "high|medium", hs08_status: "!supported", hs02_status: "!supported", hs03_status: "!supported"}

@@ -112,7 +112,19 @@
     "small_format_snack_orders_direction",
     "occasion_content_views_baseline",
     "occasion_content_views_window",
-    "occasion_content_views_direction"
+    "occasion_content_views_direction",
+    "self_care_weeks_baseline",
+    "self_care_weeks_window",
+    "self_care_weeks_direction",
+    "new_sub_brands_baseline",
+    "new_sub_brands_window",
+    "new_sub_brands_direction",
+    "repeat_sku_lines_baseline",
+    "repeat_sku_lines_window",
+    "repeat_sku_lines_direction",
+    "anonymous_session_share_baseline",
+    "anonymous_session_share_window",
+    "anonymous_session_share_direction"
   ],
   "type": "object",
   "additionalProperties": false,
@@ -1270,6 +1282,178 @@
       ],
       "description": "Occasion-ideas content views: direction (new, rising, stable, declining, stopped)",
       "x-derivation": "from customer_signal_change (occasion_content_views).direction: Occasion-ideas content views: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "self_care_weeks_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Weeks with self-care content: baseline value",
+      "x-derivation": "from customer_signal_change (self_care_weeks).baseline_value: Weeks with self-care content: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "self_care_weeks_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Weeks with self-care content: window value",
+      "x-derivation": "from customer_signal_change (self_care_weeks).window_value: Weeks with self-care content: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "self_care_weeks_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Weeks with self-care content: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (self_care_weeks).direction: Weeks with self-care content: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "new_sub_brands_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Sub-brands tried for the first time: baseline value",
+      "x-derivation": "from customer_signal_change (new_sub_brands).baseline_value: Sub-brands tried for the first time: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "new_sub_brands_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Sub-brands tried for the first time: window value",
+      "x-derivation": "from customer_signal_change (new_sub_brands).window_value: Sub-brands tried for the first time: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "new_sub_brands_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Sub-brands tried for the first time: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (new_sub_brands).direction: Sub-brands tried for the first time: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "repeat_sku_lines_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Order lines repeating an earlier SKU: baseline value",
+      "x-derivation": "from customer_signal_change (repeat_sku_lines).baseline_value: Order lines repeating an earlier SKU: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "repeat_sku_lines_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Order lines repeating an earlier SKU: window value",
+      "x-derivation": "from customer_signal_change (repeat_sku_lines).window_value: Order lines repeating an earlier SKU: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "repeat_sku_lines_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Order lines repeating an earlier SKU: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (repeat_sku_lines).direction: Order lines repeating an earlier SKU: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "anonymous_session_share_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of visits made before logging in (attached through the browser): baseline value",
+      "x-derivation": "from customer_signal_change (anonymous_session_share).baseline_value: Share of visits made before logging in (attached through the browser): baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "anonymous_session_share_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of visits made before logging in (attached through the browser): window value",
+      "x-derivation": "from customer_signal_change (anonymous_session_share).window_value: Share of visits made before logging in (attached through the browser): window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "anonymous_session_share_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Share of visits made before logging in (attached through the browser): direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (anonymous_session_share).direction: Share of visits made before logging in (attached through the browser): direction (new, rising, stable, declining, stopped).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

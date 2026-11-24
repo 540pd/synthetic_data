@@ -69,6 +69,8 @@ SEARCH = {
     "shop": ["cookies", "dark chocolate", "chocolate", "sharing box"],
     "values": ["where does your cocoa come from", "is your packaging recyclable", "sustainably sourced chocolate",
                "fair trade cocoa", "how is your chocolate made"],
+    "routine": ["how to start a skincare routine", "what serum should i use first", "how often should i wear sunscreen",
+                "is a simple skincare routine enough", "how to layer serum and sunscreen"],
     "restriction": ["low sugar cookies", "sugar free chocolate", "no sugar snacks", "how to cut out sugar", "high protein snack"],
 }
 

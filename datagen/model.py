@@ -107,6 +107,7 @@ class Phase(Strict):
     promotion_events: list[str] = []           # orders_per_month are placed inside these US events' windows, at the promo price
     off_promo_orders_per_month: Range = (0, 0) # full-price orders outside the promotion windows
     traffic: dict[Literal["organic", "cpc", "email", "none", "social"], float] = {"organic": 0.6, "none": 0.25, "email": 0.15}
+    anonymous: bool = False                    # visits in this phase are not logged in (the browser is linked later)
     order_weekdays: list[int] = []             # local weekdays orders fall on (0 = Monday), e.g. [3, 4] for Thu/Fri (empty = any)
     active_months: list[str] = []              # e.g. [M-6, M-5]: only these months of the phase have orders or visits (empty = all)
     content_levels: list[str] = []             # explore pages that carry a content level are drawn from these levels only

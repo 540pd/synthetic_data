@@ -3,35 +3,35 @@
   "stage": "harmonized",
   "tables": {
     "clickstream_events": {
-      "rows": 4877,
+      "rows": 5471,
       "quarantined": 0,
       "file": "data/harmonized/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.csv",
       "by_source": {
-        "web_analytics:event": 4877
+        "web_analytics:event": 5471
       }
     },
     "contact": {
-      "rows": 120,
+      "rows": 140,
       "quarantined": 0,
       "file": "data/harmonized/consumer/user_management/salesforce/user_directory/contact.csv",
       "by_source": {
-        "salesforce:Contact": 120
+        "salesforce:Contact": 140
       }
     },
     "salesforce_order": {
-      "rows": 1133,
+      "rows": 1180,
       "quarantined": 0,
       "file": "data/harmonized/commercial/commerce/salesforce/order_management/salesforce_order.csv",
       "by_source": {
-        "salesforce:Order": 1133
+        "salesforce:Order": 1180
       }
     },
     "salesforce_order_item": {
-      "rows": 1591,
+      "rows": 1638,
       "quarantined": 0,
       "file": "data/harmonized/commercial/commerce/salesforce/order_management/salesforce_order_item.csv",
       "by_source": {
-        "salesforce:OrderItem": 1591
+        "salesforce:OrderItem": 1638
       }
     },
     "salesforce_product": {
@@ -43,11 +43,11 @@
       }
     },
     "salesforce_user": {
-      "rows": 124,
+      "rows": 144,
       "quarantined": 0,
       "file": "data/harmonized/consumer/user_management/salesforce/user_directory/salesforce_user.csv",
       "by_source": {
-        "salesforce:User": 124
+        "salesforce:User": 144
       }
     }
   },

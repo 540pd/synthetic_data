@@ -56,6 +56,8 @@
     "indulgent_with_better_for_you_orders",
     "family_pack_orders",
     "small_format_snack_orders",
+    "new_sub_brands",
+    "repeat_sku_lines",
     "sourcing_claim_units",
     "as_of_date"
   ],
@@ -78,6 +80,8 @@
     "indulgent_with_better_for_you_orders",
     "family_pack_orders",
     "small_format_snack_orders",
+    "new_sub_brands",
+    "repeat_sku_lines",
     "sourcing_claim_units",
     "as_of_date"
   ],
@@ -176,6 +180,18 @@
       "type": "integer",
       "description": "Orders with a mini or single snack pack",
       "x-derivation": "count(orders with a cookies or chocolate line whose pack_size in (mini; single))",
+      "x-curated-type": "integer"
+    },
+    "new_sub_brands": {
+      "type": "integer",
+      "description": "Sub-brands tried for the first time",
+      "x-derivation": "count(sub_brands bought for the first time by the customer in this month)",
+      "x-curated-type": "integer"
+    },
+    "repeat_sku_lines": {
+      "type": "integer",
+      "description": "Lines repeating an earlier SKU",
+      "x-derivation": "count(order lines whose SKU the customer bought in an earlier order)",
       "x-curated-type": "integer"
     },
     "sourcing_claim_units": {

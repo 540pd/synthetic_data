@@ -99,6 +99,26 @@ cpg_demo,salesforce,Contact,00380000P10U007,HS02,negative_control,,promotion_dri
 cpg_demo,salesforce,Contact,00380000P10U008,HS02,negative_control,,promotion_driven_family_shopper,,,P10,8,Promo Pack Switcher
 cpg_demo,salesforce,Contact,00380000P10U009,HS02,negative_control,,promotion_driven_family_shopper,,,P10,9,Promo Pack Switcher
 cpg_demo,salesforce,Contact,00380000P10U010,HS02,negative_control,,promotion_driven_family_shopper,,,P10,10,Promo Pack Switcher
+cpg_demo,salesforce,Contact,00380000P11U001,HS03,positive,,digital_first_new_customer,UN01,AU01,P11,1,Routine Builder
+cpg_demo,salesforce,Contact,00380000P11U002,HS03,positive,,digital_first_new_customer,UN01,AU01,P11,2,Routine Builder
+cpg_demo,salesforce,Contact,00380000P11U003,HS03,positive,,digital_first_new_customer,UN01,AU01,P11,3,Routine Builder
+cpg_demo,salesforce,Contact,00380000P11U004,HS03,positive,,digital_first_new_customer,UN01,AU01,P11,4,Routine Builder
+cpg_demo,salesforce,Contact,00380000P11U005,HS03,positive,,socially_influenced_prospect,UN01,AU01,P11,5,Routine Builder
+cpg_demo,salesforce,Contact,00380000P11U006,HS03,positive,,socially_influenced_prospect,UN01,AU01,P11,6,Routine Builder
+cpg_demo,salesforce,Contact,00380000P11U007,HS03,positive,,socially_influenced_prospect,UN01,AU01,P11,7,Routine Builder
+cpg_demo,salesforce,Contact,00380000P11U008,HS03,positive,,health_and_wellness_seeker,UN01,AU01,P11,8,Routine Builder
+cpg_demo,salesforce,Contact,00380000P11U009,HS03,positive,,health_and_wellness_seeker,UN01,AU01,P11,9,Routine Builder
+cpg_demo,salesforce,Contact,00380000P11U010,HS03,positive,,health_and_wellness_seeker,UN01,AU01,P11,10,Routine Builder (boundary user)
+cpg_demo,salesforce,Contact,00380000P12U001,HS03,negative_control,,socially_influenced_prospect,,,P12,1,One-off Browser
+cpg_demo,salesforce,Contact,00380000P12U002,HS03,negative_control,,socially_influenced_prospect,,,P12,2,One-off Browser
+cpg_demo,salesforce,Contact,00380000P12U003,HS03,negative_control,,socially_influenced_prospect,,,P12,3,One-off Browser
+cpg_demo,salesforce,Contact,00380000P12U004,HS03,negative_control,,socially_influenced_prospect,,,P12,4,One-off Browser
+cpg_demo,salesforce,Contact,00380000P12U005,HS03,negative_control,,socially_influenced_prospect,,,P12,5,One-off Browser
+cpg_demo,salesforce,Contact,00380000P12U006,HS03,negative_control,,socially_influenced_prospect,,,P12,6,One-off Browser
+cpg_demo,salesforce,Contact,00380000P12U007,HS03,negative_control,,socially_influenced_prospect,,,P12,7,One-off Browser
+cpg_demo,salesforce,Contact,00380000P12U008,HS03,negative_control,,socially_influenced_prospect,,,P12,8,One-off Browser
+cpg_demo,salesforce,Contact,00380000P12U009,HS03,negative_control,,socially_influenced_prospect,,,P12,9,One-off Browser
+cpg_demo,salesforce,Contact,00380000P12U010,HS03,negative_control,,socially_influenced_prospect,,,P12,10,One-off Browser
 cpg_demo,salesforce,Contact,00380000P16U001,none,none,,loyal_premium_buyer,,,P16,1,Settled Loyalist
 cpg_demo,salesforce,Contact,00380000P16U002,none,none,,loyal_premium_buyer,,,P16,2,Settled Loyalist
 cpg_demo,salesforce,Contact,00380000P16U003,none,none,,loyal_premium_buyer,,,P16,3,Settled Loyalist

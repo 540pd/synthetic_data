@@ -42,6 +42,7 @@
     "month",
     "sessions",
     "active_days",
+    "self_care_weeks",
     "returning_sessions",
     "anonymous_sessions",
     "content_sessions",
@@ -66,6 +67,7 @@
     "month",
     "sessions",
     "active_days",
+    "self_care_weeks",
     "returning_sessions",
     "anonymous_sessions",
     "content_sessions",
@@ -106,6 +108,12 @@
       "type": "integer",
       "description": "Days with a visit",
       "x-derivation": "count(distinct date(session_start_at))",
+      "x-curated-type": "integer"
+    },
+    "self_care_weeks": {
+      "type": "integer",
+      "description": "Weeks with self-care content",
+      "x-derivation": "count(distinct ISO week(session_start_at) of sessions with self_care content) in the month",
       "x-curated-type": "integer"
     },
     "returning_sessions": {

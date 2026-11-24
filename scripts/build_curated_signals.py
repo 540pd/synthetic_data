@@ -12,6 +12,7 @@ Usage: python scripts/build_curated_signals.py      (run after scripts/build_cur
 """
 import csv, json, re, statistics
 from collections import defaultdict
+from datetime import date
 from pathlib import Path
 
 from harmonize import write_valid_and_quarantine
@@ -76,6 +77,8 @@ for sid, s in sessions.items():
     w = web[k]
     w["sessions"] += 1
     w["_days"] = w.get("_days", set()) | {s["session_start_at"][:10]}
+    if "self_care" in themes:                     # ISO week of a visit with self-care content (repeated learning)
+        w["_care_weeks"] = w.get("_care_weeks", set()) | {date.fromisoformat(s["session_start_at"][:10]).isocalendar()[:2]}
     w["returning_sessions"] += s["is_first_session"] == "false"
     w["anonymous_sessions"] += not any(e["login_ref"] for e in evs)
     w["content_sessions"] += bool(content)
@@ -105,7 +108,7 @@ for (cust, month), w in sorted(web.items()):
     web_rows.append({"customer_id": cust, "month": month, **{c: int(w[c]) for c in (
         "sessions", "returning_sessions", "anonymous_sessions", "content_sessions", "content_views", "beginner_content_views", "occasion_content_views", "multi_theme_sessions",
         "searches", "natural_language_searches", "product_views", "cart_adds", "purchase_sessions")},
-        "active_days": len(w["_days"]), "content_engaged_seconds": round(w["content_engaged_seconds"], 1),
+        "active_days": len(w["_days"]), "self_care_weeks": len(w.get("_care_weeks", ())), "content_engaged_seconds": round(w["content_engaged_seconds"], 1),
         "distinct_content_topics": len(w.get("_topics", ())),
         "conversion_session_share": round(w["purchase_sessions"] / w["sessions"], 4), "as_of_date": w["_as_of"]})
 month_views = defaultdict(float)
@@ -126,7 +129,8 @@ for l in rd("commerce/sales_order_line.csv"):
 buy = defaultdict(lambda: defaultdict(float))
 mix = defaultdict(lambda: defaultdict(float))
 mix_orders = defaultdict(set)
-for o in rd("commerce/sales_order.csv"):
+seen_sku, seen_sub = defaultdict(set), defaultdict(set)      # per customer, in order time: first purchase vs repeat
+for o in sorted(rd("commerce/sales_order.csv"), key=lambda o: o["ordered_at"]):
     if o["order_status"] == "cancelled":
         continue
     cust = ref(o["buyer_ref"]) or (imap.get(("web.transaction_id", o["channel_order_ref"])) if o["channel_order_ref"] else None)
@@ -142,6 +146,11 @@ for o in rd("commerce/sales_order.csv"):
     b[f"{o['sales_channel']}_orders"] += 1
     b["promotion_orders"] += bool(o["promotion_code"])
     b["indulgent_orders"] += "indulgent" in tiers
+    subs = {p["sub_brand"] for _, p in ls}
+    b["new_sub_brands"] += len(subs - seen_sub[cust])
+    b["repeat_sku_lines"] += sum(p["sku"] in seen_sku[cust] for _, p in ls)
+    seen_sub[cust] |= subs
+    seen_sku[cust] |= {p["sku"] for _, p in ls}
     b["family_pack_orders"] += any(p["pack_size"] == "family" for _, p in ls)
     b["small_format_snack_orders"] += any(p["pack_size"] in ("mini", "single") and p["category"] in ("cookies", "chocolate") for _, p in ls)
     b["indulgent_small_pack_units"] += sum(num(l["quantity"]) for l, p in ls if p["indulgence_tier"] == "indulgent" and p["pack_size"] in ("mini", "single"))
@@ -157,7 +166,8 @@ for o in rd("commerce/sales_order.csv"):
         mix[mk]["_as_of"] = max(mix[mk].get("_as_of", ""), o["as_of_date"])
         mix_orders[mk].add(o["order_id"])
 COUNT_COLS = ("orders", "web_orders", "app_orders", "customer_care_orders", "promotion_orders", "indulgent_orders",
-              "indulgent_with_better_for_you_orders", "family_pack_orders", "small_format_snack_orders")
+              "indulgent_with_better_for_you_orders", "family_pack_orders", "small_format_snack_orders",
+              "new_sub_brands", "repeat_sku_lines")
 buy_rows = [{"customer_id": c, "month": m, **{x: int(b[x]) for x in COUNT_COLS}, "spend": round(b["spend"], 2),
              **{x: b[x] for x in ("units", "indulgent_small_pack_units", "indulgent_large_pack_units", "better_for_you_units",
                                   "sourcing_claim_units")}, "as_of_date": b["_as_of"]} for (c, m), b in sorted(buy.items())]

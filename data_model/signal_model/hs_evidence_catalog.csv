@@ -24,3 +24,8 @@ HS02,HS02_WEB_OCCASION_SHIFT,web,individual,false,core,Attention moves to occasi
 HS02,HS02_ORD_SMALL_FORMAT_TRIAL,orders,individual,false,supporting,First mini or single snack packs,direction(small_format_snack_orders) = new,small_format_snack_orders
 HS02,HS02_ORD_CATEGORY_KEPT,orders,individual,false,supporting,The category stays: the ritual adapts rather than ends,direction(indulgent_orders) in (stable; rising; new),indulgent_orders
 HS02,HS02_COUNTER_PROMO_DRIVEN,orders,individual,true,core,The format change follows the promotion calendar,window(promotion_order_share) >= 0.5 AND direction(family_pack_orders) in (declining; stopped),promotion_order_share;family_pack_orders
+HS03,HS03_WEB_REPEATED_LEARNING,web,individual,false,core,"Repeated learning over time, not one burst",window(self_care_weeks) >= 3,self_care_weeks
+HS03,HS03_ORD_EXPLORATORY,orders,individual,false,core,Small exploratory purchases across sub-brands before settling,window(new_sub_brands) >= 2 AND window(repeat_sku_lines) < 1,new_sub_brands;repeat_sku_lines
+HS03,HS03_WEB_QUESTIONS,web,individual,false,supporting,Questions about how to do it,window(web_natural_language_searches) >= 1 AND window(self_care_weeks) >= 1,web_natural_language_searches;self_care_weeks
+HS03,HS03_IDENTITY_PROGRESSION,web,individual,false,supporting,Interest that started anonymously and became a known relationship,baseline(anonymous_session_share) >= 0.5 AND window(anonymous_session_share) < 0.5,anonymous_session_share
+HS03,HS03_COUNTER_SETTLED_REPEAT,orders,individual,true,core,"Self-care interest while repeat-buying the same SKUs is settled loyalty, not a routine forming",window(repeat_sku_lines) >= 3 AND window(self_care_weeks) >= 1,repeat_sku_lines;self_care_weeks

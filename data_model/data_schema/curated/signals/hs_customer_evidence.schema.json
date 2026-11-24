@@ -306,6 +306,61 @@
       "brief_requirement": "The format change follows the promotion calendar",
       "rule": "window(promotion_order_share) >= 0.5 AND direction(family_pack_orders) in (declining; stopped)",
       "indicators": "promotion_order_share;family_pack_orders"
+    },
+    {
+      "use_case": "HS03",
+      "evidence_code": "HS03_WEB_REPEATED_LEARNING",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Repeated learning over time, not one burst",
+      "rule": "window(self_care_weeks) >= 3",
+      "indicators": "self_care_weeks"
+    },
+    {
+      "use_case": "HS03",
+      "evidence_code": "HS03_ORD_EXPLORATORY",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Small exploratory purchases across sub-brands before settling",
+      "rule": "window(new_sub_brands) >= 2 AND window(repeat_sku_lines) < 1",
+      "indicators": "new_sub_brands;repeat_sku_lines"
+    },
+    {
+      "use_case": "HS03",
+      "evidence_code": "HS03_WEB_QUESTIONS",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "Questions about how to do it",
+      "rule": "window(web_natural_language_searches) >= 1 AND window(self_care_weeks) >= 1",
+      "indicators": "web_natural_language_searches;self_care_weeks"
+    },
+    {
+      "use_case": "HS03",
+      "evidence_code": "HS03_IDENTITY_PROGRESSION",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "Interest that started anonymously and became a known relationship",
+      "rule": "baseline(anonymous_session_share) >= 0.5 AND window(anonymous_session_share) < 0.5",
+      "indicators": "anonymous_session_share"
+    },
+    {
+      "use_case": "HS03",
+      "evidence_code": "HS03_COUNTER_SETTLED_REPEAT",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "Self-care interest while repeat-buying the same SKUs is settled loyalty, not a routine forming",
+      "rule": "window(repeat_sku_lines) >= 3 AND window(self_care_weeks) >= 1",
+      "indicators": "repeat_sku_lines;self_care_weeks"
     }
   ],
   "x-conventions": {

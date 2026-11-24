@@ -317,6 +317,50 @@
       "seasonal_adjust": "false",
       "description": "Occasion-ideas content views",
       "used_by": "HS02"
+    },
+    {
+      "indicator_code": "self_care_weeks",
+      "source_domain": "engagement",
+      "source_table": "customer_web_activity_monthly",
+      "value_type": "count",
+      "formula": "sum(self_care_weeks)",
+      "threshold": "2",
+      "seasonal_adjust": "false",
+      "description": "Weeks with self-care content",
+      "used_by": "HS03"
+    },
+    {
+      "indicator_code": "new_sub_brands",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "count",
+      "formula": "sum(new_sub_brands)",
+      "threshold": "1",
+      "seasonal_adjust": "false",
+      "description": "Sub-brands tried for the first time",
+      "used_by": "HS03"
+    },
+    {
+      "indicator_code": "repeat_sku_lines",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "count",
+      "formula": "sum(repeat_sku_lines)",
+      "threshold": "1",
+      "seasonal_adjust": "false",
+      "description": "Order lines repeating an earlier SKU",
+      "used_by": "HS03"
+    },
+    {
+      "indicator_code": "anonymous_session_share",
+      "source_domain": "engagement",
+      "source_table": "customer_web_activity_monthly",
+      "value_type": "share",
+      "formula": "sum(anonymous_sessions) / sum(sessions)",
+      "threshold": "0.25",
+      "seasonal_adjust": "false",
+      "description": "Share of visits made before logging in (attached through the browser)",
+      "used_by": "HS03"
     }
   ],
   "x-conventions": {

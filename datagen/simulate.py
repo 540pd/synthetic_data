@@ -219,6 +219,11 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
         for m0, m1 in cfg.months(name):
             if active and m0 not in active:                 # a gap month: no orders, no visits
                 continue
+            if not phase.anonymous:                         # known activity starts after the account exists
+                first = (who["created"] + timedelta(days=1)).date()
+                if first > m1:
+                    continue
+                m0 = max(m0, first)
             promo_days = us_calendar.event_days(phase.promotion_events, m0, m1) if phase.promotion_events else []
             if phase.promotion_events:   # promotion-driven: orders inside the promo windows (discounted), a few outside at full price
                 plan = [True] * (int(rng.integers(phase.orders_per_month[0], phase.orders_per_month[1] + 1)) if promo_days else 0) + \
@@ -292,7 +297,7 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
     for s in sessions:
         s.device.sessions += 1
         s.session_number = s.device.sessions
-        s.logged_in = prof.identity.web_login
+        s.logged_in = prof.identity.web_login and not (s.phase and prof.phase_for(no, s.phase).anonymous)
     orders.sort(key=lambda o: o.at)
     return User(prof, no, who["persona"], who, devices, sessions, orders, attempt)
 
@@ -342,11 +347,24 @@ def metrics(cfg: Config, u: User) -> dict:
         p["family_pack_orders"] = sum(any(sku["pack_size"] == "family" for sku, _, _ in o.items) for o in os_)
         p["small_format_snack_orders"] = sum(any(sku["pack_size"] in ("mini", "single") and sku["category"] in ("Cookies", "Chocolate")
                                                  for sku, _, _ in o.items) for o in os_)
+        weeks = {s.start.date().isocalendar()[:2] for s in ss
+                 if any(st.path in catalog.CONTENT and catalog.TOPIC_THEME.get(catalog.CONTENT[st.path][2]) == "self_care"
+                        and catalog.CONTENT[st.path][1] in CONTENT_GROUPS for st in s.steps)}
+        p["self_care_weeks"] = len(weeks)
+        p["anonymous_session_share"] = round(sum(not s.logged_in for s in ss) / len(ss), 4) if len(ss) >= 3 else None
         p["avg_order_value"] = round(p["spend"] / len(os_), 2) if os_ else None
         out.update({f"{name}.{k}": v for k, v in p.items()})
     for k in ("indulgent_small_pack_share", "indulgent_with_bfy_share", "spend", "sourcing_claim_units", "avg_order_value"):
         b, w = out.get(f"baseline.{k}"), out.get(f"window.{k}")
         out[f"change.{k}"] = round(w - b, 4) if b is not None and w is not None else None
+    seen_sku, seen_sub = set(), set()
+    for o in sorted(u.orders, key=lambda o: o.at):
+        subs = {sku["sub_brand"] for sku, _, _ in o.items}
+        if o.phase in cfg.phases:
+            out[f"{o.phase}.new_sub_brands"] = out.get(f"{o.phase}.new_sub_brands", 0) + len(subs - seen_sub)
+            out[f"{o.phase}.repeat_sku_lines"] = out.get(f"{o.phase}.repeat_sku_lines", 0) + sum(sku["sku"] in seen_sku for sku, _, _ in o.items)
+        seen_sub |= subs
+        seen_sku |= {sku["sku"] for sku, _, _ in o.items}
     # gap and return (curated: order_gap_return): orders before, 2+ empty months, then an order in the window
     seq = [sum(m0 <= o.at.date() <= m1 for o in u.orders) for ph in ("baseline", "window") for m0, m1 in cfg.months(ph)]
     nb = len(cfg.months("baseline"))
@@ -371,7 +389,7 @@ OPS = {">=": operator.ge, "<=": operator.le, "==": operator.eq, ">": operator.gt
 def failures(constraints: dict, m: dict) -> list[str]:
     bad = []
     for key, rule in constraints.items():
-        v = m.get(key, 0 if (key.endswith("views") or ".theme_views." in key) else None)
+        v = m.get(key, 0 if (key.endswith(("views", "new_sub_brands", "repeat_sku_lines")) or ".theme_views." in key) else None)
         rule = str(rule).strip()
         if rule in ("true", "false"):
             ok = v is (rule == "true")
