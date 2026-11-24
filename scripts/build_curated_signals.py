@@ -1,0 +1,271 @@
+"""Build the curated SIGNAL tables from the curated domain tables (definitions: data_model/signal_model/).
+
+Reads only curated domain tables (data/curated/customer|engagement|commerce), the content topic catalogue, the
+indicator and evidence catalogues, and the curated Google Trends tables (market context). Never raw, harmonized or
+the seed manifest. Writes data/curated/signals/<table>.csv:
+  customer_web_activity_monthly, customer_content_theme_monthly, customer_purchase_monthly,
+  customer_purchase_mix_monthly, customer_signal_change, hs_customer_evidence
+Formulas and rules come from the catalogues (indicator formulas and evidence rules are evaluated from their text).
+Output validated against data_model/data_schema/curated/signals/*.schema.json; deterministic.
+
+Usage: python scripts/build_curated_signals.py      (run after scripts/build_curated_domain.py)
+"""
+import csv, json, re
+from collections import defaultdict
+from pathlib import Path
+
+from harmonize import write_valid_and_quarantine
+
+ROOT = Path(__file__).resolve().parent.parent
+CUR = ROOT / "data" / "curated"
+SM = ROOT / "data_model" / "signal_model"
+meta = json.loads((SM / "tables.json").read_text(encoding="utf-8"))
+P = meta["parameters"]
+AS_OF = P["as_of_date"]
+BASELINE, WINDOW = ["2026-01", "2026-02", "2026-03"], ["2026-04", "2026-05", "2026-06"]
+CONTENT_GROUPS = {"inspiration", "nutrition", "recipes", "occasions", "sustainability"}
+QUESTION_WORDS = {"is", "how", "can", "what", "why", "should", "does", "which"}
+
+rd = lambda p: list(csv.DictReader((CUR / p).open(encoding="utf-8")))
+num = lambda v: float(v) if v not in ("", None) else 0.0
+catalog = {r["content_topic"]: (r["signal_theme"] or "none") for r in
+           csv.DictReader((ROOT / "data_model/domain_model/engagement/content_topic_catalog.csv").open(encoding="utf-8"))}
+
+# ---------------------------------------------------------------- attribution through the identity map
+imap = {(r["id_namespace"], r["id_value"]): r["customer_id"] for r in rd("customer/customer_identity_map.csv") if r["customer_id"]}
+ref = lambda r: imap.get(tuple(r.split(":", 1))) if r else None
+
+
+def nl_search(term):
+    w = (term or "").lower().split()
+    return len(w) >= 4 or (bool(w) and w[0] in QUESTION_WORDS)
+
+
+# ---------------------------------------------------------------- web: sessions + events
+sessions = {s["session_id"]: s for s in rd("engagement/digital_session.csv")}
+events = defaultdict(list)
+for e in rd("engagement/digital_event.csv"):
+    events[e["session_id"]].append(e)
+web = defaultdict(lambda: defaultdict(float))
+theme = defaultdict(lambda: defaultdict(float))
+theme_sessions = defaultdict(set)
+for sid, s in sessions.items():
+    cust = ref(s["browser_ref"]) or ref(s["login_ref"])
+    if not cust:
+        continue
+    k = (cust, s["session_start_at"][:7])
+    evs = events[sid]
+    content = [e for e in evs if e["content_group"] in CONTENT_GROUPS]
+    themes = {catalog.get(e["content_topic"], "none") for e in content} - {"none"}
+    w = web[k]
+    w["sessions"] += 1
+    w["_days"] = w.get("_days", set()) | {s["session_start_at"][:10]}
+    w["returning_sessions"] += s["is_first_session"] == "false"
+    w["anonymous_sessions"] += not any(e["login_ref"] for e in evs)
+    w["content_sessions"] += bool(content)
+    w["content_views"] += sum(e["event_type"] == "page_view" for e in content)
+    w["content_engaged_seconds"] += sum(num(e["engagement_time_ms"]) for e in content) / 1000
+    w["_topics"] = w.get("_topics", set()) | {e["content_topic"] for e in content if e["content_topic"]}
+    w["multi_theme_sessions"] += len(themes) >= 2
+    w["searches"] += sum(e["event_type"] == "search" for e in evs)
+    w["natural_language_searches"] += sum(e["event_type"] == "search" and nl_search(e["search_term"]) for e in evs)
+    w["product_views"] += sum(e["event_type"] == "view_item" for e in evs)
+    w["cart_adds"] += sum(e["event_type"] == "add_to_cart" for e in evs)
+    w["purchase_sessions"] += any(e["event_type"] == "purchase" for e in evs)
+    w["_as_of"] = max(w.get("_as_of", ""), s["as_of_date"])
+    for e in content:
+        th = catalog.get(e["content_topic"], "none")
+        t = theme[k + (th,)]
+        t["content_views"] += e["event_type"] == "page_view"
+        t["engaged_seconds"] += num(e["engagement_time_ms"]) / 1000
+        theme_sessions[k + (th,)].add(sid)
+        t["_mix"] = t.get("_mix", set()) | ({sid} if themes - {th} and th != "none" else set())
+        t["_as_of"] = max(t.get("_as_of", ""), e["as_of_date"])
+
+web_rows = []
+for (cust, month), w in sorted(web.items()):
+    web_rows.append({"customer_id": cust, "month": month, **{c: int(w[c]) for c in (
+        "sessions", "returning_sessions", "anonymous_sessions", "content_sessions", "content_views", "multi_theme_sessions",
+        "searches", "natural_language_searches", "product_views", "cart_adds", "purchase_sessions")},
+        "active_days": len(w["_days"]), "content_engaged_seconds": round(w["content_engaged_seconds"], 1),
+        "distinct_content_topics": len(w.get("_topics", ())),
+        "conversion_session_share": round(w["purchase_sessions"] / w["sessions"], 4), "as_of_date": w["_as_of"]})
+month_views = defaultdict(float)
+for (cust, month, th), t in theme.items():
+    month_views[(cust, month)] += t["content_views"]
+theme_rows = [{"customer_id": c, "month": m, "signal_theme": th, "content_views": int(t["content_views"]),
+               "engaged_seconds": round(t["engaged_seconds"], 1), "sessions_with_theme": len(theme_sessions[(c, m, th)]),
+               "sessions_mixing_themes": len(t.get("_mix", ())),
+               "share_of_content_views": round(t["content_views"] / month_views[(c, m)], 4) if month_views[(c, m)] else 0.0,
+               "as_of_date": t["_as_of"]} for (c, m, th), t in sorted(theme.items())]
+
+# ---------------------------------------------------------------- commerce: orders + lines + products
+products = {p["product_id"]: p for p in rd("commerce/product.csv")}
+sourcing = {c["product_id"] for c in rd("commerce/product_claim.csv") if c["claim_type"] == "sourcing"}
+lines = defaultdict(list)
+for l in rd("commerce/sales_order_line.csv"):
+    lines[l["order_id"]].append(l)
+buy = defaultdict(lambda: defaultdict(float))
+mix = defaultdict(lambda: defaultdict(float))
+mix_orders = defaultdict(set)
+for o in rd("commerce/sales_order.csv"):
+    if o["order_status"] == "cancelled":
+        continue
+    cust = ref(o["buyer_ref"]) or (imap.get(("web.transaction_id", o["channel_order_ref"])) if o["channel_order_ref"] else None)
+    if not cust:
+        continue
+    k = (cust, o["ordered_at"][:7])
+    ls = [(l, products[l["product_id"]]) for l in lines[o["order_id"]]]
+    tiers = {p["indulgence_tier"] for _, p in ls}
+    b = buy[k]
+    b["orders"] += 1
+    b["spend"] += num(o["total_amount"])
+    b["units"] += sum(num(l["quantity"]) for l, _ in ls)
+    b[f"{o['sales_channel']}_orders"] += 1
+    b["promotion_orders"] += bool(o["promotion_code"])
+    b["indulgent_orders"] += "indulgent" in tiers
+    b["indulgent_small_pack_units"] += sum(num(l["quantity"]) for l, p in ls if p["indulgence_tier"] == "indulgent" and p["pack_size"] in ("mini", "single"))
+    b["indulgent_large_pack_units"] += sum(num(l["quantity"]) for l, p in ls if p["indulgence_tier"] == "indulgent" and p["pack_size"] in ("sharing", "family"))
+    b["better_for_you_units"] += sum(num(l["quantity"]) for l, p in ls if p["indulgence_tier"] == "better_for_you")
+    b["indulgent_with_better_for_you_orders"] += {"indulgent", "better_for_you"} <= tiers
+    b["sourcing_claim_units"] += sum(num(l["quantity"]) for l, p in ls if p["product_id"] in sourcing)
+    b["_as_of"] = max(b.get("_as_of", ""), o["as_of_date"])
+    for l, p in ls:
+        mk = k + (p["category"], p["indulgence_tier"], p["pack_size"])
+        mix[mk]["units"] += num(l["quantity"])
+        mix[mk]["spend"] += num(l["line_amount"])
+        mix[mk]["_as_of"] = max(mix[mk].get("_as_of", ""), o["as_of_date"])
+        mix_orders[mk].add(o["order_id"])
+COUNT_COLS = ("orders", "web_orders", "app_orders", "customer_care_orders", "promotion_orders", "indulgent_orders",
+              "indulgent_with_better_for_you_orders")
+buy_rows = [{"customer_id": c, "month": m, **{x: int(b[x]) for x in COUNT_COLS}, "spend": round(b["spend"], 2),
+             **{x: b[x] for x in ("units", "indulgent_small_pack_units", "indulgent_large_pack_units", "better_for_you_units",
+                                  "sourcing_claim_units")}, "as_of_date": b["_as_of"]} for (c, m), b in sorted(buy.items())]
+mix_rows = [{"customer_id": c, "month": m, "category": cat, "indulgence_tier": tier, "pack_size": pack, "orders": len(mix_orders[k]),
+             "units": v["units"], "spend": round(v["spend"], 2), "as_of_date": v["_as_of"]}
+            for k, v in sorted(mix.items()) for (c, m, cat, tier, pack) in [k]]
+
+# ---------------------------------------------------------------- indicators: 3 vs 3 months
+TABLES = {"customer_web_activity_monthly": web_rows, "customer_content_theme_monthly": theme_rows, "customer_purchase_monthly": buy_rows}
+indicators = list(csv.DictReader((SM / "indicator_catalog.csv").open(encoding="utf-8")))
+
+
+def period_value(ind, cust, months):
+    """Evaluate an indicator formula over a set of months: sum(col) [/ 60] | sum(col where c = v) | sum(a) / sum(b) | sum(a) / sum(a + b)."""
+    rows = [r for r in TABLES[ind["source_table"]] if r["customer_id"] == cust and r["month"] in months]
+
+    def total(expr):
+        m = re.fullmatch(r"(\w+) where (\w+) = (\w+)", expr.strip())
+        if m:
+            return sum(num(r[m.group(1)]) for r in rows if r[m.group(2)] == m.group(3))
+        return sum(sum(num(r[c.strip()]) for c in expr.split("+")) for r in rows)
+
+    parts = re.findall(r"sum\(([^)]*)\)", ind["formula"])
+    if " / sum(" in ind["formula"]:
+        den = total(parts[1])
+        return round(total(parts[0]) / den, 4) if den else None
+    v = total(parts[0])
+    m = re.search(r"\)\s*/\s*(\d+)$", ind["formula"])
+    return round(v / float(m.group(1)), 2) if m else v
+
+
+def direction(ind, b, w):
+    thr = float(ind["threshold"])
+    if ind["value_type"] == "share":
+        if b is None or w is None:
+            return "insufficient_data"
+    else:
+        if not b and not w:
+            return "no_activity"
+        if not b:
+            return "new"
+        if not w:
+            return "stopped"
+    ch = w - b
+    return "rising" if ch >= thr else "declining" if ch <= -thr else "stable"
+
+
+active = sorted({r["customer_id"] for t in TABLES.values() for r in t if r["month"] in BASELINE + WINDOW})
+change_rows = []
+for cust in active:
+    for ind in indicators:
+        b, w = period_value(ind, cust, BASELINE), period_value(ind, cust, WINDOW)
+        change_rows.append({"customer_id": cust, "indicator_code": ind["indicator_code"], "source_domain": ind["source_domain"],
+                            "baseline_value": b, "window_value": w, "change": round(w - b, 4) if b is not None and w is not None else None,
+                            "direction": direction(ind, b, w), "threshold": float(ind["threshold"]),
+                            "baseline_period": "2026-01..2026-03", "window_period": "2026-04..2026-06", "as_of_date": AS_OF})
+
+# ---------------------------------------------------------------- Hidden Signals evidence
+evidence = list(csv.DictReader((SM / "hs_evidence_catalog.csv").open(encoding="utf-8")))
+chg = {(r["customer_id"], r["indicator_code"]): r for r in change_rows}
+has_source = {d: {r["customer_id"] for r in TABLES[t] if r["month"] in BASELINE + WINDOW}
+              for d, t in (("web", "customer_web_activity_monthly"), ("orders", "customer_purchase_monthly"))}
+contact_of = {r["customer_id"]: r["id_value"] for r in rd("customer/customer_identity_map.csv")
+              if r["is_anchor"] == "true" and r["id_namespace"] == "salesforce.contact_id"}
+prefs = defaultdict(list)
+for a in rd("customer/profile_attribute.csv"):
+    if a["attribute_name"] == "declared_preference":
+        prefs[a["individual_id"].split(":")[-1]].append(a)
+country = {cp["individual_id"].split(":")[-1]: cp["country_code"] for cp in rd("customer/contact_point.csv")
+           if cp["channel"] == "postal_address" and cp["usage"] == "mailing"}
+trends = [r for r in rd("intelligence/market_intelligence/search_interest_theme_monthly.csv") if r["month"].startswith(WINDOW[-1])]
+
+
+def eval_rule(rule, cust):
+    """window(x) / baseline(x) / direction(x), comparisons, 'in (a; b)', AND / OR -> Python, evaluated on this customer."""
+    vals = {}
+
+    def val(kind, code):
+        r = chg.get((cust, code))
+        v = None if r is None else (r["direction"] if kind == "direction" else r[f"{kind}_value"])
+        vals[f"{kind}({code})"] = v
+        return f"V[{kind + '(' + code + ')'!r}]"
+    expr = re.sub(r"(window|baseline|direction)\((\w+)\)", lambda m: val(m.group(1), m.group(2)), rule)
+    expr = re.sub(r"in \(([^)]*)\)", lambda m: "in (" + ", ".join(repr(x.strip()) for x in m.group(1).split(";")) + ",)", expr)
+    expr = re.sub(r"(?<![<>=!])=(?!=)\s*(\w+)", r"== '\1'", expr).replace(" AND ", " and ").replace(" OR ", " or ")
+    if any(v is None for v in vals.values()):
+        return None, vals
+    return bool(eval(expr, {"__builtins__": {}}, {"V": vals})), vals  # noqa: S307 - expression built only from the catalogue
+
+
+ev_rows = []
+for cust in active:
+    cid = contact_of.get(cust)
+    for e in evidence:
+        src = e["evidence_source"]
+        if src in ("web", "orders"):
+            supports, vals = eval_rule(e["rule"], cust)
+            if cust not in has_source[src]:
+                supports = None
+            observed = "; ".join(f"{k}={v}" for k, v in vals.items())
+            prov = f"curated.signals.customer_signal_change[{e['indicators'].replace(';', ', ')}]"
+        elif src == "profile":
+            p = prefs.get(cid, [])
+            recent = {a["attribute_value"] for a in p if a["valid_from"][:7] in WINDOW}
+            supports = None if not cid else {"balanced_lifestyle", "treats"} <= recent
+            observed = "declared_preference(window)=" + ";".join(sorted(recent)) if cid else "no contact (anonymous customer)"
+            prov = f"curated.customer.profile_attribute[individual_id=salesforce:Contact:{cid}]" if cid else "none"
+        else:
+            mkt = country.get(cid)
+            rows = [r for r in trends if r["market_code"] == mkt]
+            if not rows:
+                supports, observed = None, f"no market data for {mkt or 'unknown market'}"
+            else:
+                rising = any(r["primary_theme"] in ("balance", "mindful_indulgence", "self_permission") and r["theme_direction"] == "rising" for r in rows)
+                treats = [r["theme_direction"] for r in rows if r["primary_theme"] == "treat_occasion"]
+                supports = rising and bool(treats) and all(t in ("stable", "rising") for t in treats)
+                observed = f"market={mkt}; balance-family rising={rising}; treat_occasion={','.join(treats) or 'none'}"
+            prov = f"curated.intelligence.market_intelligence.search_interest_theme_monthly[market_code={mkt}, month={WINDOW[-1]}]"
+        ev_rows.append({"customer_id": cust, "use_case": e["use_case"], "evidence_code": e["evidence_code"], "evidence_source": src,
+                        "evidence_level": e["evidence_level"], "brief_requirement": e["brief_requirement"], "observed_value": observed,
+                        "supports": supports, "is_counter_evidence": e["is_counter_evidence"] == "true", "provenance": prov,
+                        "as_of_date": AS_OF})
+
+# ---------------------------------------------------------------- write + validate
+produced = {"customer_web_activity_monthly": web_rows, "customer_content_theme_monthly": theme_rows,
+            "customer_purchase_monthly": buy_rows, "customer_purchase_mix_monthly": mix_rows,
+            "customer_signal_change": change_rows, "hs_customer_evidence": ev_rows}
+schemas = {t: json.loads((ROOT / "data_model/data_schema/curated/signals" / f"{t}.schema.json").read_text()) for t in produced}
+summary = write_valid_and_quarantine(produced, schemas, lambda t: CUR / "signals" / f"{t}.csv", CUR / "signals" / "_quarantine")
+for t, s in summary.items():
+    print(f"{t:32} rows={s['rows']:5} quarantined={s['quarantined']:3}")

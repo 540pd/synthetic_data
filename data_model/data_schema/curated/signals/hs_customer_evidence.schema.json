@@ -107,7 +107,7 @@
       "evidence_level": "market",
       "is_counter_evidence": "false",
       "brief_requirement": "Growth in balance / mindful indulgence language with stable interest in treat occasions",
-      "rule": "search_interest_theme_monthly for the customer's market (individual mailing country) in the window's last month: balance theme_direction = rising AND treat_occasion theme_direction in (stable; rising)",
+      "rule": "search_interest_theme_monthly for the customer's market (mailing country) in the window's last month: a theme in (balance; mindful_indulgence; self_permission) is rising AND every treat_occasion row is stable or rising (same check as the curated Trends HS01 coverage)",
       "indicators": ""
     },
     {
