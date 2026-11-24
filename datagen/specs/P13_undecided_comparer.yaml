@@ -1,0 +1,71 @@
+# P13 Undecided Comparer - HS09 positive (Segments & profiles tab of the status doc)
+# A trade-off keeps them from committing: they compare the indulgent and better-for-you versions in the same visits,
+# leave choices in the cart, ask about the trade-off and buy much less than before.
+profile_id: P13
+name: Undecided Comparer
+use_case: HS09
+role: positive
+understanding_need: UN09
+brand_act: AU04
+
+users:
+  count: 10
+  personas: [health_and_wellness_seeker, health_and_wellness_seeker, health_and_wellness_seeker, health_and_wellness_seeker,
+             health_and_wellness_seeker, indulgence_seeker, indulgence_seeker, indulgence_seeker, indulgence_seeker, indulgence_seeker]
+  boundary_user: 10                      # exactly 3 abandoned cart adds in the window: the cart rule just holds
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2023-06-01, 2025-10-31]
+  marketing_opt_in: false                # personalisation only
+  web_advertising_consent: 0.6
+  preferred_channel: none
+  devices: [desktop, mobile]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [single, 1, young_professional]
+    - [couple, 2, young_professional]
+    - [couple, 2, established_family]
+  preferred_category: [cookies]
+
+phases:
+  baseline:                              # May-Jul: indulgent cookies, bought without hesitation
+    orders_per_month: [1, 2]
+    channel_mix: {web: 1.0}
+    basket:
+      - {skus: [CKI-IND-SHR-300, CKI-IND-SGL-060], qty: [1, 2]}
+    browse_sessions_per_month: [1, 1]
+  window: &torn                          # Aug-Oct: compare, cart, leave; one small better-for-you order at most
+    orders_per_month: [0, 1]
+    channel_mix: {web: 1.0}
+    basket:
+      - {skus: [CKI-WEL-SGL-045], qty: [1, 1]}
+    compare_sessions_per_month: [1, 2]
+    compare_pairs: [[CKI-IND-SHR-300, CKI-WEL-SHR-250], [CKI-IND-SGL-060, CKI-WEL-SGL-045]]
+    question_searches: [1, 2]
+    search_terms: tradeoff
+    traffic: {organic: 0.6, none: 0.4}
+  current: *torn
+
+constraints:
+  baseline.orders: ">= 3"
+  window.orders: "<= 1"                                  # HS09_ORD_HESITATION (orders declining)
+  window.abandoned_cart_adds: ">= 4"                     # HS09_WEB_CART_NO_BUY (>= 3, with margin)
+  window.tier_comparison_sessions: ">= 3"                # HS09_WEB_ALTERNATING_VIEWS
+  window.question_searches: ">= 1"                       # HS09_WEB_QUESTIONS
+  window.indulgent_orders: "== 0"                        # must not: treat buying continues (HS01)
+
+boundary:
+  overrides:
+    window: {compare_sessions_per_month: [1, 1]}
+  constraints:
+    window.abandoned_cart_adds: "== 3"
+
+expect:
+  must_trigger: [HS09_WEB_CART_NO_BUY, HS09_WEB_ALTERNATING_VIEWS, HS09_WEB_QUESTIONS, HS09_ORD_HESITATION]
+  must_not: [HS09_COUNTER_TREATS_CONTINUE, HS01_ORD_CONTINUED_TREATS]
+  golden: {hs09_status: supported, audience: hs09_undecided_comparers, need_state.primary_use_case: HS09,
+           need_state.confidence: "high|medium", hs01_status: "!supported", hs02_status: "!supported",
+           hs03_status: "!supported", hs04_status: "!supported", hs08_status: "!supported", hs05_status: "!supported", hs10_status: "!supported"}

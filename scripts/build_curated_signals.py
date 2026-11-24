@@ -63,6 +63,7 @@ sessions = {s["session_id"]: s for s in rd("engagement/digital_session.csv")}
 events = defaultdict(list)
 for e in rd("engagement/digital_event.csv"):
     events[e["session_id"]].append(e)
+key_tier = {p["product_group_key"]: p["indulgence_tier"] for p in rd("commerce/product.csv")}   # views carry the product key
 web = defaultdict(lambda: defaultdict(float))
 theme = defaultdict(lambda: defaultdict(float))
 theme_sessions = defaultdict(set)
@@ -92,6 +93,10 @@ for sid, s in sessions.items():
     w["natural_language_searches"] += sum(e["event_type"] == "search" and nl_search(e["search_term"]) for e in evs)
     w["product_views"] += sum(e["event_type"] == "view_item" for e in evs)
     w["cart_adds"] += sum(e["event_type"] == "add_to_cart" for e in evs)
+    bought = any(e["event_type"] == "purchase" for e in evs)
+    w["abandoned_cart_adds"] += 0 if bought else sum(e["event_type"] == "add_to_cart" for e in evs)
+    viewed = {key_tier.get(e["product_key"]) for e in evs if e["event_type"] == "view_item"}
+    w["tier_comparison_sessions"] += {"indulgent", "better_for_you"} <= viewed
     w["purchase_sessions"] += any(e["event_type"] == "purchase" for e in evs)
     w["_as_of"] = max(w.get("_as_of", ""), s["as_of_date"])
     for e in content:
@@ -107,7 +112,8 @@ web_rows = []
 for (cust, month), w in sorted(web.items()):
     web_rows.append({"customer_id": cust, "month": month, **{c: int(w[c]) for c in (
         "sessions", "returning_sessions", "anonymous_sessions", "content_sessions", "content_views", "beginner_content_views", "occasion_content_views", "multi_theme_sessions",
-        "searches", "natural_language_searches", "product_views", "cart_adds", "purchase_sessions")},
+        "searches", "natural_language_searches", "product_views", "cart_adds", "abandoned_cart_adds",
+        "tier_comparison_sessions", "purchase_sessions")},
         "active_days": len(w["_days"]), "self_care_weeks": len(w.get("_care_weeks", ())), "content_engaged_seconds": round(w["content_engaged_seconds"], 1),
         "distinct_content_topics": len(w.get("_topics", ())),
         "conversion_session_share": round(w["purchase_sessions"] / w["sessions"], 4), "as_of_date": w["_as_of"]})
@@ -171,12 +177,24 @@ COUNT_COLS = ("orders", "web_orders", "app_orders", "customer_care_orders", "pro
 buy_rows = [{"customer_id": c, "month": m, **{x: int(b[x]) for x in COUNT_COLS}, "spend": round(b["spend"], 2),
              **{x: b[x] for x in ("units", "indulgent_small_pack_units", "indulgent_large_pack_units", "better_for_you_units",
                                   "sourcing_claim_units")}, "as_of_date": b["_as_of"]} for (c, m), b in sorted(buy.items())]
+base_cat = defaultdict(lambda: defaultdict(float))
+for (c, m, cat, _, _), v in mix.items():
+    if m in BASELINE:
+        base_cat[c][cat] += v["units"]
+FAVOURITE_SHARE = 0.6        # a clear favourite: at least 60% of the customer's baseline units
+favourite = {c: max(v, key=lambda k: (v[k], k)) for c, v in base_cat.items()}
+favourite = {c: k for c, k in favourite.items() if base_cat[c][k] >= FAVOURITE_SHARE * sum(base_cat[c].values())}
+for r in buy_rows:
+    fav = favourite.get(r["customer_id"])
+    r["favourite_category_orders"] = len(set().union(*[o for (c, m, cat, _, _), o in mix_orders.items()
+                                                      if c == r["customer_id"] and m == r["month"] and cat == fav])) if fav else 0
 mix_rows = [{"customer_id": c, "month": m, "category": cat, "indulgence_tier": tier, "pack_size": pack, "orders": len(mix_orders[k]),
              "units": v["units"], "spend": round(v["spend"], 2), "as_of_date": v["_as_of"]}
             for k, v in sorted(mix.items()) for (c, m, cat, tier, pack) in [k]]
 
 # ---------------------------------------------------------------- indicators: 3 vs 3 months
-TABLES = {"customer_web_activity_monthly": web_rows, "customer_content_theme_monthly": theme_rows, "customer_purchase_monthly": buy_rows}
+TABLES = {"customer_web_activity_monthly": web_rows, "customer_content_theme_monthly": theme_rows, "customer_purchase_monthly": buy_rows,
+          "customer_purchase_mix_monthly": mix_rows}
 indicators = list(csv.DictReader((SM / "indicator_catalog.csv").open(encoding="utf-8")))
 MIN_SHARE_DENOMINATOR = 3   # a share needs at least 3 orders / units / sessions underneath it in a period
 
@@ -191,6 +209,20 @@ def period_value(ind, cust, months):
             return sum(num(r[m.group(1)]) for r in rows if r[m.group(2)] == m.group(3))
         return sum(sum(num(r[c.strip()]) for c in expr.split("+")) for r in rows)
 
+    ms = re.fullmatch(r"mix_shift\(([\w;]+), (\w+)\)", ind["formula"])
+    if ms:  # total variation distance between the baseline and window mix (0 = same mix, 1 = nothing in common)
+        if months == BASELINE:
+            return 0.0
+        keys, val = ms.group(1).split(";"), ms.group(2)
+        def dist(period):
+            d = defaultdict(float)
+            for r in TABLES[ind["source_table"]]:
+                if r["customer_id"] == cust and r["month"] in period:
+                    d[tuple(r[k] for k in keys)] += num(r[val])
+            tot = sum(d.values())
+            return {k: v / tot for k, v in d.items()} if tot else None
+        b, w = dist(BASELINE), dist(WINDOW)
+        return None if b is None or w is None else round(sum(abs(b.get(k, 0) - w.get(k, 0)) for k in set(b) | set(w)) / 2, 4)
     g = re.fullmatch(r"gap_return\((\w+), (\d+)\)", ind["formula"])
     if g:   # sequence over baseline + window: activity, then >= n consecutive empty months, then a return in the window
         if months == BASELINE:
@@ -271,10 +303,9 @@ has_source = {d: {r["customer_id"] for r in TABLES[t] if r["month"] in BASELINE 
               for d, t in (("web", "customer_web_activity_monthly"), ("orders", "customer_purchase_monthly"))}
 contact_of = {r["customer_id"]: r["id_value"] for r in rd("customer/customer_identity_map.csv")
               if r["is_anchor"] == "true" and r["id_namespace"] == "salesforce.contact_id"}
-prefs = defaultdict(list)
+prefs = defaultdict(list)                       # every profile attribute, per contact
 for a in rd("customer/profile_attribute.csv"):
-    if a["attribute_name"] == "declared_preference":
-        prefs[a["individual_id"].split(":")[-1]].append(a)
+    prefs[a["individual_id"].split(":")[-1]].append(a)
 country = {cp["individual_id"].split(":")[-1]: cp["country_code"] for cp in rd("customer/contact_point.csv")
            if cp["channel"] == "postal_address" and cp["usage"] == "mailing"}
 trends = [r for r in rd("intelligence/market_intelligence/search_interest_theme_monthly.csv") if r["month"].startswith(WINDOW[-1])]
@@ -309,13 +340,12 @@ for cust in active:
             observed = "; ".join(f"{k}={v}" for k, v in vals.items())
             prov = f"curated.signals.customer_signal_change[{e['indicators'].replace(';', ', ')}]"
         elif src == "profile":
-            p = prefs.get(cid, [])
-            recent = {a["attribute_value"] for a in p if a["valid_from"][:7] in WINDOW}
-            # catalogue rule: "... has a AND b OR c with valid_from in the window" -> any OR-group fully present
-            terms = re.search(r"has (.+?) with valid_from in the window", e["rule"]).group(1)
+            # catalogue rule: "profile_attribute <name> has a AND b OR c with valid_from in the window" -> any OR-group fully present
+            attr, terms = re.search(r"profile_attribute (\w+) has (.+?) with valid_from in the window", e["rule"]).groups()
+            recent = {a["attribute_value"] for a in prefs.get(cid, []) if a["attribute_name"] == attr and a["valid_from"][:7] in WINDOW}
             groups = [{x.strip() for x in g.split(" AND ")} for g in terms.split(" OR ")]
             supports = None if not cid else any(g <= recent for g in groups)
-            observed = "declared_preference(window)=" + ";".join(sorted(recent)) if cid else "no contact (anonymous customer)"
+            observed = f"{attr}(window)=" + ";".join(sorted(recent)) if cid else "no contact (anonymous customer)"
             prov = f"curated.customer.profile_attribute[individual_id=salesforce:Contact:{cid}]" if cid else "none"
         else:
             mkt = country.get(cid)

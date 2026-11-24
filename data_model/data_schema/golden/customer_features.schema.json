@@ -124,7 +124,22 @@
     "repeat_sku_lines_direction",
     "anonymous_session_share_baseline",
     "anonymous_session_share_window",
-    "anonymous_session_share_direction"
+    "anonymous_session_share_direction",
+    "abandoned_cart_adds_baseline",
+    "abandoned_cart_adds_window",
+    "abandoned_cart_adds_direction",
+    "tier_comparison_sessions_baseline",
+    "tier_comparison_sessions_window",
+    "tier_comparison_sessions_direction",
+    "basket_mix_shift_baseline",
+    "basket_mix_shift_window",
+    "basket_mix_shift_direction",
+    "content_mix_shift_baseline",
+    "content_mix_shift_window",
+    "content_mix_shift_direction",
+    "favourite_category_orders_baseline",
+    "favourite_category_orders_window",
+    "favourite_category_orders_direction"
   ],
   "type": "object",
   "additionalProperties": false,
@@ -1454,6 +1469,221 @@
       ],
       "description": "Share of visits made before logging in (attached through the browser): direction (new, rising, stable, declining, stopped)",
       "x-derivation": "from customer_signal_change (anonymous_session_share).direction: Share of visits made before logging in (attached through the browser): direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "abandoned_cart_adds_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Cart adds left without buying: baseline value",
+      "x-derivation": "from customer_signal_change (abandoned_cart_adds).baseline_value: Cart adds left without buying: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "abandoned_cart_adds_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Cart adds left without buying: window value",
+      "x-derivation": "from customer_signal_change (abandoned_cart_adds).window_value: Cart adds left without buying: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "abandoned_cart_adds_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Cart adds left without buying: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (abandoned_cart_adds).direction: Cart adds left without buying: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "tier_comparison_sessions_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Visits comparing indulgent and better-for-you products: baseline value",
+      "x-derivation": "from customer_signal_change (tier_comparison_sessions).baseline_value: Visits comparing indulgent and better-for-you products: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "tier_comparison_sessions_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Visits comparing indulgent and better-for-you products: window value",
+      "x-derivation": "from customer_signal_change (tier_comparison_sessions).window_value: Visits comparing indulgent and better-for-you products: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "tier_comparison_sessions_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Visits comparing indulgent and better-for-you products: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (tier_comparison_sessions).direction: Visits comparing indulgent and better-for-you products: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "basket_mix_shift_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "How far the basket mix moved (0 = same, 1 = nothing in common): baseline value",
+      "x-derivation": "from customer_signal_change (basket_mix_shift).baseline_value: How far the basket mix moved (0 = same, 1 = nothing in common): baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "basket_mix_shift_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "How far the basket mix moved (0 = same, 1 = nothing in common): window value",
+      "x-derivation": "from customer_signal_change (basket_mix_shift).window_value: How far the basket mix moved (0 = same, 1 = nothing in common): window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "basket_mix_shift_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "How far the basket mix moved (0 = same, 1 = nothing in common): direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (basket_mix_shift).direction: How far the basket mix moved (0 = same, 1 = nothing in common): direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "content_mix_shift_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "How far the content-theme mix moved (0 = same, 1 = nothing in common): baseline value",
+      "x-derivation": "from customer_signal_change (content_mix_shift).baseline_value: How far the content-theme mix moved (0 = same, 1 = nothing in common): baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "content_mix_shift_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "How far the content-theme mix moved (0 = same, 1 = nothing in common): window value",
+      "x-derivation": "from customer_signal_change (content_mix_shift).window_value: How far the content-theme mix moved (0 = same, 1 = nothing in common): window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "content_mix_shift_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "How far the content-theme mix moved (0 = same, 1 = nothing in common): direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (content_mix_shift).direction: How far the content-theme mix moved (0 = same, 1 = nothing in common): direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "favourite_category_orders_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders in the most-bought baseline category: baseline value",
+      "x-derivation": "from customer_signal_change (favourite_category_orders).baseline_value: Orders in the most-bought baseline category: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "favourite_category_orders_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders in the most-bought baseline category: window value",
+      "x-derivation": "from customer_signal_change (favourite_category_orders).window_value: Orders in the most-bought baseline category: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "favourite_category_orders_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Orders in the most-bought baseline category: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (favourite_category_orders).direction: Orders in the most-bought baseline category: direction (new, rising, stable, declining, stopped).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

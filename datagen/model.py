@@ -107,13 +107,15 @@ class Phase(Strict):
     promotion_events: list[str] = []           # orders_per_month are placed inside these US events' windows, at the promo price
     off_promo_orders_per_month: Range = (0, 0) # full-price orders outside the promotion windows
     traffic: dict[Literal["organic", "cpc", "email", "none", "social"], float] = {"organic": 0.6, "none": 0.25, "email": 0.15}
+    compare_sessions_per_month: Range = (0, 0) # visits that view both products of a pair and add one to the cart, no purchase
+    compare_pairs: list[tuple[str, str]] = []  # (sku, sku) pairs compared in those visits
     anonymous: bool = False                    # visits in this phase are not logged in (the browser is linked later)
     order_weekdays: list[int] = []             # local weekdays orders fall on (0 = Monday), e.g. [3, 4] for Thu/Fri (empty = any)
     active_months: list[str] = []              # e.g. [M-6, M-5]: only these months of the phase have orders or visits (empty = all)
     content_levels: list[str] = []             # explore pages that carry a content level are drawn from these levels only
 
     @field_validator("orders_per_month", "explore_sessions_per_month", "browse_sessions_per_month", "pages_per_explore",
-                     "question_searches")
+                     "question_searches", "compare_sessions_per_month")
     @classmethod
     def ordered_range(cls, v):
         return _range(v)
@@ -169,8 +171,21 @@ class Declared(Strict):
         return v
 
 
+class LifeStageChange(Strict):
+    household: tuple[str, int, str]                # (household type, size, life stage) after the transition
+    updated: str                                   # relative month of the change, e.g. M-3
+
+    @field_validator("updated")
+    @classmethod
+    def relative_month(cls, v):
+        if not re.fullmatch(r"M(-\d+|0)", v):
+            raise ValueError(f"'{v}' is not a relative month like M-3")
+        return v
+
+
 class ProfileAttributes(Strict):
     household: list[tuple[str, int, str]]          # (household type, size, life stage): drawn together so they agree
+    life_stage_change: Optional[LifeStageChange] = None   # the Contact shows the new values, dated by Life_Stage_Updated_Date__c
     declared_preferences: Optional[Declared] = None
     preferred_category: list[str] = []
 

@@ -361,6 +361,61 @@
       "seasonal_adjust": "false",
       "description": "Share of visits made before logging in (attached through the browser)",
       "used_by": "HS03"
+    },
+    {
+      "indicator_code": "abandoned_cart_adds",
+      "source_domain": "engagement",
+      "source_table": "customer_web_activity_monthly",
+      "value_type": "count",
+      "formula": "sum(abandoned_cart_adds)",
+      "threshold": "2",
+      "seasonal_adjust": "false",
+      "description": "Cart adds left without buying",
+      "used_by": "HS09"
+    },
+    {
+      "indicator_code": "tier_comparison_sessions",
+      "source_domain": "engagement",
+      "source_table": "customer_web_activity_monthly",
+      "value_type": "count",
+      "formula": "sum(tier_comparison_sessions)",
+      "threshold": "2",
+      "seasonal_adjust": "false",
+      "description": "Visits comparing indulgent and better-for-you products",
+      "used_by": "HS09"
+    },
+    {
+      "indicator_code": "basket_mix_shift",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_mix_monthly",
+      "value_type": "ratio",
+      "formula": "mix_shift(category;indulgence_tier;pack_size, units)",
+      "threshold": "0.5",
+      "seasonal_adjust": "false",
+      "description": "How far the basket mix moved (0 = same, 1 = nothing in common)",
+      "used_by": "HS10"
+    },
+    {
+      "indicator_code": "content_mix_shift",
+      "source_domain": "engagement",
+      "source_table": "customer_content_theme_monthly",
+      "value_type": "ratio",
+      "formula": "mix_shift(signal_theme, content_views)",
+      "threshold": "0.5",
+      "seasonal_adjust": "false",
+      "description": "How far the content-theme mix moved (0 = same, 1 = nothing in common)",
+      "used_by": "HS10"
+    },
+    {
+      "indicator_code": "favourite_category_orders",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "count",
+      "formula": "sum(favourite_category_orders)",
+      "threshold": "2",
+      "seasonal_adjust": "true",
+      "description": "Orders in the most-bought baseline category",
+      "used_by": "HS05"
     }
   ],
   "x-conventions": {

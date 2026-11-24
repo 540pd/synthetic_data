@@ -82,6 +82,36 @@
       "status_value": "supported",
       "rule_version": "1.0",
       "description": "Learning a new self-care routine over several weeks and trying products across sub-brands before settling, after arriving anonymously (Brand Act AU01 Identity Affirmation)"
+    },
+    {
+      "audience_id": "hs09_undecided_comparers",
+      "audience_name": "Undecided comparers",
+      "use_case": "HS09",
+      "profile_id": "P13",
+      "status_column": "hs09_status",
+      "status_value": "supported",
+      "rule_version": "1.0",
+      "description": "Comparing the indulgent and better-for-you versions and leaving choices in the cart while buying less (Brand Act AU04 Sufficiency Assurance)"
+    },
+    {
+      "audience_id": "hs10_life_stage_shifters",
+      "audience_name": "Life-stage shifters",
+      "use_case": "HS10",
+      "profile_id": "P14",
+      "status_column": "hs10_status",
+      "status_value": "supported",
+      "rule_version": "1.0",
+      "description": "A recorded life transition followed by a changed basket and changed content interests (Brand Act AU15 Maturity Reframe)"
+    },
+    {
+      "audience_id": "hs05_fading_favourites",
+      "audience_name": "Fading favourites",
+      "use_case": "HS05",
+      "profile_id": "P15",
+      "status_column": "hs05_status",
+      "status_value": "supported",
+      "rule_version": "1.0",
+      "description": "Still attached to a long-standing favourite in content while buying it less (Brand Act AU15 Maturity Reframe)"
     }
   ],
   "x-column-order": [

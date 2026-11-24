@@ -1,11 +1,11 @@
-use_case,name,signal_type,understanding_need,understanding_need_name,brand_act,brand_act_name
-HS01,Indulgence is being renegotiated,Unresolved tension,UN06,Values Alignment,AU02,Permission Granting
-HS02,A familiar ritual no longer fits,Routine or occasion shift,UN08,Renewal & Reignition,AU13,Ritual Refresh
-HS03,A new routine is taking hold,Emerging identity or aspiration,UN01,Identity Confirmation,AU01,Identity Affirmation
-HS04,Values are entering everyday choice,Changing priority,UN06,Values Alignment,AU07,Values Activation
-HS05,An old favourite is being reconsidered,Changing category relationship,UN09,Ambivalence Resolution,AU15,Maturity Reframe
-HS06,A niche behaviour is becoming normal,Social or cultural normalization,UN10,Belonging & Norm Validation,AU09,Empathy & Mirroring
-HS07,Tradition is adapting,Routine or occasion shift,UN07,Legacy & Continuity,AU08,Legacy Elevation
-HS08,An aspiration is hard to sustain,Emerging identity or aspiration,UN08,Renewal & Reignition,AU06,Recommitment / Restart
-HS09,A trade-off is preventing commitment,Unresolved tension,UN09,Ambivalence Resolution,AU04,Sufficiency Assurance
-HS10,A life transition changes category expectations,Changing priority,UN03,Timing & Readiness,AU15,Maturity Reframe
+use_case,name,signal_type,understanding_need,understanding_need_name,brand_act,brand_act_name,required_evidence
+HS01,Indulgence is being renegotiated,Unresolved tension,UN06,Values Alignment,AU02,Permission Granting,
+HS02,A familiar ritual no longer fits,Routine or occasion shift,UN08,Renewal & Reignition,AU13,Ritual Refresh,
+HS03,A new routine is taking hold,Emerging identity or aspiration,UN01,Identity Confirmation,AU01,Identity Affirmation,
+HS04,Values are entering everyday choice,Changing priority,UN06,Values Alignment,AU07,Values Activation,
+HS05,An old favourite is being reconsidered,Changing category relationship,UN09,Ambivalence Resolution,AU15,Maturity Reframe,
+HS06,A niche behaviour is becoming normal,Social or cultural normalization,UN10,Belonging & Norm Validation,AU09,Empathy & Mirroring,
+HS07,Tradition is adapting,Routine or occasion shift,UN07,Legacy & Continuity,AU08,Legacy Elevation,
+HS08,An aspiration is hard to sustain,Emerging identity or aspiration,UN08,Renewal & Reignition,AU06,Recommitment / Restart,
+HS09,A trade-off is preventing commitment,Unresolved tension,UN09,Ambivalence Resolution,AU04,Sufficiency Assurance,
+HS10,A life transition changes category expectations,Changing priority,UN03,Timing & Readiness,AU15,Maturity Reframe,HS10_PROFILE_LIFE_STAGE_CHANGE

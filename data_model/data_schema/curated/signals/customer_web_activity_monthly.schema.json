@@ -56,6 +56,8 @@
     "natural_language_searches",
     "product_views",
     "cart_adds",
+    "abandoned_cart_adds",
+    "tier_comparison_sessions",
     "purchase_sessions",
     "conversion_session_share",
     "as_of_date"
@@ -81,6 +83,8 @@
     "natural_language_searches",
     "product_views",
     "cart_adds",
+    "abandoned_cart_adds",
+    "tier_comparison_sessions",
     "purchase_sessions",
     "conversion_session_share",
     "as_of_date"
@@ -192,6 +196,18 @@
       "type": "integer",
       "description": "Items added to cart",
       "x-derivation": "count(event_type = add_to_cart)",
+      "x-curated-type": "integer"
+    },
+    "abandoned_cart_adds": {
+      "type": "integer",
+      "description": "Cart adds left without buying",
+      "x-derivation": "count(add_to_cart in sessions without a purchase)",
+      "x-curated-type": "integer"
+    },
+    "tier_comparison_sessions": {
+      "type": "integer",
+      "description": "Visits comparing indulgent and better-for-you products",
+      "x-derivation": "count(sessions viewing both an indulgent and a better_for_you product)",
       "x-curated-type": "integer"
     },
     "purchase_sessions": {

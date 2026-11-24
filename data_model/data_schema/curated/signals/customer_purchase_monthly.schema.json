@@ -58,6 +58,7 @@
     "small_format_snack_orders",
     "new_sub_brands",
     "repeat_sku_lines",
+    "favourite_category_orders",
     "sourcing_claim_units",
     "as_of_date"
   ],
@@ -82,6 +83,7 @@
     "small_format_snack_orders",
     "new_sub_brands",
     "repeat_sku_lines",
+    "favourite_category_orders",
     "sourcing_claim_units",
     "as_of_date"
   ],
@@ -192,6 +194,12 @@
       "type": "integer",
       "description": "Lines repeating an earlier SKU",
       "x-derivation": "count(order lines whose SKU the customer bought in an earlier order)",
+      "x-curated-type": "integer"
+    },
+    "favourite_category_orders": {
+      "type": "integer",
+      "description": "Orders in the favourite category",
+      "x-derivation": "count(orders with a line in the customer's favourite category: the baseline category holding >= 60% of baseline units; 0 without a clear favourite)",
       "x-curated-type": "integer"
     },
     "sourcing_claim_units": {

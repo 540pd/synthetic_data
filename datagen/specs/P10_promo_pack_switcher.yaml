@@ -61,4 +61,4 @@ expect:
   must_trigger: [HS02_ORD_FAMILY_PACK_DECLINE, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_COUNTER_PROMO_DRIVEN]
   must_not: [HS02_WEB_OCCASION_SHIFT]
   golden: {hs02_status: counter, audience: "!hs02_ritual_adapters", hs01_status: "!supported", hs04_status: "!supported",
-           hs08_status: "!supported", hs03_status: "!supported"}
+           hs08_status: "!supported", hs03_status: "!supported", hs05_status: "!supported", hs09_status: "!supported", hs10_status: "!supported"}

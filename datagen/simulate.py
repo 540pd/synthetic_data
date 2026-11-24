@@ -273,6 +273,16 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
                     skus = [catalog.SKUS[s] for s in pool.skus] if pool.skus else catalog.POOLS[pool.pool]
                     steps.append(_product_step(skus[int(rng.integers(len(skus)))]))
                 phase_sessions.append(Session(start, name, "explore", devices[0], medium, steps))
+            for _ in range(int(rng.integers(phase.compare_sessions_per_month[0], phase.compare_sessions_per_month[1] + 1))):
+                medium = _pick(rng, phase.traffic)
+                a, b = (catalog.SKUS[x] for x in phase.compare_pairs[int(rng.integers(len(phase.compare_pairs)))])
+                steps = [Step("page_view", "/shop"), _product_step(a), _product_step(b)]
+                if rng.random() < 0.5:
+                    steps.append(_product_step(a))                   # back to the first one
+                pick = a if rng.random() < 0.5 else b
+                steps.append(Step("add_to_cart", catalog.PRODUCTS[pick["sub_brand"]]["page_path"],
+                                  {"product": catalog.PRODUCTS[pick["sub_brand"]], "sku": pick, "qty": 1, "discount": 0}))
+                phase_sessions.append(Session(when("session", m0, m1, medium), name, "compare", devices[0], medium, steps))
             for _ in range(int(rng.integers(phase.browse_sessions_per_month[0], phase.browse_sessions_per_month[1] + 1))):
                 medium = _pick(rng, phase.traffic)
                 sku = list(catalog.SKUS.values())[int(rng.integers(len(catalog.SKUS)))]
@@ -282,7 +292,7 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
                 phase_sessions.append(Session(when("session", m0, m1, medium), name, "browse", devices[0], medium, steps + [_product_step(sku)]))
         # question-like searches: spread over the phase's explore sessions (else any session)
         n_q = int(rng.integers(phase.question_searches[0], phase.question_searches[1] + 1))
-        hosts = [s for s in phase_sessions if s.kind == "explore"] or phase_sessions
+        hosts = [s for s in phase_sessions if s.kind in ("explore", "compare")] or phase_sessions
         for _ in range(n_q if hosts else 0):
             s = hosts[int(rng.integers(len(hosts)))]
             s.steps.insert(min(2, len(s.steps)), Step("search", "/search", {"term": str(rng.choice(catalog.SEARCH[phase.search_terms]))}))
@@ -352,11 +362,30 @@ def metrics(cfg: Config, u: User) -> dict:
                         and catalog.CONTENT[st.path][1] in CONTENT_GROUPS for st in s.steps)}
         p["self_care_weeks"] = len(weeks)
         p["anonymous_session_share"] = round(sum(not s.logged_in for s in ss) / len(ss), 4) if len(ss) >= 3 else None
+        p["abandoned_cart_adds"] = sum(st.event == "add_to_cart" for s in ss if s.kind != "buy" for st in s.steps)
+        p["tier_comparison_sessions"] = sum({"indulgent", "better_for_you"} <= {catalog.PRODUCTS[st.extra["product"]["sub_brand"]]["indulgence_tier"]
+                                             for st in s.steps if st.event == "view_item"} for s in ss)
+        for cat in {sku["category"] for o in u.orders for sku, _, _ in o.items}:
+            p[f"category_orders.{cat.lower()}"] = sum(any(sku["category"] == cat for sku, _, _ in o.items) for o in os_)
+        p["_mix"] = {(sku["category"], sku["indulgence_tier"], sku["pack_size"]): 0 for o in os_ for sku, _, _ in o.items}
+        for o in os_:
+            for sku, q, _ in o.items:
+                p["_mix"][(sku["category"], sku["indulgence_tier"], sku["pack_size"])] += q
+        p["_themes"] = dict(themes)
         p["avg_order_value"] = round(p["spend"] / len(os_), 2) if os_ else None
         out.update({f"{name}.{k}": v for k, v in p.items()})
     for k in ("indulgent_small_pack_share", "indulgent_with_bfy_share", "spend", "sourcing_claim_units", "avg_order_value"):
         b, w = out.get(f"baseline.{k}"), out.get(f"window.{k}")
         out[f"change.{k}"] = round(w - b, 4) if b is not None and w is not None else None
+    def tvd(a, b):
+        ta, tb = sum(a.values()), sum(b.values())
+        if not ta or not tb:
+            return None
+        return round(sum(abs(a.get(k, 0) / ta - b.get(k, 0) / tb) for k in set(a) | set(b)) / 2, 4)
+    out["change.basket_mix_shift"] = tvd(out.pop("baseline._mix"), out.pop("window._mix"))
+    out["change.content_mix_shift"] = tvd(out.pop("baseline._themes"), out.pop("window._themes"))
+    for ph in cfg.phases:
+        out.pop(f"{ph}._mix", None), out.pop(f"{ph}._themes", None)
     seen_sku, seen_sub = set(), set()
     for o in sorted(u.orders, key=lambda o: o.at):
         subs = {sku["sub_brand"] for sku, _, _ in o.items}

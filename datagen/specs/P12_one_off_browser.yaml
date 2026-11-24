@@ -49,4 +49,4 @@ expect:
   must_not: [HS03_WEB_REPEATED_LEARNING, HS03_ORD_EXPLORATORY, HS03_WEB_QUESTIONS, HS03_IDENTITY_PROGRESSION,
              HS03_COUNTER_SETTLED_REPEAT]
   golden: {hs03_status: none, audience: "!hs03_routine_builders", hs01_status: "!supported", hs02_status: "!supported",
-           hs04_status: "!supported", hs08_status: "!supported"}
+           hs04_status: "!supported", hs08_status: "!supported", hs05_status: "!supported", hs09_status: "!supported", hs10_status: "!supported"}

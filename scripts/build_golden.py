@@ -108,10 +108,17 @@ def age_band(birth):
     return "65+" if age >= 65 else None
 
 
-def hs_status(rows):
+REQUIRED = {r["use_case"].lower(): r["required_evidence"] for r in
+            csv.DictReader((ROOT / "data_model/signal_model/use_case_catalog.csv").open(encoding="utf-8")) if r.get("required_evidence")}
+
+
+def hs_status(rows, uc=None):
     """supported = core web AND core orders evidence, no counter; partial = any core evidence; none = supporting only / nothing.
-    Supporting evidence (common behaviour such as buying any treat) adds confidence but never qualifies on its own."""
+    Supporting evidence (common behaviour such as buying any treat) adds confidence but never qualifies on its own.
+    A use case with required evidence (a brief guardrail, e.g. HS10's life transition) reads none without it."""
     sup = [r for r in rows if r["supports"] == "true" and r["is_counter_evidence"] == "false"]
+    if uc in REQUIRED and REQUIRED[uc] not in {r["evidence_code"] for r in sup}:
+        return "none", sup                       # without the required evidence the use case does not apply, not even as counter
     if any(r["supports"] == "true" and r["is_counter_evidence"] == "true" for r in rows):
         return "counter", sup
     core = {r["evidence_source"] for r in sup if r["evidence_strength"] == "core"}
@@ -180,7 +187,7 @@ for cust, reg in sorted(registry.items()):
         "profile_source_record_id": ind["source_record_id"] if ind else None, "built_at": f"{AS_OF}T23:59:59Z",
     }
     for uc in use_cases:
-        status, sup = hs_status([e for e in evidence.get(cust, []) if e["use_case"].lower() == uc])
+        status, sup = hs_status([e for e in evidence.get(cust, []) if e["use_case"].lower() == uc], uc)
         row[f"{uc}_status"] = status
         row[f"{uc}_supporting_evidence_count"] = len(sup)
         row[f"{uc}_sources_converging"] = len({e["evidence_source"] for e in sup})

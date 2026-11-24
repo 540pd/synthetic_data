@@ -55,4 +55,4 @@ constraints:
 expect:
   must_trigger: [HS08_ORD_GAP_AND_RETURN]
   must_not: [HS08_WEB_RETURN_TO_BASICS, HS08_ORD_SIMPLER_REENTRY, HS08_COUNTER_DISCOUNT_RETURN]
-  golden: {hs08_status: partial, audience: "!hs08_restarters", need_state.primary_use_case: HS08, need_state.confidence: low, hs02_status: "!supported", hs03_status: "!supported"}
+  golden: {hs08_status: partial, audience: "!hs08_restarters", need_state.primary_use_case: HS08, need_state.confidence: low, hs02_status: "!supported", hs03_status: "!supported", hs05_status: "!supported", hs09_status: "!supported", hs10_status: "!supported"}

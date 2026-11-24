@@ -361,6 +361,138 @@
       "brief_requirement": "Self-care interest while repeat-buying the same SKUs is settled loyalty, not a routine forming",
       "rule": "window(repeat_sku_lines) >= 3 AND window(self_care_weeks) >= 1",
       "indicators": "repeat_sku_lines;self_care_weeks"
+    },
+    {
+      "use_case": "HS09",
+      "evidence_code": "HS09_WEB_CART_NO_BUY",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Choices carried to the cart and left there",
+      "rule": "window(abandoned_cart_adds) >= 3",
+      "indicators": "abandoned_cart_adds"
+    },
+    {
+      "use_case": "HS09",
+      "evidence_code": "HS09_WEB_ALTERNATING_VIEWS",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "Going back and forth between the indulgent and the better-for-you version",
+      "rule": "window(tier_comparison_sessions) >= 2",
+      "indicators": "tier_comparison_sessions"
+    },
+    {
+      "use_case": "HS09",
+      "evidence_code": "HS09_WEB_QUESTIONS",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "Questions about the trade-off",
+      "rule": "window(web_natural_language_searches) >= 1 AND window(tier_comparison_sessions) >= 1",
+      "indicators": "web_natural_language_searches;tier_comparison_sessions"
+    },
+    {
+      "use_case": "HS09",
+      "evidence_code": "HS09_ORD_HESITATION",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Buying falls while the cart keeps filling",
+      "rule": "direction(orders_total) in (declining; stopped) AND window(abandoned_cart_adds) >= 3",
+      "indicators": "orders_total;abandoned_cart_adds"
+    },
+    {
+      "use_case": "HS09",
+      "evidence_code": "HS09_COUNTER_TREATS_CONTINUE",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "Treat buying continues: the tension is being resolved by buying (points to HS01)",
+      "rule": "window(indulgent_orders) >= 3 AND window(abandoned_cart_adds) >= 3",
+      "indicators": "indulgent_orders;abandoned_cart_adds"
+    },
+    {
+      "use_case": "HS10",
+      "evidence_code": "HS10_PROFILE_LIFE_STAGE_CHANGE",
+      "evidence_source": "profile",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "A recorded life transition",
+      "rule": "profile_attribute life_stage has new_parent OR established_family OR pre_retirement OR retired with valid_from in the window",
+      "indicators": ""
+    },
+    {
+      "use_case": "HS10",
+      "evidence_code": "HS10_ORD_BASKET_SHIFT",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "The category and tier mix changes after the transition",
+      "rule": "window(basket_mix_shift) >= 0.5",
+      "indicators": "basket_mix_shift"
+    },
+    {
+      "use_case": "HS10",
+      "evidence_code": "HS10_WEB_CONTENT_SHIFT",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Content interests move with the transition",
+      "rule": "window(content_mix_shift) >= 0.5",
+      "indicators": "content_mix_shift"
+    },
+    {
+      "use_case": "HS10",
+      "evidence_code": "HS10_COUNTER_CATEGORY_EXIT",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "The customer leaves rather than adapts",
+      "rule": "direction(orders_total) = stopped",
+      "indicators": "orders_total"
+    },
+    {
+      "use_case": "HS05",
+      "evidence_code": "HS05_ORD_FAVOURITE_DECLINING",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "A long-standing favourite bought less, but still bought",
+      "rule": "direction(favourite_category_orders) = declining AND window(favourite_category_orders) >= 1",
+      "indicators": "favourite_category_orders"
+    },
+    {
+      "use_case": "HS05",
+      "evidence_code": "HS05_WEB_ATTACHMENT_KEPT",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Attachment to the favourite continues in content while it is bought less",
+      "rule": "baseline(theme_views_treat_occasion) >= 1 AND window(theme_views_treat_occasion) >= 2 AND direction(favourite_category_orders) = declining",
+      "indicators": "theme_views_treat_occasion;favourite_category_orders"
+    },
+    {
+      "use_case": "HS05",
+      "evidence_code": "HS05_COUNTER_CATEGORY_EXIT",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "The favourite is dropped",
+      "rule": "direction(favourite_category_orders) = stopped",
+      "indicators": "favourite_category_orders"
     }
   ],
   "x-conventions": {

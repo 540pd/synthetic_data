@@ -17,6 +17,8 @@ customer_web_activity_monthly,searches,integer,true,false,,count(event_type = se
 customer_web_activity_monthly,natural_language_searches,integer,true,false,,count(search where search_term is a natural_language_search),Question-like searches
 customer_web_activity_monthly,product_views,integer,true,false,,count(event_type = view_item),Product pages viewed
 customer_web_activity_monthly,cart_adds,integer,true,false,,count(event_type = add_to_cart),Items added to cart
+customer_web_activity_monthly,abandoned_cart_adds,integer,true,false,,count(add_to_cart in sessions without a purchase),Cart adds left without buying
+customer_web_activity_monthly,tier_comparison_sessions,integer,true,false,,count(sessions viewing both an indulgent and a better_for_you product),Visits comparing indulgent and better-for-you products
 customer_web_activity_monthly,purchase_sessions,integer,true,false,,count(sessions with event_type = purchase),Visits that ended in a purchase
 customer_web_activity_monthly,conversion_session_share,number,true,false,,purchase_sessions / sessions,Share of visits that settled on a purchase
 customer_web_activity_monthly,as_of_date,date,true,false,,max(as_of_date of contributing rows),Snapshot date
@@ -47,6 +49,7 @@ customer_purchase_monthly,family_pack_orders,integer,true,false,,count(orders wi
 customer_purchase_monthly,small_format_snack_orders,integer,true,false,,count(orders with a cookies or chocolate line whose pack_size in (mini; single)),Orders with a mini or single snack pack
 customer_purchase_monthly,new_sub_brands,integer,true,false,,count(sub_brands bought for the first time by the customer in this month),Sub-brands tried for the first time
 customer_purchase_monthly,repeat_sku_lines,integer,true,false,,count(order lines whose SKU the customer bought in an earlier order),Lines repeating an earlier SKU
+customer_purchase_monthly,favourite_category_orders,integer,true,false,,count(orders with a line in the customer's favourite category: the baseline category holding >= 60% of baseline units; 0 without a clear favourite),Orders in the favourite category
 customer_purchase_monthly,sourcing_claim_units,number,true,false,,sum(quantity of products with a product_claim of claim_type sourcing),Units with a sourcing claim
 customer_purchase_monthly,as_of_date,date,true,false,,max(as_of_date),Snapshot date
 customer_purchase_mix_monthly,customer_id,string,true,true,,customer of the order,Customer

@@ -29,3 +29,8 @@ self_care_weeks,engagement,customer_web_activity_monthly,count,sum(self_care_wee
 new_sub_brands,commerce,customer_purchase_monthly,count,sum(new_sub_brands),1,false,Sub-brands tried for the first time,HS03
 repeat_sku_lines,commerce,customer_purchase_monthly,count,sum(repeat_sku_lines),1,false,Order lines repeating an earlier SKU,HS03
 anonymous_session_share,engagement,customer_web_activity_monthly,share,sum(anonymous_sessions) / sum(sessions),0.25,false,Share of visits made before logging in (attached through the browser),HS03
+abandoned_cart_adds,engagement,customer_web_activity_monthly,count,sum(abandoned_cart_adds),2,false,Cart adds left without buying,HS09
+tier_comparison_sessions,engagement,customer_web_activity_monthly,count,sum(tier_comparison_sessions),2,false,Visits comparing indulgent and better-for-you products,HS09
+basket_mix_shift,commerce,customer_purchase_mix_monthly,ratio,"mix_shift(category;indulgence_tier;pack_size, units)",0.5,false,"How far the basket mix moved (0 = same, 1 = nothing in common)",HS10
+content_mix_shift,engagement,customer_content_theme_monthly,ratio,"mix_shift(signal_theme, content_views)",0.5,false,"How far the content-theme mix moved (0 = same, 1 = nothing in common)",HS10
+favourite_category_orders,commerce,customer_purchase_monthly,count,sum(favourite_category_orders),2,true,Orders in the most-bought baseline category,HS05

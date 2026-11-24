@@ -73,11 +73,14 @@ def contacts(cfg: Config, users: list[User]) -> list[dict]:
         rng = np.random.default_rng([prof.number, u.no, 7])
         dp = prof.profile_attributes.declared_preferences
         pref_at = _rel_month_day(cfg, dp.updated, rng) if dp else None
+        ls = prof.profile_attributes.life_stage_change         # the Contact is a snapshot: it shows the values after a transition
+        hh_type, hh_size, stage = ls.household if ls else (p["household_type"], p["household_size"], p["life_stage"])
+        stage_at = _rel_month_day(cfg, ls.updated, rng) if ls else p["created"]
         opt_at = p["created"] + timedelta(days=int(rng.integers(0, 30)))
         loy = prof.identity.loyalty
         loy_at = datetime.combine(p["loyalty_enrolled"], datetime.min.time()) + timedelta(hours=10) if loy else None
         last_order = max((o.at for o in u.orders), default=None)
-        last_mod = max(x for x in (p["created"], pref_at, opt_at, loy_at) if x) + timedelta(minutes=int(rng.integers(5, 600)))
+        last_mod = max(x for x in (p["created"], pref_at, opt_at, loy_at, stage_at) if x) + timedelta(minutes=int(rng.integers(5, 600)))
         rows.append({
             "Id": p["contact_id"], "AccountId": cfg.bucket_account, "OwnerId": cfg.internal_users["integration"],
             "IndividualId": p["individual_id"], "Name": p["full_name"], "Salutation": p["salutation"], "FirstName": p["first_name"],
@@ -93,7 +96,8 @@ def contacts(cfg: Config, users: list[User]) -> list[dict]:
             "MailingStateCode": p["state"], "MailingCountryCode": p["country_code"],
             "Declared_Preferences__c": ";".join(dp.values) if dp else "", "Preferences_Updated_Date__c": iso(pref_at),
             "Preferred_Category__c": ";".join(prof.profile_attributes.preferred_category),
-            "Household_Type__c": p["household_type"], "Household_Size__c": str(p["household_size"]), "Life_Stage__c": p["life_stage"],
+            "Household_Type__c": hh_type, "Household_Size__c": str(hh_size), "Life_Stage__c": stage,
+            "Life_Stage_Updated_Date__c": stage_at.date().isoformat(),
             "Loyalty_Member__c": "true" if loy else "false", "Loyalty_Tier__c": p["loyalty_tier"], "Loyalty_Status__c": loy.status if loy else "",
             "Loyalty_Enrolled_Date__c": p["loyalty_enrolled"].isoformat() if loy else "", "Loyalty_Status_Updated_Date__c": iso(loy_at),
             "Marketing_Opt_In__c": "true" if prof.identity.marketing_opt_in else "false", "Marketing_Opt_In_Date__c": iso(opt_at),

@@ -87,4 +87,4 @@ expect:
   must_not: [HS08_COUNTER_DISCOUNT_RETURN, HS01_WEB_THEME_MIX, HS04_ORD_CLAIM_SHIFT]
   # medium when the beginner routine content over several weeks also reads as HS03 (a new routine) partial
   golden: {hs08_status: supported, audience: hs08_restarters, hs01_status: "!supported", hs04_status: "!supported",
-           need_state.primary_use_case: HS08, need_state.confidence: "high|medium", hs02_status: "!supported", hs03_status: "!supported"}
+           need_state.primary_use_case: HS08, need_state.confidence: "high|medium", hs02_status: "!supported", hs03_status: "!supported", hs05_status: "!supported", hs09_status: "!supported", hs10_status: "!supported"}
