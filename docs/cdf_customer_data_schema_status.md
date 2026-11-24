@@ -1,6 +1,6 @@
 # CDF Customer Data Schema — Status
 
-Snapshot of the Claude Doc [CDF Customer Data Schema — Status](https://claude.ai/artifact/N278hi3tNujqAwHQEfM8Ak) (main tab), exported 2026-11-24. The live doc is updated as work progresses; earlier sections keep the history of how the model was built. See [README](README.md).
+Snapshot of the Claude Doc [CDF Customer Data Schema — Status](https://claude.ai/artifact/N278hi3tNujqAwHQEfM8Ak) (main tab), exported 2026-11-24 after the final regression. The live doc is updated as work progresses; earlier sections keep the history of how the model was built, and the decision log at the end is the current record. See [README](README.md).
 
 ## Context
 
@@ -25,7 +25,7 @@ flowchart TD
 ```
 
 - **Base + extension:** standard Salesforce fields are defined once; each client adds its custom `__c` fields, column order, aliases, picklist values and encoding.
-- **B2B fields are dropped from the cpg_demo extract** (contract 1.2.0 / 1.1.0) but stay in the shared standard dictionary, so another client can still include them.
+- **B2B fields are dropped from the cpg\_demo extract** (contract 1.2.0 / 1.1.0) but stay in the shared standard dictionary, so another client can still include them.
 - **Identity as data:** an `identity_link` table will record every source id, the customer it resolves to and the match rule, instead of hard-coding the key.
 - **Seed ground truth outside raw:** persona and scenario live in the seed manifest, joined only for validation.
 
@@ -73,7 +73,7 @@ flowchart LR
     idr --> gold["Golden: customer_360, customer_audience, customer_features"]
 ```
 
-Raw also holds pega_data, google_trends and social_interactions: parked, not shown. Column counts are today's schemas, before the planned pruning of admin-only columns. A person is never merged inside a domain table: other domains hold identity references, and `customer_id` is resolved only through the identity tables.
+Column counts are today's schemas, before the planned pruning of admin-only columns. A person is never merged inside a domain table: other domains hold identity references, and `customer_id` is resolved only through the identity tables.
 
 Two raw tables carry sub-tables. `clickstream_events` nests 5 objects (session, page, device, geo, consents) and 3 key–value lists (eventProperties, pageProperties, userProperties). Harmonize flattens them into one table, and curated splits them back into `digital_session` and `digital_event`. `salesforce_user` is built from field groups, and harmonize drops the preference, permission, profile and email-settings groups.
 
@@ -83,21 +83,21 @@ The four seed tables feed the sample builders and validation only. Each now has 
 
 | Domain | Table | Grain | Key | Built from |
 | --- | --- | --- | --- | --- |
-| customer | individual | one row per person record per source | individual_id | Contact |
-| customer | contact_point | one email, phone or address per source record | contact_point_id | Contact |
-| customer | consent | subject × channel × purpose per source record | consent_id | Contact, clickstream |
-| customer | profile_attribute | individual × attribute × value × valid_from | individual_id, attribute_name, attribute_value, valid_from | Contact |
-| customer | loyalty_membership | individual × programme × state | membership_id, valid_from | Contact |
-| customer | login | one login account per source | login_id | User |
-| customer | identity_link | identifier × namespace × observing source | client_id, id_namespace, id_value, source_system, source_object | Contact, User, Order, clickstream |
-| customer | customer_identity_map | one row per identifier, resolved | client_id, id_namespace, id_value | identity_link |
-| customer | customer_registry | one row per customer | customer_id | customer_identity_map |
-| commerce | product | one product (SKU) per source | product_id | Product2 |
-| commerce | product_claim | product × claim type × claim | product_id, claim_type, claim | Product2 |
-| commerce | sales_order | one order per source | order_id | Order |
-| commerce | sales_order_line | one order line per source | order_line_id | OrderItem |
-| engagement | digital_session | one visit per source | session_id | clickstream |
-| engagement | digital_event | one event, duplicate deliveries collapsed | event_id | clickstream |
+| customer | individual | one row per person record per source | individual\_id | Contact |
+| customer | contact\_point | one email, phone or address per source record | contact\_point\_id | Contact |
+| customer | consent | subject × channel × purpose per source record | consent\_id | Contact, clickstream |
+| customer | profile\_attribute | individual × attribute × value × valid\_from | individual\_id, attribute\_name, attribute\_value, valid\_from | Contact |
+| customer | loyalty\_membership | individual × programme × state | membership\_id, valid\_from | Contact |
+| customer | login | one login account per source | login\_id | User |
+| customer | identity\_link | identifier × namespace × observing source | client\_id, id\_namespace, id\_value, source\_system, source\_object | Contact, User, Order, clickstream |
+| customer | customer\_identity\_map | one row per identifier, resolved | client\_id, id\_namespace, id\_value | identity\_link |
+| customer | customer\_registry | one row per customer | customer\_id | customer\_identity\_map |
+| commerce | product | one product (SKU) per source | product\_id | Product2 |
+| commerce | product\_claim | product × claim type × claim | product\_id, claim\_type, claim | Product2 |
+| commerce | sales\_order | one order per source | order\_id | Order |
+| commerce | sales\_order\_line | one order line per source | order\_line\_id | OrderItem |
+| engagement | digital\_session | one visit per source | session\_id | clickstream |
+| engagement | digital\_event | one event, duplicate deliveries collapsed | event\_id | clickstream |
 
 Pega, Sprinklr and Google Trends are parked and left out of this model. The curated signals tables are built from these domain tables and are not shown here.
 
@@ -107,27 +107,27 @@ Golden is the consumption layer: one trusted row per customer that activation, a
 
 | Table | Grain | What it holds | Built from | Status |
 | --- | --- | --- | --- | --- |
-| customer_360 | one row per customer_id per as_of_date | Survived profile, reachability and consent flags, loyalty state, commerce and web summaries, Hidden Signal status | customer_registry, customer domain, commerce, engagement, curated signals | Core, agreed |
-| customer_audience | customer × audience | Activation lists (e.g. HS01 positive) with the consent gate applied | customer_360, hs_customer_evidence | Agreed |
-| customer_features | customer × as_of_date | Wide feature set for models (3-vs-3-month indicators) | curated signals | Agreed |
+| customer\_360 | one row per customer\_id per as\_of\_date | Survived profile, reachability and consent flags, loyalty state, commerce and web summaries, Hidden Signal status | customer\_registry, customer domain, commerce, engagement, curated signals | Core, agreed |
+| customer\_audience | customer × audience | Activation lists (e.g. HS01 positive) with the consent gate applied | customer\_360, hs\_customer\_evidence | Agreed |
+| customer\_features | customer × as\_of\_date | Wide feature set for models (3-vs-3-month indicators) | curated signals | Agreed |
 
 `customer_360` column groups:
 
-- **Identity:** customer_id, customer_type (known / anonymous), anchor contact_id, identifier counts, has_web_login, first_seen_at, last_seen_at
-- **Profile (survived):** name, gender_identity, birth year or age band, preferred_language, country, state, postal code
-- **Reachability and consent:** primary email and phone, can_email, can_sms, can_personalize, consent_updated_at
-- **Loyalty:** member_status, tier, enrolled_at
+- **Identity:** customer\_id, customer\_type (known / anonymous), anchor contact\_id, identifier counts, has\_web\_login, first\_seen\_at, last\_seen\_at
+- **Profile (survived):** name, gender\_identity, birth year or age band, preferred\_language, country, state, postal code
+- **Reachability and consent:** primary email and phone, can\_email, can\_sms, can\_personalize, consent\_updated\_at
+- **Loyalty:** member\_status, tier, enrolled\_at
 - **Commerce summary:** first and last order, orders and spend in the window, top category, indulgent small-pack share
 - **Engagement summary:** last visit, visits in the window, top content theme
-- **Signals:** hs01_status, supporting evidence count, counter-evidence flag
-- **Lineage:** as_of_date, and the source that won each survived attribute
+- **Signals:** hs01\_status, supporting evidence count, counter-evidence flag
+- **Lineage:** as\_of\_date, and the source that won each survived attribute
 
 Design rules:
 
 - **Survivorship per attribute:** source priority (Contact over the User lowercase block over web), then most recent, then most complete. The winning source is recorded.
 - **Consent-gated activation:** reachability fields are usable only when the matching consent flag is true.
-- **Anonymous customers stay in:** the 31 anonymous browsers keep a row, so behaviour attaches once they log in; activation filters on customer_type = known.
-- **Snapshots:** one row per customer per as_of_date, following the history decision above.
+- **Anonymous customers stay in:** the 31 anonymous browsers keep a row, so behaviour attaches once they log in; activation filters on customer\_type = known.
+- **Snapshots:** one row per customer per as\_of\_date, following the history decision above.
 - **PII concentration:** golden holds the most PII in one place, so direct identifiers sit in clearly marked columns that a masked view can hide.
 
 ### Detailed data model (workbook)
@@ -152,7 +152,7 @@ The full column-level model is in `data_model/CDF_Data_Model_Detailed.xlsx`, wit
 | Harmonized to Curated | 426 rows: source columns, rule and row condition for each curated column |
 | Curated to Golden | 117 proposed golden columns with curated source and rule |
 | Relationships | Joins per layer: physical keys, business keys, identity references, conformed attributes |
-| Identity Model | Identifier namespaces and the 8 resolution steps to customer_id |
+| Identity Model | Identifier namespaces and the 8 resolution steps to customer\_id |
 | Signal Catalog | Indicators and Hidden Signals evidence rules |
 | Transformation Rules | 35 rules (field, dataset, curated, golden) referenced by id from the mapping sheets |
 | Value Maps | Source value → canonical value for all 21 client value maps |
@@ -160,7 +160,7 @@ The full column-level model is in `data_model/CDF_Data_Model_Detailed.xlsx`, wit
 
 Building the workbook surfaced two schema issues, now listed under Open decisions: the unused raw `eventCategory` field, and stale source paths in the signal schemas.
 
-Customer segments and the 18 seed profiles for the use cases: [Segments and seed profiles](segments_and_profiles.md).
+Customer segments and the 18 seed profiles for the use cases: Segments & profiles
 
 ## What has been created
 
@@ -169,12 +169,12 @@ Work is grouped by layer; everything below the raw contracts is client-agnostic 
 | Layer | Artifact | Path | What it holds |
 | --- | --- | --- | --- |
 | Raw contracts | Standard Salesforce dictionaries | `data_model/source_contracts/salesforce/standard/` | Contact (67 fields) and User (81 fields + 3 flag families), shared by every Salesforce client |
-| Raw contracts | cpg_demo extension | `data_model/source_contracts/salesforce/clients/cpg_demo/` | 15 custom consumer fields; extract specs: delivered columns, aliases, picklist overrides, dropped B2B fields, known issues |
-| Raw contracts | Composed contracts | `data_model/data_schema/raw/.../user_directory/` | contact v1.2.0: 66 columns; salesforce_user v1.1.0: 165 columns |
-| Canonical model | Customer model v0.4.0 | `data_model/canonical_model/customer/` | 7 entities (individual, identity_link, contact_point, consent, profile_attribute, login, loyalty_membership); conventions; profile attribute catalog |
+| Raw contracts | cpg\_demo extension | `data_model/source_contracts/salesforce/clients/cpg_demo/` | 15 custom consumer fields; extract specs: delivered columns, aliases, picklist overrides, dropped B2B fields, known issues |
+| Raw contracts | Composed contracts | `data_model/data_schema/raw/.../user_directory/` | contact v1.2.0: 66 columns; salesforce\_user v1.1.0: 165 columns |
+| Canonical model | Customer model v0.4.0 | `data_model/canonical_model/customer/` | 7 entities (individual, identity\_link, contact\_point, consent, profile\_attribute, login, loyalty\_membership); conventions; profile attribute catalog |
 | Canonical model | Canonical schemas | `data_model/data_schema/canonical/customer/` | One JSON Schema per entity |
-| Mapping | cpg_demo value maps | `data_model/mappings/cpg_demo/value_maps.json` | 7 maps: gender, acquisition channel, country, user type, tier rank, opt-out / opt-in status |
-| Mapping | Salesforce mappings | `data_model/mappings/cpg_demo/salesforce/` | Contact: 21 emits into 6 entities; User: 3 emits into login + identity_link |
+| Mapping | cpg\_demo value maps | `data_model/mappings/cpg_demo/value_maps.json` | 7 maps: gender, acquisition channel, country, user type, tier rank, opt-out / opt-in status |
+| Mapping | Salesforce mappings | `data_model/mappings/cpg_demo/salesforce/` | Contact: 21 emits into 6 entities; User: 3 emits into login + identity\_link |
 | Sample | People seed | `data/seed/cpg_demo_people.csv` | The 100 stable people (ids, names, emails, phones, addresses) |
 | Sample | Salesforce sample | `data/sample/.../user_directory/` | 100 consumer contacts; 80 users (76 consumer logins + 4 internal) |
 | Sample | Seed manifest | `data/seed/seed_manifest.csv` | Persona + HS01 role per contact (schema in `data_model/data_schema/seed/`) |
@@ -193,8 +193,6 @@ Work is grouped by layer; everything below the raw contracts is client-agnostic 
 
 Rebuild and verify: `build_raw_contract.py` → `build_canonical_schema.py` → `build_sample_salesforce.py` → `build_raw_contract.py --check` → `check_mapping.py` → `apply_mapping.py --out <dir>` → `export_schema_csv.py`.
 
-(This section records the state at step 3; later paths were renamed: canonical_model → domain_model, curated_model → signal_model, and the 100-person sample was replaced by spec-generated data.)
-
 ## Verification results
 
 The regenerated sample maps end to end: 180 Salesforce records become 2,046 canonical rows, and every violation traces to a deliberate defect on a background record.
@@ -203,7 +201,7 @@ The regenerated sample maps end to end: 180 Salesforce records become 2,046 cano
 | --- | --- |
 | Contract check (`--check`) | Only the deliberate defects are flagged |
 | Mapping check (`check_mapping.py`) | 0 errors, 0 warnings; self-test caught 6 of 6 injected errors and the value-map gap |
-| Dry run (`apply_mapping.py`) | identity_link 460 and login 80 rows valid; 47 violations, all from the 5 shifted contact rows |
+| Dry run (`apply_mapping.py`) | identity\_link 460 and login 80 rows valid; 47 violations, all from the 5 shifted contact rows |
 | Determinism | Two generator runs produce byte-identical files |
 | Cross-source links | 49 / 49 clickstream user ids still resolve; contact ids and emails unchanged for orders and Pega |
 
@@ -212,7 +210,7 @@ HS01 seeding, measured on the mapped output:
 | Role | Contacts | Balance + treats declared | Preferences changed Mar–Jun 2026 | US | Has login |
 | --- | --- | --- | --- | --- | --- |
 | positive | 15 | 15 | 15 | 15 | 15 |
-| negative_control | 10 | 3 (changed 2024–25) | 0 | 10 | 10 |
+| negative\_control | 10 | 3 (changed 2024–25) | 0 | 10 | 10 |
 | ambiguous (HS01 vs HS04) | 6 | 0 (balance + sustainability) | 6 | 6 | 6 |
 | none | 69 | 0 | 12 | 60 | 45 |
 
@@ -239,23 +237,23 @@ Salesforce customer data is proven end to end; five sources, the generic engine 
 | 1 | Canonical customer model v0.4.0 (7 entities) | — | Done |
 | 2 | Salesforce → canonical mapping + value maps + checker | 1 | Done |
 | 3 | Salesforce sample regenerated to contract + HS01 seed manifest | 2 | Done |
-| 4 | Raw contracts for the next sources, in HS01 evidence order: clickstream → Orders (+ order_item, product) → Pega → Sprinklr / Google Trends; seed their HS01 behaviour | 3 | In progress |
+| 4 | Raw contracts for the next sources, in HS01 evidence order: clickstream → Orders (+ order\_item, product) → Pega → Sprinklr / Google Trends; seed their HS01 behaviour | 3 | In progress |
 | 5 | Generic harmonize engine from `apply_mapping.py`, with a declarative source-repair hook; retire `harmonize.py`; regenerate `data/harmonized` | 4 | Done |
-| 6 | Identity resolution (fills customer_id, anchor, match rule) and golden `customer_360` | 5 | Done |
+| 6 | Identity resolution (fills customer\_id, anchor, match rule) and golden `customer_360` | 5 | Done |
 | 7 | Re-point `use_case_variable_map.csv` at canonical attributes | 1 | Not started |
-| 8 | Detailed workbook generated (CDF_Data_Model_Detailed.xlsx); still to do: update the ERD and retire `CDF_Data_Model.xlsx` | 4 | In progress |
+| 8 | Detailed workbook generated (CDF\_Data\_Model\_Detailed.xlsx); still to do: update the ERD and retire `CDF_Data_Model.xlsx` | 4 | In progress |
 
-Step 4a (clickstream raw) done 2026-11-22: web-analytics standard dictionary + cpg_demo custom-dimension registry (contract v1.0.0, 74 leaf fields, nested NDJSON); CRM profile fields dropped from the extract; shared product catalogue (coffee removed); 1,519 events / 343 visits with stable gaClientId, 30 anonymous browsers and 4 anonymous-then-login stitching cases. HS01: all 15 positives show 3+ return visits in Apr–Jun mixing indulgence, balance and nutrition content with no purchase; all 10 negative controls purchase. Contract flags only the deliberate defects (13 numeric gaClientId, 6 duplicate events). Next: engagement canonical model + clickstream mapping.
+Step 4a (clickstream raw) done 2026-11-22: web-analytics standard dictionary + cpg\_demo custom-dimension registry (contract v1.0.0, 74 leaf fields, nested NDJSON); CRM profile fields dropped from the extract; shared product catalogue (coffee removed); 1,519 events / 343 visits with stable gaClientId, 30 anonymous browsers and 4 anonymous-then-login stitching cases. HS01: all 15 positives show 3+ return visits in Apr–Jun mixing indulgence, balance and nutrition content with no purchase; all 10 negative controls purchase. Contract flags only the deliberate defects (13 numeric gaClientId, 6 duplicate events). Next: engagement canonical model + clickstream mapping.
 
-Step 4a mapped 2026-11-22: engagement model v0.1.0 (digital_session 25 cols, digital_event 29 cols, 12-topic content catalog aligned to the Google Trends signal themes) and the clickstream mapping (sessions, events, browser / user / device identifiers, web consent). Dry run: 343 sessions, 1,513 events (6 duplicates collapsed), 289 identity observations and 1,029 web consent rows, all valid; HS01 evidence re-measured from canonical rows matches the raw analysis; 13 anonymous events attach retroactively through their browser. Customer model v0.5.0: consent gains web purposes and subject_ref; identity_link key includes the observing source.
+Step 4a mapped 2026-11-22: engagement model v0.1.0 (digital\_session 25 cols, digital\_event 29 cols, 12-topic content catalog aligned to the Google Trends signal themes) and the clickstream mapping (sessions, events, browser / user / device identifiers, web consent). Dry run: 343 sessions, 1,513 events (6 duplicates collapsed), 289 identity observations and 1,029 web consent rows, all valid; HS01 evidence re-measured from canonical rows matches the raw analysis; 13 anonymous events attach retroactively through their browser. Customer model v0.5.0: consent gains web purposes and subject\_ref; identity\_link key includes the observing source.
 
-Step 4b (orders) done 2026-11-22: consumer Order / OrderItem / Product2 contracts (B2B contract-order fields dropped), 16-SKU catalogue (sub-brand x pack size, indulgence tier, claims), commerce model v0.1.0 (product, product_claim, sales_order, sales_order_line) and three mappings. Sample: 332 orders / 400 lines (153 web = every web purchase, 159 app, 20 customer care, 3 guest). HS01 from canonical rows: positives keep buying treats in Apr–Jun but 46 / 46 orders use mini or single packs and 43 add better-for-you to the basket; restriction-only controls exit to better-for-you; treats-only controls unchanged; ambiguous shift to responsibly-sourced. Clickstream regenerated so positives keep buying (consistent with orders). Guest orders link through web transaction id → browser → later login. Engagement v0.2.0 (sku, coupon), customer v0.6.0 (web.transaction_id).
+Step 4b (orders) done 2026-11-22: consumer Order / OrderItem / Product2 contracts (B2B contract-order fields dropped), 16-SKU catalogue (sub-brand x pack size, indulgence tier, claims), commerce model v0.1.0 (product, product\_claim, sales\_order, sales\_order\_line) and three mappings. Sample: 332 orders / 400 lines (153 web = every web purchase, 159 app, 20 customer care, 3 guest). HS01 from canonical rows: positives keep buying treats in Apr–Jun but 46 / 46 orders use mini or single packs and 43 add better-for-you to the basket; restriction-only controls exit to better-for-you; treats-only controls unchanged; ambiguous shift to responsibly-sourced. Clickstream regenerated so positives keep buying (consistent with orders). Guest orders link through web transaction id → browser → later login. Engagement v0.2.0 (sku, coupon), customer v0.6.0 (web.transaction\_id).
 
 Step 5 (harmonized) done 2026-11-22: `scripts/harmonize.py` (contract + mapping driven, shared `mapping_engine.py`) writes `data/harmonized/<customer|engagement|commerce>/<entity>.csv` — 6,164 rows, 0 quarantined, deterministic. Declared source repair realigns the 5 shifted contacts; quarantine verified by disabling it (38 rows quarantined with reasons). `as_of_date` added to every canonical entity (customer 0.7.0, engagement 0.3.0, commerce 0.2.0). The four source-shaped harmonized files they replace are retired; Pega, Sprinklr and Google Trends files untouched; old script kept as `harmonize_legacy.py` behind a guard. Curated model v0.1.0 drafted for review (8 tables, 16 indicators, 10 HS01 evidence items) — no curated data written yet.
 
-Layer restructure 2026-11-23 (agreed): **harmonized** = each source cleaned and standardised, still one table per source object in the source hierarchy (6 tables, 2,329 rows; specs + generated mappings); **curated domain** = sources combined into customer / engagement / commerce entities plus identity resolution (15 tables, 6,164 domain rows + 912 resolved identifiers, 130 customers: 99 known, 31 anonymous); **curated signals** = derived per-customer tables (schemas drafted, awaiting review). Regression: the two-stage pipeline reproduces the earlier one-stage output exactly (0 of 6,164 rows differ). Models renamed: canonical_model → domain_model, curated_model → signal_model.
+Layer restructure 2026-11-23 (agreed): **harmonized** = each source cleaned and standardised, still one table per source object in the source hierarchy (6 tables, 2,329 rows; specs + generated mappings); **curated domain** = sources combined into customer / engagement / commerce entities plus identity resolution (15 tables, 6,164 domain rows + 912 resolved identifiers, 130 customers: 99 known, 31 anonymous); **curated signals** = derived per-customer tables (schemas drafted, awaiting review). Regression: the two-stage pipeline reproduces the earlier one-stage output exactly (0 of 6,164 rows differ). Models renamed: canonical\_model → domain\_model, curated\_model → signal\_model.
 
-Step 6 (identity and golden) done 2026-11-24: identity resolution lives in the curated customer domain; the golden layer is built schema-first from `data_model/golden_model/` (customer_360, customer_audience, customer_features) by `build_golden.py`. Signal windows now follow `as_of_date` (2026-11-23: baseline May–Jul, window Aug–Oct). Test data comes from the spec-driven generator in `datagen/` with US time behaviour (local time, weekly rhythm, holidays, seasons): P01 is verified end to end, all 10 users supported and in hs01_balance_treaters. Details: [CDF Synthetic Data Generation](synthetic_data_generation.md).
+Step 6 (identity and golden) done 2026-11-24: identity resolution lives in the curated customer domain; the golden layer is built schema-first from `data_model/golden_model/` (customer\_360, customer\_audience, customer\_features) by `build_golden.py`. Signal windows now follow `as_of_date` (2026-11-23: baseline May–Jul, window Aug–Oct). Test data comes from the spec-driven generator in `datagen/` with US time behaviour (local time, weekly rhythm, holidays, seasons): P01 is verified end to end, all 10 users supported and in hs01\_balance\_treaters. Details: Doc
 
 Until step 5, do not run `harmonize.py`: it expects the old contact layout, and `data/harmonized` is now out of step with the new sample.
 
@@ -281,20 +279,29 @@ Until step 5, do not run `harmonize.py`: it expects the old contact layout, and 
 | Topic | Decision |
 | --- | --- |
 | Raw layer | Raw = source contract as delivered: standard dictionary + client extension; defects documented, not baked in |
-| B2B fields | Dropped from the cpg_demo extract (Contact 7 fields incl. fax consent, User 12); kept in the standard dictionary |
+| B2B fields | Dropped from the cpg\_demo extract (Contact 7 fields incl. fax consent, User 12); kept in the standard dictionary |
 | Seed ground truth | Persona / scenario live in the seed manifest, outside raw; validation only |
 | Canonical basis | Own lean model; each entity notes its Salesforce Data Cloud equivalent |
-| Grain | One canonical row per source record; identity resolution happens in the curated customer domain (identity_link → customer_identity_map → customer_registry); golden only consumes customer_id and picks the trusted value per attribute |
-| customer_id | 'cus_' + UUIDv5(client_id \| anchor namespace \| anchor value); first minted id wins, never reused |
-| Anchors | cpg_demo: Contact.Id, then GA client id for anonymous visitors; social ids recorded but never resolved |
-| Loyalty | Own entity `loyalty_membership` with status / tier history and tier_rank |
+| Grain | One canonical row per source record; identity resolution happens in the curated customer domain (identity\_link → customer\_identity\_map → customer\_registry); golden only consumes customer\_id and picks the trusted value per attribute |
+| customer\_id | 'cus\_' + UUIDv5(client\_id \| anchor namespace \| anchor value); first minted id wins, never reused |
+| Anchors | cpg\_demo: Contact.Id, then GA client id for anonymous visitors; social ids recorded but never resolved |
+| Loyalty | Own entity `loyalty_membership` with status / tier history and tier\_rank |
 | Household | Deferred; self-declared household attributes suffice; Contact.AccountId reserved |
-| Consent | Opt-out flag false = unknown, not opt-in; only Marketing_Opt_In__c yields opt_in |
-| User | A login, not a person: feeds login + identity_link only |
+| Consent | Opt-out flag false = unknown, not opt-in; only Marketing\_Opt\_In\_\_c yields opt\_in |
+| User | A login, not a person: feeds login + identity\_link only |
 | Legacy values | Old B2B lead sources mapped to canonical channels; unmatched = unknown; gender value Undisclosed kept |
 | Sample defects | Kept only on background records so they never mask HS01 signal tests |
 | Id conflict | Contact C090's login moved from ...A003 (used by orders as an internal user) to ...A902 |
-| Golden scope | Golden holds customer_360, customer_audience and customer_features (replaces 'golden = customer_360 only') |
+| Golden scope | Golden holds customer\_360, customer\_audience and customer\_features (replaces 'golden = customer\_360 only') |
 | Test data volume | 10 users per profile: 170 known customers (P01–P17) + 10 anonymous browsers (P18); raised from 5 on 2026-11-24. Data is generated from one spec per profile and replaces the earlier 100-person sample |
 | Seasonal baseline | Test data follows realistic US seasonality (holidays, back to school, Halloween); signal rules measure a customer's change beyond the population's median change for the same months. Built 2026-11-24 with P16/P17 as the population; shares also need at least 3 orders or units per period |
 | Evidence strength | Each evidence code is core (specific to the need) or supporting (common behaviour). A Hidden Signal is 'supported' only with core web AND core orders evidence; supporting evidence adds confidence but never qualifies alone. Found by the P17 control: continued treats + unsettled returns made all 10 promo shoppers 'supported' |
+| HS04 model | Sourcing and sustainability content carry the signal theme 'values'. HS04 core evidence: values content (web) and claim-bearing units new or rising (orders); supporting: declared values, spend held; counters: promotion-driven switch, category exit. Golden carries one status per use case (hs01\_\*, hs04\_\*) and one audience per positive profile |
+| Need state and ambiguity | Golden customer\_need\_state gives each customer a primary Hidden Signal (with its Understanding Need and Brand Act), a confidence (high / medium / low / none) and the credible alternative. Score = 2 x core + supporting evidence; two supported readings = ambiguous, low confidence. Audiences only take customers whose primary reading matches with high or medium confidence |
+| HS08 model | New clickstream page property content\_level (beginner / how\_to / advanced) carried raw → harmonized page\_content\_level → curated digital\_event.content\_level. Gap and return is a sequence indicator over the six monthly points (orders in the baseline, 2+ empty months, an order in the window). HS08 core: gap and return (orders), beginner content (web); supporting: lower average order value on re-entry; counter: a discounted return. Phone numbers are now unique per synthetic user so identity resolution never merges two people |
+| HS02 model and shared evidence | New raw content topic occasion\_ideas (theme treat\_occasion). HS02 core: family-pack orders declining or stopped (orders) and occasion-ideas views rising (web); supporting: first small snack packs, category kept; counter: promotion share of window orders >= 0.5 with the pack decline. A pack change is order evidence for both HS01 and HS02, so the web evidence decides the reading: balance content means HS01, occasion ideas mean HS02. A treater who moves from family packs to singles reads HS01 at medium confidence with HS02 as the alternative, and stays in the HS01 audience |
+| HS03 model | Repeated behaviour over time: self-care content in 3+ distinct weeks (web, core) and 2+ new sub-brands with no repeated SKU (orders, core); supporting: how-to questions, and identity progression (visits made anonymously, attached to the customer through the browser, then logged in). Counter: repeat-buying the same SKUs while reading self-care content (settled loyalty). Synthetic activity for a known customer never starts before the Contact is created |
+| Wave 2 model (HS09, HS10, HS05) | HS09: cart adds in visits without a purchase and visits comparing indulgent vs better-for-you products; orders falling while the cart fills. HS10: a generic mix-shift indicator (how far the basket or content mix moved, 0 to 1); profile rules work on any profile attribute, so a dated life-stage change counts; the use-case catalogue's required\_evidence makes HS10 read none without the recorded transition (brief guardrail). HS05: orders in a clear favourite category (60%+ of baseline units) declining but not stopped, while treat content continues. Wave 2 uses 10 users per profile |
+| Credible alternative | Replaces part of the need-state rule: an alternative reading counts only when it has core web evidence of its own. Order changes are often shared between use cases (a smaller pack is evidence for HS01 and HS02); what the customer reads tells them apart. Clean positives now read high confidence; medium remains where content supports the alternative |
+| Anonymous browsers and test hygiene | Specs can declare identity.known: false (no Contact, User or orders); such browsers resolve to anonymous customers and are never activatable. Raw tests rebuild subsets of the sample, so the test session now restores the full sample when it ends; the wave-2 commit had stored a partial sample, corrected in the next commit |
+| Final regression | Every generated layer rebuilds from the specs alone and reproduces byte for byte. The parked sources (Pega, Sprinklr, Google Trends) stay as frozen harmonized inputs; the curated Trends tables are rebuilt by a pipeline stage (build\_curated\_synthetic.py). Known limitation: the Trends series ends June 2026, so the market evidence (HS01\_MARKET\_BALANCE\_RISING) reads 'no market data' for the October window until that source is brought back in scope |

@@ -1,6 +1,6 @@
 # CDF Synthetic Data Generation
 
-Snapshot of the Claude Doc [CDF Synthetic Data Generation](https://claude.ai/artifact/6wq7Gij2fp35pV9cGp2Fap), exported 2026-11-24. The live doc is updated as work progresses; see [README](README.md).
+Snapshot of the Claude Doc [CDF Synthetic Data Generation](https://claude.ai/artifact/6wq7Gij2fp35pV9cGp2Fap), exported 2026-11-24 after the final regression. The live doc is updated as work progresses; see [README](README.md).
 
 How the CDF test data is created: one spec per customer profile becomes realistic US raw data for Salesforce and web analytics, checked by validation gates before the pipeline must find the expected Hidden Signal.
 
@@ -96,15 +96,15 @@ A spec is one YAML file in `datagen/specs/`, loaded into strict models (`datagen
 
 | Block | What it says | Example (P01) |
 | --- | --- | --- |
-| Header | Profile id, name, use case, role (positive, negative_control, ambiguous, control), Understanding Need and Brand Act | P01, Mindful Treater, HS01, positive, UN06 → AU02 |
+| Header | Profile id, name, use case, role (positive, negative\_control, ambiguous, control), Understanding Need and Brand Act | P01, Mindful Treater, HS01, positive, UN06 → AU02 |
 | `users` | How many users, the persona of each, and which user sits on the rule thresholds | 10 users (every profile has 10); user 10 is the boundary user |
 | `identity` | Market, web login, account creation range, loyalty tiers, consent, preferred channel, devices | US, silver or gold, email opt-in, mobile + desktop |
-| `profile_attributes` | Household (type, size, life stage drawn together), declared preferences with the relative month they changed, preferred categories | balanced_lifestyle + treats declared in M-2 (September) |
+| `profile_attributes` | Household (type, size, life stage drawn together), declared preferences with the relative month they changed, preferred categories | balanced\_lifestyle + treats declared in M-2 (September) |
 | `phases` | Per phase: orders per month, channel mix, basket lines (SKU pools or exact SKUs, quantities, share of orders), promotion, explore and browse visits per month, content topic weights, pages per visit, question-like searches, traffic mix | Window: 2 orders a month, 75% app; indulgent small packs, Wellness single or sharing in 75% of orders; 1–2 content visits a month |
 | `seasonal_effects` | Per-profile overrides of holiday basket probabilities | Not used by P01 |
 | `constraints` | Conditions every generated user must meet, using the same definitions as the curated signals; a user who misses one is redrawn (identity stays, behaviour changes) | `window.returning_sessions >= 3`, `change.indulgent_small_pack_share >= 0.7` |
 | `boundary` | Phase overrides and exact constraints for the boundary user | Exactly 3 return visits and 1 question search in the window |
-| `expect` | What the pipeline must conclude: evidence that must and must not fire, golden values and audience | 7 HS01 evidence codes; `hs01_status = supported`; audience hs01_balance_treaters |
+| `expect` | What the pipeline must conclude: evidence that must and must not fire, golden values and audience | 7 HS01 evidence codes; `hs01_status = supported`; audience hs01\_balance\_treaters |
 
 The P01 window phase, as written in the spec:
 
@@ -121,7 +121,7 @@ window:                                # M-3..M-1: treats continue in small pack
   traffic: {organic: 0.45, email: 0.3, none: 0.25}
 ```
 
-The window keeps most orders in the app so that web visits stay exploratory; that is what makes the HS01 "unsettled return visits" evidence possible (3+ return visits with no more than half ending in a purchase).
+The window keeps most orders in the app so that web visits stay exploratory; that is what makes the HS01 “unsettled return visits” evidence possible (3+ return visits with no more than half ending in a purchase).
 
 ## Validation gates
 
@@ -172,7 +172,7 @@ R08 found a real defect on its first run: email-driven web orders were dated wit
 | PL12 | warning | Age 13–110 at the extract date |
 | PL13 | warning | Phone numbers in E.164 after harmonization |
 
-**End-to-end checks (gate 5).** For every user of every profile: no stage quarantines rows; the Contact resolves to one known customer; every `must_trigger` evidence code supports and no `must_not` code does; customer_360 matches the `golden` values and the customer is in the named audience. The test is generic, so a new profile needs only its spec. A deliberate break of P01's expectations produced 10 failures, which shows the test can fail.
+**End-to-end checks (gate 5).** For every user of every profile: no stage quarantines rows; the Contact resolves to one known customer; every `must_trigger` evidence code supports and no `must_not` code does; customer\_360 matches the `golden` values and the customer is in the named audience. The test is generic, so a new profile needs only its spec. A deliberate break of P01's expectations produced 10 failures, which shows the test can fail.
 
 ## Seasonal baseline
 
@@ -184,19 +184,19 @@ Decision (2026-11-24): signal rules measure a customer's change beyond the chang
 \text{excess} = (w_c - b_c) - \operatorname{median}_{j}(w_j - b_j)
 ```
 
-where *b* and *w* are baseline and window values for customer *c* and every comparable customer *j*. "Rising" then means excess ≥ the indicator's threshold. The median keeps the baseline stable while positives are a minority.
+where *b* and *w* are baseline and window values for customer *c* and every comparable customer *j*. “Rising” then means excess ≥ the indicator's threshold. The median keeps the baseline stable while positives are a minority.
 
 | Indicator | Seasonal push between May–Jul and Aug–Oct | Adjusted |
 | --- | --- | --- |
-| indulgent_small_pack_share | Up: lunchbox singles, Halloween minis | Yes |
-| indulgent_with_bfy_share | Slightly up: lunchbox singles include Wellness | Yes |
-| orders_total, indulgent_orders | Up in Halloween weeks, down after July 4 | Yes |
-| theme_views (treat occasion, gifting) | Up around Halloween | Yes |
+| indulgent\_small\_pack\_share | Up: lunchbox singles, Halloween minis | Yes |
+| indulgent\_with\_bfy\_share | Slightly up: lunchbox singles include Wellness | Yes |
+| orders\_total, indulgent\_orders | Up in Halloween weeks, down after July 4 | Yes |
+| theme\_views (treat occasion, gifting) | Up around Halloween | Yes |
 | Profile and question evidence | None | No |
 
 **Status: built (2026-11-24).** Indicators carry `seasonal_adjust` in `indicator_catalog.csv` (the order indicators and treat-occasion content); `customer_signal_change` records `expected_change` and `excess_change` next to the raw change, so every decision can be traced. Two companion rules came with it:
 
-- **Minimum data.** A share needs at least 3 orders, units or sessions underneath it in each period; otherwise it is insufficient data. One P17 customer had a "100%" co-purchase share from a single order.
+- **Minimum data.** A share needs at least 3 orders, units or sessions underneath it in each period; otherwise it is insufficient data. One P17 customer had a “100%” co-purchase share from a single order.
 - **Chance tolerance.** A control spec may allow a small share of its users (20%) to trip a noisy order item by chance; the golden status must still be right for every user, because convergence is what protects the conclusion.
 
 Measured seasonal baseline on the current population (P01, P16, P17; 30 customers), window Aug–Oct vs baseline May–Jul:
@@ -252,25 +252,25 @@ The build prints each source file with its row count and contract status, then e
 
 ## Status by profile
 
-HS01 is complete and verified from raw through golden with the seasonal baseline in place: P01 10 supported, P02 10 counter, P16 and P17 20 none (147 tests pass). Next: HS04 (P04, P05, then the HS01/HS04 ambiguous P03), which needs a values signal theme and HS04 evidence rules first.
+HS01 and HS04 are verified from raw through golden (210 tests pass): P01 10 HS01 supported, P02 10 counter, P04 10 HS04 supported, P05 10 HS04 partial; the controls never reach supported. P03, the HS01/HS04 ambiguous case, is verified too: golden's customer\_need\_state names a primary reading, its confidence and the alternative, and audiences only take confident readings (241 tests pass). HS08 is verified as well: P06 10 supported (in hs08\_restarters), P08 10 partial at low confidence, P07 10 none (335 tests pass). HS02 too: P09 10 supported (in hs02\_ritual\_adapters), P10 10 counter (398 tests pass). HS03 too: P11 10 supported (in hs03\_routine\_builders), P12 10 none (461 tests pass). Wave 2 too: P13 HS09, P14 HS10 and P15 HS05 each 10 supported and in their audiences (555 tests pass). P18 too: 10 anonymous browsers resolve as anonymous customers and stay out of every audience (586 tests pass; 170 known customers plus 10 anonymous browsers). Final regression (2026-11-24): all generated layers deleted and rebuilt from the 18 specs; two full rebuilds are byte-identical; 586 tests pass, including the tests that prove the realism and plausibility gates can fail; realism R01-R12 pass; plausibility 13/13; no row quarantined at any stage. Raw extract: 170 Contacts, 174 Users, 16 products, 1,543 orders with 2,100 lines, 7,979 clickstream events. Golden: 180 customers (170 known, 10 anonymous), 80 audience memberships across 8 audiences. The curated market-intelligence tables (parked Google Trends source) are now rebuilt by a pipeline stage instead of being read from earlier output.
 
 | Profile | Use case and role | Users | Status | Notes |
 | --- | --- | --- | --- | --- |
-| P01 Mindful Treater | HS01 positive | 10 | Verified end to end | All 10 supported; 7/7 evidence; in hs01_balance_treaters. Pack mix and co-purchase hold beyond the seasonal baseline |
+| P01 Mindful Treater | HS01 positive | 10 | Verified end to end | All 10 supported; 7/7 evidence; in hs01\_balance\_treaters. Pack mix and co-purchase hold beyond the seasonal baseline |
 | P02 Cutting Back | HS01 negative control | 10 | Verified end to end | All 10 counter (category exit + restriction-led content). New raw topic `sugar_reduction` maps to `restriction`; Halloween and back-to-school treats off for this profile |
-| P03 Treat & Values Juggler | HS01 / HS04 ambiguous | 10 | Not started | Needs HS04 evidence rules |
-| P04 Values-Led Switcher | HS04 positive | 10 | Not started | Needs a `values` signal theme |
-| P05 Claim-Curious Browser | HS04 negative control | 10 | Not started | |
-| P06 Restarter | HS08 positive | 10 | Not started | Needs a content level tag |
-| P07 Drifting Away | HS08 negative control | 10 | Not started | |
-| P08 Seasonal Pauser | HS08 ambiguous | 10 | Not started | Sunscreen seasonality already in place |
-| P09 Ritual Adapter | HS02 positive | 10 | Not started | Needs an `occasion_ideas` raw topic |
-| P10 Promo Pack Switcher | HS02 negative control | 10 | Not started | |
-| P11 Routine Builder | HS03 positive | 10 | Not started | Includes anonymous-then-login stitching |
-| P12 One-off Browser | HS03 negative control | 10 | Not started | |
-| P13 Undecided Comparer | HS09 positive | 10 | Not started | |
-| P14 Life-Stage Shifter | HS10 positive | 10 | Not started | Needs a second dated profile row per change |
-| P15 Fading Favourite | HS05 / HS01 ambiguous | 10 | Not started | |
+| P03 Treat & Values Juggler | HS01 / HS04 ambiguous | 10 | Verified end to end | HS01 and HS04 both supported; need state: HS01 primary, low confidence, HS04 alternative; in no audience until one reading dominates |
+| P04 Values-Led Switcher | HS04 positive | 10 | Verified end to end | All 10 HS04 supported (values content + claim shift, spend held); in hs04\_values\_led. New `values` theme on sourcing and sustainability content |
+| P05 Claim-Curious Browser | HS04 negative control | 10 | Verified end to end | All 10 HS04 partial: values content only, basket unchanged, so it never converges |
+| P06 Restarter | HS08 positive | 10 | Verified end to end | All 10 HS08 supported, high confidence, in hs08\_restarters: AgeCare serum May-Jun, nothing Jul-Aug, beginner routine content then a simpler Hydra serum at full price |
+| P07 Drifting Away | HS08 negative control | 10 | Verified end to end | All 10 HS08 none: orders stop after June, one shallow email visit at most |
+| P08 Seasonal Pauser | HS08 ambiguous | 10 | Verified end to end | All 10 HS08 partial, low confidence: the same SPF50 bottle in May and August; gap and return only, no basics, same basket |
+| P09 Ritual Adapter | HS02 positive | 10 | Verified end to end | All 10 HS02 supported, in hs02\_ritual\_adapters: Thu/Fri family packs give way to minis on varied weekdays, occasion-ideas views rise, no promotion. HS01 is the partial alternative (medium confidence) |
+| P10 Promo Pack Switcher | HS02 negative control | 10 | Verified end to end | All 10 HS02 counter: the same pack change, but every window order carries FAMILY20 |
+| P11 Routine Builder | HS03 positive | 10 | Verified end to end | All 10 HS03 supported, in hs03\_routine\_builders: anonymous reading in Jun-Jul attached through the browser, then 4+ weeks of routine content, how-to searches and one product per sub-brand |
+| P12 One-off Browser | HS03 negative control | 10 | Verified end to end | All 10 HS03 none: one social visit in a single week, one serum or nothing |
+| P13 Undecided Comparer | HS09 positive | 10 | Verified end to end | 10 users. All 10 HS09 supported, in hs09\_undecided\_comparers: compare indulgent vs better-for-you, 3+ cart adds left, trade-off questions, orders fall to one or none |
+| P14 Life-Stage Shifter | HS10 positive | 10 | Verified end to end | 10 users. All 10 HS10 supported, in hs10\_life\_stage\_shifters: new\_parent recorded in August, then basket and content mix shift by 0.7+. HS10 requires the life-stage change (guardrail) |
+| P15 Fading Favourite | HS05 / HS01 ambiguous | 10 | Verified end to end | 10 users. All 10 HS05 supported at medium confidence, HS01 the alternative; in hs05\_fading\_favourites |
 | P16 Settled Loyalist | Control | 10 | Verified end to end | All 10 none; holiday baskets no longer trip pack mix or co-purchase (seasonal baseline) |
 | P17 Promo-Driven Family Shopper | Control | 10 | Verified end to end | Orders cluster in FAMILY20 holiday windows, phone orders included. Exposed the weak status rule (all 10 were 'supported'); now all 10 none with the seasonal baseline |
-| P18 Anonymous Explorer | Identity control | 10 browsers | Not started | Not counted as customers |
+| P18 Anonymous Explorer | Identity control | 10 browsers | Verified end to end | 10 anonymous browsers (no Contact, never logged in): resolve to anonymous customers on their GA client id; 8 HS01 partial at low confidence, 2 none; never supported, in no audience |

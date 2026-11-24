@@ -2,6 +2,8 @@
 
 Markdown snapshots of the project's Claude Docs, so the documentation lives next to the code. The live docs are updated as work progresses; re-export when they change.
 
+Last exported 2026-11-24, after the final regression: all 18 profiles generated and verified raw → harmonized → curated → golden (586 tests, two byte-identical rebuilds). The status by profile is in [synthetic_data_generation.md](synthetic_data_generation.md); what was built versus the profile design is in the "As built" section of [segments_and_profiles.md](segments_and_profiles.md).
+
 | Document | Live doc | Snapshot |
 | --- | --- | --- |
 | CDF Synthetic Data Generation: how the spec-driven test data is created, US realism rules, validation gates, seasonal baseline, status by profile | [Claude Doc](https://claude.ai/artifact/6wq7Gij2fp35pV9cGp2Fap) | [synthetic_data_generation.md](synthetic_data_generation.md) |
