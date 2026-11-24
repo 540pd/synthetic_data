@@ -1,0 +1,218 @@
+"""Spec models: a profile spec (YAML) is loaded into these classes, so a typo or an impossible range fails at load time.
+
+A spec describes the users of one profile: who they are (identity, zero-party profile), what they do per phase
+(baseline, window, current; relative months), the constraints every generated user must meet (checked after
+generation, mirroring the signal catalogue rules), and what the pipeline must conclude (expect).
+"""
+from __future__ import annotations
+
+import calendar
+import re
+from datetime import date
+from pathlib import Path
+from typing import Literal, Optional
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+
+ROOT = Path(__file__).resolve().parent
+Range = tuple[int, int]
+CONSTRAINT = re.compile(r"^(>=|<=|==|>|<)\s*(-?\d+(\.\d+)?)$|^(true|false)$")
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+def _range(v):
+    lo, hi = v
+    if lo > hi:
+        raise ValueError(f"range {v}: low > high")
+    return v
+
+
+# ---------------------------------------------------------------- global config
+class Config(Strict):
+    client_id: str
+    extract_date: date
+    data_through: date
+    phases: dict[str, tuple[str, str]]
+    host: str
+    internal_users: dict[str, str | list[str]]
+    bucket_account: str
+    consumer_profile: str
+    internal_profile: str
+    pricebook: str
+    promotion_code: str
+    promotion_rate: float
+
+    def month(self, rel: str) -> tuple[date, date]:
+        """'M-3' -> (first day, last day) of that month; M0 ends at data_through."""
+        k = int(rel[1:] or 0)
+        y, m = self.data_through.year, self.data_through.month + k
+        while m < 1:
+            y, m = y - 1, m + 12
+        last = date(y, m, calendar.monthrange(y, m)[1])
+        return date(y, m, 1), min(last, self.data_through)
+
+    def months(self, phase: str) -> list[tuple[date, date]]:
+        a, b = (int(x[1:] or 0) for x in self.phases[phase])
+        return [self.month(f"M{k}") for k in range(a, b + 1)]
+
+    def phase_of(self, d: date) -> Optional[str]:
+        for name in self.phases:
+            if any(lo <= d <= hi for lo, hi in self.months(name)):
+                return name
+        return None
+
+
+# ---------------------------------------------------------------- profile spec
+class BasketLine(Strict):
+    pool: Optional[Literal["indulgent_large", "indulgent_small", "better_for_you", "sourced", "beauty", "family", "food"]] = None
+    skus: Optional[list[str]] = None
+    qty: Range = (1, 1)
+    share_of_orders: float = Field(1.0, ge=0, le=1)
+
+    @model_validator(mode="after")
+    def one_source(self):
+        if (self.pool is None) == (self.skus is None):
+            raise ValueError("a basket line names exactly one of pool or skus")
+        return self
+
+
+class Phase(Strict):
+    orders_per_month: Range = (0, 0)
+    channel_mix: dict[Literal["web", "app", "customer_care"], float] = {"web": 1.0}
+    basket: list[BasketLine] = []
+    promotion: bool = False
+    explore_sessions_per_month: Range = (0, 0)
+    browse_sessions_per_month: Range = (0, 0)
+    explore_topics: dict[str, float] = {}
+    pages_per_explore: Range = (2, 3)
+    question_searches: Range = (0, 0)          # over the whole phase
+    traffic: dict[Literal["organic", "cpc", "email", "none", "social"], float] = {"organic": 0.6, "none": 0.25, "email": 0.15}
+
+    @field_validator("orders_per_month", "explore_sessions_per_month", "browse_sessions_per_month", "pages_per_explore",
+                     "question_searches")
+    @classmethod
+    def ordered_range(cls, v):
+        return _range(v)
+
+    @model_validator(mode="after")
+    def baskets_for_orders(self):
+        if self.orders_per_month[1] and not self.basket:
+            raise ValueError("a phase with orders needs a basket")
+        if self.explore_sessions_per_month[1] and not self.explore_topics:
+            raise ValueError("a phase with explore sessions needs explore_topics")
+        return self
+
+
+class Users(Strict):
+    count: int = Field(5, ge=1, le=50)
+    personas: list[str]
+    boundary_user: Optional[int] = None
+
+    @model_validator(mode="after")
+    def personas_per_user(self):
+        if len(self.personas) != self.count:
+            raise ValueError(f"personas lists {len(self.personas)} entries for {self.count} users")
+        if self.boundary_user is not None and not 1 <= self.boundary_user <= self.count:
+            raise ValueError("boundary_user out of range")
+        return self
+
+
+class Loyalty(Strict):
+    tiers: list[Literal["none", "bronze", "silver", "gold"]]
+    status: Literal["active", "lapsed", "cancelled"] = "active"
+
+
+class Identity(Strict):
+    market: Literal["US", "CA"] = "US"
+    web_login: bool = True
+    created_between: tuple[date, date]
+    loyalty: Optional[Loyalty] = None
+    marketing_opt_in: bool = True
+    web_advertising_consent: float = Field(0.7, ge=0, le=1)
+    preferred_channel: Literal["email", "sms", "app", "none"] = "email"
+    devices: list[Literal["mobile", "desktop", "tablet"]] = ["mobile", "desktop"]
+
+
+class Declared(Strict):
+    values: list[str]
+    updated: str                                   # relative month, e.g. M-2
+
+    @field_validator("updated")
+    @classmethod
+    def relative_month(cls, v):
+        if not re.fullmatch(r"M(-\d+|0)", v):
+            raise ValueError(f"'{v}' is not a relative month like M-2")
+        return v
+
+
+class ProfileAttributes(Strict):
+    household: list[tuple[str, int, str]]          # (household type, size, life stage): drawn together so they agree
+    declared_preferences: Optional[Declared] = None
+    preferred_category: list[str] = []
+
+
+class Boundary(Strict):
+    overrides: dict[str, dict] = {}                # phase -> fields replacing the phase spec for the boundary user
+    constraints: dict[str, str] = {}               # replace / add constraints for the boundary user
+
+
+class Expect(Strict):
+    must_trigger: list[str] = []
+    must_not: list[str] = []
+    golden: dict[str, str] = {}
+
+
+class Profile(Strict):
+    profile_id: str = Field(pattern=r"^P\d{2}$")
+    name: str
+    use_case: str
+    role: Literal["positive", "negative_control", "ambiguous", "control"]
+    alternative_use_case: Optional[str] = None
+    understanding_need: Optional[str] = None
+    brand_act: Optional[str] = None
+    users: Users
+    identity: Identity
+    profile_attributes: ProfileAttributes
+    phases: dict[Literal["baseline", "window", "current"], Phase]
+    constraints: dict[str, str] = {}
+    boundary: Optional[Boundary] = None
+    expect: Expect = Expect()
+
+    @field_validator("constraints")
+    @classmethod
+    def constraint_syntax(cls, v):
+        for k, c in v.items():
+            if not CONSTRAINT.match(str(c).strip()):
+                raise ValueError(f"constraint {k}: '{c}' is not '<op> <number>' or true/false")
+        return v
+
+    @property
+    def number(self) -> int:
+        return int(self.profile_id[1:])
+
+    def phase_for(self, user_no: int, name: str) -> Phase:
+        base = self.phases.get(name, Phase())
+        if self.boundary and user_no == self.users.boundary_user and name in self.boundary.overrides:
+            return Phase(**{**base.model_dump(), **self.boundary.overrides[name]})
+        return base
+
+    def constraints_for(self, user_no: int) -> dict[str, str]:
+        if self.boundary and user_no == self.users.boundary_user:
+            return {**self.constraints, **self.boundary.constraints}
+        return self.constraints
+
+
+def load_config(path: Path = ROOT / "config.yaml") -> Config:
+    return Config(**yaml.safe_load(path.read_text(encoding="utf-8")))
+
+
+def load_profiles(spec_dir: Path = ROOT / "specs") -> list[Profile]:
+    profiles = [Profile(**yaml.safe_load(p.read_text(encoding="utf-8"))) for p in sorted(spec_dir.glob("P*.yaml"))]
+    ids = [p.profile_id for p in profiles]
+    if len(ids) != len(set(ids)):
+        raise ValueError(f"duplicate profile ids: {ids}")
+    return profiles

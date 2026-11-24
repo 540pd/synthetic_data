@@ -54,7 +54,9 @@ Seed,seed,seed_manifest,7,alternative_use_case,string,,N,N,,,,,^HS(0[1-9]|10)$,C
 Seed,seed,seed_manifest,8,seed_persona,string,,Y,N,,,,loyal_premium_buyer;promotion_driven_family_shopper;digital_first_new_customer;health_and_wellness_seeker;indulgence_seeker;lapsed_customer;socially_influenced_prospect;brand_advocate;at_risk_customer;unknown_or_anonymous_visitor,,One of the 10 brief personas,,Built
 Seed,seed,seed_manifest,9,expected_understanding_need,string,,N,N,,,,,^UN(0[1-9]|10)$,Expected UN for positive / ambiguous seeds (traceability to golden queries),,Built
 Seed,seed,seed_manifest,10,expected_brand_act,string,,N,N,,,,,^AU(0[1-9]|1[0-5])$,Expected Brand Act for positive / ambiguous seeds,,Built
-Seed,seed,seed_manifest,11,notes,string,,N,N,,,,,,"What was seeded and where, in plain language",,Built
+Seed,seed,seed_manifest,11,profile_id,string,,N,N,,,,,^P\d{2}$,Seed profile the record was generated from (datagen/specs/<profile_id>_*.yaml; Segments & profiles tab of the status doc),,Built
+Seed,seed,seed_manifest,12,profile_user,string,,N,N,,,,,^\d+$,User number within the profile (1..users.count); the spec's boundary_user sits on the rule thresholds,,Built
+Seed,seed,seed_manifest,13,notes,string,,N,N,,,,,,"What was seeded and where, in plain language",,Built
 Raw,commercial / commerce,salesforce_order,1,Id,string,id,Y,Y,,none,key,,^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$,Record Id (key prefix 801),,Built
 Raw,commercial / commerce,salesforce_order,2,OrderNumber,string,string,Y,N,,none,key,,,Auto-number order number,,Built
 Raw,commercial / commerce,salesforce_order,3,AccountId,string,reference,N,N,Account,none,key,,^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$,Account the order belongs to (B2C: person or bucket account),,Built

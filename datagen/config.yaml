@@ -1,0 +1,21 @@
+# Global settings for every profile spec. Profile specs use relative months (M-6 .. M0); these settings pin them to dates.
+client_id: cpg_demo
+extract_date: 2026-11-24        # file date of the daily full extract (today)
+data_through: 2026-11-23        # last day of data in the extract (yesterday)
+# Relative months, counted back from the month of data_through (M0 = 2026-11, partial up to data_through).
+#   baseline M-6..M-4 = 2026-05..2026-07   window M-3..M-1 = 2026-08..2026-10   current M0 = 2026-11 (to the 23rd)
+phases:
+  baseline: [M-6, M-4]
+  window: [M-3, M-1]
+  current: [M0, M0]
+host: www.cpg-demo.example
+internal_users:                 # always delivered in the User extract; own orders and records
+  integration: "00580000001A001"
+  agents: ["00580000001A003", "00580000001A901"]
+  admin: "00580000001A900"
+bucket_account: "00180000001BKT1"
+consumer_profile: "00e80000001P010"
+internal_profile: "00e80000001P001"
+pricebook: "01s800000000001"
+promotion_code: FAMILY20
+promotion_rate: 0.20

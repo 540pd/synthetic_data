@@ -7,37 +7,67 @@
   "x-file": "data/seed/seed_manifest.csv",
   "x-file-format": "csv (UTF-8, header row, comma-delimited, empty string = null)",
   "x-grain": "one row per seeded source record per use case",
-  "x-primary-key": ["client_id", "source_system", "source_object", "source_id", "use_case"],
+  "x-primary-key": [
+    "client_id",
+    "source_system",
+    "source_object",
+    "source_id",
+    "use_case"
+  ],
   "x-rules": [
     "seed_persona is a property of the person: it must be identical on every row with the same (client_id, source_system, source_object, source_id).",
     "Persona is seeded on the identity record (salesforce Contact). Other sources inherit it through identity resolution; rows for non-Contact objects are only needed for records with no Contact (e.g. anonymous clickstream visitors).",
     "seed_role = 'ambiguous' requires alternative_use_case (the second plausible reading, e.g. HS01 vs HS04).",
-    "Records that are not part of any scenario use use_case = 'none' and seed_role = 'none' (background population)."
+    "Records that are not part of any scenario use use_case = 'none' and seed_role = 'none' (background population).",
+    "profile_id + profile_user trace every seeded customer to its profile spec; specs are the source of truth for generated data."
   ],
   "x-derived-label": "seed_scenario = use_case + '_' + seed_role (e.g. HS01_positive, HS01_negative_control) - the label used in use_case_variable_map.csv",
   "type": "object",
   "additionalProperties": false,
-  "required": ["client_id", "source_system", "source_object", "source_id", "use_case", "seed_persona", "seed_role"],
+  "required": [
+    "client_id",
+    "source_system",
+    "source_object",
+    "source_id",
+    "use_case",
+    "seed_persona",
+    "seed_role"
+  ],
   "properties": {
     "client_id": {
       "type": "string",
       "pattern": "^[a-z0-9_]+$",
-      "examples": ["cpg_demo"],
+      "examples": [
+        "cpg_demo"
+      ],
       "description": "Client / tenant the seed belongs to"
     },
     "source_system": {
       "type": "string",
-      "enum": ["salesforce", "pega", "web_analytics", "salesforce_order", "sprinklr", "google_trends"],
+      "enum": [
+        "salesforce",
+        "pega",
+        "web_analytics",
+        "salesforce_order",
+        "sprinklr",
+        "google_trends"
+      ],
       "description": "Source system of the seeded record"
     },
     "source_object": {
       "type": "string",
-      "examples": ["Contact", "User", "visitor"],
+      "examples": [
+        "Contact",
+        "User",
+        "visitor"
+      ],
       "description": "Object / entity within the source system"
     },
     "source_id": {
       "type": "string",
-      "examples": ["00380000001C001"],
+      "examples": [
+        "00380000001C001"
+      ],
       "description": "Record id as delivered in raw (e.g. Contact.Id)"
     },
     "use_case": {
@@ -47,11 +77,19 @@
     },
     "seed_role": {
       "type": "string",
-      "enum": ["positive", "negative_control", "ambiguous", "none"],
+      "enum": [
+        "positive",
+        "negative_control",
+        "ambiguous",
+        "none"
+      ],
       "description": "positive = full convergent pattern; negative_control = shows one signal but not the convergent pattern; ambiguous = two Understanding Needs plausible"
     },
     "alternative_use_case": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "pattern": "^HS(0[1-9]|10)$",
       "description": "Competing interpretation for ambiguous seeds"
     },
@@ -72,19 +110,54 @@
       "description": "One of the 10 brief personas"
     },
     "expected_understanding_need": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "pattern": "^UN(0[1-9]|10)$",
-      "examples": ["UN06"],
+      "examples": [
+        "UN06"
+      ],
       "description": "Expected UN for positive / ambiguous seeds (traceability to golden queries)"
     },
     "expected_brand_act": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "pattern": "^AU(0[1-9]|1[0-5])$",
-      "examples": ["AU02"],
+      "examples": [
+        "AU02"
+      ],
       "description": "Expected Brand Act for positive / ambiguous seeds"
     },
+    "profile_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^P\\d{2}$",
+      "examples": [
+        "P01"
+      ],
+      "description": "Seed profile the record was generated from (datagen/specs/<profile_id>_*.yaml; Segments & profiles tab of the status doc)"
+    },
+    "profile_user": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d+$",
+      "examples": [
+        "1"
+      ],
+      "description": "User number within the profile (1..users.count); the spec's boundary_user sits on the rule thresholds"
+    },
     "notes": {
-      "type": ["string", "null"],
+      "type": [
+        "string",
+        "null"
+      ],
       "description": "What was seeded and where, in plain language"
     }
   }

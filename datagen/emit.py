@@ -1,0 +1,379 @@
+"""Write generated users as raw source extracts, exactly as each source delivers them (column order and encodings come
+from the raw contracts), plus the seed files (people, manifest). One full extract per source, dated config.extract_date."""
+from __future__ import annotations
+
+import csv
+import json
+from datetime import datetime, timedelta
+from pathlib import Path
+
+import numpy as np
+
+from . import catalog
+from .model import Config
+from .simulate import User
+
+REPO = catalog.REPO
+RAW = REPO / "data_model/data_schema/raw"
+SAMPLE = REPO / "data/sample"
+SEED = REPO / "data/seed"
+SOURCES = {  # dataset -> (raw folder, file name builder)
+    "contact": ("consumer/user_management/salesforce/user_directory", lambda d: f"contact_{d:%y%m%d}_1.csv"),
+    "salesforce_user": ("consumer/user_management/salesforce/user_directory", lambda d: f"salesforce_user_{d:%y%m%d}_1.json"),
+    "salesforce_product": ("commercial/commerce/salesforce/product_catalog", lambda d: f"salesforce_product_{d:%Y%m%d}_1.csv"),
+    "salesforce_order": ("commercial/commerce/salesforce/order_management", lambda d: f"salesforce_order_{d:%Y%m%d}_1.csv"),
+    "salesforce_order_item": ("commercial/commerce/salesforce/order_management", lambda d: f"salesforce_order_item_{d:%Y%m%d}_1.csv"),
+    "clickstream_events": ("consumer/digital_engagement/web_analytics/web_behavior", lambda d: f"clickstream_events_{d:%Y%m%d}_1.ndjson"),
+}
+iso = lambda dt: dt.strftime("%Y-%m-%dT%H:%M:%SZ") if dt else ""
+sfdt = lambda dt: dt.strftime("%Y-%m-%d %H:%M:%S.000000 UTC") if dt else None
+money = lambda x: f"{x:.2f}"
+
+
+def columns(dataset: str) -> list[str]:
+    folder, _ = SOURCES[dataset]
+    return json.loads((RAW / folder / f"{dataset}.schema.json").read_text(encoding="utf-8"))["x-column-order"]
+
+
+def out_path(cfg: Config, dataset: str) -> Path:
+    folder, name = SOURCES[dataset]
+    return SAMPLE / folder / name(cfg.extract_date)
+
+
+def _csv(path: Path, cols: list[str], rows: list[dict]):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(cols)
+        w.writerows([[r.get(c, "") for c in cols] for r in rows])
+
+
+def _rel_month_day(cfg: Config, rel: str, rng) -> datetime:
+    d0, d1 = cfg.month(rel)
+    d = d0 + timedelta(days=int(rng.integers(0, (d1 - d0).days + 1)))
+    return datetime(d.year, d.month, d.day, int(rng.integers(8, 21)), int(rng.integers(0, 60)), 0)
+
+
+# ---------------------------------------------------------------- web orders get their transaction ids and times from the session
+def finalize_orders(cfg: Config, users: list[User]):
+    """Number orders per profile and align web orders with their purchase events."""
+    for prof_no in sorted({u.profile.number for u in users}):
+        n = 0
+        for o in sorted((o for u in users if u.profile.number == prof_no for o in u.orders), key=lambda o: o.at):
+            n += 1
+            o.seq = n
+            o.ref = f"WEBORD-{prof_no:02d}{n:05d}" if o.channel == "web" else (f"APPORD-{prof_no:02d}{n:05d}" if o.channel == "app" else "")
+
+
+# ---------------------------------------------------------------- Salesforce Contact
+def contacts(cfg: Config, users: list[User]) -> list[dict]:
+    rows = []
+    for u in users:
+        p, prof = u.person, u.profile
+        rng = np.random.default_rng([prof.number, u.no, 7])
+        dp = prof.profile_attributes.declared_preferences
+        pref_at = _rel_month_day(cfg, dp.updated, rng) if dp else None
+        opt_at = p["created"] + timedelta(days=int(rng.integers(0, 30)))
+        loy = prof.identity.loyalty
+        loy_at = datetime.combine(p["loyalty_enrolled"], datetime.min.time()) + timedelta(hours=10) if loy else None
+        last_order = max((o.at for o in u.orders), default=None)
+        last_mod = max(x for x in (p["created"], pref_at, opt_at, loy_at) if x) + timedelta(minutes=int(rng.integers(5, 600)))
+        rows.append({
+            "Id": p["contact_id"], "AccountId": cfg.bucket_account, "OwnerId": cfg.internal_users["integration"],
+            "IndividualId": p["individual_id"], "Name": p["full_name"], "Salutation": p["salutation"], "FirstName": p["first_name"],
+            "MiddleName": p["middle_name"], "LastName": p["last_name"], "Suffix": p["suffix"], "Gender": p["gender"],
+            "Birthdate": p["birth_date"].isoformat(), "LeadSource": p["lead_source"], "Email": p["email"], "Phone": p["phone"],
+            "MobilePhone": p["mobile_phone"], "HasOptedOutOfEmail": "false" if prof.identity.marketing_opt_in else "true",
+            "DoNotCall": "false", "MailingStreet": p["street"], "MailingCity": p["city"], "MailingState": p["state"],
+            "MailingPostalCode": p["postal_code"], "MailingCountry": p["country"], "MailingLatitude": p["latitude"],
+            "MailingLongitude": p["longitude"], "MailingGeocodeAccuracy": "Address", "IsDeleted": "false",
+            "CreatedDate": iso(p["created"]), "CreatedById": cfg.internal_users["integration"], "LastModifiedDate": iso(last_mod),
+            "LastModifiedById": cfg.internal_users["integration"], "SystemModstamp": iso(last_mod),
+            "LastActivityDate": last_order.date().isoformat() if last_order else "",
+            "MailingStateCode": p["state"], "MailingCountryCode": p["country_code"],
+            "Declared_Preferences__c": ";".join(dp.values) if dp else "", "Preferences_Updated_Date__c": iso(pref_at),
+            "Preferred_Category__c": ";".join(prof.profile_attributes.preferred_category),
+            "Household_Type__c": p["household_type"], "Household_Size__c": str(p["household_size"]), "Life_Stage__c": p["life_stage"],
+            "Loyalty_Member__c": "true" if loy else "false", "Loyalty_Tier__c": p["loyalty_tier"], "Loyalty_Status__c": loy.status if loy else "",
+            "Loyalty_Enrolled_Date__c": p["loyalty_enrolled"].isoformat() if loy else "", "Loyalty_Status_Updated_Date__c": iso(loy_at),
+            "Marketing_Opt_In__c": "true" if prof.identity.marketing_opt_in else "false", "Marketing_Opt_In_Date__c": iso(opt_at),
+            "Preferred_Channel__c": prof.identity.preferred_channel,
+        })
+    return rows
+
+
+# ---------------------------------------------------------------- Salesforce User
+def _base_user(cols):
+    u = {k: None for k in cols}
+    for k in cols:
+        if k.startswith("UserPermissions") or k.startswith("EmailPreferences"):
+            u[k] = "false"
+    u.update({"Address": {"street": None, "state": None, "postalCode": None, "city": None, "longitude": None, "country": None,
+                          "latitude": None, "geocodeAccuracy": None},
+              "EmailEncodingKey": "UTF-8", "ReceivesInfoEmails": "false", "ReceivesAdminInfoEmails": "false",
+              "IsProfilePhotoActive": "false", "IsExtIndicatorVisible": "false", "DigestFrequency": "N",
+              "DefaultGroupNotificationFrequency": "N", "ForecastEnabled": "false"})
+    return u
+
+
+def users_json(cfg: Config, users: list[User]) -> list[dict]:
+    cols = columns("salesforce_user")
+    out = []
+    for u in users:
+        if not u.profile.identity.web_login:
+            continue
+        p = u.person
+        rng = np.random.default_rng([u.profile.number, u.no, 8])
+        created = p["created"] + timedelta(days=int(rng.integers(0, 60)), minutes=int(rng.integers(5, 300)))
+        last_login = max((s.start for s in u.sessions if s.logged_in), default=created + timedelta(hours=1))
+        r = _base_user(cols)
+        r.update({
+            "Id": p["user_id"], "Username": p["email"] + ".cpgdemo", "Alias": (p["first_name"][0] + p["last_name"]).lower().replace(" ", "")[:8],
+            "CommunityNickname": f"{p['first_name'].lower()}{u.profile.number:02d}{u.no:02d}",
+            "UserType": "PowerCustomerSuccess" if p["loyalty_tier"] == "gold" else "CspLitePortal", "ProfileId": cfg.consumer_profile,
+            "AccountId": cfg.bucket_account, "IsActive": "true", "LastLoginDate": sfdt(last_login),
+            "LastPasswordChangeDate": sfdt(created + timedelta(minutes=2)), "NumberOfFailedLogins": "0",
+            "TimeZoneSidKey": p["time_zone"], "LocaleSidKey": "en_US" if p["country_code"] == "US" else "en_CA",
+            "LanguageLocaleKey": "en_US", "CreatedDate": sfdt(created), "CreatedById": cfg.internal_users["integration"],
+            "LastModifiedDate": sfdt(last_login), "LastModifiedById": cfg.internal_users["integration"], "SystemModstamp": sfdt(last_login),
+            "LastName": p["last_name"], "Street": p["street"], "PostalCode": p["postal_code"], "GeocodeAccuracy": "Address",
+            "attributes": {"type": "User", "url": f"/services/data/v60.0/sobjects/User/{p['user_id']}"},
+            "email": p["email"], "phone": p["phone"], "mobilephone": p["mobile_phone"], "firstname": p["first_name"],
+            "lastname_1": p["last_name"], "name": p["full_name"], "city": p["city"], "state": p["state"],
+            "country": "United States" if p["country_code"] == "US" else "Canada", "latitude": p["latitude"],
+            "longitude": p["longitude"], "contactid": p["contact_id"],
+        })
+        out.append(r)
+    for uid, first, last, title, dept in [(cfg.internal_users["integration"], "Integration", "User", "System Integration", "IT"),
+                                           (cfg.internal_users["agents"][0], "Priya", "Raman", "Consumer Care Agent", "Consumer Care"),
+                                           (cfg.internal_users["agents"][1], "Tom", "Okafor", "Consumer Care Agent", "Consumer Care"),
+                                           (cfg.internal_users["admin"], "Sam", "Lee", "CRM Administrator", "IT")]:
+        created = datetime(2022, 11, 2, 9, 0) + timedelta(days=int(uid[-3:]))
+        email = f"{first.lower()}.{last.lower()}@cpgdemo.example.com"
+        r = _base_user(cols)
+        r.update({"Id": uid, "Username": email + ".crm", "Alias": (first[0] + last).lower()[:8], "CommunityNickname": f"{first.lower()}.{last.lower()}",
+                  "UserType": "Standard", "ProfileId": cfg.internal_profile, "IsActive": "true",
+                  "LastLoginDate": sfdt(datetime.combine(cfg.data_through, datetime.min.time()) + timedelta(hours=9)),
+                  "LastPasswordChangeDate": sfdt(created), "NumberOfFailedLogins": "0", "TimeZoneSidKey": "America/New_York",
+                  "LocaleSidKey": "en_US", "LanguageLocaleKey": "en_US", "CreatedDate": sfdt(created), "CreatedById": cfg.internal_users["admin"],
+                  "LastModifiedDate": sfdt(created + timedelta(days=30)), "LastModifiedById": cfg.internal_users["admin"],
+                  "SystemModstamp": sfdt(created + timedelta(days=30)), "LastName": last,
+                  "attributes": {"type": "User", "url": f"/services/data/v60.0/sobjects/User/{uid}"},
+                  "email": email, "firstname": first, "lastname_1": last, "name": f"{first} {last}", "country": "United States"})
+        out.append(r)
+    return [{k: r.get(k) for k in cols} for r in out]
+
+
+# ---------------------------------------------------------------- Product2, Order, OrderItem
+def products(cfg: Config) -> list[dict]:
+    created = datetime(2025, 9, 1, 9, 0)
+    rows = []
+    for i, s in enumerate(catalog.SKUS.values()):
+        rows.append({"Id": s["product2_id"], "Name": s["product_name"], "ProductCode": s["sku"], "StockKeepingUnit": s["sku"],
+                     "Family": s["category"], "IsActive": "true", "QuantityUnitOfMeasure": "Pack",
+                     "DisplayUrl": f"https://{cfg.host}/products/{s['sub_brand'].lower()}", "IsDeleted": "false",
+                     "CreatedDate": iso(created + timedelta(days=i)), "CreatedById": cfg.internal_users["integration"],
+                     "LastModifiedDate": iso(created + timedelta(days=60 + i)), "LastModifiedById": cfg.internal_users["integration"],
+                     "SystemModstamp": iso(created + timedelta(days=60 + i)), "Product_Key__c": s["product_key"], "Brand__c": s["brand"],
+                     "Sub_Brand__c": s["sub_brand"], "Category__c": s["category"], "Product_Line__c": s["product_line"],
+                     "Indulgence_Tier__c": s["indulgence_tier"], "Pack_Size__c": s["pack_size"], "Pack_Count__c": s["pack_count"],
+                     "Net_Quantity__c": s["net_quantity"], "Net_Unit__c": s["net_unit"], "List_Price__c": s["list_price_usd"],
+                     "Nutrition_Claims__c": s["nutrition_claims"], "Sourcing_Claims__c": s["sourcing_claims"]})
+    return rows
+
+
+def orders(cfg: Config, users: list[User]) -> tuple[list[dict], list[dict]]:
+    order_rows, item_rows = [], []
+    integ = cfg.internal_users["integration"]
+    for u in users:
+        p, pp = u.person, u.profile.number
+        for o in u.orders:
+            oid = f"80180P{pp:02d}{o.seq:07d}"
+            currency = "CAD" if p["country_code"] == "CA" else "USD"
+            total = 0.0
+            for li, (sku, qty, disc) in enumerate(o.items, 1):
+                price = float(sku["list_price_usd"])
+                line_total = round(price * qty - disc, 2)
+                total += line_total
+                line_no = o.seq * 10 + li
+                item_rows.append({"Id": f"80280P{pp:02d}{line_no:07d}", "OrderItemNumber": f"{pp:02d}{line_no:08d}", "OrderId": oid,
+                                  "Product2Id": sku["product2_id"], "PricebookEntryId": f"01u80000000{list(catalog.SKUS).index(sku['sku']) + 1:04d}",
+                                  "Quantity": str(qty), "UnitPrice": money(price), "ListPrice": money(price), "TotalPrice": money(line_total),
+                                  "IsDeleted": "false", "CreatedDate": iso(o.at), "CreatedById": integ, "LastModifiedDate": iso(o.at),
+                                  "LastModifiedById": integ, "SystemModstamp": iso(o.at), "Discount_Amount__c": money(disc) if disc else ""})
+            modified = o.at + timedelta(days=1, hours=3)
+            addr = lambda pre: {f"{pre}Street": p["street"], f"{pre}City": p["city"], f"{pre}State": p["state"],
+                                f"{pre}PostalCode": p["postal_code"], f"{pre}Country": p["country"], f"{pre}CountryCode": p["country_code"]}
+            order_rows.append({
+                "Id": oid, "OrderNumber": f"{pp:02d}{o.seq:06d}", "AccountId": cfg.bucket_account, "BillToContactId": p["contact_id"],
+                "ShipToContactId": p["contact_id"], "OwnerId": integ, "Pricebook2Id": cfg.pricebook, "OrderReferenceNumber": o.ref,
+                "Type": {"web": "Web Order", "app": "App Order", "customer_care": "Customer Care Order"}[o.channel],
+                "Status": "Fulfilled", "StatusCode": "Activated", "EffectiveDate": o.at.date().isoformat(), "OrderedDate": iso(o.at),
+                "ActivatedDate": iso(o.at + timedelta(minutes=2)), "TotalAmount": money(total), "CurrencyIsoCode": currency,
+                **addr("Billing"), **addr("Shipping"), "IsDeleted": "false", "CreatedDate": iso(o.at), "CreatedById": integ,
+                "LastModifiedDate": iso(modified), "LastModifiedById": integ, "SystemModstamp": iso(modified),
+                "Sales_Channel__c": o.channel, "Promotion_Code__c": cfg.promotion_code if any(d > 0 for _, _, d in o.items) else ""})
+    order_rows.sort(key=lambda r: (r["OrderedDate"], r["Id"]))
+    return order_rows, item_rows
+
+
+# ---------------------------------------------------------------- clickstream
+def _kv(pairs):
+    return [{"key": k, "value": str(v)} for k, v in pairs if v is not None]
+
+
+def _page(cfg: Config, path: str, prod: dict | None, referrer: str | None, market: str, rng):
+    if path in catalog.CONTENT:
+        title, group, topic, occasion, cat = catalog.CONTENT[path]
+        ctype, ptype, name, sub = "content", catalog.PAGE_TYPE[group], title, None
+        brand = "CPG Demo" if cat == "Brand" else ("Brand_Serum" if "skincare" in path else "Brand_Sunscreen" if cat == "Beauty" else f"Brand_{cat}")
+    elif path.startswith("/products/"):
+        title, group, topic, occasion, cat = prod["product_name"], "product", "product_range", None, prod["category"]
+        ctype, ptype, name, sub, brand = "product", "product_detail", prod["product_name"], prod["sub_brand"], prod["brand"]
+    else:
+        label = {"/shop": "Shop", "/search": "Search results", "/checkout": "Checkout"}[path]
+        title, group, topic, occasion, cat = label, "shop", "product_range", None, "Brand"
+        ctype = {"/shop": "listing", "/search": "search", "/checkout": "checkout"}[path]
+        ptype = {"/shop": "product_listing", "/search": "search_results", "/checkout": "checkout"}[path]
+        name, sub, brand = label, None, "CPG Demo"
+    page = {"pageUrl": f"https://{cfg.host}{path}", "pageTitle": f"{title} | CPG Demo", "pageReferrer": referrer, "pagePath": path,
+            "pageHostname": cfg.host, "pageLanguage": "en-CA" if market == "CA" else "en-US",
+            "pageLoadTime": round(float(rng.uniform(0.6, 3.2)), 2), "pageContentType": ctype, "pageName": name, "environment": "production"}
+    props = _kv([("brand", brand), ("market", market), ("category", cat), ("sub_brand", sub), ("content_group", group),
+                 ("content_topic", topic), ("occasion", occasion)])
+    return page, props, ptype
+
+
+SOURCE = {"organic": ("google", None, "https://www.google.com/"), "cpc": ("google", "cookies_search_brand", "https://www.google.com/"),
+          "email": ("newsletter", "monthly_newsletter", None), "none": ("(direct)", None, None), "social": ("instagram", "social_amplify", "https://instagram.com/")}
+CATEGORY = {"page_view": "navigation", "scroll": "engagement", "search": "discovery", "view_item": "discovery",
+            "add_to_cart": "commerce", "purchase": "commerce"}
+
+
+def clickstream(cfg: Config, users: list[User]) -> list[dict]:
+    events = []
+    for u in users:
+        pp, p = u.profile.number, u.person
+        rng = np.random.default_rng([pp, u.no, 9])
+        market = p["country_code"]
+        adv = rng.random() < u.profile.identity.web_advertising_consent
+        for vi, s in enumerate(u.sessions, 1):
+            source, campaign, referrer = SOURCE[s.medium]
+            session = {"startTime": s.start.strftime("%Y-%m-%d %H:%M:%S+00:00"), "sessionNumber": s.session_number, "source": source,
+                       "medium": s.medium, "campaign": campaign, "content": f"EMAIL_{campaign.upper()}" if s.medium == "email" else None,
+                       "firstPage": s.steps[0].path, "firstTimeUser": s.session_number == 1}
+            ts = s.start
+            for si, st in enumerate(s.steps):
+                prod = st.extra.get("product")
+                page, pprops, ptype = _page(cfg, st.path, prod, referrer if si == 0 else f"https://{cfg.host}{s.steps[si - 1].path}", market, rng)
+                deep = s.kind == "explore" and st.path in catalog.CONTENT
+                dwell = int(rng.integers(45000, 210000)) if deep else int(rng.integers(4000, 40000))
+                ep = [("page_type", ptype)]
+                if st.event == "search":
+                    ep += [("search_term", st.extra["term"]), ("results_count", int(rng.integers(1, 14)))]
+                if st.event == "scroll":
+                    ep += [("percent_scrolled", st.extra["scroll"])]
+                if st.event in ("page_view", "scroll") and st.path in catalog.CONTENT:
+                    ep += [("content_id", st.path.split("/")[-1])]
+                if prod:
+                    ep += [("product_id", prod["sub_brand"]), ("product_name", prod["product_name"]), ("category", prod["category"]),
+                           ("product_family", prod["brand"]), ("order_product_key", prod["product_key"])]
+                    if st.event != "add_to_cart":
+                        ep += [("price", prod["price_usd"]), ("currency", "CAD" if market == "CA" else "USD")]
+                if st.event == "add_to_cart":
+                    sku = st.extra["sku"]
+                    ep += [("sku", sku["sku"]), ("item_variant", sku["pack_size"]), ("price", sku["list_price_usd"]),
+                           ("currency", "CAD" if market == "CA" else "USD"), ("quantity", st.extra["qty"])]
+                    if st.extra["discount"]:
+                        ep += [("coupon", cfg.promotion_code), ("discount", f"{st.extra['discount']:.2f}")]
+                if st.event == "purchase":
+                    o = st.extra["order"]
+                    o.at = ts                           # the order is placed when the purchase event fires
+                    total = sum(float(sk["list_price_usd"]) * q - d for sk, q, d in o.items)
+                    ep += [("transaction_id", o.ref), ("value", f"{total:.2f}"), ("currency", "CAD" if market == "CA" else "USD")]
+                    if any(d > 0 for _, _, d in o.items):
+                        ep += [("coupon", cfg.promotion_code)]
+                ep += [("engagement_time_msec", dwell)]
+                purposes = [("analytics", True), ("personalization", True), ("advertising", bool(adv))]
+                logged = s.logged_in
+                events.append({
+                    "event_ts": iso(ts), "userId": p["web_user_id"] if logged else None, "customerId": p["web_user_id"] if logged else None,
+                    "gaClientId": s.device.ga_client_id, "visitId": f"VIS-{pp:02d}{u.no:02d}{vi:04d}",
+                    "eventId": f"EVT-{pp:02d}{u.no:02d}{vi:04d}{si + 1:03d}", "rdUserId": s.device.rd_user_id, "eventName": st.event,
+                    "eventCategory": CATEGORY[st.event], "eventHitCount": 1, "ingestion_ts": iso(ts + timedelta(seconds=int(rng.integers(20, 90)))),
+                    "session": session, "page": page,
+                    "device": {"browser": "Safari" if s.device.os == "iOS" else "Chrome", "browserversion": "18.1" if s.device.os == "iOS" else "130.0",
+                               "deviceType": s.device.kind, "os": s.device.os, "osVersion": s.device.os_version,
+                               "screenHeight": s.device.height, "screenWidth": s.device.width},
+                    "geo": {"country": "United States" if market == "US" else "Canada", "region": p["state"], "city": p["city"]},
+                    "userProperties": _kv([("userid", p["user_id"] if logged else None)]),
+                    "eventProperties": _kv(ep),
+                    "consents": {"status": "granted" if adv else "partial",
+                                 "vendors": [{"name": "Analytics Platform", "isConsented": True, "id": "vendor-analytics"}],
+                                 "purposes": [{"name": n, "isConsented": c, "id": f"purpose-{n}"} for n, c in purposes]},
+                    "pageProperties": pprops,
+                })
+                ts += timedelta(milliseconds=dwell + int(rng.integers(1000, 8000)))
+    events.sort(key=lambda e: (e["event_ts"], e["eventId"]))
+    return events
+
+
+# ---------------------------------------------------------------- seed files
+PEOPLE_COLS = ["contact_id", "login_user_id", "salutation", "first_name", "middle_name", "last_name", "suffix", "full_name", "gender",
+               "email", "phone", "mobile_phone", "mailing_street", "mailing_city", "mailing_state", "mailing_postal_code",
+               "mailing_country", "mailing_latitude", "mailing_longitude", "web_user_id"]
+MANIFEST_COLS = ["client_id", "source_system", "source_object", "source_id", "use_case", "seed_role", "alternative_use_case",
+                 "seed_persona", "expected_understanding_need", "expected_brand_act", "profile_id", "profile_user", "notes"]
+
+
+def seed_people(users: list[User]) -> list[dict]:
+    return [{"contact_id": u.person["contact_id"], "login_user_id": u.person["user_id"], "salutation": u.person["salutation"],
+             "first_name": u.person["first_name"], "middle_name": "", "last_name": u.person["last_name"], "suffix": "",
+             "full_name": u.person["full_name"], "gender": u.person["gender"], "email": u.person["email"], "phone": u.person["phone"],
+             "mobile_phone": u.person["mobile_phone"], "mailing_street": u.person["street"], "mailing_city": u.person["city"],
+             "mailing_state": u.person["state"], "mailing_postal_code": u.person["postal_code"], "mailing_country": u.person["country"],
+             "mailing_latitude": u.person["latitude"], "mailing_longitude": u.person["longitude"],
+             "web_user_id": u.person["web_user_id"] if u.profile.identity.web_login else ""} for u in users]
+
+
+def seed_manifest(cfg: Config, users: list[User]) -> list[dict]:
+    role = {"control": "none"}
+    rows = []
+    for u in users:
+        prof = u.profile
+        rows.append({"client_id": cfg.client_id, "source_system": "salesforce", "source_object": "Contact", "source_id": u.person["contact_id"],
+                     "use_case": prof.use_case if prof.role != "control" else "none", "seed_role": role.get(prof.role, prof.role),
+                     "alternative_use_case": prof.alternative_use_case or "", "seed_persona": u.persona,
+                     "expected_understanding_need": prof.understanding_need or "", "expected_brand_act": prof.brand_act or "",
+                     "profile_id": prof.profile_id, "profile_user": str(u.no),
+                     "notes": f"{prof.name}{' (boundary user)' if u.is_boundary else ''}"})
+    return rows
+
+
+def write_all(cfg: Config, users: list[User]) -> dict:
+    finalize_orders(cfg, users)
+    events = clickstream(cfg, users)                   # sets web order times from their purchase events
+    order_rows, item_rows = orders(cfg, users)
+    written = {}
+    for dataset, rows in (("contact", contacts(cfg, users)), ("salesforce_product", products(cfg)),
+                          ("salesforce_order", order_rows), ("salesforce_order_item", item_rows)):
+        path = out_path(cfg, dataset)
+        _csv(path, columns(dataset), rows)
+        written[dataset] = (path, len(rows))
+    path = out_path(cfg, "salesforce_user")
+    data = users_json(cfg, users)
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    written["salesforce_user"] = (path, len(data))
+    path = out_path(cfg, "clickstream_events")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(json.dumps(e, ensure_ascii=False) + "\n" for e in events), encoding="utf-8")
+    written["clickstream_events"] = (path, len(events))
+    _csv(SEED / "cpg_demo_people.csv", PEOPLE_COLS, seed_people(users))
+    _csv(SEED / "seed_manifest.csv", MANIFEST_COLS, seed_manifest(cfg, users))
+    # one full extract per source: drop older extracts of the generated sources
+    for dataset, (path, _) in written.items():
+        stem = path.name.split("_1.")[0].rsplit("_", 1)[0] + "_"
+        for old in path.parent.glob(stem + "[0-9]*"):
+            if old != path:
+                old.unlink()
+    return written
