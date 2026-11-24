@@ -240,6 +240,50 @@
       "seasonal_adjust": "false",
       "description": "Share of orders with a promotion code",
       "used_by": "HS02;HS04"
+    },
+    {
+      "indicator_code": "beginner_content_views",
+      "source_domain": "engagement",
+      "source_table": "customer_web_activity_monthly",
+      "value_type": "count",
+      "formula": "sum(beginner_content_views)",
+      "threshold": "2",
+      "seasonal_adjust": "false",
+      "description": "Beginner-level content views",
+      "used_by": "HS08;HS03"
+    },
+    {
+      "indicator_code": "order_gap_return",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "count",
+      "formula": "gap_return(orders, 2)",
+      "threshold": "1",
+      "seasonal_adjust": "false",
+      "description": "Orders before, 2+ empty months, then an order in the window (1 = yes)",
+      "used_by": "HS08"
+    },
+    {
+      "indicator_code": "avg_order_value",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "ratio",
+      "formula": "sum(spend) / sum(orders)",
+      "threshold": "5",
+      "seasonal_adjust": "false",
+      "description": "Average order value",
+      "used_by": "HS08"
+    },
+    {
+      "indicator_code": "promotion_orders",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "count",
+      "formula": "sum(promotion_orders)",
+      "threshold": "1",
+      "seasonal_adjust": "false",
+      "description": "Orders with a promotion code",
+      "used_by": "HS08;HS02"
     }
   ],
   "x-conventions": {

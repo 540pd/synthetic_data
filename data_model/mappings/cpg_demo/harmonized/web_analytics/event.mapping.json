@@ -431,6 +431,12 @@
                 "trim"
               ]
             },
+            "page_content_level": {
+              "from": "pageProperties{content_level}",
+              "transform": [
+                "trim"
+              ]
+            },
             "event_type": {
               "from": "eventName",
               "transform": [

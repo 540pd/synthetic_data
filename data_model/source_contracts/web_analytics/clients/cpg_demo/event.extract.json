@@ -107,7 +107,8 @@
     "pageProperties{sub_brand}",
     "pageProperties{content_group}",
     "pageProperties{content_topic}",
-    "pageProperties{occasion}"
+    "pageProperties{occasion}",
+    "pageProperties{content_level}"
   ],
   "dropped_from_extract": {
     "fields": [

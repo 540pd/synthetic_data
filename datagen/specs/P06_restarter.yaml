@@ -1,0 +1,89 @@
+# P06 Restarter - HS08 positive (Segments & profiles tab of the status doc)
+# Built a serum routine, fell off it for two months, and comes back through beginner routine content with a
+# smaller, simpler serum - at full price.
+profile_id: P06
+name: Restarter
+use_case: HS08
+role: positive
+understanding_need: UN08
+brand_act: AU06
+
+users:
+  count: 10
+  personas: [lapsed_customer, lapsed_customer, lapsed_customer, lapsed_customer, health_and_wellness_seeker,
+             health_and_wellness_seeker, health_and_wellness_seeker, digital_first_new_customer, digital_first_new_customer,
+             digital_first_new_customer]
+  boundary_user: 10                      # exactly 2 beginner views in the window: the web evidence just holds
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2024-03-01, 2025-10-31]
+  loyalty: {tiers: [bronze, bronze, none], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.7
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [single, 1, young_professional]
+    - [couple, 2, young_professional]
+    - [shared, 3, young_professional]
+  declared_preferences: {values: [natural_ingredients], updated: M-11}   # declared when the routine started
+  preferred_category: [beauty]
+
+seasonal_effects: {mothers_day: 0.0}     # beauty-only shopper: no gift chocolate
+
+phases:
+  baseline:                              # May-Jun active (AgeCare serum, how-to / advanced routine content); July: nothing
+    active_months: [M-6, M-5]
+    orders_per_month: [1, 1]
+    channel_mix: {web: 0.7, app: 0.3}
+    basket:
+      - {skus: [SER-AGE-SGL-030], qty: [1, 1]}
+      - {skus: [SUN-DAY-SGL-050], qty: [1, 1], share_of_orders: 0.4}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {skincare_routine: 0.8, sun_care: 0.2}
+    content_levels: [how_to, advanced]
+    pages_per_explore: [1, 2]
+    traffic: {organic: 0.4, email: 0.4, none: 0.2}
+  window:                                # August: nothing; Sep-Oct: beginner routine content, then a simpler Hydra serum
+    active_months: [M-2, M-1]
+    orders_per_month: [1, 1]
+    channel_mix: {web: 0.8, app: 0.2}
+    basket:
+      - {skus: [SER-HYD-SGL-030], qty: [1, 1]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {skincare_routine: 0.8, sun_care: 0.2}
+    content_levels: [beginner]
+    pages_per_explore: [1, 2]
+    traffic: {email: 0.4, organic: 0.4, none: 0.2}
+  current:
+    orders_per_month: [0, 1]
+    channel_mix: {web: 0.8, app: 0.2}
+    basket:
+      - {skus: [SER-HYD-SGL-030], qty: [1, 1]}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {skincare_routine: 1.0}
+    content_levels: [beginner, how_to]
+    pages_per_explore: [1, 2]
+
+constraints:
+  sequence.order_gap_return: "== 1"                      # HS08_ORD_GAP_AND_RETURN
+  baseline.beginner_content_views: "== 0"
+  window.beginner_content_views: ">= 3"                  # HS08_WEB_RETURN_TO_BASICS (>= 2, with margin)
+  change.avg_order_value: "< -2"                         # HS08_ORD_SIMPLER_REENTRY
+  window.promotion_orders: "== 0"                        # must not: a discount buys the return
+
+boundary:
+  overrides:
+    window: {explore_sessions_per_month: [1, 1], pages_per_explore: [1, 1], explore_topics: {skincare_routine: 1.0}}
+  constraints:
+    window.beginner_content_views: "== 2"
+
+expect:
+  must_trigger: [HS08_ORD_GAP_AND_RETURN, HS08_WEB_RETURN_TO_BASICS, HS08_ORD_SIMPLER_REENTRY]
+  must_not: [HS08_COUNTER_DISCOUNT_RETURN, HS01_WEB_THEME_MIX, HS04_ORD_CLAIM_SHIFT]
+  golden: {hs08_status: supported, audience: hs08_restarters, hs01_status: "!supported", hs04_status: "!supported",
+           need_state.primary_use_case: HS08, need_state.confidence: high}

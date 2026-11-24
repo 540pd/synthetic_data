@@ -107,6 +107,8 @@ class Phase(Strict):
     promotion_events: list[str] = []           # orders_per_month are placed inside these US events' windows, at the promo price
     off_promo_orders_per_month: Range = (0, 0) # full-price orders outside the promotion windows
     traffic: dict[Literal["organic", "cpc", "email", "none", "social"], float] = {"organic": 0.6, "none": 0.25, "email": 0.15}
+    active_months: list[str] = []              # e.g. [M-6, M-5]: only these months of the phase have orders or visits (empty = all)
+    content_levels: list[str] = []             # explore pages that carry a content level are drawn from these levels only
 
     @field_validator("orders_per_month", "explore_sessions_per_month", "browse_sessions_per_month", "pages_per_explore",
                      "question_searches")

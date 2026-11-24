@@ -15,3 +15,7 @@ HS04,HS04_PROFILE_DECLARED_VALUES,profile,individual,false,supporting,Declared v
 HS04,HS04_ORD_SPEND_HELD,orders,individual,false,supporting,Spend held while switching: the change is not price-driven,direction(spend_total) in (stable; rising; new),spend_total
 HS04,HS04_COUNTER_PROMO_SWITCH,orders,individual,true,core,The claim shift is explained by promotions,window(promotion_order_share) >= 0.5 AND direction(sourcing_claim_units) in (rising; new),promotion_order_share;sourcing_claim_units
 HS04,HS04_COUNTER_CATEGORY_EXIT,orders,individual,true,core,Leaving the category rather than changing within it,direction(orders_total) = stopped,orders_total
+HS08,HS08_ORD_GAP_AND_RETURN,orders,individual,false,core,"Stop-start purchasing: a lapse followed by a return, not abandonment",window(order_gap_return) >= 1,order_gap_return
+HS08,HS08_WEB_RETURN_TO_BASICS,web,individual,false,core,Repeated beginner content despite prior activity,window(beginner_content_views) >= 2,beginner_content_views
+HS08,HS08_ORD_SIMPLER_REENTRY,orders,individual,false,supporting,Smaller re-entry purchases or simpler formats,window(order_gap_return) >= 1 AND window(avg_order_value) < baseline(avg_order_value),order_gap_return;avg_order_value
+HS08,HS08_COUNTER_DISCOUNT_RETURN,orders,individual,true,core,The return is bought back with a discount rather than a restart,window(order_gap_return) >= 1 AND window(promotion_orders) >= 1,order_gap_return;promotion_orders

@@ -207,6 +207,50 @@
       "brief_requirement": "Leaving the category rather than changing within it",
       "rule": "direction(orders_total) = stopped",
       "indicators": "orders_total"
+    },
+    {
+      "use_case": "HS08",
+      "evidence_code": "HS08_ORD_GAP_AND_RETURN",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Stop-start purchasing: a lapse followed by a return, not abandonment",
+      "rule": "window(order_gap_return) >= 1",
+      "indicators": "order_gap_return"
+    },
+    {
+      "use_case": "HS08",
+      "evidence_code": "HS08_WEB_RETURN_TO_BASICS",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Repeated beginner content despite prior activity",
+      "rule": "window(beginner_content_views) >= 2",
+      "indicators": "beginner_content_views"
+    },
+    {
+      "use_case": "HS08",
+      "evidence_code": "HS08_ORD_SIMPLER_REENTRY",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "Smaller re-entry purchases or simpler formats",
+      "rule": "window(order_gap_return) >= 1 AND window(avg_order_value) < baseline(avg_order_value)",
+      "indicators": "order_gap_return;avg_order_value"
+    },
+    {
+      "use_case": "HS08",
+      "evidence_code": "HS08_COUNTER_DISCOUNT_RETURN",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "The return is bought back with a discount rather than a restart",
+      "rule": "window(order_gap_return) >= 1 AND window(promotion_orders) >= 1",
+      "indicators": "order_gap_return;promotion_orders"
     }
   ],
   "x-conventions": {

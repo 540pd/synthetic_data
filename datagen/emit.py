@@ -227,7 +227,7 @@ def _page(cfg: Config, path: str, prod: dict | None, referrer: str | None, marke
     if path in catalog.CONTENT:
         title, group, topic, occasion, cat = catalog.CONTENT[path]
         ctype, ptype, name, sub = "content", catalog.PAGE_TYPE[group], title, None
-        brand = "CPG Demo" if cat == "Brand" else ("Brand_Serum" if "skincare" in path else "Brand_Sunscreen" if cat == "Beauty" else f"Brand_{cat}")
+        brand = "CPG Demo" if cat == "Brand" else ("Brand_Serum" if topic == "skincare_routine" else "Brand_Sunscreen" if cat == "Beauty" else f"Brand_{cat}")
     elif path.startswith("/products/"):
         title, group, topic, occasion, cat = prod["product_name"], "product", "product_range", None, prod["category"]
         ctype, ptype, name, sub, brand = "product", "product_detail", prod["product_name"], prod["sub_brand"], prod["brand"]
@@ -241,7 +241,7 @@ def _page(cfg: Config, path: str, prod: dict | None, referrer: str | None, marke
             "pageHostname": cfg.host, "pageLanguage": "en-CA" if market == "CA" else "en-US",
             "pageLoadTime": round(float(rng.uniform(0.6, 3.2)), 2), "pageContentType": ctype, "pageName": name, "environment": "production"}
     props = _kv([("brand", brand), ("market", market), ("category", cat), ("sub_brand", sub), ("content_group", group),
-                 ("content_topic", topic), ("occasion", occasion)])
+                 ("content_topic", topic), ("occasion", occasion), ("content_level", catalog.CONTENT_LEVEL.get(path))])
     return page, props, ptype
 
 

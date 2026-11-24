@@ -80,6 +80,7 @@ for sid, s in sessions.items():
     w["anonymous_sessions"] += not any(e["login_ref"] for e in evs)
     w["content_sessions"] += bool(content)
     w["content_views"] += sum(e["event_type"] == "page_view" for e in content)
+    w["beginner_content_views"] += sum(e["event_type"] == "page_view" and e.get("content_level") == "beginner" for e in content)
     w["content_engaged_seconds"] += sum(num(e["engagement_time_ms"]) for e in content) / 1000
     w["_topics"] = w.get("_topics", set()) | {e["content_topic"] for e in content if e["content_topic"]}
     w["multi_theme_sessions"] += len(themes) >= 2
@@ -101,7 +102,7 @@ for sid, s in sessions.items():
 web_rows = []
 for (cust, month), w in sorted(web.items()):
     web_rows.append({"customer_id": cust, "month": month, **{c: int(w[c]) for c in (
-        "sessions", "returning_sessions", "anonymous_sessions", "content_sessions", "content_views", "multi_theme_sessions",
+        "sessions", "returning_sessions", "anonymous_sessions", "content_sessions", "content_views", "beginner_content_views", "multi_theme_sessions",
         "searches", "natural_language_searches", "product_views", "cart_adds", "purchase_sessions")},
         "active_days": len(w["_days"]), "content_engaged_seconds": round(w["content_engaged_seconds"], 1),
         "distinct_content_topics": len(w.get("_topics", ())),
@@ -177,10 +178,23 @@ def period_value(ind, cust, months):
             return sum(num(r[m.group(1)]) for r in rows if r[m.group(2)] == m.group(3))
         return sum(sum(num(r[c.strip()]) for c in expr.split("+")) for r in rows)
 
+    g = re.fullmatch(r"gap_return\((\w+), (\d+)\)", ind["formula"])
+    if g:   # sequence over baseline + window: activity, then >= n consecutive empty months, then a return in the window
+        if months == BASELINE:
+            return 0
+        by_month = {r["month"]: num(r[g.group(1)]) for r in TABLES[ind["source_table"]] if r["customer_id"] == cust}
+        seq = [by_month.get(m, 0) for m in BASELINE + WINDOW]
+        n, nb = int(g.group(2)), len(BASELINE)
+        for k in range(nb, len(seq)):                       # a return month in the window ...
+            last = max((i for i in range(k) if seq[i] > 0), default=None)
+            if seq[k] > 0 and any(seq[:nb]) and last is not None and k - last - 1 >= n:   # ... after n+ empty months
+                return 1
+        return 0
     parts = re.findall(r"sum\(([^)]*)\)", ind["formula"])
     if " / sum(" in ind["formula"]:
         den = total(parts[1])
-        return round(total(parts[0]) / den, 4) if den >= MIN_SHARE_DENOMINATOR else None   # too little data -> insufficient
+        minimum = MIN_SHARE_DENOMINATOR if ind["value_type"] == "share" else 1   # a ratio (e.g. average order value) needs one
+        return round(total(parts[0]) / den, 4) if den >= minimum else None       # too little data -> insufficient
     v = total(parts[0])
     m = re.search(r"\)\s*/\s*(\d+)$", ind["formula"])
     return round(v / float(m.group(1)), 2) if m else v
@@ -191,14 +205,14 @@ MIN_POPULATION = 5   # fewer comparable customers than this -> no seasonal adjus
 
 def comparable(ind, b, w):
     """Customers whose change can be judged: shares with values in both periods; counts active in both periods."""
-    return (b is not None and w is not None) if ind["value_type"] == "share" else bool(b) and bool(w)
+    return (b is not None and w is not None) if ind["value_type"] in ("share", "ratio") else bool(b) and bool(w)
 
 
 def direction(ind, b, w, expected=0.0):
     """new / stopped / no_activity / insufficient_data on raw activity; rising / declining / stable on the change
     beyond `expected` (the seasonal baseline) for seasonally adjusted indicators."""
     thr = float(ind["threshold"])
-    if ind["value_type"] == "share":
+    if ind["value_type"] in ("share", "ratio"):
         if b is None or w is None:
             return "insufficient_data"
     else:

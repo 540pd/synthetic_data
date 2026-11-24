@@ -90,6 +90,7 @@
     "page_content_group",
     "page_content_topic",
     "page_occasion",
+    "page_content_level",
     "event_type",
     "traffic_medium",
     "device_type",
@@ -1254,6 +1255,26 @@
       ],
       "x-standardization": {
         "from": "pageProperties{occasion}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "page_content_level": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Depth of the page for someone building a routine (editorial tag; how-to and routine content only)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "pageProperties{content_level}",
+      "x-raw-allowed-values": [
+        "beginner",
+        "how_to",
+        "advanced"
+      ],
+      "x-standardization": {
+        "from": "pageProperties{content_level}",
         "transform": [
           "trim"
         ]

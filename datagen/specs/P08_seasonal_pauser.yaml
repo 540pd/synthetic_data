@@ -1,0 +1,58 @@
+# P08 Seasonal Pauser - HS08 ambiguous / no signal (Segments & profiles tab of the status doc)
+# Sunscreen SPF50 in May, nothing in June-July, the same SKU again in August: a gap and return that summer
+# replenishment explains just as well. Straight to the product page; no beginner content; same basket.
+profile_id: P08
+name: Seasonal Pauser
+use_case: HS08
+role: ambiguous
+
+users:
+  count: 10
+  personas: [loyal_premium_buyer, loyal_premium_buyer, loyal_premium_buyer, loyal_premium_buyer, loyal_premium_buyer,
+             brand_advocate, brand_advocate, brand_advocate, brand_advocate, brand_advocate]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2022-04-01, 2024-09-30]
+  loyalty: {tiers: [silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [couple, 2, established_family]
+    - [family_teens, 4, established_family]
+    - [empty_nester, 2, pre_retirement]
+  preferred_category: [beauty]
+
+seasonal_effects: {mothers_day: 0.0}
+
+phases:
+  baseline:                              # May: the summer bottle
+    active_months: [M-6]
+    orders_per_month: [1, 1]
+    channel_mix: {web: 1.0}
+    basket:
+      - {skus: [SUN-PRO-SGL-100], qty: [1, 1]}
+  window:                                # August: the same bottle again (late-summer top-up)
+    active_months: [M-3]
+    orders_per_month: [1, 1]
+    channel_mix: {web: 1.0}
+    basket:
+      - {skus: [SUN-PRO-SGL-100], qty: [1, 1]}
+    traffic: {email: 0.5, organic: 0.3, none: 0.2}
+  current: {}
+
+constraints:
+  sequence.order_gap_return: "== 1"
+  window.beginner_content_views: "== 0"
+  change.avg_order_value: "== 0"                         # same basket: not a simpler re-entry
+  window.promotion_orders: "== 0"
+
+expect:
+  must_trigger: [HS08_ORD_GAP_AND_RETURN]
+  must_not: [HS08_WEB_RETURN_TO_BASICS, HS08_ORD_SIMPLER_REENTRY, HS08_COUNTER_DISCOUNT_RETURN]
+  golden: {hs08_status: partial, audience: "!hs08_restarters", need_state.primary_use_case: HS08, need_state.confidence: low}

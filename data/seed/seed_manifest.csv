@@ -49,6 +49,36 @@ cpg_demo,salesforce,Contact,00380000P05U007,HS04,negative_control,,digital_first
 cpg_demo,salesforce,Contact,00380000P05U008,HS04,negative_control,,digital_first_new_customer,,,P05,8,Claim-Curious Browser
 cpg_demo,salesforce,Contact,00380000P05U009,HS04,negative_control,,digital_first_new_customer,,,P05,9,Claim-Curious Browser
 cpg_demo,salesforce,Contact,00380000P05U010,HS04,negative_control,,digital_first_new_customer,,,P05,10,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P06U001,HS08,positive,,lapsed_customer,UN08,AU06,P06,1,Restarter
+cpg_demo,salesforce,Contact,00380000P06U002,HS08,positive,,lapsed_customer,UN08,AU06,P06,2,Restarter
+cpg_demo,salesforce,Contact,00380000P06U003,HS08,positive,,lapsed_customer,UN08,AU06,P06,3,Restarter
+cpg_demo,salesforce,Contact,00380000P06U004,HS08,positive,,lapsed_customer,UN08,AU06,P06,4,Restarter
+cpg_demo,salesforce,Contact,00380000P06U005,HS08,positive,,health_and_wellness_seeker,UN08,AU06,P06,5,Restarter
+cpg_demo,salesforce,Contact,00380000P06U006,HS08,positive,,health_and_wellness_seeker,UN08,AU06,P06,6,Restarter
+cpg_demo,salesforce,Contact,00380000P06U007,HS08,positive,,health_and_wellness_seeker,UN08,AU06,P06,7,Restarter
+cpg_demo,salesforce,Contact,00380000P06U008,HS08,positive,,digital_first_new_customer,UN08,AU06,P06,8,Restarter
+cpg_demo,salesforce,Contact,00380000P06U009,HS08,positive,,digital_first_new_customer,UN08,AU06,P06,9,Restarter
+cpg_demo,salesforce,Contact,00380000P06U010,HS08,positive,,digital_first_new_customer,UN08,AU06,P06,10,Restarter (boundary user)
+cpg_demo,salesforce,Contact,00380000P07U001,HS08,negative_control,,at_risk_customer,,,P07,1,Drifting Away
+cpg_demo,salesforce,Contact,00380000P07U002,HS08,negative_control,,at_risk_customer,,,P07,2,Drifting Away
+cpg_demo,salesforce,Contact,00380000P07U003,HS08,negative_control,,at_risk_customer,,,P07,3,Drifting Away
+cpg_demo,salesforce,Contact,00380000P07U004,HS08,negative_control,,at_risk_customer,,,P07,4,Drifting Away
+cpg_demo,salesforce,Contact,00380000P07U005,HS08,negative_control,,at_risk_customer,,,P07,5,Drifting Away
+cpg_demo,salesforce,Contact,00380000P07U006,HS08,negative_control,,lapsed_customer,,,P07,6,Drifting Away
+cpg_demo,salesforce,Contact,00380000P07U007,HS08,negative_control,,lapsed_customer,,,P07,7,Drifting Away
+cpg_demo,salesforce,Contact,00380000P07U008,HS08,negative_control,,lapsed_customer,,,P07,8,Drifting Away
+cpg_demo,salesforce,Contact,00380000P07U009,HS08,negative_control,,lapsed_customer,,,P07,9,Drifting Away
+cpg_demo,salesforce,Contact,00380000P07U010,HS08,negative_control,,lapsed_customer,,,P07,10,Drifting Away
+cpg_demo,salesforce,Contact,00380000P08U001,HS08,ambiguous,,loyal_premium_buyer,,,P08,1,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P08U002,HS08,ambiguous,,loyal_premium_buyer,,,P08,2,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P08U003,HS08,ambiguous,,loyal_premium_buyer,,,P08,3,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P08U004,HS08,ambiguous,,loyal_premium_buyer,,,P08,4,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P08U005,HS08,ambiguous,,loyal_premium_buyer,,,P08,5,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P08U006,HS08,ambiguous,,brand_advocate,,,P08,6,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P08U007,HS08,ambiguous,,brand_advocate,,,P08,7,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P08U008,HS08,ambiguous,,brand_advocate,,,P08,8,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P08U009,HS08,ambiguous,,brand_advocate,,,P08,9,Seasonal Pauser
+cpg_demo,salesforce,Contact,00380000P08U010,HS08,ambiguous,,brand_advocate,,,P08,10,Seasonal Pauser
 cpg_demo,salesforce,Contact,00380000P16U001,none,none,,loyal_premium_buyer,,,P16,1,Settled Loyalist
 cpg_demo,salesforce,Contact,00380000P16U002,none,none,,loyal_premium_buyer,,,P16,2,Settled Loyalist
 cpg_demo,salesforce,Contact,00380000P16U003,none,none,,loyal_premium_buyer,,,P16,3,Settled Loyalist

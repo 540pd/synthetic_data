@@ -1,0 +1,55 @@
+# P07 Drifting Away - HS08 negative control (Segments & profiles tab of the status doc)
+# A real lapse: regular orders in May-Jun, nothing after; at most one shallow email-click visit in the window.
+profile_id: P07
+name: Drifting Away
+use_case: HS08
+role: negative_control
+
+users:
+  count: 10
+  personas: [at_risk_customer, at_risk_customer, at_risk_customer, at_risk_customer, at_risk_customer,
+             lapsed_customer, lapsed_customer, lapsed_customer, lapsed_customer, lapsed_customer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2023-02-01, 2025-06-30]
+  loyalty: {tiers: [bronze, silver, none], status: lapsed}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [single, 1, young_professional]
+    - [couple, 2, established_family]
+    - [family_young_children, 4, new_parent]
+  preferred_category: [beauty, cookies]
+
+seasonal_effects: {mothers_day: 0.0}
+
+phases:
+  baseline:                              # May-Jun regular orders, then they stop
+    active_months: [M-6, M-5]
+    orders_per_month: [1, 2]
+    channel_mix: {web: 0.5, app: 0.5}
+    basket:
+      - {skus: [SER-HYD-SGL-030, CKI-IND-SHR-300, CHO-IND-SHR-200], qty: [1, 1]}
+    browse_sessions_per_month: [1, 1]
+  window:                                # one shallow email-click visit at most, no content depth, no order
+    active_months: [M-2]
+    browse_sessions_per_month: [0, 1]
+    traffic: {email: 1.0}
+  current: {}
+
+constraints:
+  baseline.orders: ">= 2"
+  window.orders: "== 0"
+  sequence.order_gap_return: "== 0"
+  window.beginner_content_views: "== 0"
+
+expect:
+  must_trigger: [HS04_COUNTER_CATEGORY_EXIT]            # orders_total stopped
+  must_not: [HS08_ORD_GAP_AND_RETURN, HS08_WEB_RETURN_TO_BASICS, HS08_ORD_SIMPLER_REENTRY, HS08_COUNTER_DISCOUNT_RETURN]
+  golden: {hs08_status: none, audience: "!hs08_restarters", need_state.confidence: none}

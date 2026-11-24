@@ -7,6 +7,7 @@ customer_web_activity_monthly,returning_sessions,integer,true,false,,count(sessi
 customer_web_activity_monthly,anonymous_sessions,integer,true,false,,count(sessions with no login_ref on any event),Visits made before / without logging in (attributed through the browser)
 customer_web_activity_monthly,content_sessions,integer,true,false,,count(sessions with at least one content_event),Visits that read content
 customer_web_activity_monthly,content_views,integer,true,false,,count(content_event where event_type = page_view),Content pages viewed
+customer_web_activity_monthly,beginner_content_views,integer,true,false,,count(content_event where event_type = page_view and content_level = beginner),Beginner-level content pages viewed
 customer_web_activity_monthly,content_engaged_seconds,number,true,false,,sum(engagement_time_ms of content_event) / 1000,Time spent on content
 customer_web_activity_monthly,distinct_content_topics,integer,true,false,,count(distinct content_topic of content_event),Breadth of content
 customer_web_activity_monthly,multi_theme_sessions,integer,true,false,,count(sessions whose content_events cover 2 or more distinct signal themes <> none),Visits moving between themes

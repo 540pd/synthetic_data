@@ -43,6 +43,7 @@ digital_event,content_group,string,false,false,,none,shop;product;inspiration;nu
 digital_event,content_topic,string,false,false,,none,indulgence;balance;nutrition;portion;restriction;occasion_ideas;recipes;gifting;sourcing;sustainability;self_care;product_info,,,Editorial topic (canonical; see content_topic_catalog.csv)
 digital_event,content_topic_raw,string,false,false,,none,,,,Topic as the client tags it (keeps source detail)
 digital_event,occasion,string,false,false,,none,coffee_break;after_dinner;tv_evening;sharing;gifting;lunchbox;other,,,Consumption occasion the content is about
+digital_event,content_level,string,false,false,,none,beginner;how_to;advanced,,,Depth of the content for someone building a routine (beginner / how_to / advanced)
 digital_event,content_id,string,false,false,,none,,,,Article / recipe / content item id
 digital_event,search_term,string,false,false,,none,,,,Site search text as typed
 digital_event,search_results_count,integer,false,false,,none,,,,Number of search results

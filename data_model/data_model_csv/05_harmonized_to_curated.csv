@@ -374,6 +374,7 @@ contact,,customer,profile_attribute,value_type,string,Constant,"constant ""strin
 clickstream_events,ga_client_id,engagement,digital_event,browser_ref,string,Generated id,template 'web.ga_client_id:{ga_client_id}',one row per event (duplicates collapsed) | distinct on event_id,"C01, C06"
 clickstream_events,content_group,engagement,digital_event,content_group,string,Direct,content_group,one row per event (duplicates collapsed) | distinct on event_id,C06
 clickstream_events,event_content_id,engagement,digital_event,content_id,string,Direct,event_content_id,one row per event (duplicates collapsed) | distinct on event_id,C06
+clickstream_events,page_content_level,engagement,digital_event,content_level,string,Direct,page_content_level,one row per event (duplicates collapsed) | distinct on event_id,C06
 clickstream_events,content_topic,engagement,digital_event,content_topic,string,Direct,content_topic,one row per event (duplicates collapsed) | distinct on event_id,C06
 clickstream_events,page_content_topic,engagement,digital_event,content_topic_raw,string,Direct,page_content_topic,one row per event (duplicates collapsed) | distinct on event_id,C06
 clickstream_events,event_coupon,engagement,digital_event,coupon_code,string,Direct,event_coupon,one row per event (duplicates collapsed) | distinct on event_id,C06

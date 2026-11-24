@@ -104,7 +104,7 @@ def person(cfg: Config, prof: Profile, no: int) -> dict:
     salutation = {"Female": "Ms.", "Male": "Mr.", "Nonbinary": "Mx."}[gender]
     city, state, postal, lat, lon, tz = catalog.PLACES[prof.identity.market][int(rng.integers(len(catalog.PLACES[prof.identity.market])))]
     area = catalog.AREA_CODES[state]
-    seq = prof.number * 10 + no                     # 555-01xx numbers are reserved for fiction
+    seq = prof.number * 100 + no                    # unique per user (profile, user < 100); 555 exchange numbers are fictional
     c0, c1 = prof.identity.created_between
     created = _dt(rng, c0, c1)
     household = prof.profile_attributes.household[int(rng.integers(len(prof.profile_attributes.household)))]
@@ -113,7 +113,7 @@ def person(cfg: Config, prof: Profile, no: int) -> dict:
         **ids(prof, no), "persona": persona, "salutation": salutation, "first_name": first, "last_name": last,
         "middle_name": "", "suffix": "", "full_name": f"{salutation} {first} {last}", "gender": str(gender),
         "email": f"{first.lower()}.{last.lower().replace(' ', '')}.p{prof.number:02d}{no:02d}@example.com",
-        "phone": f"{area}-555-01{seq % 100:02d}", "mobile_phone": f"{area}-555-02{seq % 100:02d}",
+        "phone": f"{area}-555-{seq:04d}", "mobile_phone": f"{area}-555-{5000 + seq:04d}",
         "street": fake.street_address(), "city": city, "state": state, "postal_code": postal,
         "country": "USA" if prof.identity.market == "US" else "Canada", "country_code": prof.identity.market,
         "latitude": f"{lat + rng.uniform(-0.03, 0.03):.4f}", "longitude": f"{lon + rng.uniform(-0.03, 0.03):.4f}",
@@ -213,7 +213,10 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
     for name in cfg.phases:
         phase = prof.phase_for(no, name)
         phase_sessions = []
+        active = {cfg.month(r)[0] for r in phase.active_months}
         for m0, m1 in cfg.months(name):
+            if active and m0 not in active:                 # a gap month: no orders, no visits
+                continue
             promo_days = us_calendar.event_days(phase.promotion_events, m0, m1) if phase.promotion_events else []
             if phase.promotion_events:   # promotion-driven: orders inside the promo windows (discounted), a few outside at full price
                 plan = [True] * (int(rng.integers(phase.orders_per_month[0], phase.orders_per_month[1] + 1)) if promo_days else 0) + \
@@ -251,6 +254,8 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
                     if seasonal and rng.random() < 0.3:          # holiday content draws a share of the visit
                         topic = seasonal[int(rng.integers(len(seasonal)))]
                     pages = catalog.PAGES_BY_TOPIC[topic]
+                    if phase.content_levels:
+                        pages = [pg for pg in pages if catalog.CONTENT_LEVEL.get(pg, phase.content_levels[0]) in phase.content_levels] or pages
                     path = pages[int(rng.integers(len(pages)))]
                     steps += [Step("page_view", path), Step("scroll", path, {"scroll": int(rng.choice([25, 50, 75, 90, 100]))})]
                 if phase.basket and rng.random() < 0.6:
@@ -327,10 +332,19 @@ def metrics(cfg: Config, u: User) -> dict:
             mixed += len(th) >= 2
         p["multi_theme_sessions"] = mixed
         p["restriction_views"] = themes.get("restriction", 0)
+        p["beginner_content_views"] = sum(st.event == "page_view" and catalog.CONTENT_LEVEL.get(st.path) == "beginner" for s, st in content)
+        p["avg_order_value"] = round(p["spend"] / len(os_), 2) if os_ else None
         out.update({f"{name}.{k}": v for k, v in p.items()})
-    for k in ("indulgent_small_pack_share", "indulgent_with_bfy_share", "spend", "sourcing_claim_units"):
+    for k in ("indulgent_small_pack_share", "indulgent_with_bfy_share", "spend", "sourcing_claim_units", "avg_order_value"):
         b, w = out.get(f"baseline.{k}"), out.get(f"window.{k}")
         out[f"change.{k}"] = round(w - b, 4) if b is not None and w is not None else None
+    # gap and return (curated: order_gap_return): orders before, 2+ empty months, then an order in the window
+    seq = [sum(m0 <= o.at.date() <= m1 for o in u.orders) for ph in ("baseline", "window") for m0, m1 in cfg.months(ph)]
+    nb = len(cfg.months("baseline"))
+    out["sequence.order_gap_return"] = int(any(
+        seq[k] and any(seq[:nb]) and (last := max((i for i in range(k) if seq[i]), default=None)) is not None and k - last - 1 >= 2
+        for k in range(nb, len(seq))))
+    out["sequence.orders_by_month"] = seq
     dp = u.profile.profile_attributes.declared_preferences
     out["profile.declared_balance_in_window"] = bool(
         dp and {"balanced_lifestyle", "treats"} <= set(dp.values) and dp.updated in [f"M{k}" for k in range(*_phase_bounds(cfg, "window"))])

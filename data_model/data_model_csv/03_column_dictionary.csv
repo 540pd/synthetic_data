@@ -216,6 +216,7 @@ Raw,consumer / digital_engagement,clickstream_events,75,pageProperties{sub_brand
 Raw,consumer / digital_engagement,clickstream_events,76,pageProperties{content_group},string,picklist,N,N,,none,custom_dimension,shop;product;inspiration;nutrition;recipes;occasions;sustainability;account,,Site section (GA4 content_group),,Built
 Raw,consumer / digital_engagement,clickstream_events,77,pageProperties{content_topic},string,picklist,N,N,,none,custom_dimension,indulgence_treats;mindful_balance;nutrition_facts;portion_guidance;sugar_reduction;recipes;gifting_ideas;ingredient_sourcing;sustainability;skincare_routine;sun_care;product_range,,Editorial topic of the page (client taxonomy; mapped to the canonical content topic list),,Built
 Raw,consumer / digital_engagement,clickstream_events,78,pageProperties{occasion},string,picklist,N,N,,none,custom_dimension,coffee_break;after_dinner;tv_evening;sharing;gifting;lunchbox,,Consumption occasion the page is about,,Built
+Raw,consumer / digital_engagement,clickstream_events,79,pageProperties{content_level},string,picklist,N,N,,none,custom_dimension,beginner;how_to;advanced,,Depth of the page for someone building a routine (editorial tag; how-to and routine content only),,Built
 Raw,consumer / user_management,contact,1,Id,string,id,Y,Y,,none,key,,^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$,Record Id (15/18-char Salesforce Id; key prefix 003),,Built
 Raw,consumer / user_management,contact,2,AccountId,string,reference,N,N,Account,none,key,,^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$,Parent account (B2C orgs often use a household or person account),,Built
 Raw,consumer / user_management,contact,3,OwnerId,string,reference,Y,N,User,none,key,,^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$,Internal user who owns the record (not the consumer),,Built
@@ -608,18 +609,19 @@ Harmonized,consumer / digital_engagement,clickstream_events,68,page_sub_brand,st
 Harmonized,consumer / digital_engagement,clickstream_events,69,page_content_group,string,,N,N,,none,,,,Site section (GA4 content_group),,Built
 Harmonized,consumer / digital_engagement,clickstream_events,70,page_content_topic,string,,N,N,,none,,,,Editorial topic of the page (client taxonomy; mapped to the canonical content topic list),,Built
 Harmonized,consumer / digital_engagement,clickstream_events,71,page_occasion,string,,N,N,,none,,,,Consumption occasion the page is about,,Built
-Harmonized,consumer / digital_engagement,clickstream_events,72,event_type,string,,Y,N,,none,,,,Event type (shared value list),,Built
-Harmonized,consumer / digital_engagement,clickstream_events,73,traffic_medium,string,,N,N,,none,,organic;paid_search;social;email;referral;display;affiliate;direct;unknown,,Traffic medium (shared value list),,Built
-Harmonized,consumer / digital_engagement,clickstream_events,74,device_type,string,,N,N,,none,,mobile;desktop;tablet;other,,Device type,,Built
-Harmonized,consumer / digital_engagement,clickstream_events,75,geo_country_code,string,,N,N,,quasi,,,,IP country ISO-2,,Built
-Harmonized,consumer / digital_engagement,clickstream_events,76,page_type,string,,N,N,,none,,home;listing;product_detail;article;recipe;nutrition;search_results;cart;checkout;account;other,,Page template (shared value list),,Built
-Harmonized,consumer / digital_engagement,clickstream_events,77,content_group,string,,N,N,,none,,shop;product;inspiration;nutrition;recipes;occasions;sustainability;account;other,,Site section (shared value list),,Built
-Harmonized,consumer / digital_engagement,clickstream_events,78,content_topic,string,,N,N,,none,,indulgence;balance;nutrition;portion;restriction;occasion_ideas;recipes;gifting;sourcing;sustainability;self_care;product_info,,Content topic (shared catalogue),,Built
-Harmonized,consumer / digital_engagement,clickstream_events,79,occasion,string,,N,N,,none,,coffee_break;after_dinner;tv_evening;sharing;gifting;lunchbox;other,,Occasion (shared value list),,Built
-Harmonized,consumer / digital_engagement,clickstream_events,80,product_category,string,,N,N,,none,,cookies;chocolate;beauty;other,,Product category (shared value list),,Built
-Harmonized,consumer / digital_engagement,clickstream_events,81,consent_analytics,boolean,,N,N,,none,,,,Analytics purpose consented,,Built
-Harmonized,consumer / digital_engagement,clickstream_events,82,consent_personalization,boolean,,N,N,,none,,,,Personalization purpose consented,,Built
-Harmonized,consumer / digital_engagement,clickstream_events,83,consent_advertising,boolean,,N,N,,none,,,,Advertising purpose consented,,Built
+Harmonized,consumer / digital_engagement,clickstream_events,72,page_content_level,string,,N,N,,none,,,,Depth of the page for someone building a routine (editorial tag; how-to and routine content only),,Built
+Harmonized,consumer / digital_engagement,clickstream_events,73,event_type,string,,Y,N,,none,,,,Event type (shared value list),,Built
+Harmonized,consumer / digital_engagement,clickstream_events,74,traffic_medium,string,,N,N,,none,,organic;paid_search;social;email;referral;display;affiliate;direct;unknown,,Traffic medium (shared value list),,Built
+Harmonized,consumer / digital_engagement,clickstream_events,75,device_type,string,,N,N,,none,,mobile;desktop;tablet;other,,Device type,,Built
+Harmonized,consumer / digital_engagement,clickstream_events,76,geo_country_code,string,,N,N,,quasi,,,,IP country ISO-2,,Built
+Harmonized,consumer / digital_engagement,clickstream_events,77,page_type,string,,N,N,,none,,home;listing;product_detail;article;recipe;nutrition;search_results;cart;checkout;account;other,,Page template (shared value list),,Built
+Harmonized,consumer / digital_engagement,clickstream_events,78,content_group,string,,N,N,,none,,shop;product;inspiration;nutrition;recipes;occasions;sustainability;account;other,,Site section (shared value list),,Built
+Harmonized,consumer / digital_engagement,clickstream_events,79,content_topic,string,,N,N,,none,,indulgence;balance;nutrition;portion;restriction;occasion_ideas;recipes;gifting;sourcing;sustainability;self_care;product_info,,Content topic (shared catalogue),,Built
+Harmonized,consumer / digital_engagement,clickstream_events,80,occasion,string,,N,N,,none,,coffee_break;after_dinner;tv_evening;sharing;gifting;lunchbox;other,,Occasion (shared value list),,Built
+Harmonized,consumer / digital_engagement,clickstream_events,81,product_category,string,,N,N,,none,,cookies;chocolate;beauty;other,,Product category (shared value list),,Built
+Harmonized,consumer / digital_engagement,clickstream_events,82,consent_analytics,boolean,,N,N,,none,,,,Analytics purpose consented,,Built
+Harmonized,consumer / digital_engagement,clickstream_events,83,consent_personalization,boolean,,N,N,,none,,,,Personalization purpose consented,,Built
+Harmonized,consumer / digital_engagement,clickstream_events,84,consent_advertising,boolean,,N,N,,none,,,,Advertising purpose consented,,Built
 Harmonized,consumer / user_management,contact,1,client_id,string,,Y,N,,none,,,,Client / tenant,,Built
 Harmonized,consumer / user_management,contact,2,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file,,Built
 Harmonized,consumer / user_management,contact,3,contact_id,string,,Y,Y,,none,,,,Record Id (15/18-char Salesforce Id; key prefix 003),,Built
@@ -954,21 +956,22 @@ Curated,engagement,digital_event,15,content_group,string,,N,N,,none,,shop;produc
 Curated,engagement,digital_event,16,content_topic,string,,N,N,,none,,indulgence;balance;nutrition;portion;restriction;occasion_ideas;recipes;gifting;sourcing;sustainability;self_care;product_info,,Editorial topic (canonical; see content_topic_catalog.csv),,Built
 Curated,engagement,digital_event,17,content_topic_raw,string,,N,N,,none,,,,Topic as the client tags it (keeps source detail),,Built
 Curated,engagement,digital_event,18,occasion,string,,N,N,,none,,coffee_break;after_dinner;tv_evening;sharing;gifting;lunchbox;other,,Consumption occasion the content is about,,Built
-Curated,engagement,digital_event,19,content_id,string,,N,N,,none,,,,Article / recipe / content item id,,Built
-Curated,engagement,digital_event,20,search_term,string,,N,N,,none,,,,Site search text as typed,,Built
-Curated,engagement,digital_event,21,search_results_count,integer,,N,N,,none,,,,Number of search results,,Built
-Curated,engagement,digital_event,22,product_key,string,,N,N,,none,,,,Product key (brand-sub_brand) as used by order management,,Built
-Curated,engagement,digital_event,23,product_sku,string,,N,N,,none,,,,Pack-level SKU chosen (cart / purchase lines) = product.sku in commerce,,Built
-Curated,engagement,digital_event,24,coupon_code,string,,N,N,,none,,,,Promotion code applied,,Built
-Curated,engagement,digital_event,25,discount_amount,number,,N,N,,none,,,,Discount on the line,,Built
-Curated,engagement,digital_event,26,product_category,string,,N,N,,none,,cookies;chocolate;beauty;other,,Product category,,Built
-Curated,engagement,digital_event,27,quantity,integer,,N,N,,none,,,,Quantity (cart / purchase),,Built
-Curated,engagement,digital_event,28,unit_price,number,,N,N,,none,,,,Unit price,,Built
-Curated,engagement,digital_event,29,currency,string,,N,N,,none,,,^[A-Z]{3}$,ISO 4217 currency,,Built
-Curated,engagement,digital_event,30,transaction_ref,string,,N,N,,none,,,,Web order reference (purchase),,Built
-Curated,engagement,digital_event,31,order_value,number,,N,N,,none,,,,Order value (purchase),,Built
-Curated,engagement,digital_event,32,engagement_time_ms,integer,,N,N,,none,,,,Foreground time on the page before this event,,Built
-Curated,engagement,digital_event,33,scroll_depth_pct,integer,,N,N,,none,,,,Scroll depth reached (scroll events),,Built
+Curated,engagement,digital_event,19,content_level,string,,N,N,,none,,beginner;how_to;advanced,,Depth of the content for someone building a routine (beginner / how_to / advanced),,Built
+Curated,engagement,digital_event,20,content_id,string,,N,N,,none,,,,Article / recipe / content item id,,Built
+Curated,engagement,digital_event,21,search_term,string,,N,N,,none,,,,Site search text as typed,,Built
+Curated,engagement,digital_event,22,search_results_count,integer,,N,N,,none,,,,Number of search results,,Built
+Curated,engagement,digital_event,23,product_key,string,,N,N,,none,,,,Product key (brand-sub_brand) as used by order management,,Built
+Curated,engagement,digital_event,24,product_sku,string,,N,N,,none,,,,Pack-level SKU chosen (cart / purchase lines) = product.sku in commerce,,Built
+Curated,engagement,digital_event,25,coupon_code,string,,N,N,,none,,,,Promotion code applied,,Built
+Curated,engagement,digital_event,26,discount_amount,number,,N,N,,none,,,,Discount on the line,,Built
+Curated,engagement,digital_event,27,product_category,string,,N,N,,none,,cookies;chocolate;beauty;other,,Product category,,Built
+Curated,engagement,digital_event,28,quantity,integer,,N,N,,none,,,,Quantity (cart / purchase),,Built
+Curated,engagement,digital_event,29,unit_price,number,,N,N,,none,,,,Unit price,,Built
+Curated,engagement,digital_event,30,currency,string,,N,N,,none,,,^[A-Z]{3}$,ISO 4217 currency,,Built
+Curated,engagement,digital_event,31,transaction_ref,string,,N,N,,none,,,,Web order reference (purchase),,Built
+Curated,engagement,digital_event,32,order_value,number,,N,N,,none,,,,Order value (purchase),,Built
+Curated,engagement,digital_event,33,engagement_time_ms,integer,,N,N,,none,,,,Foreground time on the page before this event,,Built
+Curated,engagement,digital_event,34,scroll_depth_pct,integer,,N,N,,none,,,,Scroll depth reached (scroll events),,Built
 Curated,engagement,digital_session,1,session_id,string,,Y,Y,,none,,,,<source_system>:<source_object>:<visit id>,,Built
 Curated,engagement,digital_session,2,client_id,string,,Y,N,,none,,,^[a-z0-9_]+$,Client / tenant,,Built
 Curated,engagement,digital_session,3,source_system,string,,Y,N,,none,,,,Source system (e.g. web_analytics),,Built
@@ -1051,16 +1054,17 @@ Curated,signals,customer_web_activity_monthly,5,returning_sessions,integer,,Y,N,
 Curated,signals,customer_web_activity_monthly,6,anonymous_sessions,integer,,Y,N,,,,,,Visits made before / without logging in (attributed through the browser),count(sessions with no login_ref on any event),Built
 Curated,signals,customer_web_activity_monthly,7,content_sessions,integer,,Y,N,,,,,,Visits that read content,count(sessions with at least one content_event),Built
 Curated,signals,customer_web_activity_monthly,8,content_views,integer,,Y,N,,,,,,Content pages viewed,count(content_event where event_type = page_view),Built
-Curated,signals,customer_web_activity_monthly,9,content_engaged_seconds,number,,Y,N,,,,,,Time spent on content,sum(engagement_time_ms of content_event) / 1000,Built
-Curated,signals,customer_web_activity_monthly,10,distinct_content_topics,integer,,Y,N,,,,,,Breadth of content,count(distinct content_topic of content_event),Built
-Curated,signals,customer_web_activity_monthly,11,multi_theme_sessions,integer,,Y,N,,,,,,Visits moving between themes,count(sessions whose content_events cover 2 or more distinct signal themes <> none),Built
-Curated,signals,customer_web_activity_monthly,12,searches,integer,,Y,N,,,,,,Site searches,count(event_type = search),Built
-Curated,signals,customer_web_activity_monthly,13,natural_language_searches,integer,,Y,N,,,,,,Question-like searches,count(search where search_term is a natural_language_search),Built
-Curated,signals,customer_web_activity_monthly,14,product_views,integer,,Y,N,,,,,,Product pages viewed,count(event_type = view_item),Built
-Curated,signals,customer_web_activity_monthly,15,cart_adds,integer,,Y,N,,,,,,Items added to cart,count(event_type = add_to_cart),Built
-Curated,signals,customer_web_activity_monthly,16,purchase_sessions,integer,,Y,N,,,,,,Visits that ended in a purchase,count(sessions with event_type = purchase),Built
-Curated,signals,customer_web_activity_monthly,17,conversion_session_share,number,,Y,N,,,,,,Share of visits that settled on a purchase,purchase_sessions / sessions,Built
-Curated,signals,customer_web_activity_monthly,18,as_of_date,date,,Y,N,,,,,,Snapshot date,max(as_of_date of contributing rows),Built
+Curated,signals,customer_web_activity_monthly,9,beginner_content_views,integer,,Y,N,,,,,,Beginner-level content pages viewed,count(content_event where event_type = page_view and content_level = beginner),Built
+Curated,signals,customer_web_activity_monthly,10,content_engaged_seconds,number,,Y,N,,,,,,Time spent on content,sum(engagement_time_ms of content_event) / 1000,Built
+Curated,signals,customer_web_activity_monthly,11,distinct_content_topics,integer,,Y,N,,,,,,Breadth of content,count(distinct content_topic of content_event),Built
+Curated,signals,customer_web_activity_monthly,12,multi_theme_sessions,integer,,Y,N,,,,,,Visits moving between themes,count(sessions whose content_events cover 2 or more distinct signal themes <> none),Built
+Curated,signals,customer_web_activity_monthly,13,searches,integer,,Y,N,,,,,,Site searches,count(event_type = search),Built
+Curated,signals,customer_web_activity_monthly,14,natural_language_searches,integer,,Y,N,,,,,,Question-like searches,count(search where search_term is a natural_language_search),Built
+Curated,signals,customer_web_activity_monthly,15,product_views,integer,,Y,N,,,,,,Product pages viewed,count(event_type = view_item),Built
+Curated,signals,customer_web_activity_monthly,16,cart_adds,integer,,Y,N,,,,,,Items added to cart,count(event_type = add_to_cart),Built
+Curated,signals,customer_web_activity_monthly,17,purchase_sessions,integer,,Y,N,,,,,,Visits that ended in a purchase,count(sessions with event_type = purchase),Built
+Curated,signals,customer_web_activity_monthly,18,conversion_session_share,number,,Y,N,,,,,,Share of visits that settled on a purchase,purchase_sessions / sessions,Built
+Curated,signals,customer_web_activity_monthly,19,as_of_date,date,,Y,N,,,,,,Snapshot date,max(as_of_date of contributing rows),Built
 Curated,signals,hs_customer_evidence,1,customer_id,string,,Y,Y,,,,,,Customer,customer in customer_signal_change or with profile attributes,Built
 Curated,signals,hs_customer_evidence,2,use_case,string,,Y,Y,,,,,,Hidden Signal,hs_evidence_catalog.use_case,Built
 Curated,signals,hs_customer_evidence,3,evidence_code,string,,Y,Y,,,,,,Evidence item,hs_evidence_catalog.evidence_code,Built
@@ -1128,9 +1132,13 @@ Golden,customer,customer_360,52,hs04_status,string,,Y,N,,none,signals,supported;
 Golden,customer,customer_360,53,hs04_supporting_evidence_count,integer,,N,N,,none,signals,,,count where supports = true and is_counter_evidence = false,from hs_customer_evidence: count where supports = true and is_counter_evidence = false.,Built
 Golden,customer,customer_360,54,hs04_sources_converging,integer,,N,N,,none,signals,,,distinct evidence_source with supporting evidence,from hs_customer_evidence.evidence_source: distinct evidence_source with supporting evidence.,Built
 Golden,customer,customer_360,55,hs04_counter_evidence,boolean,,N,N,,none,signals,,,any row with supports = true and is_counter_evidence = true,from hs_customer_evidence: any row with supports = true and is_counter_evidence = true.,Built
-Golden,customer,customer_360,56,profile_source,string,,N,N,,none,lineage,,,Source that won survivorship for the profile block,"from individual.source_system, source_object: Source that won survivorship for the profile block.",Built
-Golden,customer,customer_360,57,profile_source_record_id,string,,N,N,,none,lineage,,,Record that won survivorship,from individual.source_record_id: Record that won survivorship.,Built
-Golden,customer,customer_360,58,built_at,datetime,,Y,N,,none,lineage,,,Build timestamp (UTC),from pipeline: Build timestamp (UTC).,Built
+Golden,customer,customer_360,56,hs08_status,string,,Y,N,,none,signals,supported;partial;counter;none,,"supported = web AND orders evidence support, no counter-evidence","from hs_customer_evidence (use_case = HS08): supported = core web AND core orders evidence, no counter-evidence; counter = any counter-evidence; partial = any core evidence; none = supporting evidence only (e.g. buying any treat), or none.",Built
+Golden,customer,customer_360,57,hs08_supporting_evidence_count,integer,,N,N,,none,signals,,,count where supports = true and is_counter_evidence = false,from hs_customer_evidence: count where supports = true and is_counter_evidence = false.,Built
+Golden,customer,customer_360,58,hs08_sources_converging,integer,,N,N,,none,signals,,,distinct evidence_source with supporting evidence,from hs_customer_evidence.evidence_source: distinct evidence_source with supporting evidence.,Built
+Golden,customer,customer_360,59,hs08_counter_evidence,boolean,,N,N,,none,signals,,,any row with supports = true and is_counter_evidence = true,from hs_customer_evidence: any row with supports = true and is_counter_evidence = true.,Built
+Golden,customer,customer_360,60,profile_source,string,,N,N,,none,lineage,,,Source that won survivorship for the profile block,"from individual.source_system, source_object: Source that won survivorship for the profile block.",Built
+Golden,customer,customer_360,61,profile_source_record_id,string,,N,N,,none,lineage,,,Record that won survivorship,from individual.source_record_id: Record that won survivorship.,Built
+Golden,customer,customer_360,62,built_at,datetime,,Y,N,,none,lineage,,,Build timestamp (UTC),from pipeline: Build timestamp (UTC).,Built
 Golden,customer,customer_audience,1,audience_id,string,,Y,Y,,none,audience,,,"Stable audience key, e.g. hs01_supported","from audience definition: Stable audience key, e.g. hs01_supported.",Built
 Golden,customer,customer_audience,2,customer_id,string,,Y,Y,,none,audience,,,Member,from customer_360.customer_id: Member.,Built
 Golden,customer,customer_audience,3,as_of_date,date,,Y,Y,,none,audience,,,Snapshot date,from customer_360.as_of_date: Snapshot date.,Built
@@ -1203,6 +1211,18 @@ Golden,customer,customer_features,58,spend_total_direction,string,,N,N,,none,ind
 Golden,customer,customer_features,59,promotion_order_share_baseline,number,,N,N,,none,indicator,,,Share of orders with a promotion code: baseline value,from customer_signal_change (promotion_order_share).baseline_value: Share of orders with a promotion code: baseline value.,Built
 Golden,customer,customer_features,60,promotion_order_share_window,number,,N,N,,none,indicator,,,Share of orders with a promotion code: window value,from customer_signal_change (promotion_order_share).window_value: Share of orders with a promotion code: window value.,Built
 Golden,customer,customer_features,61,promotion_order_share_direction,string,,N,N,,none,indicator,new;rising;stable;declining;stopped;no_activity;insufficient_data,,"Share of orders with a promotion code: direction (new, rising, stable, declining, stopped)","from customer_signal_change (promotion_order_share).direction: Share of orders with a promotion code: direction (new, rising, stable, declining, stopped).",Built
+Golden,customer,customer_features,62,beginner_content_views_baseline,number,,N,N,,none,indicator,,,Beginner-level content views: baseline value,from customer_signal_change (beginner_content_views).baseline_value: Beginner-level content views: baseline value.,Built
+Golden,customer,customer_features,63,beginner_content_views_window,number,,N,N,,none,indicator,,,Beginner-level content views: window value,from customer_signal_change (beginner_content_views).window_value: Beginner-level content views: window value.,Built
+Golden,customer,customer_features,64,beginner_content_views_direction,string,,N,N,,none,indicator,new;rising;stable;declining;stopped;no_activity;insufficient_data,,"Beginner-level content views: direction (new, rising, stable, declining, stopped)","from customer_signal_change (beginner_content_views).direction: Beginner-level content views: direction (new, rising, stable, declining, stopped).",Built
+Golden,customer,customer_features,65,order_gap_return_baseline,number,,N,N,,none,indicator,,,"Orders before, 2+ empty months, then an order in the window (1 = yes): baseline value","from customer_signal_change (order_gap_return).baseline_value: Orders before, 2+ empty months, then an order in the window (1 = yes): baseline value.",Built
+Golden,customer,customer_features,66,order_gap_return_window,number,,N,N,,none,indicator,,,"Orders before, 2+ empty months, then an order in the window (1 = yes): window value","from customer_signal_change (order_gap_return).window_value: Orders before, 2+ empty months, then an order in the window (1 = yes): window value.",Built
+Golden,customer,customer_features,67,order_gap_return_direction,string,,N,N,,none,indicator,new;rising;stable;declining;stopped;no_activity;insufficient_data,,"Orders before, 2+ empty months, then an order in the window (1 = yes): direction (new, rising, stable, declining, stopped)","from customer_signal_change (order_gap_return).direction: Orders before, 2+ empty months, then an order in the window (1 = yes): direction (new, rising, stable, declining, stopped).",Built
+Golden,customer,customer_features,68,avg_order_value_baseline,number,,N,N,,none,indicator,,,Average order value: baseline value,from customer_signal_change (avg_order_value).baseline_value: Average order value: baseline value.,Built
+Golden,customer,customer_features,69,avg_order_value_window,number,,N,N,,none,indicator,,,Average order value: window value,from customer_signal_change (avg_order_value).window_value: Average order value: window value.,Built
+Golden,customer,customer_features,70,avg_order_value_direction,string,,N,N,,none,indicator,new;rising;stable;declining;stopped;no_activity;insufficient_data,,"Average order value: direction (new, rising, stable, declining, stopped)","from customer_signal_change (avg_order_value).direction: Average order value: direction (new, rising, stable, declining, stopped).",Built
+Golden,customer,customer_features,71,promotion_orders_baseline,number,,N,N,,none,indicator,,,Orders with a promotion code: baseline value,from customer_signal_change (promotion_orders).baseline_value: Orders with a promotion code: baseline value.,Built
+Golden,customer,customer_features,72,promotion_orders_window,number,,N,N,,none,indicator,,,Orders with a promotion code: window value,from customer_signal_change (promotion_orders).window_value: Orders with a promotion code: window value.,Built
+Golden,customer,customer_features,73,promotion_orders_direction,string,,N,N,,none,indicator,new;rising;stable;declining;stopped;no_activity;insufficient_data,,"Orders with a promotion code: direction (new, rising, stable, declining, stopped)","from customer_signal_change (promotion_orders).direction: Orders with a promotion code: direction (new, rising, stable, declining, stopped).",Built
 Golden,customer,customer_need_state,1,customer_id,string,,Y,Y,,none,need_state,,,Customer,from customer_360.customer_id: Customer.,Built
 Golden,customer,customer_need_state,2,as_of_date,date,,Y,Y,,none,need_state,,,Snapshot date,from customer_360.as_of_date: Snapshot date.,Built
 Golden,customer,customer_need_state,3,client_id,string,,Y,N,,none,need_state,,,Client,from customer_360.client_id: Client / tenant.,Built

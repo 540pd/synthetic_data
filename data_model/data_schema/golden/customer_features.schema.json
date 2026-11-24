@@ -91,7 +91,19 @@
     "spend_total_direction",
     "promotion_order_share_baseline",
     "promotion_order_share_window",
-    "promotion_order_share_direction"
+    "promotion_order_share_direction",
+    "beginner_content_views_baseline",
+    "beginner_content_views_window",
+    "beginner_content_views_direction",
+    "order_gap_return_baseline",
+    "order_gap_return_window",
+    "order_gap_return_direction",
+    "avg_order_value_baseline",
+    "avg_order_value_window",
+    "avg_order_value_direction",
+    "promotion_orders_baseline",
+    "promotion_orders_window",
+    "promotion_orders_direction"
   ],
   "type": "object",
   "additionalProperties": false,
@@ -948,6 +960,178 @@
       ],
       "description": "Share of orders with a promotion code: direction (new, rising, stable, declining, stopped)",
       "x-derivation": "from customer_signal_change (promotion_order_share).direction: Share of orders with a promotion code: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "beginner_content_views_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Beginner-level content views: baseline value",
+      "x-derivation": "from customer_signal_change (beginner_content_views).baseline_value: Beginner-level content views: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "beginner_content_views_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Beginner-level content views: window value",
+      "x-derivation": "from customer_signal_change (beginner_content_views).window_value: Beginner-level content views: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "beginner_content_views_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Beginner-level content views: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (beginner_content_views).direction: Beginner-level content views: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "order_gap_return_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders before, 2+ empty months, then an order in the window (1 = yes): baseline value",
+      "x-derivation": "from customer_signal_change (order_gap_return).baseline_value: Orders before, 2+ empty months, then an order in the window (1 = yes): baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "order_gap_return_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders before, 2+ empty months, then an order in the window (1 = yes): window value",
+      "x-derivation": "from customer_signal_change (order_gap_return).window_value: Orders before, 2+ empty months, then an order in the window (1 = yes): window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "order_gap_return_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Orders before, 2+ empty months, then an order in the window (1 = yes): direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (order_gap_return).direction: Orders before, 2+ empty months, then an order in the window (1 = yes): direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "avg_order_value_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Average order value: baseline value",
+      "x-derivation": "from customer_signal_change (avg_order_value).baseline_value: Average order value: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "avg_order_value_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Average order value: window value",
+      "x-derivation": "from customer_signal_change (avg_order_value).window_value: Average order value: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "avg_order_value_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Average order value: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (avg_order_value).direction: Average order value: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "promotion_orders_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders with a promotion code: baseline value",
+      "x-derivation": "from customer_signal_change (promotion_orders).baseline_value: Orders with a promotion code: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "promotion_orders_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders with a promotion code: window value",
+      "x-derivation": "from customer_signal_change (promotion_orders).window_value: Orders with a promotion code: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "promotion_orders_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Orders with a promotion code: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (promotion_orders).direction: Orders with a promotion code: direction (new, rising, stable, declining, stopped).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

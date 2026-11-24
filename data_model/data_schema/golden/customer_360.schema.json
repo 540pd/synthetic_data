@@ -99,6 +99,10 @@
     "hs04_supporting_evidence_count",
     "hs04_sources_converging",
     "hs04_counter_evidence",
+    "hs08_status",
+    "hs08_supporting_evidence_count",
+    "hs08_sources_converging",
+    "hs08_counter_evidence",
     "profile_source",
     "profile_source_record_id",
     "built_at"
@@ -115,6 +119,7 @@
     "browser_count",
     "hs01_status",
     "hs04_status",
+    "hs08_status",
     "built_at"
   ],
   "properties": {
@@ -725,6 +730,53 @@
       "x-group": "signals"
     },
     "hs04_counter_evidence": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "any row with supports = true and is_counter_evidence = true",
+      "x-derivation": "from hs_customer_evidence: any row with supports = true and is_counter_evidence = true.",
+      "x-golden-type": "boolean",
+      "x-pii": "none",
+      "x-group": "signals"
+    },
+    "hs08_status": {
+      "type": "string",
+      "enum": [
+        "supported",
+        "partial",
+        "counter",
+        "none"
+      ],
+      "description": "supported = web AND orders evidence support, no counter-evidence",
+      "x-derivation": "from hs_customer_evidence (use_case = HS08): supported = core web AND core orders evidence, no counter-evidence; counter = any counter-evidence; partial = any core evidence; none = supporting evidence only (e.g. buying any treat), or none.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "signals"
+    },
+    "hs08_supporting_evidence_count": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "count where supports = true and is_counter_evidence = false",
+      "x-derivation": "from hs_customer_evidence: count where supports = true and is_counter_evidence = false.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "signals"
+    },
+    "hs08_sources_converging": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "distinct evidence_source with supporting evidence",
+      "x-derivation": "from hs_customer_evidence.evidence_source: distinct evidence_source with supporting evidence.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "signals"
+    },
+    "hs08_counter_evidence": {
       "type": [
         "boolean",
         "null"

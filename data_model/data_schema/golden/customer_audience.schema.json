@@ -52,6 +52,16 @@
       "status_value": "supported",
       "rule_version": "1.0",
       "description": "Move routine purchases to claim-bearing products while engaging with sourcing and sustainability content, spend held (Brand Act AU07 Values Activation)"
+    },
+    {
+      "audience_id": "hs08_restarters",
+      "audience_name": "Restarters",
+      "use_case": "HS08",
+      "profile_id": "P06",
+      "status_column": "hs08_status",
+      "status_value": "supported",
+      "rule_version": "1.0",
+      "description": "Lapsed after building a routine and coming back through beginner content with a smaller, simpler purchase, without a discount (Brand Act AU06 Recommitment / Restart)"
     }
   ],
   "x-column-order": [

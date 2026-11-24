@@ -112,7 +112,8 @@
     "pageProperties{sub_brand}",
     "pageProperties{content_group}",
     "pageProperties{content_topic}",
-    "pageProperties{occasion}"
+    "pageProperties{occasion}",
+    "pageProperties{content_level}"
   ],
   "x-standard-fields-not-delivered": [],
   "x-dropped-from-extract": {
@@ -1164,6 +1165,23 @@
       ],
       "description": "Consumption occasion the page is about",
       "x-sf-api-name": "pageProperties{occasion}",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "custom_dimension"
+    },
+    "pageProperties{content_level}": {
+      "enum": [
+        "beginner",
+        "how_to",
+        "advanced"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Depth of the page for someone building a routine (editorial tag; how-to and routine content only)",
+      "x-sf-api-name": "pageProperties{content_level}",
       "x-sf-type": "picklist",
       "x-origin": "custom",
       "x-pii": "none",
@@ -2267,7 +2285,8 @@
               "sub_brand",
               "content_group",
               "content_topic",
-              "occasion"
+              "occasion",
+              "content_level"
             ]
           },
           "value": {
@@ -2400,6 +2419,23 @@
           ],
           "description": "Consumption occasion the page is about",
           "x-sf-api-name": "pageProperties{occasion}",
+          "x-sf-type": "picklist",
+          "x-origin": "custom",
+          "x-pii": "none",
+          "x-group": "custom_dimension"
+        },
+        "content_level": {
+          "enum": [
+            "beginner",
+            "how_to",
+            "advanced"
+          ],
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Depth of the page for someone building a routine (editorial tag; how-to and routine content only)",
+          "x-sf-api-name": "pageProperties{content_level}",
           "x-sf-type": "picklist",
           "x-origin": "custom",
           "x-pii": "none",

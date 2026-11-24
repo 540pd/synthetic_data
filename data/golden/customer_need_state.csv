@@ -1,14 +1,22 @@
 customer_id,as_of_date,client_id,primary_use_case,primary_status,primary_need,primary_brand_act,primary_score,confidence,alternative_use_case,alternative_status,alternative_score,is_ambiguous,rationale
+cus_0041cf9a1b9653659f0a2a16e35f6140,2026-11-23,cpg_demo,HS08,supported,UN08,AU06,5,high,,,,false,HS08 supported score 5 (core 2)
 cus_0189afa72ee554f7a32ab3a9d8904de2,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,10,high,,,,false,HS01 supported score 10 (core 3)
+cus_028496556f015aa0a6b98c74ba7b7cd3,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
 cus_047295d58a41564797a25fd521395b5c,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,6,low,HS04,supported,6,true,HS01 supported score 6 (core 2); HS04 supported score 6 (core 2)
 cus_05e09c5b66315bbdae96f4883b799d59,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,10,high,,,,false,HS01 supported score 10 (core 3)
+cus_08333d7f1d9c5a3db87065c587fb7e2a,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
+cus_086052953f405dd49e19df7267479de0,2026-11-23,cpg_demo,HS08,supported,UN08,AU06,5,high,,,,false,HS08 supported score 5 (core 2)
+cus_0f6723ce0166530cbea5a52ccb9637d2,2026-11-23,cpg_demo,HS08,partial,UN08,AU06,2,low,,,,false,HS08 partial score 2 (core 1)
 cus_13735f55c66d536091e5d89ac53d0900,2026-11-23,cpg_demo,HS04,supported,UN06,AU07,6,high,,,,false,HS04 supported score 6 (core 2)
 cus_144158192dbf5628ba82933733d4ebe1,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,10,high,,,,false,HS01 supported score 10 (core 3)
 cus_151b36db2c005cd29149c6c39e6cddfa,2026-11-23,cpg_demo,HS04,supported,UN06,AU07,6,high,,,,false,HS04 supported score 6 (core 2)
 cus_1aaadb23c5ae5a4a857a481003af9fe1,2026-11-23,cpg_demo,HS04,partial,UN06,AU07,3,low,,,,false,HS04 partial score 3 (core 1)
 cus_22967e35ba0950a2a69c313fadfb1253,2026-11-23,cpg_demo,HS04,partial,UN06,AU07,3,low,,,,false,HS04 partial score 3 (core 1)
+cus_23daf5f0b1c45d52b22515cf55a6f8f8,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
+cus_261aa7c9e4855b589d395eb6d4f45940,2026-11-23,cpg_demo,HS08,supported,UN08,AU06,5,high,,,,false,HS08 supported score 5 (core 2)
 cus_269fead227575353b17e7487cdbe09c4,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,10,high,,,,false,HS01 supported score 10 (core 3)
 cus_26f02808b253531da81f49bb005bb639,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,10,high,,,,false,HS01 supported score 10 (core 3)
+cus_277a47781f225546aaf6edaf7bc6a0e5,2026-11-23,cpg_demo,HS08,partial,UN08,AU06,2,low,,,,false,HS08 partial score 2 (core 1)
 cus_29c0cb05c4ef5ababf4f800c75d0e864,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,6,low,HS04,supported,6,true,HS01 supported score 6 (core 2); HS04 supported score 6 (core 2)
 cus_2a299131131b5ed499f5ca6b0059e80d,2026-11-23,cpg_demo,HS01,partial,UN06,AU02,3,low,,,,false,HS01 partial score 3 (core 1)
 cus_2fb388324fb950aba3bcb51e9cc6f238,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,6,low,HS04,supported,6,true,HS01 supported score 6 (core 2); HS04 supported score 6 (core 2)
@@ -16,29 +24,41 @@ cus_30ed4333e3b853779619fa53d62ad06c,2026-11-23,cpg_demo,,,,,,none,,,,false,no s
 cus_3a06647ec6425a598cf41f2bc20684db,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
 cus_3b7e270e858e56a4ba44c7d6d13223d3,2026-11-23,cpg_demo,HS04,partial,UN06,AU07,3,low,,,,false,HS04 partial score 3 (core 1)
 cus_3baa07343a2d51b38146acea2e44470d,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
+cus_40227a04fb66548692b6b845e842ce1a,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
 cus_406cf1b98b265796928d4b596495571c,2026-11-23,cpg_demo,HS04,partial,UN06,AU07,3,low,,,,false,HS04 partial score 3 (core 1)
 cus_415c8c535a3552ef879765ec263773ea,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,10,high,,,,false,HS01 supported score 10 (core 3)
-cus_4562bb3fa45f57c58632e18f218d2b76,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
+cus_4297f4d517c456cdaf7d8b83472dda57,2026-11-23,cpg_demo,HS08,supported,UN08,AU06,5,high,,,,false,HS08 supported score 5 (core 2)
+cus_4509ba278233559eb3a078f83162ec40,2026-11-23,cpg_demo,HS08,partial,UN08,AU06,2,low,,,,false,HS08 partial score 2 (core 1)
+cus_4562bb3fa45f57c58632e18f218d2b76,2026-11-23,cpg_demo,HS08,partial,UN08,AU06,3,low,,,,false,HS08 partial score 3 (core 1)
 cus_46931bf1e1215741861fa1ac211db848,2026-11-23,cpg_demo,HS04,supported,UN06,AU07,6,high,,,,false,HS04 supported score 6 (core 2)
 cus_488095e17b8059cdb603a71d6b35014a,2026-11-23,cpg_demo,HS04,partial,UN06,AU07,3,low,,,,false,HS04 partial score 3 (core 1)
-cus_4c722a8d05425718a0bef2d1526eef3e,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
+cus_4c722a8d05425718a0bef2d1526eef3e,2026-11-23,cpg_demo,HS08,partial,UN08,AU06,3,low,,,,false,HS08 partial score 3 (core 1)
 cus_4cf6262e90d95d3885b1dede5471de89,2026-11-23,cpg_demo,HS04,supported,UN06,AU07,6,high,,,,false,HS04 supported score 6 (core 2)
 cus_4d9cea3a2c3b5c2685337b4529272dff,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
 cus_5100446eece55d15ab3c2f58c1886139,2026-11-23,cpg_demo,HS04,supported,UN06,AU07,6,high,,,,false,HS04 supported score 6 (core 2)
 cus_5267283494c455c4871e8ff823f77038,2026-11-23,cpg_demo,HS01,partial,UN06,AU02,4,low,,,,false,HS01 partial score 4 (core 1)
+cus_57c15202f26c5f81a3675d6da2edcaee,2026-11-23,cpg_demo,HS08,supported,UN08,AU06,5,high,,,,false,HS08 supported score 5 (core 2)
+cus_57c1fe7933105fde95698a2ded45c23b,2026-11-23,cpg_demo,HS08,partial,UN08,AU06,2,low,,,,false,HS08 partial score 2 (core 1)
 cus_57cfced1397156029750eadaff8bd390,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
 cus_59c040a1fbf457ef8f17f9fa7749d48d,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
+cus_59c05e9a2a965789b921f00fba561a5d,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
 cus_62870048311b540fafef07f96b2168c5,2026-11-23,cpg_demo,HS04,supported,UN06,AU07,6,high,,,,false,HS04 supported score 6 (core 2)
+cus_6444ea6b9ab85accb8b83699e2037611,2026-11-23,cpg_demo,HS08,supported,UN08,AU06,5,high,,,,false,HS08 supported score 5 (core 2)
 cus_662c7cbcfa905467949716c587aec35f,2026-11-23,cpg_demo,HS04,partial,UN06,AU07,2,low,,,,false,HS04 partial score 2 (core 1)
 cus_686179de62525d7ea577a177657c0e6c,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,6,low,HS04,supported,6,true,HS01 supported score 6 (core 2); HS04 supported score 6 (core 2)
 cus_6d14306eadb65a0f9b223add2f539148,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
+cus_6d85fd9c3622542e961eba1222f5a94c,2026-11-23,cpg_demo,HS08,supported,UN08,AU06,5,high,,,,false,HS08 supported score 5 (core 2)
 cus_7260cace3c5152caa2e0edc09b9cdcaf,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,10,high,,,,false,HS01 supported score 10 (core 3)
+cus_755df391f4b457aa8ebb1153794c6f33,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
 cus_786d744ca490586a919b5712d9c2f1a7,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
+cus_78a8151f7432582389e2aa3bf39f57a2,2026-11-23,cpg_demo,HS08,partial,UN08,AU06,2,low,,,,false,HS08 partial score 2 (core 1)
 cus_82adb6640be55d758f7009d2d614efe7,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
+cus_83810d9030105b9a9d672fde8f3c9970,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
 cus_851f8a929a4257b39fa48c94e0edcb51,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
 cus_885a2b8f47985f07aa07c9684c1d6c64,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,6,low,HS04,supported,6,true,HS01 supported score 6 (core 2); HS04 supported score 6 (core 2)
 cus_88add44ff5c25015a30a8d8868e6e037,2026-11-23,cpg_demo,HS01,partial,UN06,AU02,4,low,,,,false,HS01 partial score 4 (core 1)
 cus_8cab12d1f60d5601b2dcd820b21ed42a,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
+cus_931f419d79af5495b6eec53f4e15ec5d,2026-11-23,cpg_demo,HS08,supported,UN08,AU06,5,high,,,,false,HS08 supported score 5 (core 2)
 cus_93d507c1199d54dd928ccb4eff1e6db1,2026-11-23,cpg_demo,HS04,supported,UN06,AU07,6,high,,,,false,HS04 supported score 6 (core 2)
 cus_95e375752cdb530a9270419d8d5d6ab9,2026-11-23,cpg_demo,HS04,supported,UN06,AU07,6,high,,,,false,HS04 supported score 6 (core 2)
 cus_9651f16bc32658fb90cb21dd7f60a190,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
@@ -46,26 +66,36 @@ cus_9ead99f226185af293ba53b254968ecc,2026-11-23,cpg_demo,,,,,,none,,,,false,no s
 cus_a5558161e6a35f69a71feb9bf9ff5ceb,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
 cus_aa245e7fb1d658479ce934c26cc6dfb6,2026-11-23,cpg_demo,HS04,supported,UN06,AU07,6,high,,,,false,HS04 supported score 6 (core 2)
 cus_af3122b08451533ca72e03e3a11649f5,2026-11-23,cpg_demo,HS04,partial,UN06,AU07,3,low,,,,false,HS04 partial score 3 (core 1)
+cus_b0793542b2c95323ac08073183a956a4,2026-11-23,cpg_demo,HS08,partial,UN08,AU06,2,low,,,,false,HS08 partial score 2 (core 1)
 cus_b791fc3fab53515e8dad81ca0b5c7f2e,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,6,low,HS04,supported,6,true,HS01 supported score 6 (core 2); HS04 supported score 6 (core 2)
 cus_b7dc448db2b65371bf65c1fe4a5e2f08,2026-11-23,cpg_demo,HS04,partial,UN06,AU07,2,low,,,,false,HS04 partial score 2 (core 1)
 cus_ba72a2ff76dd5e24945033de949cd6ff,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
 cus_bcd15d23080659dab34669c6132e14ab,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,6,low,HS04,supported,6,true,HS01 supported score 6 (core 2); HS04 supported score 6 (core 2)
 cus_c109543ce6785a72b622b2d0a1379397,2026-11-23,cpg_demo,HS04,partial,UN06,AU07,3,low,,,,false,HS04 partial score 3 (core 1)
 cus_c13ad36acfd0527381d60633ae93c8a8,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,6,low,HS04,supported,6,true,HS01 supported score 6 (core 2); HS04 supported score 6 (core 2)
+cus_c235b71d232857e7b7602f19129196db,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
 cus_c3a999c03cbf50338101a73c7372edf9,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
 cus_c3b1b0df4b105ef3b1f79a1eb7e6f94c,2026-11-23,cpg_demo,HS01,partial,UN06,AU02,3,low,HS04,partial,3,false,HS01 partial score 3 (core 1); HS04 partial score 3 (core 1)
 cus_c57dd5aa1be654818edf414c6ec26b27,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
 cus_c8c7800cef1e591790ce368db48bd630,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,6,low,HS04,supported,6,true,HS01 supported score 6 (core 2); HS04 supported score 6 (core 2)
+cus_cb9dbdd831d75692b37bdfdbbcb4a6c4,2026-11-23,cpg_demo,HS08,supported,UN08,AU06,5,high,,,,false,HS08 supported score 5 (core 2)
 cus_d12f4870e83b5d778277e9e1909533ea,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,10,high,,,,false,HS01 supported score 10 (core 3)
+cus_d15521718621551e84ff1a6ffc94083f,2026-11-23,cpg_demo,HS08,partial,UN08,AU06,2,low,,,,false,HS08 partial score 2 (core 1)
+cus_d366a59e713b5e0e9173aacc7104d7d1,2026-11-23,cpg_demo,HS08,partial,UN08,AU06,2,low,,,,false,HS08 partial score 2 (core 1)
 cus_d38fa309f9f150418781c6f075c3b17b,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,8,low,HS04,supported,6,true,HS01 supported score 8 (core 3); HS04 supported score 6 (core 2)
 cus_d5f7aa057e9254babaf518d16f7cb761,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,10,high,,,,false,HS01 supported score 10 (core 3)
 cus_d859d3c91fa7509aae6fd7318fdf336a,2026-11-23,cpg_demo,HS04,partial,UN06,AU07,3,low,,,,false,HS04 partial score 3 (core 1)
+cus_df347e1af20a5bc9ac2d9bfaa27c05e3,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
 cus_e0a56e22fc02578295fc176b62d96c11,2026-11-23,cpg_demo,HS04,partial,UN06,AU07,3,low,,,,false,HS04 partial score 3 (core 1)
+cus_e6ebfc32643a51d082a7af0416b19dbf,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
+cus_e8f24bd2748e5a9ba646c5229412500b,2026-11-23,cpg_demo,HS08,partial,UN08,AU06,2,low,,,,false,HS08 partial score 2 (core 1)
 cus_eadcff51b03f5b4ba0fc7de7c3e7a56e,2026-11-23,cpg_demo,HS01,supported,UN06,AU02,10,high,,,,false,HS01 supported score 10 (core 3)
 cus_ebfc4a8f0a26539bb5bb65960e109808,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
+cus_ed28149233585b9b90c381402cdd5700,2026-11-23,cpg_demo,HS08,supported,UN08,AU06,5,high,,,,false,HS08 supported score 5 (core 2)
 cus_f8a31c6afbd55ebeab289d2429b25070,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
 cus_f94198351e7b5185ab2c6626aaabb454,2026-11-23,cpg_demo,HS04,partial,UN06,AU07,3,low,,,,false,HS04 partial score 3 (core 1)
 cus_fbd3657c73235de7bbe6a6434e1e2107,2026-11-23,cpg_demo,HS04,partial,UN06,AU07,3,low,,,,false,HS04 partial score 3 (core 1)
 cus_fc9aa69dd1415ff88fd8082f5b516f03,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading
+cus_fdda8634c6045479929ff3a06e700089,2026-11-23,cpg_demo,HS08,partial,UN08,AU06,2,low,,,,false,HS08 partial score 2 (core 1)
 cus_fdeb58b1ed52519bbf5e6901defb7591,2026-11-23,cpg_demo,HS04,supported,UN06,AU07,6,high,,,,false,HS04 supported score 6 (core 2)
 cus_ff862c96c00e55c2a932c3b8b13b86e6,2026-11-23,cpg_demo,,,,,,none,,,,false,no supported or partial reading

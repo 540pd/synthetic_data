@@ -387,6 +387,7 @@ clickstream_events,pageProperties{occasion},picklist,clickstream_events,occasion
 clickstream_events,pageProperties{brand},string,clickstream_events,page_brand,string,Flattened,pageProperties{brand} -> trim,"D03, T01",none,Brand the page belongs to
 clickstream_events,pageProperties{category},picklist,clickstream_events,page_category,string,Flattened,pageProperties{category} -> trim,"D03, T01",none,Page category (Brand = corporate / cross-category content)
 clickstream_events,pageProperties{content_group},picklist,clickstream_events,page_content_group,string,Flattened,pageProperties{content_group} -> trim,"D03, T01",none,Site section (GA4 content_group)
+clickstream_events,pageProperties{content_level},picklist,clickstream_events,page_content_level,string,Flattened,pageProperties{content_level} -> trim,"D03, T01",none,Depth of the page for someone building a routine (editorial tag; how-to and routine content only)
 clickstream_events,pageProperties{content_topic},picklist,clickstream_events,page_content_topic,string,Flattened,pageProperties{content_topic} -> trim,"D03, T01",none,Editorial topic of the page (client taxonomy; mapped to the canonical content topic list)
 clickstream_events,page.pageContentType,picklist,clickstream_events,page_content_type,string,Flattened,page.pageContentType -> trim,"D03, T01",none,Page type
 clickstream_events,page.environment,picklist,clickstream_events,page_environment,string,Flattened,page.environment -> trim,"D03, T01",none,Site environment

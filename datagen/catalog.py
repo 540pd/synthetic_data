@@ -46,7 +46,15 @@ CONTENT = {
     "/sustainability/our-packaging": ("Our packaging", "sustainability", "sustainability", None, "Brand"),
     "/inspiration/skincare-routine-basics": ("Skincare routine basics", "inspiration", "skincare_routine", None, "Beauty"),
     "/inspiration/daily-sun-care": ("Daily sun care", "inspiration", "sun_care", None, "Beauty"),
+    "/inspiration/start-a-simple-skincare-routine": ("Start a simple skincare routine", "inspiration", "skincare_routine", None, "Beauty"),
+    "/inspiration/how-to-layer-a-serum": ("How to layer a serum", "inspiration", "skincare_routine", None, "Beauty"),
+    "/inspiration/advanced-age-care-routine": ("Advanced age-care routine", "inspiration", "skincare_routine", None, "Beauty"),
+    "/inspiration/how-to-reapply-sunscreen": ("How to reapply sunscreen", "inspiration", "sun_care", None, "Beauty"),
 }
+# editorial depth tag (pageProperties{content_level}) on routine content
+CONTENT_LEVEL = {"/inspiration/skincare-routine-basics": "beginner", "/inspiration/start-a-simple-skincare-routine": "beginner",
+                 "/inspiration/daily-sun-care": "beginner", "/inspiration/how-to-layer-a-serum": "how_to",
+                 "/inspiration/how-to-reapply-sunscreen": "how_to", "/inspiration/advanced-age-care-routine": "advanced"}
 PAGE_TYPE = {"inspiration": "article", "occasions": "article", "nutrition": "nutrition", "recipes": "recipe", "sustainability": "article"}
 PAGES_BY_TOPIC = {}
 for path, (_, _, topic, _, _) in CONTENT.items():

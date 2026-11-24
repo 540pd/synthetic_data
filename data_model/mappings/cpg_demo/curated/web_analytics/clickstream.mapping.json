@@ -152,6 +152,9 @@
             "occasion": {
               "from": "occasion"
             },
+            "content_level": {
+              "from": "page_content_level"
+            },
             "content_id": {
               "from": "event_content_id"
             },

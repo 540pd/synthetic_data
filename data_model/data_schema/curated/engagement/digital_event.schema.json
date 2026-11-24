@@ -54,6 +54,7 @@
     "content_topic",
     "content_topic_raw",
     "occasion",
+    "content_level",
     "content_id",
     "search_term",
     "search_results_count",
@@ -289,6 +290,21 @@
         null
       ],
       "description": "Consumption occasion the content is about",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "content_level": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "beginner",
+        "how_to",
+        "advanced",
+        null
+      ],
+      "description": "Depth of the content for someone building a routine (beginner / how_to / advanced)",
       "x-canonical-type": "string",
       "x-pii": "none"
     },

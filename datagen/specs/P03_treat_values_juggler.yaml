@@ -81,4 +81,4 @@ expect:
              HS01_PROFILE_DECLARED_BALANCE]
   golden: {hs01_status: supported, hs04_status: supported, need_state.is_ambiguous: "true", need_state.confidence: low,
            need_state.primary_use_case: "HS01|HS04", need_state.alternative_use_case: "HS01|HS04",
-           audience: "!hs01_balance_treaters, !hs04_values_led"}
+           audience: "!hs01_balance_treaters, !hs04_values_led", hs08_status: "!supported"}
