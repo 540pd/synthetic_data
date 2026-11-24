@@ -45,6 +45,9 @@ class Config(Strict):
     pricebook: str
     promotion_code: str
     promotion_rate: float
+    seasonality: dict[str, "SeasonalEffect"] = {}
+    sunscreen_month_weight: dict[int, float] = {}
+    email_send_weekdays: list[int] = [1, 3]
 
     def month(self, rel: str) -> tuple[date, date]:
         """'M-3' -> (first day, last day) of that month; M0 ends at data_through."""
@@ -64,6 +67,16 @@ class Config(Strict):
             if any(lo <= d <= hi for lo, hi in self.months(name)):
                 return name
         return None
+
+
+class SeasonalEffect(Strict):
+    probability: float = Field(ge=0, le=1)
+    skus: list[str]
+    qty: Range = (1, 1)
+    households: Optional[list[str]] = None       # only these household types (None = everyone)
+
+
+Config.model_rebuild()
 
 
 # ---------------------------------------------------------------- profile spec
@@ -178,6 +191,8 @@ class Profile(Strict):
     identity: Identity
     profile_attributes: ProfileAttributes
     phases: dict[Literal["baseline", "window", "current"], Phase]
+    seasonal_effects: dict[str, float] = {}       # per-profile probability overrides of config.seasonality
+    min_days_between_orders: int = Field(4, ge=0) # replenishment spacing between a customer's orders
     constraints: dict[str, str] = {}
     boundary: Optional[Boundary] = None
     expect: Expect = Expect()

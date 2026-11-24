@@ -19,3 +19,20 @@ internal_profile: "00e80000001P001"
 pricebook: "01s800000000001"
 promotion_code: FAMILY20
 promotion_rate: 0.20
+
+# Seasonal basket effects (US retail calendar; dates come from datagen/us_calendar.py rules). For snack buyers, an order
+# placed inside the event window gains these items with the given probability. A profile can override a probability
+# with `seasonal_effects: {halloween: 0.2}` (0 switches the effect off for that profile).
+seasonality:
+  mothers_day:    {probability: 0.25, skus: [CHO-CLA-SHR-300, CHO-IND-SHR-200], qty: [1, 1]}
+  memorial_day:   {probability: 0.30, skus: [CKI-IND-SHR-300, CHO-IND-SHR-200], qty: [1, 2]}
+  july_4:         {probability: 0.45, skus: [CKI-IND-SHR-300, CKI-IND-FAM-600, CHO-IND-SHR-200], qty: [1, 2]}
+  back_to_school: {probability: 0.50, skus: [CKI-IND-SGL-060, CKI-WEL-SGL-045], qty: [2, 4],
+                   households: [family_young_children, family_teens]}
+  labor_day:      {probability: 0.30, skus: [CKI-IND-SHR-300, CHO-IND-SHR-200], qty: [1, 1]}
+  halloween:      {probability: 0.45, skus: [CHO-IND-MIN-150, CKI-IND-MIN-180], qty: [1, 2]}
+  thanksgiving:   {probability: 0.35, skus: [CKI-IND-FAM-600, CKI-WEL-FAM-500, CHO-CLA-SHR-300], qty: [1, 1]}
+  holiday_season: {probability: 0.40, skus: [CHO-CLA-SHR-300, CHO-IND-SHR-200, CKI-IND-FAM-600], qty: [1, 2]}
+# Beauty seasonality: sunscreen weight by calendar month (serum steady all year)
+sunscreen_month_weight: {1: 0.2, 2: 0.2, 3: 0.4, 4: 0.8, 5: 2.0, 6: 3.0, 7: 3.0, 8: 2.0, 9: 0.6, 10: 0.3, 11: 0.2, 12: 0.2}
+email_send_weekdays: [1, 3]                # Tuesday, Thursday (0 = Monday)

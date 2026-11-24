@@ -14,7 +14,7 @@ from datetime import date, datetime, timedelta
 import numpy as np
 from faker import Faker
 
-from . import catalog
+from . import catalog, us_calendar
 from .model import Config, Phase, Profile
 
 QUESTION_WORDS = {"is", "how", "can", "what", "why", "should", "does", "which"}
@@ -138,17 +138,36 @@ def _pick(rng, weights: dict):
     return keys[int(rng.choice(len(keys), p=p / p.sum()))]
 
 
-def _basket(rng, cfg: Config, phase: Phase) -> list:
+def _basket(rng, cfg: Config, phase: Phase, month: int) -> list:
     items = []
     for i, line in enumerate(phase.basket):
         if i and rng.random() >= line.share_of_orders:
             continue
         pool = [catalog.SKUS[s] for s in line.skus] if line.skus else catalog.POOLS[line.pool]
-        sku = pool[int(rng.integers(len(pool)))]
+        w = [cfg.sunscreen_month_weight.get(month, 1.0) if s["sku"].startswith("SUN-") else 1.0 for s in pool]
+        sku = pool[int(rng.choice(len(pool), p=[x / sum(w) for x in w]))]
         qty = int(rng.integers(line.qty[0], line.qty[1] + 1))
         disc = round(float(sku["list_price_usd"]) * qty * cfg.promotion_rate, 2) if phase.promotion else 0.0
         items.append((sku, qty, disc))
     return items
+
+
+def _seasonal_adds(rng, cfg: Config, prof: Profile, phase: Phase, household: str, local_day: date) -> list:
+    """US retail calendar: snack buyers add event items (Halloween minis, July 4 sharing packs, lunchbox singles ...)."""
+    if not any((line.pool in ("indulgent_large", "indulgent_small", "better_for_you", "sourced", "family", "food"))
+               or (line.skus and any(not s.startswith(("SER-", "SUN-")) for s in line.skus)) for line in phase.basket):
+        return []
+    adds = []
+    for ev in us_calendar.events_on(local_day):
+        eff = cfg.seasonality.get(ev.key)
+        if not eff or (eff.households and household not in eff.households):
+            continue
+        if rng.random() < prof.seasonal_effects.get(ev.key, eff.probability):
+            sku = catalog.SKUS[eff.skus[int(rng.integers(len(eff.skus)))]]
+            qty = int(rng.integers(eff.qty[0], eff.qty[1] + 1))
+            disc = round(float(sku["list_price_usd"]) * qty * cfg.promotion_rate, 2) if phase.promotion else 0.0
+            adds.append((sku, qty, disc))
+    return adds
 
 
 def _product_step(sku: dict) -> Step:
@@ -156,49 +175,85 @@ def _product_step(sku: dict) -> Step:
     return Step("view_item", p["page_path"], {"product": p})
 
 
+def _device_for(devices: list, utc: datetime, tz: str, rng):
+    """Desktop on weekday working hours, mobile in the evenings and at weekends (when the user has both)."""
+    if len(devices) == 1:
+        return devices[0]
+    h, wd = us_calendar.local_hour(utc, tz), us_calendar.local_date(utc, tz).weekday()
+    desktop = next((d for d in devices if d.kind == "desktop"), None)
+    mobile = next((d for d in devices if d.kind == "mobile"), devices[0])
+    if desktop and wd < 5 and 9 <= h < 17:
+        return desktop if rng.random() < 0.7 else mobile
+    return mobile if rng.random() < 0.8 else (desktop or mobile)
+
+
 def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
     rng = np.random.default_rng([prof.number, no, attempt + 1])
+    tz = who["time_zone"]
     devices = []
-    for kind in prof.identity.devices[: 1 + int(rng.random() < 0.3)]:
-        os_, osv, w, h = {"mobile": ("iOS", "18", 390.0, 844.0) if rng.random() < 0.5 else ("Android", "15", 412.0, 915.0),
-                          "desktop": ("Windows", "11", 1920.0, 1080.0), "tablet": ("Android", "14", 820.0, 1180.0)}[kind]
+    for kind in prof.identity.devices[: 1 + int(rng.random() < 0.6)]:
+        os_, osv, w, h = {"mobile": ("iOS", "18", 390.0, 844.0) if rng.random() < 0.55 else ("Android", "15", 412.0, 915.0),
+                          "desktop": ("Windows", "11", 1920.0, 1080.0) if rng.random() < 0.7 else ("macOS", "15", 1512.0, 982.0),
+                          "tablet": ("iPadOS", "18", 820.0, 1180.0)}[kind]
         devices.append(Device(kind, os_, osv, w, h, f"{int(rng.integers(100000000, 1999999999))}.{int(rng.integers(1735000000, 1764000000))}",
                               f"RD-{int(rng.integers(10000, 99999))}"))
-    sessions, orders = [], []
+    sends = us_calendar.email_send_days(cfg.months("baseline")[0][0], cfg.data_through, tuple(cfg.email_send_weekdays))
+    sessions, orders, order_days = [], [], []
+
+    def when(kind, m0, m1, medium=None, avoid=(), gap=0):
+        if medium == "email":
+            days = [d for d in sends if m0 <= d <= m1]
+            if days:
+                d = days[int(rng.integers(len(days)))] + timedelta(days=int(rng.choice([0, 0, 0, 1])))
+                d = min(d, m1)
+                return us_calendar.pick_datetime(rng, kind, d, d, tz, last_utc=cfg.data_through)
+        return us_calendar.pick_datetime(rng, kind, m0, m1, tz, avoid=list(avoid), min_gap_days=gap, last_utc=cfg.data_through)
+
     for name in cfg.phases:
         phase = prof.phase_for(no, name)
-        months = cfg.months(name)
         phase_sessions = []
-        for m0, m1 in months:
+        for m0, m1 in cfg.months(name):
             for _ in range(int(rng.integers(phase.orders_per_month[0], phase.orders_per_month[1] + 1))):
-                o = Order(_dt(rng, m0, m1), name, _pick(rng, phase.channel_mix), _basket(rng, cfg, phase))
+                channel = _pick(rng, phase.channel_mix)
+                at = when("order", m0, m1, avoid=order_days, gap=prof.min_days_between_orders)
+                local_day = us_calendar.local_date(at, tz)
+                order_days.append(local_day)
+                items = _basket(rng, cfg, phase, local_day.month) + _seasonal_adds(rng, cfg, prof, phase, who["household_type"], local_day)
+                o = Order(at, name, channel, items)
                 orders.append(o)
-                if o.channel == "web":
+                if channel == "web":
                     steps = [Step("page_view", "/shop")]
                     for sku, qty, disc in o.items:
                         steps += [_product_step(sku), Step("add_to_cart", catalog.PRODUCTS[sku["sub_brand"]]["page_path"],
                                                            {"product": catalog.PRODUCTS[sku["sub_brand"]], "sku": sku, "qty": qty, "discount": disc})]
                     steps.append(Step("purchase", "/checkout", {"order": o}))
-                    s = Session(o.at - timedelta(minutes=int(rng.integers(3, 25))), name, "buy", devices[0], _pick(rng, phase.traffic), steps)
+                    s = Session(at - timedelta(minutes=int(rng.integers(3, 25))), name, "buy", devices[0], _pick(rng, phase.traffic), steps)
                     s.order, o.session = o, s
                     phase_sessions.append(s)
             for _ in range(int(rng.integers(phase.explore_sessions_per_month[0], phase.explore_sessions_per_month[1] + 1))):
+                medium = _pick(rng, phase.traffic)
+                start = when("session", m0, m1, medium)
+                seasonal = [t for ev in us_calendar.events_on(us_calendar.local_date(start, tz)) for t in ev.content]
                 steps = []
                 for _ in range(int(rng.integers(phase.pages_per_explore[0], phase.pages_per_explore[1] + 1))):
-                    pages = catalog.PAGES_BY_TOPIC[_pick(rng, phase.explore_topics)]
+                    topic = _pick(rng, phase.explore_topics)
+                    if seasonal and rng.random() < 0.3:          # holiday content draws a share of the visit
+                        topic = seasonal[int(rng.integers(len(seasonal)))]
+                    pages = catalog.PAGES_BY_TOPIC[topic]
                     path = pages[int(rng.integers(len(pages)))]
-                    steps += [Step("page_view", path), Step("scroll", path, {"scroll": int(rng.choice([50, 75, 90]))})]
+                    steps += [Step("page_view", path), Step("scroll", path, {"scroll": int(rng.choice([25, 50, 75, 90, 100]))})]
                 if phase.basket and rng.random() < 0.6:
                     pool = phase.basket[0]
                     skus = [catalog.SKUS[s] for s in pool.skus] if pool.skus else catalog.POOLS[pool.pool]
                     steps.append(_product_step(skus[int(rng.integers(len(skus)))]))
-                phase_sessions.append(Session(_dt(rng, m0, m1), name, "explore", devices[0], _pick(rng, phase.traffic), steps))
+                phase_sessions.append(Session(start, name, "explore", devices[0], medium, steps))
             for _ in range(int(rng.integers(phase.browse_sessions_per_month[0], phase.browse_sessions_per_month[1] + 1))):
+                medium = _pick(rng, phase.traffic)
                 sku = list(catalog.SKUS.values())[int(rng.integers(len(catalog.SKUS)))]
                 steps = [Step("page_view", "/shop")]
                 if rng.random() < 0.4:
                     steps.append(Step("search", "/search", {"term": str(rng.choice(catalog.SEARCH["shop"]))}))
-                phase_sessions.append(Session(_dt(rng, m0, m1), name, "browse", devices[0], _pick(rng, phase.traffic), steps + [_product_step(sku)]))
+                phase_sessions.append(Session(when("session", m0, m1, medium), name, "browse", devices[0], medium, steps + [_product_step(sku)]))
         # question-like searches: spread over the phase's explore sessions (else any session)
         n_q = int(rng.integers(phase.question_searches[0], phase.question_searches[1] + 1))
         hosts = [s for s in phase_sessions if s.kind == "explore"] or phase_sessions
@@ -206,12 +261,13 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
             s = hosts[int(rng.integers(len(hosts)))]
             s.steps.insert(min(2, len(s.steps)), Step("search", "/search", {"term": str(rng.choice(catalog.SEARCH["hs01_question"]))}))
         sessions += phase_sessions
-    # second device gets some sessions; session numbers count per device in time order
+    # phases follow the UTC month the pipeline will see; devices follow local time; session numbers count per device
+    for s in sessions:
+        s.phase = cfg.phase_of(s.start.date()) or s.phase
+        s.device = s.device if s.kind == "buy" else _device_for(devices, s.start, tz, rng)
+    for o in orders:
+        o.phase = cfg.phase_of(o.at.date()) or o.phase
     sessions.sort(key=lambda s: s.start)
-    if len(devices) > 1:
-        for s in sessions[1:]:
-            if s.kind != "buy" and rng.random() < 0.25:
-                s.device = devices[1]
     for s in sessions:
         s.device.sessions += 1
         s.session_number = s.device.sessions
