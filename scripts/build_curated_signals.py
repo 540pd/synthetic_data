@@ -284,7 +284,10 @@ for cust in active:
         elif src == "profile":
             p = prefs.get(cid, [])
             recent = {a["attribute_value"] for a in p if a["valid_from"][:7] in WINDOW}
-            supports = None if not cid else {"balanced_lifestyle", "treats"} <= recent
+            # catalogue rule: "... has a AND b OR c with valid_from in the window" -> any OR-group fully present
+            terms = re.search(r"has (.+?) with valid_from in the window", e["rule"]).group(1)
+            groups = [{x.strip() for x in g.split(" AND ")} for g in terms.split(" OR ")]
+            supports = None if not cid else any(g <= recent for g in groups)
             observed = "declared_preference(window)=" + ";".join(sorted(recent)) if cid else "no contact (anonymous customer)"
             prov = f"curated.customer.profile_attribute[individual_id=salesforce:Contact:{cid}]" if cid else "none"
         else:

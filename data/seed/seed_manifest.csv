@@ -19,6 +19,26 @@ cpg_demo,salesforce,Contact,00380000P02U007,HS01,negative_control,,indulgence_se
 cpg_demo,salesforce,Contact,00380000P02U008,HS01,negative_control,,promotion_driven_family_shopper,,,P02,8,Cutting Back
 cpg_demo,salesforce,Contact,00380000P02U009,HS01,negative_control,,promotion_driven_family_shopper,,,P02,9,Cutting Back
 cpg_demo,salesforce,Contact,00380000P02U010,HS01,negative_control,,at_risk_customer,,,P02,10,Cutting Back (boundary user)
+cpg_demo,salesforce,Contact,00380000P04U001,HS04,positive,,brand_advocate,UN06,AU07,P04,1,Values-Led Switcher
+cpg_demo,salesforce,Contact,00380000P04U002,HS04,positive,,brand_advocate,UN06,AU07,P04,2,Values-Led Switcher
+cpg_demo,salesforce,Contact,00380000P04U003,HS04,positive,,brand_advocate,UN06,AU07,P04,3,Values-Led Switcher
+cpg_demo,salesforce,Contact,00380000P04U004,HS04,positive,,loyal_premium_buyer,UN06,AU07,P04,4,Values-Led Switcher
+cpg_demo,salesforce,Contact,00380000P04U005,HS04,positive,,loyal_premium_buyer,UN06,AU07,P04,5,Values-Led Switcher
+cpg_demo,salesforce,Contact,00380000P04U006,HS04,positive,,loyal_premium_buyer,UN06,AU07,P04,6,Values-Led Switcher
+cpg_demo,salesforce,Contact,00380000P04U007,HS04,positive,,health_and_wellness_seeker,UN06,AU07,P04,7,Values-Led Switcher
+cpg_demo,salesforce,Contact,00380000P04U008,HS04,positive,,health_and_wellness_seeker,UN06,AU07,P04,8,Values-Led Switcher
+cpg_demo,salesforce,Contact,00380000P04U009,HS04,positive,,digital_first_new_customer,UN06,AU07,P04,9,Values-Led Switcher
+cpg_demo,salesforce,Contact,00380000P04U010,HS04,positive,,digital_first_new_customer,UN06,AU07,P04,10,Values-Led Switcher (boundary user)
+cpg_demo,salesforce,Contact,00380000P05U001,HS04,negative_control,,socially_influenced_prospect,,,P05,1,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P05U002,HS04,negative_control,,socially_influenced_prospect,,,P05,2,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P05U003,HS04,negative_control,,socially_influenced_prospect,,,P05,3,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P05U004,HS04,negative_control,,socially_influenced_prospect,,,P05,4,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P05U005,HS04,negative_control,,socially_influenced_prospect,,,P05,5,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P05U006,HS04,negative_control,,socially_influenced_prospect,,,P05,6,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P05U007,HS04,negative_control,,digital_first_new_customer,,,P05,7,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P05U008,HS04,negative_control,,digital_first_new_customer,,,P05,8,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P05U009,HS04,negative_control,,digital_first_new_customer,,,P05,9,Claim-Curious Browser
+cpg_demo,salesforce,Contact,00380000P05U010,HS04,negative_control,,digital_first_new_customer,,,P05,10,Claim-Curious Browser
 cpg_demo,salesforce,Contact,00380000P16U001,none,none,,loyal_premium_buyer,,,P16,1,Settled Loyalist
 cpg_demo,salesforce,Contact,00380000P16U002,none,none,,loyal_premium_buyer,,,P16,2,Settled Loyalist
 cpg_demo,salesforce,Contact,00380000P16U003,none,none,,loyal_premium_buyer,,,P16,3,Settled Loyalist

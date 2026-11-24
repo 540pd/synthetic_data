@@ -57,6 +57,8 @@ SEARCH = {
     "hs01_question": ["is a daily treat ok", "how many cookies is a portion", "can i still enjoy chocolate",
                       "what is a mindful treat", "how to enjoy treats and stay balanced", "should i stop eating chocolate"],
     "shop": ["cookies", "dark chocolate", "chocolate", "sharing box"],
+    "values": ["where does your cocoa come from", "is your packaging recyclable", "sustainably sourced chocolate",
+               "fair trade cocoa", "how is your chocolate made"],
     "restriction": ["low sugar cookies", "sugar free chocolate", "no sugar snacks", "how to cut out sugar", "high protein snack"],
 }
 

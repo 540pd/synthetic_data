@@ -1,2 +1,3 @@
 audience_id,audience_name,use_case,profile_id,status_column,status_value,rule_version,description
 hs01_balance_treaters,Balance-seeking treaters,HS01,P01,hs01_status,supported,1.0,"Keep buying treats while reading balance and portion content, moving to smaller packs and pairing treats with better-for-you products (Brand Act AU02 Permission Granting)"
+hs04_values_led,Values-led switchers,HS04,P04,hs04_status,supported,1.0,"Move routine purchases to claim-bearing products while engaging with sourcing and sustainability content, spend held (Brand Act AU07 Values Activation)"

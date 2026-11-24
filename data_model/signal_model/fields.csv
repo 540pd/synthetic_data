@@ -19,7 +19,7 @@ customer_web_activity_monthly,conversion_session_share,number,true,false,,purcha
 customer_web_activity_monthly,as_of_date,date,true,false,,max(as_of_date of contributing rows),Snapshot date
 customer_content_theme_monthly,customer_id,string,true,true,,customer of the session,Customer
 customer_content_theme_monthly,month,string,true,true,,format(event_at; 'YYYY-MM'),Calendar month
-customer_content_theme_monthly,signal_theme,string,true,true,treat_occasion;balance;wellness;restriction;self_care;none,content_topic_catalog.signal_theme of digital_event.content_topic ('none' when the topic has no theme),Signal theme
+customer_content_theme_monthly,signal_theme,string,true,true,treat_occasion;balance;wellness;restriction;self_care;none;values,content_topic_catalog.signal_theme of digital_event.content_topic ('none' when the topic has no theme),Signal theme
 customer_content_theme_monthly,content_views,integer,true,false,,count(content_event page_view of the theme),Content views of the theme
 customer_content_theme_monthly,engaged_seconds,number,true,false,,sum(engagement_time_ms) / 1000 of the theme's content_event,Time on the theme
 customer_content_theme_monthly,sessions_with_theme,integer,true,false,,count(distinct session_id with a content_event of the theme),Visits touching the theme
@@ -74,6 +74,6 @@ hs_customer_evidence,brief_requirement,string,true,false,,hs_evidence_catalog.br
 hs_customer_evidence,observed_value,string,false,false,,value(s) the rule reads (e.g. window_value; direction),What was observed
 hs_customer_evidence,supports,boolean,false,false,,hs_evidence_catalog.rule evaluated on the observed values; null when there is no data,Evidence is present
 hs_customer_evidence,is_counter_evidence,boolean,true,false,,hs_evidence_catalog.is_counter_evidence,True when presence argues against the signal
-hs_customer_evidence,evidence_strength,string,true,false,core;supporting,hs_evidence_catalog.strength,"core = specific to the need (qualifies a status); supporting = consistent with it but common (adds confidence only)"
+hs_customer_evidence,evidence_strength,string,true,false,core;supporting,hs_evidence_catalog.strength,core = specific to the need (qualifies a status); supporting = consistent with it but common (adds confidence only)
 hs_customer_evidence,provenance,string,true,false,,curated tables + indicator codes (or profile attribute / market table keys) the value came from,Where to drill down
 hs_customer_evidence,as_of_date,date,true,false,,parameters.as_of_date,As-of date

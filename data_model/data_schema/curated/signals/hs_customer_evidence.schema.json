@@ -141,6 +141,72 @@
       "brief_requirement": "Restriction-led rather than balance-led content",
       "rule": "window(theme_views_restriction) > window(theme_views_balance) AND direction(theme_views_restriction) in (rising; new)",
       "indicators": "theme_views_restriction;theme_views_balance"
+    },
+    {
+      "use_case": "HS04",
+      "evidence_code": "HS04_WEB_VALUES_CONTENT",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Repeated engagement with sourcing and sustainability content",
+      "rule": "window(theme_views_values) >= 2",
+      "indicators": "theme_views_values"
+    },
+    {
+      "use_case": "HS04",
+      "evidence_code": "HS04_ORD_CLAIM_SHIFT",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Routine purchases move to products whose claims match the value",
+      "rule": "direction(sourcing_claim_units) in (rising; new)",
+      "indicators": "sourcing_claim_units"
+    },
+    {
+      "use_case": "HS04",
+      "evidence_code": "HS04_PROFILE_DECLARED_VALUES",
+      "evidence_source": "profile",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "Declared values (zero-party; weak on its own)",
+      "rule": "profile_attribute declared_preference has sustainability OR natural_ingredients with valid_from in the window",
+      "indicators": ""
+    },
+    {
+      "use_case": "HS04",
+      "evidence_code": "HS04_ORD_SPEND_HELD",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "Spend held while switching: the change is not price-driven",
+      "rule": "direction(spend_total) in (stable; rising; new)",
+      "indicators": "spend_total"
+    },
+    {
+      "use_case": "HS04",
+      "evidence_code": "HS04_COUNTER_PROMO_SWITCH",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "The claim shift is explained by promotions",
+      "rule": "window(promotion_order_share) >= 0.5 AND direction(sourcing_claim_units) in (rising; new)",
+      "indicators": "promotion_order_share;sourcing_claim_units"
+    },
+    {
+      "use_case": "HS04",
+      "evidence_code": "HS04_COUNTER_CATEGORY_EXIT",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "Leaving the category rather than changing within it",
+      "rule": "direction(orders_total) = stopped",
+      "indicators": "orders_total"
     }
   ],
   "x-conventions": {

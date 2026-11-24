@@ -80,7 +80,16 @@
     "better_for_you_units_direction",
     "sourcing_claim_units_baseline",
     "sourcing_claim_units_window",
-    "sourcing_claim_units_direction"
+    "sourcing_claim_units_direction",
+    "theme_views_values_baseline",
+    "theme_views_values_window",
+    "theme_views_values_direction",
+    "spend_total_baseline",
+    "spend_total_window",
+    "spend_total_direction",
+    "promotion_order_share_baseline",
+    "promotion_order_share_window",
+    "promotion_order_share_direction"
   ],
   "type": "object",
   "additionalProperties": false,
@@ -808,6 +817,135 @@
       ],
       "description": "Units with a sourcing claim",
       "x-derivation": "from customer_signal_change (sourcing_claim_units).direction: Units with a sourcing claim: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "theme_views_values_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Sourcing / sustainability content views: baseline value",
+      "x-derivation": "from customer_signal_change (theme_views_values).baseline_value: Sourcing / sustainability content views: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "theme_views_values_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Sourcing / sustainability content views: window value",
+      "x-derivation": "from customer_signal_change (theme_views_values).window_value: Sourcing / sustainability content views: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "theme_views_values_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Sourcing / sustainability content views: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (theme_views_values).direction: Sourcing / sustainability content views: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "spend_total_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Spend (order currency): baseline value",
+      "x-derivation": "from customer_signal_change (spend_total).baseline_value: Spend (order currency): baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "spend_total_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Spend (order currency): window value",
+      "x-derivation": "from customer_signal_change (spend_total).window_value: Spend (order currency): window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "spend_total_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Spend (order currency): direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (spend_total).direction: Spend (order currency): direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "promotion_order_share_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of orders with a promotion code: baseline value",
+      "x-derivation": "from customer_signal_change (promotion_order_share).baseline_value: Share of orders with a promotion code: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "promotion_order_share_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of orders with a promotion code: window value",
+      "x-derivation": "from customer_signal_change (promotion_order_share).window_value: Share of orders with a promotion code: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "promotion_order_share_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Share of orders with a promotion code: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (promotion_order_share).direction: Share of orders with a promotion code: direction (new, rising, stable, declining, stopped).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

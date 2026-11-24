@@ -82,7 +82,8 @@
         "wellness",
         "restriction",
         "self_care",
-        "none"
+        "none",
+        "values"
       ],
       "description": "Signal theme",
       "x-derivation": "content_topic_catalog.signal_theme of digital_event.content_topic ('none' when the topic has no theme)",

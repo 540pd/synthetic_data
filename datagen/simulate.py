@@ -314,6 +314,8 @@ def metrics(cfg: Config, u: User) -> dict:
             "indulgent_small_pack_share": round(small / (small + large), 4) if small + large else None,
             "indulgent_with_bfy_share": round(sum({"indulgent", "better_for_you"} <= t for t in tiers) / ind_orders, 4) if ind_orders else None,
             "better_for_you_units": sum(q for o in os_ for sku, q, _ in o.items if sku["indulgence_tier"] == "better_for_you"),
+            "sourcing_claim_units": sum(q for o in os_ for sku, q, _ in o.items if sku["sourcing_claims"]),
+            "spend": round(sum(float(sku["list_price_usd"]) * q - d for o in os_ for sku, q, d in o.items), 2),
         }
         for th, n in themes.items():
             p[f"theme_views.{th}"] = n
@@ -326,7 +328,7 @@ def metrics(cfg: Config, u: User) -> dict:
         p["multi_theme_sessions"] = mixed
         p["restriction_views"] = themes.get("restriction", 0)
         out.update({f"{name}.{k}": v for k, v in p.items()})
-    for k in ("indulgent_small_pack_share", "indulgent_with_bfy_share"):
+    for k in ("indulgent_small_pack_share", "indulgent_with_bfy_share", "spend", "sourcing_claim_units"):
         b, w = out.get(f"baseline.{k}"), out.get(f"window.{k}")
         out[f"change.{k}"] = round(w - b, 4) if b is not None and w is not None else None
     dp = u.profile.profile_attributes.declared_preferences

@@ -7,7 +7,7 @@ restriction,Low sugar / diet / cutting back content,restriction,HS01 (negative s
 occasion_ideas,Serving and occasion ideas (movie night; coffee break),treat_occasion,HS01;HS02;HS07
 recipes,Recipes and baking with the products,treat_occasion,HS07
 gifting,Gifting and sharing ideas,treat_occasion,HS07
-sourcing,Where ingredients come from and how they are grown,,HS04
-sustainability,Packaging and environmental commitments,,HS04
+sourcing,Where ingredients come from and how they are grown,values,HS04
+sustainability,Packaging and environmental commitments,values,HS04
 self_care,Skincare / sun-care routines and personal care,self_care,HS03;HS08
 product_info,Product range; listing and product pages,,

@@ -1,0 +1,84 @@
+# P04 Values-Led Switcher - HS04 positive (Segments & profiles tab of the status doc)
+# Keeps the category and the spend, but moves to products whose claims match a value they have started to act on.
+profile_id: P04
+name: Values-Led Switcher
+use_case: HS04
+role: positive
+understanding_need: UN06
+brand_act: AU07
+
+users:
+  count: 10
+  personas: [brand_advocate, brand_advocate, brand_advocate, loyal_premium_buyer, loyal_premium_buyer, loyal_premium_buyer,
+             health_and_wellness_seeker, health_and_wellness_seeker, digital_first_new_customer, digital_first_new_customer]
+  boundary_user: 10                      # exactly 2 values-content views in the window: the web evidence just holds
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2023-01-15, 2025-08-31]
+  loyalty: {tiers: [gold, gold, silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [couple, 2, young_professional]
+    - [couple, 2, established_family]
+    - [empty_nester, 2, pre_retirement]
+  declared_preferences: {values: [sustainability, natural_ingredients], updated: M-2}
+  preferred_category: [chocolate]
+
+# Mother's Day gift chocolate is responsibly sourced; switching it off keeps the baseline free of claim-bearing products
+seasonal_effects: {mothers_day: 0.0}
+
+phases:
+  baseline:                              # M-6..M-4: indulgent chocolate and cookies, product pages only
+    orders_per_month: [2, 2]
+    channel_mix: {app: 0.5, web: 0.5}
+    basket:
+      - {skus: [CHO-IND-SGL-045, CHO-IND-SHR-200, CKI-IND-SHR-300], qty: [1, 2]}
+    browse_sessions_per_month: [1, 1]
+  window:                                # M-3..M-1: chocolate moves to responsibly sourced Classic; values content; spend held
+    orders_per_month: [2, 2]
+    channel_mix: {app: 0.6, web: 0.4}
+    basket:
+      - {skus: [CHO-CLA-SGL-100, CHO-CLA-SHR-300], qty: [1, 2]}
+      - {skus: [CKI-IND-SHR-300], qty: [1, 1], share_of_orders: 0.4}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {ingredient_sourcing: 0.55, sustainability: 0.3, indulgence_treats: 0.15}
+    pages_per_explore: [1, 2]
+    question_searches: [0, 1]
+    search_terms: values
+    traffic: {organic: 0.4, email: 0.3, none: 0.3}
+  current:
+    orders_per_month: [1, 2]
+    channel_mix: {app: 0.6, web: 0.4}
+    basket:
+      - {skus: [CHO-CLA-SGL-100, CHO-CLA-SHR-300], qty: [1, 2]}
+      - {skus: [CKI-IND-SHR-300], qty: [1, 1], share_of_orders: 0.4}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {ingredient_sourcing: 0.55, sustainability: 0.3, indulgence_treats: 0.15}
+    pages_per_explore: [1, 2]
+
+constraints:
+  baseline.sourcing_claim_units: "== 0"                  # claim-bearing products are new in the window
+  window.sourcing_claim_units: ">= 4"                    # HS04_ORD_CLAIM_SHIFT (new)
+  baseline.theme_views.values: "== 0"
+  window.theme_views.values: ">= 3"                      # HS04_WEB_VALUES_CONTENT (>= 2, with margin)
+  change.spend: ">= 0"                                   # HS04_ORD_SPEND_HELD: not a cheaper switch
+  window.promotion_orders: "== 0"                        # must not: promotion-driven switch
+  window.theme_views.balance_or_wellness: "== 0"
+
+boundary:
+  overrides:
+    window: {explore_sessions_per_month: [0, 1], pages_per_explore: [1, 1], explore_topics: {ingredient_sourcing: 0.6, sustainability: 0.4}}
+  constraints:
+    window.theme_views.values: "== 2"
+
+expect:
+  must_trigger: [HS04_WEB_VALUES_CONTENT, HS04_ORD_CLAIM_SHIFT, HS04_PROFILE_DECLARED_VALUES, HS04_ORD_SPEND_HELD]
+  must_not: [HS04_COUNTER_PROMO_SWITCH, HS04_COUNTER_CATEGORY_EXIT, HS01_WEB_THEME_MIX, HS01_PROFILE_DECLARED_BALANCE]
+  golden: {hs04_status: supported, audience: hs04_values_led, hs01_status: "!supported"}

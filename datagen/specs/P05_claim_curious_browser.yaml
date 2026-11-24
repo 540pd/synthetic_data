@@ -1,0 +1,56 @@
+# P05 Claim-Curious Browser - HS04 negative control (Segments & profiles tab of the status doc)
+# Reads about sourcing, often arriving from social, but nothing in the basket changes. One source only: must not converge.
+profile_id: P05
+name: Claim-Curious Browser
+use_case: HS04
+role: negative_control
+
+users:
+  count: 10
+  personas: [socially_influenced_prospect, socially_influenced_prospect, socially_influenced_prospect,
+             socially_influenced_prospect, socially_influenced_prospect, socially_influenced_prospect,
+             digital_first_new_customer, digital_first_new_customer, digital_first_new_customer, digital_first_new_customer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2025-03-01, 2026-02-28]
+  marketing_opt_in: false                 # personalisation only (no marketing consent)
+  web_advertising_consent: 0.5
+  preferred_channel: none
+  devices: [mobile]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [single, 1, student]
+    - [shared, 3, young_professional]
+    - [single, 1, young_professional]
+  preferred_category: [cookies]
+
+phases:
+  baseline: &occasional                  # occasional single packs, product browsing
+    orders_per_month: [1, 1]
+    channel_mix: {web: 0.6, app: 0.4}
+    basket:
+      - {skus: [CKI-IND-SGL-060, CHO-IND-SGL-045], qty: [1, 2]}
+    browse_sessions_per_month: [1, 1]
+    traffic: {social: 0.5, organic: 0.3, none: 0.2}
+  window:                                # same basket; values content from social links
+    <<: *occasional
+    explore_sessions_per_month: [1, 1]
+    explore_topics: {ingredient_sourcing: 0.6, sustainability: 0.4}
+    pages_per_explore: [1, 2]
+    traffic: {social: 0.6, organic: 0.25, none: 0.15}
+  current: *occasional
+
+constraints:
+  baseline.orders: ">= 2"
+  window.orders: ">= 2"                                  # still buying: no category exit
+  window.theme_views.values: ">= 2"                      # HS04_WEB_VALUES_CONTENT fires
+  window.sourcing_claim_units: "== 0"                    # basket unchanged: no claim shift
+  window.promotion_orders: "== 0"
+
+expect:
+  must_trigger: [HS04_WEB_VALUES_CONTENT]
+  must_not: [HS04_ORD_CLAIM_SHIFT, HS04_PROFILE_DECLARED_VALUES, HS04_COUNTER_CATEGORY_EXIT, HS04_COUNTER_PROMO_SWITCH]
+  golden: {hs04_status: partial, audience: "!hs04_values_led", hs01_status: "!supported"}

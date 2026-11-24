@@ -15,3 +15,6 @@ indulgent_small_pack_share,commerce,customer_purchase_monthly,share,sum(indulgen
 indulgent_with_bfy_share,commerce,customer_purchase_monthly,share,sum(indulgent_with_better_for_you_orders) / sum(indulgent_orders),0.25,true,Share of indulgent orders that also contain better-for-you,HS01
 better_for_you_units,commerce,customer_purchase_monthly,count,sum(better_for_you_units),2,true,Better-for-you units,HS01;HS04
 sourcing_claim_units,commerce,customer_purchase_monthly,count,sum(sourcing_claim_units),1,true,Units with a sourcing claim,HS04
+theme_views_values,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = values),2,false,Sourcing / sustainability content views,HS04
+spend_total,commerce,customer_purchase_monthly,count,sum(spend),10,true,Spend (order currency),HS04
+promotion_order_share,commerce,customer_purchase_monthly,share,sum(promotion_orders) / sum(orders),0.25,false,Share of orders with a promotion code,HS02;HS04

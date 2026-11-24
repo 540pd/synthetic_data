@@ -40,6 +40,16 @@
       "status_value": "supported",
       "rule_version": "1.0",
       "description": "Keep buying treats while reading balance and portion content, moving to smaller packs and pairing treats with better-for-you products (Brand Act AU02 Permission Granting)"
+    },
+    {
+      "audience_id": "hs04_values_led",
+      "audience_name": "Values-led switchers",
+      "use_case": "HS04",
+      "profile_id": "P04",
+      "status_column": "hs04_status",
+      "status_value": "supported",
+      "rule_version": "1.0",
+      "description": "Move routine purchases to claim-bearing products while engaging with sourcing and sustainability content, spend held (Brand Act AU07 Values Activation)"
     }
   ],
   "x-column-order": [
