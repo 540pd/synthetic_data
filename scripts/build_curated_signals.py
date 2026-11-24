@@ -274,7 +274,8 @@ for cust in active:
             prov = f"curated.intelligence.market_intelligence.search_interest_theme_monthly[market_code={mkt}, month={WINDOW[-1]}]"
         ev_rows.append({"customer_id": cust, "use_case": e["use_case"], "evidence_code": e["evidence_code"], "evidence_source": src,
                         "evidence_level": e["evidence_level"], "brief_requirement": e["brief_requirement"], "observed_value": observed,
-                        "supports": supports, "is_counter_evidence": e["is_counter_evidence"] == "true", "provenance": prov,
+                        "supports": supports, "is_counter_evidence": e["is_counter_evidence"] == "true",
+                        "evidence_strength": e["strength"], "provenance": prov,
                         "as_of_date": AS_OF})
 
 # ---------------------------------------------------------------- write + validate

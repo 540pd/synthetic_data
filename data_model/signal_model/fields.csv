@@ -71,5 +71,6 @@ hs_customer_evidence,brief_requirement,string,true,false,,hs_evidence_catalog.br
 hs_customer_evidence,observed_value,string,false,false,,value(s) the rule reads (e.g. window_value; direction),What was observed
 hs_customer_evidence,supports,boolean,false,false,,hs_evidence_catalog.rule evaluated on the observed values; null when there is no data,Evidence is present
 hs_customer_evidence,is_counter_evidence,boolean,true,false,,hs_evidence_catalog.is_counter_evidence,True when presence argues against the signal
+hs_customer_evidence,evidence_strength,string,true,false,core;supporting,hs_evidence_catalog.strength,"core = specific to the need (qualifies a status); supporting = consistent with it but common (adds confidence only)"
 hs_customer_evidence,provenance,string,true,false,,curated tables + indicator codes (or profile attribute / market table keys) the value came from,Where to drill down
 hs_customer_evidence,as_of_date,date,true,false,,parameters.as_of_date,As-of date

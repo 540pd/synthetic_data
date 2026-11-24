@@ -109,13 +109,15 @@ def age_band(birth):
 
 
 def hs_status(rows):
+    """supported = core web AND core orders evidence, no counter; partial = any core evidence; none = supporting only / nothing.
+    Supporting evidence (common behaviour such as buying any treat) adds confidence but never qualifies on its own."""
     sup = [r for r in rows if r["supports"] == "true" and r["is_counter_evidence"] == "false"]
     if any(r["supports"] == "true" and r["is_counter_evidence"] == "true" for r in rows):
         return "counter", sup
-    sources = {r["evidence_source"] for r in sup}
-    if {"web", "orders"} <= sources:
+    core = {r["evidence_source"] for r in sup if r["evidence_strength"] == "core"}
+    if {"web", "orders"} <= core:
         return "supported", sup
-    return ("partial" if sup else "none"), sup
+    return ("partial" if core else "none"), sup
 
 
 def top(rows, key, value, months):

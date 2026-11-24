@@ -12,31 +12,59 @@
     "anonymous_customers": "Anonymous customers (browser-anchored) keep a customer_360 row but are never activatable.",
     "snapshots": "One row per customer per as_of_date; earlier snapshots are kept by appending (pending the history decision).",
     "pii": "Direct identifiers are flagged x-pii = direct so a masked view can hide them.",
-    "hs_status": "per use case: counter = any counter-evidence supports; supported = web AND orders evidence support; partial = any other support; none = no support"
+    "hs_status": "per use case: counter = any counter-evidence supports; supported = core web AND core orders evidence support (evidence_strength from hs_evidence_catalog); partial = any core evidence; none = supporting evidence only, or none"
   },
   "tables": {
     "customer_360": {
       "description": "One trusted row per customer: survived profile, reachability and consent flags, loyalty state, commerce and web summaries, Hidden Signal status.",
       "grain": "one row per customer_id per as_of_date",
-      "primary_key": ["customer_id", "as_of_date"],
-      "source_tables": ["curated.customer.customer_registry", "curated.customer.customer_identity_map", "curated.customer.individual",
-                        "curated.customer.contact_point", "curated.customer.consent", "curated.customer.loyalty_membership",
-                        "curated.customer.login", "curated.commerce.sales_order", "curated.engagement.digital_session",
-                        "curated.signals.customer_purchase_monthly", "curated.signals.customer_purchase_mix_monthly",
-                        "curated.signals.customer_web_activity_monthly", "curated.signals.customer_content_theme_monthly",
-                        "curated.signals.customer_signal_change", "curated.signals.hs_customer_evidence"]
+      "primary_key": [
+        "customer_id",
+        "as_of_date"
+      ],
+      "source_tables": [
+        "curated.customer.customer_registry",
+        "curated.customer.customer_identity_map",
+        "curated.customer.individual",
+        "curated.customer.contact_point",
+        "curated.customer.consent",
+        "curated.customer.loyalty_membership",
+        "curated.customer.login",
+        "curated.commerce.sales_order",
+        "curated.engagement.digital_session",
+        "curated.signals.customer_purchase_monthly",
+        "curated.signals.customer_purchase_mix_monthly",
+        "curated.signals.customer_web_activity_monthly",
+        "curated.signals.customer_content_theme_monthly",
+        "curated.signals.customer_signal_change",
+        "curated.signals.hs_customer_evidence"
+      ]
     },
     "customer_audience": {
       "description": "Activation audiences with the consent gate applied: one row per audience member. Audience definitions are rows in audiences.csv.",
       "grain": "one row per audience x customer_id x as_of_date",
-      "primary_key": ["audience_id", "customer_id", "as_of_date"],
-      "source_tables": ["golden.customer_360", "curated.signals.hs_customer_evidence", "data_model/golden_model/audiences.csv"]
+      "primary_key": [
+        "audience_id",
+        "customer_id",
+        "as_of_date"
+      ],
+      "source_tables": [
+        "golden.customer_360",
+        "curated.signals.hs_customer_evidence",
+        "data_model/golden_model/audiences.csv"
+      ]
     },
     "customer_features": {
       "description": "Wide feature set for models and analysis: each indicator's baseline value, window value and direction per customer.",
       "grain": "one row per customer_id per as_of_date",
-      "primary_key": ["customer_id", "as_of_date"],
-      "source_tables": ["curated.signals.customer_signal_change", "data_model/signal_model/indicator_catalog.csv"]
+      "primary_key": [
+        "customer_id",
+        "as_of_date"
+      ],
+      "source_tables": [
+        "curated.signals.customer_signal_change",
+        "data_model/signal_model/indicator_catalog.csv"
+      ]
     }
   }
 }

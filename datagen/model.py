@@ -103,6 +103,8 @@ class Phase(Strict):
     explore_topics: dict[str, float] = {}
     pages_per_explore: Range = (2, 3)
     question_searches: Range = (0, 0)          # over the whole phase
+    promotion_events: list[str] = []           # orders_per_month are placed inside these US events' windows, at the promo price
+    off_promo_orders_per_month: Range = (0, 0) # full-price orders outside the promotion windows
     traffic: dict[Literal["organic", "cpc", "email", "none", "social"], float] = {"organic": 0.6, "none": 0.25, "email": 0.15}
 
     @field_validator("orders_per_month", "explore_sessions_per_month", "browse_sessions_per_month", "pages_per_explore",
@@ -176,7 +178,9 @@ class Boundary(Strict):
 class Expect(Strict):
     must_trigger: list[str] = []
     must_not: list[str] = []
-    golden: dict[str, str] = {}
+    # must_not codes that realistic seasonality trips until signal rules use the seasonal baseline (reported as xfail)
+    seasonal_pending: list[str] = []
+    golden: dict[str, str] = {}                 # value, or "!value" for "anything but"; audience: "!id" = not a member
 
 
 class Profile(Strict):

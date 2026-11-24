@@ -138,7 +138,7 @@ def _pick(rng, weights: dict):
     return keys[int(rng.choice(len(keys), p=p / p.sum()))]
 
 
-def _basket(rng, cfg: Config, phase: Phase, month: int) -> list:
+def _basket(rng, cfg: Config, phase: Phase, month: int, promo: bool | None = None) -> list:
     items = []
     for i, line in enumerate(phase.basket):
         if i and rng.random() >= line.share_of_orders:
@@ -147,7 +147,7 @@ def _basket(rng, cfg: Config, phase: Phase, month: int) -> list:
         w = [cfg.sunscreen_month_weight.get(month, 1.0) if s["sku"].startswith("SUN-") else 1.0 for s in pool]
         sku = pool[int(rng.choice(len(pool), p=[x / sum(w) for x in w]))]
         qty = int(rng.integers(line.qty[0], line.qty[1] + 1))
-        disc = round(float(sku["list_price_usd"]) * qty * cfg.promotion_rate, 2) if phase.promotion else 0.0
+        disc = round(float(sku["list_price_usd"]) * qty * cfg.promotion_rate, 2) if (phase.promotion if promo is None else promo) else 0.0
         items.append((sku, qty, disc))
     return items
 
@@ -200,27 +200,36 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
     sends = us_calendar.email_send_days(cfg.months("baseline")[0][0], cfg.data_through, tuple(cfg.email_send_weekdays))
     sessions, orders, order_days = [], [], []
 
-    def when(kind, m0, m1, medium=None, avoid=(), gap=0):
+    def when(kind, m0, m1, medium=None, avoid=(), gap=0, only_days=None, exclude_days=()):
         if medium == "email":
             days = [d for d in sends if m0 <= d <= m1]
             if days:
                 d = days[int(rng.integers(len(days)))] + timedelta(days=int(rng.choice([0, 0, 0, 1])))
                 d = min(d, m1)
                 return us_calendar.pick_datetime(rng, kind, d, d, tz, last_utc=cfg.data_through)
-        return us_calendar.pick_datetime(rng, kind, m0, m1, tz, avoid=list(avoid), min_gap_days=gap, last_utc=cfg.data_through)
+        return us_calendar.pick_datetime(rng, kind, m0, m1, tz, avoid=list(avoid), min_gap_days=gap, last_utc=cfg.data_through,
+                                         only_days=only_days, exclude_days=exclude_days)
 
     for name in cfg.phases:
         phase = prof.phase_for(no, name)
         phase_sessions = []
         for m0, m1 in cfg.months(name):
-            for _ in range(int(rng.integers(phase.orders_per_month[0], phase.orders_per_month[1] + 1))):
+            promo_days = us_calendar.event_days(phase.promotion_events, m0, m1) if phase.promotion_events else []
+            if phase.promotion_events:   # promotion-driven: orders inside the promo windows (discounted), a few outside at full price
+                plan = [True] * (int(rng.integers(phase.orders_per_month[0], phase.orders_per_month[1] + 1)) if promo_days else 0) + \
+                       [False] * int(rng.integers(phase.off_promo_orders_per_month[0], phase.off_promo_orders_per_month[1] + 1))
+            else:
+                plan = [None] * int(rng.integers(phase.orders_per_month[0], phase.orders_per_month[1] + 1))
+            for promo in plan:
                 channel = _pick(rng, phase.channel_mix)
                 medium = _pick(rng, phase.traffic) if channel == "web" else None
                 # an email-driven web order happens on a send day (or the day after), like the other email visits
-                at = when("order", m0, m1, medium=medium if medium == "email" else None, avoid=order_days, gap=prof.min_days_between_orders)
+                at = when("order", m0, m1, medium=medium if (medium == "email" and promo is None) else None, avoid=order_days,
+                          gap=prof.min_days_between_orders, only_days=promo_days if promo else None,
+                          exclude_days=promo_days if promo is False else ())
                 local_day = us_calendar.local_date(at, tz)
                 order_days.append(local_day)
-                items = _basket(rng, cfg, phase, local_day.month) + _seasonal_adds(rng, cfg, prof, phase, who["household_type"], local_day)
+                items = _basket(rng, cfg, phase, local_day.month, promo) + _seasonal_adds(rng, cfg, prof, phase, who["household_type"], local_day)
                 o = Order(at, name, channel, items)
                 orders.append(o)
                 if channel == "web":

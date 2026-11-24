@@ -28,7 +28,7 @@
     "anonymous_customers": "Anonymous customers (browser-anchored) keep a customer_360 row but are never activatable.",
     "snapshots": "One row per customer per as_of_date; earlier snapshots are kept by appending (pending the history decision).",
     "pii": "Direct identifiers are flagged x-pii = direct so a masked view can hide them.",
-    "hs_status": "per use case: counter = any counter-evidence supports; supported = web AND orders evidence support; partial = any other support; none = no support"
+    "hs_status": "per use case: counter = any counter-evidence supports; supported = core web AND core orders evidence support (evidence_strength from hs_evidence_catalog); partial = any core evidence; none = supporting evidence only, or none"
   },
   "x-audiences": [
     {

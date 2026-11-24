@@ -1,0 +1,62 @@
+# P16 Settled Loyalist - control (Segments & profiles tab of the status doc)
+# Same products at the same rhythm in baseline and window; only the US calendar moves their basket (holiday items).
+# Population baseline for the seasonal adjustment of the signal rules (step 4).
+profile_id: P16
+name: Settled Loyalist
+use_case: none
+role: control
+
+users:
+  count: 10
+  personas: [loyal_premium_buyer, loyal_premium_buyer, loyal_premium_buyer, loyal_premium_buyer, loyal_premium_buyer,
+             brand_advocate, brand_advocate, brand_advocate, brand_advocate, brand_advocate]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2022-01-10, 2024-12-15]
+  loyalty: {tiers: [gold, gold, silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [couple, 2, established_family]
+    - [empty_nester, 2, pre_retirement]
+    - [couple, 2, pre_retirement]
+    - [family_teens, 4, established_family]
+  declared_preferences: {values: [premium, treats], updated: M-16}   # declared long ago, unchanged
+  preferred_category: [chocolate, cookies]
+
+# The same behaviour in every phase: a settled routine
+phases:
+  baseline: &settled
+    orders_per_month: [2, 2]
+    channel_mix: {app: 0.5, web: 0.5}
+    basket:
+      - {skus: [CHO-CLA-SHR-300, CKI-IND-SHR-300, CHO-IND-SHR-200], qty: [1, 1]}
+      - {pool: beauty, qty: [1, 1], share_of_orders: 0.25}          # serum steady, sunscreen in summer
+    browse_sessions_per_month: [0, 1]
+    traffic: {organic: 0.35, email: 0.4, none: 0.25}
+  window: *settled
+  current:
+    <<: *settled
+    orders_per_month: [1, 2]
+
+constraints:
+  baseline.orders: ">= 5"                               # a steady rhythm in both periods
+  window.orders: ">= 5"
+  window.indulgent_orders: ">= 1"
+  window.conversion_share: "> 0.5"                      # settled path: most web visits end in a purchase
+  window.theme_views.balance_or_wellness: "== 0"
+  window.question_searches: "== 0"
+  window.promotion_orders: "== 0"
+  profile.declared_balance_in_window: "false"
+
+expect:
+  must_not: [HS01_WEB_THEME_MIX, HS01_WEB_UNSETTLED_RETURNS, HS01_WEB_QUESTIONS, HS01_PROFILE_DECLARED_BALANCE,
+             HS01_ORD_PACK_MIX, HS01_ORD_CO_PURCHASE, HS01_COUNTER_CATEGORY_EXIT, HS01_COUNTER_RESTRICTION]
+  seasonal_pending: [HS01_ORD_PACK_MIX, HS01_ORD_CO_PURCHASE]     # Halloween minis and lunchbox singles, until step 4
+  golden: {hs01_status: "!supported", audience: "!hs01_balance_treaters"}

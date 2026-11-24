@@ -1,0 +1,59 @@
+# P17 Promo-Driven Family Shopper - control (Segments & profiles tab of the status doc)
+# Buys family and sharing packs when FAMILY20 runs (holiday promotions), little in between, in both periods.
+# Population baseline for the seasonal adjustment; the contrast case for promotion-explained change (HS02 later).
+profile_id: P17
+name: Promo-Driven Family Shopper
+use_case: none
+role: control
+
+users:
+  count: 10
+  personas: [promotion_driven_family_shopper, promotion_driven_family_shopper, promotion_driven_family_shopper,
+             promotion_driven_family_shopper, promotion_driven_family_shopper, promotion_driven_family_shopper,
+             promotion_driven_family_shopper, promotion_driven_family_shopper, at_risk_customer, at_risk_customer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2023-03-01, 2025-09-30]
+  loyalty: {tiers: [bronze], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.8
+  preferred_channel: sms
+  devices: [mobile, tablet]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [family_young_children, 4, established_family]
+    - [family_teens, 5, established_family]
+    - [family_young_children, 3, new_parent]
+  declared_preferences: {values: [value, treats], updated: M-12}
+  preferred_category: [cookies, chocolate]
+
+phases:
+  baseline: &promo
+    orders_per_month: [1, 2]               # inside FAMILY20 windows (discounted)
+    off_promo_orders_per_month: [0, 1]     # occasional full-price top-up
+    promotion_events: [memorial_day, july_4, labor_day, halloween, thanksgiving]
+    channel_mix: {app: 0.5, web: 0.3, customer_care: 0.2}
+    basket:
+      - {pool: family, qty: [1, 2]}
+      - {skus: [CKI-IND-SHR-300, CHO-IND-SHR-200], qty: [1, 2], share_of_orders: 0.5}
+    browse_sessions_per_month: [1, 2]
+    traffic: {email: 0.45, organic: 0.35, none: 0.2}
+  window: *promo
+  current: *promo
+
+constraints:
+  baseline.promotion_orders: ">= 2"       # promotions drive buying in both periods
+  window.promotion_orders: ">= 2"
+  window.indulgent_orders: ">= 1"
+  window.theme_views.balance_or_wellness: "== 0"
+  window.question_searches: "== 0"
+  profile.declared_balance_in_window: "false"
+
+expect:
+  must_not: [HS01_WEB_THEME_MIX, HS01_WEB_QUESTIONS, HS01_PROFILE_DECLARED_BALANCE, HS01_ORD_PACK_MIX,
+             HS01_ORD_CO_PURCHASE, HS01_COUNTER_RESTRICTION]
+  seasonal_pending: [HS01_ORD_PACK_MIX, HS01_ORD_CO_PURCHASE]     # lunchbox singles and Halloween minis, until step 4
+  golden: {hs01_status: "!supported", audience: "!hs01_balance_treaters"}

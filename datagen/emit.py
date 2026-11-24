@@ -189,6 +189,7 @@ def orders(cfg: Config, users: list[User]) -> tuple[list[dict], list[dict]]:
         p, pp = u.person, u.profile.number
         for o in u.orders:
             oid = f"80180P{pp:02d}{o.seq:07d}"
+            by = cfg.internal_users["agents"][o.seq % 2] if o.channel == "customer_care" else integ   # phone orders keyed by an agent
             currency = "CAD" if p["country_code"] == "CA" else "USD"
             total = 0.0
             for li, (sku, qty, disc) in enumerate(o.items, 1):
@@ -199,8 +200,8 @@ def orders(cfg: Config, users: list[User]) -> tuple[list[dict], list[dict]]:
                 item_rows.append({"Id": f"80280P{pp:02d}{line_no:07d}", "OrderItemNumber": f"{pp:02d}{line_no:08d}", "OrderId": oid,
                                   "Product2Id": sku["product2_id"], "PricebookEntryId": f"01u80000000{list(catalog.SKUS).index(sku['sku']) + 1:04d}",
                                   "Quantity": str(qty), "UnitPrice": money(price), "ListPrice": money(price), "TotalPrice": money(line_total),
-                                  "IsDeleted": "false", "CreatedDate": iso(o.at), "CreatedById": integ, "LastModifiedDate": iso(o.at),
-                                  "LastModifiedById": integ, "SystemModstamp": iso(o.at), "Discount_Amount__c": money(disc) if disc else ""})
+                                  "IsDeleted": "false", "CreatedDate": iso(o.at), "CreatedById": by, "LastModifiedDate": iso(o.at),
+                                  "LastModifiedById": by, "SystemModstamp": iso(o.at), "Discount_Amount__c": money(disc) if disc else ""})
             modified = o.at + timedelta(days=1, hours=3)
             addr = lambda pre: {f"{pre}Street": p["street"], f"{pre}City": p["city"], f"{pre}State": p["state"],
                                 f"{pre}PostalCode": p["postal_code"], f"{pre}Country": p["country"], f"{pre}CountryCode": p["country_code"]}
@@ -210,7 +211,7 @@ def orders(cfg: Config, users: list[User]) -> tuple[list[dict], list[dict]]:
                 "Type": {"web": "Web Order", "app": "App Order", "customer_care": "Customer Care Order"}[o.channel],
                 "Status": "Fulfilled", "StatusCode": "Activated", "EffectiveDate": o.at.date().isoformat(), "OrderedDate": iso(o.at),
                 "ActivatedDate": iso(o.at + timedelta(minutes=2)), "TotalAmount": money(total), "CurrencyIsoCode": currency,
-                **addr("Billing"), **addr("Shipping"), "IsDeleted": "false", "CreatedDate": iso(o.at), "CreatedById": integ,
+                **addr("Billing"), **addr("Shipping"), "IsDeleted": "false", "CreatedDate": iso(o.at), "CreatedById": by,
                 "LastModifiedDate": iso(modified), "LastModifiedById": integ, "SystemModstamp": iso(modified),
                 "Sales_Channel__c": o.channel, "Promotion_Code__c": cfg.promotion_code if any(d > 0 for _, _, d in o.items) else ""})
     order_rows.sort(key=lambda r: (r["OrderedDate"], r["Id"]))

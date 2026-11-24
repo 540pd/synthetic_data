@@ -36,6 +36,7 @@
       "evidence_source": "web",
       "evidence_level": "individual",
       "is_counter_evidence": "false",
+      "strength": "core",
       "brief_requirement": "Repeated movement between indulgence; occasion and nutrition content",
       "rule": "window(theme_views_treat_occasion) >= 1 AND (window(theme_views_balance) >= 1 OR window(theme_views_wellness) >= 1) AND window(web_multi_theme_sessions) >= 2",
       "indicators": "theme_views_treat_occasion;theme_views_balance;theme_views_wellness;web_multi_theme_sessions"
@@ -46,6 +47,7 @@
       "evidence_source": "web",
       "evidence_level": "individual",
       "is_counter_evidence": "false",
+      "strength": "supporting",
       "brief_requirement": "Return visits without a settled path",
       "rule": "window(web_returning_sessions) >= 3 AND window(web_conversion_share) <= 0.5",
       "indicators": "web_returning_sessions;web_conversion_share"
@@ -56,6 +58,7 @@
       "evidence_source": "web",
       "evidence_level": "individual",
       "is_counter_evidence": "false",
+      "strength": "supporting",
       "brief_requirement": "Natural-language questions about treats and portions",
       "rule": "window(web_natural_language_searches) >= 1",
       "indicators": "web_natural_language_searches"
@@ -66,6 +69,7 @@
       "evidence_source": "orders",
       "evidence_level": "individual",
       "is_counter_evidence": "false",
+      "strength": "supporting",
       "brief_requirement": "Continued treat-category purchasing",
       "rule": "window(indulgent_orders) >= 1",
       "indicators": "indulgent_orders"
@@ -76,6 +80,7 @@
       "evidence_source": "orders",
       "evidence_level": "individual",
       "is_counter_evidence": "false",
+      "strength": "core",
       "brief_requirement": "Changing pack mix",
       "rule": "direction(indulgent_small_pack_share) = rising",
       "indicators": "indulgent_small_pack_share"
@@ -86,6 +91,7 @@
       "evidence_source": "orders",
       "evidence_level": "individual",
       "is_counter_evidence": "false",
+      "strength": "core",
       "brief_requirement": "Changing co-purchase pattern",
       "rule": "direction(indulgent_with_bfy_share) = rising",
       "indicators": "indulgent_with_bfy_share"
@@ -96,6 +102,7 @@
       "evidence_source": "profile",
       "evidence_level": "individual",
       "is_counter_evidence": "false",
+      "strength": "supporting",
       "brief_requirement": "Declared balance alongside treats (zero-party; weak on its own)",
       "rule": "profile_attribute declared_preference has balanced_lifestyle AND treats with valid_from in the window",
       "indicators": ""
@@ -106,6 +113,7 @@
       "evidence_source": "market",
       "evidence_level": "market",
       "is_counter_evidence": "false",
+      "strength": "supporting",
       "brief_requirement": "Growth in balance / mindful indulgence language with stable interest in treat occasions",
       "rule": "search_interest_theme_monthly for the customer's market (mailing country) in the window's last month: a theme in (balance; mindful_indulgence; self_permission) is rising AND every treat_occasion row is stable or rising (same check as the curated Trends HS01 coverage)",
       "indicators": ""
@@ -116,6 +124,7 @@
       "evidence_source": "orders",
       "evidence_level": "individual",
       "is_counter_evidence": "true",
+      "strength": "core",
       "brief_requirement": "Simple category exit (the brief's contrast case)",
       "rule": "direction(indulgent_orders) = stopped",
       "indicators": "indulgent_orders"
@@ -126,6 +135,7 @@
       "evidence_source": "web",
       "evidence_level": "individual",
       "is_counter_evidence": "true",
+      "strength": "core",
       "brief_requirement": "Restriction-led rather than balance-led content",
       "rule": "window(theme_views_restriction) > window(theme_views_balance) AND direction(theme_views_restriction) in (rising; new)",
       "indicators": "theme_views_restriction;theme_views_balance"
@@ -148,6 +158,7 @@
     "observed_value",
     "supports",
     "is_counter_evidence",
+    "evidence_strength",
     "provenance",
     "as_of_date"
   ],
@@ -161,6 +172,7 @@
     "evidence_level",
     "brief_requirement",
     "is_counter_evidence",
+    "evidence_strength",
     "provenance",
     "as_of_date"
   ],
@@ -234,6 +246,16 @@
       "description": "True when presence argues against the signal",
       "x-derivation": "hs_evidence_catalog.is_counter_evidence",
       "x-curated-type": "boolean"
+    },
+    "evidence_strength": {
+      "type": "string",
+      "enum": [
+        "core",
+        "supporting"
+      ],
+      "description": "core = specific to the need (qualifies a status); supporting = consistent with it but common (adds confidence only)",
+      "x-derivation": "hs_evidence_catalog.strength",
+      "x-curated-type": "string"
     },
     "provenance": {
       "type": "string",

@@ -9,3 +9,23 @@ cpg_demo,salesforce,Contact,00380000P01U007,HS01,positive,,loyal_premium_buyer,U
 cpg_demo,salesforce,Contact,00380000P01U008,HS01,positive,,loyal_premium_buyer,UN06,AU02,P01,8,Mindful Treater
 cpg_demo,salesforce,Contact,00380000P01U009,HS01,positive,,brand_advocate,UN06,AU02,P01,9,Mindful Treater
 cpg_demo,salesforce,Contact,00380000P01U010,HS01,positive,,digital_first_new_customer,UN06,AU02,P01,10,Mindful Treater (boundary user)
+cpg_demo,salesforce,Contact,00380000P16U001,none,none,,loyal_premium_buyer,,,P16,1,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P16U002,none,none,,loyal_premium_buyer,,,P16,2,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P16U003,none,none,,loyal_premium_buyer,,,P16,3,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P16U004,none,none,,loyal_premium_buyer,,,P16,4,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P16U005,none,none,,loyal_premium_buyer,,,P16,5,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P16U006,none,none,,brand_advocate,,,P16,6,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P16U007,none,none,,brand_advocate,,,P16,7,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P16U008,none,none,,brand_advocate,,,P16,8,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P16U009,none,none,,brand_advocate,,,P16,9,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P16U010,none,none,,brand_advocate,,,P16,10,Settled Loyalist
+cpg_demo,salesforce,Contact,00380000P17U001,none,none,,promotion_driven_family_shopper,,,P17,1,Promo-Driven Family Shopper
+cpg_demo,salesforce,Contact,00380000P17U002,none,none,,promotion_driven_family_shopper,,,P17,2,Promo-Driven Family Shopper
+cpg_demo,salesforce,Contact,00380000P17U003,none,none,,promotion_driven_family_shopper,,,P17,3,Promo-Driven Family Shopper
+cpg_demo,salesforce,Contact,00380000P17U004,none,none,,promotion_driven_family_shopper,,,P17,4,Promo-Driven Family Shopper
+cpg_demo,salesforce,Contact,00380000P17U005,none,none,,promotion_driven_family_shopper,,,P17,5,Promo-Driven Family Shopper
+cpg_demo,salesforce,Contact,00380000P17U006,none,none,,promotion_driven_family_shopper,,,P17,6,Promo-Driven Family Shopper
+cpg_demo,salesforce,Contact,00380000P17U007,none,none,,promotion_driven_family_shopper,,,P17,7,Promo-Driven Family Shopper
+cpg_demo,salesforce,Contact,00380000P17U008,none,none,,promotion_driven_family_shopper,,,P17,8,Promo-Driven Family Shopper
+cpg_demo,salesforce,Contact,00380000P17U009,none,none,,at_risk_customer,,,P17,9,Promo-Driven Family Shopper
+cpg_demo,salesforce,Contact,00380000P17U010,none,none,,at_risk_customer,,,P17,10,Promo-Driven Family Shopper

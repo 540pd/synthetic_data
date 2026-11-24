@@ -93,13 +93,24 @@ def local_to_utc(local: datetime, tz: str) -> datetime:
     return local.replace(tzinfo=ZoneInfo(tz)).astimezone(UTC).replace(tzinfo=None)
 
 
+def event_days(keys, d0: date, d1: date) -> list[date]:
+    """Days between d0 and d1 that fall inside the windows of the named events."""
+    out = set()
+    for y in range(d0.year, d1.year + 1):
+        for e in us_events(y):
+            if e.key in keys:
+                out |= {e.start + timedelta(days=i) for i in range((e.end - e.start).days + 1)}
+    return sorted(d for d in out if d0 <= d <= d1)
+
+
 def pick_datetime(rng, kind: str, d0: date, d1: date, tz: str, avoid: list[date] = (), min_gap_days: int = 0,
-                  last_utc: date | None = None) -> datetime:
+                  last_utc: date | None = None, only_days: list[date] | None = None, exclude_days=()) -> datetime:
     """A UTC datetime whose local day and hour follow the weekly / daily rhythm and the holiday calendar.
 
     Days within min_gap_days of a date in `avoid` are excluded (replenishment spacing); the UTC result never falls after
     last_utc (data_through)."""
-    days = [d0 + timedelta(days=i) for i in range((d1 - d0).days + 1)]
+    days = only_days if only_days else [d0 + timedelta(days=i) for i in range((d1 - d0).days + 1)]
+    days = [d for d in days if d not in set(exclude_days)] or days
     ok = [d for d in days if all(abs((d - a).days) >= min_gap_days for a in avoid)] or days
     w = [day_weight(kind, d) for d in ok]
     for _ in range(50):
