@@ -1,0 +1,276 @@
+# CDF Synthetic Data Generation
+
+Snapshot of the Claude Doc [CDF Synthetic Data Generation](https://claude.ai/artifact/6wq7Gij2fp35pV9cGp2Fap), exported 2026-11-24. The live doc is updated as work progresses; see [README](README.md).
+
+How the CDF test data is created: one spec per customer profile becomes realistic US raw data for Salesforce and web analytics, checked by validation gates before the pipeline must find the expected Hidden Signal.
+
+## Purpose and principles
+
+The data exists to prove that the CDF finds each Hidden Signal in data that looks like a real US client's, and ignores look-alikes. Every customer belongs to one of 18 profiles (see [Segments and seed profiles](segments_and_profiles.md)); each profile is a spec, and the spec is the only source of truth for its data.
+
+- **Spec-driven.** One YAML spec per profile states who the customers are, what they do month by month, the constraints they must meet, and what the pipeline must conclude. Code never hard-codes a profile.
+- **Raw looks delivered.** Files follow the raw source contracts exactly: Salesforce Contact and Order as CSV, User as REST-style JSON, web analytics as nested NDJSON, one daily full extract per source.
+- **Realistic US behaviour.** Activity follows local time zones, weekly and daily rhythms, replenishment cycles, the 2026 US holiday calendar and product seasons.
+- **Deterministic.** The same specs always produce byte-identical files: every random draw is seeded by profile, user and attempt.
+- **Ground truth outside raw.** Persona, profile and expected answer live in the seed manifest, used only for validation, never as a pipeline input.
+- **Gated.** Data counts only after it passes the raw contracts, the realism benchmarks, the plausibility rules and its own spec constraints; then the end-to-end tests check the Hidden Signal.
+- **Relative time.** Specs speak in months relative to the extract date (M-6 … M0), so moving the extract date moves everything with it.
+
+## How it works
+
+```mermaid
+flowchart TD
+    spec["Profile spec (YAML)<br/>behaviour, constraints, expect"] --> gen
+    cfg["Config + US calendar<br/>dates, holidays, seasons"] --> gen
+    sku["SKU catalogue<br/>16 SKUs, pools, prices"] --> gen
+    gen["Generator (datagen)<br/>draw each user, check the spec's constraints, redraw if one is missed<br/>seeded by profile, user and attempt"]
+    gen --> raw["Raw extracts (data/sample)<br/>Contact, Product2, Order, OrderItem: CSV<br/>User: JSON · clickstream: nested NDJSON"]
+    gen --> man["Seed manifest (data/seed)<br/>profile, role, expected need and Brand Act<br/>ground truth: never a pipeline input"]
+    raw --> g13["Gates 1–3<br/>raw contracts · spec fidelity · realism benchmarks"]
+    g13 --> harm["Harmonized<br/>gate 4: plausibility"] --> dom["Curated domain<br/>identity resolution"] --> sig["Curated signals<br/>evidence per customer"] --> gold["Golden<br/>3 consumption tables"]
+    gold --> g5["Gate 5: end-to-end Hidden Signal test<br/>every user's evidence and golden row must match the spec's expect block"]
+    man -. "ground truth, validation only" .-> g5
+```
+
+The generator reads a spec, the US calendar and the SKU catalogue, and writes raw extracts plus the seed manifest. The raw files pass the data gates and then the real pipeline; the manifest is used only at the end, to judge whether the pipeline found the expected Hidden Signal.
+
+## Time and the US calendar
+
+The extract is dated 2026-11-24 and holds data through 2026-11-23, the way a daily full extract would. Specs use months relative to that date; moving `extract_date` and `data_through` in `datagen/config.yaml` moves every profile.
+
+| Phase | Relative months | 2026 dates | Role |
+| --- | --- | --- | --- |
+| Baseline | M-6 … M-4 | May 1 – Jul 31 | How the customer behaved before |
+| Window | M-3 … M-1 | Aug 1 – Oct 31 | Where the Hidden Signal must show |
+| Current | M0 | Nov 1 – Nov 23 | The pattern continues, lighter |
+
+Behaviour is drawn in each customer's local time zone (Pacific, Mountain, Arizona, Central, Eastern) and stored in UTC, which is how Salesforce and the web analytics platform deliver it. An evening app order in New York therefore carries a UTC time after midnight. Phases and months follow the UTC date, as the pipeline sees them.
+
+**Weekly rhythm (share of activity by local weekday)**
+
+|  | Mon | Tue | Wed | Thu | Fri | Sat | Sun |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Orders | 11% | 11% | 12% | 15% | 17% | 19% | 15% |
+| Web visits | 14% | 14% | 14% | 14% | 13% | 15% | 16% |
+
+**Daily rhythm.** Almost nothing between midnight and 6am, a lunchtime bump, and the main peak between 7pm and 10pm local; weekend mornings start an hour later. Desktop visits cluster in weekday working hours, mobile in evenings and weekends.
+
+**US holiday and retail calendar.** Dates come from calendar rules in `datagen/us_calendar.py` (for example Memorial Day = last Monday of May), so any year works. Each event lifts orders and visits in its build-up and lowers them on the day itself.
+
+| Event (2026) | Build-up window | Order uplift | On the day | Content that rises |
+| --- | --- | --- | --- | --- |
+| Mother's Day, Sun May 10 | May 3 – 9 | ×1.3 | ×0.7 | Gifting |
+| Memorial Day weekend, Mon May 25 | May 22 – 25 | ×1.4 | ×0.8 | Treat occasions |
+| Father's Day, Sun Jun 21 | Jun 16 – 20 | ×1.15 | ×0.8 | Gifting |
+| Independence Day, Sat Jul 4 | Jun 28 – Jul 4 | ×1.7 | ×0.4 | Treat occasions |
+| Back to school | Aug 3 – Sep 4 | ×1.15 | — | — |
+| Labor Day weekend, Mon Sep 7 | Sep 4 – 7 | ×1.4 | ×0.8 | Treat occasions |
+| Halloween, Sat Oct 31 | Oct 10 – 31 | ×1.5 | ×0.6 | Treat occasions, gifting |
+| Veterans Day, Wed Nov 11 | Nov 11 | — | — | — |
+| Thanksgiving build-up, Thu Nov 26 | Nov 16 – 26 | ×1.35 | ×0.3 | Recipes, gifting |
+
+Thanksgiving itself falls after the data ends; its build-up shows in the current month. Email newsletters go out on Tuesday and Thursday mornings plus three days before each holiday, and email-driven visits land on a send day or the day after.
+
+## Realism rules
+
+Every profile inherits these behaviours; a spec changes only what makes its story.
+
+| Area | Rule | Where it lives |
+| --- | --- | --- |
+| Replenishment | Orders keep at least 4 days apart (spec `min_days_between_orders`), so a customer shops on a rhythm instead of random days | Profile spec |
+| Holiday baskets | Snack orders inside an event window gain event items: Halloween minis (45%), July 4 sharing and family packs (45%), lunchbox singles for families with children during back to school (50%), Memorial and Labor Day sharing packs (30%), Mother's Day gift chocolate (25%), Thanksgiving and holiday-season gatherings (35–40%) | `seasonality` in config; a spec can override a probability, e.g. a cutting-back customer buys less Halloween candy |
+| Holiday content | During an event, about 30% of content pages in a visit switch to that event's topics (gifting, recipes, treat occasions) | `us_calendar.py` |
+| Product seasons | Sunscreen weighted 2–3× in May–Aug and 0.2–0.3× in winter; serum steady all year | `sunscreen_month_weight` in config |
+| Devices | 60% of customers use a second device. Desktop in weekday working hours, mobile in evenings and weekends; iOS and Android mobiles, Windows and macOS desktops | Generator |
+| Traffic | Organic search, direct, email (on send days), paid search and social, weighted per phase in the spec | Profile spec |
+| People | Names and streets from Faker (seeded); city, state, ZIP, area code and time zone come together from a fixed list of 14 US and 3 Canadian cities. Phones use the reserved fictional 555-01xx range; emails use example.com | `catalog.py` |
+| Age | Birth year follows life stage (e.g. established family: born 1972–1988), and household type, size and life stage are drawn together | Profile spec + catalogue |
+| Prices | USD list prices from the SKU catalogue; promotion codes only where the spec says so. The raw contracts carry no tax or shipping, so order totals are item totals | SKU seed |
+| Identity | Salesforce-style 15-character ids per profile and user (e.g. Contact `00380000P01U001`), one stable GA client id per browser, session numbers counted per browser | Generator |
+
+The products are the 16 SKUs already in `data/seed/cpg_demo_skus.csv` (cookies, chocolate, serum, sunscreen); profiles choose from named pools such as indulgent small packs or better-for-you.
+
+## The profile spec
+
+A spec is one YAML file in `datagen/specs/`, loaded into strict models (`datagen/model.py`): an unknown field, a reversed range or a missing basket fails before any data is drawn.
+
+| Block | What it says | Example (P01) |
+| --- | --- | --- |
+| Header | Profile id, name, use case, role (positive, negative_control, ambiguous, control), Understanding Need and Brand Act | P01, Mindful Treater, HS01, positive, UN06 → AU02 |
+| `users` | How many users, the persona of each, and which user sits on the rule thresholds | 10 users (every profile has 10); user 10 is the boundary user |
+| `identity` | Market, web login, account creation range, loyalty tiers, consent, preferred channel, devices | US, silver or gold, email opt-in, mobile + desktop |
+| `profile_attributes` | Household (type, size, life stage drawn together), declared preferences with the relative month they changed, preferred categories | balanced_lifestyle + treats declared in M-2 (September) |
+| `phases` | Per phase: orders per month, channel mix, basket lines (SKU pools or exact SKUs, quantities, share of orders), promotion, explore and browse visits per month, content topic weights, pages per visit, question-like searches, traffic mix | Window: 2 orders a month, 75% app; indulgent small packs, Wellness single or sharing in 75% of orders; 1–2 content visits a month |
+| `seasonal_effects` | Per-profile overrides of holiday basket probabilities | Not used by P01 |
+| `constraints` | Conditions every generated user must meet, using the same definitions as the curated signals; a user who misses one is redrawn (identity stays, behaviour changes) | `window.returning_sessions >= 3`, `change.indulgent_small_pack_share >= 0.7` |
+| `boundary` | Phase overrides and exact constraints for the boundary user | Exactly 3 return visits and 1 question search in the window |
+| `expect` | What the pipeline must conclude: evidence that must and must not fire, golden values and audience | 7 HS01 evidence codes; `hs01_status = supported`; audience hs01_balance_treaters |
+
+The P01 window phase, as written in the spec:
+
+```yaml
+window:                                # M-3..M-1: treats continue in small packs + better-for-you
+  orders_per_month: [2, 2]
+  channel_mix: {app: 0.75, web: 0.25}
+  basket:
+    - {pool: indulgent_small, qty: [1, 2]}
+    - {skus: [CKI-WEL-SGL-045, CKI-WEL-SHR-250], qty: [1, 1], share_of_orders: 0.75}
+  explore_sessions_per_month: [1, 2]
+  explore_topics: {indulgence_treats: 0.35, mindful_balance: 0.3, portion_guidance: 0.2, nutrition_facts: 0.15}
+  question_searches: [1, 3]
+  traffic: {organic: 0.45, email: 0.3, none: 0.25}
+```
+
+The window keeps most orders in the app so that web visits stay exploratory; that is what makes the HS01 "unsettled return visits" evidence possible (3+ return visits with no more than half ending in a purchase).
+
+## Validation gates
+
+Data passes five gates in order; the first four judge the data, the last judges the pipeline. All five run today, and each has a test proving it can fail.
+
+| # | Gate | Question it answers | Applies to | Where | Proof it can fail |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Raw contracts | Does every file look exactly like the source delivers it (columns, types, picklists, patterns, keys)? | Any data | `datagen/raw_check.py`, reusing the repo's contract checker | Contract violations listed per file |
+| 2 | Spec fidelity | Does each user do what its spec says? Measures are recomputed from the raw files, independently of the generator | Synthetic data | `datagen/tests/test_<profile>_raw.py` | Assertions per user |
+| 3 | Realism benchmarks | Does the whole dataset behave like US consumers? | Synthetic data | `datagen/realism.yaml`, `datagen/realism.py`; printed by every build | A benchmark expecting a 60–90% weekend share fails |
+| 4 | Plausibility rules | Is anything impossible or implausible, whoever delivered it? | Any data, including a real client's | `data_model/quality/plausibility_rules.csv`, `scripts/check_plausibility.py` on harmonized; report in `data/harmonized/_plausibility_report.json` | A copy with a future order date and a wrong total fails PL01 and PL08 |
+| 5 | End-to-end Hidden Signal | Does the pipeline reach the spec's `expect` block, from raw through golden? | Synthetic data | `datagen/tests/test_pipeline.py` | Breaking P01's expectations gave 10 failures |
+
+**Realism benchmarks (gate 3).** Measured from the raw files on the whole dataset. A proportion fails only when its 99% confidence interval lies entirely outside the expected range, so a handful of customers cannot fail it by chance; too few observations counts as insufficient, not failed. Design values come from the generator's own weights. Results on P01 (10 customers, 123 orders, 121 visits):
+
+| Id | Benchmark | Expected | P01 result |
+| --- | --- | --- | --- |
+| R01 | Weekend share of orders | 25–45% | 37% (pass) |
+| R02 | Orders between midnight and 6am local | at most 5% | 0.8% (pass) |
+| R03 | Visits between midnight and 6am local | at most 5% | 1.7% (pass) |
+| R04 | Orders between 5pm and 10pm local | 40–65% | 50% (pass) |
+| R05 | Visits between 5pm and 10pm local | 35–60% | 54% (pass) |
+| R06 | Orders per day in pre-holiday build-ups (Memorial Day, July 4, Labor Day, Halloween) vs other days | 1.1–3.0× | 1.27× (pass) |
+| R07 | Sunscreen units sold in May–Aug | at least 70% | no sunscreen in P01 (insufficient) |
+| R08 | Email visits on a send day or the day after | at least 90% | 100% (pass) |
+| R09 | Mobile share of evening visits | at least 50% | 94% (pass) |
+| R10 | Median days between a customer's orders | 5–45 | 14.3 (pass) |
+| R11 | Lines per order | 1–4 | 1.4 (pass) |
+| R12 | Visits per active browser-month | 1–20 | 1.7 (pass) |
+
+R08 found a real defect on its first run: email-driven web orders were dated without regard to send days (89%). Those orders are now placed on a send day.
+
+**Plausibility rules (gate 4).** Pipeline rules that protect against bad deliveries from any source. They never change data; error rules stop the pipeline test, warnings are reported. All 13 pass on P01.
+
+| Id | Severity | Rule |
+| --- | --- | --- |
+| PL01 | error | No timestamp after the extract date |
+| PL02 | error | No order before its buyer's Contact was created |
+| PL03 | error | Every purchase event has an add-to-cart earlier in the same visit |
+| PL04 | error | Every web order has its purchase event, and every purchase event its web order |
+| PL05 | warning | A visit has 1–30 events |
+| PL06 | warning | No event earlier than its visit's start |
+| PL07 | warning | Engagement time per event at most 30 minutes |
+| PL08 | error | Order total equals the sum of its line totals |
+| PL09 | warning | Line total equals quantity × unit price − discount (a known Salesforce quirk, so a warning) |
+| PL10 | error | Every order has lines; quantities are whole numbers of at least 1 |
+| PL11 | warning | Order total above 0 and at most 500 |
+| PL12 | warning | Age 13–110 at the extract date |
+| PL13 | warning | Phone numbers in E.164 after harmonization |
+
+**End-to-end checks (gate 5).** For every user of every profile: no stage quarantines rows; the Contact resolves to one known customer; every `must_trigger` evidence code supports and no `must_not` code does; customer_360 matches the `golden` values and the customer is in the named audience. The test is generic, so a new profile needs only its spec. A deliberate break of P01's expectations produced 10 failures, which shows the test can fail.
+
+## Seasonal baseline
+
+Decision (2026-11-24): signal rules measure a customer's change beyond the change everyone shows in the same months, because realistic US seasonality imitates Hidden Signals. The window (Aug–Oct) contains back to school and Halloween, which push lunchbox singles and chocolate minis into every snack buyer's basket; the baseline (May–Jul) contains July 4 and Memorial Day sharing packs. A settled customer's small-pack share therefore rises between the two periods without any change of need, and today's HS01 rule (`indulgent_small_pack_share` rising by 0.25) would flag them.
+
+**The rule change.** For each indicator, the expected change is the median change across all customers active in both periods (the population baseline). Evidence fires on the customer's excess change:
+
+```latex
+\text{excess} = (w_c - b_c) - \operatorname{median}_{j}(w_j - b_j)
+```
+
+where *b* and *w* are baseline and window values for customer *c* and every comparable customer *j*. "Rising" then means excess ≥ the indicator's threshold. The median keeps the baseline stable while positives are a minority.
+
+| Indicator | Seasonal push between May–Jul and Aug–Oct | Adjusted |
+| --- | --- | --- |
+| indulgent_small_pack_share | Up: lunchbox singles, Halloween minis | Yes |
+| indulgent_with_bfy_share | Slightly up: lunchbox singles include Wellness | Yes |
+| orders_total, indulgent_orders | Up in Halloween weeks, down after July 4 | Yes |
+| theme_views (treat occasion, gifting) | Up around Halloween | Yes |
+| Profile and question evidence | None | No |
+
+**Status: built (2026-11-24).** Indicators carry `seasonal_adjust` in `indicator_catalog.csv` (the order indicators and treat-occasion content); `customer_signal_change` records `expected_change` and `excess_change` next to the raw change, so every decision can be traced. Two companion rules came with it:
+
+- **Minimum data.** A share needs at least 3 orders, units or sessions underneath it in each period; otherwise it is insufficient data. One P17 customer had a "100%" co-purchase share from a single order.
+- **Chance tolerance.** A control spec may allow a small share of its users (20%) to trip a noisy order item by chance; the golden status must still be right for every user, because convergence is what protects the conclusion.
+
+Measured seasonal baseline on the current population (P01, P16, P17; 30 customers), window Aug–Oct vs baseline May–Jul:
+
+| Indicator | Expected change |
+| --- | --- |
+| Indulgent small-pack share | +0.39 |
+| Indulgent orders with better-for-you | +0.29 |
+| Better-for-you units | −1 |
+| Orders, indulgent orders, treat-occasion views, sourcing-claim units | 0 |
+
+| Profile | Before (raw rules) | After |
+| --- | --- | --- |
+| P01 Mindful Treater | 10 supported | 10 supported |
+| P16 Settled Loyalist | 5 tripped pack mix or co-purchase | 0 tripped; all 10 none |
+| P17 Promo-Driven Family Shopper | 6 tripped pack mix or co-purchase | 0 tripped; all 10 none |
+
+While one profile is a large share of the population its own change lifts the median (P01 is a third of it today), so P01's spec keeps margins above the baseline: pack-mix change at least 0.7 and co-purchase change at least 0.6. The effect shrinks as more profiles join.
+
+## How to run it and add a profile
+
+One-time setup creates the project's Python 3.12 environment with the pinned packages (pydantic, PyYAML, Faker, numpy, jsonschema, pytest):
+
+```bash
+uv venv --python 3.12 .venv
+uv pip install --python .venv/bin/python -r requirements-datagen.txt
+```
+
+Generate the raw sample from every spec (or only some), then run the pipeline and the tests:
+
+```bash
+.venv/bin/python -m datagen.build              # all specs; P01 P02 for some; prints gate 1 and gate 3
+.venv/bin/python -m datagen.realism            # gate 3 report on the current raw sample
+.venv/bin/python scripts/harmonize.py
+.venv/bin/python scripts/check_plausibility.py    # gate 4; exit 1 on error rules
+.venv/bin/python scripts/build_curated_domain.py
+.venv/bin/python scripts/build_curated_signals.py
+.venv/bin/python scripts/build_golden_schema.py
+.venv/bin/python scripts/build_golden.py
+.venv/bin/python -m pytest datagen/tests       # rebuilds and reruns everything end to end
+```
+
+The build prints each source file with its row count and contract status, then every user's measures against its constraints. Every run rewrites the full extract of each source from all specs, so files never mix runs.
+
+**Adding a profile**
+
+1. Write `datagen/specs/Pnn_<name>.yaml` from the Segments & profiles tab: users and personas, identity, profile attributes, phases, constraints mirroring the use case's evidence rules, a boundary user, and `expect`.
+2. Add any evidence rules, indicators or content topics the use case needs to the signal model and contracts first (schema before data).
+3. Write `datagen/tests/test_pnn_raw.py`: recompute the use case's measures from the raw files.
+4. Build and run the tests. A user who cannot meet the constraints after 400 draws fails loudly with the constraint it missed; fix the spec, not the generator.
+5. If the profile defines a new audience, add a row to `data_model/golden_model/audiences.csv`.
+6. Commit spec, test and regenerated data together, and update the status table below.
+
+## Status by profile
+
+HS01 is complete and verified from raw through golden with the seasonal baseline in place: P01 10 supported, P02 10 counter, P16 and P17 20 none (147 tests pass). Next: HS04 (P04, P05, then the HS01/HS04 ambiguous P03), which needs a values signal theme and HS04 evidence rules first.
+
+| Profile | Use case and role | Users | Status | Notes |
+| --- | --- | --- | --- | --- |
+| P01 Mindful Treater | HS01 positive | 10 | Verified end to end | All 10 supported; 7/7 evidence; in hs01_balance_treaters. Pack mix and co-purchase hold beyond the seasonal baseline |
+| P02 Cutting Back | HS01 negative control | 10 | Verified end to end | All 10 counter (category exit + restriction-led content). New raw topic `sugar_reduction` maps to `restriction`; Halloween and back-to-school treats off for this profile |
+| P03 Treat & Values Juggler | HS01 / HS04 ambiguous | 10 | Not started | Needs HS04 evidence rules |
+| P04 Values-Led Switcher | HS04 positive | 10 | Not started | Needs a `values` signal theme |
+| P05 Claim-Curious Browser | HS04 negative control | 10 | Not started | |
+| P06 Restarter | HS08 positive | 10 | Not started | Needs a content level tag |
+| P07 Drifting Away | HS08 negative control | 10 | Not started | |
+| P08 Seasonal Pauser | HS08 ambiguous | 10 | Not started | Sunscreen seasonality already in place |
+| P09 Ritual Adapter | HS02 positive | 10 | Not started | Needs an `occasion_ideas` raw topic |
+| P10 Promo Pack Switcher | HS02 negative control | 10 | Not started | |
+| P11 Routine Builder | HS03 positive | 10 | Not started | Includes anonymous-then-login stitching |
+| P12 One-off Browser | HS03 negative control | 10 | Not started | |
+| P13 Undecided Comparer | HS09 positive | 10 | Not started | |
+| P14 Life-Stage Shifter | HS10 positive | 10 | Not started | Needs a second dated profile row per change |
+| P15 Fading Favourite | HS05 / HS01 ambiguous | 10 | Not started | |
+| P16 Settled Loyalist | Control | 10 | Verified end to end | All 10 none; holiday baskets no longer trip pack mix or co-purchase (seasonal baseline) |
+| P17 Promo-Driven Family Shopper | Control | 10 | Verified end to end | Orders cluster in FAMILY20 holiday windows, phone orders included. Exposed the weak status rule (all 10 were 'supported'); now all 10 none with the seasonal baseline |
+| P18 Anonymous Explorer | Identity control | 10 browsers | Not started | Not counted as customers |
