@@ -43,7 +43,7 @@ phases:
     channel_mix: {app: 0.75, web: 0.25}
     basket:
       - {pool: indulgent_small, qty: [1, 2]}
-      - {skus: [CKI-WEL-SGL-045, CKI-WEL-SHR-250], qty: [1, 1], share_of_orders: 0.6}
+      - {skus: [CKI-WEL-SGL-045, CKI-WEL-SHR-250], qty: [1, 1], share_of_orders: 0.75}
     explore_sessions_per_month: [1, 2]
     explore_topics: {indulgence_treats: 0.35, mindful_balance: 0.3, portion_guidance: 0.2, nutrition_facts: 0.15}
     question_searches: [1, 3]
@@ -53,7 +53,7 @@ phases:
     channel_mix: {app: 0.75, web: 0.25}
     basket:
       - {pool: indulgent_small, qty: [1, 2]}
-      - {skus: [CKI-WEL-SGL-045, CKI-WEL-SHR-250], qty: [1, 1], share_of_orders: 0.6}
+      - {skus: [CKI-WEL-SGL-045, CKI-WEL-SHR-250], qty: [1, 1], share_of_orders: 0.75}
     explore_sessions_per_month: [0, 1]
     explore_topics: {indulgence_treats: 0.35, mindful_balance: 0.3, portion_guidance: 0.2, nutrition_facts: 0.15}
 
@@ -65,10 +65,11 @@ constraints:
   window.conversion_share: "<= 0.5"                      # HS01_WEB_UNSETTLED_RETURNS
   window.theme_views.treat_occasion: ">= 1"              # HS01_WEB_THEME_MIX
   window.theme_views.balance_or_wellness: ">= 1"         # HS01_WEB_THEME_MIX
+  window.multi_theme_sessions: ">= 2"                    # HS01_WEB_THEME_MIX: visits that mix themes
   window.question_searches: ">= 1"                       # HS01_WEB_QUESTIONS
   window.indulgent_orders: ">= 1"                        # HS01_ORD_CONTINUED_TREATS
-  change.indulgent_small_pack_share: ">= 0.25"           # HS01_ORD_PACK_MIX (rising)
-  change.indulgent_with_bfy_share: ">= 0.25"             # HS01_ORD_CO_PURCHASE (rising)
+  change.indulgent_small_pack_share: ">= 0.7"            # HS01_ORD_PACK_MIX: rising beyond the seasonal baseline (~0.35-0.4) by 0.25+
+  change.indulgent_with_bfy_share: ">= 0.6"              # HS01_ORD_CO_PURCHASE: rising beyond the seasonal baseline (~0.2-0.3) by 0.25+
   profile.declared_balance_in_window: "true"             # HS01_PROFILE_DECLARED_BALANCE
   window.promotion_orders: "== 0"                        # must not: promotion-driven change
   window.restriction_views: "== 0"                       # must not: HS01_COUNTER_RESTRICTION

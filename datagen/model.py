@@ -178,8 +178,9 @@ class Boundary(Strict):
 class Expect(Strict):
     must_trigger: list[str] = []
     must_not: list[str] = []
-    # must_not codes that realistic seasonality trips until signal rules use the seasonal baseline (reported as xfail)
-    seasonal_pending: list[str] = []
+    # must_not codes a single user may trip by chance (noisy order items); the share of users tripping each must stay at
+    # or below the tolerance. Convergence protects the conclusion, so golden expectations still hold for every user.
+    chance_tolerance: dict[str, float] = {}
     golden: dict[str, str] = {}                 # value, or "!value" for "anything but"; audience: "!id" = not a member
 
 

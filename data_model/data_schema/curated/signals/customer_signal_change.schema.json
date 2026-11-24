@@ -27,7 +27,9 @@
     "customer_id_namespace": "6f1d3c2a-8b4e-5a7f-9c0d-2e4b6a8c0f13 (same as the customer model)",
     "natural_language_search": "search_term with 4 or more words, or starting with is / how / can / what / why / should / does / which",
     "content_event": "digital_event with content_group in (inspiration, nutrition, recipes, occasions, sustainability)",
-    "valid_order": "sales_order with order_status <> 'cancelled'"
+    "valid_order": "sales_order with order_status <> 'cancelled'",
+    "seasonal_baseline": "For indicators with seasonal_adjust = true, rising / declining / stable are judged on excess_change = change - median change of all comparable customers over the same months; new / stopped / no_activity are judged on raw activity.",
+    "share_minimum": "A share indicator needs a denominator of at least 3 (orders, units or sessions) in a period; otherwise it is insufficient_data."
   },
   "x-indicators": [
     {
@@ -37,6 +39,7 @@
       "value_type": "count",
       "formula": "sum(sessions)",
       "threshold": "2",
+      "seasonal_adjust": "false",
       "description": "Visits",
       "used_by": "HS01;HS08"
     },
@@ -47,6 +50,7 @@
       "value_type": "count",
       "formula": "sum(returning_sessions)",
       "threshold": "2",
+      "seasonal_adjust": "false",
       "description": "Visits by a returning browser",
       "used_by": "HS01;HS08"
     },
@@ -57,6 +61,7 @@
       "value_type": "count",
       "formula": "sum(multi_theme_sessions)",
       "threshold": "2",
+      "seasonal_adjust": "false",
       "description": "Visits moving between signal themes",
       "used_by": "HS01"
     },
@@ -67,6 +72,7 @@
       "value_type": "count",
       "formula": "sum(content_engaged_seconds) / 60",
       "threshold": "5",
+      "seasonal_adjust": "false",
       "description": "Minutes reading content",
       "used_by": "HS01;HS03"
     },
@@ -77,6 +83,7 @@
       "value_type": "count",
       "formula": "sum(natural_language_searches)",
       "threshold": "1",
+      "seasonal_adjust": "false",
       "description": "Question-like searches",
       "used_by": "HS01;HS09"
     },
@@ -87,6 +94,7 @@
       "value_type": "share",
       "formula": "sum(purchase_sessions) / sum(sessions)",
       "threshold": "0.20",
+      "seasonal_adjust": "false",
       "description": "Share of visits ending in a purchase (settled path)",
       "used_by": "HS01;HS09"
     },
@@ -97,6 +105,7 @@
       "value_type": "count",
       "formula": "sum(content_views where signal_theme = treat_occasion)",
       "threshold": "2",
+      "seasonal_adjust": "true",
       "description": "Treat / occasion content views",
       "used_by": "HS01;HS02;HS07"
     },
@@ -107,6 +116,7 @@
       "value_type": "count",
       "formula": "sum(content_views where signal_theme = balance)",
       "threshold": "2",
+      "seasonal_adjust": "false",
       "description": "Balance / portion content views",
       "used_by": "HS01"
     },
@@ -117,6 +127,7 @@
       "value_type": "count",
       "formula": "sum(content_views where signal_theme = wellness)",
       "threshold": "2",
+      "seasonal_adjust": "false",
       "description": "Nutrition / wellness content views",
       "used_by": "HS01;HS04"
     },
@@ -127,6 +138,7 @@
       "value_type": "count",
       "formula": "sum(content_views where signal_theme = restriction)",
       "threshold": "2",
+      "seasonal_adjust": "false",
       "description": "Restriction content views",
       "used_by": "HS01"
     },
@@ -137,6 +149,7 @@
       "value_type": "count",
       "formula": "sum(orders)",
       "threshold": "1",
+      "seasonal_adjust": "true",
       "description": "Orders",
       "used_by": "HS01;HS05;HS08"
     },
@@ -147,6 +160,7 @@
       "value_type": "count",
       "formula": "sum(indulgent_orders)",
       "threshold": "1",
+      "seasonal_adjust": "true",
       "description": "Orders containing an indulgent product",
       "used_by": "HS01;HS05"
     },
@@ -157,6 +171,7 @@
       "value_type": "share",
       "formula": "sum(indulgent_small_pack_units) / sum(indulgent_small_pack_units + indulgent_large_pack_units)",
       "threshold": "0.25",
+      "seasonal_adjust": "true",
       "description": "Share of indulgent units bought in mini / single packs",
       "used_by": "HS01"
     },
@@ -167,6 +182,7 @@
       "value_type": "share",
       "formula": "sum(indulgent_with_better_for_you_orders) / sum(indulgent_orders)",
       "threshold": "0.25",
+      "seasonal_adjust": "true",
       "description": "Share of indulgent orders that also contain better-for-you",
       "used_by": "HS01"
     },
@@ -177,6 +193,7 @@
       "value_type": "count",
       "formula": "sum(better_for_you_units)",
       "threshold": "2",
+      "seasonal_adjust": "true",
       "description": "Better-for-you units",
       "used_by": "HS01;HS04"
     },
@@ -187,6 +204,7 @@
       "value_type": "count",
       "formula": "sum(sourcing_claim_units)",
       "threshold": "1",
+      "seasonal_adjust": "true",
       "description": "Units with a sourcing claim",
       "used_by": "HS04"
     }
@@ -205,6 +223,9 @@
     "baseline_value",
     "window_value",
     "change",
+    "expected_change",
+    "excess_change",
+    "seasonal_adjusted",
     "direction",
     "threshold",
     "baseline_period",
@@ -217,6 +238,7 @@
     "customer_id",
     "indicator_code",
     "source_domain",
+    "seasonal_adjusted",
     "direction",
     "threshold",
     "baseline_period",
@@ -272,6 +294,30 @@
       "description": "Absolute change (counts) or points (shares)",
       "x-derivation": "window_value - baseline_value",
       "x-curated-type": "number"
+    },
+    "expected_change": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Change everyone shows in the same months (seasonal baseline)",
+      "x-derivation": "median(window_value - baseline_value) over customers with activity in either period and values in both (population baseline, same months)",
+      "x-curated-type": "number"
+    },
+    "excess_change": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Change beyond the seasonal baseline",
+      "x-derivation": "change - expected_change when seasonal_adjusted; else change",
+      "x-curated-type": "number"
+    },
+    "seasonal_adjusted": {
+      "type": "boolean",
+      "description": "True when direction is judged on excess_change",
+      "x-derivation": "indicator_catalog.seasonal_adjust",
+      "x-curated-type": "boolean"
     },
     "direction": {
       "type": "string",

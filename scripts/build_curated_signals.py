@@ -10,7 +10,7 @@ Output validated against data_model/data_schema/curated/signals/*.schema.json; d
 
 Usage: python scripts/build_curated_signals.py      (run after scripts/build_curated_domain.py)
 """
-import csv, json, re
+import csv, json, re, statistics
 from collections import defaultdict
 from pathlib import Path
 
@@ -164,6 +164,7 @@ mix_rows = [{"customer_id": c, "month": m, "category": cat, "indulgence_tier": t
 # ---------------------------------------------------------------- indicators: 3 vs 3 months
 TABLES = {"customer_web_activity_monthly": web_rows, "customer_content_theme_monthly": theme_rows, "customer_purchase_monthly": buy_rows}
 indicators = list(csv.DictReader((SM / "indicator_catalog.csv").open(encoding="utf-8")))
+MIN_SHARE_DENOMINATOR = 3   # a share needs at least 3 orders / units / sessions underneath it in a period
 
 
 def period_value(ind, cust, months):
@@ -179,13 +180,23 @@ def period_value(ind, cust, months):
     parts = re.findall(r"sum\(([^)]*)\)", ind["formula"])
     if " / sum(" in ind["formula"]:
         den = total(parts[1])
-        return round(total(parts[0]) / den, 4) if den else None
+        return round(total(parts[0]) / den, 4) if den >= MIN_SHARE_DENOMINATOR else None   # too little data -> insufficient
     v = total(parts[0])
     m = re.search(r"\)\s*/\s*(\d+)$", ind["formula"])
     return round(v / float(m.group(1)), 2) if m else v
 
 
-def direction(ind, b, w):
+MIN_POPULATION = 5   # fewer comparable customers than this -> no seasonal adjustment (expected change 0)
+
+
+def comparable(ind, b, w):
+    """Customers whose change can be judged: shares with values in both periods; counts active in both periods."""
+    return (b is not None and w is not None) if ind["value_type"] == "share" else bool(b) and bool(w)
+
+
+def direction(ind, b, w, expected=0.0):
+    """new / stopped / no_activity / insufficient_data on raw activity; rising / declining / stable on the change
+    beyond `expected` (the seasonal baseline) for seasonally adjusted indicators."""
     thr = float(ind["threshold"])
     if ind["value_type"] == "share":
         if b is None or w is None:
@@ -197,19 +208,34 @@ def direction(ind, b, w):
             return "new"
         if not w:
             return "stopped"
-    ch = w - b
+    ch = (w - b) - expected
     return "rising" if ch >= thr else "declining" if ch <= -thr else "stable"
 
 
 active = sorted({r["customer_id"] for t in TABLES.values() for r in t if r["month"] in BASELINE + WINDOW})
+values = {(cust, ind["indicator_code"]): (period_value(ind, cust, BASELINE), period_value(ind, cust, WINDOW))
+          for cust in active for ind in indicators}
+# seasonal baseline: the median change of comparable customers over the same months, per indicator
+expected_change = {}
+for ind in indicators:
+    if ind["seasonal_adjust"] != "true":
+        continue
+    changes = [w - b for (c, code), (b, w) in values.items() if code == ind["indicator_code"] and comparable(ind, b, w)]
+    expected_change[ind["indicator_code"]] = round(statistics.median(changes), 4) if len(changes) >= MIN_POPULATION else 0.0
 change_rows = []
 for cust in active:
     for ind in indicators:
-        b, w = period_value(ind, cust, BASELINE), period_value(ind, cust, WINDOW)
-        change_rows.append({"customer_id": cust, "indicator_code": ind["indicator_code"], "source_domain": ind["source_domain"],
-                            "baseline_value": b, "window_value": w, "change": round(w - b, 4) if b is not None and w is not None else None,
-                            "direction": direction(ind, b, w), "threshold": float(ind["threshold"]),
+        code = ind["indicator_code"]
+        b, w = values[(cust, code)]
+        ch = round(w - b, 4) if b is not None and w is not None else None
+        exp = expected_change.get(code)
+        change_rows.append({"customer_id": cust, "indicator_code": code, "source_domain": ind["source_domain"],
+                            "baseline_value": b, "window_value": w, "change": ch, "expected_change": exp,
+                            "excess_change": round(ch - exp, 4) if ch is not None and exp is not None else ch,
+                            "seasonal_adjusted": code in expected_change,
+                            "direction": direction(ind, b, w, exp or 0.0), "threshold": float(ind["threshold"]),
                             "baseline_period": BASELINE_PERIOD, "window_period": WINDOW_PERIOD, "as_of_date": AS_OF})
+print("seasonal baseline (expected change, window vs baseline):", {k: v for k, v in expected_change.items()})
 
 # ---------------------------------------------------------------- Hidden Signals evidence
 evidence = list(csv.DictReader((SM / "hs_evidence_catalog.csv").open(encoding="utf-8")))

@@ -25,7 +25,9 @@
     "customer_id_namespace": "6f1d3c2a-8b4e-5a7f-9c0d-2e4b6a8c0f13 (same as the customer model)",
     "natural_language_search": "search_term with 4 or more words, or starting with is / how / can / what / why / should / does / which",
     "content_event": "digital_event with content_group in (inspiration, nutrition, recipes, occasions, sustainability)",
-    "valid_order": "sales_order with order_status <> 'cancelled'"
+    "valid_order": "sales_order with order_status <> 'cancelled'",
+    "seasonal_baseline": "For indicators with seasonal_adjust = true, rising / declining / stable are judged on excess_change = change - median change of all comparable customers over the same months; new / stopped / no_activity are judged on raw activity.",
+    "share_minimum": "A share indicator needs a denominator of at least 3 (orders, units or sessions) in a period; otherwise it is insufficient_data."
   },
   "x-attribution": "A session belongs to the customer its browser_ref resolves to (so anonymous sessions attach retroactively once the browser is identified); login_ref is used when the browser is unresolved.",
   "x-conventions": {

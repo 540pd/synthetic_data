@@ -57,6 +57,9 @@ customer_signal_change,source_domain,string,true,false,engagement;commerce,indic
 customer_signal_change,baseline_value,number,false,false,,indicator_catalog.formula over the baseline months (null when the denominator is 0),Value in the 3 baseline months
 customer_signal_change,window_value,number,false,false,,indicator_catalog.formula over the window months (null when the denominator is 0),Value in the 3 window months
 customer_signal_change,change,number,false,false,,window_value - baseline_value,Absolute change (counts) or points (shares)
+customer_signal_change,expected_change,number,false,false,,"median(window_value - baseline_value) over customers with activity in either period and values in both (population baseline, same months)",Change everyone shows in the same months (seasonal baseline)
+customer_signal_change,excess_change,number,false,false,,change - expected_change when seasonal_adjusted; else change,Change beyond the seasonal baseline
+customer_signal_change,seasonal_adjusted,boolean,true,false,,indicator_catalog.seasonal_adjust,True when direction is judged on excess_change
 customer_signal_change,direction,string,true,false,rising;stable;declining;new;stopped;no_activity;insufficient_data,rising if change >= threshold; declining if change <= -threshold; stable otherwise; new if baseline 0 and window > 0 (counts); stopped if baseline > 0 and window 0 (counts); no_activity if both 0; insufficient_data if a share has no denominator in either period,Direction of change
 customer_signal_change,threshold,number,true,false,,indicator_catalog.threshold,Threshold applied
 customer_signal_change,baseline_period,string,true,false,,parameters.baseline,Months compared

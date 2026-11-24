@@ -1,17 +1,17 @@
-indicator_code,source_domain,source_table,value_type,formula,threshold,description,used_by
-web_sessions,engagement,customer_web_activity_monthly,count,sum(sessions),2,Visits,HS01;HS08
-web_returning_sessions,engagement,customer_web_activity_monthly,count,sum(returning_sessions),2,Visits by a returning browser,HS01;HS08
-web_multi_theme_sessions,engagement,customer_web_activity_monthly,count,sum(multi_theme_sessions),2,Visits moving between signal themes,HS01
-web_content_engaged_minutes,engagement,customer_web_activity_monthly,count,sum(content_engaged_seconds) / 60,5,Minutes reading content,HS01;HS03
-web_natural_language_searches,engagement,customer_web_activity_monthly,count,sum(natural_language_searches),1,Question-like searches,HS01;HS09
-web_conversion_share,engagement,customer_web_activity_monthly,share,sum(purchase_sessions) / sum(sessions),0.20,Share of visits ending in a purchase (settled path),HS01;HS09
-theme_views_treat_occasion,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = treat_occasion),2,Treat / occasion content views,HS01;HS02;HS07
-theme_views_balance,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = balance),2,Balance / portion content views,HS01
-theme_views_wellness,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = wellness),2,Nutrition / wellness content views,HS01;HS04
-theme_views_restriction,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = restriction),2,Restriction content views,HS01
-orders_total,commerce,customer_purchase_monthly,count,sum(orders),1,Orders,HS01;HS05;HS08
-indulgent_orders,commerce,customer_purchase_monthly,count,sum(indulgent_orders),1,Orders containing an indulgent product,HS01;HS05
-indulgent_small_pack_share,commerce,customer_purchase_monthly,share,sum(indulgent_small_pack_units) / sum(indulgent_small_pack_units + indulgent_large_pack_units),0.25,Share of indulgent units bought in mini / single packs,HS01
-indulgent_with_bfy_share,commerce,customer_purchase_monthly,share,sum(indulgent_with_better_for_you_orders) / sum(indulgent_orders),0.25,Share of indulgent orders that also contain better-for-you,HS01
-better_for_you_units,commerce,customer_purchase_monthly,count,sum(better_for_you_units),2,Better-for-you units,HS01;HS04
-sourcing_claim_units,commerce,customer_purchase_monthly,count,sum(sourcing_claim_units),1,Units with a sourcing claim,HS04
+indicator_code,source_domain,source_table,value_type,formula,threshold,seasonal_adjust,description,used_by
+web_sessions,engagement,customer_web_activity_monthly,count,sum(sessions),2,false,Visits,HS01;HS08
+web_returning_sessions,engagement,customer_web_activity_monthly,count,sum(returning_sessions),2,false,Visits by a returning browser,HS01;HS08
+web_multi_theme_sessions,engagement,customer_web_activity_monthly,count,sum(multi_theme_sessions),2,false,Visits moving between signal themes,HS01
+web_content_engaged_minutes,engagement,customer_web_activity_monthly,count,sum(content_engaged_seconds) / 60,5,false,Minutes reading content,HS01;HS03
+web_natural_language_searches,engagement,customer_web_activity_monthly,count,sum(natural_language_searches),1,false,Question-like searches,HS01;HS09
+web_conversion_share,engagement,customer_web_activity_monthly,share,sum(purchase_sessions) / sum(sessions),0.20,false,Share of visits ending in a purchase (settled path),HS01;HS09
+theme_views_treat_occasion,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = treat_occasion),2,true,Treat / occasion content views,HS01;HS02;HS07
+theme_views_balance,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = balance),2,false,Balance / portion content views,HS01
+theme_views_wellness,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = wellness),2,false,Nutrition / wellness content views,HS01;HS04
+theme_views_restriction,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = restriction),2,false,Restriction content views,HS01
+orders_total,commerce,customer_purchase_monthly,count,sum(orders),1,true,Orders,HS01;HS05;HS08
+indulgent_orders,commerce,customer_purchase_monthly,count,sum(indulgent_orders),1,true,Orders containing an indulgent product,HS01;HS05
+indulgent_small_pack_share,commerce,customer_purchase_monthly,share,sum(indulgent_small_pack_units) / sum(indulgent_small_pack_units + indulgent_large_pack_units),0.25,true,Share of indulgent units bought in mini / single packs,HS01
+indulgent_with_bfy_share,commerce,customer_purchase_monthly,share,sum(indulgent_with_better_for_you_orders) / sum(indulgent_orders),0.25,true,Share of indulgent orders that also contain better-for-you,HS01
+better_for_you_units,commerce,customer_purchase_monthly,count,sum(better_for_you_units),2,true,Better-for-you units,HS01;HS04
+sourcing_claim_units,commerce,customer_purchase_monthly,count,sum(sourcing_claim_units),1,true,Units with a sourcing claim,HS04

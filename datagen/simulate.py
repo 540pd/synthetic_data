@@ -318,6 +318,12 @@ def metrics(cfg: Config, u: User) -> dict:
         for th, n in themes.items():
             p[f"theme_views.{th}"] = n
         p["theme_views.balance_or_wellness"] = themes.get("balance", 0) + themes.get("wellness", 0)
+        mixed = 0
+        for s in ss:                                    # visits whose content spans 2+ signal themes (curated: multi_theme_sessions)
+            th = {catalog.TOPIC_THEME.get(catalog.CONTENT[st.path][2]) for st in s.steps
+                  if st.path in catalog.CONTENT and catalog.CONTENT[st.path][1] in CONTENT_GROUPS} - {None}
+            mixed += len(th) >= 2
+        p["multi_theme_sessions"] = mixed
         p["restriction_views"] = themes.get("restriction", 0)
         out.update({f"{name}.{k}": v for k, v in p.items()})
     for k in ("indulgent_small_pack_share", "indulgent_with_bfy_share"):

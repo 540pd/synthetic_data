@@ -3,11 +3,11 @@
   "stage": "harmonized",
   "tables": {
     "clickstream_events": {
-      "rows": 1419,
+      "rows": 1437,
       "quarantined": 0,
       "file": "data/harmonized/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.csv",
       "by_source": {
-        "web_analytics:event": 1419
+        "web_analytics:event": 1437
       }
     },
     "contact": {
@@ -19,19 +19,19 @@
       }
     },
     "salesforce_order": {
-      "rows": 385,
+      "rows": 384,
       "quarantined": 0,
       "file": "data/harmonized/commercial/commerce/salesforce/order_management/salesforce_order.csv",
       "by_source": {
-        "salesforce:Order": 385
+        "salesforce:Order": 384
       }
     },
     "salesforce_order_item": {
-      "rows": 590,
+      "rows": 610,
       "quarantined": 0,
       "file": "data/harmonized/commercial/commerce/salesforce/order_management/salesforce_order_item.csv",
       "by_source": {
-        "salesforce:OrderItem": 590
+        "salesforce:OrderItem": 610
       }
     },
     "salesforce_product": {

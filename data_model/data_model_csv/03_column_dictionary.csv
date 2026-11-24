@@ -1035,11 +1035,14 @@ Curated,signals,customer_signal_change,3,source_domain,string,,Y,N,,,,engagement
 Curated,signals,customer_signal_change,4,baseline_value,number,,N,N,,,,,,Value in the 3 baseline months,indicator_catalog.formula over the baseline months (null when the denominator is 0),Built
 Curated,signals,customer_signal_change,5,window_value,number,,N,N,,,,,,Value in the 3 window months,indicator_catalog.formula over the window months (null when the denominator is 0),Built
 Curated,signals,customer_signal_change,6,change,number,,N,N,,,,,,Absolute change (counts) or points (shares),window_value - baseline_value,Built
-Curated,signals,customer_signal_change,7,direction,string,,Y,N,,,,rising;stable;declining;new;stopped;no_activity;insufficient_data,,Direction of change,rising if change >= threshold; declining if change <= -threshold; stable otherwise; new if baseline 0 and window > 0 (counts); stopped if baseline > 0 and window 0 (counts); no_activity if both 0; insufficient_data if a share has no denominator in either period,Built
-Curated,signals,customer_signal_change,8,threshold,number,,Y,N,,,,,,Threshold applied,indicator_catalog.threshold,Built
-Curated,signals,customer_signal_change,9,baseline_period,string,,Y,N,,,,,,Months compared,parameters.baseline,Built
-Curated,signals,customer_signal_change,10,window_period,string,,Y,N,,,,,,Months compared,parameters.window,Built
-Curated,signals,customer_signal_change,11,as_of_date,date,,Y,N,,,,,,As-of date,parameters.as_of_date,Built
+Curated,signals,customer_signal_change,7,expected_change,number,,N,N,,,,,,Change everyone shows in the same months (seasonal baseline),"median(window_value - baseline_value) over customers with activity in either period and values in both (population baseline, same months)",Built
+Curated,signals,customer_signal_change,8,excess_change,number,,N,N,,,,,,Change beyond the seasonal baseline,change - expected_change when seasonal_adjusted; else change,Built
+Curated,signals,customer_signal_change,9,seasonal_adjusted,boolean,,Y,N,,,,,,True when direction is judged on excess_change,indicator_catalog.seasonal_adjust,Built
+Curated,signals,customer_signal_change,10,direction,string,,Y,N,,,,rising;stable;declining;new;stopped;no_activity;insufficient_data,,Direction of change,rising if change >= threshold; declining if change <= -threshold; stable otherwise; new if baseline 0 and window > 0 (counts); stopped if baseline > 0 and window 0 (counts); no_activity if both 0; insufficient_data if a share has no denominator in either period,Built
+Curated,signals,customer_signal_change,11,threshold,number,,Y,N,,,,,,Threshold applied,indicator_catalog.threshold,Built
+Curated,signals,customer_signal_change,12,baseline_period,string,,Y,N,,,,,,Months compared,parameters.baseline,Built
+Curated,signals,customer_signal_change,13,window_period,string,,Y,N,,,,,,Months compared,parameters.window,Built
+Curated,signals,customer_signal_change,14,as_of_date,date,,Y,N,,,,,,As-of date,parameters.as_of_date,Built
 Curated,signals,customer_web_activity_monthly,1,customer_id,string,,Y,Y,,,,,,Customer,customer of the session (table attribution),Built
 Curated,signals,customer_web_activity_monthly,2,month,string,,Y,Y,,,,,,Calendar month,format(session_start_at; 'YYYY-MM'),Built
 Curated,signals,customer_web_activity_monthly,3,sessions,integer,,Y,N,,,,,,Visits,count(distinct session_id),Built
