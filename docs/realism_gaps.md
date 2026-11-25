@@ -1,0 +1,45 @@
+# Realism gaps
+
+> Snapshot of the "Realism gaps" tab of the live Claude Doc [CDF Customer Data Schema — Status](https://claude.ai/artifact/N278hi3tNujqAwHQEfM8Ak), exported 2026-11-25. Status and priority are tracked in the live doc.
+
+The synthetic data is cleaner than real CPG data in 19 ways. The riskiest are those that fake a Hidden Signal, such as an out-of-stock substitution that looks like a format switch. Returns, refunds and cancellations were the first gap closed (commit 08b28ba, 2026-11-25).
+
+## Backlog
+
+Priority 1 gaps are the ones most likely to fake a Hidden Signal or break identity. Each closes model first, then data, with a control profile proving no false trigger.
+
+| ID | Gap | Area | In our data today | Risk to Hidden Signals | Plan | Priority | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| G01 | Out of stock, substitutions, backorders | Commerce | Every line fulfilled as ordered | A forced switch looks like a format or brand change (HS02, HS05) | Partial fulfilment and substitute lines; a control profile must not trigger HS02 or HS05 | 1 - next | Not started |
+| G02 | Price rises, pack-size changes, launches, discontinuations | Product | 16 products, one list price each, none inactive | Fewer units or a new SKU may just be the catalogue changing (HS04, HS05) | Dated price history, one resized SKU, one launch, one discontinued SKU (IsActive false); control profile | 1 - next | Not started |
+| G03 | Cookie churn (Safari, ad-blockers) | Identity | At most 2 browser ids per user, mean 1.26 | Anonymous history splits; the HS03 anonymous-to-known path weakens | 3–10 browser ids per user; identity resolution must still stitch on login | 1 - next | Not started |
+| G04 | Duplicate contacts and merges | Identity | 170 contacts, 170 emails, no MasterRecordId | Two half-customers, each below the thresholds | Duplicates with a second email; some merged (MasterRecordId, loser deleted) | 1 - next | Not started |
+| G05 | Purchase events lost to ad-blockers or consent denial | Web | Every web order has its purchase event; PL04 is an error | Real data fails the gate; web evidence undercounts | Drop 5–15% of purchase events; PL04 becomes a warning with a tolerance | 2 - soon | Not started |
+| G06 | Bots, crawlers, internal and QA traffic | Web | None | Inflated content-theme views (HS01, HS03 web evidence) | Bot and internal visits plus a filter rule | 2 - soon | Not started |
+| G07 | Subscriptions with skips, pauses and cancels | Commerce | None | A skipped delivery reads as a lapse (HS08, replenishment rhythm) | Subscription orders on a cadence; control: a skipper is not a restarter | 2 - soon | Not started |
+| G08 | Gifting and ship-to another person | Commerce | Bill-to always equals ship-to, same address | Holiday gifts inflate treat and occasion signals; household inference | Gift orders to another address around holidays | 2 - soon | Not started |
+| G09 | Erasure and consent withdrawn mid-period | Identity, consent | No deleted contacts; no consent on web events | Signals kept and audiences built for people who opted out | An erasure request and a mid-window opt-out; audiences must drop them | 2 - soon | Not started |
+| G10 | Stock-up and bulk buyers | Commerce | At most 4 units on a line | One large order swings every monthly measure | Occasional 20–40 unit orders; signals must stay robust | 3 - later | Not started |
+| G11 | Shared devices, email and address changes | Identity | None | Two people's behaviour on one profile | One shared browser, an email change, a house move | 3 - later | Not started |
+| G12 | Guest orders later linked to a new account | Identity | Anonymous browsers, but no guest orders backfilled | Early purchase history lost for the customer | Guest web orders, then an account with the same email | 3 - later | Not started |
+| G13 | Bounce visits | Web | No single-event visits | Visit counts and engagement overstated | 30–50% single-page visits | 3 - later | Not started |
+| G14 | Paid traffic and UTM campaigns | Web | Only organic, direct, email and social | No attribution; promotion-led behaviour (HS02) unexplained | Paid search and display mediums with UTM tags | 3 - later | Not started |
+| G15 | Late, duplicate and out-of-order events; midnight and DST edges | Web | None; no receive-time lag | De-duplication and session logic untested | Duplicate event ids, late events, sessions over midnight and a DST change | 3 - later | Not started |
+| G16 | Daily change-only deliveries | Delivery | One snapshot extract | Restatements and late records untested | Daily deltas (placed, then fulfilled) and a re-sent day; ties to history and SCD | 3 - later | Not started |
+| G17 | Unannounced values and dirty formats | Delivery | Clean picklists and formats | Quarantine and value-map defaults untested | New picklist values, mixed-case emails, odd phones, accented names, test records | 3 - later | Not started |
+| G18 | Shipping, tax and gift-with-purchase lines | Commerce | Product lines only; a $0 line would fail PL09 | Spend misstated; free gifts look like purchases | Shipping and tax amounts; a $0 gift line and a rule that allows it | 3 - later | Not started |
+| G19 | Same-day second order (forgot an item) | Commerce | Orders at least 4 days apart (min_days_between_orders) | Order frequency rules untested on close orders | An occasional second order within hours | 3 - later | Not started |
+
+## Order of work
+
+The recommended sequence is G01 and G02 first, because they are the likeliest source of false Hidden Signal triggers.
+
+1. Catalogue and fulfilment realism: G01 out of stock and substitutions, G02 price and pack changes. Control profiles must not trigger HS02, HS04 or HS05.
+2. Identity stress: G03 cookie churn, G04 duplicate contacts and merges. Identity resolution must still produce one customer per person.
+3. Tracking loss and bots: G05, G06. PL04 becomes a warning with a tolerance, and bot traffic is filtered before signals.
+4. Commerce patterns: G07 subscriptions, G08 gifting. Control: a skipper is not a restarter, and a gifter is not a treat-seeker.
+5. Consent and compliance: G09 erasure and opt-outs. Audiences must exclude these customers.
+6. Delivery realism: G16 daily deltas and G17 dirty formats, together with the history and SCD work.
+7. The rest (G10–G15, G18, G19) as the data matures.
+
+Each gap follows the returns pattern: model first (contracts, curated fields, signals), then data at a benchmarked rate, then a realism benchmark, a plausibility rule where one applies, and a control profile. Existing profiles must keep passing.
