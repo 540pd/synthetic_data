@@ -1,0 +1,843 @@
+Hop,Source layer,Source table,Source column,Change,Target table,Target column,Reason / transformation
+Raw -> Harmonized,Raw,contact,,Added (load metadata),contact,client_id,added by the harmonize engine
+Raw -> Harmonized,Raw,contact,,Added (load metadata),contact,as_of_date,added by the harmonize engine
+Raw -> Harmonized,Raw,contact,Id,Renamed,contact,contact_id,Id -> trim
+Raw -> Harmonized,Raw,contact,AccountId,Name standardized (snake_case),contact,account_id,AccountId -> trim
+Raw -> Harmonized,Raw,contact,OwnerId,Name standardized (snake_case),contact,owner_id,OwnerId -> trim
+Raw -> Harmonized,Raw,contact,IndividualId,Name standardized (snake_case),contact,individual_id,IndividualId -> trim
+Raw -> Harmonized,Raw,contact,MasterRecordId,Name standardized (snake_case),contact,master_record_id,MasterRecordId -> trim
+Raw -> Harmonized,Raw,contact,Name,Renamed,contact,full_name,Name -> trim
+Raw -> Harmonized,Raw,contact,FirstName,Name standardized (snake_case),contact,first_name,FirstName -> trim
+Raw -> Harmonized,Raw,contact,MiddleName,Name standardized (snake_case),contact,middle_name,MiddleName -> trim
+Raw -> Harmonized,Raw,contact,LastName,Name standardized (snake_case),contact,last_name,LastName -> trim
+Raw -> Harmonized,Raw,contact,Suffix,Name standardized (snake_case),contact,suffix,Suffix -> trim
+Raw -> Harmonized,Raw,contact,Gender,Name standardized (snake_case),contact,gender,Gender -> trim
+Raw -> Harmonized,Raw,contact,Birthdate,Renamed + type cast,contact,birth_date,Birthdate -> to_date
+Raw -> Harmonized,Raw,contact,LeadSource,Name standardized (snake_case),contact,lead_source,LeadSource -> trim
+Raw -> Harmonized,Raw,contact,Description,Name standardized (snake_case),contact,description,Description -> trim
+Raw -> Harmonized,Raw,contact,Email,Name standardized (snake_case) + standardized,contact,email,Email -> trim -> lower
+Raw -> Harmonized,Raw,contact,Phone,Name standardized (snake_case) + standardized,contact,phone,Phone -> e164
+Raw -> Harmonized,Raw,contact,MobilePhone,Name standardized (snake_case) + standardized,contact,mobile_phone,MobilePhone -> e164
+Raw -> Harmonized,Raw,contact,HomePhone,Name standardized (snake_case) + standardized,contact,home_phone,HomePhone -> e164
+Raw -> Harmonized,Raw,contact,OtherPhone,Name standardized (snake_case) + standardized,contact,other_phone,OtherPhone -> e164
+Raw -> Harmonized,Raw,contact,HasOptedOutOfEmail,Name standardized (snake_case) + type cast,contact,has_opted_out_of_email,HasOptedOutOfEmail -> to_bool
+Raw -> Harmonized,Raw,contact,DoNotCall,Name standardized (snake_case) + type cast,contact,do_not_call,DoNotCall -> to_bool
+Raw -> Harmonized,Raw,contact,EmailBouncedReason,Name standardized (snake_case),contact,email_bounced_reason,EmailBouncedReason -> trim
+Raw -> Harmonized,Raw,contact,EmailBouncedDate,Name standardized (snake_case) + type cast,contact,email_bounced_date,EmailBouncedDate -> to_datetime_utc
+Raw -> Harmonized,Raw,contact,MailingStreet,Name standardized (snake_case),contact,mailing_street,MailingStreet -> trim
+Raw -> Harmonized,Raw,contact,MailingCity,Name standardized (snake_case),contact,mailing_city,MailingCity -> trim
+Raw -> Harmonized,Raw,contact,MailingState,Name standardized (snake_case),contact,mailing_state,MailingState -> trim
+Raw -> Harmonized,Raw,contact,MailingPostalCode,Name standardized (snake_case),contact,mailing_postal_code,MailingPostalCode -> trim
+Raw -> Harmonized,Raw,contact,MailingCountry,Name standardized (snake_case),contact,mailing_country,MailingCountry -> trim
+Raw -> Harmonized,Raw,contact,MailingLatitude,Name standardized (snake_case) + type cast,contact,mailing_latitude,MailingLatitude -> to_number
+Raw -> Harmonized,Raw,contact,MailingLongitude,Name standardized (snake_case) + type cast,contact,mailing_longitude,MailingLongitude -> to_number
+Raw -> Harmonized,Raw,contact,MailingGeocodeAccuracy,Name standardized (snake_case),contact,mailing_geocode_accuracy,MailingGeocodeAccuracy -> trim
+Raw -> Harmonized,Raw,contact,OtherStreet,Name standardized (snake_case),contact,other_street,OtherStreet -> trim
+Raw -> Harmonized,Raw,contact,OtherCity,Name standardized (snake_case),contact,other_city,OtherCity -> trim
+Raw -> Harmonized,Raw,contact,OtherState,Name standardized (snake_case),contact,other_state,OtherState -> trim
+Raw -> Harmonized,Raw,contact,OtherPostalCode,Name standardized (snake_case),contact,other_postal_code,OtherPostalCode -> trim
+Raw -> Harmonized,Raw,contact,OtherCountry,Name standardized (snake_case),contact,other_country,OtherCountry -> trim
+Raw -> Harmonized,Raw,contact,OtherLatitude,Name standardized (snake_case) + type cast,contact,other_latitude,OtherLatitude -> to_number
+Raw -> Harmonized,Raw,contact,OtherLongitude,Name standardized (snake_case) + type cast,contact,other_longitude,OtherLongitude -> to_number
+Raw -> Harmonized,Raw,contact,OtherGeocodeAccuracy,Name standardized (snake_case),contact,other_geocode_accuracy,OtherGeocodeAccuracy -> trim
+Raw -> Harmonized,Raw,contact,IsDeleted,Name standardized (snake_case) + type cast,contact,is_deleted,IsDeleted -> to_bool
+Raw -> Harmonized,Raw,contact,CreatedDate,Name standardized (snake_case) + type cast,contact,created_date,CreatedDate -> to_datetime_utc
+Raw -> Harmonized,Raw,contact,CreatedById,Name standardized (snake_case),contact,created_by_id,CreatedById -> trim
+Raw -> Harmonized,Raw,contact,LastModifiedDate,Name standardized (snake_case) + type cast,contact,last_modified_date,LastModifiedDate -> to_datetime_utc
+Raw -> Harmonized,Raw,contact,LastModifiedById,Name standardized (snake_case),contact,last_modified_by_id,LastModifiedById -> trim
+Raw -> Harmonized,Raw,contact,SystemModstamp,Name standardized (snake_case) + type cast,contact,system_modstamp,SystemModstamp -> to_datetime_utc
+Raw -> Harmonized,Raw,contact,LastActivityDate,Name standardized (snake_case) + type cast,contact,last_activity_date,LastActivityDate -> to_date
+Raw -> Harmonized,Raw,contact,LastViewedDate,Name standardized (snake_case) + type cast,contact,last_viewed_date,LastViewedDate -> to_datetime_utc
+Raw -> Harmonized,Raw,contact,LastReferencedDate,Name standardized (snake_case) + type cast,contact,last_referenced_date,LastReferencedDate -> to_datetime_utc
+Raw -> Harmonized,Raw,contact,Declared_Preferences__c,Name standardized (snake_case),contact,declared_preferences,Declared_Preferences__c -> trim
+Raw -> Harmonized,Raw,contact,Preferences_Updated_Date__c,Name standardized (snake_case) + type cast,contact,preferences_updated_date,Preferences_Updated_Date__c -> to_datetime_utc
+Raw -> Harmonized,Raw,contact,Preferred_Category__c,Name standardized (snake_case),contact,preferred_category,Preferred_Category__c -> trim
+Raw -> Harmonized,Raw,contact,Household_Type__c,Name standardized (snake_case),contact,household_type,Household_Type__c -> trim
+Raw -> Harmonized,Raw,contact,Life_Stage__c,Name standardized (snake_case),contact,life_stage,Life_Stage__c -> trim
+Raw -> Harmonized,Raw,contact,Life_Stage_Updated_Date__c,Name standardized (snake_case) + type cast,contact,life_stage_updated_date,Life_Stage_Updated_Date__c -> to_date
+Raw -> Harmonized,Raw,contact,Loyalty_Member__c,Name standardized (snake_case) + type cast,contact,loyalty_member,Loyalty_Member__c -> to_bool
+Raw -> Harmonized,Raw,contact,Loyalty_Enrolled_Date__c,Name standardized (snake_case) + type cast,contact,loyalty_enrolled_date,Loyalty_Enrolled_Date__c -> to_date
+Raw -> Harmonized,Raw,contact,Loyalty_Status_Updated_Date__c,Name standardized (snake_case) + type cast,contact,loyalty_status_updated_date,Loyalty_Status_Updated_Date__c -> to_datetime_utc
+Raw -> Harmonized,Raw,contact,Marketing_Opt_In__c,Name standardized (snake_case) + type cast,contact,marketing_opt_in,Marketing_Opt_In__c -> to_bool
+Raw -> Harmonized,Raw,contact,Marketing_Opt_In_Date__c,Name standardized (snake_case) + type cast,contact,marketing_opt_in_date,Marketing_Opt_In_Date__c -> to_datetime_utc
+Raw -> Harmonized,Raw,contact,Preferred_Channel__c,Name standardized (snake_case),contact,preferred_channel,Preferred_Channel__c -> trim
+Raw -> Harmonized,Raw,contact,Salutation,Name standardized (snake_case) + standardized,contact,salutation,Salutation -> trim -> lower -> strip(.)
+Raw -> Harmonized,Raw,contact,Gender,"Added (standardized copy) + value mapped, standardized",contact,gender_identity,Gender -> trim -> map(gender_identity)
+Raw -> Harmonized,Raw,contact,LeadSource,"Added (standardized copy) + value mapped, standardized",contact,acquisition_channel,LeadSource -> trim -> map(acquisition_channel)
+Raw -> Harmonized,Raw,contact,MailingStateCode,Name standardized (snake_case),contact,mailing_state_code,"first non-null of: MailingStateCode -> trim -> upper | MailingState -> trim -> upper -> keep_if(^[A-Z0-9]{1,3}$)"
+Raw -> Harmonized,Raw,contact,MailingCountryCode,Name standardized (snake_case),contact,mailing_country_code,first non-null of: MailingCountryCode -> trim -> upper | MailingCountry -> trim -> map(country_name_to_iso2)
+Raw -> Harmonized,Raw,contact,Household_Size__c,Name standardized (snake_case) + type cast,contact,household_size,Household_Size__c -> to_int
+Raw -> Harmonized,Raw,contact,Loyalty_Tier__c,Name standardized (snake_case) + standardized,contact,loyalty_tier,Loyalty_Tier__c -> trim -> lower
+Raw -> Harmonized,Raw,contact,Loyalty_Status__c,Name standardized (snake_case) + standardized,contact,loyalty_status,Loyalty_Status__c -> trim -> lower
+Raw -> Harmonized,Raw,contact,Phone,Added (standardized copy) + standardized,contact,phone_raw,Phone
+Raw -> Harmonized,Raw,contact,MobilePhone,Added (standardized copy) + standardized,contact,mobile_phone_raw,MobilePhone
+Raw -> Harmonized,Raw,contact,HomePhone,Added (standardized copy) + standardized,contact,home_phone_raw,HomePhone
+Raw -> Harmonized,Raw,contact,OtherPhone,Added (standardized copy) + standardized,contact,other_phone_raw,OtherPhone
+Raw -> Harmonized,Raw,salesforce_user,,Added (load metadata),salesforce_user,client_id,added by the harmonize engine
+Raw -> Harmonized,Raw,salesforce_user,,Added (load metadata),salesforce_user,as_of_date,added by the harmonize engine
+Raw -> Harmonized,Raw,salesforce_user,LastViewedDate,Name standardized (snake_case) + type cast,salesforce_user,last_viewed_date,LastViewedDate -> to_datetime_utc
+Raw -> Harmonized,Raw,salesforce_user,TimeZoneSidKey,Name standardized (snake_case),salesforce_user,time_zone_sid_key,TimeZoneSidKey -> trim
+Raw -> Harmonized,Raw,salesforce_user,SystemModstamp,Name standardized (snake_case) + type cast,salesforce_user,system_modstamp,SystemModstamp -> to_datetime_utc
+Raw -> Harmonized,Raw,salesforce_user,AccountId,Name standardized (snake_case),salesforce_user,account_id,AccountId -> trim
+Raw -> Harmonized,Raw,salesforce_user,NumberOfFailedLogins,Name standardized (snake_case) + type cast,salesforce_user,number_of_failed_logins,NumberOfFailedLogins -> to_int
+Raw -> Harmonized,Raw,salesforce_user,IndividualId,Name standardized (snake_case),salesforce_user,individual_id,IndividualId -> trim
+Raw -> Harmonized,Raw,salesforce_user,LastReferencedDate,Name standardized (snake_case) + type cast,salesforce_user,last_referenced_date,LastReferencedDate -> to_datetime_utc
+Raw -> Harmonized,Raw,salesforce_user,LastPasswordChangeDate,Name standardized (snake_case) + type cast,salesforce_user,last_password_change_date,LastPasswordChangeDate -> to_datetime_utc
+Raw -> Harmonized,Raw,salesforce_user,LastModifiedById,Name standardized (snake_case),salesforce_user,last_modified_by_id,LastModifiedById -> trim
+Raw -> Harmonized,Raw,salesforce_user,LanguageLocaleKey,Name standardized (snake_case),salesforce_user,language_locale_key,LanguageLocaleKey -> trim
+Raw -> Harmonized,Raw,salesforce_user,PostalCode,Name standardized (snake_case),salesforce_user,postal_code,PostalCode -> trim
+Raw -> Harmonized,Raw,salesforce_user,IsActive,Name standardized (snake_case) + type cast,salesforce_user,is_active,IsActive -> to_bool
+Raw -> Harmonized,Raw,salesforce_user,ProfileId,Name standardized (snake_case),salesforce_user,profile_id,ProfileId -> trim
+Raw -> Harmonized,Raw,salesforce_user,GeocodeAccuracy,Name standardized (snake_case),salesforce_user,geocode_accuracy,GeocodeAccuracy -> trim
+Raw -> Harmonized,Raw,salesforce_user,EmailEncodingKey,Name standardized (snake_case),salesforce_user,email_encoding_key,EmailEncodingKey -> trim
+Raw -> Harmonized,Raw,salesforce_user,CommunityNickname,Name standardized (snake_case),salesforce_user,community_nickname,CommunityNickname -> trim
+Raw -> Harmonized,Raw,salesforce_user,CreatedDate,Name standardized (snake_case) + type cast,salesforce_user,created_date,CreatedDate -> to_datetime_utc
+Raw -> Harmonized,Raw,salesforce_user,LastModifiedDate,Name standardized (snake_case) + type cast,salesforce_user,last_modified_date,LastModifiedDate -> to_datetime_utc
+Raw -> Harmonized,Raw,salesforce_user,CreatedById,Name standardized (snake_case),salesforce_user,created_by_id,CreatedById -> trim
+Raw -> Harmonized,Raw,salesforce_user,FederationIdentifier,Name standardized (snake_case),salesforce_user,federation_identifier,FederationIdentifier -> trim
+Raw -> Harmonized,Raw,salesforce_user,LastName,Name standardized (snake_case),salesforce_user,last_name,LastName -> trim
+Raw -> Harmonized,Raw,salesforce_user,Street,Name standardized (snake_case),salesforce_user,street,Street -> trim
+Raw -> Harmonized,Raw,salesforce_user,LocaleSidKey,Name standardized (snake_case),salesforce_user,locale_sid_key,LocaleSidKey -> trim
+Raw -> Harmonized,Raw,salesforce_user,UserType,Name standardized (snake_case),salesforce_user,user_type,UserType -> trim
+Raw -> Harmonized,Raw,salesforce_user,Id,Renamed,salesforce_user,user_id,Id -> trim
+Raw -> Harmonized,Raw,salesforce_user,Alias,Name standardized (snake_case),salesforce_user,alias,Alias -> trim
+Raw -> Harmonized,Raw,salesforce_user,LastLoginDate,Name standardized (snake_case) + type cast,salesforce_user,last_login_date,LastLoginDate -> to_datetime_utc
+Raw -> Harmonized,Raw,salesforce_user,latitude,Kept + type cast,salesforce_user,latitude,latitude -> to_number
+Raw -> Harmonized,Raw,salesforce_user,longitude,Kept + type cast,salesforce_user,longitude,longitude -> to_number
+Raw -> Harmonized,Raw,salesforce_user,email,Kept + standardized,salesforce_user,email,email -> trim -> lower
+Raw -> Harmonized,Raw,salesforce_user,phone,Kept + standardized,salesforce_user,phone,phone -> e164
+Raw -> Harmonized,Raw,salesforce_user,mobilephone,Renamed + standardized,salesforce_user,mobile_phone,mobilephone -> e164
+Raw -> Harmonized,Raw,salesforce_user,firstname,Renamed,salesforce_user,first_name,firstname -> trim
+Raw -> Harmonized,Raw,salesforce_user,name,Renamed,salesforce_user,full_name,name -> trim
+Raw -> Harmonized,Raw,salesforce_user,contactid,Renamed,salesforce_user,contact_id,contactid -> trim
+Raw -> Harmonized,Raw,salesforce_user,Username,Name standardized (snake_case) + standardized,salesforce_user,username,Username -> trim -> lower
+Raw -> Harmonized,Raw,salesforce_user,UserType,"Added (standardized copy) + value mapped, standardized",salesforce_user,account_type,UserType -> trim -> map(user_type_to_account_type)
+Raw -> Harmonized,Raw,salesforce_product,,Added (load metadata),salesforce_product,client_id,added by the harmonize engine
+Raw -> Harmonized,Raw,salesforce_product,,Added (load metadata),salesforce_product,as_of_date,added by the harmonize engine
+Raw -> Harmonized,Raw,salesforce_product,Id,Renamed,salesforce_product,product_id,Id -> trim
+Raw -> Harmonized,Raw,salesforce_product,Name,Name standardized (snake_case),salesforce_product,name,Name -> trim
+Raw -> Harmonized,Raw,salesforce_product,ProductCode,Name standardized (snake_case),salesforce_product,product_code,ProductCode -> trim
+Raw -> Harmonized,Raw,salesforce_product,StockKeepingUnit,Renamed,salesforce_product,sku,StockKeepingUnit -> trim
+Raw -> Harmonized,Raw,salesforce_product,Family,Name standardized (snake_case),salesforce_product,family,Family -> trim
+Raw -> Harmonized,Raw,salesforce_product,IsActive,Name standardized (snake_case) + type cast,salesforce_product,is_active,IsActive -> to_bool
+Raw -> Harmonized,Raw,salesforce_product,QuantityUnitOfMeasure,Name standardized (snake_case),salesforce_product,quantity_unit_of_measure,QuantityUnitOfMeasure -> trim
+Raw -> Harmonized,Raw,salesforce_product,DisplayUrl,Name standardized (snake_case),salesforce_product,display_url,DisplayUrl -> trim
+Raw -> Harmonized,Raw,salesforce_product,IsDeleted,Name standardized (snake_case) + type cast,salesforce_product,is_deleted,IsDeleted -> to_bool
+Raw -> Harmonized,Raw,salesforce_product,CreatedDate,Name standardized (snake_case) + type cast,salesforce_product,created_date,CreatedDate -> to_datetime_utc
+Raw -> Harmonized,Raw,salesforce_product,CreatedById,Name standardized (snake_case),salesforce_product,created_by_id,CreatedById -> trim
+Raw -> Harmonized,Raw,salesforce_product,LastModifiedDate,Name standardized (snake_case) + type cast,salesforce_product,last_modified_date,LastModifiedDate -> to_datetime_utc
+Raw -> Harmonized,Raw,salesforce_product,LastModifiedById,Name standardized (snake_case),salesforce_product,last_modified_by_id,LastModifiedById -> trim
+Raw -> Harmonized,Raw,salesforce_product,SystemModstamp,Name standardized (snake_case) + type cast,salesforce_product,system_modstamp,SystemModstamp -> to_datetime_utc
+Raw -> Harmonized,Raw,salesforce_product,Product_Key__c,Name standardized (snake_case),salesforce_product,product_key,Product_Key__c -> trim
+Raw -> Harmonized,Raw,salesforce_product,Brand__c,Name standardized (snake_case),salesforce_product,brand,Brand__c -> trim
+Raw -> Harmonized,Raw,salesforce_product,Sub_Brand__c,Name standardized (snake_case),salesforce_product,sub_brand,Sub_Brand__c -> trim
+Raw -> Harmonized,Raw,salesforce_product,Category__c,Renamed,salesforce_product,category_raw,Category__c -> trim
+Raw -> Harmonized,Raw,salesforce_product,Product_Line__c,Name standardized (snake_case),salesforce_product,product_line,Product_Line__c -> trim
+Raw -> Harmonized,Raw,salesforce_product,Net_Quantity__c,Name standardized (snake_case) + type cast,salesforce_product,net_quantity,Net_Quantity__c -> to_number
+Raw -> Harmonized,Raw,salesforce_product,Net_Unit__c,Name standardized (snake_case),salesforce_product,net_unit,Net_Unit__c -> trim
+Raw -> Harmonized,Raw,salesforce_product,List_Price__c,Name standardized (snake_case) + type cast,salesforce_product,list_price,List_Price__c -> to_number
+Raw -> Harmonized,Raw,salesforce_product,Nutrition_Claims__c,Name standardized (snake_case),salesforce_product,nutrition_claims,Nutrition_Claims__c -> trim
+Raw -> Harmonized,Raw,salesforce_product,Sourcing_Claims__c,Name standardized (snake_case),salesforce_product,sourcing_claims,Sourcing_Claims__c -> trim
+Raw -> Harmonized,Raw,salesforce_product,Category__c,"Added (standardized copy) + value mapped, standardized",salesforce_product,category,Category__c -> trim -> map(product_category)
+Raw -> Harmonized,Raw,salesforce_product,Indulgence_Tier__c,Name standardized (snake_case) + value mapped,salesforce_product,indulgence_tier,Indulgence_Tier__c -> trim -> map(indulgence_tier)
+Raw -> Harmonized,Raw,salesforce_product,Pack_Size__c,Name standardized (snake_case) + value mapped,salesforce_product,pack_size,Pack_Size__c -> trim -> map(pack_size)
+Raw -> Harmonized,Raw,salesforce_product,Pack_Count__c,Name standardized (snake_case) + type cast,salesforce_product,pack_count,Pack_Count__c -> to_int
+Raw -> Harmonized,Raw,salesforce_order,,Added (load metadata),salesforce_order,client_id,added by the harmonize engine
+Raw -> Harmonized,Raw,salesforce_order,,Added (load metadata),salesforce_order,as_of_date,added by the harmonize engine
+Raw -> Harmonized,Raw,salesforce_order,Id,Renamed,salesforce_order,order_id,Id -> trim
+Raw -> Harmonized,Raw,salesforce_order,OrderNumber,Name standardized (snake_case),salesforce_order,order_number,OrderNumber -> trim
+Raw -> Harmonized,Raw,salesforce_order,AccountId,Name standardized (snake_case),salesforce_order,account_id,AccountId -> trim
+Raw -> Harmonized,Raw,salesforce_order,OwnerId,Name standardized (snake_case),salesforce_order,owner_id,OwnerId -> trim
+Raw -> Harmonized,Raw,salesforce_order,Pricebook2Id,Name standardized (snake_case),salesforce_order,pricebook2_id,Pricebook2Id -> trim
+Raw -> Harmonized,Raw,salesforce_order,OriginalOrderId,Name standardized (snake_case),salesforce_order,original_order_id,OriginalOrderId -> trim
+Raw -> Harmonized,Raw,salesforce_order,OrderReferenceNumber,Name standardized (snake_case),salesforce_order,order_reference_number,OrderReferenceNumber -> trim
+Raw -> Harmonized,Raw,salesforce_order,Type,Name standardized (snake_case),salesforce_order,type,Type -> trim
+Raw -> Harmonized,Raw,salesforce_order,Status,Name standardized (snake_case),salesforce_order,status,Status -> trim
+Raw -> Harmonized,Raw,salesforce_order,StatusCode,Name standardized (snake_case),salesforce_order,status_code,StatusCode -> trim
+Raw -> Harmonized,Raw,salesforce_order,EffectiveDate,Name standardized (snake_case) + type cast,salesforce_order,effective_date,EffectiveDate -> to_date
+Raw -> Harmonized,Raw,salesforce_order,OrderedDate,Name standardized (snake_case) + type cast,salesforce_order,ordered_date,OrderedDate -> to_datetime_utc
+Raw -> Harmonized,Raw,salesforce_order,ActivatedDate,Name standardized (snake_case) + type cast,salesforce_order,activated_date,ActivatedDate -> to_datetime_utc
+Raw -> Harmonized,Raw,salesforce_order,TotalAmount,Name standardized (snake_case) + type cast,salesforce_order,total_amount,TotalAmount -> to_number
+Raw -> Harmonized,Raw,salesforce_order,CurrencyIsoCode,Name standardized (snake_case),salesforce_order,currency_iso_code,CurrencyIsoCode -> trim
+Raw -> Harmonized,Raw,salesforce_order,BillingStreet,Name standardized (snake_case),salesforce_order,billing_street,BillingStreet -> trim
+Raw -> Harmonized,Raw,salesforce_order,BillingCity,Name standardized (snake_case),salesforce_order,billing_city,BillingCity -> trim
+Raw -> Harmonized,Raw,salesforce_order,BillingState,Name standardized (snake_case),salesforce_order,billing_state,BillingState -> trim
+Raw -> Harmonized,Raw,salesforce_order,BillingPostalCode,Name standardized (snake_case),salesforce_order,billing_postal_code,BillingPostalCode -> trim
+Raw -> Harmonized,Raw,salesforce_order,BillingCountry,Name standardized (snake_case),salesforce_order,billing_country,BillingCountry -> trim
+Raw -> Harmonized,Raw,salesforce_order,ShippingStreet,Name standardized (snake_case),salesforce_order,shipping_street,ShippingStreet -> trim
+Raw -> Harmonized,Raw,salesforce_order,ShippingCity,Name standardized (snake_case),salesforce_order,shipping_city,ShippingCity -> trim
+Raw -> Harmonized,Raw,salesforce_order,ShippingState,Name standardized (snake_case),salesforce_order,shipping_state,ShippingState -> trim
+Raw -> Harmonized,Raw,salesforce_order,ShippingPostalCode,Name standardized (snake_case),salesforce_order,shipping_postal_code,ShippingPostalCode -> trim
+Raw -> Harmonized,Raw,salesforce_order,ShippingCountry,Name standardized (snake_case),salesforce_order,shipping_country,ShippingCountry -> trim
+Raw -> Harmonized,Raw,salesforce_order,IsDeleted,Name standardized (snake_case) + type cast,salesforce_order,is_deleted,IsDeleted -> to_bool
+Raw -> Harmonized,Raw,salesforce_order,CreatedDate,Name standardized (snake_case) + type cast,salesforce_order,created_date,CreatedDate -> to_datetime_utc
+Raw -> Harmonized,Raw,salesforce_order,CreatedById,Name standardized (snake_case),salesforce_order,created_by_id,CreatedById -> trim
+Raw -> Harmonized,Raw,salesforce_order,LastModifiedDate,Name standardized (snake_case) + type cast,salesforce_order,last_modified_date,LastModifiedDate -> to_datetime_utc
+Raw -> Harmonized,Raw,salesforce_order,LastModifiedById,Name standardized (snake_case),salesforce_order,last_modified_by_id,LastModifiedById -> trim
+Raw -> Harmonized,Raw,salesforce_order,SystemModstamp,Name standardized (snake_case) + type cast,salesforce_order,system_modstamp,SystemModstamp -> to_datetime_utc
+Raw -> Harmonized,Raw,salesforce_order,Promotion_Code__c,Name standardized (snake_case),salesforce_order,promotion_code,Promotion_Code__c -> trim
+Raw -> Harmonized,Raw,salesforce_order,BillToContactId,Name standardized (snake_case) + standardized,salesforce_order,bill_to_contact_id,BillToContactId -> trim -> left(15)
+Raw -> Harmonized,Raw,salesforce_order,ShipToContactId,Name standardized (snake_case) + standardized,salesforce_order,ship_to_contact_id,ShipToContactId -> trim -> left(15)
+Raw -> Harmonized,Raw,salesforce_order,Status,"Added (standardized copy) + value mapped, standardized",salesforce_order,order_status,Status -> trim -> map(order_status)
+Raw -> Harmonized,Raw,salesforce_order,Sales_Channel__c,Name standardized (snake_case) + value mapped,salesforce_order,sales_channel,Sales_Channel__c -> trim -> map(order_channel)
+Raw -> Harmonized,Raw,salesforce_order,BillingCountryCode,Name standardized (snake_case),salesforce_order,billing_country_code,first non-null of: BillingCountryCode -> trim -> upper | BillingCountry -> trim -> map(country_name_to_iso2)
+Raw -> Harmonized,Raw,salesforce_order,ShippingCountryCode,Name standardized (snake_case),salesforce_order,shipping_country_code,first non-null of: ShippingCountryCode -> trim -> upper | ShippingCountry -> trim -> map(country_name_to_iso2)
+Raw -> Harmonized,Raw,salesforce_order,BillToContactId,Added (standardized copy) + standardized,salesforce_order,bill_to_contact_id_raw,BillToContactId
+Raw -> Harmonized,Raw,salesforce_order_item,,Added (load metadata),salesforce_order_item,client_id,added by the harmonize engine
+Raw -> Harmonized,Raw,salesforce_order_item,,Added (load metadata),salesforce_order_item,as_of_date,added by the harmonize engine
+Raw -> Harmonized,Raw,salesforce_order_item,Id,Renamed,salesforce_order_item,order_item_id,Id -> trim
+Raw -> Harmonized,Raw,salesforce_order_item,OrderItemNumber,Name standardized (snake_case),salesforce_order_item,order_item_number,OrderItemNumber -> trim
+Raw -> Harmonized,Raw,salesforce_order_item,OrderId,Name standardized (snake_case),salesforce_order_item,order_id,OrderId -> trim
+Raw -> Harmonized,Raw,salesforce_order_item,Product2Id,Renamed,salesforce_order_item,product_id,Product2Id -> trim
+Raw -> Harmonized,Raw,salesforce_order_item,PricebookEntryId,Name standardized (snake_case),salesforce_order_item,pricebook_entry_id,PricebookEntryId -> trim
+Raw -> Harmonized,Raw,salesforce_order_item,OriginalOrderItemId,Name standardized (snake_case),salesforce_order_item,original_order_item_id,OriginalOrderItemId -> trim
+Raw -> Harmonized,Raw,salesforce_order_item,Quantity,Name standardized (snake_case) + type cast,salesforce_order_item,quantity,Quantity -> to_number
+Raw -> Harmonized,Raw,salesforce_order_item,UnitPrice,Name standardized (snake_case) + type cast,salesforce_order_item,unit_price,UnitPrice -> to_number
+Raw -> Harmonized,Raw,salesforce_order_item,ListPrice,Name standardized (snake_case) + type cast,salesforce_order_item,list_price,ListPrice -> to_number
+Raw -> Harmonized,Raw,salesforce_order_item,TotalPrice,Name standardized (snake_case) + type cast,salesforce_order_item,total_price,TotalPrice -> to_number
+Raw -> Harmonized,Raw,salesforce_order_item,IsDeleted,Name standardized (snake_case) + type cast,salesforce_order_item,is_deleted,IsDeleted -> to_bool
+Raw -> Harmonized,Raw,salesforce_order_item,CreatedDate,Name standardized (snake_case) + type cast,salesforce_order_item,created_date,CreatedDate -> to_datetime_utc
+Raw -> Harmonized,Raw,salesforce_order_item,CreatedById,Name standardized (snake_case),salesforce_order_item,created_by_id,CreatedById -> trim
+Raw -> Harmonized,Raw,salesforce_order_item,LastModifiedDate,Name standardized (snake_case) + type cast,salesforce_order_item,last_modified_date,LastModifiedDate -> to_datetime_utc
+Raw -> Harmonized,Raw,salesforce_order_item,LastModifiedById,Name standardized (snake_case),salesforce_order_item,last_modified_by_id,LastModifiedById -> trim
+Raw -> Harmonized,Raw,salesforce_order_item,SystemModstamp,Name standardized (snake_case) + type cast,salesforce_order_item,system_modstamp,SystemModstamp -> to_datetime_utc
+Raw -> Harmonized,Raw,salesforce_order_item,Discount_Amount__c,Name standardized (snake_case) + type cast,salesforce_order_item,discount_amount,Discount_Amount__c -> to_number
+Raw -> Harmonized,Raw,clickstream_events,,Added (load metadata),clickstream_events,client_id,added by the harmonize engine
+Raw -> Harmonized,Raw,clickstream_events,,Added (load metadata),clickstream_events,as_of_date,added by the harmonize engine
+Raw -> Harmonized,Raw,clickstream_events,event_ts,Kept + type cast,clickstream_events,event_ts,event_ts -> to_datetime_utc
+Raw -> Harmonized,Raw,clickstream_events,ingestion_ts,Kept + type cast,clickstream_events,ingestion_ts,ingestion_ts -> to_datetime_utc
+Raw -> Harmonized,Raw,clickstream_events,eventId,Name standardized (snake_case),clickstream_events,event_id,eventId -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventName,Name standardized (snake_case),clickstream_events,event_name,eventName -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{category},Flattened,clickstream_events,event_category,eventProperties{category} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventHitCount,Name standardized (snake_case) + type cast,clickstream_events,event_hit_count,eventHitCount -> to_int
+Raw -> Harmonized,Raw,clickstream_events,userId,Renamed,clickstream_events,web_user_id,userId -> trim
+Raw -> Harmonized,Raw,clickstream_events,gaClientId,Name standardized (snake_case) + type cast,clickstream_events,ga_client_id,gaClientId -> to_string -> trim
+Raw -> Harmonized,Raw,clickstream_events,rdUserId,Renamed,clickstream_events,device_id,rdUserId -> trim
+Raw -> Harmonized,Raw,clickstream_events,visitId,Name standardized (snake_case),clickstream_events,visit_id,visitId -> trim
+Raw -> Harmonized,Raw,clickstream_events,session.startTime,Flattened + type cast,clickstream_events,session_start_time,session.startTime -> to_datetime_utc
+Raw -> Harmonized,Raw,clickstream_events,session.sessionNumber,Flattened + type cast,clickstream_events,session_number,session.sessionNumber -> to_int
+Raw -> Harmonized,Raw,clickstream_events,session.source,Flattened,clickstream_events,session_source,session.source -> trim
+Raw -> Harmonized,Raw,clickstream_events,session.medium,Flattened,clickstream_events,session_medium,session.medium -> trim
+Raw -> Harmonized,Raw,clickstream_events,session.campaign,Flattened,clickstream_events,session_campaign,session.campaign -> trim
+Raw -> Harmonized,Raw,clickstream_events,session.content,Flattened,clickstream_events,session_content,session.content -> trim
+Raw -> Harmonized,Raw,clickstream_events,session.firstPage,Flattened,clickstream_events,session_first_page,session.firstPage -> trim
+Raw -> Harmonized,Raw,clickstream_events,session.firstTimeUser,Flattened + type cast,clickstream_events,session_first_time_user,session.firstTimeUser -> to_bool
+Raw -> Harmonized,Raw,clickstream_events,page.pageUrl,Flattened,clickstream_events,page_url,page.pageUrl -> trim
+Raw -> Harmonized,Raw,clickstream_events,page.pageTitle,Flattened,clickstream_events,page_title,page.pageTitle -> trim
+Raw -> Harmonized,Raw,clickstream_events,page.pageReferrer,Flattened,clickstream_events,page_referrer,page.pageReferrer -> trim
+Raw -> Harmonized,Raw,clickstream_events,page.pagePath,Flattened,clickstream_events,page_path,page.pagePath -> trim
+Raw -> Harmonized,Raw,clickstream_events,page.pageHostname,Flattened,clickstream_events,page_hostname,page.pageHostname -> trim
+Raw -> Harmonized,Raw,clickstream_events,page.pageLanguage,Flattened,clickstream_events,page_language,page.pageLanguage -> trim
+Raw -> Harmonized,Raw,clickstream_events,page.pageLoadTime,Flattened + type cast,clickstream_events,page_load_time,page.pageLoadTime -> to_number
+Raw -> Harmonized,Raw,clickstream_events,page.pageContentType,Flattened,clickstream_events,page_content_type,page.pageContentType -> trim
+Raw -> Harmonized,Raw,clickstream_events,page.pageName,Flattened,clickstream_events,page_name,page.pageName -> trim
+Raw -> Harmonized,Raw,clickstream_events,page.environment,Flattened,clickstream_events,page_environment,page.environment -> trim
+Raw -> Harmonized,Raw,clickstream_events,device.browser,Flattened,clickstream_events,device_browser,device.browser -> trim
+Raw -> Harmonized,Raw,clickstream_events,device.browserversion,Flattened,clickstream_events,device_browserversion,device.browserversion -> trim
+Raw -> Harmonized,Raw,clickstream_events,device.os,Flattened,clickstream_events,device_os,device.os -> trim
+Raw -> Harmonized,Raw,clickstream_events,device.osVersion,Flattened,clickstream_events,device_os_version,device.osVersion -> trim
+Raw -> Harmonized,Raw,clickstream_events,device.screenHeight,Flattened + type cast,clickstream_events,device_screen_height,device.screenHeight -> to_number
+Raw -> Harmonized,Raw,clickstream_events,device.screenWidth,Flattened + type cast,clickstream_events,device_screen_width,device.screenWidth -> to_number
+Raw -> Harmonized,Raw,clickstream_events,geo.country,Flattened,clickstream_events,geo_country,geo.country -> trim
+Raw -> Harmonized,Raw,clickstream_events,geo.region,Flattened,clickstream_events,geo_region,geo.region -> trim
+Raw -> Harmonized,Raw,clickstream_events,geo.city,Flattened,clickstream_events,geo_city,geo.city -> trim
+Raw -> Harmonized,Raw,clickstream_events,consents.status,Flattened,clickstream_events,consents_status,consents.status -> trim
+Raw -> Harmonized,Raw,clickstream_events,userProperties{userid},Flattened,clickstream_events,login_user_id,userProperties{userid} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{page_type},Flattened,clickstream_events,event_page_type,eventProperties{page_type} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{page_section},Flattened,clickstream_events,event_page_section,eventProperties{page_section} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{search_term},Flattened,clickstream_events,event_search_term,eventProperties{search_term} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{results_count},Flattened + type cast,clickstream_events,event_results_count,eventProperties{results_count} -> to_int
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{engagement_time_msec},Flattened + type cast,clickstream_events,event_engagement_time_msec,eventProperties{engagement_time_msec} -> to_int
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{percent_scrolled},Flattened + type cast,clickstream_events,event_percent_scrolled,eventProperties{percent_scrolled} -> to_int
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{content_id},Flattened,clickstream_events,event_content_id,eventProperties{content_id} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{product_id},Flattened,clickstream_events,event_product_id,eventProperties{product_id} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{product_name},Flattened,clickstream_events,event_product_name,eventProperties{product_name} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{product_family},Flattened,clickstream_events,event_product_family,eventProperties{product_family} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{order_product_key},Flattened,clickstream_events,event_order_product_key,eventProperties{order_product_key} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{price},Flattened + type cast,clickstream_events,event_price,eventProperties{price} -> to_number
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{currency},Flattened,clickstream_events,event_currency,eventProperties{currency} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{quantity},Flattened + type cast,clickstream_events,event_quantity,eventProperties{quantity} -> to_int
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{sku},Flattened,clickstream_events,event_sku,eventProperties{sku} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{item_variant},Flattened,clickstream_events,event_item_variant,eventProperties{item_variant} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{coupon},Flattened,clickstream_events,event_coupon,eventProperties{coupon} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{discount},Flattened + type cast,clickstream_events,event_discount,eventProperties{discount} -> to_number
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{transaction_id},Flattened,clickstream_events,event_transaction_id,eventProperties{transaction_id} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{value},Flattened + type cast,clickstream_events,event_value,eventProperties{value} -> to_number
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{social_post_id},Flattened,clickstream_events,event_social_post_id,eventProperties{social_post_id} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{social_message_id},Flattened,clickstream_events,event_social_message_id,eventProperties{social_message_id} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{social_platform},Flattened,clickstream_events,event_social_platform,eventProperties{social_platform} -> trim
+Raw -> Harmonized,Raw,clickstream_events,pageProperties{brand},Flattened,clickstream_events,page_brand,pageProperties{brand} -> trim
+Raw -> Harmonized,Raw,clickstream_events,pageProperties{market},Flattened,clickstream_events,page_market,pageProperties{market} -> trim
+Raw -> Harmonized,Raw,clickstream_events,pageProperties{category},Flattened,clickstream_events,page_category,pageProperties{category} -> trim
+Raw -> Harmonized,Raw,clickstream_events,pageProperties{sub_brand},Flattened,clickstream_events,page_sub_brand,pageProperties{sub_brand} -> trim
+Raw -> Harmonized,Raw,clickstream_events,pageProperties{content_group},Flattened,clickstream_events,page_content_group,pageProperties{content_group} -> trim
+Raw -> Harmonized,Raw,clickstream_events,pageProperties{content_topic},Flattened,clickstream_events,page_content_topic,pageProperties{content_topic} -> trim
+Raw -> Harmonized,Raw,clickstream_events,pageProperties{occasion},Flattened,clickstream_events,page_occasion,pageProperties{occasion} -> trim
+Raw -> Harmonized,Raw,clickstream_events,pageProperties{content_level},Flattened,clickstream_events,page_content_level,pageProperties{content_level} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventName,"Added (standardized copy) + value mapped, standardized",clickstream_events,event_type,eventName -> trim -> map(web_event_type)
+Raw -> Harmonized,Raw,clickstream_events,session.medium,"Added (standardized copy) + value mapped, standardized",clickstream_events,traffic_medium,session.medium -> trim -> lower -> map(web_traffic_medium)
+Raw -> Harmonized,Raw,clickstream_events,device.deviceType,"Flattened + value mapped, standardized",clickstream_events,device_type,device.deviceType -> trim -> lower -> map(web_device_type)
+Raw -> Harmonized,Raw,clickstream_events,geo.country,"Added (standardized copy) + value mapped, standardized",clickstream_events,geo_country_code,geo.country -> trim -> map(country_name_to_iso2)
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{page_type},"Added (standardized copy) + value mapped, standardized",clickstream_events,page_type,eventProperties{page_type} -> trim -> map(web_page_type)
+Raw -> Harmonized,Raw,clickstream_events,pageProperties{content_group},"Added (standardized copy) + value mapped, standardized",clickstream_events,content_group,pageProperties{content_group} -> trim -> map(web_content_group)
+Raw -> Harmonized,Raw,clickstream_events,pageProperties{content_topic},"Added (standardized copy) + value mapped, standardized",clickstream_events,content_topic,pageProperties{content_topic} -> trim -> map(web_content_topic)
+Raw -> Harmonized,Raw,clickstream_events,pageProperties{occasion},"Added (standardized copy) + value mapped, standardized",clickstream_events,occasion,pageProperties{occasion} -> trim -> map(web_occasion)
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{category},"Added (standardized copy) + value mapped, standardized",clickstream_events,product_category,eventProperties{category} -> trim -> map(product_category)
+Raw -> Harmonized,Raw,clickstream_events,consents.purposes[name=analytics].isConsented,"Added (standardized copy) + type cast, standardized",clickstream_events,consent_analytics,consents.purposes[name=analytics].isConsented -> to_bool
+Raw -> Harmonized,Raw,clickstream_events,consents.purposes[name=personalization].isConsented,"Added (standardized copy) + type cast, standardized",clickstream_events,consent_personalization,consents.purposes[name=personalization].isConsented -> to_bool
+Raw -> Harmonized,Raw,clickstream_events,consents.purposes[name=advertising].isConsented,"Added (standardized copy) + type cast, standardized",clickstream_events,consent_advertising,consents.purposes[name=advertising].isConsented -> to_bool
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesUseUserRoleIdrDebugModePref,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesUserDebugModePref,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesSuppressTaskSFXReminders,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesSuppressEventSFXReminders,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowTitleToGuestUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowStreetAddressToGuestUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowStateToGuestUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowProfilePicToGuestUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowPostalCodeToGuestUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowFaxToGuestUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowFaxToExternalUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowCountryToGuestUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowCountryToExternalUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowCityToExternalUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesReminderSoundOff,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesRecordHomeSectionCollapseWTShown,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesRecordHomeReservedWTShown,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesReceiveNoNotificationsAsApprover,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesPreviewLightning,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesPreviewCustomTheme,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesLightningExperiencePreferred,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesHideSfxWelcomeMat,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesHideSecondChatterOnboardingSplash,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesHideS1BrowserUI,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesHideCSNGetChatterMobileTask,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowPostalCodeToExternalUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesHideBiggerPhotoCallout,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesHasSentWarningEmail,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesSortFeedByComment,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesGlobalNavGridMenuWTShown,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesGlobalNavBarWTShown,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesFavoritesWTShown,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesExcludeMailAppAttachments,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesDisProfPostCommentEmail,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesHideOnlineSalesAppWelcomeMat,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesDisCommentAfterLikeEmail,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowWorkPhoneToExternalUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesDisableProfilePostEmail,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesDisMentionsCommentEmail,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesDisableMessageEmail,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesDisableMentionsPostEmail,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesDisableLaterCommentEmail,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesEventRemindersCheckboxDefault,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesDisableFollowersEmail,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesHideEndUserOnboardingAssistantModal,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesDisableFileShareNotificationsForApi,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesTaskRemindersCheckboxDefault,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesDisableChangeCommentEmail,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesDisableAllFeedsEmail,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesActivityRemindersPopup,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesApexPagesDeveloperMode,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPermissionsSupportUser,Dropped,,,Excluded: 'permission_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesHasSentWarningEmail240,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,MediumBannerPhotoUrl,Dropped,,,Excluded: 'profile' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPermissionsSiteforcePublisherUser,Dropped,,,Excluded: 'permission_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPermissionsSiteforceContributorUser,Dropped,,,Excluded: 'permission_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPermissionsKnowledgeUser,Dropped,,,Excluded: 'permission_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesReverseOpenActivitiesView,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesDisableSharePostEmail,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPermissionsInteractionUser,Dropped,,,Excluded: 'permission_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowTitleToExternalUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowEmailToExternalUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPermissionsWorkDotComUserFeature,Dropped,,,Excluded: 'permission_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPermissionsMarketingUser,Dropped,,,Excluded: 'permission_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesContentEmailAsAndWhen,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,SmallPhotoUrl,Dropped,,,Excluded: 'profile' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowForecastingChangeSignals,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,SenderName,Dropped,,,Excluded: 'email_settings' field group
+Raw -> Harmonized,Raw,salesforce_user,AboutMe,Dropped,,,Excluded: 'profile' field group
+Raw -> Harmonized,Raw,salesforce_user,SenderEmail,Dropped,,,Excluded: 'email_settings' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesEnableAutoSubForFeeds,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,OutOfOfficeMessage,Dropped,,,Excluded: 'profile' field group
+Raw -> Harmonized,Raw,salesforce_user,FullPhotoUrl,Dropped,,,Excluded: 'profile' field group
+Raw -> Harmonized,Raw,salesforce_user,attributes,Dropped,,,"Not carried: Salesforce REST envelope, not a business field"
+Raw -> Harmonized,Raw,salesforce_user,OfflinePdaTrialExpirationDate,Dropped,,,Excluded: 'other' field group
+Raw -> Harmonized,Raw,salesforce_user,SmallBannerPhotoUrl,Dropped,,,Excluded: 'profile' field group
+Raw -> Harmonized,Raw,salesforce_user,ReceivesAdminInfoEmails,Dropped,,,Excluded: 'email_settings' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesSRHOverrideActivities,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesHasSentWarningEmail238,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,MediumPhotoUrl,Dropped,,,Excluded: 'profile' field group
+Raw -> Harmonized,Raw,salesforce_user,Signature,Dropped,,,Excluded: 'email_settings' field group
+Raw -> Harmonized,Raw,salesforce_user,ReceivesInfoEmails,Dropped,,,Excluded: 'email_settings' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesNewLightningReportRunPageEnabled,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPermissionsAvantgoUser,Dropped,,,Excluded: 'permission_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPermissionsCallCenterAutoLogin,Dropped,,,Excluded: 'permission_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesHideCSNDesktopTask,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesDisableBookmarkEmail,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPermissionsOfflineUser,Dropped,,,Excluded: 'permission_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,BadgeText,Dropped,,,Excluded: 'profile' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesHideBrowseProductRedirectConfirmation,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesFavoritesShowTopFavorites,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,IsProfilePhotoActive,Dropped,,,Excluded: 'profile' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesNativeEmailClient,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesContentNoEmail,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowEmailToGuestUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesCreateLEXAppsWTShown,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesHideLightningMigrationModal,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,StayInTouchSignature,Dropped,,,Excluded: 'email_settings' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowWorkPhoneToGuestUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,EmailPreferencesAutoBccStayInTouch,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowManagerToGuestUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,DigestFrequency,Dropped,,,Excluded: 'email_settings' field group
+Raw -> Harmonized,Raw,salesforce_user,DefaultGroupNotificationFrequency,Dropped,,,Excluded: 'email_settings' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesHasCelebrationBadge,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,IsExtIndicatorVisible,Dropped,,,Excluded: 'profile' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesDisableEndorsementEmail,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesReceiveNotificationsAsDelegatedApprover,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,EmailPreferencesAutoBcc,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,StayInTouchNote,Dropped,,,Excluded: 'email_settings' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesDisableLikeEmail,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowCityToGuestUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesHideChatterOnboardingSplash,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesPathAssistantCollapsed,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPermissionsSFContentUser,Dropped,,,Excluded: 'permission_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowStateToExternalUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowManagerToExternalUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,StayInTouchSubject,Dropped,,,Excluded: 'email_settings' field group
+Raw -> Harmonized,Raw,salesforce_user,BannerPhotoUrl,Dropped,,,Excluded: 'profile' field group
+Raw -> Harmonized,Raw,salesforce_user,EmailPreferencesStayInTouchReminder,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesCacheDiagnostics,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowMobilePhoneToGuestUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowMobilePhoneToExternalUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,Address,Dropped,,,"Not carried: compound field; its parts (street, city, state, postal code, country, latitude, longitude) are carried"
+Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowStreetAddressToExternalUsers,Dropped,,,Excluded: 'preference_flag' field group
+Raw -> Harmonized,Raw,salesforce_user,OfflineTrialExpirationDate,Dropped,,,Excluded: 'other' field group
+Raw -> Harmonized,Raw,salesforce_user,lastname_1,Dropped,,,Excluded by harmonize spec
+Raw -> Harmonized,Raw,clickstream_events,eventCategory,Dropped,,,Not carried: harmonized event_category is taken from eventProperties{category} (review)
+Raw -> Harmonized,Raw,clickstream_events,customerId,Dropped,,,Excluded by harmonize spec
+Raw -> Harmonized,Raw,clickstream_events,consents.vendors[].name,Dropped,,,Not carried: vendor-level consent not used
+Raw -> Harmonized,Raw,clickstream_events,consents.vendors[].isConsented,Dropped,,,Not carried: vendor-level consent not used
+Raw -> Harmonized,Raw,clickstream_events,consents.vendors[].id,Dropped,,,Not carried: vendor-level consent not used
+Raw -> Harmonized,Raw,clickstream_events,consents.purposes[].name,Dropped,,,Not carried: the purpose list is pivoted into consent_<purpose> booleans
+Raw -> Harmonized,Raw,clickstream_events,consents.purposes[].id,Dropped,,,Not carried: the purpose list is pivoted into consent_<purpose> booleans
+Harmonized -> Curated,Harmonized,contact,client_id,Dropped,,,"Load metadata: curated adds its own lineage columns (client_id, source_*, as_of_date)"
+Harmonized -> Curated,Harmonized,contact,as_of_date,Dropped,,,"Load metadata: curated adds its own lineage columns (client_id, source_*, as_of_date) (read by the plausibility check)"
+Harmonized -> Curated,Harmonized,contact,contact_id,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,contact_id,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,account_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,contact,owner_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,contact,individual_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,contact,master_record_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,contact,suffix,Renamed,individual,name_suffix,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,gender,Dropped,,,Superseded: curated uses the standardized column gender_identity; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,contact,lead_source,Renamed,individual,acquisition_channel_raw,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,description,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,contact,email,Renamed,contact_point,email_address,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,email,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,email,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,phone,Renamed,contact_point,phone_number,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,mobile_phone,Renamed,contact_point,phone_number,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,mobile_phone,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,home_phone,Renamed,contact_point,phone_number,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,other_phone,Renamed,contact_point,phone_number,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,has_opted_out_of_email,Used to derive,consent,status,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,contact,do_not_call,Used to derive,consent,status,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,contact,email_bounced_reason,Renamed,contact_point,bounce_reason,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,email_bounced_date,Renamed,contact_point,bounced_at,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,mailing_street,Renamed,contact_point,address_line,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,mailing_city,Renamed,contact_point,city,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,mailing_state,Dropped,,,Superseded: curated uses mailing_state_code
+Harmonized -> Curated,Harmonized,contact,mailing_postal_code,Renamed,contact_point,postal_code,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,mailing_latitude,Renamed,contact_point,latitude,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,mailing_longitude,Renamed,contact_point,longitude,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,mailing_geocode_accuracy,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,contact,other_street,Renamed,contact_point,address_line,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,other_city,Renamed,contact_point,city,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,other_state,Used to derive,contact_point,state_code,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,contact,other_postal_code,Renamed,contact_point,postal_code,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,other_country,Used to derive,contact_point,country_code,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,contact,other_latitude,Renamed,contact_point,latitude,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,other_longitude,Renamed,contact_point,longitude,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,other_geocode_accuracy,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,contact,created_date,Renamed,identity_link,first_seen_at,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,created_date,Renamed,individual,source_created_at,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,created_by_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,contact,last_modified_date,Renamed,individual,source_updated_at,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,last_modified_date,Renamed,profile_attribute,valid_from,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,last_modified_by_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,contact,system_modstamp,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,contact,last_activity_date,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,contact,last_viewed_date,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,contact,last_referenced_date,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,contact,declared_preferences,Used to derive,profile_attribute,attribute_value,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,contact,preferences_updated_date,Used to derive,profile_attribute,valid_from,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,contact,preferred_category,Used to derive,profile_attribute,attribute_value,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,contact,household_type,Renamed,profile_attribute,attribute_value,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,life_stage,Renamed,profile_attribute,attribute_value,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,life_stage_updated_date,Used to derive,profile_attribute,valid_from,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,contact,loyalty_enrolled_date,Renamed,loyalty_membership,enrolled_at,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,loyalty_status_updated_date,Used to derive,loyalty_membership,valid_from,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,contact,marketing_opt_in,Used to derive,consent,status,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,contact,marketing_opt_in_date,Renamed,consent,captured_at,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,preferred_channel,Renamed,profile_attribute,attribute_value,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,mailing_state_code,Renamed,contact_point,state_code,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,mailing_country_code,Renamed,contact_point,country_code,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,household_size,Used to derive,profile_attribute,attribute_value,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,contact,loyalty_tier,Renamed,loyalty_membership,tier,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,loyalty_status,Used to derive,loyalty_membership,member_status,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,contact,mobile_phone_raw,Renamed,contact_point,phone_raw,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,mobile_phone_raw,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,home_phone_raw,Renamed,contact_point,phone_raw,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,other_phone_raw,Renamed,contact_point,phone_raw,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_user,client_id,Dropped,,,"Load metadata: curated adds its own lineage columns (client_id, source_*, as_of_date)"
+Harmonized -> Curated,Harmonized,salesforce_user,as_of_date,Dropped,,,"Load metadata: curated adds its own lineage columns (client_id, source_*, as_of_date) (read by the plausibility check)"
+Harmonized -> Curated,Harmonized,salesforce_user,last_viewed_date,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_user,time_zone_sid_key,Renamed,login,time_zone,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_user,system_modstamp,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_user,account_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_user,number_of_failed_logins,Renamed,login,failed_login_count,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_user,individual_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_user,last_referenced_date,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_user,last_password_change_date,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_user,last_modified_by_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_user,language_locale_key,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_user,postal_code,Dropped,,,"User person / settings field: a User is a login, not a person; the Contact is the person record"
+Harmonized -> Curated,Harmonized,salesforce_user,profile_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_user,geocode_accuracy,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_user,email_encoding_key,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_user,community_nickname,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_user,created_date,Renamed,identity_link,first_seen_at,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_user,created_date,Renamed,login,registered_at,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_user,last_modified_date,Dropped,,,"User person / settings field: a User is a login, not a person; the Contact is the person record"
+Harmonized -> Curated,Harmonized,salesforce_user,created_by_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_user,federation_identifier,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_user,last_name,Dropped,,,"User person / settings field: a User is a login, not a person; the Contact is the person record"
+Harmonized -> Curated,Harmonized,salesforce_user,street,Dropped,,,"User person / settings field: a User is a login, not a person; the Contact is the person record"
+Harmonized -> Curated,Harmonized,salesforce_user,locale_sid_key,Renamed,login,locale,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_user,user_type,Renamed,login,account_type_raw,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_user,user_id,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_user,user_id,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_user,alias,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_user,last_login_date,Renamed,login,last_login_at,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_user,state,Dropped,,,"User person / settings field: a User is a login, not a person; the Contact is the person record"
+Harmonized -> Curated,Harmonized,salesforce_user,latitude,Dropped,,,"User person / settings field: a User is a login, not a person; the Contact is the person record"
+Harmonized -> Curated,Harmonized,salesforce_user,longitude,Dropped,,,"User person / settings field: a User is a login, not a person; the Contact is the person record"
+Harmonized -> Curated,Harmonized,salesforce_user,email,Dropped,,,"User person / settings field: a User is a login, not a person; the Contact is the person record"
+Harmonized -> Curated,Harmonized,salesforce_user,phone,Dropped,,,"User person / settings field: a User is a login, not a person; the Contact is the person record"
+Harmonized -> Curated,Harmonized,salesforce_user,mobile_phone,Dropped,,,"User person / settings field: a User is a login, not a person; the Contact is the person record"
+Harmonized -> Curated,Harmonized,salesforce_user,first_name,Dropped,,,"User person / settings field: a User is a login, not a person; the Contact is the person record"
+Harmonized -> Curated,Harmonized,salesforce_user,full_name,Dropped,,,"User person / settings field: a User is a login, not a person; the Contact is the person record"
+Harmonized -> Curated,Harmonized,salesforce_user,city,Dropped,,,"User person / settings field: a User is a login, not a person; the Contact is the person record"
+Harmonized -> Curated,Harmonized,salesforce_user,country,Dropped,,,"User person / settings field: a User is a login, not a person; the Contact is the person record"
+Harmonized -> Curated,Harmonized,salesforce_user,contact_id,Used to derive,identity_link; login,linked_via; linked_record_ref,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,salesforce_user,username,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_user,username,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_product,client_id,Dropped,,,"Load metadata: curated adds its own lineage columns (client_id, source_*, as_of_date)"
+Harmonized -> Curated,Harmonized,salesforce_product,as_of_date,Dropped,,,"Load metadata: curated adds its own lineage columns (client_id, source_*, as_of_date) (read by the plausibility check)"
+Harmonized -> Curated,Harmonized,salesforce_product,product_id,Used to derive,product; product_claim,product_id; product_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,salesforce_product,name,Renamed,product,product_name,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_product,product_code,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_product,family,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_product,quantity_unit_of_measure,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_product,display_url,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_product,is_deleted,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_product,created_date,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed) (read by the plausibility check)
+Harmonized -> Curated,Harmonized,salesforce_product,created_by_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_product,last_modified_date,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_product,last_modified_by_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_product,system_modstamp,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_product,product_key,Renamed,product,product_group_key,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_product,category_raw,Dropped,,,Superseded: curated uses the standardized column category; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,salesforce_product,nutrition_claims,Used to derive,product_claim,claim,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,salesforce_product,sourcing_claims,Used to derive,product_claim,claim,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,salesforce_order,client_id,Dropped,,,"Load metadata: curated adds its own lineage columns (client_id, source_*, as_of_date)"
+Harmonized -> Curated,Harmonized,salesforce_order,as_of_date,Dropped,,,"Load metadata: curated adds its own lineage columns (client_id, source_*, as_of_date) (read by the plausibility check)"
+Harmonized -> Curated,Harmonized,salesforce_order,order_id,Used to derive,sales_order,order_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,salesforce_order,account_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_order,owner_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_order,pricebook2_id,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,original_order_id,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,order_reference_number,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_order,order_reference_number,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_order,order_reference_number,Renamed,sales_order,channel_order_ref,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_order,type,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,status,Renamed,sales_order,order_status_raw,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_order,status_code,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,effective_date,Used to derive,sales_order,ordered_at,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,salesforce_order,ordered_date,Renamed,identity_link,first_seen_at,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_order,activated_date,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,currency_iso_code,Used to derive,sales_order,currency,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,salesforce_order,billing_street,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,billing_city,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,billing_state,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,billing_postal_code,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,billing_country,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,shipping_street,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,shipping_city,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,shipping_state,Used to derive,sales_order,ship_to_region,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,salesforce_order,shipping_postal_code,Renamed,sales_order,ship_to_postal_code,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_order,shipping_country,Dropped,,,Superseded: curated uses shipping_country_code
+Harmonized -> Curated,Harmonized,salesforce_order,created_date,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed) (read by the plausibility check)
+Harmonized -> Curated,Harmonized,salesforce_order,created_by_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_order,last_modified_date,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,last_modified_by_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_order,system_modstamp,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_order,bill_to_contact_id,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_order,ship_to_contact_id,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,billing_country_code,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,shipping_country_code,Renamed,sales_order,ship_to_country_code,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_order,bill_to_contact_id_raw,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_order_item,client_id,Dropped,,,"Load metadata: curated adds its own lineage columns (client_id, source_*, as_of_date)"
+Harmonized -> Curated,Harmonized,salesforce_order_item,as_of_date,Dropped,,,"Load metadata: curated adds its own lineage columns (client_id, source_*, as_of_date) (read by the plausibility check)"
+Harmonized -> Curated,Harmonized,salesforce_order_item,order_item_id,Used to derive,sales_order_line,order_line_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,salesforce_order_item,order_item_number,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order_item,order_id,Used to derive,sales_order_line,order_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,salesforce_order_item,product_id,Used to derive,sales_order_line,product_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,salesforce_order_item,pricebook_entry_id,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order_item,original_order_item_id,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order_item,total_price,Renamed,sales_order_line,line_amount,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,salesforce_order_item,is_deleted,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order_item,created_date,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed) (read by the plausibility check)
+Harmonized -> Curated,Harmonized,salesforce_order_item,created_by_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_order_item,last_modified_date,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order_item,last_modified_by_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_order_item,system_modstamp,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,clickstream_events,client_id,Dropped,,,"Load metadata: curated adds its own lineage columns (client_id, source_*, as_of_date)"
+Harmonized -> Curated,Harmonized,clickstream_events,as_of_date,Dropped,,,"Load metadata: curated adds its own lineage columns (client_id, source_*, as_of_date) (read by the plausibility check)"
+Harmonized -> Curated,Harmonized,clickstream_events,event_ts,Renamed,digital_event,event_at,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,event_ts,Renamed,identity_link,first_seen_at,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,ingestion_ts,Renamed,digital_event,received_at,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,event_id,Used to derive,digital_event,event_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,clickstream_events,event_category,Dropped,,,Superseded: curated uses the standardized column product_category; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,clickstream_events,event_hit_count,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,web_user_id,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,web_user_id,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,ga_client_id,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,ga_client_id,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,device_id,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,device_id,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,visit_id,Used to derive,consent; digital_event; digital_session,consent_id; session_id; session_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,clickstream_events,session_start_time,Renamed,consent,captured_at,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,session_start_time,Renamed,digital_session,session_start_at,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,session_source,Renamed,digital_session,traffic_source,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,session_medium,Dropped,,,Superseded: curated uses the standardized column traffic_medium; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,clickstream_events,session_campaign,Renamed,digital_session,campaign,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,session_content,Renamed,digital_session,campaign_content,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,session_first_page,Renamed,digital_session,landing_page_path,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,session_first_time_user,Renamed,digital_session,is_first_session,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,page_url,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,page_title,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,page_referrer,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,page_hostname,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,page_language,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,page_load_time,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,page_content_type,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,page_name,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,page_environment,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,device_browser,Renamed,digital_session,browser,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,device_browserversion,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,device_os,Renamed,digital_session,os,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,device_os_version,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,device_screen_height,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,device_screen_width,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,geo_country,Dropped,,,Superseded: curated uses the standardized column geo_country_code; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,clickstream_events,geo_region,Used to derive,digital_session,geo_region,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,clickstream_events,consents_status,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,login_user_id,Used to derive,digital_event; digital_session; identity_link,login_ref; login_ref; linked_via,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,clickstream_events,event_page_type,Dropped,,,Superseded: curated uses the standardized column page_type; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,clickstream_events,event_page_section,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,event_search_term,Renamed,digital_event,search_term,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,event_results_count,Renamed,digital_event,search_results_count,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,event_engagement_time_msec,Renamed,digital_event,engagement_time_ms,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,event_percent_scrolled,Renamed,digital_event,scroll_depth_pct,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,event_content_id,Renamed,digital_event,content_id,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,event_product_id,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,event_product_name,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,event_product_family,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,event_order_product_key,Renamed,digital_event,product_key,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,event_price,Renamed,digital_event,unit_price,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,event_currency,Used to derive,digital_event,currency,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,clickstream_events,event_quantity,Renamed,digital_event,quantity,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,event_sku,Renamed,digital_event,product_sku,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,event_item_variant,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,event_coupon,Renamed,digital_event,coupon_code,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,event_discount,Renamed,digital_event,discount_amount,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,event_transaction_id,Renamed,digital_event,transaction_ref,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,event_transaction_id,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,event_transaction_id,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,event_value,Renamed,digital_event,order_value,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,event_social_post_id,Used to derive,digital_session,social_post_ref,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,clickstream_events,event_social_message_id,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,event_social_platform,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,page_brand,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,page_market,Used to derive,digital_session,market,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,clickstream_events,page_category,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,page_sub_brand,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,page_content_group,Dropped,,,Superseded: curated uses the standardized column content_group; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,clickstream_events,page_content_topic,Renamed,digital_event,content_topic_raw,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,page_occasion,Dropped,,,Superseded: curated uses the standardized column occasion; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,clickstream_events,page_content_level,Renamed,digital_event,content_level,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,clickstream_events,consent_analytics,Used to derive,consent,status,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,clickstream_events,consent_personalization,Used to derive,consent,status,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,clickstream_events,consent_advertising,Used to derive,consent,status,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Curated -> Signals / Golden,Curated,consent,consent_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,consent,client_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,consent,individual_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,consent,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,consent,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,consent,source_field,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,contact_point,contact_point_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,contact_point,client_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,contact_point,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,contact_point,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,contact_point,phone_raw,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,contact_point,address_line,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,contact_point,city,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,contact_point,latitude,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,contact_point,longitude,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,contact_point,bounced_at,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,contact_point,bounce_reason,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_content_theme_monthly,engaged_seconds,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_content_theme_monthly,sessions_with_theme,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_content_theme_monthly,sessions_mixing_themes,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_content_theme_monthly,share_of_content_views,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_identity_map,client_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,customer_identity_map,match_rule,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_identity_map,match_confidence,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_identity_map,resolution_path,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_identity_map,observed_in,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_identity_map,observation_count,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_purchase_monthly,units,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_purchase_monthly,web_orders,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_purchase_monthly,app_orders,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_purchase_monthly,customer_care_orders,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_signal_change,source_domain,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_signal_change,change,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_signal_change,expected_change,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_signal_change,excess_change,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_signal_change,seasonal_adjusted,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_signal_change,threshold,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_web_activity_monthly,active_days,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_web_activity_monthly,content_sessions,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_web_activity_monthly,content_views,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_web_activity_monthly,distinct_content_topics,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_web_activity_monthly,searches,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_web_activity_monthly,product_views,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_web_activity_monthly,cart_adds,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_web_activity_monthly,conversion_session_share,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,event_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,client_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,digital_event,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,digital_event,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,digital_event,source_record_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,digital_event,received_at,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,page_path,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,page_type,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,content_topic_raw,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,occasion,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,content_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,search_results_count,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,product_sku,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,coupon_code,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,discount_amount,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,product_category,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,unit_price,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,currency,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,transaction_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,order_value,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,scroll_depth_pct,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_session,client_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,digital_session,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,digital_session,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,digital_session,touchpoint,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_session,device_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_session,session_number,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_session,traffic_medium,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_session,traffic_source,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_session,campaign,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_session,campaign_content,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_session,social_post_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_session,landing_page_path,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_session,device_type,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_session,os,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_session,browser,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_session,geo_region,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_session,geo_city,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_session,market,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,hs_customer_evidence,evidence_level,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,hs_customer_evidence,brief_requirement,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,hs_customer_evidence,observed_value,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,hs_customer_evidence,provenance,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,individual,individual_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,individual,client_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,individual,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,individual,middle_name,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,individual,name_suffix,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,individual,acquisition_channel_raw,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,individual,source_created_at,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,individual,source_updated_at,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,individual,is_deleted,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,login,login_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,login,client_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,login,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,login,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,login,linked_record_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,login,username,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,login,account_type,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,login,account_type_raw,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,login,is_active,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,login,registered_at,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,login,last_login_at,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,login,failed_login_count,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,login,time_zone,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,loyalty_membership,membership_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,loyalty_membership,client_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,loyalty_membership,individual_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,loyalty_membership,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,loyalty_membership,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,loyalty_membership,program_code,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,loyalty_membership,program_scope,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,loyalty_membership,brand_code,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,loyalty_membership,valid_from,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,loyalty_membership,points_balance,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,product,client_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,product,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,product,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,product,source_record_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,product,product_name,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,product,brand,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,product,product_line,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,product,pack_count,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,product,net_quantity,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,product,net_unit,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,product,list_price,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,product,currency,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,product,is_active,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,product_claim,client_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,product_claim,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,product_claim,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,product_claim,source_record_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,product_claim,claim,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,profile_attribute,client_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,profile_attribute,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,profile_attribute,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,profile_attribute,source_record_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,profile_attribute,attribute_group,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,profile_attribute,source_field,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,sales_order,client_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,sales_order,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,sales_order,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,sales_order,order_number,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,sales_order,order_status_raw,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,sales_order,currency,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,sales_order,ship_to_country_code,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,sales_order,ship_to_region,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,sales_order,ship_to_postal_code,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,sales_order,is_deleted,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,sales_order_line,order_line_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,sales_order_line,client_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,sales_order_line,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,sales_order_line,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,sales_order_line,source_record_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,sales_order_line,unit_price,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,sales_order_line,list_price,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,sales_order_line,discount_amount,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden

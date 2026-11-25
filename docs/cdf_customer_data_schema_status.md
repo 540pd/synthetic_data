@@ -143,7 +143,17 @@ The full column-level model is in `data_model/CDF_Data_Model_Detailed.xlsx`, wit
 | Golden | 4 | 4 | 0 | 216 |
 | Total | 44 | 41 | 3 | 1,303 |
 
-Version 2.0 (2026-11-24) adds the conceptual and business views. The golden layer is built: customer\_360, customer\_need\_state, customer\_audience and customer\_features.
+Version 2.0 (2026-11-24) adds the conceptual and business views. The golden layer is built: customer\_360, customer\_need\_state, customer\_audience and customer\_features. Version 2.1 (2026-11-25) adds column-level change and usage tracking across every hop:
+
+| Sheet | What it holds |
+| --- | --- |
+| Layer Changes | Per table and hop: columns kept, name standardized (snake\_case only), renamed, flattened or pivoted, transformed, added and dropped, and the share carried forward |
+| Column Changes | 842 rows: every dropped, renamed, standardized, flattened, added or unused column, with the reason (e.g. superseded by a standardized column, Salesforce admin field, User person field, not mapped) |
+| Column Lineage | Every raw column traced to harmonized, curated, the signal columns and rules built from it, and the golden columns it reaches (66 reach golden, 133 stop at raw by design) |
+| Column Usage | Every column: the stage that reads it, downstream columns, and the indicators, evidence and checks that use it |
+| Table Usage | Every table: writer and readers (script and Glue job), neighbours, share of columns used downstream, Athena view |
+
+The Column Dictionary gains two columns: Downstream use and Read by. The golden model gains an explicit `source_columns` field (table.column per golden column) so lineage to golden is machine-readable. Open decision OD16 lists harmonized columns no curated entity uses, including `is_deleted` on product and order item.
 
 | Sheet | What it holds |
 | --- | --- |
@@ -167,7 +177,7 @@ Version 2.0 (2026-11-24) adds the conceptual and business views. The golden laye
 | Value Maps | Source value → canonical value for every client value map |
 | Standards | Naming, keys, time, types, values, lineage, PII, consent, layering and change conventions |
 | Glossary | Business terms and where each lives in the model |
-| Decisions | Decision log and open decisions (OD01-OD15) |
+| Decisions | Decision log and open decisions (OD01-OD16) |
 | Change Log | Workbook versions |
 
 Building the workbook surfaced two schema issues, now listed under Open decisions: the unused raw `eventCategory` field, and stale source paths in the signal schemas.

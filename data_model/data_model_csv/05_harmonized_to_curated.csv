@@ -25,8 +25,8 @@ salesforce_product,sub_brand,commerce,product,sub_brand,string,Direct,sub_brand,
 (every source),,commerce,product_claim,source_object,string,Lineage,added by the curated engine,,C07
 (every source),,commerce,product_claim,source_record_id,string,Lineage,added by the curated engine,,C07
 (every source),,commerce,product_claim,source_system,string,Lineage,added by the curated engine,,C07
-salesforce_product,,commerce,product_claim,claim,string,Derived, -> trim,nutrition claims | when nutrition_claims is not null | one row per value of nutrition_claims split by ';',"T01, C04, C05"
-salesforce_product,,commerce,product_claim,claim,string,Derived, -> trim,sourcing claims | when sourcing_claims is not null | one row per value of sourcing_claims split by ';',"T01, C04, C05"
+salesforce_product,nutrition_claims,commerce,product_claim,claim,string,Derived,each ';'-separated value of nutrition_claims -> trim,nutrition claims | when nutrition_claims is not null | one row per value of nutrition_claims split by ';',"T01, C04, C05"
+salesforce_product,sourcing_claims,commerce,product_claim,claim,string,Derived,each ';'-separated value of sourcing_claims -> trim,sourcing claims | when sourcing_claims is not null | one row per value of sourcing_claims split by ';',"T01, C04, C05"
 salesforce_product,,commerce,product_claim,claim_type,string,Constant,"constant ""nutrition""",nutrition claims | when nutrition_claims is not null | one row per value of nutrition_claims split by ';',"C02, C04, C05"
 salesforce_product,,commerce,product_claim,claim_type,string,Constant,"constant ""sourcing""",sourcing claims | when sourcing_claims is not null | one row per value of sourcing_claims split by ';',"C02, C04, C05"
 salesforce_product,product_id,commerce,product_claim,product_id,string,Generated id,template 'salesforce:Product2:{product_id}',nutrition claims | when nutrition_claims is not null | one row per value of nutrition_claims split by ';',"C01, C04, C05"
@@ -336,8 +336,8 @@ contact,,customer,profile_attribute,attribute_name,string,Constant,"constant ""h
 contact,,customer,profile_attribute,attribute_name,string,Constant,"constant ""household_size""",household size | when household_size is not null,"C02, C04"
 contact,,customer,profile_attribute,attribute_name,string,Constant,"constant ""life_stage""",life stage | when life_stage is not null,"C02, C04"
 contact,,customer,profile_attribute,attribute_name,string,Constant,"constant ""preferred_channel""",preferred channel | when preferred_channel is not null,"C02, C04"
-contact,,customer,profile_attribute,attribute_value,string,Derived, -> trim,declared preferences (multi-select) | when declared_preferences is not null | one row per value of declared_preferences split by ';',"T01, C04, C05"
-contact,,customer,profile_attribute,attribute_value,string,Derived, -> trim,preferred categories (multi-select) | when preferred_category is not null | one row per value of preferred_category split by ';',"T01, C04, C05"
+contact,declared_preferences,customer,profile_attribute,attribute_value,string,Derived,each ';'-separated value of declared_preferences -> trim,declared preferences (multi-select) | when declared_preferences is not null | one row per value of declared_preferences split by ';',"T01, C04, C05"
+contact,preferred_category,customer,profile_attribute,attribute_value,string,Derived,each ';'-separated value of preferred_category -> trim,preferred categories (multi-select) | when preferred_category is not null | one row per value of preferred_category split by ';',"T01, C04, C05"
 contact,household_type,customer,profile_attribute,attribute_value,string,Direct,household_type,household type | when household_type is not null,C04
 contact,household_size,customer,profile_attribute,attribute_value,string,Derived,household_size -> to_string,household size | when household_size is not null,"T14, C04"
 contact,life_stage,customer,profile_attribute,attribute_value,string,Direct,life_stage,life stage | when life_stage is not null,C04

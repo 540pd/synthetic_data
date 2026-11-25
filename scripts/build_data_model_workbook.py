@@ -31,7 +31,7 @@ DM = ROOT / "data_model"
 SCH = DM / "data_schema"
 MAP = DM / "mappings" / "cpg_demo"
 OUT = DM / "CDF_Data_Model_Detailed.xlsx"
-VERSION = "2.0"
+VERSION = "2.1"
 AS_OF = date.today().isoformat()
 DOC_URL = "https://claude.ai/artifact/N278hi3tNujqAwHQEfM8Ak"
 CLIENT = "cpg_demo"
@@ -96,6 +96,7 @@ GOLDEN_TABLES = {
 # (table, column, type, pk, pii, group, source, rule) - read from the golden model (data_model/golden_model/fields.csv)
 GOLDEN = [(r["table"], r["column"], r["type"], r["primary_key"] == "true", r["pii"], r["group"], r["source"], r["derivation"])
           for r in rd(DM / "golden_model" / "fields.csv")]
+GOLDEN_SRC_COLS = {(r["table"], r["column"]): r.get("source_columns", "") for r in rd(DM / "golden_model" / "fields.csv")}
 _gm = json.loads((DM / "golden_model" / "tables.json").read_text(encoding="utf-8"))["tables"]
 GOLDEN_TABLES = {t: (v["description"], v["grain"], ", ".join(v["primary_key"])) for t, v in _gm.items()}
 GOLDEN_BUILT = {t: (ROOT / "data" / "golden" / f"{t}.csv").exists() for t in GOLDEN_TABLES}
@@ -292,6 +293,9 @@ for f in sorted(MAP.glob("curated/*/*.mapping.json")):
                                            (f"distinct on {e['distinct_on'] if isinstance(e['distinct_on'], str) else e['distinct_on']['key']}") if e.get("distinct_on") else ""] if x)
             for col, expr in e["columns"].items():
                 text, srcs, rules = render(expr)
+                if e.get("explode") and not srcs and not ("const" in expr or "template" in expr):   # the exploded value itself
+                    srcs = [e["explode"]["from"]]
+                    text = f"each '{e['explode']['separator']}'-separated value of {e['explode']['from']}" + (text if text.startswith(" ->") else "")
                 if e.get("when"): rules.append("C04")
                 if e.get("explode"): rules.append("C05")
                 if e.get("distinct_on"): rules.append("C06")
@@ -542,6 +546,7 @@ OPEN_DECISIONS = [
     ("OD13", "Golden - lifecycle", "Add a lifecycle column (new / active / lapsing / lapsed) to customer_360? P07 Drifting Away expects 'lapsed'.", "Open"),
     ("OD14", "Market evidence", "Bring Google Trends back in scope (series ends June 2026, so HS01 market evidence reads 'no market data')?", "Open"),
     ("OD15", "Validation volume", "Scale positive profiles toward the brief's 15-25 per scenario when use cases enter validation?", "Open"),
+    ("OD16", "Columns not carried to curated", "Review the harmonized columns no curated entity uses (sheet Column Changes, reason 'Not mapped'): is_deleted on product and order item (soft deletes would flow into analysis), billing and shipping street / city, page URL / referrer / title, product family on events. Map, or confirm they stay harmonized-only.", "Open"),
 ]
 
 # ============================================================================ v2: conceptual and business views
@@ -754,6 +759,282 @@ STANDARDS = [  # area, standard, example
     ("Quality", "No stage may quarantine rows in the reference build; plausibility error rules stop the pipeline; warnings are reported.", "Data Quality sheet"),
 ]
 
+# ============================================================================ v2.1: column changes, usage and end-to-end lineage
+# Every hop is classified per column. Raw -> harmonized and harmonized -> curated come from the declared mappings;
+# curated -> signals / golden come from (a) the golden model's source column and (b) a static read of the build
+# scripts (tables read through rd("<domain>/<table>.csv"), columns referenced as row["<column>"]).
+def code_refs(script, table_dirs):
+    """Tables a build script reads and the column names it references."""
+    src = (ROOT / "scripts" / script).read_text(encoding="utf-8")
+    tabs = set(re.findall(r'rd\("(?:[a-z_]+/)*([a-z_]+)\.csv"\)', src))
+    cols = set(re.findall(r'\["([a-z][a-z0-9_]*)"\]', src)) | set(re.findall(r'\.get\("([a-z][a-z0-9_]*)"', src))
+    return tabs, cols
+
+
+cols_of = defaultdict(list)            # (layer, table) -> [columns]
+for r_ in coldict:
+    cols_of[(r_[0], r_[2])].append(r_[4])
+
+sig_tabs, sig_cols = code_refs("build_curated_signals.py", None)
+
+# ---- hop 1: raw -> harmonized (from r2h)
+def classify_raw(row):
+    raw_t, raw_c, _, ht, hc, _, kinds, text = row[:8]
+    if kinds == "Not carried":
+        return "Dropped", text
+    if kinds.startswith("Load metadata"):
+        return "Added (load metadata)", text
+    if "Standardized copy" in kinds:
+        return "Added (standardized copy)", text
+    if "Pivoted" in kinds:
+        return "Pivoted", text
+    if "Flattened" in kinds:
+        return "Flattened", text
+    if "Renamed" in kinds:
+        return "Renamed", text
+    if raw_c != hc and snake(raw_c) == hc:
+        return "Name standardized (snake_case)", text
+    return "Kept", text
+
+
+changes = []      # hop, source layer/table/column, change, target table/column, detail
+hop1 = defaultdict(lambda: defaultdict(int))
+for row in r2h:
+    ch, detail = classify_raw(row)
+    values = ", ".join(k for k in ("Type cast", "Value mapped", "Standardized") if k in row[6]) if ch != "Dropped" else ""
+    hop1[row[0]][ch] += 1
+    if values:
+        hop1[row[0]]["Values transformed"] += 1
+    if ch != "Kept" or values:
+        changes.append(["Raw -> Harmonized", "Raw", row[0], row[1], ch + (f" + {values.lower()}" if values and ch != "Dropped" else ""),
+                        row[3], row[4], detail])
+
+# ---- hop 2: harmonized -> curated (from h2c; a harmonized column counts as used if a curated column reads it or a
+#      row condition tests it)
+used_h = defaultdict(set)                         # (harm table, col) -> {curated table.col}
+h_kind = defaultdict(set)                         # (harm table, col) -> {(curated table.col, mapping kind)}
+for row in h2c:
+    st, srcs, cond = row[0], row[1], row[8]
+    for s_ in [x.strip() for x in srcs.split(",") if x.strip()]:
+        used_h[(st, s_)].add(f"{row[3]}.{row[4]}")
+        h_kind[(st, s_)].add((f"{row[3]}.{row[4]}", row[6]))
+    for tok in re.findall(r"([a-z][a-z0-9_]*) is not null|([a-z][a-z0-9_]*) = '", cond):
+        for tk in tok:
+            if tk:
+                used_h[(st, tk)].add(f"{row[3]} (row condition)")
+plaus_tabs, plaus_cols = code_refs("check_plausibility.py", None)
+raw_of = {(x[3], x[4]): x[1] for x in r2h if x[4]}                       # harmonized column -> raw field
+std_copy = {}                                                             # raw field -> standardized harmonized column
+for x in r2h:
+    if "Standardized copy" in x[6]:
+        std_copy[(x[0], x[1])] = x[4]
+ADMIN = {"owner_id", "created_by_id", "last_modified_by_id", "system_modstamp", "last_viewed_date", "last_referenced_date", "master_record_id",
+         "account_id", "profile_id", "federation_identifier", "alias", "community_nickname", "email_encoding_key", "language_locale_key",
+         "last_password_change_date", "individual_id", "description", "last_activity_date", "mailing_geocode_accuracy", "other_geocode_accuracy",
+         "geocode_accuracy", "user_role_id", "manager_id", "delegated_approver_id", "call_center_id", "is_active", "is_profile_photo_active"}
+
+
+def drop_reason(t_, c_):
+    sib = std_copy.get((t_, raw_of.get((t_, c_))))
+    if sib and sib != c_ and used_h.get((t_, sib)):
+        return f"Superseded: curated uses the standardized column {sib}; the source value stays in harmonized for audit"
+    for suffix in ("_code", "_iso_code"):
+        if used_h.get((t_, c_ + suffix)):
+            return f"Superseded: curated uses {c_ + suffix}"
+    if c_ in ("client_id", "as_of_date"):
+        return "Load metadata: curated adds its own lineage columns (client_id, source_*, as_of_date)"
+    if c_ in ADMIN:
+        return "Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+    if t_ == "salesforce_user":
+        return "User person / settings field: a User is a login, not a person; the Contact is the person record"
+    if c_.endswith("_raw"):
+        return "Source value kept in harmonized beside its standardized column"
+    return "Not mapped to any curated entity (available in harmonized and Athena if needed)"
+
+hop2 = defaultdict(lambda: defaultdict(int))
+for t_ in RAW_IN_SCOPE:
+    for c_ in cols_of[("Harmonized", t_)]:
+        tgts = sorted(used_h.get((t_, c_), ()))
+        if not tgts:
+            why = drop_reason(t_, c_)
+            if c_ in plaus_cols:
+                why += " (read by the plausibility check)"
+            hop2[t_]["Dropped"] += 1
+            changes.append(["Harmonized -> Curated", "Harmonized", t_, c_, "Dropped", "", "", why])
+            continue
+        hop2[t_]["Used"] += 1
+        direct = sorted(tg for tg, k in h_kind.get((t_, c_), ()) if k == "Direct")
+        derived = sorted(tg for tg, k in h_kind.get((t_, c_), ()) if k != "Direct")
+        renamed = [tg for tg in direct if tg.split(".", 1)[1] != c_]
+        if renamed:
+            hop2[t_]["Renamed"] += 1
+        for tg in renamed:
+            ct, cc = tg.split(".", 1)
+            changes.append(["Harmonized -> Curated", "Harmonized", t_, c_, "Renamed", ct, cc, "Copied as is under the source-agnostic business name"])
+        if derived and not direct:
+            hop2[t_]["Derived only"] += 1
+            changes.append(["Harmonized -> Curated", "Harmonized", t_, c_, "Used to derive", "; ".join(sorted({x.split('.')[0] for x in derived})),
+                            "; ".join(x.split(".", 1)[1] for x in derived[:6]), "Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"])
+
+# ---- hop 3: curated -> signals / golden / identity
+gold_tabs, gold_cols = code_refs("build_golden.py", None)
+dom_tabs, dom_cols = code_refs("build_curated_domain.py", None)
+golden_src = defaultdict(set)                     # (table, col) -> {golden table.col}
+for gt, gc, *_ in GOLDEN:                             # explicit lineage: golden_model/fields.csv source_columns
+    for a_, b_ in re.findall(r"\b([a-z][a-z0-9_]*)\.([a-z][a-z0-9_]*)", GOLDEN_SRC_COLS.get((gt, gc), "")):
+        golden_src[(a_, b_)].add(f"{gt}.{gc}")
+# domain column -> signal columns: the signal model's derivation text names the domain columns each signal column uses
+sig_from = defaultdict(set)
+_dom_cols = {(t_, c_) for (L_, t_), cs in cols_of.items() if L_ == "Curated" for c_ in cs}
+for f_ in rd(DM / "signal_model" / "fields.csv"):
+    words = set(re.findall(r"[a-z][a-z0-9_]*", f_["derivation"]))
+    for (t_, c_) in _dom_cols:
+        if t_ in sig_tabs and c_ in words and ("_" in c_ or c_ in sig_cols) and c_ not in LINEAGE_COLS and c_ != "customer_id":
+            sig_from[(t_, c_)].add(f"{f_['table']}.{f_['column']}")
+ind_cols = defaultdict(set)                       # (signal table, col) -> {indicator}
+for ind in indicators:
+    for c_ in formula_columns(ind["formula"]):
+        ind_cols[(ind["source_table"], c_)].add(ind["indicator_code"])
+ind_golden = defaultdict(set)                     # indicator -> golden feature columns
+for (gt, gc), sc in GOLDEN_SRC_COLS.items():
+    for code in re.findall(r"\[indicator_code=([a-z0-9_]+)\]", sc):
+        ind_golden[code].add(f"{gt}.{gc}")
+uc_golden = defaultdict(set)                      # use case -> golden columns built from its evidence
+for (gt, gc), sc in GOLDEN_SRC_COLS.items():
+    m = re.fullmatch(r"hs(\d\d)_.*", gc)
+    if m and "hs_customer_evidence" in sc:
+        uc_golden[f"HS{m.group(1)}"].add(f"{gt}.{gc}")
+uc_golden_all = {f"customer_need_state.{c}" for (gt, c), sc in GOLDEN_SRC_COLS.items() if gt == "customer_need_state" and "hs_customer_evidence" in sc}
+ev_uc = {e["evidence_code"]: e["use_case"] for e in evidence}
+ev_by_ind = defaultdict(set)
+for e in evidence:
+    for i_ in [x for x in e["indicators"].split(";") if x]:
+        ev_by_ind[i_].add(e["evidence_code"])
+CURATED_DOMAIN = {r_[2] for r_ in catalog if r_[0] == "Curated" and r_[1] in ("customer", "commerce", "engagement")}
+CURATED_SIGNAL = {r_[2] for r_ in catalog if r_[0] == "Curated" and r_[1] == "signals"}
+usage = {}                                        # (layer, table, col) -> (readers, downstream columns, rules)
+for (L, t_), cols in cols_of.items():
+    for c_ in cols:
+        readers, down, rules = [], set(), set()
+        if L == "Raw":
+            hits = [x for x in r2h if x[0] == t_ and x[1] == c_ and x[6] != "Not carried"]
+            if hits:
+                readers.append("harmonize.py")
+                down |= {f"{x[3]}.{x[4]}" for x in hits}
+        elif L == "Harmonized":
+            if used_h.get((t_, c_)):
+                readers.append("build_curated_domain.py")
+                down |= {x for x in used_h[(t_, c_)] if "(row condition)" not in x}
+                if any("(row condition)" in x for x in used_h[(t_, c_)]):
+                    rules.add("curated row condition")
+            if c_ in plaus_cols:
+                readers.append("check_plausibility.py")
+                rules.add("plausibility rules")
+        elif L == "Curated":
+            if t_ in sig_tabs and c_ in sig_cols:
+                readers.append("build_curated_signals.py")
+            if t_ in gold_tabs and c_ in gold_cols:
+                readers.append("build_golden.py")
+            if t_ == "identity_link" or (t_ in ("customer_identity_map", "customer_registry") and c_ in dom_cols):
+                readers.append("identity resolution (build_curated_domain.py)")
+            down |= golden_src.get((t_, c_), set())
+            down |= sig_from.get((t_, c_), set())
+            if t_ == "profile_attribute" and c_ in ("attribute_name", "attribute_value", "valid_from", "individual_id"):
+                rules |= {f"evidence {e['evidence_code']}" for e in evidence if e["evidence_source"] == "profile"}
+            for i_ in ind_cols.get((t_, c_), ()):
+                rules.add(f"indicator {i_}")
+                rules |= {f"evidence {x}" for x in ev_by_ind.get(i_, ())}
+        elif L == "Golden":
+            readers.append("Athena (cdf_golden.v_" + t_ + ")")
+            if t_ == "customer_audience":
+                rules.add("activation export")
+        usage[(L, t_, c_)] = (sorted(set(readers)), sorted(down), sorted(rules))
+hop3 = defaultdict(lambda: defaultdict(int))
+for t_ in sorted(CURATED_DOMAIN | CURATED_SIGNAL):
+    for c_ in cols_of[("Curated", t_)]:
+        rd_, dn, ru = usage[("Curated", t_, c_)]
+        used_ = bool(rd_ or dn or ru)
+        hop3[t_]["Used" if used_ else "Not used"] += 1
+        if not used_:
+            why = "Lineage column: kept for traceability and audit" if c_ in LINEAGE_COLS else "Kept for analysis and Athena; not read by signals or golden"
+            changes.append(["Curated -> Signals / Golden", "Curated", t_, c_, "Not used downstream", "", "", why])
+
+layer_changes = []    # hop, table, source columns, kept, name standardized, renamed, flattened / pivoted, values transformed, added, dropped / not used, carried %
+for t_ in RAW_IN_SCOPE:
+    h = hop1[t_]
+    total = sum(v for k, v in h.items() if not k.startswith("Added") and k != "Values transformed")
+    layer_changes.append(["Raw -> Harmonized", t_, total, h["Kept"], h["Name standardized (snake_case)"], h["Renamed"], h["Flattened"] + h["Pivoted"],
+                          h["Values transformed"], h["Added (load metadata)"] + h["Added (standardized copy)"], h["Dropped"],
+                          round(1 - h["Dropped"] / total, 3) if total else None])
+for t_ in RAW_IN_SCOPE:
+    h, total = hop2[t_], len(cols_of[("Harmonized", t_)])
+    layer_changes.append(["Harmonized -> Curated", t_, total, h["Used"], None, h["Renamed"], None, h["Derived only"], None, h["Dropped"],
+                          round(h["Used"] / total, 3) if total else None])
+for t_ in sorted(hop3):
+    h, total = hop3[t_], len(cols_of[("Curated", t_)])
+    layer_changes.append(["Curated -> Signals / Golden", t_, total, h["Used"], None, None, None, None, None, h["Not used"],
+                          round(h["Used"] / total, 3) if total else None])
+
+# ---- table usage
+WRITER = {"Raw": "source extract (datagen in test)", "Harmonized": "harmonize.py", "Golden": "build_golden.py"}
+GLUE = {"harmonize.py": "cdf-harmonize", "build_curated_domain.py": "cdf-curated_domain", "build_curated_signals.py": "cdf-curated_signals",
+        "build_golden.py": "cdf-golden", "check_plausibility.py": "cdf-plausibility", "build_curated_synthetic.py": "cdf-curated_market"}
+ATHENA_DB = {"Harmonized": "cdf_harmonized", "Curated": "cdf_curated", "Golden": "cdf_golden"}
+table_usage = []
+for row in catalog:
+    L, area, t_, status = row[0], row[1], row[2], row[3]
+    if status == "Parked" or L == "Seed":
+        continue
+    writer = WRITER.get(L) or ("build_curated_signals.py" if area == "signals" else "build_curated_domain.py")
+    readers = sorted({r_ for c_ in cols_of[(L, t_)] for r_ in usage.get((L, t_, c_), ([], [], []))[0]})
+    n_cols = len(cols_of[(L, t_)])
+    n_used = sum(1 for c_ in cols_of[(L, t_)] if any(usage.get((L, t_, c_), ([], [], []))))
+    table_usage.append([L, area, t_, writer, GLUE.get(writer, "(source)"), "; ".join(readers) or "(none: terminal or reference)",
+                        "; ".join(sorted({GLUE[x] for x in readers if x in GLUE})), row[11], row[12], n_cols, n_used,
+                        round(n_used / n_cols, 3) if n_cols else None, f"{ATHENA_DB[L]}.v_{t_}" if L in ATHENA_DB else ""])
+
+col_usage = []
+for (L, t_, c_), (rd_, dn, ru) in sorted(usage.items(), key=lambda kv: (["Raw", "Harmonized", "Curated", "Golden", "Seed"].index(kv[0][0]) if kv[0][0] in ("Raw", "Harmonized", "Curated", "Golden", "Seed") else 9, kv[0][1], kv[0][2])):
+    if L == "Seed":
+        continue
+    status_ = "Terminal (consumed by Athena / activation)" if L == "Golden" else ("Used downstream" if (rd_ or dn or ru) else "Not used downstream")
+    col_usage.append([L, t_, c_, status_, "; ".join(rd_), "; ".join(dn[:12]) + (f" (+{len(dn) - 12} more)" if len(dn) > 12 else ""), "; ".join(ru[:12]) + (f" (+{len(ru) - 12} more)" if len(ru) > 12 else ""),
+                      len(dn) + len(ru)])
+
+# ---- end-to-end lineage: one row per raw column, traced forward
+lineage_e2e = []
+for row in sorted(r2h, key=lambda r_: (list(RAW_IN_SCOPE).index(r_[0]), r_[1])):
+    if not row[1]:
+        continue
+    ch, _ = classify_raw(row)
+    ht, hc = row[3], row[4]
+    cur = sorted(x for x in used_h.get((ht, hc), ()) if "(row condition)" not in x) if hc else []
+    sig, gold = set(), set()
+    for x in cur:
+        ct, cc = x.split(".", 1)
+        rd_, dn, ru = usage.get(("Curated", ct, cc), ([], [], []))
+        gold |= {d for d in dn if d.split(".")[0] in GOLDEN_TABLES}
+        sig |= {r_ for r_ in ru if r_.startswith(("indicator", "evidence"))}
+        for s_ in sorted(d for d in dn if d.split(".")[0] in CURATED_SIGNAL):           # domain column -> signal column -> golden / rules
+            sig.add(s_)
+            st_, sc_ = s_.split(".", 1)
+            r2_ = usage.get(("Curated", st_, sc_), ([], [], []))
+            gold |= {d for d in r2_[1] if d.split(".")[0] in GOLDEN_TABLES}
+            sig |= {r_ for r_ in r2_[2] if r_.startswith("indicator")}
+    for r_ in list(sig):
+        if r_.startswith("indicator "):
+            code = r_.split(" ", 1)[1]
+            gold |= ind_golden.get(code, set())
+            for ev_ in ev_by_ind.get(code, ()):
+                sig.add(f"evidence {ev_}")
+    for r_ in list(sig):
+        if r_.startswith("evidence "):
+            uc = ev_uc.get(r_.split(" ", 1)[1])
+            gold |= uc_golden.get(uc, set()) | uc_golden_all
+    end = "golden" if gold else "signals" if sig else "curated" if cur else "harmonized" if hc else "raw only (dropped)"
+    lineage_e2e.append([row[0], row[1], ch, f"{ht}.{hc}" if hc else "", "; ".join(cur[:6]) + (" ..." if len(cur) > 6 else ""),
+                        "; ".join(sorted(sig)[:6]) + (" ..." if len(sig) > 6 else ""), "; ".join(sorted(gold)[:6]) + (" ..." if len(gold) > 6 else ""), end, row[9]])
+
 # ============================================================================ workbook styling
 F = "Arial"
 NAVY, GREY, LINE = "1F3864", "595959", "D9D9D9"
@@ -878,9 +1159,15 @@ catalog_last = last
 # ---------------------------------------------------------------- Column Dictionary
 ws = sheet("Column Dictionary", "Column dictionary", "Every column of every in-scope table, all layers.", "2F5597")
 cd_hdr = ["Layer", "Area / domain", "Table", "#", "Column", "Data type", "Source type", "Required", "PK", "References", "PII", "Field group",
-          "Allowed values", "Pattern", "Description", "Derivation / source", "Status"]
+          "Allowed values", "Pattern", "Description", "Derivation / source", "Status", "Downstream use", "Read by"]
 coldict.sort(key=lambda r: (["Seed", "Raw", "Harmonized", "Curated", "Golden"].index(r[0]), r[1], r[2], r[3]))
-last = table(ws, cd_hdr, coldict, [12, 24, 30, 5, 34, 11, 14, 9, 6, 26, 10, 16, 36, 24, 60, 50, 10], layer_col=0, status_col=16, wrap={12, 14, 15}, freeze_cols=5,
+for r_ in coldict:
+    u_ = usage.get((r_[0], r_[2], r_[4]))
+    if r_[0] == "Seed":
+        r_ += ["n/a (generator input)", "datagen"]
+    else:
+        r_ += ([("Used downstream" if any(u_) else "Not used downstream") if r_[0] != "Golden" else "Terminal", "; ".join(u_[0])] if u_ else ["", ""])
+last = table(ws, cd_hdr, coldict, [12, 24, 30, 5, 34, 11, 14, 9, 6, 26, 10, 16, 36, 24, 60, 50, 10, 18, 40], layer_col=0, status_col=16, wrap={12, 14, 15}, freeze_cols=5,
              notes={"PII": "direct = identifies a person; quasi = identifies in combination; sensitive = special category; none.",
                     "Source type": "Raw only: the source platform's field type (e.g. Salesforce picklist, reference)."})
 for i in range(5, last + 1):
@@ -1025,11 +1312,42 @@ table(ws, ["Area", "Standard", "Example"], [list(r) for r in STANDARDS], [14, 10
 ws = sheet("Glossary", "Business glossary", "Terms used across the model and the brief, with where each lives in the data.", "7F7F7F")
 table(ws, ["Term", "Definition", "Where in the model"], [list(r) for r in GLOSSARY], [28, 100, 46], wrap={1, 2})
 
+# ---------------------------------------------------------------- v2.1 sheets
+ws = sheet("Layer Changes", "Layer changes", "Per table and hop: how many columns are kept, renamed, flattened, transformed, added and dropped. Detail in Column Changes.", "C55A11")
+table(ws, ["Hop", "Table", "Source columns", "Kept / used", "Name standardized", "Renamed", "Flattened / pivoted", "Values transformed / derived only",
+           "Added", "Dropped / not used", "Carried share"], layer_changes, [28, 32, 10, 10, 12, 10, 12, 12, 9, 12, 10], freeze_cols=2,
+      notes={"Name standardized": "Same name in snake_case (e.g. MailingPostalCode -> mailing_postal_code); Renamed = a different name.",
+             "Values transformed / derived only": "Raw -> harmonized: type cast, value mapped or standardized. Harmonized -> curated: used only to derive other columns (ids, mapped values).",
+             "Carried share": "Share of source columns that reach the next layer (or are used by it)."})
+for i in range(5, 5 + len(layer_changes)):
+    ws.cell(row=i, column=11).number_format = "0%"
+
+ws = sheet("Column Changes", "Column changes", "Every column that is dropped, renamed, standardized, flattened, pivoted, added or not used, at every hop, with the reason or the transformation.", "C55A11")
+table(ws, ["Hop", "Source layer", "Source table", "Source column", "Change", "Target table", "Target column", "Reason / transformation"],
+      changes, [28, 12, 24, 36, 34, 24, 30, 70], wrap={7}, freeze_cols=4)
+
+ws = sheet("Column Usage", "Column usage", "For every column: which stage reads it, the downstream columns built from it and the rules (indicators, evidence, checks) that use it.", "548235")
+table(ws, ["Layer", "Table", "Column", "Status", "Read by", "Downstream columns", "Used in rules", "Downstream uses"], col_usage,
+      [12, 30, 34, 26, 40, 60, 60, 10], layer_col=0, wrap={4, 5, 6}, freeze_cols=3,
+      notes={"Read by": "Curated and golden readers come from a static read of the build scripts; raw and harmonized from the mappings."})
+
+ws = sheet("Table Usage", "Table usage", "For every table: what writes it, what reads it (script and Glue job), its neighbours, how many of its columns are used downstream, and its Athena view.", "2F5597")
+last = table(ws, ["Layer", "Area / domain", "Table", "Written by", "Glue job", "Read by", "Read by Glue jobs", "Upstream", "Downstream", "Columns",
+                  "Columns used downstream", "Used share", "Athena view"], table_usage, [12, 22, 30, 26, 20, 46, 32, 44, 44, 9, 12, 9, 40],
+             layer_col=0, wrap={5, 7, 8}, freeze_cols=3)
+for i in range(5, last + 1):
+    ws.cell(row=i, column=12).number_format = "0%"
+
+ws = sheet("Column Lineage", "End-to-end column lineage", "Every raw column traced forward: what happens to it in harmonized, the curated columns built from it, the signal rules that use it and the golden columns it reaches.", "548235")
+table(ws, ["Raw table", "Raw column", "Change into harmonized", "Harmonized column", "Curated columns", "Signals (indicators / evidence)",
+           "Golden columns", "Reaches", "PII"], lineage_e2e, [22, 34, 26, 40, 56, 56, 56, 16, 9], wrap={4, 5, 6}, freeze_cols=2)
+
 # ---------------------------------------------------------------- Change Log
 ws = sheet("Change Log", "Change log", "Versions of this workbook.", "7F7F7F")
 table(ws, ["Version", "Date", "Change", "Repo commit"],
       [["1.0", "2026-11-24", "First detailed data model: seed, raw, harmonized, curated (domain + signals), golden (proposed); column dictionary, three mapping sheets, relationships, identity, signals, rules, value maps, decisions.", "schema/customer-model @ 119469d"],
-       [VERSION, AS_OF, "Golden built (customer_360, customer_need_state, customer_audience, customer_features) for HS01-HS05 and HS08-HS10. New sheets: Subject Areas, Use Cases, Audiences, Evidence Lineage, Data Quality, Volumetrics, Test Coverage, Standards, Glossary. Signal Catalog shows evidence strength and seasonal adjustment; decisions and relationships brought up to date.", f"{BRANCH} @ {COMMIT}"]],
+       ["2.0", "2026-11-24", "Golden built (customer_360, customer_need_state, customer_audience, customer_features) for HS01-HS05 and HS08-HS10. New sheets: Subject Areas, Use Cases, Audiences, Evidence Lineage, Data Quality, Volumetrics, Test Coverage, Standards, Glossary. Signal Catalog shows evidence strength and seasonal adjustment; decisions and relationships brought up to date.", "schema/customer-model @ ba615cf"],
+       [VERSION, AS_OF, "Column changes and usage: Layer Changes, Column Changes (dropped, renamed, standardized, flattened, added, unused at every hop), Column Lineage (raw column to golden), Column Usage, Table Usage (writers, readers, Glue jobs, Athena views); Column Dictionary gains Downstream use and Read by.", f"{BRANCH} @ {COMMIT}"]],
       [10, 12, 110, 30], wrap={2})
 
 # ---------------------------------------------------------------- README content
@@ -1085,6 +1403,11 @@ GUIDE = [("Subject Areas", "Conceptual model: business subject areas, their enti
          ("Raw to Harmonized", "Column-level lineage raw -> harmonized, including raw fields that are not carried."),
          ("Harmonized to Curated", "Column-level lineage harmonized -> curated domain tables, with row conditions."),
          ("Curated to Golden", "Golden columns and the curated source and rule for each."),
+         ("Layer Changes", "Per table and hop: columns kept, renamed, flattened, transformed, added and dropped."),
+         ("Column Changes", "Every dropped, renamed, standardized, flattened, added or unused column, with the reason."),
+         ("Column Lineage", "Every raw column traced forward to harmonized, curated, signal rules and golden."),
+         ("Column Usage", "Every column: which stage reads it, downstream columns and rules that use it."),
+         ("Table Usage", "Every table: writer, readers, Glue jobs, neighbours, columns used downstream, Athena view."),
          ("Relationships", "Keys and joins within each layer."),
          ("Identity Model", "Identifier namespaces and the resolution steps to customer_id."),
          ("Signal Catalog", "Indicators and Hidden Signals evidence rules."),
@@ -1131,6 +1454,7 @@ ws.cell(row=r, column=1, value="PII in red").font = Font(name=F, size=10, bold=T
 ws.cell(row=r, column=2, value="direct identifiers and sensitive attributes (Column Dictionary)").font = Font(name=F, size=10)
 
 ORDER = ["README", "Subject Areas", "Layers", "Table Catalog", "Column Dictionary", "Raw to Harmonized", "Harmonized to Curated", "Curated to Golden",
+         "Layer Changes", "Column Changes", "Column Lineage", "Column Usage", "Table Usage",
          "Relationships", "Identity Model", "Use Cases", "Signal Catalog", "Evidence Lineage", "Audiences", "Data Quality", "Volumetrics", "Test Coverage",
          "Transformation Rules", "Value Maps", "Standards", "Glossary", "Decisions", "Change Log"]
 assert sorted(ORDER) == sorted(wb.sheetnames), set(ORDER) ^ set(wb.sheetnames)
@@ -1253,6 +1577,14 @@ CSVS = {
                               "Status in build", "Need state in build", "Audience in build"], coverage),
     "22_standards.csv": (["Area", "Standard", "Example"], STANDARDS),
     "23_glossary.csv": (["Term", "Definition", "Where in the model"], GLOSSARY),
+    "24_layer_changes.csv": (["Hop", "Table", "Source columns", "Kept / used", "Name standardized", "Renamed", "Flattened / pivoted", "Values transformed",
+                              "Added", "Dropped / not used", "Carried share"], layer_changes),
+    "25_column_changes.csv": (["Hop", "Source layer", "Source table", "Source column", "Change", "Target table", "Target column", "Reason / transformation"], changes),
+    "26_column_lineage.csv": (["Raw table", "Raw column", "Change into harmonized", "Harmonized column", "Curated columns", "Signals (indicators / evidence)",
+                               "Golden columns", "Reaches", "PII"], lineage_e2e),
+    "27_column_usage.csv": (["Layer", "Table", "Column", "Status", "Read by", "Downstream columns", "Used in rules", "Downstream uses"], col_usage),
+    "28_table_usage.csv": (["Layer", "Area / domain", "Table", "Written by", "Glue job", "Read by", "Read by Glue jobs", "Upstream", "Downstream", "Columns",
+                            "Columns used downstream", "Used share", "Athena view"], table_usage),
 }
 for name, (h, rows_) in CSVS.items():
     with (CSV_DIR / name).open("w", encoding="utf-8", newline="") as fh:

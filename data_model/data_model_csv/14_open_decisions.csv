@@ -14,3 +14,4 @@ OD12,Test data volume,Keep 50 customers or scale each profile? Decided: 10 users
 OD13,Golden - lifecycle,Add a lifecycle column (new / active / lapsing / lapsed) to customer_360? P07 Drifting Away expects 'lapsed'.,Open
 OD14,Market evidence,"Bring Google Trends back in scope (series ends June 2026, so HS01 market evidence reads 'no market data')?",Open
 OD15,Validation volume,Scale positive profiles toward the brief's 15-25 per scenario when use cases enter validation?,Open
+OD16,Columns not carried to curated,"Review the harmonized columns no curated entity uses (sheet Column Changes, reason 'Not mapped'): is_deleted on product and order item (soft deletes would flow into analysis), billing and shipping street / city, page URL / referrer / title, product family on events. Map, or confirm they stay harmonized-only.",Open
