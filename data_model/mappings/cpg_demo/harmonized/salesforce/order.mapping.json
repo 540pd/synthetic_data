@@ -52,6 +52,12 @@
                 "trim"
               ]
             },
+            "is_reduction_order": {
+              "from": "IsReductionOrder",
+              "transform": [
+                "to_bool"
+              ]
+            },
             "order_reference_number": {
               "from": "OrderReferenceNumber",
               "transform": [
@@ -204,6 +210,12 @@
             },
             "promotion_code": {
               "from": "Promotion_Code__c",
+              "transform": [
+                "trim"
+              ]
+            },
+            "return_reason": {
+              "from": "Return_Reason__c",
               "transform": [
                 "trim"
               ]

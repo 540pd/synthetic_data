@@ -7,6 +7,7 @@ from datetime import date
 import pytest
 
 from datagen.build import build
+from datagen.realism import sales_orders
 from datagen.model import load_profiles
 
 P13 = next(p for p in load_profiles() if p.profile_id == "P13")
@@ -23,7 +24,7 @@ def raw():
     phase = lambda s: cfg.phase_of(date.fromisoformat(s[:10]))
     baskets = defaultdict(list)                                      # (contact, phase) -> [(category, tier, pack, qty)]
     orders = defaultdict(int)
-    for o in read("salesforce_order"):
+    for o in sales_orders(read("salesforce_order")):
         k = (o["BillToContactId"], phase(o["OrderedDate"]))
         orders[k] += 1
         baskets[k] += [(p["Family"], p["Indulgence_Tier__c"], p["Pack_Size__c"], q) for p, q in lines[o["Id"]]]

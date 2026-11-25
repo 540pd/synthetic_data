@@ -36,7 +36,7 @@ digital_event,browser_ref,string,true,false,,quasi,,^[a-z_]+\.[a-z_]+:.+$,,Ident
 digital_event,login_ref,string,false,false,,none,,^[a-z_]+\.[a-z_]+:.+$,,Identity ref of the logged-in account at the time of the event
 digital_event,event_at,datetime,true,false,,none,,,,When it happened
 digital_event,received_at,datetime,false,false,,none,,,,When the platform received it
-digital_event,event_type,string,true,false,,none,page_view;scroll;search;select_content;view_item;view_item_list;add_to_cart;remove_from_cart;begin_checkout;purchase;login;sign_up;share;view_promotion;select_promotion,,,What happened (canonical; GA4 recommended names)
+digital_event,event_type,string,true,false,,none,page_view;scroll;search;select_content;view_item;view_item_list;add_to_cart;remove_from_cart;begin_checkout;purchase;refund;login;sign_up;share;view_promotion;select_promotion,,,What happened (canonical; GA4 recommended names)
 digital_event,page_path,string,false,false,,none,,,,URL path
 digital_event,page_type,string,false,false,,none,home;listing;product_detail;article;recipe;nutrition;search_results;cart;checkout;account;other,,,Page template
 digital_event,content_group,string,false,false,,none,shop;product;inspiration;nutrition;recipes;occasions;sustainability;account;other,,,Site section

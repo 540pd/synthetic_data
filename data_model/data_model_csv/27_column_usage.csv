@@ -570,10 +570,10 @@ Harmonized,salesforce_order,last_modified_by_id,Not used downstream,,,,0
 Harmonized,salesforce_order,last_modified_date,Not used downstream,,,,0
 Harmonized,salesforce_order,order_id,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order.order_id,plausibility rules,2
 Harmonized,salesforce_order,order_number,Used downstream,build_curated_domain.py,sales_order.order_number,,1
-Harmonized,salesforce_order,order_reference_number,Used downstream,build_curated_domain.py; check_plausibility.py,identity_link.id_value; identity_link.id_value_raw; sales_order.channel_order_ref,plausibility rules,4
+Harmonized,salesforce_order,order_reference_number,Used downstream,build_curated_domain.py; check_plausibility.py,identity_link.id_value; identity_link.id_value_raw; sales_order.channel_order_ref,curated row condition; plausibility rules,5
 Harmonized,salesforce_order,order_status,Used downstream,build_curated_domain.py,sales_order.order_status,,1
 Harmonized,salesforce_order,ordered_date,Used downstream,build_curated_domain.py; check_plausibility.py,identity_link.first_seen_at; sales_order.ordered_at,plausibility rules,3
-Harmonized,salesforce_order,original_order_id,Not used downstream,,,,0
+Harmonized,salesforce_order,original_order_id,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order.original_order_id,plausibility rules,2
 Harmonized,salesforce_order,owner_id,Not used downstream,,,,0
 Harmonized,salesforce_order,pricebook2_id,Not used downstream,,,,0
 Harmonized,salesforce_order,promotion_code,Used downstream,build_curated_domain.py,sales_order.promotion_code,,1
@@ -589,7 +589,7 @@ Harmonized,salesforce_order,status,Used downstream,build_curated_domain.py,sales
 Harmonized,salesforce_order,status_code,Not used downstream,,,,0
 Harmonized,salesforce_order,system_modstamp,Not used downstream,,,,0
 Harmonized,salesforce_order,total_amount,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order.total_amount,plausibility rules,2
-Harmonized,salesforce_order,type,Not used downstream,,,,0
+Harmonized,salesforce_order,type,Used downstream,build_curated_domain.py,sales_order.order_type,,1
 Harmonized,salesforce_order_item,as_of_date,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,salesforce_order_item,client_id,Not used downstream,,,,0
 Harmonized,salesforce_order_item,created_by_id,Not used downstream,,,,0
@@ -602,9 +602,9 @@ Harmonized,salesforce_order_item,list_price,Used downstream,build_curated_domain
 Harmonized,salesforce_order_item,order_id,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.order_id,plausibility rules,2
 Harmonized,salesforce_order_item,order_item_id,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.order_line_id,plausibility rules,2
 Harmonized,salesforce_order_item,order_item_number,Not used downstream,,,,0
-Harmonized,salesforce_order_item,original_order_item_id,Not used downstream,,,,0
+Harmonized,salesforce_order_item,original_order_item_id,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.original_order_line_id,plausibility rules,2
 Harmonized,salesforce_order_item,pricebook_entry_id,Not used downstream,,,,0
-Harmonized,salesforce_order_item,product_id,Used downstream,build_curated_domain.py,sales_order_line.product_id,,1
+Harmonized,salesforce_order_item,product_id,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.product_id,plausibility rules,2
 Harmonized,salesforce_order_item,quantity,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.quantity,plausibility rules,2
 Harmonized,salesforce_order_item,system_modstamp,Not used downstream,,,,0
 Harmonized,salesforce_order_item,total_price,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.line_amount,plausibility rules,2
@@ -631,7 +631,7 @@ Harmonized,salesforce_product,nutrition_claims,Used downstream,build_curated_dom
 Harmonized,salesforce_product,pack_count,Used downstream,build_curated_domain.py,product.pack_count,,1
 Harmonized,salesforce_product,pack_size,Used downstream,build_curated_domain.py,product.pack_size,,1
 Harmonized,salesforce_product,product_code,Not used downstream,,,,0
-Harmonized,salesforce_product,product_id,Used downstream,build_curated_domain.py,product.product_id; product_claim.product_id,,2
+Harmonized,salesforce_product,product_id,Used downstream,build_curated_domain.py; check_plausibility.py,product.product_id; product_claim.product_id,plausibility rules,3
 Harmonized,salesforce_product,product_key,Used downstream,build_curated_domain.py,product.product_group_key,,1
 Harmonized,salesforce_product,product_line,Used downstream,build_curated_domain.py,product.product_line,,1
 Harmonized,salesforce_product,quantity_unit_of_measure,Not used downstream,,,,0
@@ -781,10 +781,10 @@ Curated,customer_registry,has_web_login,Used downstream,build_golden.py,customer
 Curated,customer_registry,identifier_count,Used downstream,build_golden.py,customer_360.identifier_count,,1
 Curated,customer_signal_change,as_of_date,Used downstream,build_golden.py,customer_features.as_of_date,,1
 Curated,customer_signal_change,baseline_period,Used downstream,build_golden.py,customer_features.baseline_period,,1
-Curated,customer_signal_change,baseline_value,Used downstream,build_golden.py,customer_features.abandoned_cart_adds_baseline; customer_features.anonymous_session_share_baseline; customer_features.avg_order_value_baseline; customer_features.basket_mix_shift_baseline; customer_features.beginner_content_views_baseline; customer_features.better_for_you_units_baseline; customer_features.content_mix_shift_baseline; customer_features.family_pack_orders_baseline; customer_features.favourite_category_orders_baseline; customer_features.indulgent_orders_baseline; customer_features.indulgent_small_pack_share_baseline; customer_features.indulgent_with_bfy_share_baseline (+23 more),,35
+Curated,customer_signal_change,baseline_value,Used downstream,build_golden.py,customer_features.abandoned_cart_adds_baseline; customer_features.anonymous_session_share_baseline; customer_features.avg_order_value_baseline; customer_features.basket_mix_shift_baseline; customer_features.beginner_content_views_baseline; customer_features.better_for_you_units_baseline; customer_features.content_mix_shift_baseline; customer_features.family_pack_orders_baseline; customer_features.favourite_category_orders_baseline; customer_features.indulgent_orders_baseline; customer_features.indulgent_small_pack_share_baseline; customer_features.indulgent_with_bfy_share_baseline (+25 more),,37
 Curated,customer_signal_change,change,Not used downstream,,,,0
 Curated,customer_signal_change,customer_id,Used downstream,build_golden.py,customer_features.customer_id,,1
-Curated,customer_signal_change,direction,Used downstream,build_golden.py,customer_features.abandoned_cart_adds_direction; customer_features.anonymous_session_share_direction; customer_features.avg_order_value_direction; customer_features.basket_mix_shift_direction; customer_features.beginner_content_views_direction; customer_features.better_for_you_units_direction; customer_features.content_mix_shift_direction; customer_features.family_pack_orders_direction; customer_features.favourite_category_orders_direction; customer_features.indulgent_orders_direction; customer_features.indulgent_small_pack_share_direction; customer_features.indulgent_with_bfy_share_direction (+23 more),,35
+Curated,customer_signal_change,direction,Used downstream,build_golden.py,customer_features.abandoned_cart_adds_direction; customer_features.anonymous_session_share_direction; customer_features.avg_order_value_direction; customer_features.basket_mix_shift_direction; customer_features.beginner_content_views_direction; customer_features.better_for_you_units_direction; customer_features.content_mix_shift_direction; customer_features.family_pack_orders_direction; customer_features.favourite_category_orders_direction; customer_features.indulgent_orders_direction; customer_features.indulgent_small_pack_share_direction; customer_features.indulgent_with_bfy_share_direction (+25 more),,37
 Curated,customer_signal_change,excess_change,Not used downstream,,,,0
 Curated,customer_signal_change,expected_change,Not used downstream,,,,0
 Curated,customer_signal_change,indicator_code,Used downstream,build_golden.py,,,0
@@ -792,7 +792,7 @@ Curated,customer_signal_change,seasonal_adjusted,Not used downstream,,,,0
 Curated,customer_signal_change,source_domain,Not used downstream,,,,0
 Curated,customer_signal_change,threshold,Not used downstream,,,,0
 Curated,customer_signal_change,window_period,Used downstream,build_golden.py,customer_features.window_period,,1
-Curated,customer_signal_change,window_value,Used downstream,build_golden.py,customer_360.indulgent_small_pack_share; customer_features.abandoned_cart_adds_window; customer_features.anonymous_session_share_window; customer_features.avg_order_value_window; customer_features.basket_mix_shift_window; customer_features.beginner_content_views_window; customer_features.better_for_you_units_window; customer_features.content_mix_shift_window; customer_features.family_pack_orders_window; customer_features.favourite_category_orders_window; customer_features.indulgent_orders_window; customer_features.indulgent_small_pack_share_window (+24 more),,36
+Curated,customer_signal_change,window_value,Used downstream,build_golden.py,customer_360.indulgent_small_pack_share; customer_features.abandoned_cart_adds_window; customer_features.anonymous_session_share_window; customer_features.avg_order_value_window; customer_features.basket_mix_shift_window; customer_features.beginner_content_views_window; customer_features.better_for_you_units_window; customer_features.content_mix_shift_window; customer_features.family_pack_orders_window; customer_features.favourite_category_orders_window; customer_features.indulgent_orders_window; customer_features.indulgent_small_pack_share_window (+26 more),,38
 Curated,customer_web_activity_monthly,abandoned_cart_adds,Used downstream,,,evidence HS09_COUNTER_TREATS_CONTINUE; evidence HS09_ORD_HESITATION; evidence HS09_WEB_CART_NO_BUY; indicator abandoned_cart_adds,4
 Curated,customer_web_activity_monthly,active_days,Not used downstream,,,,0
 Curated,customer_web_activity_monthly,anonymous_sessions,Used downstream,,,evidence HS03_IDENTITY_PROGRESSION; indicator anonymous_session_share,2
@@ -839,7 +839,7 @@ Curated,digital_event,page_type,Not used downstream,,,,0
 Curated,digital_event,product_category,Not used downstream,,,,0
 Curated,digital_event,product_key,Used downstream,build_curated_signals.py,,,0
 Curated,digital_event,product_sku,Not used downstream,,,,0
-Curated,digital_event,quantity,Used downstream,build_curated_signals.py,customer_purchase_mix_monthly.units; customer_purchase_monthly.better_for_you_units; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_small_pack_units; customer_purchase_monthly.sourcing_claim_units; customer_purchase_monthly.units,,6
+Curated,digital_event,quantity,Used downstream,build_curated_signals.py,customer_purchase_mix_monthly.units; customer_purchase_monthly.better_for_you_units; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_small_pack_units; customer_purchase_monthly.preference_returned_units; customer_purchase_monthly.returned_units; customer_purchase_monthly.sourcing_claim_units; customer_purchase_monthly.units,,8
 Curated,digital_event,received_at,Not used downstream,,,,0
 Curated,digital_event,scroll_depth_pct,Not used downstream,,,,0
 Curated,digital_event,search_results_count,Not used downstream,,,,0
@@ -1015,7 +1015,7 @@ Curated,sales_order,ship_to_region,Not used downstream,,,,0
 Curated,sales_order,source_object,Not used downstream,,,,0
 Curated,sales_order,source_record_id,Used downstream,build_golden.py,,,0
 Curated,sales_order,source_system,Not used downstream,,,,0
-Curated,sales_order,total_amount,Used downstream,build_curated_signals.py,customer_purchase_monthly.spend,,1
+Curated,sales_order,total_amount,Used downstream,build_curated_signals.py,customer_purchase_monthly.refund_amount; customer_purchase_monthly.spend,,2
 Curated,sales_order_line,as_of_date,Used downstream,build_curated_signals.py,,,0
 Curated,sales_order_line,client_id,Not used downstream,,,,0
 Curated,sales_order_line,discount_amount,Not used downstream,,,,0
@@ -1024,7 +1024,7 @@ Curated,sales_order_line,list_price,Not used downstream,,,,0
 Curated,sales_order_line,order_id,Used downstream,build_curated_signals.py,,,0
 Curated,sales_order_line,order_line_id,Not used downstream,,,,0
 Curated,sales_order_line,product_id,Used downstream,build_curated_signals.py,,,0
-Curated,sales_order_line,quantity,Used downstream,build_curated_signals.py,customer_purchase_mix_monthly.units; customer_purchase_monthly.better_for_you_units; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_small_pack_units; customer_purchase_monthly.sourcing_claim_units; customer_purchase_monthly.units,,6
+Curated,sales_order_line,quantity,Used downstream,build_curated_signals.py,customer_purchase_mix_monthly.units; customer_purchase_monthly.better_for_you_units; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_small_pack_units; customer_purchase_monthly.preference_returned_units; customer_purchase_monthly.returned_units; customer_purchase_monthly.sourcing_claim_units; customer_purchase_monthly.units,,8
 Curated,sales_order_line,source_object,Not used downstream,,,,0
 Curated,sales_order_line,source_record_id,Not used downstream,,,,0
 Curated,sales_order_line,source_system,Not used downstream,,,,0

@@ -61,7 +61,7 @@ points = by_customer(rd("customer/contact_point.csv"), lambda r: of_contact(r["s
 consents = by_customer(rd("customer/consent.csv"), lambda r: ref(r["subject_ref"]) or of_contact(r["source_record_id"]))
 loyalty = by_customer(rd("customer/loyalty_membership.csv"), lambda r: of_contact(r["source_record_id"]))
 logins = by_customer(rd("customer/login.csv"), lambda r: imap.get(("salesforce.user_id", r["source_record_id"])))
-orders = by_customer([o for o in rd("commerce/sales_order.csv") if o["order_status"] != "cancelled"],
+orders = by_customer([o for o in rd("commerce/sales_order.csv") if o["order_status"] != "cancelled" and o.get("order_type", "sale") == "sale"],
                      lambda o: ref(o["buyer_ref"]) or (imap.get(("web.transaction_id", o["channel_order_ref"])) if o["channel_order_ref"] else None))
 sessions = by_customer(rd("engagement/digital_session.csv"), lambda s: ref(s["browser_ref"]) or ref(s["login_ref"]))
 buy = by_customer(rd("signals/customer_purchase_monthly.csv"), lambda r: r["customer_id"])
@@ -178,6 +178,8 @@ for cust, reg in sorted(registry.items()):
         "orders_lifetime": int(sum(num(r["orders"]) for r in b)), "spend_lifetime": round(sum(num(r["spend"]) for r in b), 2),
         "orders_window": int(sum(num(r["orders"]) for r in b if r["month"] in WINDOW)),
         "spend_window": round(sum(num(r["spend"]) for r in b if r["month"] in WINDOW), 2),
+        "returns_window": int(sum(num(r["return_orders"]) for r in b if r["month"] in WINDOW)),
+        "refund_amount_window": round(sum(num(r["refund_amount"]) for r in b if r["month"] in WINDOW), 2),
         "top_category": top(mix.get(cust, []), "category", "spend", WINDOW),
         "indulgent_small_pack_share": num(sig.get("indulgent_small_pack_share", {}).get("window_value")),
         "last_visit_at": max((s["session_start_at"] for s in ss), default=None),

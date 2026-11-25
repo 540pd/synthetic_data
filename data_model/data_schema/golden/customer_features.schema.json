@@ -139,7 +139,13 @@
     "content_mix_shift_direction",
     "favourite_category_orders_baseline",
     "favourite_category_orders_window",
-    "favourite_category_orders_direction"
+    "favourite_category_orders_direction",
+    "returned_units_baseline",
+    "returned_units_window",
+    "returned_units_direction",
+    "preference_returned_units_baseline",
+    "preference_returned_units_window",
+    "preference_returned_units_direction"
   ],
   "type": "object",
   "additionalProperties": false,
@@ -1684,6 +1690,92 @@
       ],
       "description": "Orders in the most-bought baseline category: direction (new, rising, stable, declining, stopped)",
       "x-derivation": "from customer_signal_change (favourite_category_orders).direction: Orders in the most-bought baseline category: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "returned_units_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Units returned or credited: baseline value",
+      "x-derivation": "from customer_signal_change (returned_units).baseline_value: Units returned or credited: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "returned_units_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Units returned or credited: window value",
+      "x-derivation": "from customer_signal_change (returned_units).window_value: Units returned or credited: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "returned_units_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Units returned or credited: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (returned_units).direction: Units returned or credited: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "preference_returned_units_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Units returned because the product did not fit the person: baseline value",
+      "x-derivation": "from customer_signal_change (preference_returned_units).baseline_value: Units returned because the product did not fit the person: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "preference_returned_units_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Units returned because the product did not fit the person: window value",
+      "x-derivation": "from customer_signal_change (preference_returned_units).window_value: Units returned because the product did not fit the person: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "preference_returned_units_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Units returned because the product did not fit the person: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (preference_returned_units).direction: Units returned because the product did not fit the person: direction (new, rising, stable, declining, stopped).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

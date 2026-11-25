@@ -216,6 +216,22 @@ Measured seasonal baseline on the current population (P01, P16, P17; 30 customer
 
 While one profile is a large share of the population its own change lifts the median (P01 is a third of it today), so P01's spec keeps margins above the baseline: pack-mix change at least 0.7 and co-purchase change at least 0.6. The effect shrinks as more profiles join.
 
+## Returns, refunds and cancellations
+
+About 5% of orders now end in a return, a credit or a cancellation, at US DTC benchmark rates. Returns and credits are Salesforce reduction orders, so net revenue is correct without changing the original sale.
+
+| Case | Rate (config) | Observed | When | Channel | Salesforce shape |
+| --- | --- | --- | --- | --- | --- |
+| Cancellation | 1.2% of web / app orders | 1.1% (17) | within hours, before fulfilment | web, app | Status and StatusCode Cancelled |
+| Snack refund or credit (no goods back) | 2.5% of snack orders, ×2.5–3 for chocolate in Jun–Aug | 3.7% (52) | 1–7 days after | customer care | Type Credit Order, one line credited |
+| Beauty return | 6% of beauty lines | 5.4% (12) | 5–30 days after | web 60% (GA4 refund event), else customer care | Type Return Order, the whole line returned |
+
+Every reduction order has IsReductionOrder = true, OriginalOrderId pointing at the sale, negative TotalAmount and Quantity, OriginalOrderItemId on each line, and a custom Return_Reason__c. Credit reasons: damaged in transit, missing item, quality issue, wrong item, and melted (70% of summer chocolate credits). Return reasons: did not suit, changed mind, damaged in transit, skin reaction. Web returns start on /account/orders with a refund event that carries the original transaction id. In addition, 12% of buying visits add an item and then remove it (remove_from_cart) before checkout.
+
+**Downstream.** Curated sales_order gains order_type (sale / return / credit), original_order_id and return_reason; sales_order_line gains original_order_line_id. Signals count sales only as orders and net spend and units, with new return_orders, returned_units, preference_returned_units (did not suit, skin reaction, changed mind) and refund_amount. Customer_360 gains returns_window and refund_amount_window. A new HS03 counter, HS03_COUNTER_TRIAL_RETURNED, fires when window(preference_returned_units) >= 2: trials sent back are not a routine. It fires for nobody in this build.
+
+**Gates.** Plausibility PL10 and PL11 accept negative reduction orders. New PL14 checks that the original is an earlier sale of the same buyer, PL15 that no more units are returned than were bought, and PL16 that each line points at the original line with the same product. Realism adds R13 (cancellations), R14 (snack credits), R15 (beauty returns), R16 (melting in summer) and R17 (median 5.3 days to return); all pass.
+
 ## How to run it and add a profile
 
 One-time setup creates the project's Python 3.12 environment with the pinned packages (pydantic, PyYAML, Faker, numpy, jsonschema, pytest):

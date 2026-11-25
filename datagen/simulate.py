@@ -41,7 +41,7 @@ class Device:
 
 @dataclass
 class Step:
-    event: str                 # page_view | scroll | search | view_item | add_to_cart | purchase
+    event: str                 # page_view | scroll | search | view_item | add_to_cart | remove_from_cart | purchase | refund
     path: str
     extra: dict = field(default_factory=dict)
 
@@ -67,6 +67,24 @@ class Order:
     items: list[tuple[dict, int, float]]          # (sku row, quantity, discount)
     session: Session | None = None
     ref: str = ""
+    status: str = "fulfilled"                      # fulfilled | cancelled (cancelled within hours, before fulfilment)
+
+
+@dataclass
+class Return:
+    """A reduction order: goods returned (beauty) or a refund / credit without a return (snacks)."""
+    original: Order
+    at: datetime
+    kind: str                                      # return | credit
+    reason: str
+    channel: str                                   # web (started online: refund event) | customer_care
+    lines: list[tuple[int, dict, int, float]]      # (original line index from 1, sku row, quantity returned, amount refunded)
+    phase: str = ""
+    seq: int = 0
+
+    @property
+    def amount(self):
+        return round(sum(a for *_, a in self.lines), 2)
 
 
 @dataclass
@@ -80,6 +98,7 @@ class User:
     orders: list[Order]
     attempt: int
     metrics: dict = field(default_factory=dict)
+    returns: list = field(default_factory=list)
 
     @property
     def is_boundary(self):
@@ -199,6 +218,7 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
                               f"RD-{int(rng.integers(10000, 99999))}"))
     sends = us_calendar.email_send_days(cfg.months("baseline")[0][0], cfg.data_through, tuple(cfg.email_send_weekdays))
     sessions, orders, order_days = [], [], []
+    rng_r = np.random.default_rng([prof.number, no, attempt, 41])     # returns / cart removals: own stream
 
     def when(kind, m0, m1, medium=None, avoid=(), gap=0, only_days=None, exclude_days=()):
         if medium == "email":
@@ -250,6 +270,13 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
                     for sku, qty, disc in o.items:
                         steps += [_product_step(sku), Step("add_to_cart", catalog.PRODUCTS[sku["sub_brand"]]["page_path"],
                                                            {"product": catalog.PRODUCTS[sku["sub_brand"]], "sku": sku, "qty": qty, "discount": disc})]
+                    if rng_r.random() < cfg.returns.get("remove_from_cart_rate", 0):          # second thoughts before checkout
+                        alt = [x for x in catalog.SKUS.values() if x["category"] == o.items[0][0]["category"] and x not in [i[0] for i in o.items]]
+                        if alt:
+                            x = alt[int(rng_r.integers(len(alt)))]
+                            pr = catalog.PRODUCTS[x["sub_brand"]]
+                            steps += [_product_step(x), Step("add_to_cart", pr["page_path"], {"product": pr, "sku": x, "qty": 1, "discount": 0}),
+                                      Step("remove_from_cart", pr["page_path"], {"product": pr, "sku": x, "qty": 1, "discount": 0})]
                     steps.append(Step("purchase", "/checkout", {"order": o}))
                     s = Session(at - timedelta(minutes=int(rng.integers(3, 25))), name, "buy", devices[0], medium, steps)
                     s.order, o.session = o, s
@@ -297,6 +324,12 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
             s = hosts[int(rng.integers(len(hosts)))]
             s.steps.insert(min(2, len(s.steps)), Step("search", "/search", {"term": str(rng.choice(catalog.SEARCH[phase.search_terms]))}))
         sessions += phase_sessions
+    returns = _returns(cfg, prof, orders, rng_r, tz)
+    for r in returns:
+        if r.channel == "web":                                         # return started in the account area: a refund event
+            start = r.at - timedelta(minutes=int(rng_r.integers(2, 9)))
+            steps = [Step("page_view", "/account/orders"), Step("refund", "/account/orders", {"return": r})]
+            sessions.append(Session(start, cfg.phase_of(start.date()) or "current", "account", devices[0], "none", steps))
     # phases follow the UTC month the pipeline will see; devices follow local time; session numbers count per device
     for s in sessions:
         s.phase = cfg.phase_of(s.start.date()) or s.phase
@@ -309,7 +342,55 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
         s.session_number = s.device.sessions
         s.logged_in = prof.identity.web_login and not (s.phase and prof.phase_for(no, s.phase).anonymous)
     orders.sort(key=lambda o: o.at)
-    return User(prof, no, who["persona"], who, devices, sessions, orders, attempt)
+    for r in returns:
+        r.phase = cfg.phase_of(r.at.date()) or "current"
+    u = User(prof, no, who["persona"], who, devices, sessions, orders, attempt)
+    u.returns = sorted(returns, key=lambda r: r.at)
+    return u
+
+
+def _weighted(rng, weights: dict) -> str:
+    keys = list(weights)
+    p = [weights[k] for k in keys]
+    return keys[int(rng.choice(len(keys), p=[x / sum(p) for x in p]))]
+
+
+def _returns(cfg: Config, prof: Profile, orders: list, rng, tz) -> list:
+    """Cancellations, snack refunds / credits and beauty returns at the configured (benchmark) rates."""
+    R = {**cfg.returns, **prof.returns}
+    out = []
+    last = datetime.combine(cfg.data_through, datetime.max.time())       # naive UTC, like pick_datetime
+    for o in orders:
+        if o.channel in ("web", "app") and rng.random() < R.get("cancel_rate", 0):
+            o.status = "cancelled"
+            continue
+        local_month = us_calendar.local_date(o.at, tz).month
+        snack = [(i, it) for i, it in enumerate(o.items, 1) if it[0]["category"] in ("Cookies", "Chocolate")]
+        heat = R.get("chocolate_heat", {}).get(local_month, 1.0) if any(it[0]["category"] == "Chocolate" for _, it in snack) else 1.0
+        if snack and rng.random() < R.get("snack_credit_rate", 0) * heat:
+            choc = [x for x in snack if x[1][0]["category"] == "Chocolate"]
+            i, (sku, qty, disc) = (choc or snack)[int(rng.integers(len(choc or snack)))]
+            melted = heat > 1 and sku["category"] == "Chocolate" and rng.random() < R.get("melted_share_in_heat", 0)
+            reason = "melted" if melted else _weighted(rng, R["credit_reasons"])
+            unit = round(float(sku["list_price_usd"]) - disc / qty, 2)
+            d0, d1 = R.get("credit_days", [1, 7])
+            day = us_calendar.local_date(o.at, tz) + timedelta(days=int(rng.integers(d0, d1 + 1)))
+            at = us_calendar.pick_datetime(rng, "order", day, day, tz)
+            if at <= last:
+                out.append(Return(o, at, "credit", reason, "customer_care", [(i, sku, 1, unit)]))
+        for i, (sku, qty, disc) in enumerate(o.items, 1):
+            if sku["category"] == "Beauty" and rng.random() < R.get("beauty_return_rate", 0):
+                d0, d1 = R.get("return_days", [5, 30])
+                day = us_calendar.local_date(o.at, tz) + timedelta(days=int(rng.integers(d0, d1 + 1)))
+                at = us_calendar.pick_datetime(rng, "order", day, day, tz)
+                via_web = prof.identity.web_login and rng.random() < R.get("beauty_return_via_web", 0)
+                if at <= last:
+                    out.append(Return(o, at, "return", _weighted(rng, R["return_reasons"]), "web" if via_web else "customer_care",
+                                      [(i, sku, qty, round(float(sku["list_price_usd"]) * qty - disc, 2))]))
+    return out
+
+
+PREFERENCE_REASONS = {"did_not_suit", "skin_reaction", "changed_mind"}          # the product did not fit the person (vs service failures)
 
 
 # ---------------------------------------------------------------- metrics (as curated signals compute them)
@@ -317,7 +398,8 @@ def metrics(cfg: Config, u: User) -> dict:
     out = {}
     for name in cfg.phases:
         ss = [s for s in u.sessions if s.phase == name]
-        os_ = [o for o in u.orders if o.phase == name]
+        os_ = [o for o in u.orders if o.phase == name and o.status != "cancelled"]     # curated skips cancelled orders
+        rets = [r for r in u.returns if r.phase == name]                              # reduction orders, by their own date
         content = [(s, st) for s in ss for st in s.steps if st.path in catalog.CONTENT and catalog.CONTENT[st.path][1] in CONTENT_GROUPS]
         themes = {}
         for s, st in content:
@@ -340,7 +422,10 @@ def metrics(cfg: Config, u: User) -> dict:
             "indulgent_with_bfy_share": round(sum({"indulgent", "better_for_you"} <= t for t in tiers) / ind_orders, 4) if ind_orders else None,
             "better_for_you_units": sum(q for o in os_ for sku, q, _ in o.items if sku["indulgence_tier"] == "better_for_you"),
             "sourcing_claim_units": sum(q for o in os_ for sku, q, _ in o.items if sku["sourcing_claims"]),
-            "spend": round(sum(float(sku["list_price_usd"]) * q - d for o in os_ for sku, q, d in o.items), 2),
+            "spend": round(sum(float(sku["list_price_usd"]) * q - d for o in os_ for sku, q, d in o.items) - sum(r.amount for r in rets), 2),
+            "returned_units": sum(q for r in rets for _, _, q, _ in r.lines),
+            "preference_returned_units": sum(q for r in rets if r.reason in PREFERENCE_REASONS for _, _, q, _ in r.lines),
+            "refund_amount": round(sum(r.amount for r in rets), 2),
         }
         for th, n in themes.items():
             p[f"theme_views.{th}"] = n
@@ -371,6 +456,10 @@ def metrics(cfg: Config, u: User) -> dict:
         for o in os_:
             for sku, q, _ in o.items:
                 p["_mix"][(sku["category"], sku["indulgence_tier"], sku["pack_size"])] += q
+        for r in rets:                                     # net units: returned / credited units come off the mix
+            for _, sku, q, _ in r.lines:
+                k = (sku["category"], sku["indulgence_tier"], sku["pack_size"])
+                p["_mix"][k] = p["_mix"].get(k, 0) - q
         p["_themes"] = dict(themes)
         p["avg_order_value"] = round(p["spend"] / len(os_), 2) if os_ else None
         out.update({f"{name}.{k}": v for k, v in p.items()})
@@ -387,7 +476,7 @@ def metrics(cfg: Config, u: User) -> dict:
     for ph in cfg.phases:
         out.pop(f"{ph}._mix", None), out.pop(f"{ph}._themes", None)
     seen_sku, seen_sub = set(), set()
-    for o in sorted(u.orders, key=lambda o: o.at):
+    for o in sorted((o for o in u.orders if o.status != "cancelled"), key=lambda o: o.at):
         subs = {sku["sub_brand"] for sku, _, _ in o.items}
         if o.phase in cfg.phases:
             out[f"{o.phase}.new_sub_brands"] = out.get(f"{o.phase}.new_sub_brands", 0) + len(subs - seen_sub)
@@ -395,7 +484,7 @@ def metrics(cfg: Config, u: User) -> dict:
         seen_sub |= subs
         seen_sku |= {sku["sku"] for sku, _, _ in o.items}
     # gap and return (curated: order_gap_return): orders before, 2+ empty months, then an order in the window
-    seq = [sum(m0 <= o.at.date() <= m1 for o in u.orders) for ph in ("baseline", "window") for m0, m1 in cfg.months(ph)]
+    seq = [sum(m0 <= o.at.date() <= m1 for o in u.orders if o.status != "cancelled") for ph in ("baseline", "window") for m0, m1 in cfg.months(ph)]
     nb = len(cfg.months("baseline"))
     out["sequence.order_gap_return"] = int(any(
         seq[k] and any(seq[:nb]) and (last := max((i for i in range(k) if seq[i]), default=None)) is not None and k - last - 1 >= 2
@@ -418,7 +507,7 @@ OPS = {">=": operator.ge, "<=": operator.le, "==": operator.eq, ">": operator.gt
 def failures(constraints: dict, m: dict) -> list[str]:
     bad = []
     for key, rule in constraints.items():
-        v = m.get(key, 0 if (key.endswith(("views", "new_sub_brands", "repeat_sku_lines")) or ".theme_views." in key) else None)
+        v = m.get(key, 0 if (key.endswith(("views", "new_sub_brands", "repeat_sku_lines", "returned_units")) or ".theme_views." in key) else None)
         rule = str(rule).strip()
         if rule in ("true", "false"):
             ok = v is (rule == "true")

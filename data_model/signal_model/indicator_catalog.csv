@@ -34,3 +34,5 @@ tier_comparison_sessions,engagement,customer_web_activity_monthly,count,sum(tier
 basket_mix_shift,commerce,customer_purchase_mix_monthly,ratio,"mix_shift(category;indulgence_tier;pack_size, units)",0.5,false,"How far the basket mix moved (0 = same, 1 = nothing in common)",HS10
 content_mix_shift,engagement,customer_content_theme_monthly,ratio,"mix_shift(signal_theme, content_views)",0.5,false,"How far the content-theme mix moved (0 = same, 1 = nothing in common)",HS10
 favourite_category_orders,commerce,customer_purchase_monthly,count,sum(favourite_category_orders),2,true,Orders in the most-bought baseline category,HS05
+returned_units,commerce,customer_purchase_monthly,count,sum(returned_units),1,false,Units returned or credited,HS03
+preference_returned_units,commerce,customer_purchase_monthly,count,sum(preference_returned_units),1,false,Units returned because the product did not fit the person,HS03

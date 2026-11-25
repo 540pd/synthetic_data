@@ -40,6 +40,9 @@ sales_order,ordered_at,datetime,true,false,,none,,,,When the order was placed
 sales_order,sales_channel,string,true,false,,none,web;app;customer_care;retail;marketplace;other,,,Channel the order was placed through
 sales_order,order_status,string,true,false,,none,placed;fulfilled;cancelled;returned,,,Order status (canonical)
 sales_order,order_status_raw,string,false,false,,none,,,,Status as delivered
+sales_order,order_type,string,true,false,,none,sale;return;credit,,,"sale = a purchase; return = goods sent back and refunded; credit = refund or credit without a return (damaged, melted, missing). Returns and credits are reduction orders with negative amounts"
+sales_order,original_order_id,string,false,false,sales_order.order_id,none,,,,"The order a return or credit reduces (null for sales)"
+sales_order,return_reason,string,false,false,,none,damaged_in_transit;melted;missing_item;quality_issue;wrong_item;did_not_suit;skin_reaction;changed_mind,,,Why the return or credit was raised
 sales_order,channel_order_ref,string,false,false,,none,,,,Order reference in the selling channel (web: transaction id = digital_event.transaction_ref)
 sales_order,total_amount,number,false,false,,none,,,,Order total
 sales_order,currency,string,false,false,,none,,^[A-Z]{3}$,,ISO 4217 currency
@@ -61,3 +64,4 @@ sales_order_line,unit_price,number,false,false,,none,,,,Unit selling price
 sales_order_line,list_price,number,false,false,,none,,,,List price
 sales_order_line,line_amount,number,false,false,,none,,,,Line total as delivered
 sales_order_line,discount_amount,number,false,false,,none,,,,Discount on the line
+sales_order_line,original_order_line_id,string,false,false,sales_order_line.order_line_id,none,,,,"The line a return or credit line reduces (negative quantity); null for sales"

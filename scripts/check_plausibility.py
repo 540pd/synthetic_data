@@ -32,6 +32,9 @@ lines = defaultdict(list)
 for li in items:
     lines[li["order_id"]].append(li)
 created = {c["contact_id"]: ts(c["created_date"]) for c in contacts}
+reduction = {o["order_id"] for o in orders if o.get("is_reduction_order") == "true"}     # returns and credits
+by_id = {o["order_id"]: o for o in orders}
+item_by_id = {li["order_item_id"]: li for li in items}
 
 
 def pl01():
@@ -61,7 +64,7 @@ def pl03():
 
 
 def pl04():
-    web = {o["order_reference_number"]: o["order_id"] for o in orders if o["sales_channel"] == "web"}
+    web = {o["order_reference_number"]: o["order_id"] for o in orders if o["sales_channel"] == "web" and o.get("is_reduction_order") != "true"}
     bought = {e["event_transaction_id"] for e in events if e["event_name"] == "purchase" and e["event_transaction_id"]}
     bad = [("web order without purchase event", r) for r in web if r not in bought]
     bad += [("purchase event without web order", r) for r in bought if r not in web]
@@ -99,15 +102,53 @@ def pl09():
     return bad, len(items)
 
 
+
+
 def pl10():
     bad = [("order without lines", o["order_id"]) for o in orders if not lines[o["order_id"]]]
-    bad += [("bad quantity", li["order_item_id"], li["quantity"]) for li in items
-            if num(li["quantity"]) is None or num(li["quantity"]) < 1 or num(li["quantity"]) != int(num(li["quantity"]))]
+    for li in items:
+        q = num(li["quantity"])
+        sign_ok = q is not None and (q <= -1 if li["order_id"] in reduction else q >= 1)
+        if not sign_ok or q != int(q):
+            bad.append(("bad quantity", li["order_item_id"], li["quantity"]))
     return bad, len(orders) + len(items)
 
 
 def pl11():
-    return [(o["order_id"], o["total_amount"]) for o in orders if not 0 < (num(o["total_amount"]) or 0) <= 500], len(orders)
+    ok = lambda o, t: (-500 <= t < 0) if o["order_id"] in reduction else (0 < t <= 500)
+    return [(o["order_id"], o["total_amount"]) for o in orders if not ok(o, num(o["total_amount"]) or 0)], len(orders)
+
+
+def pl14():
+    bad = []
+    for oid in reduction:
+        o, orig = by_id[oid], by_id.get(by_id[oid].get("original_order_id"))
+        if orig is None:
+            bad.append((oid, "original order missing", by_id[oid].get("original_order_id")))
+        elif orig["bill_to_contact_id"] != o["bill_to_contact_id"] or orig["ordered_date"] >= o["ordered_date"] or orig["order_id"] in reduction:
+            bad.append((oid, "original order of another buyer, not earlier, or itself a reduction", orig["order_id"]))
+    return bad, len(reduction)
+
+
+def pl15():
+    returned = defaultdict(float)
+    for li in items:
+        if li["order_id"] in reduction and li.get("original_order_item_id"):
+            returned[li["original_order_item_id"]] += -(num(li["quantity"]) or 0)
+    bad = [(oli, q, item_by_id[oli]["quantity"]) for oli, q in returned.items() if oli in item_by_id and q > (num(item_by_id[oli]["quantity"]) or 0)]
+    return bad, len(returned)
+
+
+def pl16():
+    bad, n = [], 0
+    for li in items:
+        if li["order_id"] not in reduction:
+            continue
+        n += 1
+        orig = item_by_id.get(li.get("original_order_item_id"))
+        if orig is None or orig["product_id"] != li["product_id"] or orig["order_id"] != by_id[li["order_id"]].get("original_order_id"):
+            bad.append((li["order_item_id"], li.get("original_order_item_id")))
+    return bad, n
 
 
 def pl12():
@@ -123,7 +164,7 @@ def pl13():
     return [v for v in vals if not ok(v[2])], len(vals)
 
 
-CHECKS = {f"PL{i:02d}": f for i, f in enumerate([pl01, pl02, pl03, pl04, pl05, pl06, pl07, pl08, pl09, pl10, pl11, pl12, pl13], 1)}
+CHECKS = {f"PL{i:02d}": f for i, f in enumerate([pl01, pl02, pl03, pl04, pl05, pl06, pl07, pl08, pl09, pl10, pl11, pl12, pl13, pl14, pl15, pl16], 1)}
 
 if __name__ == "__main__":
     results, errors = [], 0

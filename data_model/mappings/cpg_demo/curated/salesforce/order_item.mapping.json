@@ -46,6 +46,9 @@
             },
             "discount_amount": {
               "from": "discount_amount"
+            },
+            "original_order_line_id": {
+              "template": "salesforce:OrderItem:{original_order_item_id}"
             }
           }
         }

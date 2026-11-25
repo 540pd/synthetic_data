@@ -44,8 +44,11 @@ salesforce_order,order_id,commerce,sales_order,order_id,string,Generated id,temp
 salesforce_order,order_number,commerce,sales_order,order_number,string,Direct,order_number,,
 salesforce_order,order_status,commerce,sales_order,order_status,string,Direct,order_status,,
 salesforce_order,status,commerce,sales_order,order_status_raw,string,Direct,status,,
+salesforce_order,type,commerce,sales_order,order_type,,Derived,type -> map(order_type),,T08
 salesforce_order,"ordered_date, effective_date",commerce,sales_order,ordered_at,datetime,Derived,first non-null of: ordered_date | effective_date -> to_datetime_utc,,"C03, T11"
+salesforce_order,original_order_id,commerce,sales_order,original_order_id,,Generated id,template 'salesforce:Order:{original_order_id}',,C01
 salesforce_order,promotion_code,commerce,sales_order,promotion_code,string,Direct,promotion_code,,
+salesforce_order,return_reason,commerce,sales_order,return_reason,,Direct,return_reason,,
 salesforce_order,sales_channel,commerce,sales_order,sales_channel,string,Direct,sales_channel,,
 salesforce_order,shipping_country_code,commerce,sales_order,ship_to_country_code,string,Direct,shipping_country_code,,
 salesforce_order,shipping_postal_code,commerce,sales_order,ship_to_postal_code,string,Direct,shipping_postal_code,,
@@ -61,6 +64,7 @@ salesforce_order_item,total_price,commerce,sales_order_line,line_amount,number,D
 salesforce_order_item,list_price,commerce,sales_order_line,list_price,number,Direct,list_price,,
 salesforce_order_item,order_id,commerce,sales_order_line,order_id,string,Generated id,template 'salesforce:Order:{order_id}',,C01
 salesforce_order_item,order_item_id,commerce,sales_order_line,order_line_id,string,Generated id,template 'salesforce:OrderItem:{order_item_id}',,C01
+salesforce_order_item,original_order_item_id,commerce,sales_order_line,original_order_line_id,,Generated id,template 'salesforce:OrderItem:{original_order_item_id}',,C01
 salesforce_order_item,product_id,commerce,sales_order_line,product_id,string,Generated id,template 'salesforce:Product2:{product_id}',,C01
 salesforce_order_item,quantity,commerce,sales_order_line,quantity,number,Direct,quantity,,
 salesforce_order_item,unit_price,commerce,sales_order_line,unit_price,number,Direct,unit_price,,
@@ -248,16 +252,16 @@ contact,mobile_phone_raw,customer,identity_link,id_value_raw,string,Direct,mobil
 contact,contact_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.contact_id:{contact_id}',email | when email is not null,"C01, C04"
 contact,contact_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.contact_id:{contact_id}',mobile phone | when mobile_phone is not null,"C01, C04"
 salesforce_order,ordered_date,customer,identity_link,first_seen_at,datetime,Direct,ordered_date,buyer contact id (18-char ids normalised) | when bill_to_contact_id is not null | distinct on bill_to_contact_id,"C04, C06"
-salesforce_order,ordered_date,customer,identity_link,first_seen_at,datetime,Direct,ordered_date,web transaction id (links guest web orders through the browser) | when sales_channel = 'web',C04
+salesforce_order,ordered_date,customer,identity_link,first_seen_at,datetime,Direct,ordered_date,web transaction id (links guest web orders through the browser) | when sales_channel = 'web' AND order_reference_number is not null,C04
 salesforce_order,,customer,identity_link,id_namespace,string,Constant,"constant ""salesforce.contact_id""",buyer contact id (18-char ids normalised) | when bill_to_contact_id is not null | distinct on bill_to_contact_id,"C02, C04, C06"
-salesforce_order,,customer,identity_link,id_namespace,string,Constant,"constant ""web.transaction_id""",web transaction id (links guest web orders through the browser) | when sales_channel = 'web',"C02, C04"
+salesforce_order,,customer,identity_link,id_namespace,string,Constant,"constant ""web.transaction_id""",web transaction id (links guest web orders through the browser) | when sales_channel = 'web' AND order_reference_number is not null,"C02, C04"
 salesforce_order,,customer,identity_link,id_type,string,Constant,"constant ""person_key""",buyer contact id (18-char ids normalised) | when bill_to_contact_id is not null | distinct on bill_to_contact_id,"C02, C04, C06"
-salesforce_order,,customer,identity_link,id_type,string,Constant,"constant ""transaction_ref""",web transaction id (links guest web orders through the browser) | when sales_channel = 'web',"C02, C04"
+salesforce_order,,customer,identity_link,id_type,string,Constant,"constant ""transaction_ref""",web transaction id (links guest web orders through the browser) | when sales_channel = 'web' AND order_reference_number is not null,"C02, C04"
 salesforce_order,bill_to_contact_id,customer,identity_link,id_value,string,Direct,bill_to_contact_id,buyer contact id (18-char ids normalised) | when bill_to_contact_id is not null | distinct on bill_to_contact_id,"C04, C06"
-salesforce_order,order_reference_number,customer,identity_link,id_value,string,Direct,order_reference_number,web transaction id (links guest web orders through the browser) | when sales_channel = 'web',C04
+salesforce_order,order_reference_number,customer,identity_link,id_value,string,Direct,order_reference_number,web transaction id (links guest web orders through the browser) | when sales_channel = 'web' AND order_reference_number is not null,C04
 salesforce_order,bill_to_contact_id_raw,customer,identity_link,id_value_raw,string,Direct,bill_to_contact_id_raw,buyer contact id (18-char ids normalised) | when bill_to_contact_id is not null | distinct on bill_to_contact_id,"C04, C06"
-salesforce_order,order_reference_number,customer,identity_link,id_value_raw,string,Direct,order_reference_number,web transaction id (links guest web orders through the browser) | when sales_channel = 'web',C04
-salesforce_order,bill_to_contact_id,customer,identity_link,linked_via,string,Derived,bill_to_contact_id -> prefix(salesforce.contact_id:),web transaction id (links guest web orders through the browser) | when sales_channel = 'web',"T06, C04"
+salesforce_order,order_reference_number,customer,identity_link,id_value_raw,string,Direct,order_reference_number,web transaction id (links guest web orders through the browser) | when sales_channel = 'web' AND order_reference_number is not null,C04
+salesforce_order,bill_to_contact_id,customer,identity_link,linked_via,string,Derived,bill_to_contact_id -> prefix(salesforce.contact_id:),web transaction id (links guest web orders through the browser) | when sales_channel = 'web' AND order_reference_number is not null,"T06, C04"
 salesforce_user,created_date,customer,identity_link,first_seen_at,datetime,Direct,created_date,user id,
 salesforce_user,created_date,customer,identity_link,first_seen_at,datetime,Direct,created_date,username | when username is not null,C04
 salesforce_user,,customer,identity_link,id_namespace,string,Constant,"constant ""salesforce.user_id""",user id,C02

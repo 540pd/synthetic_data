@@ -190,6 +190,7 @@
         "remove_from_cart",
         "begin_checkout",
         "purchase",
+        "refund",
         "login",
         "sign_up",
         "share",

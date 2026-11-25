@@ -7,6 +7,7 @@ from datetime import date
 import pytest
 
 from datagen.build import build
+from datagen.realism import sales_orders
 from datagen.model import load_profiles
 
 P04 = next(p for p in load_profiles() if p.profile_id == "P04")
@@ -24,7 +25,7 @@ def raw():
         lines[li["OrderId"]].append((products[li["Product2Id"]], int(li["Quantity"])))
     phase = lambda s: cfg.phase_of(date.fromisoformat(s[:10]))
     buy = defaultdict(lambda: defaultdict(float))
-    for o in read("salesforce_order"):
+    for o in sales_orders(read("salesforce_order")):
         k = (o["BillToContactId"], phase(o["OrderedDate"]))
         buy[k]["orders"] += 1
         buy[k]["spend"] += float(o["TotalAmount"])
@@ -82,7 +83,7 @@ def test_juggler_shows_both_readings():
         lines[li["OrderId"]].append((products[li["Product2Id"]], int(li["Quantity"])))
     phase = lambda s: cfg.phase_of(date.fromisoformat(s[:10]))
     agg = defaultdict(lambda: defaultdict(int))
-    for o in read("salesforce_order"):
+    for o in sales_orders(read("salesforce_order")):
         k = (o["BillToContactId"], phase(o["OrderedDate"]))
         for p, q in lines[o["Id"]]:
             if p["Indulgence_Tier__c"] == "indulgent":

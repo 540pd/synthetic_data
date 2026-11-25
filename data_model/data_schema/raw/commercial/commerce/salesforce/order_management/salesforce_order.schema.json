@@ -30,7 +30,7 @@
   "x-primary-key": [
     "Id"
   ],
-  "x-consumer-link": "BillToContactId -> Contact.Id (null = guest checkout); OrderReferenceNumber = web shop transaction id for Sales_Channel__c = web",
+  "x-consumer-link": "BillToContactId -> Contact.Id (null = guest checkout); OrderReferenceNumber = web shop transaction id for Sales_Channel__c = web; returns and credits are reduction orders (IsReductionOrder = true) pointing at the order they reduce through OriginalOrderId, with negative quantities on OrderItem.OriginalOrderItemId lines",
   "x-column-order": [
     "Id",
     "OrderNumber",
@@ -40,6 +40,7 @@
     "OwnerId",
     "Pricebook2Id",
     "OriginalOrderId",
+    "IsReductionOrder",
     "OrderReferenceNumber",
     "Type",
     "Status",
@@ -68,7 +69,8 @@
     "LastModifiedById",
     "SystemModstamp",
     "Sales_Channel__c",
-    "Promotion_Code__c"
+    "Promotion_Code__c",
+    "Return_Reason__c"
   ],
   "x-standard-fields-not-delivered": [
     "ActivatedById",
@@ -79,7 +81,6 @@
     "CustomerAuthorizedDate",
     "Description",
     "EndDate",
-    "IsReductionOrder",
     "LastReferencedDate",
     "LastViewedDate",
     "Name"
@@ -92,8 +93,7 @@
       "ContractId",
       "CustomerAuthorizedById",
       "CustomerAuthorizedDate",
-      "EndDate",
-      "IsReductionOrder"
+      "EndDate"
     ],
     "reason": "B2B contract-order fields (contracts, authorizations, end dates, reduction orders) are not used for consumer orders."
   },
@@ -218,6 +218,22 @@
       "x-group": "key",
       "x-references": "Order"
     },
+    "IsReductionOrder": {
+      "enum": [
+        "true",
+        "false"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Reduction order flag (B2B)",
+      "x-sf-api-name": "IsReductionOrder",
+      "x-sf-type": "boolean",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "b2b"
+    },
     "OrderReferenceNumber": {
       "type": [
         "string",
@@ -234,7 +250,9 @@
       "enum": [
         "Web Order",
         "App Order",
-        "Customer Care Order"
+        "Customer Care Order",
+        "Return Order",
+        "Credit Order"
       ],
       "type": [
         "string",
@@ -589,6 +607,28 @@
       "x-origin": "custom",
       "x-pii": "none",
       "x-group": "amount"
+    },
+    "Return_Reason__c": {
+      "enum": [
+        "damaged_in_transit",
+        "melted",
+        "missing_item",
+        "quality_issue",
+        "wrong_item",
+        "did_not_suit",
+        "skin_reaction",
+        "changed_mind"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Why a return or credit (reduction) order was raised",
+      "x-sf-api-name": "Return_Reason__c",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "order"
     }
   },
   "additionalProperties": false

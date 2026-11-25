@@ -135,6 +135,7 @@
       "remove_from_cart": "remove_from_cart",
       "begin_checkout": "begin_checkout",
       "purchase": "purchase",
+      "refund": "refund",
       "login": "login",
       "sign_up": "sign_up",
       "share": "share",
@@ -188,6 +189,14 @@
       "sharing": "sharing",
       "family": "family",
       "_default": "not_applicable"
+    },
+    "order_type": {
+      "Web Order": "sale",
+      "App Order": "sale",
+      "Customer Care Order": "sale",
+      "Return Order": "return",
+      "Credit Order": "credit",
+      "_default": "sale"
     }
   }
 }

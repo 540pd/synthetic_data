@@ -15,7 +15,12 @@
   "x-primary-key": [
     "order_id"
   ],
-  "x-foreign-keys": [],
+  "x-foreign-keys": [
+    {
+      "column": "original_order_id",
+      "references": "sales_order.order_id"
+    }
+  ],
   "x-data-cloud-equivalent": "Sales Order",
   "x-fed-by": [
     "salesforce Order"
@@ -43,6 +48,9 @@
     "sales_channel",
     "order_status",
     "order_status_raw",
+    "order_type",
+    "original_order_id",
+    "return_reason",
     "channel_order_ref",
     "total_amount",
     "currency",
@@ -64,6 +72,7 @@
     "ordered_at",
     "sales_channel",
     "order_status",
+    "order_type",
     "is_deleted"
   ],
   "properties": {
@@ -163,6 +172,47 @@
         "null"
       ],
       "description": "Status as delivered",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "order_type": {
+      "type": "string",
+      "enum": [
+        "sale",
+        "return",
+        "credit"
+      ],
+      "description": "sale = a purchase; return = goods sent back and refunded; credit = refund or credit without a return (damaged, melted, missing). Returns and credits are reduction orders with negative amounts",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "original_order_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The order a return or credit reduces (null for sales)",
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-references": "sales_order.order_id"
+    },
+    "return_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "damaged_in_transit",
+        "melted",
+        "missing_item",
+        "quality_issue",
+        "wrong_item",
+        "did_not_suit",
+        "skin_reaction",
+        "changed_mind",
+        null
+      ],
+      "description": "Why the return or credit was raised",
       "x-canonical-type": "string",
       "x-pii": "none"
     },

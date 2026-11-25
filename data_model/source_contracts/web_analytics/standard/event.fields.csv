@@ -2,7 +2,7 @@ api_name,sf_type,required,pii,group,references,picklist_values,description
 event_ts,datetime,true,none,event,,,When the event happened (UTC)
 ingestion_ts,datetime,true,none,event,,,When the platform received the event
 eventId,string,true,none,event,,,Event id (unique per event; at-least-once delivery may repeat it)
-eventName,picklist,true,none,event,,page_view;view_item;view_item_list;search;select_content;scroll;add_to_cart;remove_from_cart;begin_checkout;purchase;login;sign_up;share;view_promotion;select_promotion,Event name (GA4-style recommended names)
+eventName,picklist,true,none,event,,page_view;view_item;view_item_list;search;select_content;scroll;add_to_cart;remove_from_cart;begin_checkout;purchase;refund;login;sign_up;share;view_promotion;select_promotion,Event name (GA4-style recommended names)
 eventCategory,picklist,true,none,event,,navigation;discovery;engagement;commerce;account,Event category
 eventHitCount,int,true,none,event,,,Hits aggregated into this event
 userId,string,false,none,identity,,,Platform user id; set only when the visitor is identified

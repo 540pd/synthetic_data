@@ -13,6 +13,7 @@ import pytest
 
 from datagen import catalog, emit
 from datagen.build import build
+from datagen.realism import sales_orders
 from datagen.model import load_profiles
 
 PROFILE = "P01"
@@ -35,7 +36,7 @@ def raw(built):
         "cfg": cfg,
         "contacts": read_csv("contact"),
         "users": json.loads(written["salesforce_user"][0].read_text(encoding="utf-8")),
-        "orders": read_csv("salesforce_order"),
+        "orders": sales_orders(read_csv("salesforce_order")),
         "items": read_csv("salesforce_order_item"),
         "products": {p["Id"]: p for p in read_csv("salesforce_product")},
         "events": [json.loads(x) for x in written["clickstream_events"][0].read_text(encoding="utf-8").splitlines()],

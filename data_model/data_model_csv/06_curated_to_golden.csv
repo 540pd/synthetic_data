@@ -38,9 +38,11 @@ customer_360,loyalty_enrolled_at,date,N,none,loyalty,loyalty_membership.enrolled
 customer_360,first_order_at,datetime,N,none,commerce,sales_order.ordered_at,min over fulfilled orders whose buyer_ref resolves to the customer.,Built
 customer_360,last_order_at,datetime,N,none,commerce,sales_order.ordered_at,max over the same orders.,Built
 customer_360,orders_lifetime,integer,N,none,commerce,customer_purchase_monthly.orders,sum over all months.,Built
-customer_360,spend_lifetime,number,N,none,commerce,customer_purchase_monthly.spend,sum over all months (order currency).,Built
+customer_360,spend_lifetime,number,N,none,commerce,customer_purchase_monthly.spend,sum over all months (order currency); net of returns and credits.,Built
 customer_360,orders_window,integer,N,none,commerce,customer_purchase_monthly.orders,sum over the window; window = last 3 complete months to as_of_date (signal model parameters).,Built
-customer_360,spend_window,number,N,none,commerce,customer_purchase_monthly.spend,sum over the window.,Built
+customer_360,spend_window,number,N,none,commerce,customer_purchase_monthly.spend,sum over the window; net of returns and credits.,Built
+customer_360,returns_window,integer,N,none,commerce,customer_purchase_monthly.return_orders,sum over the window.,Built
+customer_360,refund_amount_window,number,N,none,commerce,customer_purchase_monthly.refund_amount,sum over the window (order currency).,Built
 customer_360,top_category,string,N,none,commerce,customer_purchase_mix_monthly.category,Category with the most spend in the window.,Built
 customer_360,indulgent_small_pack_share,number,N,none,commerce,customer_signal_change (indulgent_small_pack_share).window_value,Window value of the indicator.,Built
 customer_360,last_visit_at,datetime,N,none,engagement,digital_session.session_start_at,max over the customer's sessions.,Built
@@ -201,6 +203,12 @@ customer_features,content_mix_shift_direction,string,N,none,indicator,customer_s
 customer_features,favourite_category_orders_baseline,number,N,none,indicator,customer_signal_change (favourite_category_orders).baseline_value,Orders in the most-bought baseline category: baseline value.,Built
 customer_features,favourite_category_orders_window,number,N,none,indicator,customer_signal_change (favourite_category_orders).window_value,Orders in the most-bought baseline category: window value.,Built
 customer_features,favourite_category_orders_direction,string,N,none,indicator,customer_signal_change (favourite_category_orders).direction,"Orders in the most-bought baseline category: direction (new, rising, stable, declining, stopped).",Built
+customer_features,returned_units_baseline,number,N,none,indicator,customer_signal_change (returned_units).baseline_value,Units returned or credited: baseline value.,Built
+customer_features,returned_units_window,number,N,none,indicator,customer_signal_change (returned_units).window_value,Units returned or credited: window value.,Built
+customer_features,returned_units_direction,string,N,none,indicator,customer_signal_change (returned_units).direction,"Units returned or credited: direction (new, rising, stable, declining, stopped).",Built
+customer_features,preference_returned_units_baseline,number,N,none,indicator,customer_signal_change (preference_returned_units).baseline_value,Units returned because the product did not fit the person: baseline value.,Built
+customer_features,preference_returned_units_window,number,N,none,indicator,customer_signal_change (preference_returned_units).window_value,Units returned because the product did not fit the person: window value.,Built
+customer_features,preference_returned_units_direction,string,N,none,indicator,customer_signal_change (preference_returned_units).direction,"Units returned because the product did not fit the person: direction (new, rising, stable, declining, stopped).",Built
 customer_need_state,customer_id,string,Y,none,need_state,customer_360.customer_id,Customer.,Built
 customer_need_state,as_of_date,date,Y,none,need_state,customer_360.as_of_date,Snapshot date.,Built
 customer_need_state,client_id,string,N,none,need_state,customer_360.client_id,Client / tenant.,Built

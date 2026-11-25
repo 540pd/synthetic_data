@@ -7,6 +7,7 @@ from datetime import date
 import pytest
 
 from datagen.build import build
+from datagen.realism import sales_orders
 from datagen.model import load_profiles
 
 SPEC = next(p for p in load_profiles() if p.profile_id == "P02")
@@ -23,7 +24,7 @@ def raw():
         lines[li["OrderId"]].append(products[li["Product2Id"]])
     phase = lambda s: cfg.phase_of(date.fromisoformat(s[:10]))
     treats = defaultdict(int)
-    for o in read("salesforce_order"):
+    for o in sales_orders(read("salesforce_order")):
         treats[(o["BillToContactId"], phase(o["OrderedDate"]))] += any(p["Indulgence_Tier__c"] == "indulgent" for p in lines[o["Id"]])
     login = {u["Id"]: u["contactid"] for u in json.loads(written["salesforce_user"][0].read_text()) if u.get("contactid")}
     topics = defaultdict(lambda: defaultdict(int))

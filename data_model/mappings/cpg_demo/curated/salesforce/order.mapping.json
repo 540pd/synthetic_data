@@ -89,6 +89,20 @@
             },
             "is_deleted": {
               "from": "is_deleted"
+            },
+            "order_type": {
+              "from": "type",
+              "transform": [
+                {
+                  "map": "order_type"
+                }
+              ]
+            },
+            "original_order_id": {
+              "template": "salesforce:Order:{original_order_id}"
+            },
+            "return_reason": {
+              "from": "return_reason"
             }
           }
         }
@@ -133,10 +147,17 @@
         {
           "label": "web transaction id (links guest web orders through the browser)",
           "when": {
-            "equals": {
-              "field": "sales_channel",
-              "value": "web"
-            }
+            "all": [
+              {
+                "equals": {
+                  "field": "sales_channel",
+                  "value": "web"
+                }
+              },
+              {
+                "not_null": "order_reference_number"
+              }
+            ]
           },
           "columns": {
             "id_namespace": {

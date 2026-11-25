@@ -15,6 +15,7 @@ CREATE EXTERNAL TABLE IF NOT EXISTS cdf_harmonized.salesforce_order (
   `owner_id` string,
   `pricebook2_id` string,
   `original_order_id` string,
+  `is_reduction_order` string,
   `order_reference_number` string,
   `type` string,
   `status` string,
@@ -41,6 +42,7 @@ CREATE EXTERNAL TABLE IF NOT EXISTS cdf_harmonized.salesforce_order (
   `last_modified_by_id` string,
   `system_modstamp` string,
   `promotion_code` string,
+  `return_reason` string,
   `bill_to_contact_id` string,
   `ship_to_contact_id` string,
   `order_status` string,
@@ -73,6 +75,7 @@ CREATE OR REPLACE VIEW cdf_harmonized.v_salesforce_order AS SELECT
   NULLIF("owner_id", '') AS "owner_id",
   NULLIF("pricebook2_id", '') AS "pricebook2_id",
   NULLIF("original_order_id", '') AS "original_order_id",
+  CASE lower("is_reduction_order") WHEN 'true' THEN true WHEN 'false' THEN false END AS "is_reduction_order",
   NULLIF("order_reference_number", '') AS "order_reference_number",
   NULLIF("type", '') AS "type",
   NULLIF("status", '') AS "status",
@@ -99,6 +102,7 @@ CREATE OR REPLACE VIEW cdf_harmonized.v_salesforce_order AS SELECT
   NULLIF("last_modified_by_id", '') AS "last_modified_by_id",
   TRY(from_iso8601_timestamp(NULLIF("system_modstamp", ''))) AS "system_modstamp",
   NULLIF("promotion_code", '') AS "promotion_code",
+  NULLIF("return_reason", '') AS "return_reason",
   NULLIF("bill_to_contact_id", '') AS "bill_to_contact_id",
   NULLIF("ship_to_contact_id", '') AS "ship_to_contact_id",
   NULLIF("order_status", '') AS "order_status",
@@ -1075,6 +1079,9 @@ CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.sales_order (
   `sales_channel` string,
   `order_status` string,
   `order_status_raw` string,
+  `order_type` string,
+  `original_order_id` string,
+  `return_reason` string,
   `channel_order_ref` string,
   `total_amount` string,
   `currency` string,
@@ -1112,6 +1119,9 @@ CREATE OR REPLACE VIEW cdf_curated.v_sales_order AS SELECT
   NULLIF("sales_channel", '') AS "sales_channel",
   NULLIF("order_status", '') AS "order_status",
   NULLIF("order_status_raw", '') AS "order_status_raw",
+  NULLIF("order_type", '') AS "order_type",
+  NULLIF("original_order_id", '') AS "original_order_id",
+  NULLIF("return_reason", '') AS "return_reason",
   NULLIF("channel_order_ref", '') AS "channel_order_ref",
   TRY_CAST(NULLIF("total_amount", '') AS DOUBLE) AS "total_amount",
   NULLIF("currency", '') AS "currency",
@@ -1137,7 +1147,8 @@ CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.sales_order_line (
   `unit_price` string,
   `list_price` string,
   `line_amount` string,
-  `discount_amount` string
+  `discount_amount` string,
+  `original_order_line_id` string
 )
 PARTITIONED BY (`load_date` string)
 ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
@@ -1168,6 +1179,7 @@ CREATE OR REPLACE VIEW cdf_curated.v_sales_order_line AS SELECT
   TRY_CAST(NULLIF("list_price", '') AS DOUBLE) AS "list_price",
   TRY_CAST(NULLIF("line_amount", '') AS DOUBLE) AS "line_amount",
   TRY_CAST(NULLIF("discount_amount", '') AS DOUBLE) AS "discount_amount",
+  NULLIF("original_order_line_id", '') AS "original_order_line_id",
   load_date
 FROM cdf_curated.sales_order_line;
 
@@ -2013,6 +2025,10 @@ CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.customer_purchase_monthly (
   `repeat_sku_lines` string,
   `favourite_category_orders` string,
   `sourcing_claim_units` string,
+  `return_orders` string,
+  `returned_units` string,
+  `preference_returned_units` string,
+  `refund_amount` string,
   `as_of_date` string
 )
 PARTITIONED BY (`load_date` string)
@@ -2051,6 +2067,10 @@ CREATE OR REPLACE VIEW cdf_curated.v_customer_purchase_monthly AS SELECT
   TRY_CAST(NULLIF("repeat_sku_lines", '') AS BIGINT) AS "repeat_sku_lines",
   TRY_CAST(NULLIF("favourite_category_orders", '') AS BIGINT) AS "favourite_category_orders",
   TRY_CAST(NULLIF("sourcing_claim_units", '') AS DOUBLE) AS "sourcing_claim_units",
+  TRY_CAST(NULLIF("return_orders", '') AS BIGINT) AS "return_orders",
+  TRY_CAST(NULLIF("returned_units", '') AS DOUBLE) AS "returned_units",
+  TRY_CAST(NULLIF("preference_returned_units", '') AS DOUBLE) AS "preference_returned_units",
+  TRY_CAST(NULLIF("refund_amount", '') AS DOUBLE) AS "refund_amount",
   TRY_CAST(NULLIF("as_of_date", '') AS DATE) AS "as_of_date",
   load_date
 FROM cdf_curated.customer_purchase_monthly;
@@ -2263,6 +2283,8 @@ CREATE EXTERNAL TABLE IF NOT EXISTS cdf_golden.customer_360 (
   `spend_lifetime` string,
   `orders_window` string,
   `spend_window` string,
+  `returns_window` string,
+  `refund_amount_window` string,
   `top_category` string,
   `indulgent_small_pack_share` string,
   `last_visit_at` string,
@@ -2362,6 +2384,8 @@ CREATE OR REPLACE VIEW cdf_golden.v_customer_360 AS SELECT
   TRY_CAST(NULLIF("spend_lifetime", '') AS DOUBLE) AS "spend_lifetime",
   TRY_CAST(NULLIF("orders_window", '') AS BIGINT) AS "orders_window",
   TRY_CAST(NULLIF("spend_window", '') AS DOUBLE) AS "spend_window",
+  TRY_CAST(NULLIF("returns_window", '') AS BIGINT) AS "returns_window",
+  TRY_CAST(NULLIF("refund_amount_window", '') AS DOUBLE) AS "refund_amount_window",
   NULLIF("top_category", '') AS "top_category",
   TRY_CAST(NULLIF("indulgent_small_pack_share", '') AS DOUBLE) AS "indulgent_small_pack_share",
   TRY(from_iso8601_timestamp(NULLIF("last_visit_at", ''))) AS "last_visit_at",
@@ -2559,7 +2583,13 @@ CREATE EXTERNAL TABLE IF NOT EXISTS cdf_golden.customer_features (
   `content_mix_shift_direction` string,
   `favourite_category_orders_baseline` string,
   `favourite_category_orders_window` string,
-  `favourite_category_orders_direction` string
+  `favourite_category_orders_direction` string,
+  `returned_units_baseline` string,
+  `returned_units_window` string,
+  `returned_units_direction` string,
+  `preference_returned_units_baseline` string,
+  `preference_returned_units_window` string,
+  `preference_returned_units_direction` string
 )
 PARTITIONED BY (`load_date` string)
 ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
@@ -2686,6 +2716,12 @@ CREATE OR REPLACE VIEW cdf_golden.v_customer_features AS SELECT
   TRY_CAST(NULLIF("favourite_category_orders_baseline", '') AS DOUBLE) AS "favourite_category_orders_baseline",
   TRY_CAST(NULLIF("favourite_category_orders_window", '') AS DOUBLE) AS "favourite_category_orders_window",
   NULLIF("favourite_category_orders_direction", '') AS "favourite_category_orders_direction",
+  TRY_CAST(NULLIF("returned_units_baseline", '') AS DOUBLE) AS "returned_units_baseline",
+  TRY_CAST(NULLIF("returned_units_window", '') AS DOUBLE) AS "returned_units_window",
+  NULLIF("returned_units_direction", '') AS "returned_units_direction",
+  TRY_CAST(NULLIF("preference_returned_units_baseline", '') AS DOUBLE) AS "preference_returned_units_baseline",
+  TRY_CAST(NULLIF("preference_returned_units_window", '') AS DOUBLE) AS "preference_returned_units_window",
+  NULLIF("preference_returned_units_direction", '') AS "preference_returned_units_direction",
   load_date
 FROM cdf_golden.customer_features;
 

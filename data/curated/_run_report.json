@@ -3,12 +3,12 @@
   "stage": "curated_domain",
   "tables": {
     "consent": {
-      "rows": 6639,
+      "rows": 6654,
       "quarantined": 0,
       "file": "data/curated/customer/consent.csv",
       "by_source": {
         "salesforce:Contact": 510,
-        "web_analytics:visit": 6129
+        "web_analytics:visit": 6144
       }
     },
     "contact_point": {
@@ -20,11 +20,11 @@
       }
     },
     "customer_identity_map": {
-      "rows": 2162,
+      "rows": 2160,
       "quarantined": 0,
       "file": "data/curated/customer/customer_identity_map.csv",
       "by_source": {
-        "None:None": 2162
+        "None:None": 2160
       }
     },
     "customer_registry": {
@@ -36,30 +36,30 @@
       }
     },
     "digital_event": {
-      "rows": 7979,
+      "rows": 8220,
       "quarantined": 0,
       "file": "data/curated/engagement/digital_event.csv",
       "by_source": {
-        "web_analytics:event": 7979
+        "web_analytics:event": 8220
       }
     },
     "digital_session": {
-      "rows": 2043,
+      "rows": 2048,
       "quarantined": 0,
       "file": "data/curated/engagement/digital_session.csv",
       "by_source": {
-        "web_analytics:visit": 2043
+        "web_analytics:visit": 2048
       }
     },
     "identity_link": {
-      "rows": 3017,
+      "rows": 3009,
       "quarantined": 0,
       "file": "data/curated/customer/identity_link.csv",
       "by_source": {
         "salesforce:Contact": 510,
-        "salesforce:Order": 855,
+        "salesforce:Order": 849,
         "salesforce:User": 348,
-        "web_analytics:event": 1304
+        "web_analytics:event": 1302
       }
     },
     "individual": {
@@ -111,24 +111,24 @@
       }
     },
     "sales_order": {
-      "rows": 1543,
+      "rows": 1607,
       "quarantined": 0,
       "file": "data/curated/commerce/sales_order.csv",
       "by_source": {
-        "salesforce:Order": 1543
+        "salesforce:Order": 1607
       }
     },
     "sales_order_line": {
-      "rows": 2100,
+      "rows": 2165,
       "quarantined": 0,
       "file": "data/curated/commerce/sales_order_line.csv",
       "by_source": {
-        "salesforce:OrderItem": 2100
+        "salesforce:OrderItem": 2165
       }
     }
   },
   "identity_status": {
-    "resolved": 2144,
+    "resolved": 2142,
     "unresolved": 8,
     "anonymous_anchor": 10
   },

@@ -150,6 +150,7 @@ Raw -> Harmonized,Raw,salesforce_order,AccountId,Name standardized (snake_case),
 Raw -> Harmonized,Raw,salesforce_order,OwnerId,Name standardized (snake_case),salesforce_order,owner_id,OwnerId -> trim
 Raw -> Harmonized,Raw,salesforce_order,Pricebook2Id,Name standardized (snake_case),salesforce_order,pricebook2_id,Pricebook2Id -> trim
 Raw -> Harmonized,Raw,salesforce_order,OriginalOrderId,Name standardized (snake_case),salesforce_order,original_order_id,OriginalOrderId -> trim
+Raw -> Harmonized,Raw,salesforce_order,IsReductionOrder,Name standardized (snake_case) + type cast,salesforce_order,is_reduction_order,IsReductionOrder -> to_bool
 Raw -> Harmonized,Raw,salesforce_order,OrderReferenceNumber,Name standardized (snake_case),salesforce_order,order_reference_number,OrderReferenceNumber -> trim
 Raw -> Harmonized,Raw,salesforce_order,Type,Name standardized (snake_case),salesforce_order,type,Type -> trim
 Raw -> Harmonized,Raw,salesforce_order,Status,Name standardized (snake_case),salesforce_order,status,Status -> trim
@@ -176,6 +177,7 @@ Raw -> Harmonized,Raw,salesforce_order,LastModifiedDate,Name standardized (snake
 Raw -> Harmonized,Raw,salesforce_order,LastModifiedById,Name standardized (snake_case),salesforce_order,last_modified_by_id,LastModifiedById -> trim
 Raw -> Harmonized,Raw,salesforce_order,SystemModstamp,Name standardized (snake_case) + type cast,salesforce_order,system_modstamp,SystemModstamp -> to_datetime_utc
 Raw -> Harmonized,Raw,salesforce_order,Promotion_Code__c,Name standardized (snake_case),salesforce_order,promotion_code,Promotion_Code__c -> trim
+Raw -> Harmonized,Raw,salesforce_order,Return_Reason__c,Name standardized (snake_case),salesforce_order,return_reason,Return_Reason__c -> trim
 Raw -> Harmonized,Raw,salesforce_order,BillToContactId,Name standardized (snake_case) + standardized,salesforce_order,bill_to_contact_id,BillToContactId -> trim -> left(15)
 Raw -> Harmonized,Raw,salesforce_order,ShipToContactId,Name standardized (snake_case) + standardized,salesforce_order,ship_to_contact_id,ShipToContactId -> trim -> left(15)
 Raw -> Harmonized,Raw,salesforce_order,Status,"Added (standardized copy) + value mapped, standardized",salesforce_order,order_status,Status -> trim -> map(order_status)
@@ -555,11 +557,11 @@ Harmonized -> Curated,Harmonized,salesforce_order,order_id,Used to derive,sales_
 Harmonized -> Curated,Harmonized,salesforce_order,account_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
 Harmonized -> Curated,Harmonized,salesforce_order,owner_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
 Harmonized -> Curated,Harmonized,salesforce_order,pricebook2_id,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
-Harmonized -> Curated,Harmonized,salesforce_order,original_order_id,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,original_order_id,Used to derive,sales_order,original_order_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,salesforce_order,order_reference_number,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_order,order_reference_number,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_order,order_reference_number,Renamed,sales_order,channel_order_ref,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,salesforce_order,type,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,type,Used to derive,sales_order,order_type,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,salesforce_order,status,Renamed,sales_order,order_status_raw,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_order,status_code,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,salesforce_order,effective_date,Used to derive,sales_order,ordered_at,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
@@ -593,7 +595,7 @@ Harmonized -> Curated,Harmonized,salesforce_order_item,order_item_number,Dropped
 Harmonized -> Curated,Harmonized,salesforce_order_item,order_id,Used to derive,sales_order_line,order_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,salesforce_order_item,product_id,Used to derive,sales_order_line,product_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,salesforce_order_item,pricebook_entry_id,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
-Harmonized -> Curated,Harmonized,salesforce_order_item,original_order_item_id,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order_item,original_order_item_id,Used to derive,sales_order_line,original_order_line_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,salesforce_order_item,total_price,Renamed,sales_order_line,line_amount,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_order_item,is_deleted,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,salesforce_order_item,created_date,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed) (read by the plausibility check)

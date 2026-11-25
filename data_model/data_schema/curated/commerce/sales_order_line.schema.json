@@ -23,6 +23,10 @@
     {
       "column": "product_id",
       "references": "product.product_id"
+    },
+    {
+      "column": "original_order_line_id",
+      "references": "sales_order_line.order_line_id"
     }
   ],
   "x-data-cloud-equivalent": "Sales Order Product",
@@ -52,7 +56,8 @@
     "unit_price",
     "list_price",
     "line_amount",
-    "discount_amount"
+    "discount_amount",
+    "original_order_line_id"
   ],
   "type": "object",
   "additionalProperties": false,
@@ -161,6 +166,16 @@
       "description": "Discount on the line",
       "x-canonical-type": "number",
       "x-pii": "none"
+    },
+    "original_order_line_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The line a return or credit line reduces (negative quantity); null for sales",
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-references": "sales_order_line.order_line_id"
     }
   }
 }

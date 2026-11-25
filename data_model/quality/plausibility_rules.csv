@@ -8,7 +8,10 @@ PL06,harmonized,clickstream_events,warning,No event in a visit is earlier than t
 PL07,harmonized,clickstream_events,warning,Engagement time per event is at most 30 minutes,Longer dwell is an idle tab
 PL08,harmonized,salesforce_order;salesforce_order_item,error,Order total equals the sum of its line totals (within 0.01),Totals that do not add up break revenue figures
 PL09,harmonized,salesforce_order_item,warning,Line total equals quantity x unit price - discount (within 0.01),Known Salesforce quirk; flag rather than reject
-PL10,harmonized,salesforce_order;salesforce_order_item,error,Every order has at least one line and every quantity is a whole number of at least 1,Empty orders and fractional packs are impossible
-PL11,harmonized,salesforce_order,warning,Order total is above 0 and at most 500 (order currency),Outside this range is unusual for consumer snack and beauty orders
+PL10,harmonized,salesforce_order;salesforce_order_item,error,"Every order has at least one line; quantities are whole numbers, at least 1 on sales and at most -1 on returns / credits",Empty orders and fractional packs are impossible
+PL11,harmonized,salesforce_order,warning,"Order total is above 0 and at most 500 for sales, below 0 and at least -500 for returns / credits (order currency)",Outside this range is unusual for consumer snack and beauty orders
 PL12,harmonized,contact,warning,Age at the extract date is between 13 and 110 when a birth date is present,Implausible ages are entry errors
 PL13,harmonized,contact,warning,Phone numbers are E.164 after harmonization (+ and 8-15 digits),Unparseable numbers cannot be used for contact or matching
+PL14,harmonized,salesforce_order,error,"A return or credit points to an existing, earlier sale of the same buyer",A reduction of a missing or later order breaks net revenue
+PL15,harmonized,salesforce_order_item,error,No more units are returned or credited against a line than were bought on it,Over-returns inflate refunds
+PL16,harmonized,salesforce_order_item,error,Every return / credit line points to a line of the original order with the same product,Unlinked return lines cannot be netted

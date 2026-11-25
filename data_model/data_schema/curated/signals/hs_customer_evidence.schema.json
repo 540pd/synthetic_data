@@ -493,6 +493,17 @@
       "brief_requirement": "The favourite is dropped",
       "rule": "direction(favourite_category_orders) = stopped",
       "indicators": "favourite_category_orders"
+    },
+    {
+      "use_case": "HS03",
+      "evidence_code": "HS03_COUNTER_TRIAL_RETURNED",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "Trial purchases sent back because they did not suit: exploration that is not becoming a routine",
+      "rule": "window(preference_returned_units) >= 2",
+      "indicators": "preference_returned_units"
     }
   ],
   "x-conventions": {

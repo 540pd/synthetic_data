@@ -455,9 +455,9 @@ Harmonized,commercial / commerce,salesforce_order,4,order_number,string,,Y,N,,no
 Harmonized,commercial / commerce,salesforce_order,5,account_id,string,,N,N,,none,,,,Account the order belongs to (B2C: person or bucket account),,Built,Not used downstream,
 Harmonized,commercial / commerce,salesforce_order,6,owner_id,string,,Y,N,,none,,,,Internal owner,,Built,Not used downstream,
 Harmonized,commercial / commerce,salesforce_order,7,pricebook2_id,string,,N,N,,none,,,,Price book,,Built,Not used downstream,
-Harmonized,commercial / commerce,salesforce_order,8,original_order_id,string,,N,N,,none,,,,Order this one reduces (returns / reduction orders),,Built,Not used downstream,
+Harmonized,commercial / commerce,salesforce_order,8,original_order_id,string,,N,N,,none,,,,Order this one reduces (returns / reduction orders),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,commercial / commerce,salesforce_order,9,order_reference_number,string,,N,N,,none,,,,External order reference (e.g. web shop transaction id),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
-Harmonized,commercial / commerce,salesforce_order,10,type,string,,N,N,,none,,,,Order type (org-defined values),,Built,Not used downstream,
+Harmonized,commercial / commerce,salesforce_order,10,type,string,,N,N,,none,,,,Order type (org-defined values),,Built,Used downstream,build_curated_domain.py
 Harmonized,commercial / commerce,salesforce_order,11,status,string,,Y,N,,none,,,,Order status,,Built,Used downstream,build_curated_domain.py
 Harmonized,commercial / commerce,salesforce_order,12,status_code,string,,N,N,,none,,,,System status category,,Built,Not used downstream,
 Harmonized,commercial / commerce,salesforce_order,13,effective_date,date,,Y,N,,none,,,,Order start date,,Built,Used downstream,build_curated_domain.py
@@ -494,9 +494,9 @@ Harmonized,commercial / commerce,salesforce_order_item,2,as_of_date,date,,Y,N,,n
 Harmonized,commercial / commerce,salesforce_order_item,3,order_item_id,string,,Y,Y,,none,,,,Record Id (key prefix 802),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,commercial / commerce,salesforce_order_item,4,order_item_number,string,,Y,N,,none,,,,Auto-number line number,,Built,Not used downstream,
 Harmonized,commercial / commerce,salesforce_order_item,5,order_id,string,,Y,N,,none,,,,Parent order,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
-Harmonized,commercial / commerce,salesforce_order_item,6,product_id,string,,Y,N,,none,,,,Product,,Built,Used downstream,build_curated_domain.py
+Harmonized,commercial / commerce,salesforce_order_item,6,product_id,string,,Y,N,,none,,,,Product,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,commercial / commerce,salesforce_order_item,7,pricebook_entry_id,string,,Y,N,,none,,,,Price book entry,,Built,Not used downstream,
-Harmonized,commercial / commerce,salesforce_order_item,8,original_order_item_id,string,,N,N,,none,,,,Line this one reduces (returns),,Built,Not used downstream,
+Harmonized,commercial / commerce,salesforce_order_item,8,original_order_item_id,string,,N,N,,none,,,,Line this one reduces (returns),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,commercial / commerce,salesforce_order_item,9,quantity,number,,Y,N,,none,,,,Quantity,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,commercial / commerce,salesforce_order_item,10,unit_price,number,,Y,N,,none,,,,Unit selling price,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,commercial / commerce,salesforce_order_item,11,list_price,number,,N,N,,none,,,,List price,,Built,Used downstream,build_curated_domain.py
@@ -510,7 +510,7 @@ Harmonized,commercial / commerce,salesforce_order_item,18,system_modstamp,dateti
 Harmonized,commercial / commerce,salesforce_order_item,19,discount_amount,number,,N,N,,none,,,,Discount applied to this line (promotions),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,commercial / commerce,salesforce_product,1,client_id,string,,Y,N,,none,,,,Client / tenant,,Built,Not used downstream,
 Harmonized,commercial / commerce,salesforce_product,2,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file,,Built,Used downstream,check_plausibility.py
-Harmonized,commercial / commerce,salesforce_product,3,product_id,string,,Y,Y,,none,,,,Record Id (key prefix 01t),,Built,Used downstream,build_curated_domain.py
+Harmonized,commercial / commerce,salesforce_product,3,product_id,string,,Y,Y,,none,,,,Record Id (key prefix 01t),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,commercial / commerce,salesforce_product,4,name,string,,Y,N,,none,,,,Product name,,Built,Used downstream,build_curated_domain.py
 Harmonized,commercial / commerce,salesforce_product,5,product_code,string,,N,N,,none,,,,Product code,,Built,Not used downstream,
 Harmonized,commercial / commerce,salesforce_product,6,sku,string,,N,N,,none,,,,SKU (unique),,Built,Used downstream,build_curated_domain.py

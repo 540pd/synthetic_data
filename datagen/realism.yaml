@@ -27,3 +27,13 @@ benchmarks:
      why: "Snack and beauty baskets are small"}
   - {id: R12, metric: visits_per_active_month,    kind: value,      expect: [1.0, 20.0], min_n: 20,
      why: "Engaged but not obsessive browsing"}
+  - {id: R13, metric: cancelled_order_share,      kind: proportion, expect: [0.003, 0.04], min_n: 100,
+     why: "A small share of online orders is cancelled before fulfilment (design 1.2%)"}
+  - {id: R14, metric: snack_credit_rate,          kind: proportion, expect: [0.01, 0.08], min_n: 100,
+     why: "Snack orders refunded or credited without a return: damaged, melted, missing (food / grocery DTC ~5-12% incl. spoilage; packaged snacks low end)"}
+  - {id: R15, metric: beauty_return_rate,         kind: proportion, expect: [0.02, 0.15], min_n: 50,
+     why: "Beauty lines returned (online beauty ~4-12%)"}
+  - {id: R16, metric: melted_credits_in_summer,   kind: proportion, expect: [0.70, 1.00], min_n: 5,
+     why: "Chocolate melts in transit in summer, not in winter"}
+  - {id: R17, metric: median_days_to_return,      kind: value,      expect: [2, 20], min_n: 20,
+     why: "Credits are reported within days; returns are sent back within the 30-day window"}

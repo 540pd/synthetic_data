@@ -46,6 +46,7 @@ class Config(Strict):
     promotion_code: str
     promotion_rate: float
     seasonality: dict[str, "SeasonalEffect"] = {}
+    returns: dict = {}                            # returns, refunds and cancellations (rates, reasons, delays)
     sunscreen_month_weight: dict[int, float] = {}
     email_send_weekdays: list[int] = [1, 3]
 
@@ -218,6 +219,7 @@ class Profile(Strict):
     profile_attributes: ProfileAttributes
     phases: dict[Literal["baseline", "window", "current"], Phase]
     seasonal_effects: dict[str, float] = {}       # per-profile probability overrides of config.seasonality
+    returns: dict = {}                            # per-profile overrides of config.returns (e.g. a higher beauty_return_rate)
     min_days_between_orders: int = Field(4, ge=0) # replenishment spacing between a customer's orders
     constraints: dict[str, str] = {}
     boundary: Optional[Boundary] = None

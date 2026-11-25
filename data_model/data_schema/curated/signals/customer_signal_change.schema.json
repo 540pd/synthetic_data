@@ -416,6 +416,28 @@
       "seasonal_adjust": "true",
       "description": "Orders in the most-bought baseline category",
       "used_by": "HS05"
+    },
+    {
+      "indicator_code": "returned_units",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "count",
+      "formula": "sum(returned_units)",
+      "threshold": "1",
+      "seasonal_adjust": "false",
+      "description": "Units returned or credited",
+      "used_by": "HS03"
+    },
+    {
+      "indicator_code": "preference_returned_units",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "count",
+      "formula": "sum(preference_returned_units)",
+      "threshold": "1",
+      "seasonal_adjust": "false",
+      "description": "Units returned because the product did not fit the person",
+      "used_by": "HS03"
     }
   ],
   "x-conventions": {

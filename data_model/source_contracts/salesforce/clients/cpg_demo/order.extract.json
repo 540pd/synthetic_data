@@ -22,10 +22,10 @@
   "primary_key": [
     "Id"
   ],
-  "consumer_link": "BillToContactId -> Contact.Id (null = guest checkout); OrderReferenceNumber = web shop transaction id for Sales_Channel__c = web",
+  "consumer_link": "BillToContactId -> Contact.Id (null = guest checkout); OrderReferenceNumber = web shop transaction id for Sales_Channel__c = web; returns and credits are reduction orders (IsReductionOrder = true) pointing at the order they reduce through OriginalOrderId, with negative quantities on OrderItem.OriginalOrderItemId lines",
   "field_aliases": {},
   "picklist_overrides": {
-    "Type": "Web Order;App Order;Customer Care Order",
+    "Type": "Web Order;App Order;Customer Care Order;Return Order;Credit Order",
     "CurrencyIsoCode": "USD;CAD",
     "BillingCountryCode": "US;CA;GB",
     "ShippingCountryCode": "US;CA;GB"
@@ -39,6 +39,7 @@
     "OwnerId",
     "Pricebook2Id",
     "OriginalOrderId",
+    "IsReductionOrder",
     "OrderReferenceNumber",
     "Type",
     "Status",
@@ -67,7 +68,8 @@
     "LastModifiedById",
     "SystemModstamp",
     "Sales_Channel__c",
-    "Promotion_Code__c"
+    "Promotion_Code__c",
+    "Return_Reason__c"
   ],
   "dropped_from_extract": {
     "fields": [
@@ -77,8 +79,7 @@
       "ContractId",
       "CustomerAuthorizedById",
       "CustomerAuthorizedDate",
-      "EndDate",
-      "IsReductionOrder"
+      "EndDate"
     ],
     "reason": "B2B contract-order fields (contracts, authorizations, end dates, reduction orders) are not used for consumer orders."
   },

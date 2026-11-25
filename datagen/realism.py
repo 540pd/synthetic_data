@@ -35,6 +35,11 @@ class Result:
     why: str
 
 
+
+def sales_orders(rows):
+    """Orders that count as purchases: not cancelled, not a return / credit (reduction) order."""
+    return [o for o in rows if o.get("IsReductionOrder") != "true" and o.get("Status") != "Cancelled"]
+
 def wilson(k: int, n: int, z: float = Z99):
     if n == 0:
         return None, None
@@ -66,7 +71,9 @@ def load_raw(cfg):
 
 def measure(cfg) -> dict:
     """metric -> (numerator, denominator) for proportions / ratios, (value, n) for values."""
-    contacts, orders, lines, products, visits = load_raw(cfg)
+    contacts, all_orders, lines, products, visits = load_raw(cfg)
+    orders = [o for o in all_orders if o.get("IsReductionOrder") != "true"]      # placed orders (returns / credits are measured below)
+    reduction = [o for o in all_orders if o.get("IsReductionOrder") == "true"]
     tz_of = lambda c: STATE_TZ.get(contacts[c]["MailingState"], "America/New_York") if c in contacts else "America/New_York"
     m = {}
     o_local = []
@@ -118,6 +125,21 @@ def measure(cfg) -> dict:
     for u, tz, v in v_local:
         per[(v["gaClientId"], u.strftime("%Y-%m"))] += 1
     m["visits_per_active_month"] = (statistics.mean(per.values()) if per else None, len(per))
+    # returns, refunds and cancellations
+    fam = lambda o: {products[li["Product2Id"]]["Family"] for li in lines[o["Id"]]}
+    kept = [o for o in orders if o["Status"] != "Cancelled"]
+    online = [o for o in orders if o["Sales_Channel__c"] in ("web", "app")]
+    m["cancelled_order_share"] = (sum(o["Status"] == "Cancelled" for o in online), len(online))
+    snack = [o for o in kept if fam(o) & {"Cookies", "Chocolate"}]
+    m["snack_credit_rate"] = (sum(o["Type"] == "Credit Order" for o in reduction), len(snack))
+    beauty = [li for o in kept for li in lines[o["Id"]] if products[li["Product2Id"]]["Family"] == "Beauty"]
+    m["beauty_return_rate"] = (sum(o["Type"] == "Return Order" for o in reduction), len(beauty))
+    melted = [o for o in reduction if o["Return_Reason__c"] == "melted"]
+    m["melted_credits_in_summer"] = (sum(_utc(o["OrderedDate"]).month in (6, 7, 8, 9) for o in melted), len(melted))
+    by_id = {o["Id"]: o for o in all_orders}
+    lag = [(_utc(o["OrderedDate"]) - _utc(by_id[o["OriginalOrderId"]]["OrderedDate"])).total_seconds() / 86400
+           for o in reduction if o["OriginalOrderId"] in by_id]
+    m["median_days_to_return"] = (statistics.median(lag) if lag else None, len(lag))
     return m
 
 

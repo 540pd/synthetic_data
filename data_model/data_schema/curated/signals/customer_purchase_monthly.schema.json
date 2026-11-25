@@ -60,6 +60,10 @@
     "repeat_sku_lines",
     "favourite_category_orders",
     "sourcing_claim_units",
+    "return_orders",
+    "returned_units",
+    "preference_returned_units",
+    "refund_amount",
     "as_of_date"
   ],
   "type": "object",
@@ -85,6 +89,10 @@
     "repeat_sku_lines",
     "favourite_category_orders",
     "sourcing_claim_units",
+    "return_orders",
+    "returned_units",
+    "preference_returned_units",
+    "refund_amount",
     "as_of_date"
   ],
   "properties": {
@@ -103,19 +111,19 @@
     "orders": {
       "type": "integer",
       "description": "Orders",
-      "x-derivation": "count(valid_order)",
+      "x-derivation": "count(valid_order): sales only (cancelled orders and return / credit orders excluded)",
       "x-curated-type": "integer"
     },
     "spend": {
       "type": "number",
-      "description": "Spend",
-      "x-derivation": "sum(total_amount of valid_order) (order currency; not converted)",
+      "description": "Spend net of returns and credits",
+      "x-derivation": "sum(total_amount of valid_order) + sum(total_amount of return / credit orders, negative): net of refunds (order currency; not converted)",
       "x-curated-type": "number"
     },
     "units": {
       "type": "number",
-      "description": "Units",
-      "x-derivation": "sum(quantity)",
+      "description": "Units net of returns and credits",
+      "x-derivation": "sum(quantity) on sales minus units returned or credited in the month",
       "x-curated-type": "number"
     },
     "web_orders": {
@@ -206,6 +214,30 @@
       "type": "number",
       "description": "Units with a sourcing claim",
       "x-derivation": "sum(quantity of products with a product_claim of claim_type sourcing)",
+      "x-curated-type": "number"
+    },
+    "return_orders": {
+      "type": "integer",
+      "description": "Return and credit orders",
+      "x-derivation": "count(sales_order where order_type in (return; credit)) by the return date",
+      "x-curated-type": "integer"
+    },
+    "returned_units": {
+      "type": "number",
+      "description": "Units returned or credited",
+      "x-derivation": "sum(-quantity) on return and credit lines",
+      "x-curated-type": "number"
+    },
+    "preference_returned_units": {
+      "type": "number",
+      "description": "Units returned because the product did not fit the person",
+      "x-derivation": "sum(-quantity) on return lines with return_reason in (did_not_suit; skin_reaction; changed_mind)",
+      "x-curated-type": "number"
+    },
+    "refund_amount": {
+      "type": "number",
+      "description": "Amount refunded or credited",
+      "x-derivation": "sum(-total_amount) of return and credit orders (order currency)",
       "x-curated-type": "number"
     },
     "as_of_date": {

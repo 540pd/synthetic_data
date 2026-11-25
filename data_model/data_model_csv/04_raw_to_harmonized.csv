@@ -288,6 +288,7 @@ salesforce_order,CreatedDate,datetime,salesforce_order,created_date,datetime,Typ
 salesforce_order,CurrencyIsoCode,picklist,salesforce_order,currency_iso_code,string,Direct,CurrencyIsoCode -> trim,T01,none,Currency (multi-currency orgs)
 salesforce_order,EffectiveDate,date,salesforce_order,effective_date,date,Type cast,EffectiveDate -> to_date,T10,none,Order start date
 salesforce_order,IsDeleted,boolean,salesforce_order,is_deleted,boolean,Type cast,IsDeleted -> to_bool,T09,none,In the recycle bin
+salesforce_order,IsReductionOrder,,salesforce_order,is_reduction_order,boolean,Type cast,IsReductionOrder -> to_bool,T09,none,Reduction order flag (B2B)
 salesforce_order,LastModifiedById,reference,salesforce_order,last_modified_by_id,string,Direct,LastModifiedById -> trim,T01,none,Last modified by user
 salesforce_order,LastModifiedDate,datetime,salesforce_order,last_modified_date,datetime,Type cast,LastModifiedDate -> to_datetime_utc,T11,none,Last modified timestamp
 salesforce_order,Id,id,salesforce_order,order_id,string,Renamed,Id -> trim,"D01, T01",none,Record Id (key prefix 801)
@@ -299,6 +300,7 @@ salesforce_order,OriginalOrderId,reference,salesforce_order,original_order_id,st
 salesforce_order,OwnerId,reference,salesforce_order,owner_id,string,Direct,OwnerId -> trim,T01,none,Internal owner
 salesforce_order,Pricebook2Id,reference,salesforce_order,pricebook2_id,string,Direct,Pricebook2Id -> trim,T01,none,Price book
 salesforce_order,Promotion_Code__c,string,salesforce_order,promotion_code,string,Direct,Promotion_Code__c -> trim,T01,none,Promotion code applied to the order
+salesforce_order,Return_Reason__c,,salesforce_order,return_reason,string,Direct,Return_Reason__c -> trim,T01,none,Why a return or credit (reduction) order was raised
 salesforce_order,Sales_Channel__c,picklist,salesforce_order,sales_channel,string,Value mapped,Sales_Channel__c -> trim -> map(order_channel),"T01, T08",none,Sales channel (shared value list)
 salesforce_order,ShipToContactId,reference,salesforce_order,ship_to_contact_id,string,Standardized,ShipToContactId -> trim -> left(15),"T01, T05",none,Shipped-to contact id (normalised to 15 chars)
 salesforce_order,ShippingCity,string,salesforce_order,shipping_city,string,Direct,ShippingCity -> trim,T01,quasi,Shipping city

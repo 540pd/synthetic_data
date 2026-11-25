@@ -1,3 +1,4 @@
 api_name,sf_type,required,pii,group,references,picklist_values,description
 Sales_Channel__c,picklist,true,none,order,,web;app;customer_care,Channel the order was placed through
 Promotion_Code__c,string,false,none,amount,,,Promotion code applied to the order
+Return_Reason__c,picklist,false,none,order,,damaged_in_transit;melted;missing_item;quality_issue;wrong_item;did_not_suit;skin_reaction;changed_mind,Why a return or credit (reduction) order was raised

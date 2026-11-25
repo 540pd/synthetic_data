@@ -63,6 +63,8 @@ def finalize_orders(cfg: Config, users: list[User]):
             n += 1
             o.seq = n
             o.ref = f"WEBORD-{prof_no:02d}{n:05d}" if o.channel == "web" else (f"APPORD-{prof_no:02d}{n:05d}" if o.channel == "app" else "")
+        for k, r in enumerate(sorted((r for u in users if u.profile.number == prof_no for r in u.returns), key=lambda r: r.at), 1):
+            r.seq = 900000 + k                              # reduction orders: own number range per profile
 
 
 # ---------------------------------------------------------------- Salesforce Contact
@@ -213,11 +215,35 @@ def orders(cfg: Config, users: list[User]) -> tuple[list[dict], list[dict]]:
                 "Id": oid, "OrderNumber": f"{pp:02d}{o.seq:06d}", "AccountId": cfg.bucket_account, "BillToContactId": p["contact_id"],
                 "ShipToContactId": p["contact_id"], "OwnerId": integ, "Pricebook2Id": cfg.pricebook, "OrderReferenceNumber": o.ref,
                 "Type": {"web": "Web Order", "app": "App Order", "customer_care": "Customer Care Order"}[o.channel],
-                "Status": "Fulfilled", "StatusCode": "Activated", "EffectiveDate": o.at.date().isoformat(), "OrderedDate": iso(o.at),
+                "Status": "Cancelled" if o.status == "cancelled" else "Fulfilled",
+                "StatusCode": "Cancelled" if o.status == "cancelled" else "Activated", "IsReductionOrder": "false", "EffectiveDate": o.at.date().isoformat(), "OrderedDate": iso(o.at),
                 "ActivatedDate": iso(o.at + timedelta(minutes=2)), "TotalAmount": money(total), "CurrencyIsoCode": currency,
                 **addr("Billing"), **addr("Shipping"), "IsDeleted": "false", "CreatedDate": iso(o.at), "CreatedById": by,
                 "LastModifiedDate": iso(modified), "LastModifiedById": integ, "SystemModstamp": iso(modified),
                 "Sales_Channel__c": o.channel, "Promotion_Code__c": cfg.promotion_code if any(d > 0 for _, _, d in o.items) else ""})
+        for r in u.returns:                                 # reduction orders: Salesforce returns and credits
+            o, rid = r.original, f"80180P{pp:02d}{r.seq:07d}"
+            by = cfg.internal_users["agents"][r.seq % 2] if r.channel == "customer_care" else integ
+            for li, sku, qty, amount in r.lines:
+                line_no = r.seq * 10 + li
+                item_rows.append({"Id": f"80280P{pp:02d}{line_no:07d}", "OrderItemNumber": f"{pp:02d}{line_no:08d}", "OrderId": rid,
+                                  "Product2Id": sku["product2_id"], "PricebookEntryId": f"01u80000000{list(catalog.SKUS).index(sku['sku']) + 1:04d}",
+                                  "OriginalOrderItemId": f"80280P{pp:02d}{o.seq * 10 + li:07d}", "Quantity": str(-qty),
+                                  "UnitPrice": money(amount / qty), "ListPrice": sku["list_price_usd"], "TotalPrice": money(-amount),
+                                  "IsDeleted": "false", "CreatedDate": iso(r.at), "CreatedById": by, "LastModifiedDate": iso(r.at),
+                                  "LastModifiedById": by, "SystemModstamp": iso(r.at), "Discount_Amount__c": ""})
+            addr = lambda pre: {f"{pre}Street": p["street"], f"{pre}City": p["city"], f"{pre}State": p["state"],
+                                f"{pre}PostalCode": p["postal_code"], f"{pre}Country": p["country"], f"{pre}CountryCode": p["country_code"]}
+            order_rows.append({
+                "Id": rid, "OrderNumber": f"{pp:02d}{r.seq:06d}", "AccountId": cfg.bucket_account, "BillToContactId": p["contact_id"],
+                "ShipToContactId": p["contact_id"], "OwnerId": integ, "Pricebook2Id": cfg.pricebook,
+                "OriginalOrderId": f"80180P{pp:02d}{o.seq:07d}", "IsReductionOrder": "true", "OrderReferenceNumber": "",
+                "Type": "Return Order" if r.kind == "return" else "Credit Order", "Status": "Activated", "StatusCode": "Activated",
+                "EffectiveDate": r.at.date().isoformat(), "OrderedDate": iso(r.at), "ActivatedDate": iso(r.at + timedelta(minutes=5)),
+                "TotalAmount": money(-r.amount), "CurrencyIsoCode": "CAD" if p["country_code"] == "CA" else "USD",
+                **addr("Billing"), **addr("Shipping"), "IsDeleted": "false", "CreatedDate": iso(r.at), "CreatedById": by,
+                "LastModifiedDate": iso(r.at + timedelta(minutes=5)), "LastModifiedById": integ, "SystemModstamp": iso(r.at + timedelta(minutes=5)),
+                "Sales_Channel__c": r.channel, "Promotion_Code__c": "", "Return_Reason__c": r.reason})
     order_rows.sort(key=lambda r: (r["OrderedDate"], r["Id"]))
     return order_rows, item_rows
 
@@ -236,10 +262,10 @@ def _page(cfg: Config, path: str, prod: dict | None, referrer: str | None, marke
         title, group, topic, occasion, cat = prod["product_name"], "product", "product_range", None, prod["category"]
         ctype, ptype, name, sub, brand = "product", "product_detail", prod["product_name"], prod["sub_brand"], prod["brand"]
     else:
-        label = {"/shop": "Shop", "/search": "Search results", "/checkout": "Checkout"}[path]
-        title, group, topic, occasion, cat = label, "shop", "product_range", None, "Brand"
-        ctype = {"/shop": "listing", "/search": "search", "/checkout": "checkout"}[path]
-        ptype = {"/shop": "product_listing", "/search": "search_results", "/checkout": "checkout"}[path]
+        label = {"/shop": "Shop", "/search": "Search results", "/checkout": "Checkout", "/account/orders": "Your orders"}[path]
+        title, group, topic, occasion, cat = label, ("account" if path.startswith("/account") else "shop"), "product_range", None, "Brand"
+        ctype = {"/shop": "listing", "/search": "search", "/checkout": "checkout", "/account/orders": "account"}[path]
+        ptype = {"/shop": "product_listing", "/search": "search_results", "/checkout": "checkout", "/account/orders": "account"}[path]
         name, sub, brand = label, None, "CPG Demo"
     page = {"pageUrl": f"https://{cfg.host}{path}", "pageTitle": f"{title} | CPG Demo", "pageReferrer": referrer, "pagePath": path,
             "pageHostname": cfg.host, "pageLanguage": "en-CA" if market == "CA" else "en-US",
@@ -252,7 +278,7 @@ def _page(cfg: Config, path: str, prod: dict | None, referrer: str | None, marke
 SOURCE = {"organic": ("google", None, "https://www.google.com/"), "cpc": ("google", "cookies_search_brand", "https://www.google.com/"),
           "email": ("newsletter", "monthly_newsletter", None), "none": ("(direct)", None, None), "social": ("instagram", "social_amplify", "https://instagram.com/")}
 CATEGORY = {"page_view": "navigation", "scroll": "engagement", "search": "discovery", "view_item": "discovery",
-            "add_to_cart": "commerce", "purchase": "commerce"}
+            "add_to_cart": "commerce", "remove_from_cart": "commerce", "purchase": "commerce", "refund": "commerce"}
 
 
 def clickstream(cfg: Config, users: list[User]) -> list[dict]:
@@ -285,12 +311,15 @@ def clickstream(cfg: Config, users: list[User]) -> list[dict]:
                            ("product_family", prod["brand"]), ("order_product_key", prod["product_key"])]
                     if st.event != "add_to_cart":
                         ep += [("price", prod["price_usd"]), ("currency", "CAD" if market == "CA" else "USD")]
-                if st.event == "add_to_cart":
+                if st.event in ("add_to_cart", "remove_from_cart"):
                     sku = st.extra["sku"]
                     ep += [("sku", sku["sku"]), ("item_variant", sku["pack_size"]), ("price", sku["list_price_usd"]),
                            ("currency", "CAD" if market == "CA" else "USD"), ("quantity", st.extra["qty"])]
                     if st.extra["discount"]:
                         ep += [("coupon", cfg.promotion_code), ("discount", f"{st.extra['discount']:.2f}")]
+                if st.event == "refund":                       # GA4 refund: the order's transaction id and the refunded value
+                    r = st.extra["return"]
+                    ep += [("transaction_id", r.original.ref), ("value", f"{r.amount:.2f}"), ("currency", "CAD" if market == "CA" else "USD")]
                 if st.event == "purchase":
                     o = st.extra["order"]
                     o.at = ts                           # the order is placed when the purchase event fires

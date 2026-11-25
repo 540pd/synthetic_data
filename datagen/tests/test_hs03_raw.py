@@ -8,6 +8,7 @@ import pytest
 
 from datagen import catalog
 from datagen.build import build
+from datagen.realism import sales_orders
 from datagen.model import load_profiles
 
 P11 = next(p for p in load_profiles() if p.profile_id == "P11")
@@ -24,7 +25,7 @@ def raw():
     for li in read("salesforce_order_item"):
         lines[li["OrderId"]].append(products[li["Product2Id"]])
     phase = lambda s: cfg.phase_of(date.fromisoformat(s[:10]))
-    for o in read("salesforce_order"):
+    for o in sales_orders(read("salesforce_order")):
         orders[(o["BillToContactId"], phase(o["OrderedDate"]))] += [(o["OrderedDate"], p) for p in lines[o["Id"]]]
     login = {u["Id"]: u["contactid"] for u in json.loads(written["salesforce_user"][0].read_text()) if u.get("contactid")}
     browser_owner, visits = {}, defaultdict(list)                 # GA client id -> contact (from logged-in events)

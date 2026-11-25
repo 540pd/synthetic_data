@@ -26,6 +26,7 @@
     "owner_id",
     "pricebook2_id",
     "original_order_id",
+    "is_reduction_order",
     "order_reference_number",
     "type",
     "status",
@@ -52,6 +53,7 @@
     "last_modified_by_id",
     "system_modstamp",
     "promotion_code",
+    "return_reason",
     "bill_to_contact_id",
     "ship_to_contact_id",
     "order_status",
@@ -172,6 +174,21 @@
         ]
       }
     },
+    "is_reduction_order": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Reduction order flag (B2B)",
+      "x-harmonized-type": "boolean",
+      "x-raw-field": "IsReductionOrder",
+      "x-standardization": {
+        "from": "IsReductionOrder",
+        "transform": [
+          "to_bool"
+        ]
+      }
+    },
     "order_reference_number": {
       "type": [
         "string",
@@ -198,7 +215,9 @@
       "x-raw-allowed-values": [
         "Web Order",
         "App Order",
-        "Customer Care Order"
+        "Customer Care Order",
+        "Return Order",
+        "Credit Order"
       ],
       "x-standardization": {
         "from": "Type",
@@ -560,6 +579,31 @@
       "x-raw-field": "Promotion_Code__c",
       "x-standardization": {
         "from": "Promotion_Code__c",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "return_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Why a return or credit (reduction) order was raised",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Return_Reason__c",
+      "x-raw-allowed-values": [
+        "damaged_in_transit",
+        "melted",
+        "missing_item",
+        "quality_issue",
+        "wrong_item",
+        "did_not_suit",
+        "skin_reaction",
+        "changed_mind"
+      ],
+      "x-standardization": {
+        "from": "Return_Reason__c",
         "transform": [
           "trim"
         ]

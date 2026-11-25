@@ -9,6 +9,7 @@ import pytest
 
 from datagen import catalog
 from datagen.build import build
+from datagen.realism import sales_orders
 
 
 @pytest.fixture(scope="module")
@@ -23,7 +24,7 @@ def raw():
     tz = {p[1]: p[5] for p in catalog.PLACES["US"]}          # state -> time zone
     phase = lambda s: cfg.phase_of(date.fromisoformat(s[:10]))
     buy = defaultdict(lambda: defaultdict(int))
-    for o in read("salesforce_order"):
+    for o in sales_orders(read("salesforce_order")):
         k = (o["BillToContactId"], phase(o["OrderedDate"]))
         packs = {p["Pack_Size__c"] for p in lines[o["Id"]]}
         buy[k]["orders"] += 1

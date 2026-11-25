@@ -86,6 +86,8 @@
     "spend_lifetime",
     "orders_window",
     "spend_window",
+    "returns_window",
+    "refund_amount_window",
     "top_category",
     "indulgent_small_pack_share",
     "last_visit_at",
@@ -588,7 +590,7 @@
         "null"
       ],
       "description": "sum over all months (order currency)",
-      "x-derivation": "from customer_purchase_monthly.spend: sum over all months (order currency).",
+      "x-derivation": "from customer_purchase_monthly.spend: sum over all months (order currency); net of returns and credits.",
       "x-golden-type": "number",
       "x-pii": "none",
       "x-group": "commerce"
@@ -610,7 +612,29 @@
         "null"
       ],
       "description": "sum over the window",
-      "x-derivation": "from customer_purchase_monthly.spend: sum over the window.",
+      "x-derivation": "from customer_purchase_monthly.spend: sum over the window; net of returns and credits.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "commerce"
+    },
+    "returns_window": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Return and credit orders in the window",
+      "x-derivation": "from customer_purchase_monthly.return_orders: sum over the window.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "commerce"
+    },
+    "refund_amount_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Amount refunded or credited in the window",
+      "x-derivation": "from customer_purchase_monthly.refund_amount: sum over the window (order currency).",
       "x-golden-type": "number",
       "x-pii": "none",
       "x-group": "commerce"

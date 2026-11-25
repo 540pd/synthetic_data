@@ -56,6 +56,12 @@ order_status,Activated,placed,salesforce_order.order_status
 order_status,Fulfilled,fulfilled,salesforce_order.order_status
 order_status,Cancelled,cancelled,salesforce_order.order_status
 order_status,(any other value),placed,salesforce_order.order_status
+order_type,Web Order,sale,sales_order.order_type
+order_type,App Order,sale,sales_order.order_type
+order_type,Customer Care Order,sale,sales_order.order_type
+order_type,Return Order,return,sales_order.order_type
+order_type,Credit Order,credit,sales_order.order_type
+order_type,(any other value),sale,sales_order.order_type
 pack_size,single,single,salesforce_product.pack_size
 pack_size,mini,mini,salesforce_product.pack_size
 pack_size,sharing,sharing,salesforce_product.pack_size
@@ -112,6 +118,7 @@ web_event_type,add_to_cart,add_to_cart,clickstream_events.event_type
 web_event_type,remove_from_cart,remove_from_cart,clickstream_events.event_type
 web_event_type,begin_checkout,begin_checkout,clickstream_events.event_type
 web_event_type,purchase,purchase,clickstream_events.event_type
+web_event_type,refund,refund,clickstream_events.event_type
 web_event_type,login,login,clickstream_events.event_type
 web_event_type,sign_up,sign_up,clickstream_events.event_type
 web_event_type,share,share,clickstream_events.event_type

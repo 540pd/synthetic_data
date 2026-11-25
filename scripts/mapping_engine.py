@@ -151,6 +151,8 @@ def holds(cond, rec):
         return scalar_text(get(rec, cond["equals"]["field"])).lower() == str(cond["equals"]["value"]).lower()
     if "any" in cond:
         return any(holds(c, rec) for c in cond["any"])
+    if "all" in cond:
+        return all(holds(c, rec) for c in cond["all"])
     raise ValueError(cond)
 
 

@@ -8,6 +8,7 @@ import pytest
 
 from datagen import catalog, us_calendar
 from datagen.build import build
+from datagen.realism import sales_orders
 from datagen.realism import STATE_TZ, _utc
 
 CONTENT_GROUPS = {"inspiration", "nutrition", "recipes", "occasions", "sustainability"}
@@ -24,7 +25,7 @@ def raw():
     for li in read("salesforce_order_item"):
         lines[li["OrderId"]].append(products[li["Product2Id"]]["StockKeepingUnit"])
     orders = defaultdict(list)
-    for o in read("salesforce_order"):
+    for o in sales_orders(read("salesforce_order")):
         orders[o["BillToContactId"]].append({**o, "skus": lines[o["Id"]]})
     login = {u["Id"]: u["contactid"] for u in json.loads(written["salesforce_user"][0].read_text()) if u.get("contactid")}
     content = Counter()
