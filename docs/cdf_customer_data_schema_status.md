@@ -263,7 +263,7 @@ Salesforce customer data is proven end to end; five sources, the generic engine 
 | 5 | Generic harmonize engine from `apply_mapping.py`, with a declarative source-repair hook; retire `harmonize.py`; regenerate `data/harmonized` | 4 | Done |
 | 6 | Identity resolution (fills customer\_id, anchor, match rule) and golden `customer_360` | 5 | Done |
 | 7 | Re-point `use_case_variable_map.csv` at canonical attributes | 1 | Not started |
-| 8 | Detailed workbook generated (CDF\_Data\_Model\_Detailed.xlsx); still to do: update the ERD and retire `CDF_Data_Model.xlsx` | 4 | In progress |
+| 8 | Detailed workbook generated (CDF\_Data\_Model\_Detailed.xlsx); `ERDs per layer and table-level lineage generated in data_model/erd/; CDF_Data_Model.xlsx archived (2026-11-25)` | 4 | In progress |
 
 Step 4a (clickstream raw) done 2026-11-22: web-analytics standard dictionary + cpg\_demo custom-dimension registry (contract v1.0.0, 74 leaf fields, nested NDJSON); CRM profile fields dropped from the extract; shared product catalogue (coffee removed); 1,519 events / 343 visits with stable gaClientId, 30 anonymous browsers and 4 anonymous-then-login stitching cases. HS01: all 15 positives show 3+ return visits in Apr–Jun mixing indulgence, balance and nutrition content with no purchase; all 10 negative controls purchase. Contract flags only the deliberate defects (13 numeric gaClientId, 6 duplicate events). Next: engagement canonical model + clickstream mapping.
 
@@ -282,7 +282,7 @@ Until step 5, do not run `harmonize.py`: it expects the old contact layout, and 
 ### Open decisions
 
 - [ ] Folders: add a client level (`data/raw/<client>/…`) now or later
-- [ ] User extract: also drop the 100 unused admin flag columns (165 → 65 columns)
+- [ ] User extract: also drop the 100 unused admin flag columns (165 → 65 columns). Decided 2026-11-25: raw stays as delivered; harmonized already excludes the flag groups
 - [ ] Markets: add GB customers to match the Google Trends control market, or keep GB as market-level only
 - [ ] Real client: confirm what the lowercase User field block is with the source owner
 - [ ] Composable CDP – history: decide whether harmonized appends every daily extract or keeps a version history per record. `as_of_date` is already on every row (added in step 5), but the accumulation rule is not. Settle before the schemas are final.
@@ -292,8 +292,8 @@ Until step 5, do not run `harmonize.py`: it expects the old contact layout, and 
 - [ ] Composable CDP – sources: after the schema is final, decide whether to add marketing engagement (email/SMS), consent as its own source, or retail/loyalty receipts to make the activation story credible.
 - [x] Golden – scope: keep golden to `customer_360` only, or add `customer_audience` and `customer_features`.
 - [x] Golden – identity wording: the domain model files still say identity merging happens in golden; update them to say resolution happens in curated and golden only consumes it.
-- [ ] Clickstream `event_category`: harmonized takes it from `eventProperties{category}` and never uses the raw `eventCategory` field. Confirm which is intended.
-- [ ] Signal schemas: `x-source-tables` still point to the old `data_model/canonical_model/` and `curated_model/` paths; update them to `domain_model/` and `signal_model/`.
+- [ ] Clickstream `event_category`: harmonized takes it from `eventProperties{category}` and never uses the raw `eventCategory` field. Resolved 2026-11-25: it was a name collision (the product category overwrote the event category); raw eventCategory is now event\_category and the product category is event\_product\_category, and the builder refuses such collisions.
+- [ ] Signal schemas: `x-source-tables` still point to the old `data_model/canonical_model/` and `curated_model/` paths; update them to `domain_model/` and `signal_model/`. Fixed 2026-11-25; every path is checked to exist.
 - [x] Test data volume: keep 50 known customers (2–5 positives per use case, as allocated in Segments & profiles) or scale each positive profile toward the brief's 15–25 positives, 10–15 negatives and 5–10 ambiguous per scenario (about 175 customers for five use cases). Decide before generating data.
 
 ### Decision log

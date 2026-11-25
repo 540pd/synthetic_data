@@ -432,6 +432,7 @@ RELS = [  # layer, from table, from column(s), to table, to column(s), cardinali
     ("Curated", "consent", "individual_id", "individual", "individual_id", "many : 0..1", "Physical key", "Web consent has a browser subject_ref instead."),
     ("Curated", "profile_attribute", "individual_id", "individual", "individual_id", "many : 1", "Physical key", ""),
     ("Curated", "loyalty_membership", "individual_id", "individual", "individual_id", "many : 1", "Physical key", ""),
+    ("Curated", "login", "linked_record_ref", "customer_identity_map", "id_namespace : id_value", "many : 0..1", "Identity reference", "The Contact the login belongs to ('salesforce.contact_id:<id>'); internal users have none."),
     ("Curated", "digital_event", "session_id", "digital_session", "session_id", "many : 1", "Physical key", ""),
     ("Curated", "sales_order", "buyer_ref", "customer_identity_map", "id_namespace : id_value", "many : 0..1", "Identity reference", "'salesforce.contact_id:<id>'."),
     ("Curated", "sales_order", "channel_order_ref", "digital_event", "transaction_ref", "1 : 0..1", "Business key", "Guest orders reach the browser that bought."),
@@ -528,6 +529,9 @@ DECISION_LOG = [
     ("Anonymous browsers", "Specs can declare identity.known = false (no Contact, User or orders); such browsers resolve to anonymous customers and are never activatable."),
     ("Parked sources", "Pega, Sprinklr and Google Trends harmonized files are frozen inputs; curated Trends tables are rebuilt by build_curated_synthetic.py. Trends data ends June 2026."),
     ("Reproducibility", "Every generated layer rebuilds from the specs alone and reproduces byte for byte; raw tests restore the full sample when they finish."),
+    ("Clickstream event_category", "Raw eventCategory (navigation / discovery / engagement / commerce) is harmonized event_category; the product category in eventProperties{category} is event_product_category. They had collided and the product category overwrote the event category; the harmonized model builder now refuses such collisions."),
+    ("Diagrams", "ERDs per layer and a table-level lineage diagram are generated (scripts/build_diagrams.py -> data_model/erd/) from the workbook's relationship, catalogue and usage data, and validated with the Mermaid renderer."),
+    ("Old workbook", "data_model/CDF_Data_Model.xlsx (the first reference workbook) is archived under data_model/archive/; CDF_Data_Model_Detailed.xlsx is the data model."),
 ]
 OPEN_DECISIONS = [
     ("OD01", "Composable CDP - history", "Does harmonized append every daily extract, or keep a version history per record? as_of_date exists; the accumulation rule does not.", "Open"),
@@ -536,7 +540,7 @@ OPEN_DECISIONS = [
     ("OD04", "Composable CDP - harmonized column rule", "Keep the standardized column of each pair, keys, audit timestamps and the deleted flag; drop raw duplicates and admin-only columns.", "Open"),
     ("OD05", "Composable CDP - sources", "After the schema is final: add marketing engagement, a separate consent source, or retail / loyalty receipts?", "Open"),
     ("OD06", "Folders", "Add a client level (data/raw/<client>/...) now or later (overlaps OD03).", "Open"),
-    ("OD07", "User extract", "Also drop the 100 unused admin flag columns (165 -> 65 columns).", "Open"),
+    ("OD07", "User extract", "Also drop the 100 unused admin flag columns (165 -> 65 columns)? Decided 2026-11-25: raw stays as delivered (the source contract); harmonized already excludes the flag groups.", "Decided"),
     ("OD08", "Markets", "Add GB customers to match the Google Trends control market, or keep GB market-level only.", "Open"),
     ("OD09", "Real client", "Confirm what the lowercase User field block is with the source owner.", "Open"),
     ("OD10", "Golden - scope", "Keep golden to customer_360 only, or add customer_audience and customer_features?", "Decided"),

@@ -21,6 +21,7 @@ Curated,contact_point,individual_id,individual,individual_id,many : 1,Physical k
 Curated,consent,individual_id,individual,individual_id,many : 0..1,Physical key,Web consent has a browser subject_ref instead.
 Curated,profile_attribute,individual_id,individual,individual_id,many : 1,Physical key,
 Curated,loyalty_membership,individual_id,individual,individual_id,many : 1,Physical key,
+Curated,login,linked_record_ref,customer_identity_map,id_namespace : id_value,many : 0..1,Identity reference,The Contact the login belongs to ('salesforce.contact_id:<id>'); internal users have none.
 Curated,digital_event,session_id,digital_session,session_id,many : 1,Physical key,
 Curated,sales_order,buyer_ref,customer_identity_map,id_namespace : id_value,many : 0..1,Identity reference,'salesforce.contact_id:<id>'.
 Curated,sales_order,channel_order_ref,digital_event,transaction_ref,1 : 0..1,Business key,Guest orders reach the browser that bought.

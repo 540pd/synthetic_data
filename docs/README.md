@@ -11,4 +11,4 @@ Last exported 2026-11-24, after the final regression: all 18 profiles generated 
 | Segments and seed profiles (second tab of the status doc): the 18 customer profiles behind the test data | [Claude Doc](https://claude.ai/artifact/N278hi3tNujqAwHQEfM8Ak) | [segments_and_profiles.md](segments_and_profiles.md) |
 | CDF on AWS: S3 layout, the Glue Python shell jobs, Athena tables and typed views, IAM, deploy and run, path to Parquet and Spark | [Claude Doc](https://claude.ai/artifact/UTVVNDxS3Qz6iPurCKd2Tc) | [cdf_on_aws.md](cdf_on_aws.md) |
 
-Other docs in the repo: `session_notes_2026-11-20.md`, `data_model/erd/harmonized_erd.md`, `data_model/source_contracts/README.md`, `data_model/mappings/README.md`, and the generated data model workbook `data_model/CDF_Data_Model_Detailed.xlsx`.
+Other docs in the repo: `session_notes_2026-11-20.md`, the generated diagrams in [`data_model/erd/`](../data_model/erd/README.md) (an ERD per layer and table-level lineage), `data_model/source_contracts/README.md`, `data_model/mappings/README.md`, and the generated data model workbook `data_model/CDF_Data_Model_Detailed.xlsx`.

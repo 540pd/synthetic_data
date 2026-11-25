@@ -26,3 +26,6 @@ Required evidence,use_case_catalog.required_evidence is a brief guardrail: HS10 
 Anonymous browsers,"Specs can declare identity.known = false (no Contact, User or orders); such browsers resolve to anonymous customers and are never activatable."
 Parked sources,"Pega, Sprinklr and Google Trends harmonized files are frozen inputs; curated Trends tables are rebuilt by build_curated_synthetic.py. Trends data ends June 2026."
 Reproducibility,Every generated layer rebuilds from the specs alone and reproduces byte for byte; raw tests restore the full sample when they finish.
+Clickstream event_category,Raw eventCategory (navigation / discovery / engagement / commerce) is harmonized event_category; the product category in eventProperties{category} is event_product_category. They had collided and the product category overwrote the event category; the harmonized model builder now refuses such collisions.
+Diagrams,"ERDs per layer and a table-level lineage diagram are generated (scripts/build_diagrams.py -> data_model/erd/) from the workbook's relationship, catalogue and usage data, and validated with the Mermaid renderer."
+Old workbook,data_model/CDF_Data_Model.xlsx (the first reference workbook) is archived under data_model/archive/; CDF_Data_Model_Detailed.xlsx is the data model.
