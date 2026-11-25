@@ -203,11 +203,11 @@ def period_value(ind, cust, months):
     """Evaluate an indicator formula over a set of months: sum(col) [/ 60] | sum(col where c = v) | sum(a) / sum(b) | sum(a) / sum(a + b)."""
     rows = [r for r in TABLES[ind["source_table"]] if r["customer_id"] == cust and r["month"] in months]
 
-    def total(expr):
+    def total(expr):   # rounded so float summation order (Python 3.9 on Glue vs 3.12) never changes a result
         m = re.fullmatch(r"(\w+) where (\w+) = (\w+)", expr.strip())
         if m:
-            return sum(num(r[m.group(1)]) for r in rows if r[m.group(2)] == m.group(3))
-        return sum(sum(num(r[c.strip()]) for c in expr.split("+")) for r in rows)
+            return round(sum(num(r[m.group(1)]) for r in rows if r[m.group(2)] == m.group(3)), 6)
+        return round(sum(sum(num(r[c.strip()]) for c in expr.split("+")) for r in rows), 6)
 
     ms = re.fullmatch(r"mix_shift\(([\w;]+), (\w+)\)", ind["formula"])
     if ms:  # total variation distance between the baseline and window mix (0 = same mix, 1 = nothing in common)

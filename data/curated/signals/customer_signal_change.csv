@@ -28,7 +28,7 @@ cus_0041cf9a1b9653659f0a2a16e35f6140,theme_views_treat_occasion,engagement,0,0,0
 cus_0041cf9a1b9653659f0a2a16e35f6140,theme_views_values,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_0041cf9a1b9653659f0a2a16e35f6140,theme_views_wellness,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_0041cf9a1b9653659f0a2a16e35f6140,tier_comparison_sessions,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_0041cf9a1b9653659f0a2a16e35f6140,web_content_engaged_minutes,engagement,18.2,12.72,-5.48,,-5.48,false,declining,5.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_0041cf9a1b9653659f0a2a16e35f6140,web_content_engaged_minutes,engagement,18.2,12.71,-5.49,,-5.49,false,declining,5.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_0041cf9a1b9653659f0a2a16e35f6140,web_conversion_share,engagement,0.4,0.5,0.1,,0.1,false,stable,0.2,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_0041cf9a1b9653659f0a2a16e35f6140,web_multi_theme_sessions,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_0041cf9a1b9653659f0a2a16e35f6140,web_natural_language_searches,engagement,0.0,0.0,0.0,,0.0,false,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -168,7 +168,7 @@ cus_0440f99661ae593cad7fa3b0857dbf48,theme_views_treat_occasion,engagement,12.0,
 cus_0440f99661ae593cad7fa3b0857dbf48,theme_views_values,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_0440f99661ae593cad7fa3b0857dbf48,theme_views_wellness,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_0440f99661ae593cad7fa3b0857dbf48,tier_comparison_sessions,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_0440f99661ae593cad7fa3b0857dbf48,web_content_engaged_minutes,engagement,66.09,59.81,-6.28,,-6.28,false,declining,5.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_0440f99661ae593cad7fa3b0857dbf48,web_content_engaged_minutes,engagement,66.09,59.82,-6.27,,-6.27,false,declining,5.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_0440f99661ae593cad7fa3b0857dbf48,web_conversion_share,engagement,0.0,0.0,0.0,,0.0,false,stable,0.2,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_0440f99661ae593cad7fa3b0857dbf48,web_multi_theme_sessions,engagement,3.0,1.0,-2.0,,-2.0,false,declining,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_0440f99661ae593cad7fa3b0857dbf48,web_natural_language_searches,engagement,0.0,0.0,0.0,,0.0,false,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -406,7 +406,7 @@ cus_0ed89ba5ac0452e6969c2ba36aaa3465,repeat_sku_lines,commerce,5.0,5.0,0.0,,0.0,
 cus_0ed89ba5ac0452e6969c2ba36aaa3465,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_0ed89ba5ac0452e6969c2ba36aaa3465,small_format_snack_orders,commerce,0.0,7.0,7.0,0.0,7.0,true,new,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_0ed89ba5ac0452e6969c2ba36aaa3465,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_0ed89ba5ac0452e6969c2ba36aaa3465,spend_total,commerce,64.42,45.870000000000005,-18.55,-15.535,-3.015,true,stable,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_0ed89ba5ac0452e6969c2ba36aaa3465,spend_total,commerce,64.42,45.87,-18.55,-15.535,-3.015,true,stable,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_0ed89ba5ac0452e6969c2ba36aaa3465,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_0ed89ba5ac0452e6969c2ba36aaa3465,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_0ed89ba5ac0452e6969c2ba36aaa3465,theme_views_treat_occasion,engagement,3.0,7.0,4.0,2.5,1.5,true,stable,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -546,7 +546,7 @@ cus_144158192dbf5628ba82933733d4ebe1,repeat_sku_lines,commerce,4.0,5.0,1.0,,1.0,
 cus_144158192dbf5628ba82933733d4ebe1,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_144158192dbf5628ba82933733d4ebe1,small_format_snack_orders,commerce,0.0,6.0,6.0,0.0,6.0,true,new,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_144158192dbf5628ba82933733d4ebe1,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_144158192dbf5628ba82933733d4ebe1,spend_total,commerce,75.9,32.379999999999995,-43.52,-15.535,-27.985,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_144158192dbf5628ba82933733d4ebe1,spend_total,commerce,75.9,32.38,-43.52,-15.535,-27.985,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_144158192dbf5628ba82933733d4ebe1,theme_views_balance,engagement,0,4.0,4.0,,4.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_144158192dbf5628ba82933733d4ebe1,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_144158192dbf5628ba82933733d4ebe1,theme_views_treat_occasion,engagement,0,7.0,7.0,2.5,4.5,true,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -686,7 +686,7 @@ cus_1aaadb23c5ae5a4a857a481003af9fe1,repeat_sku_lines,commerce,1.0,3.0,2.0,,2.0,
 cus_1aaadb23c5ae5a4a857a481003af9fe1,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_1aaadb23c5ae5a4a857a481003af9fe1,small_format_snack_orders,commerce,3.0,3.0,0.0,0.0,0.0,true,stable,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_1aaadb23c5ae5a4a857a481003af9fe1,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_1aaadb23c5ae5a4a857a481003af9fe1,spend_total,commerce,6.26,15.540000000000001,9.28,-15.535,24.815,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_1aaadb23c5ae5a4a857a481003af9fe1,spend_total,commerce,6.26,15.54,9.28,-15.535,24.815,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_1aaadb23c5ae5a4a857a481003af9fe1,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_1aaadb23c5ae5a4a857a481003af9fe1,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_1aaadb23c5ae5a4a857a481003af9fe1,theme_views_treat_occasion,engagement,0,1.0,1.0,2.5,-1.5,true,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -861,7 +861,7 @@ cus_22967e35ba0950a2a69c313fadfb1253,repeat_sku_lines,commerce,1.0,3.0,2.0,,2.0,
 cus_22967e35ba0950a2a69c313fadfb1253,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_22967e35ba0950a2a69c313fadfb1253,small_format_snack_orders,commerce,3.0,3.0,0.0,0.0,0.0,true,stable,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_22967e35ba0950a2a69c313fadfb1253,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_22967e35ba0950a2a69c313fadfb1253,spend_total,commerce,6.26,6.5600000000000005,0.3,-15.535,15.835,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_22967e35ba0950a2a69c313fadfb1253,spend_total,commerce,6.26,6.56,0.3,-15.535,15.835,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_22967e35ba0950a2a69c313fadfb1253,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_22967e35ba0950a2a69c313fadfb1253,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_22967e35ba0950a2a69c313fadfb1253,theme_views_treat_occasion,engagement,0,0,0,2.5,-2.5,true,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -911,7 +911,7 @@ cus_23daf5f0b1c45d52b22515cf55a6f8f8,web_returning_sessions,engagement,3.0,1.0,-
 cus_23daf5f0b1c45d52b22515cf55a6f8f8,web_sessions,engagement,4.0,1.0,-3.0,,-3.0,false,declining,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_24a67dfd67325eeb96d35a8bca9fd8b8,abandoned_cart_adds,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_24a67dfd67325eeb96d35a8bca9fd8b8,anonymous_session_share,engagement,0.0,0.0,0.0,,0.0,false,stable,0.25,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_24a67dfd67325eeb96d35a8bca9fd8b8,avg_order_value,commerce,8.99,8.9013,-0.0887,,-0.0887,false,stable,5.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_24a67dfd67325eeb96d35a8bca9fd8b8,avg_order_value,commerce,8.99,8.9012,-0.0888,,-0.0888,false,stable,5.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_24a67dfd67325eeb96d35a8bca9fd8b8,basket_mix_shift,commerce,0.0,1.0,1.0,,1.0,false,rising,0.5,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_24a67dfd67325eeb96d35a8bca9fd8b8,beginner_content_views,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_24a67dfd67325eeb96d35a8bca9fd8b8,better_for_you_units,commerce,0.0,3.0,3.0,-0.5,3.5,true,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -931,7 +931,7 @@ cus_24a67dfd67325eeb96d35a8bca9fd8b8,repeat_sku_lines,commerce,5.0,7.0,2.0,,2.0,
 cus_24a67dfd67325eeb96d35a8bca9fd8b8,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_24a67dfd67325eeb96d35a8bca9fd8b8,small_format_snack_orders,commerce,0.0,8.0,8.0,0.0,8.0,true,new,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_24a67dfd67325eeb96d35a8bca9fd8b8,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_24a67dfd67325eeb96d35a8bca9fd8b8,spend_total,commerce,53.94,71.21000000000001,17.27,-15.535,32.805,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_24a67dfd67325eeb96d35a8bca9fd8b8,spend_total,commerce,53.94,71.21,17.27,-15.535,32.805,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_24a67dfd67325eeb96d35a8bca9fd8b8,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_24a67dfd67325eeb96d35a8bca9fd8b8,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_24a67dfd67325eeb96d35a8bca9fd8b8,theme_views_treat_occasion,engagement,2.0,9.0,7.0,2.5,4.5,true,rising,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -1106,7 +1106,7 @@ cus_2779649132ac53cfbf9419509f73c184,repeat_sku_lines,commerce,9.0,5.0,-4.0,,-4.
 cus_2779649132ac53cfbf9419509f73c184,self_care_weeks,engagement,3.0,0.0,-3.0,,-3.0,false,stopped,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_2779649132ac53cfbf9419509f73c184,small_format_snack_orders,commerce,6.0,1.0,-5.0,0.0,-5.0,true,declining,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_2779649132ac53cfbf9419509f73c184,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_2779649132ac53cfbf9419509f73c184,spend_total,commerce,163.61,40.410000000000004,-123.2,-15.535,-107.665,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_2779649132ac53cfbf9419509f73c184,spend_total,commerce,163.61,40.41,-123.2,-15.535,-107.665,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_2779649132ac53cfbf9419509f73c184,theme_views_balance,engagement,0,3.0,3.0,,3.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_2779649132ac53cfbf9419509f73c184,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_2779649132ac53cfbf9419509f73c184,theme_views_treat_occasion,engagement,2.0,0,-2.0,2.5,-4.5,true,stopped,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -1281,7 +1281,7 @@ cus_2c4ca1704d8d525ea20246f4b5b6bf74,repeat_sku_lines,commerce,7.0,7.0,0.0,,0.0,
 cus_2c4ca1704d8d525ea20246f4b5b6bf74,self_care_weeks,engagement,2.0,0.0,-2.0,,-2.0,false,stopped,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_2c4ca1704d8d525ea20246f4b5b6bf74,small_format_snack_orders,commerce,6.0,0.0,-6.0,0.0,-6.0,true,stopped,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_2c4ca1704d8d525ea20246f4b5b6bf74,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_2c4ca1704d8d525ea20246f4b5b6bf74,spend_total,commerce,108.19,91.41999999999999,-16.77,-15.535,-1.235,true,stable,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_2c4ca1704d8d525ea20246f4b5b6bf74,spend_total,commerce,108.19,91.42,-16.77,-15.535,-1.235,true,stable,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_2c4ca1704d8d525ea20246f4b5b6bf74,theme_views_balance,engagement,0,2.0,2.0,,2.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_2c4ca1704d8d525ea20246f4b5b6bf74,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_2c4ca1704d8d525ea20246f4b5b6bf74,theme_views_treat_occasion,engagement,2.0,0,-2.0,2.5,-4.5,true,stopped,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -1316,7 +1316,7 @@ cus_2f2abc11c13c577ea2bc85a1f7910293,repeat_sku_lines,commerce,10.0,6.0,-4.0,,-4
 cus_2f2abc11c13c577ea2bc85a1f7910293,self_care_weeks,engagement,2.0,0.0,-2.0,,-2.0,false,stopped,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_2f2abc11c13c577ea2bc85a1f7910293,small_format_snack_orders,commerce,6.0,0.0,-6.0,0.0,-6.0,true,stopped,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_2f2abc11c13c577ea2bc85a1f7910293,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_2f2abc11c13c577ea2bc85a1f7910293,spend_total,commerce,189.53,87.92999999999999,-101.6,-15.535,-86.065,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_2f2abc11c13c577ea2bc85a1f7910293,spend_total,commerce,189.53,87.93,-101.6,-15.535,-86.065,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_2f2abc11c13c577ea2bc85a1f7910293,theme_views_balance,engagement,0,1.0,1.0,,1.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_2f2abc11c13c577ea2bc85a1f7910293,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_2f2abc11c13c577ea2bc85a1f7910293,theme_views_treat_occasion,engagement,3.0,0,-3.0,2.5,-5.5,true,stopped,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -1456,7 +1456,7 @@ cus_37b10bf9c56c5040b6420ba7e9ae9df2,repeat_sku_lines,commerce,3.0,0.0,-3.0,,-3.
 cus_37b10bf9c56c5040b6420ba7e9ae9df2,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_37b10bf9c56c5040b6420ba7e9ae9df2,small_format_snack_orders,commerce,2.0,1.0,-1.0,0.0,-1.0,true,declining,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_37b10bf9c56c5040b6420ba7e9ae9df2,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_37b10bf9c56c5040b6420ba7e9ae9df2,spend_total,commerce,30.910000000000004,1.29,-29.62,-15.535,-14.085,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_37b10bf9c56c5040b6420ba7e9ae9df2,spend_total,commerce,30.91,1.29,-29.62,-15.535,-14.085,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_37b10bf9c56c5040b6420ba7e9ae9df2,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_37b10bf9c56c5040b6420ba7e9ae9df2,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_37b10bf9c56c5040b6420ba7e9ae9df2,theme_views_treat_occasion,engagement,0,0,0,2.5,-2.5,true,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -1743,7 +1743,7 @@ cus_415c8c535a3552ef879765ec263773ea,theme_views_treat_occasion,engagement,0,5.0
 cus_415c8c535a3552ef879765ec263773ea,theme_views_values,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_415c8c535a3552ef879765ec263773ea,theme_views_wellness,engagement,0,3.0,3.0,,3.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_415c8c535a3552ef879765ec263773ea,tier_comparison_sessions,engagement,0.0,1.0,1.0,,1.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_415c8c535a3552ef879765ec263773ea,web_content_engaged_minutes,engagement,0.0,56.11,56.11,,56.11,false,new,5.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_415c8c535a3552ef879765ec263773ea,web_content_engaged_minutes,engagement,0.0,56.12,56.12,,56.12,false,new,5.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_415c8c535a3552ef879765ec263773ea,web_conversion_share,engagement,0.25,0.2857,0.0357,,0.0357,false,stable,0.2,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_415c8c535a3552ef879765ec263773ea,web_multi_theme_sessions,engagement,0.0,4.0,4.0,,4.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_415c8c535a3552ef879765ec263773ea,web_natural_language_searches,engagement,0.0,3.0,3.0,,3.0,false,new,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -1911,7 +1911,7 @@ cus_488095e17b8059cdb603a71d6b35014a,repeat_sku_lines,commerce,1.0,3.0,2.0,,2.0,
 cus_488095e17b8059cdb603a71d6b35014a,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_488095e17b8059cdb603a71d6b35014a,small_format_snack_orders,commerce,3.0,3.0,0.0,0.0,0.0,true,stable,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_488095e17b8059cdb603a71d6b35014a,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_488095e17b8059cdb603a71d6b35014a,spend_total,commerce,7.75,16.330000000000002,8.58,-15.535,24.115,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_488095e17b8059cdb603a71d6b35014a,spend_total,commerce,7.75,16.33,8.58,-15.535,24.115,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_488095e17b8059cdb603a71d6b35014a,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_488095e17b8059cdb603a71d6b35014a,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_488095e17b8059cdb603a71d6b35014a,theme_views_treat_occasion,engagement,0,0,0,2.5,-2.5,true,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -2226,7 +2226,7 @@ cus_51a80911bc47544984020a211199d890,repeat_sku_lines,commerce,2.0,0,-2.0,,-2.0,
 cus_51a80911bc47544984020a211199d890,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_51a80911bc47544984020a211199d890,small_format_snack_orders,commerce,2.0,0,-2.0,0.0,-2.0,true,stopped,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_51a80911bc47544984020a211199d890,sourcing_claim_units,commerce,0.0,0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_51a80911bc47544984020a211199d890,spend_total,commerce,30.919999999999998,0,-30.92,-15.535,-15.385,true,stopped,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_51a80911bc47544984020a211199d890,spend_total,commerce,30.92,0,-30.92,-15.535,-15.385,true,stopped,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_51a80911bc47544984020a211199d890,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_51a80911bc47544984020a211199d890,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_51a80911bc47544984020a211199d890,theme_views_treat_occasion,engagement,0,0,0,2.5,-2.5,true,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -2401,7 +2401,7 @@ cus_59c040a1fbf457ef8f17f9fa7749d48d,repeat_sku_lines,commerce,3.0,8.0,5.0,,5.0,
 cus_59c040a1fbf457ef8f17f9fa7749d48d,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_59c040a1fbf457ef8f17f9fa7749d48d,small_format_snack_orders,commerce,0.0,2.0,2.0,0.0,2.0,true,new,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_59c040a1fbf457ef8f17f9fa7749d48d,sourcing_claim_units,commerce,3.0,1.0,-2.0,0.0,-2.0,true,declining,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_59c040a1fbf457ef8f17f9fa7749d48d,spend_total,commerce,105.91999999999999,71.91,-34.01,-15.535,-18.475,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_59c040a1fbf457ef8f17f9fa7749d48d,spend_total,commerce,105.92,71.91,-34.01,-15.535,-18.475,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_59c040a1fbf457ef8f17f9fa7749d48d,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_59c040a1fbf457ef8f17f9fa7749d48d,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_59c040a1fbf457ef8f17f9fa7749d48d,theme_views_treat_occasion,engagement,0,0,0,2.5,-2.5,true,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -2821,7 +2821,7 @@ cus_6d14306eadb65a0f9b223add2f539148,repeat_sku_lines,commerce,9.0,10.0,1.0,,1.0
 cus_6d14306eadb65a0f9b223add2f539148,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_6d14306eadb65a0f9b223add2f539148,small_format_snack_orders,commerce,0.0,2.0,2.0,0.0,2.0,true,new,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_6d14306eadb65a0f9b223add2f539148,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_6d14306eadb65a0f9b223add2f539148,spend_total,commerce,124.57,100.74000000000001,-23.83,-15.535,-8.295,true,stable,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_6d14306eadb65a0f9b223add2f539148,spend_total,commerce,124.57,100.74,-23.83,-15.535,-8.295,true,stable,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_6d14306eadb65a0f9b223add2f539148,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_6d14306eadb65a0f9b223add2f539148,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_6d14306eadb65a0f9b223add2f539148,theme_views_treat_occasion,engagement,0,0,0,2.5,-2.5,true,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -2891,7 +2891,7 @@ cus_70080626a0cd5d91904f0e1333921de3,repeat_sku_lines,commerce,7.0,7.0,0.0,,0.0,
 cus_70080626a0cd5d91904f0e1333921de3,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_70080626a0cd5d91904f0e1333921de3,small_format_snack_orders,commerce,6.0,1.0,-5.0,0.0,-5.0,true,declining,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_70080626a0cd5d91904f0e1333921de3,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_70080626a0cd5d91904f0e1333921de3,spend_total,commerce,112.88999999999999,78.9,-33.99,-15.535,-18.455,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_70080626a0cd5d91904f0e1333921de3,spend_total,commerce,112.89,78.9,-33.99,-15.535,-18.455,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_70080626a0cd5d91904f0e1333921de3,theme_views_balance,engagement,0,4.0,4.0,,4.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_70080626a0cd5d91904f0e1333921de3,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_70080626a0cd5d91904f0e1333921de3,theme_views_treat_occasion,engagement,4.0,1.0,-3.0,2.5,-5.5,true,declining,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -2996,7 +2996,7 @@ cus_73be34ac1a51530da3e47e4daf221ed5,repeat_sku_lines,commerce,5.0,4.0,-1.0,,-1.
 cus_73be34ac1a51530da3e47e4daf221ed5,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_73be34ac1a51530da3e47e4daf221ed5,small_format_snack_orders,commerce,0.0,2.0,2.0,0.0,2.0,true,new,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_73be34ac1a51530da3e47e4daf221ed5,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_73be34ac1a51530da3e47e4daf221ed5,spend_total,commerce,82.18,33.510000000000005,-48.67,-15.535,-33.135,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_73be34ac1a51530da3e47e4daf221ed5,spend_total,commerce,82.18,33.51,-48.67,-15.535,-33.135,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_73be34ac1a51530da3e47e4daf221ed5,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_73be34ac1a51530da3e47e4daf221ed5,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_73be34ac1a51530da3e47e4daf221ed5,theme_views_treat_occasion,engagement,0,0,0,2.5,-2.5,true,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -3066,7 +3066,7 @@ cus_755df391f4b457aa8ebb1153794c6f33,repeat_sku_lines,commerce,1.0,0,-1.0,,-1.0,
 cus_755df391f4b457aa8ebb1153794c6f33,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_755df391f4b457aa8ebb1153794c6f33,small_format_snack_orders,commerce,0.0,0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_755df391f4b457aa8ebb1153794c6f33,sourcing_claim_units,commerce,0.0,0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_755df391f4b457aa8ebb1153794c6f33,spend_total,commerce,52.989999999999995,0,-52.99,-15.535,-37.455,true,stopped,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_755df391f4b457aa8ebb1153794c6f33,spend_total,commerce,52.99,0,-52.99,-15.535,-37.455,true,stopped,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_755df391f4b457aa8ebb1153794c6f33,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_755df391f4b457aa8ebb1153794c6f33,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_755df391f4b457aa8ebb1153794c6f33,theme_views_treat_occasion,engagement,0,0,0,2.5,-2.5,true,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -3311,14 +3311,14 @@ cus_82adb6640be55d758f7009d2d614efe7,repeat_sku_lines,commerce,1.0,0.0,-1.0,,-1.
 cus_82adb6640be55d758f7009d2d614efe7,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_82adb6640be55d758f7009d2d614efe7,small_format_snack_orders,commerce,2.0,1.0,-1.0,0.0,-1.0,true,declining,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_82adb6640be55d758f7009d2d614efe7,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_82adb6640be55d758f7009d2d614efe7,spend_total,commerce,15.350000000000001,4.78,-10.57,-15.535,4.965,true,stable,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_82adb6640be55d758f7009d2d614efe7,spend_total,commerce,15.35,4.78,-10.57,-15.535,4.965,true,stable,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_82adb6640be55d758f7009d2d614efe7,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_82adb6640be55d758f7009d2d614efe7,theme_views_restriction,engagement,0,2.0,2.0,,2.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_82adb6640be55d758f7009d2d614efe7,theme_views_treat_occasion,engagement,0,0,0,2.5,-2.5,true,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_82adb6640be55d758f7009d2d614efe7,theme_views_values,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_82adb6640be55d758f7009d2d614efe7,theme_views_wellness,engagement,0,2.0,2.0,,2.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_82adb6640be55d758f7009d2d614efe7,tier_comparison_sessions,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_82adb6640be55d758f7009d2d614efe7,web_content_engaged_minutes,engagement,0.0,14.86,14.86,,14.86,false,new,5.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_82adb6640be55d758f7009d2d614efe7,web_content_engaged_minutes,engagement,0.0,14.85,14.85,,14.85,false,new,5.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_82adb6640be55d758f7009d2d614efe7,web_conversion_share,engagement,0.25,0.25,0.0,,0.0,false,stable,0.2,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_82adb6640be55d758f7009d2d614efe7,web_multi_theme_sessions,engagement,0.0,1.0,1.0,,1.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_82adb6640be55d758f7009d2d614efe7,web_natural_language_searches,engagement,0.0,0.0,0.0,,0.0,false,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -3346,7 +3346,7 @@ cus_83810d9030105b9a9d672fde8f3c9970,repeat_sku_lines,commerce,1.0,0,-1.0,,-1.0,
 cus_83810d9030105b9a9d672fde8f3c9970,self_care_weeks,engagement,0.0,0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_83810d9030105b9a9d672fde8f3c9970,small_format_snack_orders,commerce,0.0,0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_83810d9030105b9a9d672fde8f3c9970,sourcing_claim_units,commerce,0.0,0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_83810d9030105b9a9d672fde8f3c9970,spend_total,commerce,54.489999999999995,0,-54.49,-15.535,-38.955,true,stopped,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_83810d9030105b9a9d672fde8f3c9970,spend_total,commerce,54.49,0,-54.49,-15.535,-38.955,true,stopped,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_83810d9030105b9a9d672fde8f3c9970,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_83810d9030105b9a9d672fde8f3c9970,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_83810d9030105b9a9d672fde8f3c9970,theme_views_treat_occasion,engagement,0,0,0,2.5,-2.5,true,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -3396,7 +3396,7 @@ cus_843c508acd315cf389992093493637db,web_returning_sessions,engagement,0,1.0,1.0
 cus_843c508acd315cf389992093493637db,web_sessions,engagement,0,2.0,2.0,,2.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_84c5032861df55619fc5367741ae161c,abandoned_cart_adds,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_84c5032861df55619fc5367741ae161c,anonymous_session_share,engagement,0.0,,,,,false,insufficient_data,0.25,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_84c5032861df55619fc5367741ae161c,avg_order_value,commerce,8.99,7.7788,-1.2112,,-1.2112,false,stable,5.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_84c5032861df55619fc5367741ae161c,avg_order_value,commerce,8.99,7.7787,-1.2113,,-1.2113,false,stable,5.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_84c5032861df55619fc5367741ae161c,basket_mix_shift,commerce,0.0,1.0,1.0,,1.0,false,rising,0.5,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_84c5032861df55619fc5367741ae161c,beginner_content_views,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_84c5032861df55619fc5367741ae161c,better_for_you_units,commerce,0.0,3.0,3.0,-0.5,3.5,true,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -3416,7 +3416,7 @@ cus_84c5032861df55619fc5367741ae161c,repeat_sku_lines,commerce,3.0,7.0,4.0,,4.0,
 cus_84c5032861df55619fc5367741ae161c,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_84c5032861df55619fc5367741ae161c,small_format_snack_orders,commerce,0.0,8.0,8.0,0.0,8.0,true,new,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_84c5032861df55619fc5367741ae161c,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_84c5032861df55619fc5367741ae161c,spend_total,commerce,35.96,62.230000000000004,26.27,-15.535,41.805,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_84c5032861df55619fc5367741ae161c,spend_total,commerce,35.96,62.23,26.27,-15.535,41.805,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_84c5032861df55619fc5367741ae161c,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_84c5032861df55619fc5367741ae161c,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_84c5032861df55619fc5367741ae161c,theme_views_treat_occasion,engagement,0,2.0,2.0,2.5,-0.5,true,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -3486,7 +3486,7 @@ cus_867ac60b615e53628df2d761b03af5f7,repeat_sku_lines,commerce,7.0,7.0,0.0,,0.0,
 cus_867ac60b615e53628df2d761b03af5f7,self_care_weeks,engagement,3.0,0.0,-3.0,,-3.0,false,stopped,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_867ac60b615e53628df2d761b03af5f7,small_format_snack_orders,commerce,6.0,2.0,-4.0,0.0,-4.0,true,declining,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_867ac60b615e53628df2d761b03af5f7,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_867ac60b615e53628df2d761b03af5f7,spend_total,commerce,102.82000000000001,74.37,-28.45,-15.535,-12.915,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_867ac60b615e53628df2d761b03af5f7,spend_total,commerce,102.82,74.37,-28.45,-15.535,-12.915,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_867ac60b615e53628df2d761b03af5f7,theme_views_balance,engagement,0,3.0,3.0,,3.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_867ac60b615e53628df2d761b03af5f7,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_867ac60b615e53628df2d761b03af5f7,theme_views_treat_occasion,engagement,2.0,0,-2.0,2.5,-4.5,true,stopped,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -3591,7 +3591,7 @@ cus_88add44ff5c25015a30a8d8868e6e037,repeat_sku_lines,commerce,10.0,9.0,-1.0,,-1
 cus_88add44ff5c25015a30a8d8868e6e037,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_88add44ff5c25015a30a8d8868e6e037,small_format_snack_orders,commerce,0.0,2.0,2.0,0.0,2.0,true,new,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_88add44ff5c25015a30a8d8868e6e037,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_88add44ff5c25015a30a8d8868e6e037,spend_total,commerce,114.28999999999999,79.64,-34.65,-15.535,-19.115,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_88add44ff5c25015a30a8d8868e6e037,spend_total,commerce,114.29,79.64,-34.65,-15.535,-19.115,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_88add44ff5c25015a30a8d8868e6e037,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_88add44ff5c25015a30a8d8868e6e037,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_88add44ff5c25015a30a8d8868e6e037,theme_views_treat_occasion,engagement,0,0,0,2.5,-2.5,true,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -3661,7 +3661,7 @@ cus_8a2c683c72a05b8f8b4b5005256bc7ca,repeat_sku_lines,commerce,6.0,6.0,0.0,,0.0,
 cus_8a2c683c72a05b8f8b4b5005256bc7ca,self_care_weeks,engagement,2.0,0.0,-2.0,,-2.0,false,stopped,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_8a2c683c72a05b8f8b4b5005256bc7ca,small_format_snack_orders,commerce,6.0,0.0,-6.0,0.0,-6.0,true,stopped,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_8a2c683c72a05b8f8b4b5005256bc7ca,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_8a2c683c72a05b8f8b4b5005256bc7ca,spend_total,commerce,73.32000000000001,81.44,8.12,-15.535,23.655,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_8a2c683c72a05b8f8b4b5005256bc7ca,spend_total,commerce,73.32,81.44,8.12,-15.535,23.655,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_8a2c683c72a05b8f8b4b5005256bc7ca,theme_views_balance,engagement,0,5.0,5.0,,5.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_8a2c683c72a05b8f8b4b5005256bc7ca,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_8a2c683c72a05b8f8b4b5005256bc7ca,theme_views_treat_occasion,engagement,2.0,1.0,-1.0,2.5,-3.5,true,declining,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -3906,7 +3906,7 @@ cus_9566f0b32d6e5bca8260b575cb8346c4,repeat_sku_lines,commerce,4.0,6.0,2.0,,2.0,
 cus_9566f0b32d6e5bca8260b575cb8346c4,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_9566f0b32d6e5bca8260b575cb8346c4,small_format_snack_orders,commerce,0.0,7.0,7.0,0.0,7.0,true,new,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_9566f0b32d6e5bca8260b575cb8346c4,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_9566f0b32d6e5bca8260b575cb8346c4,spend_total,commerce,44.95,60.940000000000005,15.99,-15.535,31.525,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_9566f0b32d6e5bca8260b575cb8346c4,spend_total,commerce,44.95,60.94,15.99,-15.535,31.525,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_9566f0b32d6e5bca8260b575cb8346c4,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_9566f0b32d6e5bca8260b575cb8346c4,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_9566f0b32d6e5bca8260b575cb8346c4,theme_views_treat_occasion,engagement,1.0,6.0,5.0,2.5,2.5,true,rising,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -3941,7 +3941,7 @@ cus_95e375752cdb530a9270419d8d5d6ab9,repeat_sku_lines,commerce,4.0,6.0,2.0,,2.0,
 cus_95e375752cdb530a9270419d8d5d6ab9,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_95e375752cdb530a9270419d8d5d6ab9,small_format_snack_orders,commerce,2.0,3.0,1.0,0.0,1.0,true,rising,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_95e375752cdb530a9270419d8d5d6ab9,sourcing_claim_units,commerce,0.0,9.0,9.0,0.0,9.0,true,new,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_95e375752cdb530a9270419d8d5d6ab9,spend_total,commerce,44.599999999999994,73.87,29.27,-15.535,44.805,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_95e375752cdb530a9270419d8d5d6ab9,spend_total,commerce,44.6,73.87,29.27,-15.535,44.805,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_95e375752cdb530a9270419d8d5d6ab9,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_95e375752cdb530a9270419d8d5d6ab9,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_95e375752cdb530a9270419d8d5d6ab9,theme_views_treat_occasion,engagement,0,1.0,1.0,2.5,-1.5,true,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -4116,7 +4116,7 @@ cus_9ead99f226185af293ba53b254968ecc,repeat_sku_lines,commerce,10.0,8.0,-2.0,,-2
 cus_9ead99f226185af293ba53b254968ecc,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_9ead99f226185af293ba53b254968ecc,small_format_snack_orders,commerce,0.0,3.0,3.0,0.0,3.0,true,new,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_9ead99f226185af293ba53b254968ecc,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_9ead99f226185af293ba53b254968ecc,spend_total,commerce,127.78999999999999,86.97999999999999,-40.81,-15.535,-25.275,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_9ead99f226185af293ba53b254968ecc,spend_total,commerce,127.79,86.98,-40.81,-15.535,-25.275,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_9ead99f226185af293ba53b254968ecc,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_9ead99f226185af293ba53b254968ecc,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_9ead99f226185af293ba53b254968ecc,theme_views_treat_occasion,engagement,0,0,0,2.5,-2.5,true,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -4186,7 +4186,7 @@ cus_a5558161e6a35f69a71feb9bf9ff5ceb,repeat_sku_lines,commerce,3.0,6.0,3.0,,3.0,
 cus_a5558161e6a35f69a71feb9bf9ff5ceb,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_a5558161e6a35f69a71feb9bf9ff5ceb,small_format_snack_orders,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_a5558161e6a35f69a71feb9bf9ff5ceb,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_a5558161e6a35f69a71feb9bf9ff5ceb,spend_total,commerce,58.900000000000006,60.9,2.0,-15.535,17.535,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_a5558161e6a35f69a71feb9bf9ff5ceb,spend_total,commerce,58.9,60.9,2.0,-15.535,17.535,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_a5558161e6a35f69a71feb9bf9ff5ceb,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_a5558161e6a35f69a71feb9bf9ff5ceb,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_a5558161e6a35f69a71feb9bf9ff5ceb,theme_views_treat_occasion,engagement,0,0,0,2.5,-2.5,true,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -4466,7 +4466,7 @@ cus_b791fc3fab53515e8dad81ca0b5c7f2e,repeat_sku_lines,commerce,4.0,7.0,3.0,,3.0,
 cus_b791fc3fab53515e8dad81ca0b5c7f2e,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_b791fc3fab53515e8dad81ca0b5c7f2e,small_format_snack_orders,commerce,0.0,6.0,6.0,0.0,6.0,true,new,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_b791fc3fab53515e8dad81ca0b5c7f2e,sourcing_claim_units,commerce,0.0,6.0,6.0,0.0,6.0,true,new,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_b791fc3fab53515e8dad81ca0b5c7f2e,spend_total,commerce,57.400000000000006,62.46,5.06,-15.535,20.595,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_b791fc3fab53515e8dad81ca0b5c7f2e,spend_total,commerce,57.4,62.46,5.06,-15.535,20.595,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_b791fc3fab53515e8dad81ca0b5c7f2e,theme_views_balance,engagement,0,2.0,2.0,,2.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_b791fc3fab53515e8dad81ca0b5c7f2e,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_b791fc3fab53515e8dad81ca0b5c7f2e,theme_views_treat_occasion,engagement,0,5.0,5.0,2.5,2.5,true,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -4781,7 +4781,7 @@ cus_c3b1b0df4b105ef3b1f79a1eb7e6f94c,repeat_sku_lines,commerce,2.0,8.0,6.0,,6.0,
 cus_c3b1b0df4b105ef3b1f79a1eb7e6f94c,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c3b1b0df4b105ef3b1f79a1eb7e6f94c,small_format_snack_orders,commerce,0.0,2.0,2.0,0.0,2.0,true,new,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c3b1b0df4b105ef3b1f79a1eb7e6f94c,sourcing_claim_units,commerce,2.0,3.0,1.0,0.0,1.0,true,rising,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_c3b1b0df4b105ef3b1f79a1eb7e6f94c,spend_total,commerce,33.95,93.96000000000001,60.01,-15.535,75.545,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_c3b1b0df4b105ef3b1f79a1eb7e6f94c,spend_total,commerce,33.95,93.96,60.01,-15.535,75.545,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c3b1b0df4b105ef3b1f79a1eb7e6f94c,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c3b1b0df4b105ef3b1f79a1eb7e6f94c,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c3b1b0df4b105ef3b1f79a1eb7e6f94c,theme_views_treat_occasion,engagement,0,0,0,2.5,-2.5,true,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -4816,7 +4816,7 @@ cus_c4b54d25e6115b0ca6197d84b49e874d,repeat_sku_lines,commerce,9.0,6.0,-3.0,,-3.
 cus_c4b54d25e6115b0ca6197d84b49e874d,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c4b54d25e6115b0ca6197d84b49e874d,small_format_snack_orders,commerce,6.0,1.0,-5.0,0.0,-5.0,true,declining,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c4b54d25e6115b0ca6197d84b49e874d,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_c4b54d25e6115b0ca6197d84b49e874d,spend_total,commerce,165.4,58.400000000000006,-107.0,-15.535,-91.465,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_c4b54d25e6115b0ca6197d84b49e874d,spend_total,commerce,165.4,58.4,-107.0,-15.535,-91.465,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c4b54d25e6115b0ca6197d84b49e874d,theme_views_balance,engagement,0,4.0,4.0,,4.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c4b54d25e6115b0ca6197d84b49e874d,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c4b54d25e6115b0ca6197d84b49e874d,theme_views_treat_occasion,engagement,5.0,1.0,-4.0,2.5,-6.5,true,declining,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -4886,7 +4886,7 @@ cus_c57dd5aa1be654818edf414c6ec26b27,repeat_sku_lines,commerce,1.0,0.0,-1.0,,-1.
 cus_c57dd5aa1be654818edf414c6ec26b27,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c57dd5aa1be654818edf414c6ec26b27,small_format_snack_orders,commerce,1.0,0.0,-1.0,0.0,-1.0,true,stopped,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c57dd5aa1be654818edf414c6ec26b27,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_c57dd5aa1be654818edf414c6ec26b27,spend_total,commerce,48.519999999999996,3.49,-45.03,-15.535,-29.495,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_c57dd5aa1be654818edf414c6ec26b27,spend_total,commerce,48.52,3.49,-45.03,-15.535,-29.495,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c57dd5aa1be654818edf414c6ec26b27,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c57dd5aa1be654818edf414c6ec26b27,theme_views_restriction,engagement,0,3.0,3.0,,3.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c57dd5aa1be654818edf414c6ec26b27,theme_views_treat_occasion,engagement,0,1.0,1.0,2.5,-1.5,true,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -4991,7 +4991,7 @@ cus_c8c7800cef1e591790ce368db48bd630,repeat_sku_lines,commerce,4.0,6.0,2.0,,2.0,
 cus_c8c7800cef1e591790ce368db48bd630,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c8c7800cef1e591790ce368db48bd630,small_format_snack_orders,commerce,0.0,6.0,6.0,0.0,6.0,true,new,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c8c7800cef1e591790ce368db48bd630,sourcing_claim_units,commerce,0.0,6.0,6.0,0.0,6.0,true,new,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_c8c7800cef1e591790ce368db48bd630,spend_total,commerce,58.4,62.870000000000005,4.47,-15.535,20.005,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_c8c7800cef1e591790ce368db48bd630,spend_total,commerce,58.4,62.87,4.47,-15.535,20.005,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c8c7800cef1e591790ce368db48bd630,theme_views_balance,engagement,0,5.0,5.0,,5.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c8c7800cef1e591790ce368db48bd630,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_c8c7800cef1e591790ce368db48bd630,theme_views_treat_occasion,engagement,0,4.0,4.0,2.5,1.5,true,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -5096,7 +5096,7 @@ cus_d0cd2a5444d55a5a971eaf9ba90342a9,repeat_sku_lines,commerce,7.0,7.0,0.0,,0.0,
 cus_d0cd2a5444d55a5a971eaf9ba90342a9,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_d0cd2a5444d55a5a971eaf9ba90342a9,small_format_snack_orders,commerce,6.0,1.0,-5.0,0.0,-5.0,true,declining,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_d0cd2a5444d55a5a971eaf9ba90342a9,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_d0cd2a5444d55a5a971eaf9ba90342a9,spend_total,commerce,106.39999999999999,63.92,-42.48,-15.535,-26.945,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_d0cd2a5444d55a5a971eaf9ba90342a9,spend_total,commerce,106.4,63.92,-42.48,-15.535,-26.945,true,declining,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_d0cd2a5444d55a5a971eaf9ba90342a9,theme_views_balance,engagement,0,3.0,3.0,,3.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_d0cd2a5444d55a5a971eaf9ba90342a9,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_d0cd2a5444d55a5a971eaf9ba90342a9,theme_views_treat_occasion,engagement,4.0,1.0,-3.0,2.5,-5.5,true,declining,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -5236,7 +5236,7 @@ cus_d38fa309f9f150418781c6f075c3b17b,repeat_sku_lines,commerce,4.0,9.0,5.0,,5.0,
 cus_d38fa309f9f150418781c6f075c3b17b,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_d38fa309f9f150418781c6f075c3b17b,small_format_snack_orders,commerce,0.0,6.0,6.0,0.0,6.0,true,new,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_d38fa309f9f150418781c6f075c3b17b,sourcing_claim_units,commerce,0.0,6.0,6.0,0.0,6.0,true,new,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_d38fa309f9f150418781c6f075c3b17b,spend_total,commerce,49.410000000000004,71.78,22.37,-15.535,37.905,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_d38fa309f9f150418781c6f075c3b17b,spend_total,commerce,49.41,71.78,22.37,-15.535,37.905,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_d38fa309f9f150418781c6f075c3b17b,theme_views_balance,engagement,0,2.0,2.0,,2.0,false,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_d38fa309f9f150418781c6f075c3b17b,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_d38fa309f9f150418781c6f075c3b17b,theme_views_treat_occasion,engagement,0,3.0,3.0,2.5,0.5,true,new,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -5971,7 +5971,7 @@ cus_f50e937fa11b584d902fee9ad86e4ae4,repeat_sku_lines,commerce,2.0,0.0,-2.0,,-2.
 cus_f50e937fa11b584d902fee9ad86e4ae4,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_f50e937fa11b584d902fee9ad86e4ae4,small_format_snack_orders,commerce,3.0,1.0,-2.0,0.0,-2.0,true,declining,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_f50e937fa11b584d902fee9ad86e4ae4,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_f50e937fa11b584d902fee9ad86e4ae4,spend_total,commerce,14.450000000000001,1.29,-13.16,-15.535,2.375,true,stable,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_f50e937fa11b584d902fee9ad86e4ae4,spend_total,commerce,14.45,1.29,-13.16,-15.535,2.375,true,stable,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_f50e937fa11b584d902fee9ad86e4ae4,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_f50e937fa11b584d902fee9ad86e4ae4,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_f50e937fa11b584d902fee9ad86e4ae4,theme_views_treat_occasion,engagement,0,0,0,2.5,-2.5,true,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
@@ -6076,7 +6076,7 @@ cus_f94198351e7b5185ab2c6626aaabb454,repeat_sku_lines,commerce,2.0,2.0,0.0,,0.0,
 cus_f94198351e7b5185ab2c6626aaabb454,self_care_weeks,engagement,0.0,0.0,0.0,,0.0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_f94198351e7b5185ab2c6626aaabb454,small_format_snack_orders,commerce,3.0,3.0,0.0,0.0,0.0,true,stable,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_f94198351e7b5185ab2c6626aaabb454,sourcing_claim_units,commerce,0.0,0.0,0.0,0.0,0.0,true,no_activity,1.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
-cus_f94198351e7b5185ab2c6626aaabb454,spend_total,commerce,5.96,13.049999999999999,7.09,-15.535,22.625,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
+cus_f94198351e7b5185ab2c6626aaabb454,spend_total,commerce,5.96,13.05,7.09,-15.535,22.625,true,rising,10.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_f94198351e7b5185ab2c6626aaabb454,theme_views_balance,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_f94198351e7b5185ab2c6626aaabb454,theme_views_restriction,engagement,0,0,0,,0,false,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
 cus_f94198351e7b5185ab2c6626aaabb454,theme_views_treat_occasion,engagement,0,0,0,2.5,-2.5,true,no_activity,2.0,2026-05..2026-07,2026-08..2026-10,2026-11-23
