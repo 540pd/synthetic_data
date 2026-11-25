@@ -1,0 +1,265 @@
+"""Build a fully self-contained Glue notebook: curated domain -> curated SIGNALS.
+The logic is scripts/build_curated_signals.py verbatim, split into one cell per section; only file reads / writes are
+replaced by S3 reads / writes, and the catalogues and schemas are embedded.
+
+    python build_signals_notebook.py <repo_root> <out.ipynb>
+"""
+import ast, json, pprint, sys
+from pathlib import Path
+
+ROOT = Path(sys.argv[1]).resolve()
+OUT = Path(sys.argv[2]).resolve()
+LIMIT = 60000   # Glue interactive sessions reject a cell over 68,000 characters
+SEP = "# ---------------------------------------------------------------- "
+
+
+def md(text):
+    return {"cell_type": "markdown", "metadata": {}, "source": text.strip("\n").splitlines(True)}
+
+
+def code(text):
+    return {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [],
+            "source": text.strip("\n").splitlines(True)}
+
+
+def lit(obj):
+    return pprint.pformat(obj, width=118, sort_dicts=False)
+
+
+def load(rel):
+    return json.loads((ROOT / rel).read_text(encoding="utf-8"))
+
+
+def text_of(rel):
+    t = (ROOT / rel).read_text(encoding="utf-8")
+    assert "'''" not in t and not t.endswith("\\"), rel
+    return t
+
+
+def extract(script, names):
+    src = (ROOT / "scripts" / script).read_text(encoding="utf-8")
+    out, found = [], set()
+    for node in ast.parse(src).body:
+        if isinstance(node, ast.FunctionDef):
+            defined = {node.name}
+        elif isinstance(node, ast.Assign):
+            t = node.targets[0]
+            defined = {t.id} if isinstance(t, ast.Name) else {e.id for e in getattr(t, "elts", []) if isinstance(e, ast.Name)}
+        else:
+            continue
+        if defined & set(names):
+            out.append(ast.get_source_segment(src, node))
+            found |= defined
+    assert set(names) <= found, (script, set(names) - found)
+    return "\n\n\n".join(out)
+
+
+def trim_schema(s):
+    keep = ("type", "enum", "pattern", "description")
+    return {"primary_key": s["x-primary-key"], "column_order": s["x-column-order"], "required": s["required"],
+            "resolution_columns": s.get("x-resolution-columns", []),
+            "properties": {c: {k: v for k, v in p.items() if k in keep} for c, p in s["properties"].items()}}
+
+
+def replace_once(s, old, new):
+    assert s.count(old) == 1, old
+    return s.replace(old, new)
+
+
+# ---------------------------------------------------------------- the signals script, I/O swapped
+src = (ROOT / "scripts" / "build_curated_signals.py").read_text(encoding="utf-8")
+src = src[src.index("def _months_back"):]                                   # drop docstring, imports, paths, tables.json
+src = replace_once(src, 'rd = lambda p: list(csv.DictReader((CUR / p).open(encoding="utf-8")))',
+                   'rd = read_curated                                    # curated table from S3 (see helpers cell)')
+src = replace_once(src, 'csv.DictReader((ROOT / "data_model/domain_model/engagement/content_topic_catalog.csv").open(encoding="utf-8"))',
+                   'csv.DictReader(io.StringIO(CONTENT_TOPIC_CATALOG))')
+src = replace_once(src, 'csv.DictReader((SM / "indicator_catalog.csv").open(encoding="utf-8"))',
+                   'csv.DictReader(io.StringIO(INDICATOR_CATALOG))')
+src = replace_once(src, 'csv.DictReader((SM / "hs_evidence_catalog.csv").open(encoding="utf-8"))',
+                   'csv.DictReader(io.StringIO(HS_EVIDENCE_CATALOG))')
+src = src[:src.index(SEP + "write + validate")]                             # replaced by the S3 write cell
+sections = [SEP + s if i else s for i, s in enumerate(src.split(SEP))]
+TITLES = {"attribution": "Attribution: customer_id for each browser / login / buyer reference",
+          "web": "Web: sessions + events -> customer_web_activity_monthly, customer_content_theme_monthly",
+          "commerce": "Commerce: orders + lines + products -> customer_purchase_monthly, customer_purchase_mix_monthly",
+          "indicators": "Indicators: 3 vs 3 months -> customer_signal_change",
+          "Hidden": "Hidden Signals evidence -> hs_customer_evidence"}
+logic_cells = []
+for s in sections:
+    first = s.strip().splitlines()[0]
+    title = next((v for k, v in TITLES.items() if first.startswith(SEP + k)), "Windows: the 3 months compared and the 3 before")
+    logic_cells.append((title, s.strip("\n") + "\n"))
+
+schemas = {t: trim_schema(load(f"data_model/data_schema/curated/signals/{t}.schema.json")) for t in
+           ("customer_web_activity_monthly", "customer_content_theme_monthly", "customer_purchase_monthly",
+            "customer_purchase_mix_monthly", "customer_signal_change", "hs_customer_evidence")}
+params = load("data_model/signal_model/tables.json")["parameters"]
+
+SESSION = """
+%idle_timeout 30
+%glue_version 5.0
+%worker_type G.1X
+%number_of_workers 2
+"""
+
+SETTINGS = f"""
+# ---------------------------------------------------------------- settings
+BUCKET    = "cpg-cdf"
+PREFIX    = "test"
+LOAD_DATE = "2026-11-24"          # only names the run report
+AS_OF     = "{params['as_of_date']}"          # signal reference date (data_model/signal_model/tables.json):
+                                  #   window   = the 3 complete months before AS_OF's month  ({params['window'].split('-> ')[-1].rstrip(')')})
+                                  #   baseline = the 3 months before the window           ({params['baseline'].split('(')[-1].rstrip(')')})
+
+CURATED_ROOT = f"{{PREFIX}}/curated/"
+"""
+
+CATALOGS = ("# ---------------------------------------------------------------- catalogues (data_model/...)\n"
+            "# content_topic_catalog: web content topic -> signal theme\n"
+            f"CONTENT_TOPIC_CATALOG = r'''{text_of('data_model/domain_model/engagement/content_topic_catalog.csv')}'''\n")
+INDICATORS = ("# ---------------------------------------------------------------- indicator catalogue (data_model/signal_model)\n"
+              "# One row per indicator: source table, formula (evaluated from its text), threshold, seasonal adjustment\n"
+              f"INDICATOR_CATALOG = r'''{text_of('data_model/signal_model/indicator_catalog.csv')}'''\n")
+EVIDENCE = ("# ---------------------------------------------------------------- Hidden Signals evidence catalogue\n"
+            "# One row per evidence item per use case (HS01-HS10): source, rule (evaluated from its text), strength\n"
+            f"HS_EVIDENCE_CATALOG = r'''{text_of('data_model/signal_model/hs_evidence_catalog.csv')}'''\n")
+SCHEMA_CELL = ("# ---------------------------------------------------------------- schemas of the 6 signal tables\n"
+               "# Every output row is validated against these (failures go to _quarantine with a reason)\n"
+               "SCHEMAS = " + lit(schemas) + "\n")
+
+HELPERS = ("# ---------------------------------------------------------------- helpers: S3 read / validate / write\n"
+           "# row_errors, type_ok, csv_value, sort_key: copied verbatim from scripts/mapping_engine.py and scripts/harmonize.py\n"
+           "import csv, io, json, re, statistics\n"
+           "from collections import Counter, defaultdict\n"
+           "from datetime import date\n"
+           "import boto3\n\n"
+           + extract("mapping_engine.py", ["type_ok", "row_errors", "csv_value"]) + "\n\n\n"
+           + extract("harmonize.py", ["sort_key"]) + r'''
+
+
+s3 = boto3.client("s3")
+
+
+def list_keys(prefix):
+    keys = []
+    for page in s3.get_paginator("list_objects_v2").paginate(Bucket=BUCKET, Prefix=prefix):
+        keys += [o["Key"] for o in page.get("Contents", []) if not o["Key"].endswith("/")]
+    return keys
+
+
+CURATED_KEYS = set(list_keys(CURATED_ROOT))
+OPTIONAL = {"intelligence/market_intelligence/search_interest_theme_monthly.csv"}   # Google Trends (parked source)
+
+
+def read_curated(path):
+    """A curated table from S3 as a list of dicts (all values text, like csv.DictReader on the file)."""
+    key = CURATED_ROOT + path
+    if key not in CURATED_KEYS:
+        if path in OPTIONAL:
+            print(f"  note: {key} not found - market evidence will read 'no market data'")
+            return []
+        raise SystemExit(f"missing curated table s3://{BUCKET}/{key} - run the harmonized -> curated notebook first")
+    return list(csv.DictReader(io.StringIO(s3.get_object(Bucket=BUCKET, Key=key)["Body"].read().decode("utf-8"))))
+
+
+def split_valid(rows, schema):
+    """Sort by primary key; rows breaking the schema or repeating a key go to quarantine (like harmonize.py)."""
+    pk = schema["primary_key"]
+    good, bad, seen = [], [], set()
+    for r in sorted(rows, key=lambda r: sort_key(r, pk)):
+        reasons = row_errors(r, schema)
+        key = sort_key(r, pk)
+        if key in seen:
+            reasons.append(f"duplicate primary key {pk}")
+        seen.add(key)
+        (bad if reasons else good).append((r, reasons))
+    return good, bad
+
+
+def to_csv(rows, cols, with_reason=False):
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=cols + (["_reason"] if with_reason else []), lineterminator="\n")
+    w.writeheader()
+    for r, why in rows:
+        out = {k: csv_value(v) for k, v in r.items()}
+        if with_reason:
+            out["_reason"] = "; ".join(why)
+        w.writerow(out)
+    return buf.getvalue().encode("utf-8")
+
+print(len(CURATED_KEYS), "curated files found under", f"s3://{BUCKET}/{CURATED_ROOT}")
+''')
+
+WRITE = r'''
+# ---------------------------------------------------------------- write + validate -> S3
+produced = {"customer_web_activity_monthly": web_rows, "customer_content_theme_monthly": theme_rows,
+            "customer_purchase_monthly": buy_rows, "customer_purchase_mix_monthly": mix_rows,
+            "customer_signal_change": change_rows, "hs_customer_evidence": ev_rows}
+d8 = LOAD_DATE.replace("-", "")
+summary, written = {}, {}
+for t in sorted(produced):
+    schema = SCHEMAS[t]
+    good, bad = split_valid(produced[t], schema)
+    key = f"{CURATED_ROOT}signals/{t}.csv"
+    s3.put_object(Bucket=BUCKET, Key=key, Body=to_csv(good, schema["column_order"]))
+    written[t] = key
+    if bad:
+        qkey = f"{CURATED_ROOT}_quarantine/{t}.csv"
+        s3.put_object(Bucket=BUCKET, Key=qkey, Body=to_csv(bad, schema["column_order"], with_reason=True))
+    summary[t] = {"rows": len(good), "quarantined": len(bad), "file": key}
+    print(f"{t:32} rows={len(good):5} quarantined={len(bad):3}  s3://{BUCKET}/{key}")
+
+report_key = f"{CURATED_ROOT}_reports/curated_signals_run_report_{d8}.json"
+s3.put_object(Bucket=BUCKET, Key=report_key, Body=json.dumps(
+    {"load_date": LOAD_DATE, "as_of_date": AS_OF, "stage": "curated_signals", "window": WINDOW_PERIOD,
+     "baseline": BASELINE_PERIOD, "tables": summary, "expected_change": expected_change}, indent=2).encode())
+print(f"report s3://{BUCKET}/{report_key}")
+'''
+
+CHECK = """
+# ---------------------------------------------------------------- check
+for k in list_keys(f"{CURATED_ROOT}signals/"):
+    print(k)
+
+ev = spark.read.option("header", True).csv(f"s3://{BUCKET}/" + written["hs_customer_evidence"])
+ev.filter("supports = 'true'").groupBy("use_case").count().orderBy("use_case").show(20)
+"""
+
+nb_cells = [
+    md("""
+# CDF: curated domain -> curated signals
+
+Reads the curated domain tables under `s3://<BUCKET>/<PREFIX>/curated/` and builds the six signal tables:
+monthly web activity, content themes, purchases and purchase mix per customer; the change of every indicator between
+the window (3 months) and the baseline (3 months before); and the Hidden Signals (HS01-HS10) evidence per customer.
+Writes `s3://<BUCKET>/<PREFIX>/curated/signals/<table>.csv` (replaced on each run).
+
+The logic is `scripts/build_curated_signals.py`, one cell per section; catalogues and schemas are embedded.
+No local files. Run the harmonized -> curated notebook first, then these cells in order.
+"""),
+    md("**1. Session**"), code(SESSION),
+    md("**2. Settings**"), code(SETTINGS),
+    md("**3. Catalogues** - content themes, indicator formulas, Hidden Signals evidence rules"),
+    code(CATALOGS), code(INDICATORS), code(EVIDENCE),
+    md("**4. Schemas**"), code(SCHEMA_CELL),
+    md("**5. Helpers** - read curated tables from S3, validate, write CSV"), code(HELPERS),
+    md("**6. Signal logic** (from `scripts/build_curated_signals.py`)"),
+]
+for title, body in logic_cells:
+    nb_cells += [md(f"**{title}**"), code(body)]
+nb_cells += [md("**7. Write the signal tables to S3**"), code(WRITE), md("**8. Check the output**"), code(CHECK)]
+
+nb = {"nbformat": 4, "nbformat_minor": 5,
+      "metadata": {"kernelspec": {"name": "glue_pyspark", "display_name": "Glue PySpark", "language": "python"},
+                   "language_info": {"name": "Python_Glue_Session", "pygments_lexer": "python3",
+                                     "file_extension": ".py", "mimetype": "text/x-python"}},
+      "cells": nb_cells}
+for c in nb["cells"]:
+    n = len("".join(c["source"]))
+    assert n <= LIMIT, f"cell too large for Glue ({n} chars): {c['source'][0][:60]}"
+OUT.parent.mkdir(parents=True, exist_ok=True)
+OUT.write_text(json.dumps(nb, indent=1), encoding="utf-8")
+largest = max(len("".join(c["source"])) for c in nb["cells"])
+print(f"wrote {OUT} ({OUT.stat().st_size // 1024} KB; {len(logic_cells)} logic cells; largest cell {largest} chars)")
+for t, _ in logic_cells:
+    print("  ", t)
