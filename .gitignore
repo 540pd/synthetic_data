@@ -8,3 +8,4 @@ Thumbs.db
 
 # raw source extracts are not versioned
 data/raw/
+aws/dist/
