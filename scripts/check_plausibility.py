@@ -164,7 +164,20 @@ def pl13():
     return [v for v in vals if not ok(v[2])], len(vals)
 
 
-CHECKS = {f"PL{i:02d}": f for i, f in enumerate([pl01, pl02, pl03, pl04, pl05, pl06, pl07, pl08, pl09, pl10, pl11, pl12, pl13, pl14, pl15, pl16], 1)}
+products = {p["product_id"]: p for p in read("salesforce_product")}
+
+
+def pl17():
+    subs = [li for li in items if li.get("substituted_for")]
+    bad = []
+    for li in subs:
+        a, b = products.get(li["substituted_for"]), products.get(li["product_id"])
+        if a is None or b is None or a["product_id"] == b["product_id"] or a.get("family") != b.get("family") or li["order_id"] in reduction:
+            bad.append((li["order_item_id"], li["substituted_for"], li["product_id"]))
+    return bad, len(subs)
+
+
+CHECKS = {f"PL{i:02d}": f for i, f in enumerate([pl01, pl02, pl03, pl04, pl05, pl06, pl07, pl08, pl09, pl10, pl11, pl12, pl13, pl14, pl15, pl16, pl17], 1)}
 
 if __name__ == "__main__":
     results, errors = [], 0

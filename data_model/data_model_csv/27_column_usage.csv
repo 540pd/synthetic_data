@@ -604,7 +604,7 @@ Harmonized,salesforce_order_item,order_item_id,Used downstream,build_curated_dom
 Harmonized,salesforce_order_item,order_item_number,Not used downstream,,,,0
 Harmonized,salesforce_order_item,original_order_item_id,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.original_order_line_id,plausibility rules,2
 Harmonized,salesforce_order_item,pricebook_entry_id,Not used downstream,,,,0
-Harmonized,salesforce_order_item,product_id,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.product_id,plausibility rules,2
+Harmonized,salesforce_order_item,product_id,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.ordered_product_id; sales_order_line.product_id,plausibility rules,3
 Harmonized,salesforce_order_item,quantity,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.quantity,plausibility rules,2
 Harmonized,salesforce_order_item,system_modstamp,Not used downstream,,,,0
 Harmonized,salesforce_order_item,total_price,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.line_amount,plausibility rules,2
@@ -617,7 +617,7 @@ Harmonized,salesforce_product,client_id,Not used downstream,,,,0
 Harmonized,salesforce_product,created_by_id,Not used downstream,,,,0
 Harmonized,salesforce_product,created_date,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,salesforce_product,display_url,Not used downstream,,,,0
-Harmonized,salesforce_product,family,Not used downstream,,,,0
+Harmonized,salesforce_product,family,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,salesforce_product,indulgence_tier,Used downstream,build_curated_domain.py,product.indulgence_tier,,1
 Harmonized,salesforce_product,is_active,Used downstream,build_curated_domain.py,product.is_active,,1
 Harmonized,salesforce_product,is_deleted,Not used downstream,,,,0
@@ -839,7 +839,7 @@ Curated,digital_event,page_type,Not used downstream,,,,0
 Curated,digital_event,product_category,Not used downstream,,,,0
 Curated,digital_event,product_key,Used downstream,build_curated_signals.py,,,0
 Curated,digital_event,product_sku,Not used downstream,,,,0
-Curated,digital_event,quantity,Used downstream,build_curated_signals.py,customer_purchase_mix_monthly.units; customer_purchase_monthly.better_for_you_units; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_small_pack_units; customer_purchase_monthly.preference_returned_units; customer_purchase_monthly.returned_units; customer_purchase_monthly.sourcing_claim_units; customer_purchase_monthly.units,,8
+Curated,digital_event,quantity,Used downstream,build_curated_signals.py,customer_purchase_mix_monthly.units; customer_purchase_monthly.better_for_you_units; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_small_pack_units; customer_purchase_monthly.out_of_stock_units; customer_purchase_monthly.preference_returned_units; customer_purchase_monthly.returned_units; customer_purchase_monthly.sourcing_claim_units; customer_purchase_monthly.units,,9
 Curated,digital_event,received_at,Not used downstream,,,,0
 Curated,digital_event,scroll_depth_pct,Not used downstream,,,,0
 Curated,digital_event,search_results_count,Not used downstream,,,,0
@@ -1024,7 +1024,7 @@ Curated,sales_order_line,list_price,Not used downstream,,,,0
 Curated,sales_order_line,order_id,Used downstream,build_curated_signals.py,,,0
 Curated,sales_order_line,order_line_id,Not used downstream,,,,0
 Curated,sales_order_line,product_id,Used downstream,build_curated_signals.py,,,0
-Curated,sales_order_line,quantity,Used downstream,build_curated_signals.py,customer_purchase_mix_monthly.units; customer_purchase_monthly.better_for_you_units; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_small_pack_units; customer_purchase_monthly.preference_returned_units; customer_purchase_monthly.returned_units; customer_purchase_monthly.sourcing_claim_units; customer_purchase_monthly.units,,8
+Curated,sales_order_line,quantity,Used downstream,build_curated_signals.py,customer_purchase_mix_monthly.units; customer_purchase_monthly.better_for_you_units; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_small_pack_units; customer_purchase_monthly.out_of_stock_units; customer_purchase_monthly.preference_returned_units; customer_purchase_monthly.returned_units; customer_purchase_monthly.sourcing_claim_units; customer_purchase_monthly.units,,9
 Curated,sales_order_line,source_object,Not used downstream,,,,0
 Curated,sales_order_line,source_record_id,Not used downstream,,,,0
 Curated,sales_order_line,source_system,Not used downstream,,,,0

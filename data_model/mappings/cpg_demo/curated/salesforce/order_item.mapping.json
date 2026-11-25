@@ -49,6 +49,29 @@
             },
             "original_order_line_id": {
               "template": "salesforce:OrderItem:{original_order_item_id}"
+            },
+            "ordered_product_id": {
+              "coalesce": [
+                {
+                  "template": "salesforce:Product2:{substituted_for}"
+                },
+                {
+                  "template": "salesforce:Product2:{product_id}"
+                }
+              ]
+            },
+            "is_substitution": {
+              "coalesce": [
+                {
+                  "from": "substituted_for",
+                  "transform": [
+                    "is_not_null"
+                  ]
+                },
+                {
+                  "const": false
+                }
+              ]
             }
           }
         }

@@ -514,7 +514,7 @@ Harmonized,commercial / commerce,salesforce_product,3,product_id,string,,Y,Y,,no
 Harmonized,commercial / commerce,salesforce_product,4,name,string,,Y,N,,none,,,,Product name,,Built,Used downstream,build_curated_domain.py
 Harmonized,commercial / commerce,salesforce_product,5,product_code,string,,N,N,,none,,,,Product code,,Built,Not used downstream,
 Harmonized,commercial / commerce,salesforce_product,6,sku,string,,N,N,,none,,,,SKU (unique),,Built,Used downstream,build_curated_domain.py
-Harmonized,commercial / commerce,salesforce_product,7,family,string,,N,N,,none,,,,Product family (org-defined values),,Built,Not used downstream,
+Harmonized,commercial / commerce,salesforce_product,7,family,string,,N,N,,none,,,,Product family (org-defined values),,Built,Used downstream,check_plausibility.py
 Harmonized,commercial / commerce,salesforce_product,8,is_active,boolean,,Y,N,,none,,,,Can be sold,,Built,Used downstream,build_curated_domain.py
 Harmonized,commercial / commerce,salesforce_product,9,quantity_unit_of_measure,string,,N,N,,none,,,,Unit of measure,,Built,Not used downstream,
 Harmonized,commercial / commerce,salesforce_product,10,display_url,string,,N,N,,none,,,,Product page URL,,Built,Not used downstream,

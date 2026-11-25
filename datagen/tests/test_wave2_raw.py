@@ -20,7 +20,7 @@ def raw():
     products = {p["Id"]: p for p in read("salesforce_product")}
     lines = defaultdict(list)
     for li in read("salesforce_order_item"):
-        lines[li["OrderId"]].append((products[li["Product2Id"]], int(li["Quantity"])))
+        lines[li["OrderId"]].append((products[li["Substituted_For__c"] or li["Product2Id"]], int(li["Quantity"])))
     phase = lambda s: cfg.phase_of(date.fromisoformat(s[:10]))
     baskets = defaultdict(list)                                      # (contact, phase) -> [(category, tier, pack, qty)]
     orders = defaultdict(int)

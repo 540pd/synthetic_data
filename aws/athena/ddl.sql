@@ -133,7 +133,8 @@ CREATE EXTERNAL TABLE IF NOT EXISTS cdf_harmonized.salesforce_order_item (
   `last_modified_date` string,
   `last_modified_by_id` string,
   `system_modstamp` string,
-  `discount_amount` string
+  `discount_amount` string,
+  `substituted_for` string
 )
 PARTITIONED BY (`load_date` string)
 ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
@@ -170,6 +171,7 @@ CREATE OR REPLACE VIEW cdf_harmonized.v_salesforce_order_item AS SELECT
   NULLIF("last_modified_by_id", '') AS "last_modified_by_id",
   TRY(from_iso8601_timestamp(NULLIF("system_modstamp", ''))) AS "system_modstamp",
   TRY_CAST(NULLIF("discount_amount", '') AS DOUBLE) AS "discount_amount",
+  NULLIF("substituted_for", '') AS "substituted_for",
   load_date
 FROM cdf_harmonized.salesforce_order_item;
 
@@ -1143,6 +1145,8 @@ CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.sales_order_line (
   `as_of_date` string,
   `order_id` string,
   `product_id` string,
+  `ordered_product_id` string,
+  `is_substitution` string,
   `quantity` string,
   `unit_price` string,
   `list_price` string,
@@ -1174,6 +1178,8 @@ CREATE OR REPLACE VIEW cdf_curated.v_sales_order_line AS SELECT
   TRY_CAST(NULLIF("as_of_date", '') AS DATE) AS "as_of_date",
   NULLIF("order_id", '') AS "order_id",
   NULLIF("product_id", '') AS "product_id",
+  NULLIF("ordered_product_id", '') AS "ordered_product_id",
+  CASE lower("is_substitution") WHEN 'true' THEN true WHEN 'false' THEN false END AS "is_substitution",
   TRY_CAST(NULLIF("quantity", '') AS DOUBLE) AS "quantity",
   TRY_CAST(NULLIF("unit_price", '') AS DOUBLE) AS "unit_price",
   TRY_CAST(NULLIF("list_price", '') AS DOUBLE) AS "list_price",
@@ -2029,6 +2035,8 @@ CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.customer_purchase_monthly (
   `returned_units` string,
   `preference_returned_units` string,
   `refund_amount` string,
+  `out_of_stock_units` string,
+  `substituted_lines` string,
   `as_of_date` string
 )
 PARTITIONED BY (`load_date` string)
@@ -2071,6 +2079,8 @@ CREATE OR REPLACE VIEW cdf_curated.v_customer_purchase_monthly AS SELECT
   TRY_CAST(NULLIF("returned_units", '') AS DOUBLE) AS "returned_units",
   TRY_CAST(NULLIF("preference_returned_units", '') AS DOUBLE) AS "preference_returned_units",
   TRY_CAST(NULLIF("refund_amount", '') AS DOUBLE) AS "refund_amount",
+  TRY_CAST(NULLIF("out_of_stock_units", '') AS DOUBLE) AS "out_of_stock_units",
+  TRY_CAST(NULLIF("substituted_lines", '') AS BIGINT) AS "substituted_lines",
   TRY_CAST(NULLIF("as_of_date", '') AS DATE) AS "as_of_date",
   load_date
 FROM cdf_curated.customer_purchase_monthly;

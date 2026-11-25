@@ -204,6 +204,7 @@ Raw -> Harmonized,Raw,salesforce_order_item,LastModifiedDate,Name standardized (
 Raw -> Harmonized,Raw,salesforce_order_item,LastModifiedById,Name standardized (snake_case),salesforce_order_item,last_modified_by_id,LastModifiedById -> trim
 Raw -> Harmonized,Raw,salesforce_order_item,SystemModstamp,Name standardized (snake_case) + type cast,salesforce_order_item,system_modstamp,SystemModstamp -> to_datetime_utc
 Raw -> Harmonized,Raw,salesforce_order_item,Discount_Amount__c,Name standardized (snake_case) + type cast,salesforce_order_item,discount_amount,Discount_Amount__c -> to_number
+Raw -> Harmonized,Raw,salesforce_order_item,Substituted_For__c,Name standardized (snake_case),salesforce_order_item,substituted_for,Substituted_For__c -> trim
 Raw -> Harmonized,Raw,clickstream_events,,Added (load metadata),clickstream_events,client_id,added by the harmonize engine
 Raw -> Harmonized,Raw,clickstream_events,,Added (load metadata),clickstream_events,as_of_date,added by the harmonize engine
 Raw -> Harmonized,Raw,clickstream_events,event_ts,Kept + type cast,clickstream_events,event_ts,event_ts -> to_datetime_utc
@@ -538,7 +539,7 @@ Harmonized -> Curated,Harmonized,salesforce_product,as_of_date,Dropped,,,"Load m
 Harmonized -> Curated,Harmonized,salesforce_product,product_id,Used to derive,product; product_claim,product_id; product_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,salesforce_product,name,Renamed,product,product_name,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_product,product_code,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
-Harmonized -> Curated,Harmonized,salesforce_product,family,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_product,family,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed) (read by the plausibility check)
 Harmonized -> Curated,Harmonized,salesforce_product,quantity_unit_of_measure,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,salesforce_product,display_url,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,salesforce_product,is_deleted,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
@@ -593,7 +594,7 @@ Harmonized -> Curated,Harmonized,salesforce_order_item,as_of_date,Dropped,,,"Loa
 Harmonized -> Curated,Harmonized,salesforce_order_item,order_item_id,Used to derive,sales_order_line,order_line_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,salesforce_order_item,order_item_number,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,salesforce_order_item,order_id,Used to derive,sales_order_line,order_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
-Harmonized -> Curated,Harmonized,salesforce_order_item,product_id,Used to derive,sales_order_line,product_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,salesforce_order_item,product_id,Used to derive,sales_order_line,ordered_product_id; product_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,salesforce_order_item,pricebook_entry_id,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,salesforce_order_item,original_order_item_id,Used to derive,sales_order_line,original_order_line_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,salesforce_order_item,total_price,Renamed,sales_order_line,line_amount,Copied as is under the source-agnostic business name

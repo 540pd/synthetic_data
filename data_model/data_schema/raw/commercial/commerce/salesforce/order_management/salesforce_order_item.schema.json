@@ -47,7 +47,8 @@
     "LastModifiedDate",
     "LastModifiedById",
     "SystemModstamp",
-    "Discount_Amount__c"
+    "Discount_Amount__c",
+    "Substituted_For__c"
   ],
   "x-standard-fields-not-delivered": [
     "Description",
@@ -269,6 +270,20 @@
       "x-origin": "custom",
       "x-pii": "none",
       "x-group": "amount"
+    },
+    "Substituted_For__c": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product the customer ordered when the warehouse shipped a substitute (out of stock at fulfilment); empty otherwise",
+      "x-sf-api-name": "Substituted_For__c",
+      "x-sf-type": "reference",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "product",
+      "x-references": "Product2"
     }
   },
   "additionalProperties": false

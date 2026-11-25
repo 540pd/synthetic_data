@@ -49,6 +49,9 @@ phases:
     traffic: {organic: 0.6, none: 0.4}
   current: *torn
 
+# Segment realism: comparers put items in the cart and take them out again while they weigh options.
+returns: {remove_from_cart_rate: 0.35}
+
 constraints:
   baseline.orders: ">= 3"
   window.orders: "<= 1"                                  # HS09_ORD_HESITATION (orders declining)

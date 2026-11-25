@@ -47,6 +47,7 @@ class Config(Strict):
     promotion_rate: float
     seasonality: dict[str, "SeasonalEffect"] = {}
     returns: dict = {}                            # returns, refunds and cancellations (rates, reasons, delays)
+    stockouts: dict = {}                          # supply episodes: SKU out of stock, substitute, acceptance (gap G01)
     sunscreen_month_weight: dict[int, float] = {}
     email_send_weekdays: list[int] = [1, 3]
 

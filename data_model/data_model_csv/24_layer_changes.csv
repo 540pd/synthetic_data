@@ -3,7 +3,7 @@ Raw -> Harmonized,contact,66,0,63,3,0,37,8,0,1.0
 Raw -> Harmonized,salesforce_user,165,7,27,5,0,16,3,126,0.236
 Raw -> Harmonized,salesforce_product,27,0,24,3,0,11,3,0,1.0
 Raw -> Harmonized,salesforce_order,39,0,38,1,0,14,4,0,1.0
-Raw -> Harmonized,salesforce_order_item,17,0,15,2,0,9,2,0,1.0
+Raw -> Harmonized,salesforce_order_item,18,0,16,2,0,9,2,0,1.0
 Raw -> Harmonized,clickstream_events,78,2,6,2,62,29,13,6,0.923
 Harmonized -> Curated,contact,74,57,,33,,12,,17,0.77
 Harmonized -> Curated,salesforce_user,42,11,,8,,1,,31,0.262

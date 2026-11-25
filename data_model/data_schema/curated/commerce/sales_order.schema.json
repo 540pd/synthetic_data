@@ -210,9 +210,10 @@
         "did_not_suit",
         "skin_reaction",
         "changed_mind",
+        "out_of_stock",
         null
       ],
-      "description": "Why the return or credit was raised",
+      "description": "Why the return or credit was raised (out_of_stock = a line that could not be shipped and was refunded)",
       "x-canonical-type": "string",
       "x-pii": "none"
     },

@@ -53,3 +53,14 @@ returns:
   return_days: [5, 30]
   beauty_return_via_web: 0.6          # share of beauty returns started online (refund event); the rest by customer care
   remove_from_cart_rate: 0.12         # share of buying visits where an item is added then removed before checkout
+
+# Supply episodes (gap G01): a SKU out of stock in the warehouse. The shop keeps taking orders (inventory sync lags);
+# at fulfilment a snack line is substituted when the customer allows substitutions, otherwise refunded (Credit Order,
+# reason out_of_stock). Beauty is never substituted. Substitutes are of equal or greater value at the price ordered:
+# the line's discount absorbs the difference. Salesforce records the ordered product in OrderItem.Substituted_For__c.
+stockouts:
+  allow_substitution: 0.75            # share of affected snack lines the customer lets the warehouse substitute
+  episodes:
+    - {sku: CHO-IND-SHR-200, from: 2026-07-06, to: 2026-07-26, substitute: CHO-CLA-SHR-300, qty_factor: 1}   # summer supply gap
+    - {sku: CKI-IND-FAM-600, from: 2026-08-10, to: 2026-09-20, substitute: CKI-IND-SHR-300, qty_factor: 2}   # 2 sharing packs for 1 family pack
+    - {sku: SER-HYD-SGL-030, from: 2026-10-05, to: 2026-10-18}                                              # no substitute: refunded

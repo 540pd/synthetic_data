@@ -23,7 +23,7 @@ def raw():
     orders = defaultdict(list)
     lines = defaultdict(list)
     for li in read("salesforce_order_item"):
-        lines[li["OrderId"]].append(products[li["Product2Id"]])
+        lines[li["OrderId"]].append(products[li["Substituted_For__c"] or li["Product2Id"]])
     phase = lambda s: cfg.phase_of(date.fromisoformat(s[:10]))
     for o in sales_orders(read("salesforce_order")):
         orders[(o["BillToContactId"], phase(o["OrderedDate"]))] += [(o["OrderedDate"], p) for p in lines[o["Id"]]]

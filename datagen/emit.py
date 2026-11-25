@@ -199,15 +199,22 @@ def orders(cfg: Config, users: list[User]) -> tuple[list[dict], list[dict]]:
             currency = "CAD" if p["country_code"] == "CA" else "USD"
             total = 0.0
             for li, (sku, qty, disc) in enumerate(o.items, 1):
+                ordered = sku
+                sub = o.subs.get(li)                       # out of stock at fulfilment: the warehouse shipped a substitute
+                if sub:
+                    sku, qty, disc = sub
                 price = float(sku["list_price_usd"])
                 line_total = round(price * qty - disc, 2)
                 total += line_total
                 line_no = o.seq * 10 + li
+                changed = o.at + timedelta(days=1, hours=2) if sub else o.at
                 item_rows.append({"Id": f"80280P{pp:02d}{line_no:07d}", "OrderItemNumber": f"{pp:02d}{line_no:08d}", "OrderId": oid,
                                   "Product2Id": sku["product2_id"], "PricebookEntryId": f"01u80000000{list(catalog.SKUS).index(sku['sku']) + 1:04d}",
                                   "Quantity": str(qty), "UnitPrice": money(price), "ListPrice": money(price), "TotalPrice": money(line_total),
-                                  "IsDeleted": "false", "CreatedDate": iso(o.at), "CreatedById": by, "LastModifiedDate": iso(o.at),
-                                  "LastModifiedById": by, "SystemModstamp": iso(o.at), "Discount_Amount__c": money(disc) if disc else ""})
+                                  "IsDeleted": "false", "CreatedDate": iso(o.at), "CreatedById": by, "LastModifiedDate": iso(changed),
+                                  "LastModifiedById": integ if sub else by, "SystemModstamp": iso(changed),
+                                  "Discount_Amount__c": money(disc) if disc else "",
+                                  "Substituted_For__c": ordered["product2_id"] if sub else ""})
             modified = o.at + timedelta(days=1, hours=3)
             addr = lambda pre: {f"{pre}Street": p["street"], f"{pre}City": p["city"], f"{pre}State": p["state"],
                                 f"{pre}PostalCode": p["postal_code"], f"{pre}Country": p["country"], f"{pre}CountryCode": p["country_code"]}
@@ -231,7 +238,7 @@ def orders(cfg: Config, users: list[User]) -> tuple[list[dict], list[dict]]:
                                   "OriginalOrderItemId": f"80280P{pp:02d}{o.seq * 10 + li:07d}", "Quantity": str(-qty),
                                   "UnitPrice": money(amount / qty), "ListPrice": sku["list_price_usd"], "TotalPrice": money(-amount),
                                   "IsDeleted": "false", "CreatedDate": iso(r.at), "CreatedById": by, "LastModifiedDate": iso(r.at),
-                                  "LastModifiedById": by, "SystemModstamp": iso(r.at), "Discount_Amount__c": ""})
+                                  "LastModifiedById": by, "SystemModstamp": iso(r.at), "Discount_Amount__c": "", "Substituted_For__c": ""})
             addr = lambda pre: {f"{pre}Street": p["street"], f"{pre}City": p["city"], f"{pre}State": p["state"],
                                 f"{pre}PostalCode": p["postal_code"], f"{pre}Country": p["country"], f"{pre}CountryCode": p["country_code"]}
             order_rows.append({

@@ -144,9 +144,16 @@ for o in sorted(rd("commerce/sales_order.csv"), key=lambda o: o["ordered_at"]):
     if not cust:
         continue
     k = (cust, o["ordered_at"][:7])
-    ls = [(l, products[l["product_id"]]) for l in lines[o["order_id"]]]
+    ls = [(l, products[l.get("ordered_product_id") or l["product_id"]]) for l in lines[o["order_id"]]]   # what the customer chose (not a substitute)
     tiers = {p["indulgence_tier"] for _, p in ls}
     b = buy[k]
+    if o.get("order_type") in ("return", "credit") and o.get("return_reason") == "out_of_stock":
+        b["refund_amount"] += -num(o["total_amount"])    # wanted but not shipped: spend nets, preference (units, mix) does not
+        b["spend"] += num(o["total_amount"])
+        b["out_of_stock_units"] += -sum(num(l["quantity"]) for l, _ in ls)
+        b["return_orders"] += 1
+        b["_as_of"] = max(b.get("_as_of", ""), o["as_of_date"])
+        continue
     if o.get("order_type") in ("return", "credit"):      # reduction order: nets spend and units in its own month, never an order
         qty = -sum(num(l["quantity"]) for l, _ in ls)
         b["return_orders"] += 1
@@ -163,6 +170,7 @@ for o in sorted(rd("commerce/sales_order.csv"), key=lambda o: o["ordered_at"]):
             mix[mk]["_as_of"] = max(mix[mk].get("_as_of", ""), o["as_of_date"])
         continue
     b["orders"] += 1
+    b["substituted_lines"] += sum(str(l.get("is_substitution")).lower() == "true" for l, _ in ls)
     b["spend"] += num(o["total_amount"])
     b["units"] += sum(num(l["quantity"]) for l, _ in ls)
     b[f"{o['sales_channel']}_orders"] += 1
@@ -189,10 +197,10 @@ for o in sorted(rd("commerce/sales_order.csv"), key=lambda o: o["ordered_at"]):
         mix_orders[mk].add(o["order_id"])
 COUNT_COLS = ("orders", "web_orders", "app_orders", "customer_care_orders", "promotion_orders", "indulgent_orders",
               "indulgent_with_better_for_you_orders", "family_pack_orders", "small_format_snack_orders",
-              "new_sub_brands", "repeat_sku_lines", "return_orders")
+              "new_sub_brands", "repeat_sku_lines", "return_orders", "substituted_lines")
 buy_rows = [{"customer_id": c, "month": m, **{x: int(b[x]) for x in COUNT_COLS}, "spend": round(b["spend"], 2),
              **{x: b[x] for x in ("units", "indulgent_small_pack_units", "indulgent_large_pack_units", "better_for_you_units",
-                                  "sourcing_claim_units", "returned_units", "preference_returned_units")}, "refund_amount": round(b["refund_amount"], 2),
+                                  "sourcing_claim_units", "returned_units", "preference_returned_units", "out_of_stock_units")}, "refund_amount": round(b["refund_amount"], 2),
              "as_of_date": b["_as_of"]} for (c, m), b in sorted(buy.items())]
 base_cat = defaultdict(lambda: defaultdict(float))
 for (c, m, cat, _, _), v in mix.items():

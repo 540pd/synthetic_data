@@ -23,7 +23,7 @@ def raw():
     products = {p["Id"]: p for p in read("salesforce_product")}
     lines = defaultdict(list)
     for li in read("salesforce_order_item"):
-        lines[li["OrderId"]].append(products[li["Product2Id"]]["StockKeepingUnit"])
+        lines[li["OrderId"]].append(products[li["Substituted_For__c"] or li["Product2Id"]]["StockKeepingUnit"])
     orders = defaultdict(list)
     for o in sales_orders(read("salesforce_order")):
         orders[o["BillToContactId"]].append({**o, "skus": lines[o["Id"]]})

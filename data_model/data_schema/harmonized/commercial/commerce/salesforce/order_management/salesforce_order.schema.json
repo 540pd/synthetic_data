@@ -600,7 +600,8 @@
         "wrong_item",
         "did_not_suit",
         "skin_reaction",
-        "changed_mind"
+        "changed_mind",
+        "out_of_stock"
       ],
       "x-standardization": {
         "from": "Return_Reason__c",

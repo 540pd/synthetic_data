@@ -25,6 +25,10 @@
       "references": "product.product_id"
     },
     {
+      "column": "ordered_product_id",
+      "references": "product.product_id"
+    },
+    {
       "column": "original_order_line_id",
       "references": "sales_order_line.order_line_id"
     }
@@ -52,6 +56,8 @@
     "as_of_date",
     "order_id",
     "product_id",
+    "ordered_product_id",
+    "is_substitution",
     "quantity",
     "unit_price",
     "list_price",
@@ -70,6 +76,8 @@
     "as_of_date",
     "order_id",
     "product_id",
+    "ordered_product_id",
+    "is_substitution",
     "quantity"
   ],
   "properties": {
@@ -120,10 +128,23 @@
     },
     "product_id": {
       "type": "string",
-      "description": "Product",
+      "description": "Product shipped",
       "x-canonical-type": "string",
       "x-pii": "none",
       "x-references": "product.product_id"
+    },
+    "ordered_product_id": {
+      "type": "string",
+      "description": "Product the customer ordered: product_id, or what a substitute replaced. Preference signals use this",
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-references": "product.product_id"
+    },
+    "is_substitution": {
+      "type": "boolean",
+      "description": "The warehouse shipped a substitute for an out-of-stock product",
+      "x-canonical-type": "boolean",
+      "x-pii": "none"
     },
     "quantity": {
       "type": "number",

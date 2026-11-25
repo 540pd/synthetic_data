@@ -57,7 +57,12 @@ phases:
     traffic: {organic: 0.4, email: 0.3, social: 0.3}
   current: *learning
 
+# Segment realism: routine builders trial beauty, so more of it goes back (online beauty trials ~8-12%); the guard
+# keeps a trial returned here and there from turning into the HS03 counter (two or more trial units sent back).
+returns: {beauty_return_rate: 0.10, return_reasons: {did_not_suit: 0.5, changed_mind: 0.2, damaged_in_transit: 0.2, skin_reaction: 0.1}}
+
 constraints:
+  window.preference_returned_units: "<= 1"            # trials mostly kept: the routine is forming
   baseline.orders: "== 0"
   baseline.anonymous_session_share: ">= 0.5"             # HS03_IDENTITY_PROGRESSION
   window.anonymous_session_share: "<= 0"

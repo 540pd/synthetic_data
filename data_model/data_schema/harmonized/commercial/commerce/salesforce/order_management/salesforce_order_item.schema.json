@@ -36,7 +36,8 @@
     "last_modified_date",
     "last_modified_by_id",
     "system_modstamp",
-    "discount_amount"
+    "discount_amount",
+    "substituted_for"
   ],
   "type": "object",
   "additionalProperties": false,
@@ -285,6 +286,21 @@
         "from": "Discount_Amount__c",
         "transform": [
           "to_number"
+        ]
+      }
+    },
+    "substituted_for": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product the customer ordered when the warehouse shipped a substitute (out of stock at fulfilment); empty otherwise",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Substituted_For__c",
+      "x-standardization": {
+        "from": "Substituted_For__c",
+        "transform": [
+          "trim"
         ]
       }
     }

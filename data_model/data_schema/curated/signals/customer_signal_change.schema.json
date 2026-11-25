@@ -291,9 +291,9 @@
       "source_table": "customer_purchase_monthly",
       "value_type": "count",
       "formula": "sum(family_pack_orders)",
-      "threshold": "1",
+      "threshold": "2",
       "seasonal_adjust": "true",
-      "description": "Orders with a family pack",
+      "description": "Orders with a family pack (threshold 2: one cancelled or missed order is noise, not a decline)",
       "used_by": "HS02"
     },
     {

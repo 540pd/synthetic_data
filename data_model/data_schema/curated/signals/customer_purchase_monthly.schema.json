@@ -64,6 +64,8 @@
     "returned_units",
     "preference_returned_units",
     "refund_amount",
+    "out_of_stock_units",
+    "substituted_lines",
     "as_of_date"
   ],
   "type": "object",
@@ -93,6 +95,8 @@
     "returned_units",
     "preference_returned_units",
     "refund_amount",
+    "out_of_stock_units",
+    "substituted_lines",
     "as_of_date"
   ],
   "properties": {
@@ -123,7 +127,7 @@
     "units": {
       "type": "number",
       "description": "Units net of returns and credits",
-      "x-derivation": "sum(quantity) on sales minus units returned or credited in the month",
+      "x-derivation": "sum(quantity) on sales minus units returned or credited in the month (out-of-stock refunds excluded: the customer still chose them)",
       "x-curated-type": "number"
     },
     "web_orders": {
@@ -225,7 +229,7 @@
     "returned_units": {
       "type": "number",
       "description": "Units returned or credited",
-      "x-derivation": "sum(-quantity) on return and credit lines",
+      "x-derivation": "sum(-quantity) on return and credit lines, out-of-stock refunds excluded",
       "x-curated-type": "number"
     },
     "preference_returned_units": {
@@ -239,6 +243,18 @@
       "description": "Amount refunded or credited",
       "x-derivation": "sum(-total_amount) of return and credit orders (order currency)",
       "x-curated-type": "number"
+    },
+    "out_of_stock_units": {
+      "type": "number",
+      "description": "Units refunded because they were out of stock",
+      "x-derivation": "sum(-quantity) on credit lines with return_reason = out_of_stock (wanted but not shipped; not netted from units or mix)",
+      "x-curated-type": "number"
+    },
+    "substituted_lines": {
+      "type": "integer",
+      "description": "Lines the warehouse shipped as a substitute",
+      "x-derivation": "count(sales_order_line where is_substitution) on valid orders",
+      "x-curated-type": "integer"
     },
     "as_of_date": {
       "type": "string",

@@ -42,7 +42,7 @@ sales_order,order_status,string,true,false,,none,placed;fulfilled;cancelled;retu
 sales_order,order_status_raw,string,false,false,,none,,,,Status as delivered
 sales_order,order_type,string,true,false,,none,sale;return;credit,,,"sale = a purchase; return = goods sent back and refunded; credit = refund or credit without a return (damaged, melted, missing). Returns and credits are reduction orders with negative amounts"
 sales_order,original_order_id,string,false,false,sales_order.order_id,none,,,,"The order a return or credit reduces (null for sales)"
-sales_order,return_reason,string,false,false,,none,damaged_in_transit;melted;missing_item;quality_issue;wrong_item;did_not_suit;skin_reaction;changed_mind,,,Why the return or credit was raised
+sales_order,return_reason,string,false,false,,none,damaged_in_transit;melted;missing_item;quality_issue;wrong_item;did_not_suit;skin_reaction;changed_mind;out_of_stock,,,Why the return or credit was raised (out_of_stock = a line that could not be shipped and was refunded)
 sales_order,channel_order_ref,string,false,false,,none,,,,Order reference in the selling channel (web: transaction id = digital_event.transaction_ref)
 sales_order,total_amount,number,false,false,,none,,,,Order total
 sales_order,currency,string,false,false,,none,,^[A-Z]{3}$,,ISO 4217 currency
@@ -58,7 +58,9 @@ sales_order_line,source_object,string,true,false,,none,,,,Source object
 sales_order_line,source_record_id,string,true,false,,none,,,,Line id as delivered
 sales_order_line,as_of_date,date,true,false,,none,,,,Extract (snapshot) date of the raw file the row came from
 sales_order_line,order_id,string,true,false,sales_order.order_id,none,,,,Order
-sales_order_line,product_id,string,true,false,product.product_id,none,,,,Product
+sales_order_line,product_id,string,true,false,product.product_id,none,,,,Product shipped
+sales_order_line,ordered_product_id,string,true,false,product.product_id,none,,,,"Product the customer ordered: product_id, or what a substitute replaced. Preference signals use this"
+sales_order_line,is_substitution,boolean,true,false,,none,,,,The warehouse shipped a substitute for an out-of-stock product
 sales_order_line,quantity,number,true,false,,none,,,,Quantity
 sales_order_line,unit_price,number,false,false,,none,,,,Unit selling price
 sales_order_line,list_price,number,false,false,,none,,,,List price

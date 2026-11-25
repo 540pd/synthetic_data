@@ -179,3 +179,13 @@ cpg_demo,web_analytics,Browser,1794636656.1750977698,none,none,,unknown_or_anony
 cpg_demo,web_analytics,Browser,189214371.1740069562,none,none,,unknown_or_anonymous_visitor,,,P18,8,Anonymous Explorer
 cpg_demo,web_analytics,Browser,328314383.1759520007,none,none,,unknown_or_anonymous_visitor,,,P18,9,Anonymous Explorer
 cpg_demo,web_analytics,Browser,722622010.1739366060,none,none,,unknown_or_anonymous_visitor,,,P18,10,Anonymous Explorer
+cpg_demo,salesforce,Contact,00380000P19U001,none,none,,loyal_family_shopper,,,P19,1,Stocked-Out Family Shopper
+cpg_demo,salesforce,Contact,00380000P19U002,none,none,,loyal_family_shopper,,,P19,2,Stocked-Out Family Shopper
+cpg_demo,salesforce,Contact,00380000P19U003,none,none,,loyal_family_shopper,,,P19,3,Stocked-Out Family Shopper
+cpg_demo,salesforce,Contact,00380000P19U004,none,none,,loyal_family_shopper,,,P19,4,Stocked-Out Family Shopper
+cpg_demo,salesforce,Contact,00380000P19U005,none,none,,loyal_family_shopper,,,P19,5,Stocked-Out Family Shopper
+cpg_demo,salesforce,Contact,00380000P19U006,none,none,,loyal_family_shopper,,,P19,6,Stocked-Out Family Shopper
+cpg_demo,salesforce,Contact,00380000P19U007,none,none,,loyal_family_shopper,,,P19,7,Stocked-Out Family Shopper
+cpg_demo,salesforce,Contact,00380000P19U008,none,none,,brand_advocate,,,P19,8,Stocked-Out Family Shopper
+cpg_demo,salesforce,Contact,00380000P19U009,none,none,,brand_advocate,,,P19,9,Stocked-Out Family Shopper
+cpg_demo,salesforce,Contact,00380000P19U010,none,none,,brand_advocate,,,P19,10,Stocked-Out Family Shopper

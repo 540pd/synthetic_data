@@ -68,6 +68,9 @@ class Order:
     session: Session | None = None
     ref: str = ""
     status: str = "fulfilled"                      # fulfilled | cancelled (cancelled within hours, before fulfilment)
+    subs: dict = field(default_factory=dict)       # line index (from 1) -> (substitute sku row, quantity, discount) shipped instead
+    unshipped: set = field(default_factory=set)    # line indexes refunded as out of stock
+    exposed: dict = field(default_factory=dict)    # line index -> True when the stock-out had a substitute (for coverage)
 
 
 @dataclass
@@ -99,6 +102,7 @@ class User:
     attempt: int
     metrics: dict = field(default_factory=dict)
     returns: list = field(default_factory=list)
+    realism_salt: int = 0
 
     @property
     def is_boundary(self):
@@ -206,7 +210,7 @@ def _device_for(devices: list, utc: datetime, tz: str, rng):
     return mobile if rng.random() < 0.8 else (desktop or mobile)
 
 
-def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
+def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict, salt: int = 0) -> User:
     rng = np.random.default_rng([prof.number, no, attempt + 1])
     tz = who["time_zone"]
     devices = []
@@ -218,7 +222,8 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
                               f"RD-{int(rng.integers(10000, 99999))}"))
     sends = us_calendar.email_send_days(cfg.months("baseline")[0][0], cfg.data_through, tuple(cfg.email_send_weekdays))
     sessions, orders, order_days = [], [], []
-    rng_r = np.random.default_rng([prof.number, no, attempt, 41])     # returns / cart removals: own stream
+    rng_r = np.random.default_rng([prof.number, no, attempt, 41, salt])   # returns / stock-outs / cart removals: own stream
+    R = {**cfg.returns, **prof.returns}
 
     def when(kind, m0, m1, medium=None, avoid=(), gap=0, only_days=None, exclude_days=()):
         if medium == "email":
@@ -270,7 +275,7 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
                     for sku, qty, disc in o.items:
                         steps += [_product_step(sku), Step("add_to_cart", catalog.PRODUCTS[sku["sub_brand"]]["page_path"],
                                                            {"product": catalog.PRODUCTS[sku["sub_brand"]], "sku": sku, "qty": qty, "discount": disc})]
-                    if rng_r.random() < cfg.returns.get("remove_from_cart_rate", 0):          # second thoughts before checkout
+                    if rng_r.random() < R.get("remove_from_cart_rate", 0):          # second thoughts before checkout
                         alt = [x for x in catalog.SKUS.values() if x["category"] == o.items[0][0]["category"] and x not in [i[0] for i in o.items]]
                         if alt:
                             x = alt[int(rng_r.integers(len(alt)))]
@@ -326,7 +331,7 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict) -> User:
         sessions += phase_sessions
     returns = _returns(cfg, prof, orders, rng_r, tz)
     for r in returns:
-        if r.channel == "web":                                         # return started in the account area: a refund event
+        if r.channel == "web" and r.kind == "return":                  # return started in the account area: a refund event
             start = r.at - timedelta(minutes=int(rng_r.integers(2, 9)))
             steps = [Step("page_view", "/account/orders"), Step("refund", "/account/orders", {"return": r})]
             sessions.append(Session(start, cfg.phase_of(start.date()) or "current", "account", devices[0], "none", steps))
@@ -355,6 +360,30 @@ def _weighted(rng, weights: dict) -> str:
     return keys[int(rng.choice(len(keys), p=[x / sum(p) for x in p]))]
 
 
+def _stockouts(cfg: Config, o: Order, rng, tz, last) -> list:
+    """Lines of an order whose SKU is out of stock on the order's local day: substituted, or refunded as out of stock."""
+    S = cfg.stockouts
+    day = us_calendar.local_date(o.at, tz)
+    out = []
+    for i, (sku, qty, disc) in enumerate(o.items, 1):
+        ep = next((e for e in S.get("episodes", []) if e["sku"] == sku["sku"] and e["from"] <= day <= e["to"]), None)
+        if not ep:
+            continue
+        o.exposed[i] = bool(ep.get("substitute")) and sku["category"] != "Beauty"
+        if o.exposed[i] and rng.random() < S.get("allow_substitution", 0):
+            alt = catalog.SKUS[ep["substitute"]]
+            q = qty * int(ep.get("qty_factor", 1))
+            charged = round(float(sku["list_price_usd"]) * qty - disc, 2)            # the customer pays what they ordered
+            o.subs[i] = (alt, q, round(float(alt["list_price_usd"]) * q - charged, 2))
+        else:
+            o.unshipped.add(i)
+            at = o.at + timedelta(hours=int(rng.integers(18, 44)))               # refunded when the warehouse picks the order
+            if at <= last:
+                out.append(Return(o, at, "credit", "out_of_stock", o.channel,
+                                  [(i, sku, qty, round(float(sku["list_price_usd"]) * qty - disc, 2))]))
+    return out
+
+
 def _returns(cfg: Config, prof: Profile, orders: list, rng, tz) -> list:
     """Cancellations, snack refunds / credits and beauty returns at the configured (benchmark) rates."""
     R = {**cfg.returns, **prof.returns}
@@ -364,8 +393,9 @@ def _returns(cfg: Config, prof: Profile, orders: list, rng, tz) -> list:
         if o.channel in ("web", "app") and rng.random() < R.get("cancel_rate", 0):
             o.status = "cancelled"
             continue
+        out += _stockouts(cfg, o, rng, tz, last)
         local_month = us_calendar.local_date(o.at, tz).month
-        snack = [(i, it) for i, it in enumerate(o.items, 1) if it[0]["category"] in ("Cookies", "Chocolate")]
+        snack = [(i, it) for i, it in enumerate(o.items, 1) if it[0]["category"] in ("Cookies", "Chocolate") and i not in o.unshipped and i not in o.subs]
         heat = R.get("chocolate_heat", {}).get(local_month, 1.0) if any(it[0]["category"] == "Chocolate" for _, it in snack) else 1.0
         if snack and rng.random() < R.get("snack_credit_rate", 0) * heat:
             choc = [x for x in snack if x[1][0]["category"] == "Chocolate"]
@@ -379,7 +409,7 @@ def _returns(cfg: Config, prof: Profile, orders: list, rng, tz) -> list:
             if at <= last:
                 out.append(Return(o, at, "credit", reason, "customer_care", [(i, sku, 1, unit)]))
         for i, (sku, qty, disc) in enumerate(o.items, 1):
-            if sku["category"] == "Beauty" and rng.random() < R.get("beauty_return_rate", 0):
+            if sku["category"] == "Beauty" and i not in o.unshipped and rng.random() < R.get("beauty_return_rate", 0):
                 d0, d1 = R.get("return_days", [5, 30])
                 day = us_calendar.local_date(o.at, tz) + timedelta(days=int(rng.integers(d0, d1 + 1)))
                 at = us_calendar.pick_datetime(rng, "order", day, day, tz)
@@ -423,7 +453,7 @@ def metrics(cfg: Config, u: User) -> dict:
             "better_for_you_units": sum(q for o in os_ for sku, q, _ in o.items if sku["indulgence_tier"] == "better_for_you"),
             "sourcing_claim_units": sum(q for o in os_ for sku, q, _ in o.items if sku["sourcing_claims"]),
             "spend": round(sum(float(sku["list_price_usd"]) * q - d for o in os_ for sku, q, d in o.items) - sum(r.amount for r in rets), 2),
-            "returned_units": sum(q for r in rets for _, _, q, _ in r.lines),
+            "returned_units": sum(q for r in rets if r.reason != "out_of_stock" for _, _, q, _ in r.lines),
             "preference_returned_units": sum(q for r in rets if r.reason in PREFERENCE_REASONS for _, _, q, _ in r.lines),
             "refund_amount": round(sum(r.amount for r in rets), 2),
         }
@@ -457,6 +487,8 @@ def metrics(cfg: Config, u: User) -> dict:
             for sku, q, _ in o.items:
                 p["_mix"][(sku["category"], sku["indulgence_tier"], sku["pack_size"])] += q
         for r in rets:                                     # net units: returned / credited units come off the mix
+            if r.reason == "out_of_stock":                 # wanted but not shipped: preference unchanged
+                continue
             for _, sku, q, _ in r.lines:
                 k = (sku["category"], sku["indulgence_tier"], sku["pack_size"])
                 p["_mix"][k] = p["_mix"].get(k, 0) - q
@@ -519,13 +551,56 @@ def failures(constraints: dict, m: dict) -> list[str]:
     return bad
 
 
-def generate(cfg: Config, prof: Profile, no: int) -> User:
+def generate(cfg: Config, prof: Profile, no: int, salt: int = 0) -> User:
     who = person(cfg, prof, no)
     last = None
     for attempt in range(MAX_ATTEMPTS):
-        u = draw(cfg, prof, no, attempt, who)
+        u = draw(cfg, prof, no, attempt, who, salt)
         u.metrics = metrics(cfg, u)
         last = failures(prof.constraints_for(no), u.metrics)
         if not last:
             return u
     raise RuntimeError(f"{prof.profile_id} user {no}: no draw met the spec after {MAX_ATTEMPTS} attempts; last misses: {last}")
+
+
+# ---------------------------------------------------------------- realism coverage per profile (segment level)
+REQUIRED_EXPECTED = 0.5        # a case is required in a profile when its expected count there is at least this
+
+
+def coverage(cfg: Config, prof: Profile, users: list) -> dict:
+    """case -> (observed, expected) over a profile's users, from the profile's own (segment) rates."""
+    R, S = {**cfg.returns, **prof.returns}, cfg.stockouts
+    kept = [o for u in users for o in u.orders if o.status != "cancelled"]
+    rets = [r for u in users for r in u.returns]
+    online = [o for u in users for o in u.orders if o.channel in ("web", "app")]
+    snack = [o for o in kept if any(s["category"] in ("Cookies", "Chocolate") for s, _, _ in o.items)]
+    heat = lambda o: (R.get("chocolate_heat", {}).get(o.at.month, 1.0)
+                      if any(s["category"] == "Chocolate" for s, _, _ in o.items) else 1.0)
+    beauty = [it for o in kept for i, it in enumerate(o.items, 1) if it[0]["category"] == "Beauty" and i not in o.unshipped]
+    exp_ret = len(beauty) * R.get("beauty_return_rate", 0)
+    with_sub = sum(v for o in kept for v in o.exposed.values())
+    no_sub = sum(not v for o in kept for v in o.exposed.values())
+    allow = S.get("allow_substitution", 0)
+    buys = sum(s.kind == "buy" for u in users for s in u.sessions)
+    return {
+        "cancellation": (sum(o.status == "cancelled" for o in online), len(online) * R.get("cancel_rate", 0)),
+        "snack_credit": (sum(r.kind == "credit" and r.reason != "out_of_stock" for r in rets),
+                         sum(min(1.0, R.get("snack_credit_rate", 0) * heat(o)) for o in snack)),
+        "beauty_return": (sum(r.kind == "return" for r in rets), exp_ret),
+        "web_return": (sum(r.kind == "return" and r.channel == "web" for r in rets),
+                       exp_ret * R.get("beauty_return_via_web", 0) * (1 if prof.identity.web_login else 0)),
+        "substitution": (sum(len(o.subs) for o in kept), with_sub * allow),
+        "out_of_stock_refund": (sum(r.reason == "out_of_stock" for r in rets), with_sub * (1 - allow) + no_sub),
+        "cart_removal": (sum(any(st.event == "remove_from_cart" for st in s.steps) for u in users for s in u.sessions), buys * R.get("remove_from_cart_rate", 0)),
+    }
+
+
+def coverage_misses(cfg: Config, prof: Profile, users: list) -> list:
+    """Cases a profile should show but does not, or shows far more often than its rates allow (keeps totals on design)."""
+    out = []
+    for k, (n, e) in coverage(cfg, prof, users).items():
+        if e >= REQUIRED_EXPECTED and n == 0:
+            out.append(f"{k}: none (expected {e:.1f})")
+        elif abs(n - e) > e ** 0.5 + 1:                 # within about one standard deviation (+1) of the profile's rate
+            out.append(f"{k}: {n} (expected {e:.1f})")
+    return out

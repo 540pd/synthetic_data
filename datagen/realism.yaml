@@ -37,3 +37,5 @@ benchmarks:
      why: "Chocolate melts in transit in summer, not in winter"}
   - {id: R17, metric: median_days_to_return,      kind: value,      expect: [2, 20], min_n: 20,
      why: "Credits are reported within days; returns are sent back within the 30-day window"}
+  - {id: R18, metric: stockout_substitution_share, kind: proportion, expect: [0.5, 0.9], min_n: 20,
+     why: "Most out-of-stock snack lines are substituted when the customer allows it; the rest are refunded (design 75%)"}

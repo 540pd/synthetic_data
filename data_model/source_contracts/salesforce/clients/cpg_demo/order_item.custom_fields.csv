@@ -1,2 +1,3 @@
 api_name,sf_type,required,pii,group,references,picklist_values,description
 Discount_Amount__c,double,false,none,amount,,,Discount applied to this line (promotions)
+Substituted_For__c,reference,false,none,product,Product2,,"Product the customer ordered when the warehouse shipped a substitute (out of stock at fulfilment); empty otherwise"

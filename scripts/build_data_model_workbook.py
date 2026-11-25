@@ -31,7 +31,7 @@ DM = ROOT / "data_model"
 SCH = DM / "data_schema"
 MAP = DM / "mappings" / "cpg_demo"
 OUT = DM / "CDF_Data_Model_Detailed.xlsx"
-VERSION = "2.2"
+VERSION = "2.3"
 AS_OF = date.today().isoformat()
 DOC_URL = "https://claude.ai/artifact/N278hi3tNujqAwHQEfM8Ak"
 CLIENT = "cpg_demo"
@@ -1351,7 +1351,8 @@ table(ws, ["Version", "Date", "Change", "Repo commit"],
       [["1.0", "2026-11-24", "First detailed data model: seed, raw, harmonized, curated (domain + signals), golden (proposed); column dictionary, three mapping sheets, relationships, identity, signals, rules, value maps, decisions.", "schema/customer-model @ 119469d"],
        ["2.0", "2026-11-24", "Golden built (customer_360, customer_need_state, customer_audience, customer_features) for HS01-HS05 and HS08-HS10. New sheets: Subject Areas, Use Cases, Audiences, Evidence Lineage, Data Quality, Volumetrics, Test Coverage, Standards, Glossary. Signal Catalog shows evidence strength and seasonal adjustment; decisions and relationships brought up to date.", "schema/customer-model @ ba615cf"],
        ["2.1", "2026-11-24", "Column changes and usage: Layer Changes, Column Changes (dropped, renamed, standardized, flattened, added, unused at every hop), Column Lineage (raw column to golden), Column Usage, Table Usage (writers, readers, Glue jobs, Athena views); Column Dictionary gains Downstream use and Read by.", "schema/customer-model @ bf34874"],
-       [VERSION, AS_OF, "Returns, refunds and cancellations: Salesforce reduction orders (IsReductionOrder, OriginalOrderId, OriginalOrderItemId, Type Return Order / Credit Order, custom Return_Reason__c) and cancelled orders; GA4 refund event; curated sales_order.order_type / original_order_id / return_reason and sales_order_line.original_order_line_id; signals net of returns with return_orders, returned_units, preference_returned_units, refund_amount; HS03 counter HS03_COUNTER_TRIAL_RETURNED; golden returns_window and refund_amount_window; plausibility PL14-PL16.", f"{BRANCH} @ {COMMIT}"]],
+       ["2.2", "2026-11-25", "Returns, refunds and cancellations: Salesforce reduction orders (IsReductionOrder, OriginalOrderId, OriginalOrderItemId, Type Return Order / Credit Order, custom Return_Reason__c) and cancelled orders; GA4 refund event; curated sales_order.order_type / original_order_id / return_reason and sales_order_line.original_order_line_id; signals net of returns with return_orders, returned_units, preference_returned_units, refund_amount; HS03 counter HS03_COUNTER_TRIAL_RETURNED; golden returns_window and refund_amount_window; plausibility PL14-PL16.", "schema/customer-model @ 25c0b3f"],
+       [VERSION, AS_OF, "Realism gap G01 and realism per profile: OrderItem.Substituted_For__c and Return_Reason__c out_of_stock (supply episodes: substitute or refund at fulfilment); curated sales_order_line.ordered_product_id / is_substitution; signals measure the product ordered, out-of-stock refunds net spend only, new out_of_stock_units and substituted_lines; family_pack_orders threshold 2; plausibility PL17, realism R18; control profile P19; every profile shows the realism cases its segment rates make likely.", f"{BRANCH} @ {COMMIT}"]],
       [10, 12, 110, 30], wrap={2})
 
 # ---------------------------------------------------------------- README content

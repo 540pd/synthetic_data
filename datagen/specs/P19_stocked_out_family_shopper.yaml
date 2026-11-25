@@ -1,0 +1,59 @@
+# P19 Stocked-Out Family Shopper - control for gap G01 (Realism gaps tab of the status doc)
+# Buys the family cookie pack every order in both periods. In the window the pack is out of stock for six weeks
+# (config stockouts, 2026-08-10..2026-09-20): the warehouse ships two sharing packs instead, or refunds the line.
+# Shipped products show the family pack falling; what the customer ordered does not change. No Hidden Signal may fire.
+profile_id: P19
+name: Stocked-Out Family Shopper
+use_case: none
+role: control
+
+users:
+  count: 10
+  personas: [loyal_family_shopper, loyal_family_shopper, loyal_family_shopper, loyal_family_shopper, loyal_family_shopper,
+             loyal_family_shopper, loyal_family_shopper, brand_advocate, brand_advocate, brand_advocate]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2022-06-01, 2025-03-31]
+  loyalty: {tiers: [silver, silver, gold], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [family_young_children, 4, established_family]
+    - [family_teens, 5, established_family]
+    - [family_young_children, 3, established_family]
+  declared_preferences: {values: [treats, value], updated: M-14}
+  preferred_category: [cookies]
+
+phases:
+  baseline: &family
+    orders_per_month: [3, 3]                     # a steady routine: only the stock-out moves what ships
+    channel_mix: {web: 0.5, app: 0.5}
+    basket:
+      - {skus: [CKI-IND-FAM-600], qty: [1, 2]}                       # the family pack, every order
+      - {skus: [CHO-CLA-SHR-300], qty: [1, 1], share_of_orders: 0.3}
+    browse_sessions_per_month: [0, 1]
+    traffic: {organic: 0.35, email: 0.4, none: 0.25}
+  window: *family
+  current:
+    <<: *family
+    orders_per_month: [1, 2]
+
+constraints:
+  baseline.orders: ">= 8"
+  window.orders: ">= 8"
+  window.family_pack_orders: ">= 8"                     # every order asks for the family pack
+  window.promotion_orders: "== 0"
+  window.theme_views.balance_or_wellness: "== 0"
+  window.question_searches: "== 0"
+  profile.declared_balance_in_window: "false"
+
+expect:
+  must_not: [HS02_ORD_FAMILY_PACK_DECLINE, HS05_ORD_FAVOURITE_DECLINING, HS05_COUNTER_CATEGORY_EXIT,
+             HS01_ORD_PACK_MIX, HS01_ORD_CO_PURCHASE, HS01_WEB_THEME_MIX, HS01_PROFILE_DECLARED_BALANCE]
+  golden: {hs01_status: "!supported", hs02_status: "!supported", hs03_status: "!supported", hs04_status: "!supported", hs05_status: "!supported", hs08_status: "!supported", hs09_status: "!supported", hs10_status: "!supported", need_state.confidence: "none|low"}

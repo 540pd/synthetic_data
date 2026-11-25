@@ -330,6 +330,7 @@ salesforce_order_item,OriginalOrderItemId,reference,salesforce_order_item,origin
 salesforce_order_item,PricebookEntryId,reference,salesforce_order_item,pricebook_entry_id,string,Direct,PricebookEntryId -> trim,T01,none,Price book entry
 salesforce_order_item,Product2Id,reference,salesforce_order_item,product_id,string,Renamed,Product2Id -> trim,"D01, T01",none,Product
 salesforce_order_item,Quantity,double,salesforce_order_item,quantity,number,Type cast,Quantity -> to_number,T12,none,Quantity
+salesforce_order_item,Substituted_For__c,,salesforce_order_item,substituted_for,string,Direct,Substituted_For__c -> trim,T01,none,Product the customer ordered when the warehouse shipped a substitute (out of stock at fulfilment); empty otherwise
 salesforce_order_item,SystemModstamp,datetime,salesforce_order_item,system_modstamp,datetime,Type cast,SystemModstamp -> to_datetime_utc,T11,none,System modification timestamp
 salesforce_order_item,TotalPrice,double,salesforce_order_item,total_price,number,Type cast,TotalPrice -> to_number,T12,none,Quantity x UnitPrice
 salesforce_order_item,UnitPrice,double,salesforce_order_item,unit_price,number,Type cast,UnitPrice -> to_number,T12,none,Unit selling price

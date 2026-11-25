@@ -19,7 +19,7 @@ def raw():
     products = {p["Id"]: p for p in read("salesforce_product")}
     lines = defaultdict(list)
     for li in read("salesforce_order_item"):
-        lines[li["OrderId"]].append(products[li["Product2Id"]])
+        lines[li["OrderId"]].append(products[li["Substituted_For__c"] or li["Product2Id"]])
     contacts = {c["Id"]: c for c in read("contact")}
     tz = {p[1]: p[5] for p in catalog.PLACES["US"]}          # state -> time zone
     phase = lambda s: cfg.phase_of(date.fromisoformat(s[:10]))

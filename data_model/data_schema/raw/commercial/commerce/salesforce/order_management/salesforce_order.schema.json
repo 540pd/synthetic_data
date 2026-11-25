@@ -617,7 +617,8 @@
         "wrong_item",
         "did_not_suit",
         "skin_reaction",
-        "changed_mind"
+        "changed_mind",
+        "out_of_stock"
       ],
       "type": [
         "string",

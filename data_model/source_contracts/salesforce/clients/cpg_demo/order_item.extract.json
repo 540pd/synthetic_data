@@ -41,7 +41,8 @@
     "LastModifiedDate",
     "LastModifiedById",
     "SystemModstamp",
-    "Discount_Amount__c"
+    "Discount_Amount__c",
+    "Substituted_For__c"
   ],
   "dropped_from_extract": {
     "fields": [

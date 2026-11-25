@@ -17,7 +17,9 @@ def raw():
     months = [m0 for ph in ("baseline", "window") for m0, _ in cfg.months(ph)]
     month_ix = lambda s: next((i for i, m in enumerate(months) if (m.year, m.month) == (int(s[:4]), int(s[5:7]))), None)
     orders = defaultdict(list)
-    for o in sales_orders(read("salesforce_order")):
+    for o in read("salesforce_order"):                 # placed orders: the designed rhythm (a cancelled re-entry still came back)
+        if o["IsReductionOrder"] == "true":
+            continue
         orders[o["BillToContactId"]].append((month_ix(o["OrderedDate"]), float(o["TotalAmount"]), bool(o["Promotion_Code__c"])))
     login = {u["Id"]: u["contactid"] for u in json.loads(written["salesforce_user"][0].read_text()) if u.get("contactid")}
     levels = defaultdict(lambda: defaultdict(int))

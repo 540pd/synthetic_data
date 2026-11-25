@@ -117,6 +117,12 @@
               "transform": [
                 "to_number"
               ]
+            },
+            "substituted_for": {
+              "from": "Substituted_For__c",
+              "transform": [
+                "trim"
+              ]
             }
           }
         }

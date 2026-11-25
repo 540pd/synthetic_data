@@ -44,6 +44,9 @@ phases:
   window: *promo
   current: *promo
 
+# Segment realism: promotion-led family orders are placed on impulse and cancelled more often (design 3%).
+returns: {cancel_rate: 0.03}
+
 constraints:
   baseline.promotion_orders: ">= 2"       # promotions drive buying in both periods
   window.promotion_orders: ">= 2"

@@ -138,8 +138,13 @@ def measure(cfg) -> dict:
     m["melted_credits_in_summer"] = (sum(_utc(o["OrderedDate"]).month in (6, 7, 8, 9) for o in melted), len(melted))
     by_id = {o["Id"]: o for o in all_orders}
     lag = [(_utc(o["OrderedDate"]) - _utc(by_id[o["OriginalOrderId"]]["OrderedDate"])).total_seconds() / 86400
-           for o in reduction if o["OriginalOrderId"] in by_id]
+           for o in reduction if o["OriginalOrderId"] in by_id and o["Return_Reason__c"] != "out_of_stock"]
     m["median_days_to_return"] = (statistics.median(lag) if lag else None, len(lag))
+    # stock-outs: substituted vs refunded affected lines
+    subs = sum(bool(li.get("Substituted_For__c")) for o in kept for li in lines[o["Id"]])
+    oos_snack = sum(1 for o in reduction if o["Return_Reason__c"] == "out_of_stock"
+                    for li in lines[o["Id"]] if products[li["Product2Id"]]["Family"] in ("Cookies", "Chocolate"))
+    m["stockout_substitution_share"] = (subs, subs + oos_snack)
     return m
 
 

@@ -35,7 +35,7 @@ customer_purchase_monthly,customer_id,string,true,true,,customer of the order (t
 customer_purchase_monthly,month,string,true,true,,format(ordered_at; 'YYYY-MM'),Calendar month
 customer_purchase_monthly,orders,integer,true,false,,count(valid_order): sales only (cancelled orders and return / credit orders excluded),Orders
 customer_purchase_monthly,spend,number,true,false,,"sum(total_amount of valid_order) + sum(total_amount of return / credit orders, negative): net of refunds (order currency; not converted)",Spend net of returns and credits
-customer_purchase_monthly,units,number,true,false,,sum(quantity) on sales minus units returned or credited in the month,Units net of returns and credits
+customer_purchase_monthly,units,number,true,false,,sum(quantity) on sales minus units returned or credited in the month (out-of-stock refunds excluded: the customer still chose them),Units net of returns and credits
 customer_purchase_monthly,web_orders,integer,true,false,,count(sales_channel = web),Web orders
 customer_purchase_monthly,app_orders,integer,true,false,,count(sales_channel = app),App orders
 customer_purchase_monthly,customer_care_orders,integer,true,false,,count(sales_channel = customer_care),Customer care orders
@@ -52,9 +52,11 @@ customer_purchase_monthly,repeat_sku_lines,integer,true,false,,count(order lines
 customer_purchase_monthly,favourite_category_orders,integer,true,false,,count(orders with a line in the customer's favourite category: the baseline category holding >= 60% of baseline units; 0 without a clear favourite),Orders in the favourite category
 customer_purchase_monthly,sourcing_claim_units,number,true,false,,sum(quantity of products with a product_claim of claim_type sourcing),Units with a sourcing claim
 customer_purchase_monthly,return_orders,integer,true,false,,count(sales_order where order_type in (return; credit)) by the return date,Return and credit orders
-customer_purchase_monthly,returned_units,number,true,false,,sum(-quantity) on return and credit lines,Units returned or credited
+customer_purchase_monthly,returned_units,number,true,false,,"sum(-quantity) on return and credit lines, out-of-stock refunds excluded",Units returned or credited
 customer_purchase_monthly,preference_returned_units,number,true,false,,sum(-quantity) on return lines with return_reason in (did_not_suit; skin_reaction; changed_mind),Units returned because the product did not fit the person
 customer_purchase_monthly,refund_amount,number,true,false,,sum(-total_amount) of return and credit orders (order currency),Amount refunded or credited
+customer_purchase_monthly,out_of_stock_units,number,true,false,,sum(-quantity) on credit lines with return_reason = out_of_stock (wanted but not shipped; not netted from units or mix),Units refunded because they were out of stock
+customer_purchase_monthly,substituted_lines,integer,true,false,,count(sales_order_line where is_substitution) on valid orders,Lines the warehouse shipped as a substitute
 customer_purchase_monthly,as_of_date,date,true,false,,max(as_of_date),Snapshot date
 customer_purchase_mix_monthly,customer_id,string,true,true,,customer of the order,Customer
 customer_purchase_mix_monthly,month,string,true,true,,format(ordered_at; 'YYYY-MM'),Calendar month

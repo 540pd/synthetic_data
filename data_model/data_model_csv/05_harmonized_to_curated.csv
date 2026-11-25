@@ -60,10 +60,12 @@ salesforce_order,total_amount,commerce,sales_order,total_amount,number,Direct,to
 (every source),,commerce,sales_order_line,source_record_id,string,Lineage,added by the curated engine,,C07
 (every source),,commerce,sales_order_line,source_system,string,Lineage,added by the curated engine,,C07
 salesforce_order_item,discount_amount,commerce,sales_order_line,discount_amount,number,Direct,discount_amount,,
+salesforce_order_item,substituted_for,commerce,sales_order_line,is_substitution,,Derived,first non-null of: substituted_for -> is_not_null | constant false,,"C03, T16, C02"
 salesforce_order_item,total_price,commerce,sales_order_line,line_amount,number,Direct,total_price,,
 salesforce_order_item,list_price,commerce,sales_order_line,list_price,number,Direct,list_price,,
 salesforce_order_item,order_id,commerce,sales_order_line,order_id,string,Generated id,template 'salesforce:Order:{order_id}',,C01
 salesforce_order_item,order_item_id,commerce,sales_order_line,order_line_id,string,Generated id,template 'salesforce:OrderItem:{order_item_id}',,C01
+salesforce_order_item,"substituted_for, product_id",commerce,sales_order_line,ordered_product_id,,Derived,first non-null of: template 'salesforce:Product2:{substituted_for}' | template 'salesforce:Product2:{product_id}',,"C03, C01"
 salesforce_order_item,original_order_item_id,commerce,sales_order_line,original_order_line_id,,Generated id,template 'salesforce:OrderItem:{original_order_item_id}',,C01
 salesforce_order_item,product_id,commerce,sales_order_line,product_id,string,Generated id,template 'salesforce:Product2:{product_id}',,C01
 salesforce_order_item,quantity,commerce,sales_order_line,quantity,number,Direct,quantity,,

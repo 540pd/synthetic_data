@@ -56,7 +56,7 @@ def per_contact_measures(raw):
         lines[li["OrderId"]].append(li)
     for o in raw["orders"]:
         k = (o["BillToContactId"], phase(cfg, o["OrderedDate"]))
-        ls = [(li, raw["products"][li["Product2Id"]]) for li in lines[o["Id"]]]
+        ls = [(li, raw["products"][li["Substituted_For__c"] or li["Product2Id"]]) for li in lines[o["Id"]]]
         tiers = {p["Indulgence_Tier__c"] for _, p in ls}
         m[k]["orders"] += 1
         m[k]["indulgent_orders"] += "indulgent" in tiers
