@@ -62,6 +62,8 @@ def build(spec_path, client):
         if raw in replaced:
             continue
         name = rename.get(raw) or column_name(raw)
+        if name in cols and cols[name].get("raw") not in (None, raw):           # two raw fields, one column: refuse, never overwrite
+            raise SystemExit(f"{spec['dataset']}: {raw} and {cols[name]['raw']} both map to '{name}'; add a rename to the harmonize spec")
         t = p.get("x-sf-type", "string")
         nullable = isinstance(p["type"], list) and "null" in p["type"]
         steps = CAST.get(t, ["trim"])

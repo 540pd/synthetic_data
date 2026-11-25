@@ -208,7 +208,7 @@ Raw -> Harmonized,Raw,clickstream_events,event_ts,Kept + type cast,clickstream_e
 Raw -> Harmonized,Raw,clickstream_events,ingestion_ts,Kept + type cast,clickstream_events,ingestion_ts,ingestion_ts -> to_datetime_utc
 Raw -> Harmonized,Raw,clickstream_events,eventId,Name standardized (snake_case),clickstream_events,event_id,eventId -> trim
 Raw -> Harmonized,Raw,clickstream_events,eventName,Name standardized (snake_case),clickstream_events,event_name,eventName -> trim
-Raw -> Harmonized,Raw,clickstream_events,eventProperties{category},Flattened,clickstream_events,event_category,eventProperties{category} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventCategory,Name standardized (snake_case),clickstream_events,event_category,eventCategory -> trim
 Raw -> Harmonized,Raw,clickstream_events,eventHitCount,Name standardized (snake_case) + type cast,clickstream_events,event_hit_count,eventHitCount -> to_int
 Raw -> Harmonized,Raw,clickstream_events,userId,Renamed,clickstream_events,web_user_id,userId -> trim
 Raw -> Harmonized,Raw,clickstream_events,gaClientId,Name standardized (snake_case) + type cast,clickstream_events,ga_client_id,gaClientId -> to_string -> trim
@@ -252,6 +252,7 @@ Raw -> Harmonized,Raw,clickstream_events,eventProperties{percent_scrolled},Flatt
 Raw -> Harmonized,Raw,clickstream_events,eventProperties{content_id},Flattened,clickstream_events,event_content_id,eventProperties{content_id} -> trim
 Raw -> Harmonized,Raw,clickstream_events,eventProperties{product_id},Flattened,clickstream_events,event_product_id,eventProperties{product_id} -> trim
 Raw -> Harmonized,Raw,clickstream_events,eventProperties{product_name},Flattened,clickstream_events,event_product_name,eventProperties{product_name} -> trim
+Raw -> Harmonized,Raw,clickstream_events,eventProperties{category},Flattened,clickstream_events,event_product_category,eventProperties{category} -> trim
 Raw -> Harmonized,Raw,clickstream_events,eventProperties{product_family},Flattened,clickstream_events,event_product_family,eventProperties{product_family} -> trim
 Raw -> Harmonized,Raw,clickstream_events,eventProperties{order_product_key},Flattened,clickstream_events,event_order_product_key,eventProperties{order_product_key} -> trim
 Raw -> Harmonized,Raw,clickstream_events,eventProperties{price},Flattened + type cast,clickstream_events,event_price,eventProperties{price} -> to_number
@@ -412,7 +413,6 @@ Raw -> Harmonized,Raw,salesforce_user,Address,Dropped,,,"Not carried: compound f
 Raw -> Harmonized,Raw,salesforce_user,UserPreferencesShowStreetAddressToExternalUsers,Dropped,,,Excluded: 'preference_flag' field group
 Raw -> Harmonized,Raw,salesforce_user,OfflineTrialExpirationDate,Dropped,,,Excluded: 'other' field group
 Raw -> Harmonized,Raw,salesforce_user,lastname_1,Dropped,,,Excluded by harmonize spec
-Raw -> Harmonized,Raw,clickstream_events,eventCategory,Dropped,,,Not carried: harmonized event_category is taken from eventProperties{category} (review)
 Raw -> Harmonized,Raw,clickstream_events,customerId,Dropped,,,Excluded by harmonize spec
 Raw -> Harmonized,Raw,clickstream_events,consents.vendors[].name,Dropped,,,Not carried: vendor-level consent not used
 Raw -> Harmonized,Raw,clickstream_events,consents.vendors[].isConsented,Dropped,,,Not carried: vendor-level consent not used
@@ -607,7 +607,7 @@ Harmonized -> Curated,Harmonized,clickstream_events,event_ts,Renamed,digital_eve
 Harmonized -> Curated,Harmonized,clickstream_events,event_ts,Renamed,identity_link,first_seen_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,clickstream_events,ingestion_ts,Renamed,digital_event,received_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,clickstream_events,event_id,Used to derive,digital_event,event_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
-Harmonized -> Curated,Harmonized,clickstream_events,event_category,Dropped,,,Superseded: curated uses the standardized column product_category; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,clickstream_events,event_category,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,clickstream_events,event_hit_count,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,clickstream_events,web_user_id,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,clickstream_events,web_user_id,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
@@ -652,6 +652,7 @@ Harmonized -> Curated,Harmonized,clickstream_events,event_percent_scrolled,Renam
 Harmonized -> Curated,Harmonized,clickstream_events,event_content_id,Renamed,digital_event,content_id,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,clickstream_events,event_product_id,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,clickstream_events,event_product_name,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,event_product_category,Dropped,,,Superseded: curated uses the standardized column product_category; the source value stays in harmonized for audit
 Harmonized -> Curated,Harmonized,clickstream_events,event_product_family,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,clickstream_events,event_order_product_key,Renamed,digital_event,product_key,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,clickstream_events,event_price,Renamed,digital_event,unit_price,Copied as is under the source-agnostic business name

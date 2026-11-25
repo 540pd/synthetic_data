@@ -69,6 +69,7 @@
     "event_content_id",
     "event_product_id",
     "event_product_name",
+    "event_product_category",
     "event_product_family",
     "event_order_product_key",
     "event_price",
@@ -113,6 +114,7 @@
     "ingestion_ts",
     "event_id",
     "event_name",
+    "event_category",
     "event_hit_count",
     "ga_client_id",
     "visit_id",
@@ -202,20 +204,19 @@
       }
     },
     "event_category": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Product category",
+      "type": "string",
+      "description": "Event category",
       "x-harmonized-type": "string",
-      "x-raw-field": "eventProperties{category}",
+      "x-raw-field": "eventCategory",
       "x-raw-allowed-values": [
-        "Cookies",
-        "Chocolate",
-        "Beauty"
+        "navigation",
+        "discovery",
+        "engagement",
+        "commerce",
+        "account"
       ],
       "x-standardization": {
-        "from": "eventProperties{category}",
+        "from": "eventCategory",
         "transform": [
           "trim"
         ]
@@ -881,6 +882,26 @@
       "x-raw-field": "eventProperties{product_name}",
       "x-standardization": {
         "from": "eventProperties{product_name}",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "event_product_category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product category",
+      "x-harmonized-type": "string",
+      "x-raw-field": "eventProperties{category}",
+      "x-raw-allowed-values": [
+        "Cookies",
+        "Chocolate",
+        "Beauty"
+      ],
+      "x-standardization": {
+        "from": "eventProperties{category}",
         "transform": [
           "trim"
         ]

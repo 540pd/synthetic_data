@@ -347,7 +347,7 @@ clickstream_events,device.osVersion,string,clickstream_events,device_os_version,
 clickstream_events,device.screenHeight,double,clickstream_events,device_screen_height,number,"Flattened, Type cast",device.screenHeight -> to_number,"D03, T12",none,Screen height (px)
 clickstream_events,device.screenWidth,double,clickstream_events,device_screen_width,number,"Flattened, Type cast",device.screenWidth -> to_number,"D03, T12",none,Screen width (px)
 clickstream_events,device.deviceType,picklist,clickstream_events,device_type,string,"Flattened, Value mapped, Standardized",device.deviceType -> trim -> lower -> map(web_device_type),"D03, T01, T02, T08",none,Device type
-clickstream_events,eventProperties{category},picklist,clickstream_events,event_category,string,Flattened,eventProperties{category} -> trim,"D03, T01",none,Product category
+clickstream_events,eventCategory,picklist,clickstream_events,event_category,string,Direct,eventCategory -> trim,T01,none,Event category
 clickstream_events,eventProperties{content_id},string,clickstream_events,event_content_id,string,Flattened,eventProperties{content_id} -> trim,"D03, T01",none,Id of the article / recipe / content item (select_content)
 clickstream_events,eventProperties{coupon},string,clickstream_events,event_coupon,string,Flattened,eventProperties{coupon} -> trim,"D03, T01",none,Promotion code applied
 clickstream_events,eventProperties{currency},picklist,clickstream_events,event_currency,string,Flattened,eventProperties{currency} -> trim,"D03, T01",none,Currency
@@ -362,6 +362,7 @@ clickstream_events,eventProperties{page_section},string,clickstream_events,event
 clickstream_events,eventProperties{page_type},picklist,clickstream_events,event_page_type,string,Flattened,eventProperties{page_type} -> trim,"D03, T01",none,Template of the page the event fired on
 clickstream_events,eventProperties{percent_scrolled},int,clickstream_events,event_percent_scrolled,integer,"Flattened, Type cast",eventProperties{percent_scrolled} -> to_int,"D03, T13",none,Scroll depth reached (scroll events; 25/50/75/90)
 clickstream_events,eventProperties{price},double,clickstream_events,event_price,number,"Flattened, Type cast",eventProperties{price} -> to_number,"D03, T12",none,Unit price
+clickstream_events,eventProperties{category},picklist,clickstream_events,event_product_category,string,Flattened,eventProperties{category} -> trim,"D03, T01",none,Product category
 clickstream_events,eventProperties{product_family},string,clickstream_events,event_product_family,string,Flattened,eventProperties{product_family} -> trim,"D03, T01",none,Brand / product family
 clickstream_events,eventProperties{product_id},string,clickstream_events,event_product_id,string,Flattened,eventProperties{product_id} -> trim,"D03, T01",none,Product (sub-brand) id; the pack-level SKU is in sku
 clickstream_events,eventProperties{product_name},string,clickstream_events,event_product_name,string,Flattened,eventProperties{product_name} -> trim,"D03, T01",none,Product name
@@ -421,4 +422,3 @@ clickstream_events,consents.vendors[].id,string,,,,Not carried,Not carried: vend
 clickstream_events,consents.vendors[].isConsented,boolean,,,,Not carried,Not carried: vendor-level consent not used,,none,Vendor consented
 clickstream_events,consents.vendors[].name,string,,,,Not carried,Not carried: vendor-level consent not used,,none,Vendor name
 clickstream_events,customerId,string,,,,Not carried,Excluded by harmonize spec,D02,none,Platform customer id (often a copy of userId)
-clickstream_events,eventCategory,picklist,,,,Not carried,Not carried: harmonized event_category is taken from eventProperties{category} (review),,none,Event category

@@ -142,7 +142,7 @@ Raw,consumer / digital_engagement,clickstream_events,1,event_ts,string,datetime,
 Raw,consumer / digital_engagement,clickstream_events,2,ingestion_ts,string,datetime,Y,N,,none,event,,^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$,When the platform received the event,,Built,Used downstream,harmonize.py
 Raw,consumer / digital_engagement,clickstream_events,3,eventId,string,string,Y,Y,,none,event,,,Event id (unique per event; at-least-once delivery may repeat it),,Built,Used downstream,harmonize.py
 Raw,consumer / digital_engagement,clickstream_events,4,eventName,string,picklist,Y,N,,none,event,page_view;view_item;view_item_list;search;select_content;scroll;add_to_cart;remove_from_cart;begin_checkout;purchase;login;sign_up;share;view_promotion;select_promotion,,Event name (GA4-style recommended names),,Built,Used downstream,harmonize.py
-Raw,consumer / digital_engagement,clickstream_events,5,eventCategory,string,picklist,Y,N,,none,event,navigation;discovery;engagement;commerce;account,,Event category,,Built,Not used downstream,
+Raw,consumer / digital_engagement,clickstream_events,5,eventCategory,string,picklist,Y,N,,none,event,navigation;discovery;engagement;commerce;account,,Event category,,Built,Used downstream,harmonize.py
 Raw,consumer / digital_engagement,clickstream_events,6,eventHitCount,integer,int,Y,N,,none,event,,,Hits aggregated into this event,,Built,Used downstream,harmonize.py
 Raw,consumer / digital_engagement,clickstream_events,7,userId,string,string,N,N,,none,identity,,,Platform user id; set only when the visitor is identified,,Built,Used downstream,harmonize.py
 Raw,consumer / digital_engagement,clickstream_events,8,customerId,string,string,N,N,,none,identity,,,Platform customer id (often a copy of userId),,Built,Not used downstream,
@@ -544,7 +544,7 @@ Harmonized,consumer / digital_engagement,clickstream_events,3,event_ts,datetime,
 Harmonized,consumer / digital_engagement,clickstream_events,4,ingestion_ts,datetime,,Y,N,,none,,,,When the platform received the event,,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / digital_engagement,clickstream_events,5,event_id,string,,Y,Y,,none,,,,Event id (unique per event; at-least-once delivery may repeat it),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,consumer / digital_engagement,clickstream_events,6,event_name,string,,Y,N,,none,,,,Event name (GA4-style recommended names),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
-Harmonized,consumer / digital_engagement,clickstream_events,7,event_category,string,,N,N,,none,,,,Product category,,Built,Not used downstream,
+Harmonized,consumer / digital_engagement,clickstream_events,7,event_category,string,,Y,N,,none,,,,Event category,,Built,Not used downstream,
 Harmonized,consumer / digital_engagement,clickstream_events,8,event_hit_count,integer,,Y,N,,none,,,,Hits aggregated into this event,,Built,Not used downstream,
 Harmonized,consumer / digital_engagement,clickstream_events,9,web_user_id,string,,N,N,,none,,,,Platform user id; set only when the visitor is identified,,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / digital_engagement,clickstream_events,10,ga_client_id,string,,Y,N,,quasi,,,,Browser cookie id; stable per browser across visits,,Built,Used downstream,build_curated_domain.py
@@ -588,40 +588,41 @@ Harmonized,consumer / digital_engagement,clickstream_events,47,event_percent_scr
 Harmonized,consumer / digital_engagement,clickstream_events,48,event_content_id,string,,N,N,,none,,,,Id of the article / recipe / content item (select_content),,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / digital_engagement,clickstream_events,49,event_product_id,string,,N,N,,none,,,,Product (sub-brand) id; the pack-level SKU is in sku,,Built,Not used downstream,
 Harmonized,consumer / digital_engagement,clickstream_events,50,event_product_name,string,,N,N,,none,,,,Product name,,Built,Not used downstream,
-Harmonized,consumer / digital_engagement,clickstream_events,51,event_product_family,string,,N,N,,none,,,,Brand / product family,,Built,Not used downstream,
-Harmonized,consumer / digital_engagement,clickstream_events,52,event_order_product_key,string,,N,N,,none,,,,Product key as used by order management (brand-sub_brand),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,53,event_price,number,,N,N,,none,,,,Unit price,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,54,event_currency,string,,N,N,,none,,,,Currency,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,55,event_quantity,integer,,N,N,,none,,,,Quantity,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,56,event_sku,string,,N,N,,none,,,,SKU chosen when adding to cart (pack-level product code),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,57,event_item_variant,string,,N,N,,none,,,,Pack size of the SKU (GA4 item_variant),,Built,Not used downstream,
-Harmonized,consumer / digital_engagement,clickstream_events,58,event_coupon,string,,N,N,,none,,,,Promotion code applied,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,59,event_discount,number,,N,N,,none,,,,Discount amount on the line,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,60,event_transaction_id,string,,N,N,,none,,,,Web order id (purchase),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
-Harmonized,consumer / digital_engagement,clickstream_events,61,event_value,number,,N,N,,none,,,,Order value (purchase),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,62,event_social_post_id,string,,N,N,,none,,,,Sprinklr post id the visit came from (social sessions),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,63,event_social_message_id,string,,N,N,,none,,,,Sprinklr message id,,Built,Not used downstream,
-Harmonized,consumer / digital_engagement,clickstream_events,64,event_social_platform,string,,N,N,,none,,,,Social platform,,Built,Not used downstream,
-Harmonized,consumer / digital_engagement,clickstream_events,65,page_brand,string,,N,N,,none,,,,Brand the page belongs to,,Built,Not used downstream,
-Harmonized,consumer / digital_engagement,clickstream_events,66,page_market,string,,N,N,,none,,,,Site market,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,67,page_category,string,,N,N,,none,,,,Page category (Brand = corporate / cross-category content),,Built,Not used downstream,
-Harmonized,consumer / digital_engagement,clickstream_events,68,page_sub_brand,string,,N,N,,none,,,,Sub-brand the page belongs to,,Built,Not used downstream,
-Harmonized,consumer / digital_engagement,clickstream_events,69,page_content_group,string,,N,N,,none,,,,Site section (GA4 content_group),,Built,Not used downstream,
-Harmonized,consumer / digital_engagement,clickstream_events,70,page_content_topic,string,,N,N,,none,,,,Editorial topic of the page (client taxonomy; mapped to the canonical content topic list),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,71,page_occasion,string,,N,N,,none,,,,Consumption occasion the page is about,,Built,Not used downstream,
-Harmonized,consumer / digital_engagement,clickstream_events,72,page_content_level,string,,N,N,,none,,,,Depth of the page for someone building a routine (editorial tag; how-to and routine content only),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,73,event_type,string,,Y,N,,none,,,,Event type (shared value list),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,74,traffic_medium,string,,N,N,,none,,organic;paid_search;social;email;referral;display;affiliate;direct;unknown,,Traffic medium (shared value list),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,75,device_type,string,,N,N,,none,,mobile;desktop;tablet;other,,Device type,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,76,geo_country_code,string,,N,N,,quasi,,,,IP country ISO-2,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,77,page_type,string,,N,N,,none,,home;listing;product_detail;article;recipe;nutrition;search_results;cart;checkout;account;other,,Page template (shared value list),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,78,content_group,string,,N,N,,none,,shop;product;inspiration;nutrition;recipes;occasions;sustainability;account;other,,Site section (shared value list),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,79,content_topic,string,,N,N,,none,,indulgence;balance;nutrition;portion;restriction;occasion_ideas;recipes;gifting;sourcing;sustainability;self_care;product_info,,Content topic (shared catalogue),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,80,occasion,string,,N,N,,none,,coffee_break;after_dinner;tv_evening;sharing;gifting;lunchbox;other,,Occasion (shared value list),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,81,product_category,string,,N,N,,none,,cookies;chocolate;beauty;other,,Product category (shared value list),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,82,consent_analytics,boolean,,N,N,,none,,,,Analytics purpose consented,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,83,consent_personalization,boolean,,N,N,,none,,,,Personalization purpose consented,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / digital_engagement,clickstream_events,84,consent_advertising,boolean,,N,N,,none,,,,Advertising purpose consented,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,51,event_product_category,string,,N,N,,none,,,,Product category,,Built,Not used downstream,
+Harmonized,consumer / digital_engagement,clickstream_events,52,event_product_family,string,,N,N,,none,,,,Brand / product family,,Built,Not used downstream,
+Harmonized,consumer / digital_engagement,clickstream_events,53,event_order_product_key,string,,N,N,,none,,,,Product key as used by order management (brand-sub_brand),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,54,event_price,number,,N,N,,none,,,,Unit price,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,55,event_currency,string,,N,N,,none,,,,Currency,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,56,event_quantity,integer,,N,N,,none,,,,Quantity,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,57,event_sku,string,,N,N,,none,,,,SKU chosen when adding to cart (pack-level product code),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,58,event_item_variant,string,,N,N,,none,,,,Pack size of the SKU (GA4 item_variant),,Built,Not used downstream,
+Harmonized,consumer / digital_engagement,clickstream_events,59,event_coupon,string,,N,N,,none,,,,Promotion code applied,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,60,event_discount,number,,N,N,,none,,,,Discount amount on the line,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,61,event_transaction_id,string,,N,N,,none,,,,Web order id (purchase),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
+Harmonized,consumer / digital_engagement,clickstream_events,62,event_value,number,,N,N,,none,,,,Order value (purchase),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,63,event_social_post_id,string,,N,N,,none,,,,Sprinklr post id the visit came from (social sessions),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,64,event_social_message_id,string,,N,N,,none,,,,Sprinklr message id,,Built,Not used downstream,
+Harmonized,consumer / digital_engagement,clickstream_events,65,event_social_platform,string,,N,N,,none,,,,Social platform,,Built,Not used downstream,
+Harmonized,consumer / digital_engagement,clickstream_events,66,page_brand,string,,N,N,,none,,,,Brand the page belongs to,,Built,Not used downstream,
+Harmonized,consumer / digital_engagement,clickstream_events,67,page_market,string,,N,N,,none,,,,Site market,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,68,page_category,string,,N,N,,none,,,,Page category (Brand = corporate / cross-category content),,Built,Not used downstream,
+Harmonized,consumer / digital_engagement,clickstream_events,69,page_sub_brand,string,,N,N,,none,,,,Sub-brand the page belongs to,,Built,Not used downstream,
+Harmonized,consumer / digital_engagement,clickstream_events,70,page_content_group,string,,N,N,,none,,,,Site section (GA4 content_group),,Built,Not used downstream,
+Harmonized,consumer / digital_engagement,clickstream_events,71,page_content_topic,string,,N,N,,none,,,,Editorial topic of the page (client taxonomy; mapped to the canonical content topic list),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,72,page_occasion,string,,N,N,,none,,,,Consumption occasion the page is about,,Built,Not used downstream,
+Harmonized,consumer / digital_engagement,clickstream_events,73,page_content_level,string,,N,N,,none,,,,Depth of the page for someone building a routine (editorial tag; how-to and routine content only),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,74,event_type,string,,Y,N,,none,,,,Event type (shared value list),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,75,traffic_medium,string,,N,N,,none,,organic;paid_search;social;email;referral;display;affiliate;direct;unknown,,Traffic medium (shared value list),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,76,device_type,string,,N,N,,none,,mobile;desktop;tablet;other,,Device type,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,77,geo_country_code,string,,N,N,,quasi,,,,IP country ISO-2,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,78,page_type,string,,N,N,,none,,home;listing;product_detail;article;recipe;nutrition;search_results;cart;checkout;account;other,,Page template (shared value list),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,79,content_group,string,,N,N,,none,,shop;product;inspiration;nutrition;recipes;occasions;sustainability;account;other,,Site section (shared value list),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,80,content_topic,string,,N,N,,none,,indulgence;balance;nutrition;portion;restriction;occasion_ideas;recipes;gifting;sourcing;sustainability;self_care;product_info,,Content topic (shared catalogue),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,81,occasion,string,,N,N,,none,,coffee_break;after_dinner;tv_evening;sharing;gifting;lunchbox;other,,Occasion (shared value list),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,82,product_category,string,,N,N,,none,,cookies;chocolate;beauty;other,,Product category (shared value list),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,83,consent_analytics,boolean,,N,N,,none,,,,Analytics purpose consented,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,84,consent_personalization,boolean,,N,N,,none,,,,Personalization purpose consented,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / digital_engagement,clickstream_events,85,consent_advertising,boolean,,N,N,,none,,,,Advertising purpose consented,,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / user_management,contact,1,client_id,string,,Y,N,,none,,,,Client / tenant,,Built,Not used downstream,
 Harmonized,consumer / user_management,contact,2,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file,,Built,Used downstream,check_plausibility.py
 Harmonized,consumer / user_management,contact,3,contact_id,string,,Y,Y,,none,,,,Record Id (15/18-char Salesforce Id; key prefix 003),,Built,Used downstream,build_curated_domain.py; check_plausibility.py

@@ -17,7 +17,7 @@
     "curated.signals.customer_content_theme_monthly",
     "curated.signals.customer_purchase_monthly",
     "curated.signals.customer_purchase_mix_monthly",
-    "data_model/curated_model/indicator_catalog.csv"
+    "data_model/signal_model/indicator_catalog.csv"
   ],
   "x-parameters": {
     "as_of_date": "2026-11-23",

@@ -41,7 +41,7 @@
               ]
             },
             "event_category": {
-              "from": "eventProperties{category}",
+              "from": "eventCategory",
               "transform": [
                 "trim"
               ]
@@ -301,6 +301,12 @@
             },
             "event_product_name": {
               "from": "eventProperties{product_name}",
+              "transform": [
+                "trim"
+              ]
+            },
+            "event_product_category": {
+              "from": "eventProperties{category}",
               "transform": [
                 "trim"
               ]

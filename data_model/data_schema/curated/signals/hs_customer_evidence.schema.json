@@ -17,7 +17,7 @@
     "curated.signals.customer_signal_change",
     "curated.customer.profile_attribute",
     "curated.intelligence.market_intelligence.search_interest_theme_monthly",
-    "data_model/curated_model/hs_evidence_catalog.csv"
+    "data_model/signal_model/hs_evidence_catalog.csv"
   ],
   "x-parameters": {
     "as_of_date": "2026-11-23",

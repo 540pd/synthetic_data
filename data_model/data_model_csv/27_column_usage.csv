@@ -14,11 +14,11 @@ Raw,clickstream_events,device.os,Used downstream,harmonize.py,clickstream_events
 Raw,clickstream_events,device.osVersion,Used downstream,harmonize.py,clickstream_events.device_os_version,,1
 Raw,clickstream_events,device.screenHeight,Used downstream,harmonize.py,clickstream_events.device_screen_height,,1
 Raw,clickstream_events,device.screenWidth,Used downstream,harmonize.py,clickstream_events.device_screen_width,,1
-Raw,clickstream_events,eventCategory,Not used downstream,,,,0
+Raw,clickstream_events,eventCategory,Used downstream,harmonize.py,clickstream_events.event_category,,1
 Raw,clickstream_events,eventHitCount,Used downstream,harmonize.py,clickstream_events.event_hit_count,,1
 Raw,clickstream_events,eventId,Used downstream,harmonize.py,clickstream_events.event_id,,1
 Raw,clickstream_events,eventName,Used downstream,harmonize.py,clickstream_events.event_name; clickstream_events.event_type,,2
-Raw,clickstream_events,eventProperties{category},Used downstream,harmonize.py,clickstream_events.event_category; clickstream_events.product_category,,2
+Raw,clickstream_events,eventProperties{category},Used downstream,harmonize.py,clickstream_events.event_product_category; clickstream_events.product_category,,2
 Raw,clickstream_events,eventProperties{content_id},Used downstream,harmonize.py,clickstream_events.event_content_id,,1
 Raw,clickstream_events,eventProperties{coupon},Used downstream,harmonize.py,clickstream_events.event_coupon,,1
 Raw,clickstream_events,eventProperties{currency},Used downstream,harmonize.py,clickstream_events.event_currency,,1
@@ -421,6 +421,7 @@ Harmonized,clickstream_events,event_page_section,Not used downstream,,,,0
 Harmonized,clickstream_events,event_page_type,Not used downstream,,,,0
 Harmonized,clickstream_events,event_percent_scrolled,Used downstream,build_curated_domain.py,digital_event.scroll_depth_pct,,1
 Harmonized,clickstream_events,event_price,Used downstream,build_curated_domain.py,digital_event.unit_price,,1
+Harmonized,clickstream_events,event_product_category,Not used downstream,,,,0
 Harmonized,clickstream_events,event_product_family,Not used downstream,,,,0
 Harmonized,clickstream_events,event_product_id,Not used downstream,,,,0
 Harmonized,clickstream_events,event_product_name,Not used downstream,,,,0

@@ -338,12 +338,12 @@ clickstream_events,device.os,Flattened,clickstream_events.device_os,digital_sess
 clickstream_events,device.osVersion,Flattened,clickstream_events.device_os_version,,,,harmonized,none
 clickstream_events,device.screenHeight,Flattened,clickstream_events.device_screen_height,,,,harmonized,none
 clickstream_events,device.screenWidth,Flattened,clickstream_events.device_screen_width,,,,harmonized,none
-clickstream_events,eventCategory,Dropped,,,,,raw only (dropped),none
+clickstream_events,eventCategory,Name standardized (snake_case),clickstream_events.event_category,,,,harmonized,none
 clickstream_events,eventHitCount,Name standardized (snake_case),clickstream_events.event_hit_count,,,,harmonized,none
 clickstream_events,eventId,Name standardized (snake_case),clickstream_events.event_id,digital_event.event_id,,,curated,none
 clickstream_events,eventName,Name standardized (snake_case),clickstream_events.event_name,,,,harmonized,none
 clickstream_events,eventName,Added (standardized copy),clickstream_events.event_type,digital_event.event_type,customer_web_activity_monthly.beginner_content_views; customer_web_activity_monthly.cart_adds; customer_web_activity_monthly.content_views; customer_web_activity_monthly.occasion_content_views; customer_web_activity_monthly.product_views; customer_web_activity_monthly.purchase_sessions ...,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging ...,golden,none
-clickstream_events,eventProperties{category},Flattened,clickstream_events.event_category,,,,harmonized,none
+clickstream_events,eventProperties{category},Flattened,clickstream_events.event_product_category,,,,harmonized,none
 clickstream_events,eventProperties{category},Added (standardized copy),clickstream_events.product_category,digital_event.product_category,,,curated,none
 clickstream_events,eventProperties{content_id},Flattened,clickstream_events.event_content_id,digital_event.content_id,,,curated,none
 clickstream_events,eventProperties{coupon},Flattened,clickstream_events.event_coupon,digital_event.coupon_code,,,curated,none

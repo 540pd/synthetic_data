@@ -256,7 +256,6 @@ NOT_CARRIED_WHY = {
     "consents.vendors[].id": "Not carried: vendor-level consent not used",
     "consents.vendors[].isConsented": "Not carried: vendor-level consent not used",
     "consents.vendors[].name": "Not carried: vendor-level consent not used",
-    "eventCategory": "Not carried: harmonized event_category is taken from eventProperties{category} (review)",
 }
 for t in RAW_IN_SCOPE:
     spec = harm_spec.get(t, {})
