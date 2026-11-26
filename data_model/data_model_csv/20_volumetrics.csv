@@ -22,11 +22,11 @@ Curated,product,Built,16,data/curated/commerce/product.csv
 Curated,product_claim,Built,11,data/curated/commerce/product_claim.csv
 Curated,sales_order,Built,1847,data/curated/commerce/sales_order.csv
 Curated,sales_order_line,Built,2483,data/curated/commerce/sales_order_line.csv
-Curated,consent,Built,7077,data/curated/customer/consent.csv
+Curated,consent,Built,1254,data/curated/customer/consent.csv
 Curated,contact_point,Built,720,data/curated/customer/contact_point.csv
 Curated,customer_identity_map,Built,2340,data/curated/customer/customer_identity_map.csv
 Curated,customer_registry,Built,190,data/curated/customer/customer_registry.csv
-Curated,identity_link,Built,3293,data/curated/customer/identity_link.csv
+Curated,identity_link,Built,3293,data/curated/_identity/identity_link.csv
 Curated,individual,Built,180,data/curated/customer/individual.csv
 Curated,login,Built,184,data/curated/customer/login.csv
 Curated,loyalty_membership,Built,140,data/curated/customer/loyalty_membership.csv

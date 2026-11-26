@@ -21,7 +21,7 @@
     "identity_link": {
       "rows": 3293,
       "quarantined": 0,
-      "file": "data/curated/customer/identity_link.csv",
+      "file": "data/curated/_identity/identity_link.csv",
       "by_source": {
         "salesforce:Contact": 540,
         "salesforce:Order": 953,

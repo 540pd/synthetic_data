@@ -26,7 +26,7 @@ def test_athena_columns_match_the_csv_headers():
         if f and f.exists():
             assert next(csv.reader(f.open(encoding="utf-8-sig"))) == athena_ddl.columns(s), f"{layer}.{t}"
             checked += 1
-    assert checked >= 37
+    assert checked >= 36                                            # identity_link is stage working data, not in Athena
 
 
 def test_lake_keys():

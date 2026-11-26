@@ -28,7 +28,7 @@ customer_360,can_email,boolean,N,none,consent,"consent (email|all, marketing); p
 customer_360,can_sms,boolean,N,none,consent,"consent (phone|all, marketing); primary_phone",Latest status = opt_in AND primary_phone present.,Built
 customer_360,can_personalize,boolean,N,none,consent,"consent (web, personalization)",Latest web consent across the customer's browsers = opt_in.,Built
 customer_360,can_advertise,boolean,N,none,consent,"consent (web, advertising)",Latest web consent across the customer's browsers = opt_in.,Built
-customer_360,consent_updated_at,datetime,N,none,consent,consent.captured_at,Most recent consent capture.,Built
+customer_360,consent_updated_at,datetime,N,none,consent,consent.last_seen_at; consent.captured_at,"Most recent consent capture: max(last_seen_at, else captured_at).",Built
 customer_360,is_loyalty_member,boolean,N,none,loyalty,loyalty_membership.member_status,Latest membership state = active.,Built
 customer_360,loyalty_tier,string,N,none,loyalty,loyalty_membership.tier,Tier on the latest valid_from row.,Built
 customer_360,loyalty_tier_rank,integer,N,none,loyalty,loyalty_membership.tier_rank,Rank of that tier.,Built

@@ -29,6 +29,6 @@ profile_attribute,5,life stage,curated,contact,life_stage is present,,,180
 profile_attribute,6,preferred channel,curated,contact,preferred_channel is present,,,180
 loyalty_membership,1,cpg_demo rewards membership (current state on Contact),curated,contact,loyalty_member = true OR loyalty_status is present,,,140
 login,1,one row per source row,curated,salesforce_user,every row,,,184
-consent,4,web consent per visit: analytics,curated,clickstream_events,consent_analytics is present,,visit_id,2179
-consent,5,web consent per visit: personalization,curated,clickstream_events,consent_personalization is present,,visit_id,2179
-consent,6,web consent per visit: advertising,curated,clickstream_events,consent_advertising is present,,visit_id,2179
+consent,4,web consent (state changes only): analytics,curated,clickstream_events,consent_analytics is present,,visit_id,2179
+consent,5,web consent (state changes only): personalization,curated,clickstream_events,consent_personalization is present,,visit_id,2179
+consent,6,web consent (state changes only): advertising,curated,clickstream_events,consent_advertising is present,,visit_id,2179

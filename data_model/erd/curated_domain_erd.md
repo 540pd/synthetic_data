@@ -8,7 +8,7 @@ erDiagram
     consent {
         string consent_id PK
         string individual_id FK
-        string column_count "14 columns"
+        string column_count "15 columns"
     }
     contact_point {
         string contact_point_id PK

@@ -72,6 +72,7 @@ for name, ent in meta["entities"].items():
         "x-fed-by": ent.get("fed_by_cpg_demo", []),
         **({"x-resolution-columns": ent["resolution_columns"]} if "resolution_columns" in ent else {}),
         **({"x-resolution-rules": ent["resolution_rules"]} if "resolution_rules" in ent else {}),
+        **({"x-published": False, "x-location": ent["location"]} if ent.get("published") is False else {}),
         "x-conventions": meta["conventions"],
         "x-column-order": [r["column"] for r in cols],
         "type": "object",

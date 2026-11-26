@@ -11,7 +11,7 @@
     "data_model/domain_model/customer/entities.json",
     "data_model/domain_model/customer/fields.csv"
   ],
-  "x-grain": "one row per subject x channel x purpose per source record (latest state as delivered; web: one row per visit x purpose)",
+  "x-grain": "one row per subject x channel x purpose x state (Contact: latest state as delivered; web: one row per change of state, captured_at = first visit with that state, last_seen_at = last visit that confirmed it)",
   "x-primary-key": [
     "consent_id"
   ],
@@ -66,6 +66,7 @@
     "purpose",
     "status",
     "captured_at",
+    "last_seen_at",
     "source_field"
   ],
   "type": "object",
@@ -211,6 +212,17 @@
       "description": "When this state was given / withdrawn (null when the source keeps no timestamp)",
       "x-canonical-type": "datetime",
       "x-pii": "none"
+    },
+    "last_seen_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Last time this consent state was observed; captured_at is when it was first observed",
+      "x-canonical-type": "datetime",
+      "x-pii": "none",
+      "x-derivation": "web: the last visit that re-sent the same state (keep_state_changes); Contact: empty"
     },
     "source_field": {
       "type": "string",

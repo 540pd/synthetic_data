@@ -8,7 +8,8 @@ resolved customer_id (scripts/build_curated_domain.py looks it up in customer_id
 2. Anchors are the harmonized Contacts that are not deleted (one known customer per Contact); a browser that never links
    to a Contact anchors an anonymous customer.
 3. Resolves (rules: data_model/domain_model/customer/entities.json -> customer_identity_map.resolution_rules), fills the
-   resolution columns of identity_link and writes customer_identity_map and customer_registry.
+   resolution columns of identity_link and writes customer_identity_map and customer_registry. identity_link is the
+   stage's working data: data/curated/_identity/identity_link.csv (audit, debugging; not published, not in Athena).
 Rows that break their schema go to data/curated/_quarantine/identity/. Deterministic output.
 
 Usage: python scripts/build_identity.py [--client cpg_demo]      (after scripts/harmonize.py)
@@ -119,6 +120,11 @@ def anchors_from_harmonized():
     return [{"source_object": "Contact", "source_record_id": r["contact_id"], "is_deleted": bool(r.get("is_deleted"))} for r in recs]
 
 
+def path_for(ent):
+    """identity_link is the stage's working data (data/curated/_identity/); the map and registry are published curated tables."""
+    return OUT / "_identity" / f"{ent}.csv" if ent == "identity_link" else OUT / "customer" / f"{ent}.csv"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--client", default="cpg_demo")
@@ -133,7 +139,7 @@ def main():
         produced[ent] = rows
         schemas[ent] = json.loads((ROOT / "data_model/data_schema/curated/customer" / f"{ent}.schema.json").read_text())
         domains[ent] = "customer"
-    summary = write_valid_and_quarantine(produced, schemas, lambda e: OUT / domains[e] / f"{e}.csv", OUT / "_quarantine" / QUARANTINE)
+    summary = write_valid_and_quarantine(produced, schemas, path_for, OUT / "_quarantine" / QUARANTINE)
     for ent in sorted(summary):
         s = summary[ent]
         print(f"identity   {ent:22} rows={s['rows']:5} quarantined={s['quarantined']:3}")

@@ -3,12 +3,12 @@
   "stage": "curated_domain",
   "tables": {
     "consent": {
-      "rows": 7077,
+      "rows": 1254,
       "quarantined": 0,
       "file": "data/curated/customer/consent.csv",
       "by_source": {
         "salesforce:Contact": 540,
-        "web_analytics:visit": 6537
+        "web_analytics:visit": 714
       }
     },
     "contact_point": {
@@ -110,8 +110,8 @@
       "rows": 720
     },
     "consent": {
-      "resolved": 7077,
-      "rows": 7077
+      "resolved": 1254,
+      "rows": 1254
     },
     "profile_attribute": {
       "resolved": 1140,

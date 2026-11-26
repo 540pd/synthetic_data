@@ -167,7 +167,7 @@ for cust, reg in sorted(registry.items()):
         "can_email": bool(email) and consent_ok(cons, "email", "marketing"),
         "can_sms": bool(phone) and consent_ok(cons, "phone", "marketing"),
         "can_personalize": web_consent(cons, "personalization"), "can_advertise": web_consent(cons, "advertising"),
-        "consent_updated_at": max((c["captured_at"] for c in cons if c["captured_at"]), default=None),
+        "consent_updated_at": max((c.get("last_seen_at") or c["captured_at"] for c in cons if c.get("last_seen_at") or c["captured_at"]), default=None),
         "is_loyalty_member": bool(loy and loy["member_status"] == "active"), "loyalty_tier": (loy or {}).get("tier") or None,
         "loyalty_tier_rank": int(loy["tier_rank"]) if loy and loy["tier_rank"] else None,
         "loyalty_status": (loy or {}).get("member_status") or None, "loyalty_enrolled_at": (loy or {}).get("enrolled_at") or None,

@@ -688,6 +688,7 @@ Curated,consent,consent_id,Not used downstream,,,,0
 Curated,consent,customer_id,Used downstream,build_golden.py,,,0
 Curated,consent,identity_match_rule,Not used downstream,,,,0
 Curated,consent,individual_id,Not used downstream,,,,0
+Curated,consent,last_seen_at,Used downstream,build_golden.py,customer_360.consent_updated_at,,1
 Curated,consent,purpose,Used downstream,build_golden.py,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms,,4
 Curated,consent,source_field,Not used downstream,,,,0
 Curated,consent,source_object,Not used downstream,,,,0

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "identity_link",
-  "description": "Every identifier any source holds for a person, normalised, and the customer it resolves to. Identity is data: changing the anchor or match rules changes rows, not code.",
+  "description": "Every identifier any source holds for a person, normalised, one row per sighting: the identity stage's working data (input to resolution), kept for audit and debugging but not published as a curated table or in Athena. customer_identity_map is the published identity table (it records which sources saw each identifier and how often).",
   "x-schema-kind": "domain",
   "x-layer": "curated",
   "x-file": "data/curated/customer/identity_link.csv",
@@ -38,6 +38,8 @@
     "match_rule",
     "match_confidence"
   ],
+  "x-published": false,
+  "x-location": "data/curated/_identity/identity_link.csv",
   "x-conventions": {
     "grain": "Harmonized canonical rows are per SOURCE record (no merging). Identity resolution runs first, as its own stage right after harmonize: identity_link -> customer_identity_map -> customer_registry assign every identifier to a customer_id, which every curated customer-level table then carries. Golden only consumes the resolved customer_id; customer_360 picks the trusted value per attribute (survivorship), it does not resolve identity. Built from harmonized source tables; each row keeps the lineage of the source record it came from.",
     "lineage": "Every entity carries source_system, source_object, source_record_id so each value traces back to the raw record it came from.",

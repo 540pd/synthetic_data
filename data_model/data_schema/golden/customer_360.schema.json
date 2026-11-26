@@ -472,7 +472,7 @@
       ],
       "format": "date-time",
       "description": "Most recent consent capture",
-      "x-derivation": "from consent.captured_at: Most recent consent capture.",
+      "x-derivation": "from consent.last_seen_at; consent.captured_at: Most recent consent capture: max(last_seen_at, else captured_at).",
       "x-golden-type": "datetime",
       "x-pii": "none",
       "x-group": "consent"

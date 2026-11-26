@@ -26,6 +26,8 @@ def tables():
     for layer in LAYERS:
         for p in sorted((SCH / layer).rglob("*.schema.json")):
             s = json.loads(p.read_text(encoding="utf-8"))
+            if s.get("x-published") is False:            # stage working data (e.g. identity_link): not a published table
+                continue
             yield layer, s["title"], s, p
 
 

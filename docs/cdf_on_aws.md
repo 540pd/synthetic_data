@@ -19,7 +19,7 @@ The Glue jobs do not reimplement the pipeline. Each job downloads the code bundl
 | 7. Golden | customer\_360, need state, audiences, features | Glue job `cdf-golden` |
 | 8. Query | Typed views over every table | Athena |
 
-**Verified:** the full pipeline run through the Glue job code against a local stand-in for the bucket reproduces all 37 tables of the reference build byte for byte; this runs in the test suite (`datagen/tests/test_aws.py`).
+**Verified:** the full pipeline run through the Glue job code against a local stand-in for the bucket reproduces all 36 published tables of the reference build byte for byte (plus the identity stage's working data under curated/_identity/); this runs in the test suite (`datagen/tests/test_aws.py`).
 
 ## S3 layout
 
@@ -70,7 +70,7 @@ One Glue **Python shell** job per stage (Python 3.9, standard library + boto3 on
 
 ## Athena
 
-`aws/athena_ddl.py` generates the DDL from the model's schemas (`aws/athena/ddl.sql`): three databases (`cdf_harmonized`, `cdf_curated`, `cdf_golden`), 37 tables and 37 typed views.
+`aws/athena_ddl.py` generates the DDL from the model's schemas (`aws/athena/ddl.sql`): three databases (`cdf_harmonized`, `cdf_curated`, `cdf_golden`), 36 tables and 36 typed views.
 
 - **Tables** hold every column as STRING in the CSV's exact column order (OpenCSVSerde, header skipped). They are partitioned by `load_date` with partition projection, so new partitions appear without a crawler or `MSCK REPAIR`. A test checks every table's columns against its CSV header.
 - **Views** `v_<table>` cast each column to its schema type: integer → BIGINT, number → DOUBLE, boolean, date → DATE, date-time → TIMESTAMP; empty strings become NULL. Query the views.

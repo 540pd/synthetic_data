@@ -46,7 +46,7 @@
       ]
     },
     "identity_link": {
-      "description": "Every identifier any source holds for a person, normalised, and the customer it resolves to. Identity is data: changing the anchor or match rules changes rows, not code.",
+      "description": "Every identifier any source holds for a person, normalised, one row per sighting: the identity stage's working data (input to resolution), kept for audit and debugging but not published as a curated table or in Athena. customer_identity_map is the published identity table (it records which sources saw each identifier and how often).",
       "grain": "one row per identifier value per namespace per source object that observed it (the same identifier seen by two sources = two observations; resolution merges them)",
       "primary_key": [
         "id_namespace",
@@ -72,7 +72,9 @@
         "is_anchor",
         "match_rule",
         "match_confidence"
-      ]
+      ],
+      "published": false,
+      "location": "data/curated/_identity/identity_link.csv"
     },
     "contact_point": {
       "description": "A way to reach a person: an email, a phone number or a postal address.",
@@ -102,7 +104,7 @@
     },
     "consent": {
       "description": "A permission state for a channel and purpose, with when it was captured. The subject is a person record or, for web consent, a browser.",
-      "grain": "one row per subject x channel x purpose per source record (latest state as delivered; web: one row per visit x purpose)",
+      "grain": "one row per subject x channel x purpose x state (Contact: latest state as delivered; web: one row per change of state, captured_at = first visit with that state, last_seen_at = last visit that confirmed it)",
       "primary_key": [
         "consent_id"
       ],

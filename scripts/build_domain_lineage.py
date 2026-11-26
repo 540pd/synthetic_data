@@ -266,6 +266,7 @@ def main():
     dims = {}
     for ent in ents:
         p = data / f"{ent}.csv"
+        p = p if p.exists() else ROOT / (ents[ent].get("location") or str(p))
         if p.exists():
             rr = list(csv.reader(p.open(encoding="utf-8")))
             dims[ent] = (len(rr) - 1, len(rr[0]))

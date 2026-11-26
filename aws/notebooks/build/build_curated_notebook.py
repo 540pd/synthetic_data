@@ -51,7 +51,7 @@ def extract(script, names):
 def trim_schema(s, domain):
     keep = ("type", "enum", "pattern", "description")
     return {"domain": domain, "primary_key": s["x-primary-key"], "column_order": s["x-column-order"],
-            "required": s["required"], "resolution_columns": s.get("x-resolution-columns", []),
+            "required": s["required"], "resolution_columns": s.get("x-resolution-columns", []), "published": s.get("x-published", True),
             "properties": {c: {k: v for k, v in p.items() if k in keep} for c, p in s["properties"].items()}}
 
 
@@ -102,7 +102,7 @@ ENGINE = ("# ---------------------------------------------------------------- en
           "from collections import Counter, defaultdict\n"
           "from datetime import datetime, timezone\n\n"
           + extract("mapping_engine.py", ["DT_IN", "PLACEHOLDER", "issues", "get", "parse_dt", "transform", "scalar_text",
-                                          "evaluate", "holds", "chosen", "CAST", "type_ok", "row_errors", "csv_value"])
+                                          "evaluate", "holds", "chosen", "CAST", "type_ok", "row_errors", "keep_state_changes", "csv_value"])
           + "\n\n\n" + extract("harmonize.py", ["sort_key"])
           + "\n\n\n" + extract("build_identity.py", ["NAMESPACE", "HOP", "FLOOR", "customer_id", "resolve"])
           + "\n\n\n" + extract("build_curated_domain.py", ["stamp"])
@@ -129,6 +129,7 @@ def apply_mapping(m, recs, as_of, produced):
         for emit in target["emit"]:
             allowed = chosen(emit, recs, ctx)
             lin = emit.get("lineage", {})
+            start = len(produced[ent])
             for i, rec in enumerate(recs):
                 if allowed is not None and i not in allowed:
                     continue
@@ -151,7 +152,9 @@ def apply_mapping(m, recs, as_of, produced):
                     for col, expr in emit["columns"].items():
                         row[col] = evaluate(expr, rec, var, ctx)
                     produced[ent].append(row)
-                    made[ent] += 1
+            if emit.get("keep_state_changes"):
+                produced[ent][start:] = keep_state_changes(produced[ent][start:], emit["keep_state_changes"])
+            made[ent] += len(produced[ent]) - start
     return dict(made)
 
 
@@ -231,7 +234,10 @@ def harmonized_file(table):
 
 
 def curated_key(ent):
-    """Curated table file: one per entity, no date in the name (each run replaces it)."""
+    """Curated table file: one per entity, no date in the name (each run replaces it). Stage working data
+    (identity_link) goes to _identity/."""
+    if not SCHEMAS[ent].get("published", True):
+        return f"{CURATED_ROOT}_identity/{ent}.csv"
     return f"{CURATED_ROOT}{SCHEMAS[ent]['domain']}/{ent}.csv"
 
 

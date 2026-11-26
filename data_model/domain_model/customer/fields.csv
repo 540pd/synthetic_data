@@ -71,6 +71,7 @@ consent,channel,string,true,false,,none,email;phone;sms;fax;postal;app;web;all,,
 consent,purpose,string,true,false,,none,marketing;service;profiling;analytics;personalization;advertising,,,Purpose the consent covers
 consent,status,string,true,false,,none,opt_in;opt_out;unknown,,,Consent state
 consent,captured_at,datetime,false,false,,none,,,,When this state was given / withdrawn (null when the source keeps no timestamp)
+consent,last_seen_at,datetime,false,false,,none,,,web: the last visit that re-sent the same state (keep_state_changes); Contact: empty,Last time this consent state was observed; captured_at is when it was first observed
 consent,source_field,string,true,false,,none,,,,Raw field the state came from (e.g. HasOptedOutOfEmail)
 profile_attribute,individual_id,string,true,true,individual.individual_id,none,,,,Individual the attribute describes
 profile_attribute,source_system,string,true,false,,none,,,,Source system

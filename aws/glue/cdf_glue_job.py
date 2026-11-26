@@ -100,6 +100,8 @@ def key_for(prefix, rel, load_date, stage=""):
     if layer not in LAYERS:
         return None, None
     name = parts[-1]
+    if "_identity" in parts:                                     # identity stage working data (not a published table)
+        return f"{prefix}/{layer}/_identity/{table_name(name)}/load_date={load_date}/{name}", None
     if "_quarantine" in parts:
         t = table_name(name)
         return f"{prefix}/{layer}/_quarantine/{t}/load_date={load_date}/{name}", None

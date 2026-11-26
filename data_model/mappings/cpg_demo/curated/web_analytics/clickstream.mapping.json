@@ -212,7 +212,7 @@
       "canonical_domain": "customer",
       "emit": [
         {
-          "label": "web consent per visit: analytics",
+          "label": "web consent (state changes only): analytics",
           "distinct_on": "visit_id",
           "lineage": {
             "source_object": "visit",
@@ -249,10 +249,22 @@
             "source_field": {
               "const": "consents.purposes"
             }
+          },
+          "keep_state_changes": {
+            "key": [
+              "subject_ref",
+              "channel",
+              "purpose"
+            ],
+            "order_by": "captured_at",
+            "state": [
+              "status"
+            ],
+            "last_seen": "last_seen_at"
           }
         },
         {
-          "label": "web consent per visit: personalization",
+          "label": "web consent (state changes only): personalization",
           "distinct_on": "visit_id",
           "lineage": {
             "source_object": "visit",
@@ -289,10 +301,22 @@
             "source_field": {
               "const": "consents.purposes"
             }
+          },
+          "keep_state_changes": {
+            "key": [
+              "subject_ref",
+              "channel",
+              "purpose"
+            ],
+            "order_by": "captured_at",
+            "state": [
+              "status"
+            ],
+            "last_seen": "last_seen_at"
           }
         },
         {
-          "label": "web consent per visit: advertising",
+          "label": "web consent (state changes only): advertising",
           "distinct_on": "visit_id",
           "lineage": {
             "source_object": "visit",
@@ -329,6 +353,18 @@
             "source_field": {
               "const": "consents.purposes"
             }
+          },
+          "keep_state_changes": {
+            "key": [
+              "subject_ref",
+              "channel",
+              "purpose"
+            ],
+            "order_by": "captured_at",
+            "state": [
+              "status"
+            ],
+            "last_seen": "last_seen_at"
           }
         }
       ]

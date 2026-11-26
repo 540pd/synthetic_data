@@ -278,6 +278,7 @@ def run(client, stage):
             for emit in target["emit"]:
                 allowed = chosen(emit, recs, ctx)
                 lin = emit.get("lineage", {})
+                start = len(produced[ent])
                 for i, rec in enumerate(recs):
                     if allowed is not None and i not in allowed:
                         continue
@@ -300,10 +301,34 @@ def run(client, stage):
                         for col, expr in emit["columns"].items():
                             row[col] = evaluate(expr, rec, var, ctx)
                         produced[ent].append(row)
+                if emit.get("keep_state_changes"):
+                    produced[ent][start:] = keep_state_changes(produced[ent][start:], emit["keep_state_changes"])
         made = {k: len(v) - before.get(k, 0) for k, v in produced.items() if len(v) - before.get(k, 0)}
         log.append(f"{mp.relative_to(ROOT)}: {len(recs)} records from {path.name} (as of {as_of}) -> {made}")
     report.update(issues)
     return produced, schemas, domains, log, report
+
+
+def keep_state_changes(rows, spec):
+    """Collapse repeated observations of the same state: per key, ordered by spec['order_by'], keep only the rows where
+    the state changes (the first observation of each state) and record the last observation in spec['last_seen'].
+    spec = {"key": [...], "order_by": col, "state": [...], "last_seen": col}. Used for web consent: the same purposes are
+    re-sent on every visit, but only a change of state is a fact worth a row."""
+    if not spec:
+        return rows
+    k = lambda r: tuple("" if r.get(c) is None else str(r.get(c)) for c in spec["key"])
+    o = lambda r: "" if r.get(spec["order_by"]) is None else str(r.get(spec["order_by"]))
+    kept, last = [], {}
+    for r in sorted(rows, key=lambda r: (k(r), o(r), str(r.get("source_record_id") or ""))):
+        state = tuple(r.get(c) for c in spec["state"])
+        cur = last.get(k(r))
+        if cur is None or cur[0] != state:
+            r[spec["last_seen"]] = r.get(spec["order_by"])
+            kept.append(r)
+            last[k(r)] = (state, r)
+        else:
+            cur[1][spec["last_seen"]] = r.get(spec["order_by"])
+    return kept
 
 
 def csv_value(v):

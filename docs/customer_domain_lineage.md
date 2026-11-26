@@ -9,7 +9,7 @@ Every curated row also carries `source_system`, `source_object`, `source_record_
 | [individual](#individual) | 180 × 21 | one row per person record per source | contact |
 | [identity_link](#identity-link) | 3,293 × 14 | one row per identifier value per namespace per source object that observed it (the same identifier seen by two sources = two observations; resolution merges them) | contact, salesforce_order, salesforce_user, clickstream_events |
 | [contact_point](#contact-point) | 720 × 24 | one row per contact point per source record | contact |
-| [consent](#consent) | 7,077 × 14 | one row per subject x channel x purpose per source record (latest state as delivered; web: one row per visit x purpose) | contact, clickstream_events |
+| [consent](#consent) | 1,254 × 15 | one row per subject x channel x purpose x state (Contact: latest state as delivered; web: one row per change of state, captured_at = first visit with that state, last_seen_at = last visit that confirmed it) | contact, clickstream_events |
 | [profile_attribute](#profile-attribute) | 1,140 × 13 | one row per individual x attribute x value x valid_from (multi-select values exploded) | contact |
 | [login](#login) | 184 × 17 | one row per login account per source | salesforce_user |
 | [loyalty_membership](#loyalty-membership) | 140 × 17 | one row per individual x programme x state as delivered (history kept by valid_from; valid_to is derived in curated) | contact |
@@ -58,7 +58,7 @@ A person as one source system knows them: name and stable demographics.
 
 ## identity_link
 
-Every identifier any source holds for a person, normalised, and the customer it resolves to. Identity is data: changing the anchor or match rules changes rows, not code.
+Every identifier any source holds for a person, normalised, one row per sighting: the identity stage's working data (input to resolution), kept for audit and debugging but not published as a curated table or in Athena. customer_identity_map is the published identity table (it records which sources saw each identifier and how often).
 
 **Grain:** one row per identifier value per namespace per source object that observed it (the same identifier seen by two sources = two observations; resolution merges them). **Key:** id_namespace, id_value, source_system, source_object. **Size:** 3,293 rows × 14 columns.
 
@@ -151,10 +151,10 @@ Every identifier any source holds for a person, normalised, and the customer it 
 
 | Column | Type | Rule | Example |
 | --- | --- | --- | --- |
-| customer_id | string | Resolved customer: 'cus_' + UUIDv5 of the anchor identifier (see conventions); null = unresolved or blocked_by_policy (kept to measure linkage) | cus_0ed89ba5ac0452e6969c2ba36aaa3465 |
-| is_anchor | boolean | True for the identifier that defines the customer (anchor_precedence: cpg_demo Contact.Id; else GA client id for anonymous visitors) | false |
-| match_rule | string | How the identifier was linked to the customer | exact_email |
-| match_confidence | number | 0 to 1; 1 for anchor and exact keys | 1.0 |
+| customer_id | string | Resolved customer: 'cus_' + UUIDv5 of the anchor identifier (see conventions); null = unresolved or blocked_by_policy (kept to measure linkage) |  |
+| is_anchor | boolean | True for the identifier that defines the customer (anchor_precedence: cpg_demo Contact.Id; else GA client id for anonymous visitors) |  |
+| match_rule | string | How the identifier was linked to the customer |  |
+| match_confidence | number | 0 to 1; 1 for anchor and exact keys |  |
 
 ## contact_point
 
@@ -251,7 +251,7 @@ A way to reach a person: an email, a phone number or a postal address.
 
 A permission state for a channel and purpose, with when it was captured. The subject is a person record or, for web consent, a browser.
 
-**Grain:** one row per subject x channel x purpose per source record (latest state as delivered; web: one row per visit x purpose). **Key:** consent_id. **Size:** 7,077 rows × 14 columns.
+**Grain:** one row per subject x channel x purpose x state (Contact: latest state as delivered; web: one row per change of state, captured_at = first visit with that state, last_seen_at = last visit that confirmed it). **Key:** consent_id. **Size:** 1,254 rows × 15 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
@@ -260,9 +260,9 @@ A permission state for a channel and purpose, with when it was captured. The sub
 | 1 | email marketing (opt-out flag) | curated | contact | has_opted_out_of_email is present |  | 180 |
 | 2 | phone marketing (do not call) | curated | contact | do_not_call is present |  | 180 |
 | 3 | marketing opt-in (all channels) | curated | contact | marketing_opt_in is present |  | 180 |
-| 4 | web consent per visit: analytics | curated | clickstream_events | consent_analytics is present | visit_id | 2,179 |
-| 5 | web consent per visit: personalization | curated | clickstream_events | consent_personalization is present | visit_id | 2,179 |
-| 6 | web consent per visit: advertising | curated | clickstream_events | consent_advertising is present | visit_id | 2,179 |
+| 4 | web consent (state changes only): analytics | curated | clickstream_events | consent_analytics is present | visit_id | 2,179 |
+| 5 | web consent (state changes only): personalization | curated | clickstream_events | consent_personalization is present | visit_id | 2,179 |
+| 6 | web consent (state changes only): advertising | curated | clickstream_events | consent_advertising is present | visit_id | 2,179 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -318,6 +318,8 @@ A permission state for a channel and purpose, with when it was captured. The sub
 | --- | --- | --- | --- |
 | customer_id | string | looked up in customer_identity_map, first rule that resolves: identity reference subject_ref; then salesforce.contact_id = source_record_id | cus_0ed89ba5ac0452e6969c2ba36aaa3465 |
 | identity_match_rule | string | customer_identity_map.match_rule of the identifier that resolved the row | anchor |
+
+**Defined but not filled** (this client's extract does not deliver them): last_seen_at.
 
 ## profile_attribute
 
