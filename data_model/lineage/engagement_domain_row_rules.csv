@@ -1,0 +1,3 @@
+Table,Rule #,Row rule,Stage,Harmonized source,Condition,Explode,De-duplicate on,Rows produced
+digital_session,1,one row per visit,curated,clickstream_events,every row,,visit_id,2179
+digital_event,1,one row per event (duplicates collapsed),curated,clickstream_events,every row,,event_id,8861

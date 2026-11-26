@@ -24,3 +24,23 @@ def test_every_customer_table_and_mapped_column_is_traced():
                                           "loyalty_membership", "customer_identity_map", "customer_registry"}
     mapped = [r for r in rows if r["Rule #"] and r["Harmonized column"]]
     assert mapped and all(r["Raw field"] for r in mapped), [r["Curated column"] for r in mapped if not r["Raw field"]][:5]
+
+
+ASSUMED_KNOWN = {"contact_point.is_primary", "loyalty_membership.program_code", "loyalty_membership.program_scope",
+                 "loyalty_membership.member_status", "product.currency", "sales_order_line.is_substitution"}
+
+
+def test_every_curated_column_and_row_traces_back_to_raw():
+    """All curated domain columns are traced, structural, derived or lineage; assumed values are only the known ones
+    (a new assumption must be reviewed and added here); every row reaches its harmonized and raw record."""
+    from datagen.build import build
+    build(None, quiet=True)
+    for d in ("customer", "commerce", "engagement"):
+        subprocess.run([sys.executable, "scripts/build_domain_lineage.py", "--domain", d], cwd=REPO, check=True, capture_output=True)
+    run = subprocess.run([sys.executable, "scripts/audit_lineage.py"], cwd=REPO, capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout[-2000:]
+    import csv
+    rows = list(csv.DictReader((REPO / "data_model/lineage/curated_lineage_audit.csv").open(encoding="utf-8")))
+    assumed = {f"{r['Table']}.{r['Column']}" for r in rows if r["Class"] == "assumed"}
+    assert assumed == ASSUMED_KNOWN, assumed ^ ASSUMED_KNOWN
+    assert "problems: 0" in run.stdout and "differ between events of the same visit: none" in run.stdout
