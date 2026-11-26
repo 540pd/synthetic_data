@@ -1,12 +1,12 @@
 Layer,Table,Column,Status,Read by,Downstream columns,Used in rules,Downstream uses
-Raw,clickstream_events,consents.purposes[].id,Not used downstream,,,,0
-Raw,clickstream_events,consents.purposes[].isConsented,Not used downstream,,,,0
-Raw,clickstream_events,consents.purposes[].name,Not used downstream,,,,0
+Raw,clickstream_events,consents.purposes[].id,Analysis only,,,,0
+Raw,clickstream_events,consents.purposes[].isConsented,Analysis only,,,,0
+Raw,clickstream_events,consents.purposes[].name,Analysis only,,,,0
 Raw,clickstream_events,consents.status,Used downstream,harmonize.py,clickstream_events.consents_status,,1
-Raw,clickstream_events,consents.vendors[].id,Not used downstream,,,,0
-Raw,clickstream_events,consents.vendors[].isConsented,Not used downstream,,,,0
-Raw,clickstream_events,consents.vendors[].name,Not used downstream,,,,0
-Raw,clickstream_events,customerId,Not used downstream,,,,0
+Raw,clickstream_events,consents.vendors[].id,Analysis only,,,,0
+Raw,clickstream_events,consents.vendors[].isConsented,Analysis only,,,,0
+Raw,clickstream_events,consents.vendors[].name,Analysis only,,,,0
+Raw,clickstream_events,customerId,Analysis only,,,,0
 Raw,clickstream_events,device.browser,Used downstream,harmonize.py,clickstream_events.device_browser,,1
 Raw,clickstream_events,device.browserversion,Used downstream,harmonize.py,clickstream_events.device_browserversion,,1
 Raw,clickstream_events,device.deviceType,Used downstream,harmonize.py,clickstream_events.device_type,,1
@@ -48,11 +48,11 @@ Raw,clickstream_events,geo.city,Used downstream,harmonize.py,clickstream_events.
 Raw,clickstream_events,geo.country,Used downstream,harmonize.py,clickstream_events.geo_country; clickstream_events.geo_country_code,,2
 Raw,clickstream_events,geo.region,Used downstream,harmonize.py,clickstream_events.geo_region,,1
 Raw,clickstream_events,ingestion_ts,Used downstream,harmonize.py,clickstream_events.ingestion_ts,,1
-Raw,clickstream_events,page.environment,Used downstream,harmonize.py,clickstream_events.page_environment,,1
+Raw,clickstream_events,page.environment,Analysis only,,,,0
 Raw,clickstream_events,page.pageContentType,Used downstream,harmonize.py,clickstream_events.page_content_type,,1
-Raw,clickstream_events,page.pageHostname,Used downstream,harmonize.py,clickstream_events.page_hostname,,1
+Raw,clickstream_events,page.pageHostname,Analysis only,,,,0
 Raw,clickstream_events,page.pageLanguage,Used downstream,harmonize.py,clickstream_events.page_language,,1
-Raw,clickstream_events,page.pageLoadTime,Used downstream,harmonize.py,clickstream_events.page_load_time,,1
+Raw,clickstream_events,page.pageLoadTime,Analysis only,,,,0
 Raw,clickstream_events,page.pageName,Used downstream,harmonize.py,clickstream_events.page_name,,1
 Raw,clickstream_events,page.pagePath,Used downstream,harmonize.py,clickstream_events.page_path,,1
 Raw,clickstream_events,page.pageReferrer,Used downstream,harmonize.py,clickstream_events.page_referrer,,1
@@ -78,9 +78,9 @@ Raw,clickstream_events,session.startTime,Used downstream,harmonize.py,clickstrea
 Raw,clickstream_events,userId,Used downstream,harmonize.py,clickstream_events.web_user_id,,1
 Raw,clickstream_events,userProperties{userid},Used downstream,harmonize.py,clickstream_events.login_user_id,,1
 Raw,clickstream_events,visitId,Used downstream,harmonize.py,clickstream_events.visit_id,,1
-Raw,contact,AccountId,Used downstream,harmonize.py,contact.account_id,,1
+Raw,contact,AccountId,Analysis only,,,,0
 Raw,contact,Birthdate,Used downstream,harmonize.py,contact.birth_date,,1
-Raw,contact,CreatedById,Used downstream,harmonize.py,contact.created_by_id,,1
+Raw,contact,CreatedById,Analysis only,,,,0
 Raw,contact,CreatedDate,Used downstream,harmonize.py,contact.created_date,,1
 Raw,contact,Declared_Preferences__c,Used downstream,harmonize.py,contact.declared_preferences,,1
 Raw,contact,Description,Used downstream,harmonize.py,contact.description,,1
@@ -99,11 +99,11 @@ Raw,contact,Id,Used downstream,harmonize.py,contact.contact_id,,1
 Raw,contact,IndividualId,Used downstream,harmonize.py,contact.individual_id,,1
 Raw,contact,IsDeleted,Used downstream,harmonize.py,contact.is_deleted,,1
 Raw,contact,LastActivityDate,Used downstream,harmonize.py,contact.last_activity_date,,1
-Raw,contact,LastModifiedById,Used downstream,harmonize.py,contact.last_modified_by_id,,1
+Raw,contact,LastModifiedById,Analysis only,,,,0
 Raw,contact,LastModifiedDate,Used downstream,harmonize.py,contact.last_modified_date,,1
 Raw,contact,LastName,Used downstream,harmonize.py,contact.last_name,,1
-Raw,contact,LastReferencedDate,Used downstream,harmonize.py,contact.last_referenced_date,,1
-Raw,contact,LastViewedDate,Used downstream,harmonize.py,contact.last_viewed_date,,1
+Raw,contact,LastReferencedDate,Analysis only,,,,0
+Raw,contact,LastViewedDate,Analysis only,,,,0
 Raw,contact,LeadSource,Used downstream,harmonize.py,contact.acquisition_channel; contact.lead_source,,2
 Raw,contact,Life_Stage_Updated_Date__c,Used downstream,harmonize.py,contact.life_stage_updated_date,,1
 Raw,contact,Life_Stage__c,Used downstream,harmonize.py,contact.life_stage,,1
@@ -117,7 +117,7 @@ Raw,contact,Loyalty_Tier__c,Used downstream,harmonize.py,contact.loyalty_tier,,1
 Raw,contact,MailingCity,Used downstream,harmonize.py,contact.mailing_city,,1
 Raw,contact,MailingCountry,Used downstream,harmonize.py,contact.mailing_country,,1
 Raw,contact,MailingCountryCode,Used downstream,harmonize.py,contact.mailing_country_code,,1
-Raw,contact,MailingGeocodeAccuracy,Used downstream,harmonize.py,contact.mailing_geocode_accuracy,,1
+Raw,contact,MailingGeocodeAccuracy,Analysis only,,,,0
 Raw,contact,MailingLatitude,Used downstream,harmonize.py,contact.mailing_latitude,,1
 Raw,contact,MailingLongitude,Used downstream,harmonize.py,contact.mailing_longitude,,1
 Raw,contact,MailingPostalCode,Used downstream,harmonize.py,contact.mailing_postal_code,,1
@@ -132,14 +132,14 @@ Raw,contact,MobilePhone,Used downstream,harmonize.py,contact.mobile_phone; conta
 Raw,contact,Name,Used downstream,harmonize.py,contact.full_name,,1
 Raw,contact,OtherCity,Used downstream,harmonize.py,contact.other_city,,1
 Raw,contact,OtherCountry,Used downstream,harmonize.py,contact.other_country,,1
-Raw,contact,OtherGeocodeAccuracy,Used downstream,harmonize.py,contact.other_geocode_accuracy,,1
+Raw,contact,OtherGeocodeAccuracy,Analysis only,,,,0
 Raw,contact,OtherLatitude,Used downstream,harmonize.py,contact.other_latitude,,1
 Raw,contact,OtherLongitude,Used downstream,harmonize.py,contact.other_longitude,,1
 Raw,contact,OtherPhone,Used downstream,harmonize.py,contact.other_phone; contact.other_phone_raw,,2
 Raw,contact,OtherPostalCode,Used downstream,harmonize.py,contact.other_postal_code,,1
 Raw,contact,OtherState,Used downstream,harmonize.py,contact.other_state,,1
 Raw,contact,OtherStreet,Used downstream,harmonize.py,contact.other_street,,1
-Raw,contact,OwnerId,Used downstream,harmonize.py,contact.owner_id,,1
+Raw,contact,OwnerId,Analysis only,,,,0
 Raw,contact,Phone,Used downstream,harmonize.py,contact.phone; contact.phone_raw,,2
 Raw,contact,Preferences_Updated_Date__c,Used downstream,harmonize.py,contact.preferences_updated_date,,1
 Raw,contact,Preferred_Category__c,Used downstream,harmonize.py,contact.preferred_category,,1
@@ -148,8 +148,8 @@ Raw,contact,Preferred_Channel__c,Used downstream,harmonize.py,contact.preferred_
 Raw,contact,Preferred_Language__c,Used downstream,harmonize.py,contact.preferred_language,,1
 Raw,contact,Salutation,Used downstream,harmonize.py,contact.salutation,,1
 Raw,contact,Suffix,Used downstream,harmonize.py,contact.suffix,,1
-Raw,contact,SystemModstamp,Used downstream,harmonize.py,contact.system_modstamp,,1
-Raw,salesforce_order,AccountId,Used downstream,harmonize.py,salesforce_order.account_id,,1
+Raw,contact,SystemModstamp,Analysis only,,,,0
+Raw,salesforce_order,AccountId,Analysis only,,,,0
 Raw,salesforce_order,ActivatedDate,Used downstream,harmonize.py,salesforce_order.activated_date,,1
 Raw,salesforce_order,BillToContactId,Used downstream,harmonize.py,salesforce_order.bill_to_contact_id; salesforce_order.bill_to_contact_id_raw,,2
 Raw,salesforce_order,BillingCity,Used downstream,harmonize.py,salesforce_order.billing_city,,1
@@ -158,21 +158,21 @@ Raw,salesforce_order,BillingCountryCode,Used downstream,harmonize.py,salesforce_
 Raw,salesforce_order,BillingPostalCode,Used downstream,harmonize.py,salesforce_order.billing_postal_code,,1
 Raw,salesforce_order,BillingState,Used downstream,harmonize.py,salesforce_order.billing_state,,1
 Raw,salesforce_order,BillingStreet,Used downstream,harmonize.py,salesforce_order.billing_street,,1
-Raw,salesforce_order,CreatedById,Used downstream,harmonize.py,salesforce_order.created_by_id,,1
+Raw,salesforce_order,CreatedById,Analysis only,,,,0
 Raw,salesforce_order,CreatedDate,Used downstream,harmonize.py,salesforce_order.created_date,,1
 Raw,salesforce_order,CurrencyIsoCode,Used downstream,harmonize.py,salesforce_order.currency_iso_code,,1
 Raw,salesforce_order,EffectiveDate,Used downstream,harmonize.py,salesforce_order.effective_date,,1
 Raw,salesforce_order,Id,Used downstream,harmonize.py,salesforce_order.order_id,,1
 Raw,salesforce_order,IsDeleted,Used downstream,harmonize.py,salesforce_order.is_deleted,,1
 Raw,salesforce_order,IsReductionOrder,Used downstream,harmonize.py,salesforce_order.is_reduction_order,,1
-Raw,salesforce_order,LastModifiedById,Used downstream,harmonize.py,salesforce_order.last_modified_by_id,,1
+Raw,salesforce_order,LastModifiedById,Analysis only,,,,0
 Raw,salesforce_order,LastModifiedDate,Used downstream,harmonize.py,salesforce_order.last_modified_date,,1
 Raw,salesforce_order,OrderNumber,Used downstream,harmonize.py,salesforce_order.order_number,,1
 Raw,salesforce_order,OrderReferenceNumber,Used downstream,harmonize.py,salesforce_order.order_reference_number,,1
 Raw,salesforce_order,OrderedDate,Used downstream,harmonize.py,salesforce_order.ordered_date,,1
 Raw,salesforce_order,OriginalOrderId,Used downstream,harmonize.py,salesforce_order.original_order_id,,1
-Raw,salesforce_order,OwnerId,Used downstream,harmonize.py,salesforce_order.owner_id,,1
-Raw,salesforce_order,Pricebook2Id,Used downstream,harmonize.py,salesforce_order.pricebook2_id,,1
+Raw,salesforce_order,OwnerId,Analysis only,,,,0
+Raw,salesforce_order,Pricebook2Id,Analysis only,,,,0
 Raw,salesforce_order,Promotion_Code__c,Used downstream,harmonize.py,salesforce_order.promotion_code,,1
 Raw,salesforce_order,Return_Reason__c,Used downstream,harmonize.py,salesforce_order.return_reason,,1
 Raw,salesforce_order,Sales_Channel__c,Used downstream,harmonize.py,salesforce_order.sales_channel,,1
@@ -184,40 +184,40 @@ Raw,salesforce_order,ShippingPostalCode,Used downstream,harmonize.py,salesforce_
 Raw,salesforce_order,ShippingState,Used downstream,harmonize.py,salesforce_order.shipping_state,,1
 Raw,salesforce_order,ShippingStreet,Used downstream,harmonize.py,salesforce_order.shipping_street,,1
 Raw,salesforce_order,Status,Used downstream,harmonize.py,salesforce_order.order_status; salesforce_order.status,,2
-Raw,salesforce_order,StatusCode,Used downstream,harmonize.py,salesforce_order.status_code,,1
-Raw,salesforce_order,SystemModstamp,Used downstream,harmonize.py,salesforce_order.system_modstamp,,1
+Raw,salesforce_order,StatusCode,Analysis only,,,,0
+Raw,salesforce_order,SystemModstamp,Analysis only,,,,0
 Raw,salesforce_order,TotalAmount,Used downstream,harmonize.py,salesforce_order.total_amount,,1
 Raw,salesforce_order,Type,Used downstream,harmonize.py,salesforce_order.type,,1
-Raw,salesforce_order_item,CreatedById,Used downstream,harmonize.py,salesforce_order_item.created_by_id,,1
+Raw,salesforce_order_item,CreatedById,Analysis only,,,,0
 Raw,salesforce_order_item,CreatedDate,Used downstream,harmonize.py,salesforce_order_item.created_date,,1
 Raw,salesforce_order_item,Discount_Amount__c,Used downstream,harmonize.py,salesforce_order_item.discount_amount,,1
 Raw,salesforce_order_item,Id,Used downstream,harmonize.py,salesforce_order_item.order_item_id,,1
 Raw,salesforce_order_item,IsDeleted,Used downstream,harmonize.py,salesforce_order_item.is_deleted,,1
-Raw,salesforce_order_item,LastModifiedById,Used downstream,harmonize.py,salesforce_order_item.last_modified_by_id,,1
+Raw,salesforce_order_item,LastModifiedById,Analysis only,,,,0
 Raw,salesforce_order_item,LastModifiedDate,Used downstream,harmonize.py,salesforce_order_item.last_modified_date,,1
 Raw,salesforce_order_item,ListPrice,Used downstream,harmonize.py,salesforce_order_item.list_price,,1
 Raw,salesforce_order_item,OrderId,Used downstream,harmonize.py,salesforce_order_item.order_id,,1
 Raw,salesforce_order_item,OrderItemNumber,Used downstream,harmonize.py,salesforce_order_item.order_item_number,,1
 Raw,salesforce_order_item,OriginalOrderItemId,Used downstream,harmonize.py,salesforce_order_item.original_order_item_id,,1
-Raw,salesforce_order_item,PricebookEntryId,Used downstream,harmonize.py,salesforce_order_item.pricebook_entry_id,,1
+Raw,salesforce_order_item,PricebookEntryId,Analysis only,,,,0
 Raw,salesforce_order_item,Product2Id,Used downstream,harmonize.py,salesforce_order_item.product_id,,1
 Raw,salesforce_order_item,Quantity,Used downstream,harmonize.py,salesforce_order_item.quantity,,1
 Raw,salesforce_order_item,Substituted_For__c,Used downstream,harmonize.py,salesforce_order_item.substituted_for,,1
-Raw,salesforce_order_item,SystemModstamp,Used downstream,harmonize.py,salesforce_order_item.system_modstamp,,1
+Raw,salesforce_order_item,SystemModstamp,Analysis only,,,,0
 Raw,salesforce_order_item,TotalPrice,Used downstream,harmonize.py,salesforce_order_item.total_price,,1
 Raw,salesforce_order_item,UnitPrice,Used downstream,harmonize.py,salesforce_order_item.unit_price,,1
 Raw,salesforce_product,Brand__c,Used downstream,harmonize.py,salesforce_product.brand,,1
 Raw,salesforce_product,Category__c,Used downstream,harmonize.py,salesforce_product.category; salesforce_product.category_raw,,2
-Raw,salesforce_product,CreatedById,Used downstream,harmonize.py,salesforce_product.created_by_id,,1
+Raw,salesforce_product,CreatedById,Analysis only,,,,0
 Raw,salesforce_product,CreatedDate,Used downstream,harmonize.py,salesforce_product.created_date,,1
 Raw,salesforce_product,CurrencyIsoCode,Used downstream,harmonize.py,salesforce_product.currency_iso_code,,1
-Raw,salesforce_product,DisplayUrl,Used downstream,harmonize.py,salesforce_product.display_url,,1
+Raw,salesforce_product,DisplayUrl,Analysis only,,,,0
 Raw,salesforce_product,Family,Used downstream,harmonize.py,salesforce_product.family,,1
 Raw,salesforce_product,Id,Used downstream,harmonize.py,salesforce_product.product_id,,1
 Raw,salesforce_product,Indulgence_Tier__c,Used downstream,harmonize.py,salesforce_product.indulgence_tier,,1
 Raw,salesforce_product,IsActive,Used downstream,harmonize.py,salesforce_product.is_active,,1
 Raw,salesforce_product,IsDeleted,Used downstream,harmonize.py,salesforce_product.is_deleted,,1
-Raw,salesforce_product,LastModifiedById,Used downstream,harmonize.py,salesforce_product.last_modified_by_id,,1
+Raw,salesforce_product,LastModifiedById,Analysis only,,,,0
 Raw,salesforce_product,LastModifiedDate,Used downstream,harmonize.py,salesforce_product.last_modified_date,,1
 Raw,salesforce_product,List_Price__c,Used downstream,harmonize.py,salesforce_product.list_price,,1
 Raw,salesforce_product,Name,Used downstream,harmonize.py,salesforce_product.name,,1
@@ -229,216 +229,216 @@ Raw,salesforce_product,Pack_Size__c,Used downstream,harmonize.py,salesforce_prod
 Raw,salesforce_product,ProductCode,Used downstream,harmonize.py,salesforce_product.product_code,,1
 Raw,salesforce_product,Product_Key__c,Used downstream,harmonize.py,salesforce_product.product_key,,1
 Raw,salesforce_product,Product_Line__c,Used downstream,harmonize.py,salesforce_product.product_line,,1
-Raw,salesforce_product,QuantityUnitOfMeasure,Used downstream,harmonize.py,salesforce_product.quantity_unit_of_measure,,1
+Raw,salesforce_product,QuantityUnitOfMeasure,Analysis only,,,,0
 Raw,salesforce_product,Sourcing_Claims__c,Used downstream,harmonize.py,salesforce_product.sourcing_claims,,1
 Raw,salesforce_product,StockKeepingUnit,Used downstream,harmonize.py,salesforce_product.sku,,1
 Raw,salesforce_product,Sub_Brand__c,Used downstream,harmonize.py,salesforce_product.sub_brand,,1
-Raw,salesforce_product,SystemModstamp,Used downstream,harmonize.py,salesforce_product.system_modstamp,,1
-Raw,salesforce_user,AboutMe,Not used downstream,,,,0
-Raw,salesforce_user,AccountId,Used downstream,harmonize.py,salesforce_user.account_id,,1
-Raw,salesforce_user,Address,Not used downstream,,,,0
-Raw,salesforce_user,Alias,Used downstream,harmonize.py,salesforce_user.alias,,1
-Raw,salesforce_user,BadgeText,Not used downstream,,,,0
-Raw,salesforce_user,BannerPhotoUrl,Not used downstream,,,,0
-Raw,salesforce_user,CommunityNickname,Used downstream,harmonize.py,salesforce_user.community_nickname,,1
-Raw,salesforce_user,CreatedById,Used downstream,harmonize.py,salesforce_user.created_by_id,,1
+Raw,salesforce_product,SystemModstamp,Analysis only,,,,0
+Raw,salesforce_user,AboutMe,Analysis only,,,,0
+Raw,salesforce_user,AccountId,Analysis only,,,,0
+Raw,salesforce_user,Address,Analysis only,,,,0
+Raw,salesforce_user,Alias,Analysis only,,,,0
+Raw,salesforce_user,BadgeText,Analysis only,,,,0
+Raw,salesforce_user,BannerPhotoUrl,Analysis only,,,,0
+Raw,salesforce_user,CommunityNickname,Analysis only,,,,0
+Raw,salesforce_user,CreatedById,Analysis only,,,,0
 Raw,salesforce_user,CreatedDate,Used downstream,harmonize.py,salesforce_user.created_date,,1
-Raw,salesforce_user,DefaultGroupNotificationFrequency,Not used downstream,,,,0
-Raw,salesforce_user,DigestFrequency,Not used downstream,,,,0
-Raw,salesforce_user,EmailEncodingKey,Used downstream,harmonize.py,salesforce_user.email_encoding_key,,1
-Raw,salesforce_user,EmailPreferencesAutoBcc,Not used downstream,,,,0
-Raw,salesforce_user,EmailPreferencesAutoBccStayInTouch,Not used downstream,,,,0
-Raw,salesforce_user,EmailPreferencesStayInTouchReminder,Not used downstream,,,,0
-Raw,salesforce_user,FederationIdentifier,Used downstream,harmonize.py,salesforce_user.federation_identifier,,1
-Raw,salesforce_user,FullPhotoUrl,Not used downstream,,,,0
-Raw,salesforce_user,GeocodeAccuracy,Used downstream,harmonize.py,salesforce_user.geocode_accuracy,,1
+Raw,salesforce_user,DefaultGroupNotificationFrequency,Analysis only,,,,0
+Raw,salesforce_user,DigestFrequency,Analysis only,,,,0
+Raw,salesforce_user,EmailEncodingKey,Analysis only,,,,0
+Raw,salesforce_user,EmailPreferencesAutoBcc,Analysis only,,,,0
+Raw,salesforce_user,EmailPreferencesAutoBccStayInTouch,Analysis only,,,,0
+Raw,salesforce_user,EmailPreferencesStayInTouchReminder,Analysis only,,,,0
+Raw,salesforce_user,FederationIdentifier,Analysis only,,,,0
+Raw,salesforce_user,FullPhotoUrl,Analysis only,,,,0
+Raw,salesforce_user,GeocodeAccuracy,Analysis only,,,,0
 Raw,salesforce_user,Id,Used downstream,harmonize.py,salesforce_user.user_id,,1
 Raw,salesforce_user,IndividualId,Used downstream,harmonize.py,salesforce_user.individual_id,,1
 Raw,salesforce_user,IsActive,Used downstream,harmonize.py,salesforce_user.is_active,,1
-Raw,salesforce_user,IsExtIndicatorVisible,Not used downstream,,,,0
-Raw,salesforce_user,IsProfilePhotoActive,Not used downstream,,,,0
-Raw,salesforce_user,LanguageLocaleKey,Used downstream,harmonize.py,salesforce_user.language_locale_key,,1
+Raw,salesforce_user,IsExtIndicatorVisible,Analysis only,,,,0
+Raw,salesforce_user,IsProfilePhotoActive,Analysis only,,,,0
+Raw,salesforce_user,LanguageLocaleKey,Analysis only,,,,0
 Raw,salesforce_user,LastLoginDate,Used downstream,harmonize.py,salesforce_user.last_login_date,,1
-Raw,salesforce_user,LastModifiedById,Used downstream,harmonize.py,salesforce_user.last_modified_by_id,,1
+Raw,salesforce_user,LastModifiedById,Analysis only,,,,0
 Raw,salesforce_user,LastModifiedDate,Used downstream,harmonize.py,salesforce_user.last_modified_date,,1
-Raw,salesforce_user,LastName,Used downstream,harmonize.py,salesforce_user.last_name,,1
-Raw,salesforce_user,LastPasswordChangeDate,Used downstream,harmonize.py,salesforce_user.last_password_change_date,,1
-Raw,salesforce_user,LastReferencedDate,Used downstream,harmonize.py,salesforce_user.last_referenced_date,,1
-Raw,salesforce_user,LastViewedDate,Used downstream,harmonize.py,salesforce_user.last_viewed_date,,1
+Raw,salesforce_user,LastName,Analysis only,,,,0
+Raw,salesforce_user,LastPasswordChangeDate,Analysis only,,,,0
+Raw,salesforce_user,LastReferencedDate,Analysis only,,,,0
+Raw,salesforce_user,LastViewedDate,Analysis only,,,,0
 Raw,salesforce_user,LocaleSidKey,Used downstream,harmonize.py,salesforce_user.locale_sid_key,,1
-Raw,salesforce_user,MediumBannerPhotoUrl,Not used downstream,,,,0
-Raw,salesforce_user,MediumPhotoUrl,Not used downstream,,,,0
+Raw,salesforce_user,MediumBannerPhotoUrl,Analysis only,,,,0
+Raw,salesforce_user,MediumPhotoUrl,Analysis only,,,,0
 Raw,salesforce_user,NumberOfFailedLogins,Used downstream,harmonize.py,salesforce_user.number_of_failed_logins,,1
-Raw,salesforce_user,OfflinePdaTrialExpirationDate,Not used downstream,,,,0
-Raw,salesforce_user,OfflineTrialExpirationDate,Not used downstream,,,,0
-Raw,salesforce_user,OutOfOfficeMessage,Not used downstream,,,,0
-Raw,salesforce_user,PostalCode,Used downstream,harmonize.py,salesforce_user.postal_code,,1
-Raw,salesforce_user,ProfileId,Used downstream,harmonize.py,salesforce_user.profile_id,,1
-Raw,salesforce_user,ReceivesAdminInfoEmails,Not used downstream,,,,0
-Raw,salesforce_user,ReceivesInfoEmails,Not used downstream,,,,0
-Raw,salesforce_user,SenderEmail,Not used downstream,,,,0
-Raw,salesforce_user,SenderName,Not used downstream,,,,0
-Raw,salesforce_user,Signature,Not used downstream,,,,0
-Raw,salesforce_user,SmallBannerPhotoUrl,Not used downstream,,,,0
-Raw,salesforce_user,SmallPhotoUrl,Not used downstream,,,,0
-Raw,salesforce_user,StayInTouchNote,Not used downstream,,,,0
-Raw,salesforce_user,StayInTouchSignature,Not used downstream,,,,0
-Raw,salesforce_user,StayInTouchSubject,Not used downstream,,,,0
-Raw,salesforce_user,Street,Used downstream,harmonize.py,salesforce_user.street,,1
-Raw,salesforce_user,SystemModstamp,Used downstream,harmonize.py,salesforce_user.system_modstamp,,1
+Raw,salesforce_user,OfflinePdaTrialExpirationDate,Analysis only,,,,0
+Raw,salesforce_user,OfflineTrialExpirationDate,Analysis only,,,,0
+Raw,salesforce_user,OutOfOfficeMessage,Analysis only,,,,0
+Raw,salesforce_user,PostalCode,Analysis only,,,,0
+Raw,salesforce_user,ProfileId,Analysis only,,,,0
+Raw,salesforce_user,ReceivesAdminInfoEmails,Analysis only,,,,0
+Raw,salesforce_user,ReceivesInfoEmails,Analysis only,,,,0
+Raw,salesforce_user,SenderEmail,Analysis only,,,,0
+Raw,salesforce_user,SenderName,Analysis only,,,,0
+Raw,salesforce_user,Signature,Analysis only,,,,0
+Raw,salesforce_user,SmallBannerPhotoUrl,Analysis only,,,,0
+Raw,salesforce_user,SmallPhotoUrl,Analysis only,,,,0
+Raw,salesforce_user,StayInTouchNote,Analysis only,,,,0
+Raw,salesforce_user,StayInTouchSignature,Analysis only,,,,0
+Raw,salesforce_user,StayInTouchSubject,Analysis only,,,,0
+Raw,salesforce_user,Street,Analysis only,,,,0
+Raw,salesforce_user,SystemModstamp,Analysis only,,,,0
 Raw,salesforce_user,TimeZoneSidKey,Used downstream,harmonize.py,salesforce_user.time_zone_sid_key,,1
-Raw,salesforce_user,UserPermissionsAvantgoUser,Not used downstream,,,,0
-Raw,salesforce_user,UserPermissionsCallCenterAutoLogin,Not used downstream,,,,0
-Raw,salesforce_user,UserPermissionsInteractionUser,Not used downstream,,,,0
-Raw,salesforce_user,UserPermissionsKnowledgeUser,Not used downstream,,,,0
-Raw,salesforce_user,UserPermissionsMarketingUser,Not used downstream,,,,0
-Raw,salesforce_user,UserPermissionsOfflineUser,Not used downstream,,,,0
-Raw,salesforce_user,UserPermissionsSFContentUser,Not used downstream,,,,0
-Raw,salesforce_user,UserPermissionsSiteforceContributorUser,Not used downstream,,,,0
-Raw,salesforce_user,UserPermissionsSiteforcePublisherUser,Not used downstream,,,,0
-Raw,salesforce_user,UserPermissionsSupportUser,Not used downstream,,,,0
-Raw,salesforce_user,UserPermissionsWorkDotComUserFeature,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesActivityRemindersPopup,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesApexPagesDeveloperMode,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesCacheDiagnostics,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesContentEmailAsAndWhen,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesContentNoEmail,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesCreateLEXAppsWTShown,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesDisCommentAfterLikeEmail,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesDisMentionsCommentEmail,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesDisProfPostCommentEmail,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesDisableAllFeedsEmail,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesDisableBookmarkEmail,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesDisableChangeCommentEmail,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesDisableEndorsementEmail,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesDisableFileShareNotificationsForApi,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesDisableFollowersEmail,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesDisableLaterCommentEmail,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesDisableLikeEmail,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesDisableMentionsPostEmail,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesDisableMessageEmail,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesDisableProfilePostEmail,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesDisableSharePostEmail,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesEnableAutoSubForFeeds,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesEventRemindersCheckboxDefault,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesExcludeMailAppAttachments,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesFavoritesShowTopFavorites,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesFavoritesWTShown,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesGlobalNavBarWTShown,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesGlobalNavGridMenuWTShown,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesHasCelebrationBadge,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesHasSentWarningEmail,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesHasSentWarningEmail238,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesHasSentWarningEmail240,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesHideBiggerPhotoCallout,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesHideBrowseProductRedirectConfirmation,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesHideCSNDesktopTask,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesHideCSNGetChatterMobileTask,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesHideChatterOnboardingSplash,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesHideEndUserOnboardingAssistantModal,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesHideLightningMigrationModal,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesHideOnlineSalesAppWelcomeMat,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesHideS1BrowserUI,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesHideSecondChatterOnboardingSplash,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesHideSfxWelcomeMat,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesLightningExperiencePreferred,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesNativeEmailClient,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesNewLightningReportRunPageEnabled,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesPathAssistantCollapsed,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesPreviewCustomTheme,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesPreviewLightning,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesReceiveNoNotificationsAsApprover,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesReceiveNotificationsAsDelegatedApprover,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesRecordHomeReservedWTShown,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesRecordHomeSectionCollapseWTShown,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesReminderSoundOff,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesReverseOpenActivitiesView,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesSRHOverrideActivities,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowCityToExternalUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowCityToGuestUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowCountryToExternalUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowCountryToGuestUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowEmailToExternalUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowEmailToGuestUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowFaxToExternalUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowFaxToGuestUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowForecastingChangeSignals,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowManagerToExternalUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowManagerToGuestUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowMobilePhoneToExternalUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowMobilePhoneToGuestUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowPostalCodeToExternalUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowPostalCodeToGuestUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowProfilePicToGuestUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowStateToExternalUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowStateToGuestUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowStreetAddressToExternalUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowStreetAddressToGuestUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowTitleToExternalUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowTitleToGuestUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowWorkPhoneToExternalUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesShowWorkPhoneToGuestUsers,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesSortFeedByComment,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesSuppressEventSFXReminders,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesSuppressTaskSFXReminders,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesTaskRemindersCheckboxDefault,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesUseUserRoleIdrDebugModePref,Not used downstream,,,,0
-Raw,salesforce_user,UserPreferencesUserDebugModePref,Not used downstream,,,,0
+Raw,salesforce_user,UserPermissionsAvantgoUser,Analysis only,,,,0
+Raw,salesforce_user,UserPermissionsCallCenterAutoLogin,Analysis only,,,,0
+Raw,salesforce_user,UserPermissionsInteractionUser,Analysis only,,,,0
+Raw,salesforce_user,UserPermissionsKnowledgeUser,Analysis only,,,,0
+Raw,salesforce_user,UserPermissionsMarketingUser,Analysis only,,,,0
+Raw,salesforce_user,UserPermissionsOfflineUser,Analysis only,,,,0
+Raw,salesforce_user,UserPermissionsSFContentUser,Analysis only,,,,0
+Raw,salesforce_user,UserPermissionsSiteforceContributorUser,Analysis only,,,,0
+Raw,salesforce_user,UserPermissionsSiteforcePublisherUser,Analysis only,,,,0
+Raw,salesforce_user,UserPermissionsSupportUser,Analysis only,,,,0
+Raw,salesforce_user,UserPermissionsWorkDotComUserFeature,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesActivityRemindersPopup,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesApexPagesDeveloperMode,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesCacheDiagnostics,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesContentEmailAsAndWhen,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesContentNoEmail,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesCreateLEXAppsWTShown,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesDisCommentAfterLikeEmail,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesDisMentionsCommentEmail,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesDisProfPostCommentEmail,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesDisableAllFeedsEmail,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesDisableBookmarkEmail,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesDisableChangeCommentEmail,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesDisableEndorsementEmail,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesDisableFileShareNotificationsForApi,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesDisableFollowersEmail,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesDisableLaterCommentEmail,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesDisableLikeEmail,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesDisableMentionsPostEmail,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesDisableMessageEmail,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesDisableProfilePostEmail,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesDisableSharePostEmail,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesEnableAutoSubForFeeds,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesEventRemindersCheckboxDefault,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesExcludeMailAppAttachments,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesFavoritesShowTopFavorites,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesFavoritesWTShown,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesGlobalNavBarWTShown,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesGlobalNavGridMenuWTShown,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesHasCelebrationBadge,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesHasSentWarningEmail,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesHasSentWarningEmail238,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesHasSentWarningEmail240,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesHideBiggerPhotoCallout,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesHideBrowseProductRedirectConfirmation,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesHideCSNDesktopTask,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesHideCSNGetChatterMobileTask,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesHideChatterOnboardingSplash,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesHideEndUserOnboardingAssistantModal,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesHideLightningMigrationModal,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesHideOnlineSalesAppWelcomeMat,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesHideS1BrowserUI,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesHideSecondChatterOnboardingSplash,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesHideSfxWelcomeMat,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesLightningExperiencePreferred,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesNativeEmailClient,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesNewLightningReportRunPageEnabled,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesPathAssistantCollapsed,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesPreviewCustomTheme,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesPreviewLightning,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesReceiveNoNotificationsAsApprover,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesReceiveNotificationsAsDelegatedApprover,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesRecordHomeReservedWTShown,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesRecordHomeSectionCollapseWTShown,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesReminderSoundOff,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesReverseOpenActivitiesView,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesSRHOverrideActivities,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowCityToExternalUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowCityToGuestUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowCountryToExternalUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowCountryToGuestUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowEmailToExternalUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowEmailToGuestUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowFaxToExternalUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowFaxToGuestUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowForecastingChangeSignals,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowManagerToExternalUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowManagerToGuestUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowMobilePhoneToExternalUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowMobilePhoneToGuestUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowPostalCodeToExternalUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowPostalCodeToGuestUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowProfilePicToGuestUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowStateToExternalUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowStateToGuestUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowStreetAddressToExternalUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowStreetAddressToGuestUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowTitleToExternalUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowTitleToGuestUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowWorkPhoneToExternalUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesShowWorkPhoneToGuestUsers,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesSortFeedByComment,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesSuppressEventSFXReminders,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesSuppressTaskSFXReminders,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesTaskRemindersCheckboxDefault,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesUseUserRoleIdrDebugModePref,Analysis only,,,,0
+Raw,salesforce_user,UserPreferencesUserDebugModePref,Analysis only,,,,0
 Raw,salesforce_user,UserType,Used downstream,harmonize.py,salesforce_user.account_type; salesforce_user.user_type,,2
 Raw,salesforce_user,Username,Used downstream,harmonize.py,salesforce_user.username,,1
-Raw,salesforce_user,attributes,Not used downstream,,,,0
-Raw,salesforce_user,city,Used downstream,harmonize.py,salesforce_user.city,,1
+Raw,salesforce_user,attributes,Analysis only,,,,0
+Raw,salesforce_user,city,Analysis only,,,,0
 Raw,salesforce_user,contactid,Used downstream,harmonize.py,salesforce_user.contact_id,,1
-Raw,salesforce_user,country,Used downstream,harmonize.py,salesforce_user.country,,1
-Raw,salesforce_user,email,Used downstream,harmonize.py,salesforce_user.email,,1
-Raw,salesforce_user,firstname,Used downstream,harmonize.py,salesforce_user.first_name,,1
-Raw,salesforce_user,lastname_1,Not used downstream,,,,0
-Raw,salesforce_user,latitude,Used downstream,harmonize.py,salesforce_user.latitude,,1
-Raw,salesforce_user,longitude,Used downstream,harmonize.py,salesforce_user.longitude,,1
-Raw,salesforce_user,mobilephone,Used downstream,harmonize.py,salesforce_user.mobile_phone,,1
-Raw,salesforce_user,name,Used downstream,harmonize.py,salesforce_user.full_name,,1
-Raw,salesforce_user,phone,Used downstream,harmonize.py,salesforce_user.phone,,1
-Raw,salesforce_user,state,Used downstream,harmonize.py,salesforce_user.state,,1
+Raw,salesforce_user,country,Analysis only,,,,0
+Raw,salesforce_user,email,Analysis only,,,,0
+Raw,salesforce_user,firstname,Analysis only,,,,0
+Raw,salesforce_user,lastname_1,Analysis only,,,,0
+Raw,salesforce_user,latitude,Analysis only,,,,0
+Raw,salesforce_user,longitude,Analysis only,,,,0
+Raw,salesforce_user,mobilephone,Analysis only,,,,0
+Raw,salesforce_user,name,Analysis only,,,,0
+Raw,salesforce_user,phone,Analysis only,,,,0
+Raw,salesforce_user,state,Analysis only,,,,0
 Harmonized,clickstream_events,as_of_date,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,clickstream_events,consent_advertising,Used downstream,build_curated_domain.py,consent.status,curated row condition,2
 Harmonized,clickstream_events,consent_analytics,Used downstream,build_curated_domain.py,consent.status,curated row condition,2
 Harmonized,clickstream_events,consent_personalization,Used downstream,build_curated_domain.py,consent.status,curated row condition,2
-Harmonized,clickstream_events,consents_status,Not used downstream,,,,0
+Harmonized,clickstream_events,consents_status,Analysis only,,,,0
 Harmonized,clickstream_events,content_group,Used downstream,build_curated_domain.py,digital_event.content_group,,1
 Harmonized,clickstream_events,content_topic,Used downstream,build_curated_domain.py,digital_event.content_topic,,1
 Harmonized,clickstream_events,device_browser,Used downstream,build_curated_domain.py,digital_session.browser,,1
-Harmonized,clickstream_events,device_browserversion,Not used downstream,,,,0
+Harmonized,clickstream_events,device_browserversion,Analysis only,,,,0
 Harmonized,clickstream_events,device_id,Used downstream,build_curated_domain.py,digital_session.device_ref; identity_link.id_value; identity_link.id_value_raw,curated row condition,4
 Harmonized,clickstream_events,device_os,Used downstream,build_curated_domain.py,digital_session.os,,1
-Harmonized,clickstream_events,device_os_version,Not used downstream,,,,0
-Harmonized,clickstream_events,device_screen_height,Not used downstream,,,,0
-Harmonized,clickstream_events,device_screen_width,Not used downstream,,,,0
+Harmonized,clickstream_events,device_os_version,Analysis only,,,,0
+Harmonized,clickstream_events,device_screen_height,Analysis only,,,,0
+Harmonized,clickstream_events,device_screen_width,Analysis only,,,,0
 Harmonized,clickstream_events,device_type,Used downstream,build_curated_domain.py,digital_session.device_type,,1
-Harmonized,clickstream_events,event_category,Not used downstream,,,,0
+Harmonized,clickstream_events,event_category,Analysis only,,,,0
 Harmonized,clickstream_events,event_content_id,Used downstream,build_curated_domain.py,digital_event.content_id,,1
 Harmonized,clickstream_events,event_coupon,Used downstream,build_curated_domain.py,digital_event.coupon_code,,1
 Harmonized,clickstream_events,event_currency,Used downstream,build_curated_domain.py,digital_event.currency,,1
 Harmonized,clickstream_events,event_discount,Used downstream,build_curated_domain.py,digital_event.discount_amount,,1
 Harmonized,clickstream_events,event_engagement_time_msec,Used downstream,build_curated_domain.py; check_plausibility.py,digital_event.engagement_time_ms,plausibility rules,2
-Harmonized,clickstream_events,event_hit_count,Not used downstream,,,,0
+Harmonized,clickstream_events,event_hit_count,Analysis only,,,,0
 Harmonized,clickstream_events,event_id,Used downstream,build_curated_domain.py; check_plausibility.py,digital_event.event_id,plausibility rules,2
-Harmonized,clickstream_events,event_item_variant,Not used downstream,,,,0
+Harmonized,clickstream_events,event_item_variant,Analysis only,,,,0
 Harmonized,clickstream_events,event_name,Used downstream,build_curated_domain.py; check_plausibility.py,,curated row condition; plausibility rules,2
 Harmonized,clickstream_events,event_order_product_key,Used downstream,build_curated_domain.py,digital_event.product_key,,1
-Harmonized,clickstream_events,event_page_section,Not used downstream,,,,0
-Harmonized,clickstream_events,event_page_type,Not used downstream,,,,0
+Harmonized,clickstream_events,event_page_section,Analysis only,,,,0
+Harmonized,clickstream_events,event_page_type,Kept for tracing,,,,0
 Harmonized,clickstream_events,event_percent_scrolled,Used downstream,build_curated_domain.py,digital_event.scroll_depth_pct,,1
 Harmonized,clickstream_events,event_price,Used downstream,build_curated_domain.py,digital_event.unit_price,,1
-Harmonized,clickstream_events,event_product_category,Not used downstream,,,,0
-Harmonized,clickstream_events,event_product_family,Not used downstream,,,,0
-Harmonized,clickstream_events,event_product_id,Not used downstream,,,,0
-Harmonized,clickstream_events,event_product_name,Not used downstream,,,,0
+Harmonized,clickstream_events,event_product_category,Kept for tracing,,,,0
+Harmonized,clickstream_events,event_product_family,Analysis only,,,,0
+Harmonized,clickstream_events,event_product_id,Kept for tracing,,,,0
+Harmonized,clickstream_events,event_product_name,Analysis only,,,,0
 Harmonized,clickstream_events,event_quantity,Used downstream,build_curated_domain.py,digital_event.quantity,,1
 Harmonized,clickstream_events,event_results_count,Used downstream,build_curated_domain.py,digital_event.search_results_count,,1
 Harmonized,clickstream_events,event_search_term,Used downstream,build_curated_domain.py,digital_event.search_term,,1
 Harmonized,clickstream_events,event_sku,Used downstream,build_curated_domain.py,digital_event.product_sku,,1
-Harmonized,clickstream_events,event_social_message_id,Not used downstream,,,,0
-Harmonized,clickstream_events,event_social_platform,Not used downstream,,,,0
+Harmonized,clickstream_events,event_social_message_id,Kept for tracing,,,,0
+Harmonized,clickstream_events,event_social_platform,Analysis only,,,,0
 Harmonized,clickstream_events,event_social_post_id,Used downstream,build_curated_domain.py,digital_session.social_post_ref,,1
 Harmonized,clickstream_events,event_transaction_id,Used downstream,build_curated_domain.py; check_plausibility.py,digital_event.transaction_ref; identity_link.id_value; identity_link.id_value_raw,plausibility rules,4
 Harmonized,clickstream_events,event_ts,Used downstream,build_curated_domain.py; check_plausibility.py,digital_event.event_at; identity_link.first_seen_at,plausibility rules,3
@@ -446,59 +446,54 @@ Harmonized,clickstream_events,event_type,Used downstream,build_curated_domain.py
 Harmonized,clickstream_events,event_value,Used downstream,build_curated_domain.py,digital_event.order_value,,1
 Harmonized,clickstream_events,ga_client_id,Used downstream,build_curated_domain.py,consent.subject_ref; digital_event.browser_ref; digital_session.browser_ref; identity_link.id_value; identity_link.id_value_raw; identity_link.linked_via,,6
 Harmonized,clickstream_events,geo_city,Used downstream,build_curated_domain.py,digital_session.geo_city,,1
-Harmonized,clickstream_events,geo_country,Not used downstream,,,,0
+Harmonized,clickstream_events,geo_country,Kept for tracing,,,,0
 Harmonized,clickstream_events,geo_country_code,Used downstream,build_curated_domain.py,digital_session.geo_country_code,,1
 Harmonized,clickstream_events,geo_region,Used downstream,build_curated_domain.py,digital_session.geo_region,,1
 Harmonized,clickstream_events,ingestion_ts,Used downstream,build_curated_domain.py,digital_event.received_at,,1
 Harmonized,clickstream_events,login_user_id,Used downstream,build_curated_domain.py,digital_event.login_ref; digital_session.login_ref; identity_link.linked_via,,3
 Harmonized,clickstream_events,occasion,Used downstream,build_curated_domain.py,digital_event.occasion,,1
-Harmonized,clickstream_events,page_brand,Not used downstream,,,,0
-Harmonized,clickstream_events,page_category,Not used downstream,,,,0
-Harmonized,clickstream_events,page_content_group,Not used downstream,,,,0
+Harmonized,clickstream_events,page_brand,Analysis only,,,,0
+Harmonized,clickstream_events,page_category,Analysis only,,,,0
+Harmonized,clickstream_events,page_content_group,Kept for tracing,,,,0
 Harmonized,clickstream_events,page_content_level,Used downstream,build_curated_domain.py,digital_event.content_level,,1
 Harmonized,clickstream_events,page_content_topic,Used downstream,build_curated_domain.py,digital_event.content_topic_raw,,1
-Harmonized,clickstream_events,page_content_type,Not used downstream,,,,0
-Harmonized,clickstream_events,page_environment,Not used downstream,,,,0
-Harmonized,clickstream_events,page_hostname,Not used downstream,,,,0
-Harmonized,clickstream_events,page_language,Not used downstream,,,,0
-Harmonized,clickstream_events,page_load_time,Not used downstream,,,,0
+Harmonized,clickstream_events,page_content_type,Analysis only,,,,0
+Harmonized,clickstream_events,page_language,Analysis only,,,,0
 Harmonized,clickstream_events,page_market,Used downstream,build_curated_domain.py,digital_session.market,,1
-Harmonized,clickstream_events,page_name,Not used downstream,,,,0
-Harmonized,clickstream_events,page_occasion,Not used downstream,,,,0
+Harmonized,clickstream_events,page_name,Analysis only,,,,0
+Harmonized,clickstream_events,page_occasion,Kept for tracing,,,,0
 Harmonized,clickstream_events,page_path,Used downstream,build_curated_domain.py,digital_event.page_path,,1
-Harmonized,clickstream_events,page_referrer,Not used downstream,,,,0
-Harmonized,clickstream_events,page_sub_brand,Not used downstream,,,,0
-Harmonized,clickstream_events,page_title,Not used downstream,,,,0
+Harmonized,clickstream_events,page_referrer,Analysis only,,,,0
+Harmonized,clickstream_events,page_sub_brand,Analysis only,,,,0
+Harmonized,clickstream_events,page_title,Analysis only,,,,0
 Harmonized,clickstream_events,page_type,Used downstream,build_curated_domain.py,digital_event.page_type,,1
-Harmonized,clickstream_events,page_url,Not used downstream,,,,0
+Harmonized,clickstream_events,page_url,Analysis only,,,,0
 Harmonized,clickstream_events,product_category,Used downstream,build_curated_domain.py,digital_event.product_category,,1
 Harmonized,clickstream_events,session_campaign,Used downstream,build_curated_domain.py,digital_session.campaign,,1
 Harmonized,clickstream_events,session_content,Used downstream,build_curated_domain.py,digital_session.campaign_content,,1
 Harmonized,clickstream_events,session_first_page,Used downstream,build_curated_domain.py,digital_session.landing_page_path,,1
 Harmonized,clickstream_events,session_first_time_user,Used downstream,build_curated_domain.py,digital_session.is_first_session,,1
-Harmonized,clickstream_events,session_medium,Not used downstream,,,,0
+Harmonized,clickstream_events,session_medium,Kept for tracing,,,,0
 Harmonized,clickstream_events,session_number,Used downstream,build_curated_domain.py,digital_session.session_number,,1
 Harmonized,clickstream_events,session_source,Used downstream,build_curated_domain.py,digital_session.traffic_source,,1
 Harmonized,clickstream_events,session_start_time,Used downstream,build_curated_domain.py; check_plausibility.py,consent.captured_at; digital_session.session_start_at,plausibility rules,3
 Harmonized,clickstream_events,traffic_medium,Used downstream,build_curated_domain.py,digital_session.traffic_medium,,1
 Harmonized,clickstream_events,visit_id,Used downstream,build_curated_domain.py; check_plausibility.py,consent.consent_id; digital_event.session_id; digital_session.session_id,plausibility rules,4
 Harmonized,clickstream_events,web_user_id,Used downstream,build_curated_domain.py,identity_link.id_value; identity_link.id_value_raw,curated row condition,3
-Harmonized,contact,account_id,Not used downstream,,,,0
 Harmonized,contact,acquisition_channel,Used downstream,build_curated_domain.py,individual.acquisition_channel,,1
 Harmonized,contact,as_of_date,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,contact,birth_date,Used downstream,build_curated_domain.py; check_plausibility.py,individual.birth_date,plausibility rules,2
 Harmonized,contact,contact_id,Used downstream,build_curated_domain.py; check_plausibility.py,consent.consent_id; consent.individual_id; consent.subject_ref; contact_point.contact_point_id; contact_point.individual_id; identity_link.id_value; identity_link.id_value_raw; identity_link.linked_via; individual.individual_id; loyalty_membership.individual_id; loyalty_membership.membership_id; profile_attribute.individual_id,plausibility rules,13
-Harmonized,contact,created_by_id,Not used downstream,,,,0
 Harmonized,contact,created_date,Used downstream,build_curated_domain.py; check_plausibility.py,identity_link.first_seen_at; individual.source_created_at,plausibility rules,3
 Harmonized,contact,declared_preferences,Used downstream,build_curated_domain.py,profile_attribute.attribute_value,curated row condition,2
-Harmonized,contact,description,Not used downstream,,,,0
+Harmonized,contact,description,Analysis only,,,,0
 Harmonized,contact,do_not_call,Used downstream,build_curated_domain.py,consent.status,curated row condition,2
 Harmonized,contact,email,Used downstream,build_curated_domain.py,contact_point.email_address; identity_link.id_value; identity_link.id_value_raw,curated row condition,4
 Harmonized,contact,email_bounced_date,Used downstream,build_curated_domain.py,contact_point.bounced_at; contact_point.is_bounced,,2
 Harmonized,contact,email_bounced_reason,Used downstream,build_curated_domain.py,contact_point.bounce_reason,,1
 Harmonized,contact,first_name,Used downstream,build_curated_domain.py,individual.first_name,,1
 Harmonized,contact,full_name,Used downstream,build_curated_domain.py,individual.full_name,,1
-Harmonized,contact,gender,Not used downstream,,,,0
+Harmonized,contact,gender,Kept for tracing,,,,0
 Harmonized,contact,gender_identity,Used downstream,build_curated_domain.py,individual.gender_identity,,1
 Harmonized,contact,has_opted_out_of_email,Used downstream,build_curated_domain.py,consent.status,curated row condition,2
 Harmonized,contact,home_phone,Used downstream,build_curated_domain.py,contact_point.phone_number,curated row condition,2
@@ -506,14 +501,11 @@ Harmonized,contact,home_phone_raw,Used downstream,build_curated_domain.py,contac
 Harmonized,contact,household_size,Used downstream,build_curated_domain.py,profile_attribute.attribute_value,curated row condition,2
 Harmonized,contact,household_type,Used downstream,build_curated_domain.py,profile_attribute.attribute_value,curated row condition,2
 Harmonized,contact,household_updated_date,Used downstream,build_curated_domain.py,profile_attribute.valid_from,,1
-Harmonized,contact,individual_id,Not used downstream,,,,0
+Harmonized,contact,individual_id,Kept for tracing,,,,0
 Harmonized,contact,is_deleted,Used downstream,build_curated_domain.py,individual.is_deleted,,1
-Harmonized,contact,last_activity_date,Not used downstream,,,,0
-Harmonized,contact,last_modified_by_id,Not used downstream,,,,0
+Harmonized,contact,last_activity_date,Analysis only,,,,0
 Harmonized,contact,last_modified_date,Used downstream,build_curated_domain.py,individual.source_updated_at; loyalty_membership.valid_from; profile_attribute.valid_from,,3
 Harmonized,contact,last_name,Used downstream,build_curated_domain.py,individual.last_name,,1
-Harmonized,contact,last_referenced_date,Not used downstream,,,,0
-Harmonized,contact,last_viewed_date,Not used downstream,,,,0
 Harmonized,contact,lead_source,Used downstream,build_curated_domain.py,individual.acquisition_channel_raw,,1
 Harmonized,contact,life_stage,Used downstream,build_curated_domain.py,profile_attribute.attribute_value,curated row condition,2
 Harmonized,contact,life_stage_updated_date,Used downstream,build_curated_domain.py,profile_attribute.valid_from,,1
@@ -527,22 +519,20 @@ Harmonized,contact,loyalty_tier,Used downstream,build_curated_domain.py; check_p
 Harmonized,contact,mailing_city,Used downstream,build_curated_domain.py,contact_point.city,,1
 Harmonized,contact,mailing_country,Used downstream,build_curated_domain.py,,curated row condition,1
 Harmonized,contact,mailing_country_code,Used downstream,build_curated_domain.py,contact_point.country_code,,1
-Harmonized,contact,mailing_geocode_accuracy,Not used downstream,,,,0
 Harmonized,contact,mailing_latitude,Used downstream,build_curated_domain.py,contact_point.latitude,,1
 Harmonized,contact,mailing_longitude,Used downstream,build_curated_domain.py,contact_point.longitude,,1
 Harmonized,contact,mailing_postal_code,Used downstream,build_curated_domain.py,contact_point.postal_code,,1
-Harmonized,contact,mailing_state,Not used downstream,,,,0
+Harmonized,contact,mailing_state,Analysis only,,,,0
 Harmonized,contact,mailing_state_code,Used downstream,build_curated_domain.py,contact_point.state_code,,1
 Harmonized,contact,mailing_street,Used downstream,build_curated_domain.py,contact_point.address_line,,1
 Harmonized,contact,marketing_opt_in,Used downstream,build_curated_domain.py,consent.status,curated row condition,2
 Harmonized,contact,marketing_opt_in_date,Used downstream,build_curated_domain.py,consent.captured_at,,1
-Harmonized,contact,master_record_id,Not used downstream,,,,0
+Harmonized,contact,master_record_id,Kept for tracing,,,,0
 Harmonized,contact,middle_name,Used downstream,build_curated_domain.py,individual.middle_name,,1
 Harmonized,contact,mobile_phone,Used downstream,build_curated_domain.py,contact_point.phone_number; identity_link.id_value,curated row condition,3
 Harmonized,contact,mobile_phone_raw,Used downstream,build_curated_domain.py,contact_point.phone_raw; identity_link.id_value_raw,,2
 Harmonized,contact,other_city,Used downstream,build_curated_domain.py,contact_point.city,,1
 Harmonized,contact,other_country,Used downstream,build_curated_domain.py,contact_point.country_code,curated row condition,2
-Harmonized,contact,other_geocode_accuracy,Not used downstream,,,,0
 Harmonized,contact,other_latitude,Used downstream,build_curated_domain.py,contact_point.latitude,,1
 Harmonized,contact,other_longitude,Used downstream,build_curated_domain.py,contact_point.longitude,,1
 Harmonized,contact,other_phone,Used downstream,build_curated_domain.py,contact_point.phone_number,curated row condition,2
@@ -550,7 +540,6 @@ Harmonized,contact,other_phone_raw,Used downstream,build_curated_domain.py,conta
 Harmonized,contact,other_postal_code,Used downstream,build_curated_domain.py,contact_point.postal_code,,1
 Harmonized,contact,other_state,Used downstream,build_curated_domain.py,contact_point.state_code,,1
 Harmonized,contact,other_street,Used downstream,build_curated_domain.py,contact_point.address_line,,1
-Harmonized,contact,owner_id,Not used downstream,,,,0
 Harmonized,contact,phone,Used downstream,build_curated_domain.py,contact_point.phone_number,curated row condition,2
 Harmonized,contact,phone_raw,Used downstream,build_curated_domain.py,contact_point.phone_raw,,1
 Harmonized,contact,preferences_updated_date,Used downstream,build_curated_domain.py,profile_attribute.valid_from,,1
@@ -560,82 +549,67 @@ Harmonized,contact,preferred_channel_updated_date,Used downstream,build_curated_
 Harmonized,contact,preferred_language,Used downstream,build_curated_domain.py,individual.preferred_language,,1
 Harmonized,contact,salutation,Used downstream,build_curated_domain.py,individual.salutation,,1
 Harmonized,contact,suffix,Used downstream,build_curated_domain.py,individual.name_suffix,,1
-Harmonized,contact,system_modstamp,Not used downstream,,,,0
-Harmonized,salesforce_order,account_id,Not used downstream,,,,0
-Harmonized,salesforce_order,activated_date,Not used downstream,,,,0
+Harmonized,salesforce_order,activated_date,Analysis only,,,,0
 Harmonized,salesforce_order,as_of_date,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,salesforce_order,bill_to_contact_id,Used downstream,build_curated_domain.py; check_plausibility.py,identity_link.id_value; identity_link.linked_via; sales_order.buyer_ref,curated row condition; plausibility rules,5
 Harmonized,salesforce_order,bill_to_contact_id_raw,Used downstream,build_curated_domain.py,identity_link.id_value_raw,,1
-Harmonized,salesforce_order,billing_city,Not used downstream,,,,0
-Harmonized,salesforce_order,billing_country,Not used downstream,,,,0
-Harmonized,salesforce_order,billing_country_code,Not used downstream,,,,0
-Harmonized,salesforce_order,billing_postal_code,Not used downstream,,,,0
-Harmonized,salesforce_order,billing_state,Not used downstream,,,,0
-Harmonized,salesforce_order,billing_street,Not used downstream,,,,0
-Harmonized,salesforce_order,created_by_id,Not used downstream,,,,0
+Harmonized,salesforce_order,billing_city,Analysis only,,,,0
+Harmonized,salesforce_order,billing_country,Analysis only,,,,0
+Harmonized,salesforce_order,billing_country_code,Analysis only,,,,0
+Harmonized,salesforce_order,billing_postal_code,Analysis only,,,,0
+Harmonized,salesforce_order,billing_state,Analysis only,,,,0
+Harmonized,salesforce_order,billing_street,Analysis only,,,,0
 Harmonized,salesforce_order,created_date,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,salesforce_order,currency_iso_code,Used downstream,build_curated_domain.py,sales_order.currency,,1
 Harmonized,salesforce_order,effective_date,Used downstream,build_curated_domain.py,sales_order.ordered_at,,1
 Harmonized,salesforce_order,is_deleted,Used downstream,build_curated_domain.py,sales_order.is_deleted,,1
 Harmonized,salesforce_order,is_reduction_order,Used downstream,check_plausibility.py,,plausibility rules,1
-Harmonized,salesforce_order,last_modified_by_id,Not used downstream,,,,0
-Harmonized,salesforce_order,last_modified_date,Not used downstream,,,,0
+Harmonized,salesforce_order,last_modified_date,Analysis only,,,,0
 Harmonized,salesforce_order,order_id,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order.order_id,plausibility rules,2
 Harmonized,salesforce_order,order_number,Used downstream,build_curated_domain.py,sales_order.order_number,,1
 Harmonized,salesforce_order,order_reference_number,Used downstream,build_curated_domain.py; check_plausibility.py,identity_link.id_value; identity_link.id_value_raw; sales_order.channel_order_ref,curated row condition; plausibility rules,5
 Harmonized,salesforce_order,order_status,Used downstream,build_curated_domain.py,sales_order.order_status,,1
 Harmonized,salesforce_order,ordered_date,Used downstream,build_curated_domain.py; check_plausibility.py,identity_link.first_seen_at; sales_order.ordered_at,plausibility rules,3
 Harmonized,salesforce_order,original_order_id,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order.original_order_id,plausibility rules,2
-Harmonized,salesforce_order,owner_id,Not used downstream,,,,0
-Harmonized,salesforce_order,pricebook2_id,Not used downstream,,,,0
 Harmonized,salesforce_order,promotion_code,Used downstream,build_curated_domain.py,sales_order.promotion_code,,1
 Harmonized,salesforce_order,return_reason,Used downstream,build_curated_domain.py,sales_order.return_reason,,1
 Harmonized,salesforce_order,sales_channel,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order.sales_channel,curated row condition; plausibility rules,3
-Harmonized,salesforce_order,ship_to_contact_id,Not used downstream,,,,0
-Harmonized,salesforce_order,shipping_city,Not used downstream,,,,0
-Harmonized,salesforce_order,shipping_country,Not used downstream,,,,0
+Harmonized,salesforce_order,ship_to_contact_id,Kept for tracing,,,,0
+Harmonized,salesforce_order,shipping_city,Analysis only,,,,0
+Harmonized,salesforce_order,shipping_country,Analysis only,,,,0
 Harmonized,salesforce_order,shipping_country_code,Used downstream,build_curated_domain.py,sales_order.ship_to_country_code,,1
 Harmonized,salesforce_order,shipping_postal_code,Used downstream,build_curated_domain.py,sales_order.ship_to_postal_code,,1
 Harmonized,salesforce_order,shipping_state,Used downstream,build_curated_domain.py,sales_order.ship_to_region,,1
-Harmonized,salesforce_order,shipping_street,Not used downstream,,,,0
+Harmonized,salesforce_order,shipping_street,Analysis only,,,,0
 Harmonized,salesforce_order,status,Used downstream,build_curated_domain.py,sales_order.order_status_raw,,1
-Harmonized,salesforce_order,status_code,Not used downstream,,,,0
-Harmonized,salesforce_order,system_modstamp,Not used downstream,,,,0
 Harmonized,salesforce_order,total_amount,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order.total_amount,plausibility rules,2
 Harmonized,salesforce_order,type,Used downstream,build_curated_domain.py,sales_order.order_type,,1
 Harmonized,salesforce_order_item,as_of_date,Used downstream,check_plausibility.py,,plausibility rules,1
-Harmonized,salesforce_order_item,created_by_id,Not used downstream,,,,0
 Harmonized,salesforce_order_item,created_date,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,salesforce_order_item,discount_amount,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.discount_amount,plausibility rules,2
-Harmonized,salesforce_order_item,is_deleted,Not used downstream,,,,0
-Harmonized,salesforce_order_item,last_modified_by_id,Not used downstream,,,,0
-Harmonized,salesforce_order_item,last_modified_date,Not used downstream,,,,0
+Harmonized,salesforce_order_item,is_deleted,Analysis only,,,,0
+Harmonized,salesforce_order_item,last_modified_date,Analysis only,,,,0
 Harmonized,salesforce_order_item,list_price,Used downstream,build_curated_domain.py,sales_order_line.list_price,,1
 Harmonized,salesforce_order_item,order_id,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.order_id,plausibility rules,2
 Harmonized,salesforce_order_item,order_item_id,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.order_line_id,plausibility rules,2
-Harmonized,salesforce_order_item,order_item_number,Not used downstream,,,,0
+Harmonized,salesforce_order_item,order_item_number,Analysis only,,,,0
 Harmonized,salesforce_order_item,original_order_item_id,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.original_order_line_id,plausibility rules,2
-Harmonized,salesforce_order_item,pricebook_entry_id,Not used downstream,,,,0
 Harmonized,salesforce_order_item,product_id,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.ordered_product_id; sales_order_line.product_id,plausibility rules,3
 Harmonized,salesforce_order_item,quantity,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.quantity,plausibility rules,2
 Harmonized,salesforce_order_item,substituted_for,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.is_substitution; sales_order_line.ordered_product_id,plausibility rules,3
-Harmonized,salesforce_order_item,system_modstamp,Not used downstream,,,,0
 Harmonized,salesforce_order_item,total_price,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.line_amount,plausibility rules,2
 Harmonized,salesforce_order_item,unit_price,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.unit_price,plausibility rules,2
 Harmonized,salesforce_product,as_of_date,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,salesforce_product,brand,Used downstream,build_curated_domain.py,product.brand,,1
 Harmonized,salesforce_product,category,Used downstream,build_curated_domain.py,product.category,,1
-Harmonized,salesforce_product,category_raw,Not used downstream,,,,0
-Harmonized,salesforce_product,created_by_id,Not used downstream,,,,0
+Harmonized,salesforce_product,category_raw,Kept for tracing,,,,0
 Harmonized,salesforce_product,created_date,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,salesforce_product,currency_iso_code,Used downstream,build_curated_domain.py,product.currency,,1
-Harmonized,salesforce_product,display_url,Not used downstream,,,,0
 Harmonized,salesforce_product,family,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,salesforce_product,indulgence_tier,Used downstream,build_curated_domain.py,product.indulgence_tier,,1
 Harmonized,salesforce_product,is_active,Used downstream,build_curated_domain.py,product.is_active,,1
-Harmonized,salesforce_product,is_deleted,Not used downstream,,,,0
-Harmonized,salesforce_product,last_modified_by_id,Not used downstream,,,,0
-Harmonized,salesforce_product,last_modified_date,Not used downstream,,,,0
+Harmonized,salesforce_product,is_deleted,Analysis only,,,,0
+Harmonized,salesforce_product,last_modified_date,Analysis only,,,,0
 Harmonized,salesforce_product,list_price,Used downstream,build_curated_domain.py,product.list_price,,1
 Harmonized,salesforce_product,name,Used downstream,build_curated_domain.py,product.product_name,,1
 Harmonized,salesforce_product,net_quantity,Used downstream,build_curated_domain.py,product.net_quantity,,1
@@ -643,52 +617,23 @@ Harmonized,salesforce_product,net_unit,Used downstream,build_curated_domain.py,p
 Harmonized,salesforce_product,nutrition_claims,Used downstream,build_curated_domain.py,product_claim.claim,curated row condition,2
 Harmonized,salesforce_product,pack_count,Used downstream,build_curated_domain.py,product.pack_count,,1
 Harmonized,salesforce_product,pack_size,Used downstream,build_curated_domain.py,product.pack_size,,1
-Harmonized,salesforce_product,product_code,Not used downstream,,,,0
+Harmonized,salesforce_product,product_code,Analysis only,,,,0
 Harmonized,salesforce_product,product_id,Used downstream,build_curated_domain.py; check_plausibility.py,product.product_id; product_claim.product_id,plausibility rules,3
 Harmonized,salesforce_product,product_key,Used downstream,build_curated_domain.py,product.product_group_key,,1
 Harmonized,salesforce_product,product_line,Used downstream,build_curated_domain.py,product.product_line,,1
-Harmonized,salesforce_product,quantity_unit_of_measure,Not used downstream,,,,0
 Harmonized,salesforce_product,sku,Used downstream,build_curated_domain.py,product.sku,,1
 Harmonized,salesforce_product,sourcing_claims,Used downstream,build_curated_domain.py,product_claim.claim,curated row condition,2
 Harmonized,salesforce_product,sub_brand,Used downstream,build_curated_domain.py,product.sub_brand,,1
-Harmonized,salesforce_product,system_modstamp,Not used downstream,,,,0
-Harmonized,salesforce_user,account_id,Not used downstream,,,,0
 Harmonized,salesforce_user,account_type,Used downstream,build_curated_domain.py,login.account_type,,1
-Harmonized,salesforce_user,alias,Not used downstream,,,,0
 Harmonized,salesforce_user,as_of_date,Used downstream,check_plausibility.py,,plausibility rules,1
-Harmonized,salesforce_user,city,Not used downstream,,,,0
-Harmonized,salesforce_user,community_nickname,Not used downstream,,,,0
 Harmonized,salesforce_user,contact_id,Used downstream,build_curated_domain.py; check_plausibility.py,identity_link.linked_via; login.linked_record_ref,plausibility rules,3
-Harmonized,salesforce_user,country,Not used downstream,,,,0
-Harmonized,salesforce_user,created_by_id,Not used downstream,,,,0
 Harmonized,salesforce_user,created_date,Used downstream,build_curated_domain.py; check_plausibility.py,identity_link.first_seen_at; login.registered_at,plausibility rules,3
-Harmonized,salesforce_user,email,Not used downstream,,,,0
-Harmonized,salesforce_user,email_encoding_key,Not used downstream,,,,0
-Harmonized,salesforce_user,federation_identifier,Not used downstream,,,,0
-Harmonized,salesforce_user,first_name,Not used downstream,,,,0
-Harmonized,salesforce_user,full_name,Not used downstream,,,,0
-Harmonized,salesforce_user,geocode_accuracy,Not used downstream,,,,0
-Harmonized,salesforce_user,individual_id,Not used downstream,,,,0
+Harmonized,salesforce_user,individual_id,Kept for tracing,,,,0
 Harmonized,salesforce_user,is_active,Used downstream,build_curated_domain.py,login.is_active,,1
-Harmonized,salesforce_user,language_locale_key,Not used downstream,,,,0
 Harmonized,salesforce_user,last_login_date,Used downstream,build_curated_domain.py,login.last_login_at,,1
-Harmonized,salesforce_user,last_modified_by_id,Not used downstream,,,,0
-Harmonized,salesforce_user,last_modified_date,Not used downstream,,,,0
-Harmonized,salesforce_user,last_name,Not used downstream,,,,0
-Harmonized,salesforce_user,last_password_change_date,Not used downstream,,,,0
-Harmonized,salesforce_user,last_referenced_date,Not used downstream,,,,0
-Harmonized,salesforce_user,last_viewed_date,Not used downstream,,,,0
-Harmonized,salesforce_user,latitude,Not used downstream,,,,0
+Harmonized,salesforce_user,last_modified_date,Analysis only,,,,0
 Harmonized,salesforce_user,locale_sid_key,Used downstream,build_curated_domain.py,login.locale,,1
-Harmonized,salesforce_user,longitude,Not used downstream,,,,0
-Harmonized,salesforce_user,mobile_phone,Not used downstream,,,,0
 Harmonized,salesforce_user,number_of_failed_logins,Used downstream,build_curated_domain.py,login.failed_login_count,,1
-Harmonized,salesforce_user,phone,Not used downstream,,,,0
-Harmonized,salesforce_user,postal_code,Not used downstream,,,,0
-Harmonized,salesforce_user,profile_id,Not used downstream,,,,0
-Harmonized,salesforce_user,state,Not used downstream,,,,0
-Harmonized,salesforce_user,street,Not used downstream,,,,0
-Harmonized,salesforce_user,system_modstamp,Not used downstream,,,,0
 Harmonized,salesforce_user,time_zone_sid_key,Used downstream,build_curated_domain.py,login.time_zone,,1
 Harmonized,salesforce_user,user_id,Used downstream,build_curated_domain.py,identity_link.id_value; identity_link.id_value_raw; login.login_id,,3
 Harmonized,salesforce_user,user_type,Used downstream,build_curated_domain.py,login.account_type_raw,,1
@@ -696,64 +641,64 @@ Harmonized,salesforce_user,username,Used downstream,build_curated_domain.py,iden
 Curated,consent,as_of_date,Used downstream,build_golden.py,,,0
 Curated,consent,captured_at,Used downstream,build_golden.py,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms; customer_360.consent_updated_at,,5
 Curated,consent,channel,Used downstream,build_golden.py,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms,,4
-Curated,consent,consent_id,Not used downstream,,,,0
+Curated,consent,consent_id,Kept for tracing,,,,0
 Curated,consent,customer_id,Used downstream,build_golden.py,,,0
-Curated,consent,identity_match_rule,Not used downstream,,,,0
-Curated,consent,individual_id,Not used downstream,,,,0
+Curated,consent,identity_match_rule,Kept for tracing,,,,0
+Curated,consent,individual_id,Kept for tracing,,,,0
 Curated,consent,last_seen_at,Used downstream,build_golden.py,customer_360.consent_updated_at,,1
 Curated,consent,purpose,Used downstream,build_golden.py,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms,,4
-Curated,consent,source_field,Not used downstream,,,,0
-Curated,consent,source_object,Not used downstream,,,,0
+Curated,consent,source_field,Analysis only,,,,0
+Curated,consent,source_object,Kept for tracing,,,,0
 Curated,consent,source_record_id,Used downstream,build_golden.py,,,0
-Curated,consent,source_system,Not used downstream,,,,0
+Curated,consent,source_system,Kept for tracing,,,,0
 Curated,consent,status,Used downstream,build_golden.py,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms,,4
 Curated,consent,subject_ref,Used downstream,,customer_360.can_advertise; customer_360.can_personalize,,2
-Curated,contact_point,address_line,Not used downstream,,,,0
+Curated,contact_point,address_line,Analysis only,,,,0
 Curated,contact_point,as_of_date,Used downstream,build_curated_signals.py; build_golden.py,,,0
-Curated,contact_point,bounce_reason,Not used downstream,,,,0
-Curated,contact_point,bounced_at,Not used downstream,,,,0
+Curated,contact_point,bounce_reason,Analysis only,,,,0
+Curated,contact_point,bounced_at,Analysis only,,,,0
 Curated,contact_point,channel,Used downstream,build_curated_signals.py; build_golden.py,customer_360.primary_email; customer_360.primary_phone,,2
-Curated,contact_point,city,Not used downstream,,,,0
-Curated,contact_point,contact_point_id,Not used downstream,,,,0
+Curated,contact_point,city,Analysis only,,,,0
+Curated,contact_point,contact_point_id,Kept for tracing,,,,0
 Curated,contact_point,country_code,Used downstream,build_curated_signals.py; build_golden.py,,,0
 Curated,contact_point,customer_id,Used downstream,build_curated_signals.py; build_golden.py,,,0
 Curated,contact_point,email_address,Used downstream,build_golden.py,customer_360.primary_email,,1
-Curated,contact_point,identity_match_rule,Not used downstream,,,,0
+Curated,contact_point,identity_match_rule,Kept for tracing,,,,0
 Curated,contact_point,individual_id,Used downstream,build_curated_signals.py,,,0
 Curated,contact_point,is_bounced,Used downstream,build_golden.py,customer_360.can_email; customer_360.email_is_bounced,,2
 Curated,contact_point,is_primary,Used downstream,build_golden.py,customer_360.primary_email; customer_360.primary_phone,,2
-Curated,contact_point,latitude,Not used downstream,,,,0
-Curated,contact_point,longitude,Not used downstream,,,,0
+Curated,contact_point,latitude,Analysis only,,,,0
+Curated,contact_point,longitude,Analysis only,,,,0
 Curated,contact_point,phone_number,Used downstream,build_golden.py,customer_360.primary_phone,,1
-Curated,contact_point,phone_raw,Not used downstream,,,,0
+Curated,contact_point,phone_raw,Kept for tracing,,,,0
 Curated,contact_point,postal_code,Used downstream,build_golden.py,customer_360.postal_code,,1
-Curated,contact_point,source_object,Not used downstream,,,,0
+Curated,contact_point,source_object,Kept for tracing,,,,0
 Curated,contact_point,source_record_id,Used downstream,build_golden.py,,,0
-Curated,contact_point,source_system,Not used downstream,,,,0
+Curated,contact_point,source_system,Kept for tracing,,,,0
 Curated,contact_point,state_code,Used downstream,build_golden.py,customer_360.state_code,,1
 Curated,contact_point,usage,Used downstream,build_curated_signals.py; build_golden.py,customer_360.primary_phone,,1
 Curated,customer_content_theme_monthly,as_of_date,Used downstream,build_golden.py,,,0
 Curated,customer_content_theme_monthly,content_views,Used downstream,,,evidence HS01_COUNTER_RESTRICTION; evidence HS01_WEB_THEME_MIX; evidence HS04_WEB_VALUES_CONTENT; evidence HS05_WEB_ATTACHMENT_KEPT; evidence HS10_WEB_CONTENT_SHIFT; indicator content_mix_shift; indicator theme_views_balance; indicator theme_views_restriction; indicator theme_views_treat_occasion; indicator theme_views_values; indicator theme_views_wellness,11
 Curated,customer_content_theme_monthly,customer_id,Used downstream,build_golden.py,,,0
-Curated,customer_content_theme_monthly,engaged_seconds,Not used downstream,,,,0
+Curated,customer_content_theme_monthly,engaged_seconds,Analysis only,,,,0
 Curated,customer_content_theme_monthly,month,Used downstream,build_golden.py,,,0
-Curated,customer_content_theme_monthly,sessions_mixing_themes,Not used downstream,,,,0
-Curated,customer_content_theme_monthly,sessions_with_theme,Not used downstream,,,,0
-Curated,customer_content_theme_monthly,share_of_content_views,Not used downstream,,,,0
+Curated,customer_content_theme_monthly,sessions_mixing_themes,Analysis only,,,,0
+Curated,customer_content_theme_monthly,sessions_with_theme,Analysis only,,,,0
+Curated,customer_content_theme_monthly,share_of_content_views,Analysis only,,,,0
 Curated,customer_content_theme_monthly,signal_theme,Used downstream,,customer_360.top_content_theme,evidence HS10_WEB_CONTENT_SHIFT; indicator content_mix_shift,3
 Curated,customer_identity_map,as_of_date,Used downstream,build_curated_signals.py,,,0
 Curated,customer_identity_map,customer_id,Used downstream,build_curated_signals.py; identity resolution (build_identity.py),,,0
-Curated,customer_identity_map,first_seen_at,Not used downstream,,,,0
+Curated,customer_identity_map,first_seen_at,Analysis only,,,,0
 Curated,customer_identity_map,id_namespace,Used downstream,build_curated_signals.py; identity resolution (build_identity.py),,,0
-Curated,customer_identity_map,id_type,Not used downstream,,,,0
+Curated,customer_identity_map,id_type,Analysis only,,,,0
 Curated,customer_identity_map,id_value,Used downstream,build_curated_signals.py; identity resolution (build_identity.py),,,0
 Curated,customer_identity_map,is_anchor,Used downstream,build_curated_signals.py,,,0
-Curated,customer_identity_map,match_confidence,Not used downstream,,,,0
+Curated,customer_identity_map,match_confidence,Analysis only,,,,0
 Curated,customer_identity_map,match_rule,Used downstream,identity resolution (build_identity.py),,,0
-Curated,customer_identity_map,observation_count,Not used downstream,,,,0
-Curated,customer_identity_map,observed_in,Not used downstream,,,,0
-Curated,customer_identity_map,resolution_path,Not used downstream,,,,0
-Curated,customer_identity_map,resolution_status,Not used downstream,,,,0
+Curated,customer_identity_map,observation_count,Analysis only,,,,0
+Curated,customer_identity_map,observed_in,Analysis only,,,,0
+Curated,customer_identity_map,resolution_path,Analysis only,,,,0
+Curated,customer_identity_map,resolution_status,Analysis only,,,,0
 Curated,customer_purchase_mix_monthly,as_of_date,Used downstream,build_golden.py,,,0
 Curated,customer_purchase_mix_monthly,category,Used downstream,,customer_360.top_category,evidence HS10_ORD_BASKET_SHIFT; indicator basket_mix_shift,3
 Curated,customer_purchase_mix_monthly,customer_id,Used downstream,build_golden.py,,,0
@@ -763,10 +708,10 @@ Curated,customer_purchase_mix_monthly,orders,Used downstream,build_golden.py,,,0
 Curated,customer_purchase_mix_monthly,pack_size,Used downstream,,,evidence HS10_ORD_BASKET_SHIFT; indicator basket_mix_shift,2
 Curated,customer_purchase_mix_monthly,spend,Used downstream,build_golden.py,,,0
 Curated,customer_purchase_mix_monthly,units,Used downstream,,,evidence HS10_ORD_BASKET_SHIFT; indicator basket_mix_shift,2
-Curated,customer_purchase_monthly,app_orders,Not used downstream,,,,0
+Curated,customer_purchase_monthly,app_orders,Analysis only,,,,0
 Curated,customer_purchase_monthly,as_of_date,Used downstream,build_golden.py,,,0
 Curated,customer_purchase_monthly,better_for_you_units,Used downstream,,,indicator better_for_you_units,1
-Curated,customer_purchase_monthly,customer_care_orders,Not used downstream,,,,0
+Curated,customer_purchase_monthly,customer_care_orders,Analysis only,,,,0
 Curated,customer_purchase_monthly,customer_id,Used downstream,build_golden.py,,,0
 Curated,customer_purchase_monthly,family_pack_orders,Used downstream,,,evidence HS02_COUNTER_PROMO_DRIVEN; evidence HS02_ORD_FAMILY_PACK_DECLINE; indicator family_pack_orders,3
 Curated,customer_purchase_monthly,favourite_category_orders,Used downstream,,,evidence HS05_COUNTER_CATEGORY_EXIT; evidence HS05_ORD_FAVOURITE_DECLINING; evidence HS05_WEB_ATTACHMENT_KEPT; indicator favourite_category_orders,4
@@ -777,7 +722,7 @@ Curated,customer_purchase_monthly,indulgent_with_better_for_you_orders,Used down
 Curated,customer_purchase_monthly,month,Used downstream,build_golden.py,,,0
 Curated,customer_purchase_monthly,new_sub_brands,Used downstream,,,evidence HS03_ORD_EXPLORATORY; indicator new_sub_brands,2
 Curated,customer_purchase_monthly,orders,Used downstream,build_golden.py,customer_360.orders_lifetime; customer_360.orders_window,evidence HS02_COUNTER_PROMO_DRIVEN; evidence HS04_COUNTER_CATEGORY_EXIT; evidence HS04_COUNTER_PROMO_SWITCH; evidence HS08_COUNTER_DISCOUNT_RETURN; evidence HS08_ORD_GAP_AND_RETURN; evidence HS08_ORD_SIMPLER_REENTRY; evidence HS09_ORD_HESITATION; evidence HS10_COUNTER_CATEGORY_EXIT; indicator avg_order_value; indicator order_gap_return; indicator orders_total; indicator promotion_order_share,14
-Curated,customer_purchase_monthly,out_of_stock_units,Not used downstream,,,,0
+Curated,customer_purchase_monthly,out_of_stock_units,Analysis only,,,,0
 Curated,customer_purchase_monthly,preference_returned_units,Used downstream,,,evidence HS03_COUNTER_TRIAL_RETURNED; indicator preference_returned_units,2
 Curated,customer_purchase_monthly,promotion_orders,Used downstream,,,evidence HS02_COUNTER_PROMO_DRIVEN; evidence HS04_COUNTER_PROMO_SWITCH; evidence HS08_COUNTER_DISCOUNT_RETURN; indicator promotion_order_share; indicator promotion_orders,5
 Curated,customer_purchase_monthly,refund_amount,Used downstream,build_golden.py,customer_360.refund_amount_window,,1
@@ -787,9 +732,9 @@ Curated,customer_purchase_monthly,returned_units,Used downstream,,,indicator ret
 Curated,customer_purchase_monthly,small_format_snack_orders,Used downstream,,,evidence HS02_ORD_SMALL_FORMAT_TRIAL; indicator small_format_snack_orders,2
 Curated,customer_purchase_monthly,sourcing_claim_units,Used downstream,,,evidence HS04_COUNTER_PROMO_SWITCH; evidence HS04_ORD_CLAIM_SHIFT; indicator sourcing_claim_units,3
 Curated,customer_purchase_monthly,spend,Used downstream,build_golden.py,customer_360.spend_lifetime; customer_360.spend_window,evidence HS04_ORD_SPEND_HELD; evidence HS08_ORD_SIMPLER_REENTRY; indicator avg_order_value; indicator spend_total,6
-Curated,customer_purchase_monthly,substituted_lines,Not used downstream,,,,0
-Curated,customer_purchase_monthly,units,Not used downstream,,,,0
-Curated,customer_purchase_monthly,web_orders,Not used downstream,,,,0
+Curated,customer_purchase_monthly,substituted_lines,Analysis only,,,,0
+Curated,customer_purchase_monthly,units,Analysis only,,,,0
+Curated,customer_purchase_monthly,web_orders,Analysis only,,,,0
 Curated,customer_registry,anchor_namespace,Used downstream,build_golden.py,customer_360.anchor_namespace,,1
 Curated,customer_registry,anchor_value,Used downstream,build_golden.py,customer_360.anchor_value,,1
 Curated,customer_registry,as_of_date,Used downstream,build_golden.py,,,0
@@ -802,112 +747,112 @@ Curated,customer_registry,identifier_count,Used downstream,build_golden.py,custo
 Curated,customer_signal_change,as_of_date,Used downstream,build_golden.py,customer_features.as_of_date,,1
 Curated,customer_signal_change,baseline_period,Used downstream,build_golden.py,customer_features.baseline_period,,1
 Curated,customer_signal_change,baseline_value,Used downstream,build_golden.py,customer_features.abandoned_cart_adds_baseline; customer_features.anonymous_session_share_baseline; customer_features.avg_order_value_baseline; customer_features.basket_mix_shift_baseline; customer_features.beginner_content_views_baseline; customer_features.better_for_you_units_baseline; customer_features.content_mix_shift_baseline; customer_features.family_pack_orders_baseline; customer_features.favourite_category_orders_baseline; customer_features.indulgent_orders_baseline; customer_features.indulgent_small_pack_share_baseline; customer_features.indulgent_with_bfy_share_baseline (+25 more),,37
-Curated,customer_signal_change,change,Not used downstream,,,,0
+Curated,customer_signal_change,change,Analysis only,,,,0
 Curated,customer_signal_change,customer_id,Used downstream,build_golden.py,customer_features.customer_id,,1
 Curated,customer_signal_change,direction,Used downstream,build_golden.py,customer_features.abandoned_cart_adds_direction; customer_features.anonymous_session_share_direction; customer_features.avg_order_value_direction; customer_features.basket_mix_shift_direction; customer_features.beginner_content_views_direction; customer_features.better_for_you_units_direction; customer_features.content_mix_shift_direction; customer_features.family_pack_orders_direction; customer_features.favourite_category_orders_direction; customer_features.indulgent_orders_direction; customer_features.indulgent_small_pack_share_direction; customer_features.indulgent_with_bfy_share_direction (+25 more),,37
-Curated,customer_signal_change,excess_change,Not used downstream,,,,0
-Curated,customer_signal_change,expected_change,Not used downstream,,,,0
+Curated,customer_signal_change,excess_change,Analysis only,,,,0
+Curated,customer_signal_change,expected_change,Analysis only,,,,0
 Curated,customer_signal_change,indicator_code,Used downstream,build_golden.py,,,0
-Curated,customer_signal_change,seasonal_adjusted,Not used downstream,,,,0
-Curated,customer_signal_change,source_domain,Not used downstream,,,,0
-Curated,customer_signal_change,threshold,Not used downstream,,,,0
+Curated,customer_signal_change,seasonal_adjusted,Analysis only,,,,0
+Curated,customer_signal_change,source_domain,Analysis only,,,,0
+Curated,customer_signal_change,threshold,Analysis only,,,,0
 Curated,customer_signal_change,window_period,Used downstream,build_golden.py,customer_features.window_period,,1
 Curated,customer_signal_change,window_value,Used downstream,build_golden.py,customer_360.indulgent_small_pack_share; customer_features.abandoned_cart_adds_window; customer_features.anonymous_session_share_window; customer_features.avg_order_value_window; customer_features.basket_mix_shift_window; customer_features.beginner_content_views_window; customer_features.better_for_you_units_window; customer_features.content_mix_shift_window; customer_features.family_pack_orders_window; customer_features.favourite_category_orders_window; customer_features.indulgent_orders_window; customer_features.indulgent_small_pack_share_window (+26 more),,38
 Curated,customer_web_activity_monthly,abandoned_cart_adds,Used downstream,,,evidence HS09_COUNTER_TREATS_CONTINUE; evidence HS09_ORD_HESITATION; evidence HS09_WEB_CART_NO_BUY; indicator abandoned_cart_adds,4
-Curated,customer_web_activity_monthly,active_days,Not used downstream,,,,0
+Curated,customer_web_activity_monthly,active_days,Analysis only,,,,0
 Curated,customer_web_activity_monthly,anonymous_sessions,Used downstream,,,evidence HS03_IDENTITY_PROGRESSION; indicator anonymous_session_share,2
 Curated,customer_web_activity_monthly,as_of_date,Used downstream,build_golden.py,,,0
 Curated,customer_web_activity_monthly,beginner_content_views,Used downstream,,,evidence HS08_WEB_RETURN_TO_BASICS; indicator beginner_content_views,2
-Curated,customer_web_activity_monthly,cart_adds,Not used downstream,,,,0
+Curated,customer_web_activity_monthly,cart_adds,Analysis only,,,,0
 Curated,customer_web_activity_monthly,content_engaged_seconds,Used downstream,,,indicator web_content_engaged_minutes,1
-Curated,customer_web_activity_monthly,content_sessions,Not used downstream,,,,0
-Curated,customer_web_activity_monthly,content_views,Not used downstream,,,,0
-Curated,customer_web_activity_monthly,conversion_session_share,Not used downstream,,,,0
+Curated,customer_web_activity_monthly,content_sessions,Analysis only,,,,0
+Curated,customer_web_activity_monthly,content_views,Analysis only,,,,0
+Curated,customer_web_activity_monthly,conversion_session_share,Analysis only,,,,0
 Curated,customer_web_activity_monthly,customer_id,Used downstream,build_golden.py,,,0
-Curated,customer_web_activity_monthly,distinct_content_topics,Not used downstream,,,,0
+Curated,customer_web_activity_monthly,distinct_content_topics,Analysis only,,,,0
 Curated,customer_web_activity_monthly,month,Used downstream,build_golden.py,,,0
 Curated,customer_web_activity_monthly,multi_theme_sessions,Used downstream,,,evidence HS01_WEB_THEME_MIX; indicator web_multi_theme_sessions,2
 Curated,customer_web_activity_monthly,natural_language_searches,Used downstream,,,evidence HS01_WEB_QUESTIONS; evidence HS03_WEB_QUESTIONS; evidence HS09_WEB_QUESTIONS; indicator web_natural_language_searches,4
 Curated,customer_web_activity_monthly,occasion_content_views,Used downstream,,,evidence HS02_WEB_OCCASION_SHIFT; indicator occasion_content_views,2
-Curated,customer_web_activity_monthly,product_views,Not used downstream,,,,0
+Curated,customer_web_activity_monthly,product_views,Analysis only,,,,0
 Curated,customer_web_activity_monthly,purchase_sessions,Used downstream,,,evidence HS01_WEB_UNSETTLED_RETURNS; indicator web_conversion_share,2
 Curated,customer_web_activity_monthly,returning_sessions,Used downstream,,,evidence HS01_WEB_UNSETTLED_RETURNS; indicator web_returning_sessions,2
-Curated,customer_web_activity_monthly,searches,Not used downstream,,,,0
+Curated,customer_web_activity_monthly,searches,Analysis only,,,,0
 Curated,customer_web_activity_monthly,self_care_weeks,Used downstream,,,evidence HS03_COUNTER_SETTLED_REPEAT; evidence HS03_WEB_QUESTIONS; evidence HS03_WEB_REPEATED_LEARNING; indicator self_care_weeks,4
 Curated,customer_web_activity_monthly,sessions,Used downstream,build_golden.py,customer_360.visits_window,evidence HS01_WEB_UNSETTLED_RETURNS; evidence HS03_IDENTITY_PROGRESSION; indicator anonymous_session_share; indicator web_conversion_share; indicator web_sessions,6
 Curated,customer_web_activity_monthly,tier_comparison_sessions,Used downstream,,,evidence HS09_WEB_ALTERNATING_VIEWS; evidence HS09_WEB_QUESTIONS; indicator tier_comparison_sessions,3
 Curated,digital_event,as_of_date,Used downstream,build_curated_signals.py,,,0
-Curated,digital_event,browser_ref,Not used downstream,,,,0
+Curated,digital_event,browser_ref,Kept for tracing,,,,0
 Curated,digital_event,content_group,Used downstream,build_curated_signals.py,,,0
-Curated,digital_event,content_id,Not used downstream,,,,0
+Curated,digital_event,content_id,Kept for tracing,,,,0
 Curated,digital_event,content_level,Used downstream,build_curated_signals.py,customer_web_activity_monthly.beginner_content_views,,1
 Curated,digital_event,content_topic,Used downstream,build_curated_signals.py,customer_content_theme_monthly.signal_theme; customer_web_activity_monthly.distinct_content_topics; customer_web_activity_monthly.occasion_content_views,,3
-Curated,digital_event,content_topic_raw,Not used downstream,,,,0
-Curated,digital_event,coupon_code,Not used downstream,,,,0
-Curated,digital_event,currency,Not used downstream,,,,0
+Curated,digital_event,content_topic_raw,Kept for tracing,,,,0
+Curated,digital_event,coupon_code,Analysis only,,,,0
+Curated,digital_event,currency,Analysis only,,,,0
 Curated,digital_event,customer_id,Used downstream,build_curated_signals.py,,,0
-Curated,digital_event,discount_amount,Not used downstream,,,,0
+Curated,digital_event,discount_amount,Analysis only,,,,0
 Curated,digital_event,engagement_time_ms,Used downstream,build_curated_signals.py,customer_content_theme_monthly.engaged_seconds; customer_web_activity_monthly.content_engaged_seconds,,2
 Curated,digital_event,event_at,Used downstream,,customer_360.last_seen_at; customer_content_theme_monthly.month,,2
-Curated,digital_event,event_id,Not used downstream,,,,0
+Curated,digital_event,event_id,Kept for tracing,,,,0
 Curated,digital_event,event_type,Used downstream,build_curated_signals.py,customer_web_activity_monthly.beginner_content_views; customer_web_activity_monthly.cart_adds; customer_web_activity_monthly.content_views; customer_web_activity_monthly.occasion_content_views; customer_web_activity_monthly.product_views; customer_web_activity_monthly.purchase_sessions; customer_web_activity_monthly.searches,,7
-Curated,digital_event,identity_match_rule,Not used downstream,,,,0
+Curated,digital_event,identity_match_rule,Kept for tracing,,,,0
 Curated,digital_event,login_ref,Used downstream,build_curated_signals.py,customer_web_activity_monthly.anonymous_sessions,,1
-Curated,digital_event,occasion,Not used downstream,,,,0
-Curated,digital_event,order_value,Not used downstream,,,,0
-Curated,digital_event,page_path,Not used downstream,,,,0
-Curated,digital_event,page_type,Not used downstream,,,,0
-Curated,digital_event,product_category,Not used downstream,,,,0
+Curated,digital_event,occasion,Analysis only,,,,0
+Curated,digital_event,order_value,Analysis only,,,,0
+Curated,digital_event,page_path,Analysis only,,,,0
+Curated,digital_event,page_type,Analysis only,,,,0
+Curated,digital_event,product_category,Analysis only,,,,0
 Curated,digital_event,product_key,Used downstream,build_curated_signals.py,,,0
-Curated,digital_event,product_sku,Not used downstream,,,,0
+Curated,digital_event,product_sku,Analysis only,,,,0
 Curated,digital_event,quantity,Used downstream,build_curated_signals.py,customer_purchase_mix_monthly.units; customer_purchase_monthly.better_for_you_units; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_small_pack_units; customer_purchase_monthly.out_of_stock_units; customer_purchase_monthly.preference_returned_units; customer_purchase_monthly.returned_units; customer_purchase_monthly.sourcing_claim_units; customer_purchase_monthly.units,,9
-Curated,digital_event,received_at,Not used downstream,,,,0
-Curated,digital_event,scroll_depth_pct,Not used downstream,,,,0
-Curated,digital_event,search_results_count,Not used downstream,,,,0
+Curated,digital_event,received_at,Analysis only,,,,0
+Curated,digital_event,scroll_depth_pct,Analysis only,,,,0
+Curated,digital_event,search_results_count,Analysis only,,,,0
 Curated,digital_event,search_term,Used downstream,build_curated_signals.py,customer_web_activity_monthly.natural_language_searches,,1
 Curated,digital_event,session_id,Used downstream,build_curated_signals.py,customer_content_theme_monthly.sessions_with_theme; customer_web_activity_monthly.sessions,,2
-Curated,digital_event,source_object,Not used downstream,,,,0
-Curated,digital_event,source_record_id,Not used downstream,,,,0
-Curated,digital_event,source_system,Not used downstream,,,,0
-Curated,digital_event,transaction_ref,Not used downstream,,,,0
-Curated,digital_event,unit_price,Not used downstream,,,,0
+Curated,digital_event,source_object,Kept for tracing,,,,0
+Curated,digital_event,source_record_id,Kept for tracing,,,,0
+Curated,digital_event,source_system,Kept for tracing,,,,0
+Curated,digital_event,transaction_ref,Kept for tracing,,,,0
+Curated,digital_event,unit_price,Analysis only,,,,0
 Curated,digital_session,as_of_date,Used downstream,build_curated_signals.py; build_golden.py,,,0
-Curated,digital_session,browser,Not used downstream,,,,0
-Curated,digital_session,browser_ref,Not used downstream,,,,0
-Curated,digital_session,campaign,Not used downstream,,,,0
-Curated,digital_session,campaign_content,Not used downstream,,,,0
+Curated,digital_session,browser,Analysis only,,,,0
+Curated,digital_session,browser_ref,Kept for tracing,,,,0
+Curated,digital_session,campaign,Analysis only,,,,0
+Curated,digital_session,campaign_content,Analysis only,,,,0
 Curated,digital_session,customer_id,Used downstream,build_curated_signals.py; build_golden.py,,,0
-Curated,digital_session,device_ref,Not used downstream,,,,0
-Curated,digital_session,device_type,Not used downstream,,,,0
-Curated,digital_session,geo_city,Not used downstream,,,,0
+Curated,digital_session,device_ref,Kept for tracing,,,,0
+Curated,digital_session,device_type,Analysis only,,,,0
+Curated,digital_session,geo_city,Analysis only,,,,0
 Curated,digital_session,geo_country_code,Used downstream,build_golden.py,customer_360.country_code,,1
-Curated,digital_session,geo_region,Not used downstream,,,,0
-Curated,digital_session,identity_match_rule,Not used downstream,,,,0
+Curated,digital_session,geo_region,Analysis only,,,,0
+Curated,digital_session,identity_match_rule,Kept for tracing,,,,0
 Curated,digital_session,is_first_session,Used downstream,build_curated_signals.py,customer_web_activity_monthly.returning_sessions,,1
-Curated,digital_session,landing_page_path,Not used downstream,,,,0
+Curated,digital_session,landing_page_path,Analysis only,,,,0
 Curated,digital_session,login_ref,Used downstream,build_curated_signals.py,customer_web_activity_monthly.anonymous_sessions,,1
-Curated,digital_session,market,Not used downstream,,,,0
-Curated,digital_session,os,Not used downstream,,,,0
+Curated,digital_session,market,Analysis only,,,,0
+Curated,digital_session,os,Analysis only,,,,0
 Curated,digital_session,session_id,Used downstream,build_curated_signals.py,customer_content_theme_monthly.sessions_with_theme; customer_web_activity_monthly.sessions,,2
-Curated,digital_session,session_number,Not used downstream,,,,0
+Curated,digital_session,session_number,Analysis only,,,,0
 Curated,digital_session,session_start_at,Used downstream,build_curated_signals.py; build_golden.py,customer_360.last_visit_at; customer_web_activity_monthly.active_days; customer_web_activity_monthly.month; customer_web_activity_monthly.self_care_weeks,,4
-Curated,digital_session,social_post_ref,Not used downstream,,,,0
-Curated,digital_session,source_object,Not used downstream,,,,0
+Curated,digital_session,social_post_ref,Kept for tracing,,,,0
+Curated,digital_session,source_object,Kept for tracing,,,,0
 Curated,digital_session,source_record_id,Used downstream,build_golden.py,,,0
-Curated,digital_session,source_system,Not used downstream,,,,0
-Curated,digital_session,touchpoint,Not used downstream,,,,0
-Curated,digital_session,traffic_medium,Not used downstream,,,,0
-Curated,digital_session,traffic_source,Not used downstream,,,,0
+Curated,digital_session,source_system,Kept for tracing,,,,0
+Curated,digital_session,touchpoint,Analysis only,,,,0
+Curated,digital_session,traffic_medium,Analysis only,,,,0
+Curated,digital_session,traffic_source,Analysis only,,,,0
 Curated,hs_customer_evidence,as_of_date,Used downstream,build_golden.py,,,0
-Curated,hs_customer_evidence,brief_requirement,Not used downstream,,,,0
+Curated,hs_customer_evidence,brief_requirement,Analysis only,,,,0
 Curated,hs_customer_evidence,customer_id,Used downstream,build_golden.py,,,0
 Curated,hs_customer_evidence,evidence_code,Used downstream,build_golden.py,customer_audience.qualifying_evidence,,1
-Curated,hs_customer_evidence,evidence_level,Not used downstream,,,,0
+Curated,hs_customer_evidence,evidence_level,Analysis only,,,,0
 Curated,hs_customer_evidence,evidence_source,Used downstream,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+24 more),,36
 Curated,hs_customer_evidence,evidence_strength,Used downstream,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+24 more),,36
 Curated,hs_customer_evidence,is_counter_evidence,Used downstream,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+24 more),,36
-Curated,hs_customer_evidence,observed_value,Not used downstream,,,,0
-Curated,hs_customer_evidence,provenance,Not used downstream,,,,0
+Curated,hs_customer_evidence,observed_value,Analysis only,,,,0
+Curated,hs_customer_evidence,provenance,Analysis only,,,,0
 Curated,hs_customer_evidence,supports,Used downstream,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+24 more),,36
 Curated,hs_customer_evidence,use_case,Used downstream,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+24 more),,36
 Curated,identity_link,as_of_date,Used downstream,identity resolution (build_identity.py),,,0
@@ -925,141 +870,141 @@ Curated,identity_link,source_object,Used downstream,identity resolution (build_i
 Curated,identity_link,source_record_id,Used downstream,identity resolution (build_identity.py),,,0
 Curated,identity_link,source_system,Used downstream,identity resolution (build_identity.py),,,0
 Curated,individual,acquisition_channel,Used downstream,build_golden.py,customer_360.acquisition_channel,,1
-Curated,individual,acquisition_channel_raw,Not used downstream,,,,0
+Curated,individual,acquisition_channel_raw,Kept for tracing,,,,0
 Curated,individual,as_of_date,Used downstream,build_golden.py,,,0
 Curated,individual,birth_date,Used downstream,build_golden.py,customer_360.age_band; customer_360.birth_year,,2
 Curated,individual,customer_id,Used downstream,build_golden.py,,,0
 Curated,individual,first_name,Used downstream,build_golden.py,customer_360.first_name,,1
 Curated,individual,full_name,Used downstream,build_golden.py,customer_360.full_name,,1
 Curated,individual,gender_identity,Used downstream,build_golden.py,customer_360.gender_identity,,1
-Curated,individual,identity_match_rule,Not used downstream,,,,0
-Curated,individual,individual_id,Not used downstream,,,,0
-Curated,individual,is_deleted,Not used downstream,,,,0
+Curated,individual,identity_match_rule,Kept for tracing,,,,0
+Curated,individual,individual_id,Kept for tracing,,,,0
+Curated,individual,is_deleted,Analysis only,,,,0
 Curated,individual,last_name,Used downstream,build_golden.py,customer_360.last_name,,1
-Curated,individual,middle_name,Not used downstream,,,,0
-Curated,individual,name_suffix,Not used downstream,,,,0
+Curated,individual,middle_name,Analysis only,,,,0
+Curated,individual,name_suffix,Analysis only,,,,0
 Curated,individual,preferred_language,Used downstream,build_golden.py,customer_360.preferred_language,,1
 Curated,individual,salutation,Used downstream,build_golden.py,customer_360.salutation,,1
-Curated,individual,source_created_at,Not used downstream,,,,0
-Curated,individual,source_object,Not used downstream,,,,0
+Curated,individual,source_created_at,Analysis only,,,,0
+Curated,individual,source_object,Kept for tracing,,,,0
 Curated,individual,source_record_id,Used downstream,build_golden.py,customer_360.profile_source_record_id,,1
 Curated,individual,source_system,Used downstream,,customer_360.profile_source,,1
-Curated,individual,source_updated_at,Not used downstream,,,,0
-Curated,login,account_type,Not used downstream,,,,0
-Curated,login,account_type_raw,Not used downstream,,,,0
+Curated,individual,source_updated_at,Analysis only,,,,0
+Curated,login,account_type,Analysis only,,,,0
+Curated,login,account_type_raw,Kept for tracing,,,,0
 Curated,login,as_of_date,Used downstream,build_golden.py,,,0
 Curated,login,customer_id,Used downstream,build_golden.py,,,0
-Curated,login,failed_login_count,Not used downstream,,,,0
-Curated,login,identity_match_rule,Not used downstream,,,,0
-Curated,login,is_active,Not used downstream,,,,0
-Curated,login,last_login_at,Not used downstream,,,,0
-Curated,login,linked_record_ref,Not used downstream,,,,0
+Curated,login,failed_login_count,Analysis only,,,,0
+Curated,login,identity_match_rule,Kept for tracing,,,,0
+Curated,login,is_active,Analysis only,,,,0
+Curated,login,last_login_at,Analysis only,,,,0
+Curated,login,linked_record_ref,Kept for tracing,,,,0
 Curated,login,locale,Used downstream,build_golden.py,customer_360.preferred_language,,1
-Curated,login,login_id,Not used downstream,,,,0
-Curated,login,registered_at,Not used downstream,,,,0
-Curated,login,source_object,Not used downstream,,,,0
+Curated,login,login_id,Kept for tracing,,,,0
+Curated,login,registered_at,Analysis only,,,,0
+Curated,login,source_object,Kept for tracing,,,,0
 Curated,login,source_record_id,Used downstream,build_golden.py,,,0
-Curated,login,source_system,Not used downstream,,,,0
-Curated,login,time_zone,Not used downstream,,,,0
-Curated,login,username,Not used downstream,,,,0
+Curated,login,source_system,Kept for tracing,,,,0
+Curated,login,time_zone,Analysis only,,,,0
+Curated,login,username,Analysis only,,,,0
 Curated,loyalty_membership,as_of_date,Used downstream,build_golden.py,,,0
-Curated,loyalty_membership,brand_code,Not used downstream,,,,0
+Curated,loyalty_membership,brand_code,Analysis only,,,,0
 Curated,loyalty_membership,customer_id,Used downstream,build_golden.py,,,0
 Curated,loyalty_membership,enrolled_at,Used downstream,build_golden.py,customer_360.loyalty_enrolled_at,,1
-Curated,loyalty_membership,identity_match_rule,Not used downstream,,,,0
-Curated,loyalty_membership,individual_id,Not used downstream,,,,0
+Curated,loyalty_membership,identity_match_rule,Kept for tracing,,,,0
+Curated,loyalty_membership,individual_id,Kept for tracing,,,,0
 Curated,loyalty_membership,member_status,Used downstream,build_golden.py,customer_360.is_loyalty_member; customer_360.loyalty_status,,2
-Curated,loyalty_membership,membership_id,Not used downstream,,,,0
-Curated,loyalty_membership,points_balance,Not used downstream,,,,0
-Curated,loyalty_membership,program_code,Not used downstream,,,,0
-Curated,loyalty_membership,program_scope,Not used downstream,,,,0
-Curated,loyalty_membership,source_object,Not used downstream,,,,0
+Curated,loyalty_membership,membership_id,Kept for tracing,,,,0
+Curated,loyalty_membership,points_balance,Analysis only,,,,0
+Curated,loyalty_membership,program_code,Analysis only,,,,0
+Curated,loyalty_membership,program_scope,Analysis only,,,,0
+Curated,loyalty_membership,source_object,Kept for tracing,,,,0
 Curated,loyalty_membership,source_record_id,Used downstream,build_golden.py,,,0
-Curated,loyalty_membership,source_system,Not used downstream,,,,0
+Curated,loyalty_membership,source_system,Kept for tracing,,,,0
 Curated,loyalty_membership,tier,Used downstream,build_golden.py,customer_360.loyalty_tier,,1
 Curated,loyalty_membership,tier_rank,Used downstream,build_golden.py,customer_360.loyalty_tier_rank,,1
-Curated,loyalty_membership,valid_from,Not used downstream,,,,0
+Curated,loyalty_membership,valid_from,Analysis only,,,,0
 Curated,product,as_of_date,Used downstream,build_curated_signals.py,,,0
-Curated,product,brand,Not used downstream,,,,0
+Curated,product,brand,Analysis only,,,,0
 Curated,product,category,Used downstream,build_curated_signals.py,customer_purchase_mix_monthly.category; customer_purchase_monthly.favourite_category_orders,,2
-Curated,product,currency,Not used downstream,,,,0
+Curated,product,currency,Analysis only,,,,0
 Curated,product,indulgence_tier,Used downstream,build_curated_signals.py,customer_purchase_mix_monthly.indulgence_tier; customer_purchase_monthly.better_for_you_units; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_orders; customer_purchase_monthly.indulgent_small_pack_units,,5
-Curated,product,is_active,Not used downstream,,,,0
-Curated,product,list_price,Not used downstream,,,,0
-Curated,product,net_quantity,Not used downstream,,,,0
-Curated,product,net_unit,Not used downstream,,,,0
-Curated,product,pack_count,Not used downstream,,,,0
+Curated,product,is_active,Analysis only,,,,0
+Curated,product,list_price,Analysis only,,,,0
+Curated,product,net_quantity,Analysis only,,,,0
+Curated,product,net_unit,Analysis only,,,,0
+Curated,product,pack_count,Analysis only,,,,0
 Curated,product,pack_size,Used downstream,build_curated_signals.py,customer_purchase_mix_monthly.pack_size; customer_purchase_monthly.family_pack_orders; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_small_pack_units; customer_purchase_monthly.small_format_snack_orders,,5
 Curated,product,product_group_key,Used downstream,build_curated_signals.py,,,0
 Curated,product,product_id,Used downstream,build_curated_signals.py,,,0
-Curated,product,product_line,Not used downstream,,,,0
-Curated,product,product_name,Not used downstream,,,,0
+Curated,product,product_line,Analysis only,,,,0
+Curated,product,product_name,Analysis only,,,,0
 Curated,product,sku,Used downstream,build_curated_signals.py,,,0
-Curated,product,source_object,Not used downstream,,,,0
-Curated,product,source_record_id,Not used downstream,,,,0
-Curated,product,source_system,Not used downstream,,,,0
+Curated,product,source_object,Kept for tracing,,,,0
+Curated,product,source_record_id,Kept for tracing,,,,0
+Curated,product,source_system,Kept for tracing,,,,0
 Curated,product,sub_brand,Used downstream,build_curated_signals.py,,,0
 Curated,product_claim,as_of_date,Used downstream,build_curated_signals.py,,,0
-Curated,product_claim,claim,Not used downstream,,,,0
+Curated,product_claim,claim,Analysis only,,,,0
 Curated,product_claim,claim_type,Used downstream,build_curated_signals.py,customer_purchase_monthly.sourcing_claim_units,,1
 Curated,product_claim,product_id,Used downstream,build_curated_signals.py,,,0
-Curated,product_claim,source_object,Not used downstream,,,,0
-Curated,product_claim,source_record_id,Not used downstream,,,,0
-Curated,product_claim,source_system,Not used downstream,,,,0
+Curated,product_claim,source_object,Kept for tracing,,,,0
+Curated,product_claim,source_record_id,Kept for tracing,,,,0
+Curated,product_claim,source_system,Kept for tracing,,,,0
 Curated,profile_attribute,as_of_date,Used downstream,build_curated_signals.py,,,0
-Curated,profile_attribute,attribute_group,Not used downstream,,,,0
+Curated,profile_attribute,attribute_group,Analysis only,,,,0
 Curated,profile_attribute,attribute_name,Used downstream,build_curated_signals.py,,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,3
 Curated,profile_attribute,attribute_value,Used downstream,build_curated_signals.py,,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,3
 Curated,profile_attribute,customer_id,Used downstream,build_curated_signals.py,,,0
-Curated,profile_attribute,identity_match_rule,Not used downstream,,,,0
+Curated,profile_attribute,identity_match_rule,Kept for tracing,,,,0
 Curated,profile_attribute,individual_id,Used downstream,build_curated_signals.py,,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,3
-Curated,profile_attribute,source_field,Not used downstream,,,,0
-Curated,profile_attribute,source_object,Not used downstream,,,,0
-Curated,profile_attribute,source_record_id,Not used downstream,,,,0
-Curated,profile_attribute,source_system,Not used downstream,,,,0
+Curated,profile_attribute,source_field,Analysis only,,,,0
+Curated,profile_attribute,source_object,Kept for tracing,,,,0
+Curated,profile_attribute,source_record_id,Kept for tracing,,,,0
+Curated,profile_attribute,source_system,Kept for tracing,,,,0
 Curated,profile_attribute,valid_from,Used downstream,build_curated_signals.py,,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,3
 Curated,profile_attribute,value_type,Used downstream,build_curated_signals.py,,,0
 Curated,sales_order,as_of_date,Used downstream,build_curated_signals.py; build_golden.py,,,0
-Curated,sales_order,buyer_ref,Not used downstream,,,,0
-Curated,sales_order,channel_order_ref,Not used downstream,,,,0
-Curated,sales_order,currency,Not used downstream,,,,0
+Curated,sales_order,buyer_ref,Kept for tracing,,,,0
+Curated,sales_order,channel_order_ref,Kept for tracing,,,,0
+Curated,sales_order,currency,Analysis only,,,,0
 Curated,sales_order,customer_id,Used downstream,build_curated_signals.py; build_golden.py,,,0
-Curated,sales_order,identity_match_rule,Not used downstream,,,,0
-Curated,sales_order,is_deleted,Not used downstream,,,,0
+Curated,sales_order,identity_match_rule,Kept for tracing,,,,0
+Curated,sales_order,is_deleted,Analysis only,,,,0
 Curated,sales_order,order_id,Used downstream,build_curated_signals.py,,,0
-Curated,sales_order,order_number,Not used downstream,,,,0
+Curated,sales_order,order_number,Analysis only,,,,0
 Curated,sales_order,order_status,Used downstream,build_curated_signals.py; build_golden.py,,,0
-Curated,sales_order,order_status_raw,Not used downstream,,,,0
+Curated,sales_order,order_status_raw,Kept for tracing,,,,0
 Curated,sales_order,order_type,Used downstream,build_curated_signals.py; build_golden.py,customer_purchase_monthly.return_orders,,1
 Curated,sales_order,ordered_at,Used downstream,build_curated_signals.py; build_golden.py,customer_360.first_order_at; customer_360.last_order_at; customer_360.last_seen_at; customer_purchase_mix_monthly.month; customer_purchase_monthly.month,,5
-Curated,sales_order,original_order_id,Not used downstream,,,,0
+Curated,sales_order,original_order_id,Kept for tracing,,,,0
 Curated,sales_order,promotion_code,Used downstream,build_curated_signals.py,customer_purchase_monthly.promotion_orders,,1
 Curated,sales_order,return_reason,Used downstream,build_curated_signals.py,customer_purchase_monthly.out_of_stock_units; customer_purchase_monthly.preference_returned_units,,2
 Curated,sales_order,sales_channel,Used downstream,,customer_purchase_monthly.app_orders; customer_purchase_monthly.customer_care_orders; customer_purchase_monthly.web_orders,,3
-Curated,sales_order,ship_to_country_code,Not used downstream,,,,0
-Curated,sales_order,ship_to_postal_code,Not used downstream,,,,0
-Curated,sales_order,ship_to_region,Not used downstream,,,,0
-Curated,sales_order,source_object,Not used downstream,,,,0
+Curated,sales_order,ship_to_country_code,Analysis only,,,,0
+Curated,sales_order,ship_to_postal_code,Analysis only,,,,0
+Curated,sales_order,ship_to_region,Analysis only,,,,0
+Curated,sales_order,source_object,Kept for tracing,,,,0
 Curated,sales_order,source_record_id,Used downstream,build_golden.py,,,0
-Curated,sales_order,source_system,Not used downstream,,,,0
+Curated,sales_order,source_system,Kept for tracing,,,,0
 Curated,sales_order,total_amount,Used downstream,build_curated_signals.py,customer_purchase_monthly.refund_amount; customer_purchase_monthly.spend,,2
 Curated,sales_order_line,as_of_date,Used downstream,build_curated_signals.py,,,0
 Curated,sales_order_line,customer_id,Used downstream,build_curated_signals.py,,,0
-Curated,sales_order_line,discount_amount,Not used downstream,,,,0
-Curated,sales_order_line,identity_match_rule,Not used downstream,,,,0
+Curated,sales_order_line,discount_amount,Analysis only,,,,0
+Curated,sales_order_line,identity_match_rule,Kept for tracing,,,,0
 Curated,sales_order_line,is_substitution,Used downstream,build_curated_signals.py,customer_purchase_monthly.substituted_lines,,1
 Curated,sales_order_line,line_amount,Used downstream,build_curated_signals.py,customer_purchase_mix_monthly.spend,,1
-Curated,sales_order_line,list_price,Not used downstream,,,,0
+Curated,sales_order_line,list_price,Analysis only,,,,0
 Curated,sales_order_line,order_id,Used downstream,build_curated_signals.py,,,0
-Curated,sales_order_line,order_line_id,Not used downstream,,,,0
+Curated,sales_order_line,order_line_id,Kept for tracing,,,,0
 Curated,sales_order_line,ordered_product_id,Used downstream,build_curated_signals.py,,,0
-Curated,sales_order_line,original_order_line_id,Not used downstream,,,,0
+Curated,sales_order_line,original_order_line_id,Kept for tracing,,,,0
 Curated,sales_order_line,product_id,Used downstream,build_curated_signals.py,,,0
 Curated,sales_order_line,quantity,Used downstream,build_curated_signals.py,customer_purchase_mix_monthly.units; customer_purchase_monthly.better_for_you_units; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_small_pack_units; customer_purchase_monthly.out_of_stock_units; customer_purchase_monthly.preference_returned_units; customer_purchase_monthly.returned_units; customer_purchase_monthly.sourcing_claim_units; customer_purchase_monthly.units,,9
-Curated,sales_order_line,source_object,Not used downstream,,,,0
-Curated,sales_order_line,source_record_id,Not used downstream,,,,0
-Curated,sales_order_line,source_system,Not used downstream,,,,0
-Curated,sales_order_line,unit_price,Not used downstream,,,,0
+Curated,sales_order_line,source_object,Kept for tracing,,,,0
+Curated,sales_order_line,source_record_id,Kept for tracing,,,,0
+Curated,sales_order_line,source_system,Kept for tracing,,,,0
+Curated,sales_order_line,unit_price,Analysis only,,,,0
 Golden,customer_360,acquisition_channel,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,age_band,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,anchor_namespace,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0

@@ -28,24 +28,6 @@
                 "trim"
               ]
             },
-            "account_id": {
-              "from": "AccountId",
-              "transform": [
-                "trim"
-              ]
-            },
-            "owner_id": {
-              "from": "OwnerId",
-              "transform": [
-                "trim"
-              ]
-            },
-            "pricebook2_id": {
-              "from": "Pricebook2Id",
-              "transform": [
-                "trim"
-              ]
-            },
             "original_order_id": {
               "from": "OriginalOrderId",
               "transform": [
@@ -72,12 +54,6 @@
             },
             "status": {
               "from": "Status",
-              "transform": [
-                "trim"
-              ]
-            },
-            "status_code": {
-              "from": "StatusCode",
               "transform": [
                 "trim"
               ]
@@ -184,26 +160,8 @@
                 "to_datetime_utc"
               ]
             },
-            "created_by_id": {
-              "from": "CreatedById",
-              "transform": [
-                "trim"
-              ]
-            },
             "last_modified_date": {
               "from": "LastModifiedDate",
-              "transform": [
-                "to_datetime_utc"
-              ]
-            },
-            "last_modified_by_id": {
-              "from": "LastModifiedById",
-              "transform": [
-                "trim"
-              ]
-            },
-            "system_modstamp": {
-              "from": "SystemModstamp",
               "transform": [
                 "to_datetime_utc"
               ]

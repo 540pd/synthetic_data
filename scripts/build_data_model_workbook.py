@@ -31,7 +31,7 @@ DM = ROOT / "data_model"
 SCH = DM / "data_schema"
 MAP = DM / "mappings" / "cpg_demo"
 OUT = DM / "CDF_Data_Model_Detailed.xlsx"
-VERSION = "2.6"
+VERSION = "2.7"
 AS_OF = date.today().isoformat()
 DOC_URL = "https://claude.ai/artifact/N278hi3tNujqAwHQEfM8Ak"
 CLIENT = "cpg_demo"
@@ -549,7 +549,7 @@ OPEN_DECISIONS = [
     ("OD13", "Golden - lifecycle", "Add a lifecycle column (new / active / lapsing / lapsed) to customer_360? P07 Drifting Away expects 'lapsed'.", "Open"),
     ("OD14", "Market evidence", "Bring Google Trends back in scope (series ends June 2026, so HS01 market evidence reads 'no market data')?", "Open"),
     ("OD15", "Validation volume", "Scale positive profiles toward the brief's 15-25 per scenario when use cases enter validation?", "Open"),
-    ("OD16", "Columns not carried to curated", "Review the harmonized columns no curated entity uses (sheet Column Changes, reason 'Not mapped'): is_deleted on product and order item (soft deletes would flow into analysis), billing and shipping street / city, page URL / referrer / title, product family on events. Map, or confirm they stay harmonized-only.", "Open"),
+    ("OD16", "Columns not carried to curated", "Decided 2026-11-26: Salesforce housekeeping columns (created / modified by, system modstamp, owner, account, pricebook ids, last viewed / referenced, geocode accuracy, display URL, unit of measure, status code, User UI settings, page environment / hostname / load time) and the User's joined person block (email, name, phone, address: it can belong to another person) are excluded at harmonize (55 columns). Every remaining column no stage reads is labelled 'Kept for tracing' (lineage, ids, references, raw copies) or 'Analysis only' (sheets Column Usage and Column Dictionary).", "Decided"),
     ("OD17", "Identity before curated; customer_id on curated tables", "Decided 2026-11-26: identity resolution runs as its own stage right after harmonize (build_identity.py, identity mappings on harmonized tables); every curated customer-level table carries customer_id and identity_match_rule. Replaces 'behaviour rows hold identity references, never customer_id'. Ids are recomputed every run; restate affected rows once loads are incremental (G16).", "Decided"),
 ]
 
@@ -997,11 +997,21 @@ for row in catalog:
                         "; ".join(sorted({GLUE[x] for x in readers if x in GLUE})), row[11], row[12], n_cols, n_used,
                         round(n_used / n_cols, 3) if n_cols else None, f"{ATHENA_DB[L]}.v_{t_}" if L in ATHENA_DB else ""])
 
+TRACE_COLS = {"source_system", "source_object", "source_record_id", "as_of_date", "customer_id", "identity_match_rule", "master_record_id"}
+
+
+def unused_status(c_):
+    """A column no stage reads: kept for tracing (lineage, ids, references, raw copies) or for analysis only."""
+    tracing = (c_ in TRACE_COLS or c_.endswith(("_id", "_ref", "_raw")) or c_.startswith("original_")
+               or c_ in ("gender", "category_raw", "session_medium", "geo_country", "page_content_group", "page_occasion", "event_page_type", "event_product_category"))
+    return "Kept for tracing" if tracing else "Analysis only"
+
+
 col_usage = []
 for (L, t_, c_), (rd_, dn, ru) in sorted(usage.items(), key=lambda kv: (["Raw", "Harmonized", "Curated", "Golden", "Seed"].index(kv[0][0]) if kv[0][0] in ("Raw", "Harmonized", "Curated", "Golden", "Seed") else 9, kv[0][1], kv[0][2])):
     if L == "Seed":
         continue
-    status_ = "Terminal (consumed by Athena / activation)" if L == "Golden" else ("Used downstream" if (rd_ or dn or ru) else "Not used downstream")
+    status_ = "Terminal (consumed by Athena / activation)" if L == "Golden" else ("Used downstream" if (rd_ or dn or ru) else unused_status(c_))
     col_usage.append([L, t_, c_, status_, "; ".join(rd_), "; ".join(dn[:12]) + (f" (+{len(dn) - 12} more)" if len(dn) > 12 else ""), "; ".join(ru[:12]) + (f" (+{len(ru) - 12} more)" if len(ru) > 12 else ""),
                       len(dn) + len(ru)])
 
@@ -1170,7 +1180,7 @@ for r_ in coldict:
     if r_[0] == "Seed":
         r_ += ["n/a (generator input)", "datagen"]
     else:
-        r_ += ([("Used downstream" if any(u_) else "Not used downstream") if r_[0] != "Golden" else "Terminal", "; ".join(u_[0])] if u_ else ["", ""])
+        r_ += ([("Used downstream" if any(u_) else unused_status(r_[4])) if r_[0] != "Golden" else "Terminal", "; ".join(u_[0])] if u_ else ["", ""])
 last = table(ws, cd_hdr, coldict, [12, 24, 30, 5, 34, 11, 14, 9, 6, 26, 10, 16, 36, 24, 60, 50, 10, 18, 40], layer_col=0, status_col=16, wrap={12, 14, 15}, freeze_cols=5,
              notes={"PII": "direct = identifies a person; quasi = identifies in combination; sensitive = special category; none.",
                     "Source type": "Raw only: the source platform's field type (e.g. Salesforce picklist, reference)."})
@@ -1367,7 +1377,8 @@ table(ws, ["Version", "Date", "Change", "Repo commit"],
        ["2.3", "2026-11-25", "Realism gap G01 and realism per profile: OrderItem.Substituted_For__c and Return_Reason__c out_of_stock (supply episodes: substitute or refund at fulfilment); curated sales_order_line.ordered_product_id / is_substitution; signals measure the product ordered, out-of-stock refunds net spend only, new out_of_stock_units and substituted_lines; family_pack_orders threshold 2; plausibility PL17, realism R18; control profile P19; every profile shows the realism cases its segment rates make likely.", "realism/gaps @ 878d112"],
        ["2.4", "2026-11-26", "One client per environment: client_id removed from every harmonized, curated domain and golden table and from the identity keys (identity_link, customer_identity_map). The client is the S3 folder and the --client run setting; it still salts customer_id as a constant, so customer ids are unchanged.", "main @ 3672125"],
        ["2.5", "2026-11-26", "Customer domain lineage: new sheets Customer Lineage (every customer-domain column: curated rule, harmonized column and rule, raw field and type, worked example) and Customer Row Rules (condition, explode / de-duplicate, rows produced per emit), generated by scripts/build_domain_lineage.py.", "main @ 7d599e4"],
-       [VERSION, AS_OF, "Identity stage before curated (OD17): build_identity.py resolves identity from the harmonized tables (identity mappings), and the curated domain stamps customer_id and identity_match_rule on individual, contact_point, consent, profile_attribute, login, loyalty_membership, sales_order, sales_order_line, digital_session and digital_event. Signals and golden read customer_id directly; their output is unchanged.", f"{BRANCH} @ {COMMIT}"]],
+       ["2.6", "2026-11-26", "Identity stage before curated (OD17): build_identity.py resolves identity from the harmonized tables (identity mappings), and the curated domain stamps customer_id and identity_match_rule on individual, contact_point, consent, profile_attribute, login, loyalty_membership, sales_order, sales_order_line, digital_session and digital_event. Signals and golden read customer_id directly; their output is unchanged.", "main @ 8b2fb33"],
+       [VERSION, AS_OF, "No assumed values and leaner harmonized: raw delivers Product2.CurrencyIsoCode and Contact loyalty programme / points, preferred language, household and channel update dates; value-map defaults removed (PL20 stops on unknown values); phones converted with the row's own country; 55 Salesforce housekeeping and User joined-person columns excluded at harmonize (OD16 decided); unused columns labelled Kept for tracing / Analysis only; lineage audit for every curated column and row.", f"{BRANCH} @ {COMMIT}"]],
       [10, 12, 110, 30], wrap={2})
 
 # ---------------------------------------------------------------- README content

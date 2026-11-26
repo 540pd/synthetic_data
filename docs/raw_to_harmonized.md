@@ -13,10 +13,10 @@ Raw files arrive as delivered: Salesforce Contact, Order, OrderItem and Product2
 | 1. Pick and check | Takes the newest file per source and checks it against its raw contract (columns, required fields, picklists) | contact_261124_1.csv, clickstream_events_20261124_1.ndjson |
 | 2. Standardise names | Source names become snake_case; a few columns are renamed for clarity | BillToContactId → bill_to_contact_id; Id → contact_id; Birthdate → birth_date |
 | 3. Cast types | Text becomes dates, timestamps, numbers and booleans | Dates YYYY-MM-DD; timestamps ISO 8601 UTC; Quantity and TotalAmount numeric |
-| 4. Standardise values | Formats made consistent; the original kept next to it where useful | Phones to E.164 (phone_raw keeps the original); emails trimmed and lower-cased; 18-character Salesforce ids handled; gender mapped |
+| 4. Standardise values | Formats made consistent; the original kept next to it where useful | Phones to E.164 with the row's own country (phone_raw keeps the original); emails trimmed and lower-cased; 18-character Salesforce ids handled; picklist values mapped; a value missing from its map stops the run (PL20), it is never guessed |
 | 5. Flatten | Nested web events become columns | eventProperties{category} → event_product_category; consent purposes → consent_analytics |
-| 6. Drop admin columns | Removes Salesforce plumbing; keeps keys, created and modified dates, is_deleted and as_of_date | 132 raw columns dropped, mostly User preference flags and compound address fields whose parts are kept |
-| 7. Add load metadata | Every row gets client_id and as_of_date | 12 added columns |
+| 6. Drop admin columns | Removes Salesforce plumbing; keeps keys, created and modified dates, is_deleted and as_of_date | 187 raw columns dropped: User preference flags and the User's joined person block, Salesforce housekeeping fields (created / modified by, system modstamp, owner, last viewed), compound address fields whose parts are kept |
+| 7. Add load metadata | Every row gets as_of_date (one client per environment: the client is the S3 folder) | 6 added columns, one per table |
 | 8. Validate and quarantine | Rows that break the harmonized schema or repeat a primary key go to _quarantine with a reason; nothing is silently dropped | 0 rows quarantined in the current run |
 | 9. Plausibility gate | check_plausibility.py runs 17 business rules on harmonized data | A purchase event matches a web order; order totals equal their lines; a return follows an earlier sale |
 
@@ -24,16 +24,16 @@ The run is deterministic: rows are sorted by primary key, and a rebuild is byte-
 
 ## Results per table
 
-In the current run, harmonize carries 100% of Contact, Product2, Order and OrderItem columns, 92% of clickstream columns, and 24% of User columns, which are mostly preference flags.
+In the current run harmonize carries 78–88% of the Contact, Product2, Order, OrderItem and clickstream columns and 7% of the User columns: Salesforce housekeeping, User preference flags and the User's joined person block (which can belong to another person) are dropped.
 
 | Table | Raw columns | Renamed | Flattened | Values transformed | Added | Dropped | Rows |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| contact | 66 | 3 | 0 | 37 | 8 | 0 | 180 |
-| salesforce_user | 165 | 5 | 0 | 16 | 3 | 126 | 184 |
-| salesforce_product | 27 | 3 | 0 | 11 | 3 | 0 | 16 |
-| salesforce_order | 39 | 1 | 0 | 14 | 4 | 0 | 1,847 |
-| salesforce_order_item | 18 | 2 | 0 | 9 | 2 | 0 | 2,483 |
-| clickstream_events | 78 | 2 | 62 | 29 | 13 | 6 | 8,861 |
+| contact | 71 | 3 | 0 | 37 | 7 | 9 | 180 |
+| salesforce_user | 165 | 2 | 0 | 7 | 2 | 153 | 184 |
+| salesforce_product | 28 | 3 | 0 | 10 | 2 | 5 | 16 |
+| salesforce_order | 39 | 1 | 0 | 13 | 3 | 7 | 1,847 |
+| salesforce_order_item | 18 | 2 | 0 | 8 | 1 | 4 | 2,483 |
+| clickstream_events | 78 | 2 | 59 | 28 | 12 | 9 | 8,861 |
 
 The Column Changes sheet of the data model workbook lists every column, with its target and reason.
 

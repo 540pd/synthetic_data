@@ -52,18 +52,6 @@
                 "to_bool"
               ]
             },
-            "quantity_unit_of_measure": {
-              "from": "QuantityUnitOfMeasure",
-              "transform": [
-                "trim"
-              ]
-            },
-            "display_url": {
-              "from": "DisplayUrl",
-              "transform": [
-                "trim"
-              ]
-            },
             "is_deleted": {
               "from": "IsDeleted",
               "transform": [
@@ -76,26 +64,8 @@
                 "to_datetime_utc"
               ]
             },
-            "created_by_id": {
-              "from": "CreatedById",
-              "transform": [
-                "trim"
-              ]
-            },
             "last_modified_date": {
               "from": "LastModifiedDate",
-              "transform": [
-                "to_datetime_utc"
-              ]
-            },
-            "last_modified_by_id": {
-              "from": "LastModifiedById",
-              "transform": [
-                "trim"
-              ]
-            },
-            "system_modstamp": {
-              "from": "SystemModstamp",
               "transform": [
                 "to_datetime_utc"
               ]

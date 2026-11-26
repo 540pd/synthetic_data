@@ -40,12 +40,6 @@
                 "trim"
               ]
             },
-            "pricebook_entry_id": {
-              "from": "PricebookEntryId",
-              "transform": [
-                "trim"
-              ]
-            },
             "original_order_item_id": {
               "from": "OriginalOrderItemId",
               "transform": [
@@ -88,26 +82,8 @@
                 "to_datetime_utc"
               ]
             },
-            "created_by_id": {
-              "from": "CreatedById",
-              "transform": [
-                "trim"
-              ]
-            },
             "last_modified_date": {
               "from": "LastModifiedDate",
-              "transform": [
-                "to_datetime_utc"
-              ]
-            },
-            "last_modified_by_id": {
-              "from": "LastModifiedById",
-              "transform": [
-                "trim"
-              ]
-            },
-            "system_modstamp": {
-              "from": "SystemModstamp",
               "transform": [
                 "to_datetime_utc"
               ]

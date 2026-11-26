@@ -23,7 +23,6 @@
     "order_item_number",
     "order_id",
     "product_id",
-    "pricebook_entry_id",
     "original_order_item_id",
     "quantity",
     "unit_price",
@@ -31,10 +30,7 @@
     "total_price",
     "is_deleted",
     "created_date",
-    "created_by_id",
     "last_modified_date",
-    "last_modified_by_id",
-    "system_modstamp",
     "discount_amount",
     "substituted_for"
   ],
@@ -46,15 +42,11 @@
     "order_item_number",
     "order_id",
     "product_id",
-    "pricebook_entry_id",
     "quantity",
     "unit_price",
     "is_deleted",
     "created_date",
-    "created_by_id",
-    "last_modified_date",
-    "last_modified_by_id",
-    "system_modstamp"
+    "last_modified_date"
   ],
   "properties": {
     "as_of_date": {
@@ -106,18 +98,6 @@
       "x-raw-field": "Product2Id",
       "x-standardization": {
         "from": "Product2Id",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "pricebook_entry_id": {
-      "type": "string",
-      "description": "Price book entry",
-      "x-harmonized-type": "string",
-      "x-raw-field": "PricebookEntryId",
-      "x-standardization": {
-        "from": "PricebookEntryId",
         "transform": [
           "trim"
         ]
@@ -217,18 +197,6 @@
         ]
       }
     },
-    "created_by_id": {
-      "type": "string",
-      "description": "Created by user",
-      "x-harmonized-type": "string",
-      "x-raw-field": "CreatedById",
-      "x-standardization": {
-        "from": "CreatedById",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
     "last_modified_date": {
       "type": "string",
       "format": "date-time",
@@ -237,31 +205,6 @@
       "x-raw-field": "LastModifiedDate",
       "x-standardization": {
         "from": "LastModifiedDate",
-        "transform": [
-          "to_datetime_utc"
-        ]
-      }
-    },
-    "last_modified_by_id": {
-      "type": "string",
-      "description": "Last modified by user",
-      "x-harmonized-type": "string",
-      "x-raw-field": "LastModifiedById",
-      "x-standardization": {
-        "from": "LastModifiedById",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "system_modstamp": {
-      "type": "string",
-      "format": "date-time",
-      "description": "System modification timestamp",
-      "x-harmonized-type": "datetime",
-      "x-raw-field": "SystemModstamp",
-      "x-standardization": {
-        "from": "SystemModstamp",
         "transform": [
           "to_datetime_utc"
         ]

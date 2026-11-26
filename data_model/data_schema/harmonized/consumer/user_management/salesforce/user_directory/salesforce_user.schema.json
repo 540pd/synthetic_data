@@ -19,43 +19,16 @@
   ],
   "x-column-order": [
     "as_of_date",
-    "last_viewed_date",
     "time_zone_sid_key",
-    "system_modstamp",
-    "account_id",
     "number_of_failed_logins",
     "individual_id",
-    "last_referenced_date",
-    "last_password_change_date",
-    "last_modified_by_id",
-    "language_locale_key",
-    "postal_code",
     "is_active",
-    "profile_id",
-    "geocode_accuracy",
-    "email_encoding_key",
-    "community_nickname",
     "created_date",
     "last_modified_date",
-    "created_by_id",
-    "federation_identifier",
-    "last_name",
-    "street",
     "locale_sid_key",
     "user_type",
     "user_id",
-    "alias",
     "last_login_date",
-    "state",
-    "latitude",
-    "longitude",
-    "email",
-    "phone",
-    "mobile_phone",
-    "first_name",
-    "full_name",
-    "city",
-    "country",
     "contact_id",
     "username",
     "account_type"
@@ -65,23 +38,12 @@
   "required": [
     "as_of_date",
     "time_zone_sid_key",
-    "system_modstamp",
-    "last_modified_by_id",
-    "language_locale_key",
     "is_active",
-    "profile_id",
-    "email_encoding_key",
-    "community_nickname",
     "created_date",
     "last_modified_date",
-    "created_by_id",
-    "last_name",
     "locale_sid_key",
     "user_type",
     "user_id",
-    "alias",
-    "email",
-    "full_name",
     "username",
     "account_type"
   ],
@@ -92,22 +54,6 @@
       "description": "Extract (snapshot) date of the raw file",
       "x-harmonized-type": "date"
     },
-    "last_viewed_date": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "format": "date-time",
-      "description": "Last viewed by current user",
-      "x-harmonized-type": "datetime",
-      "x-raw-field": "LastViewedDate",
-      "x-standardization": {
-        "from": "LastViewedDate",
-        "transform": [
-          "to_datetime_utc"
-        ]
-      }
-    },
     "time_zone_sid_key": {
       "type": "string",
       "description": "Time zone (e.g. America/New_York)",
@@ -115,34 +61,6 @@
       "x-raw-field": "TimeZoneSidKey",
       "x-standardization": {
         "from": "TimeZoneSidKey",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "system_modstamp": {
-      "type": "string",
-      "format": "date-time",
-      "description": "System modification timestamp",
-      "x-harmonized-type": "datetime",
-      "x-raw-field": "SystemModstamp",
-      "x-standardization": {
-        "from": "SystemModstamp",
-        "transform": [
-          "to_datetime_utc"
-        ]
-      }
-    },
-    "account_id": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Account of the linked contact (portal users)",
-      "x-harmonized-type": "string",
-      "x-raw-field": "AccountId",
-      "x-standardization": {
-        "from": "AccountId",
         "transform": [
           "trim"
         ]
@@ -178,77 +96,6 @@
         ]
       }
     },
-    "last_referenced_date": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "format": "date-time",
-      "description": "Last referenced by current user",
-      "x-harmonized-type": "datetime",
-      "x-raw-field": "LastReferencedDate",
-      "x-standardization": {
-        "from": "LastReferencedDate",
-        "transform": [
-          "to_datetime_utc"
-        ]
-      }
-    },
-    "last_password_change_date": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "format": "date-time",
-      "description": "Last password change",
-      "x-harmonized-type": "datetime",
-      "x-raw-field": "LastPasswordChangeDate",
-      "x-standardization": {
-        "from": "LastPasswordChangeDate",
-        "transform": [
-          "to_datetime_utc"
-        ]
-      }
-    },
-    "last_modified_by_id": {
-      "type": "string",
-      "description": "Last modified by user",
-      "x-harmonized-type": "string",
-      "x-raw-field": "LastModifiedById",
-      "x-standardization": {
-        "from": "LastModifiedById",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "language_locale_key": {
-      "type": "string",
-      "description": "Language (e.g. en_US)",
-      "x-harmonized-type": "string",
-      "x-raw-field": "LanguageLocaleKey",
-      "x-standardization": {
-        "from": "LanguageLocaleKey",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "postal_code": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Postal code",
-      "x-harmonized-type": "string",
-      "x-raw-field": "PostalCode",
-      "x-standardization": {
-        "from": "PostalCode",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
     "is_active": {
       "type": "boolean",
       "description": "Active login",
@@ -258,70 +105,6 @@
         "from": "IsActive",
         "transform": [
           "to_bool"
-        ]
-      }
-    },
-    "profile_id": {
-      "type": "string",
-      "description": "Profile",
-      "x-harmonized-type": "string",
-      "x-raw-field": "ProfileId",
-      "x-standardization": {
-        "from": "ProfileId",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "geocode_accuracy": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Geocode accuracy",
-      "x-harmonized-type": "string",
-      "x-raw-field": "GeocodeAccuracy",
-      "x-raw-allowed-values": [
-        "Address",
-        "NearAddress",
-        "Block",
-        "Street",
-        "ExtendedZip",
-        "Zip",
-        "Neighborhood",
-        "City",
-        "County",
-        "State",
-        "Unknown"
-      ],
-      "x-standardization": {
-        "from": "GeocodeAccuracy",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "email_encoding_key": {
-      "type": "string",
-      "description": "Email encoding (e.g. UTF-8)",
-      "x-harmonized-type": "string",
-      "x-raw-field": "EmailEncodingKey",
-      "x-standardization": {
-        "from": "EmailEncodingKey",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "community_nickname": {
-      "type": "string",
-      "description": "Nickname shown in communities",
-      "x-harmonized-type": "string",
-      "x-raw-field": "CommunityNickname",
-      "x-standardization": {
-        "from": "CommunityNickname",
-        "transform": [
-          "trim"
         ]
       }
     },
@@ -348,60 +131,6 @@
         "from": "LastModifiedDate",
         "transform": [
           "to_datetime_utc"
-        ]
-      }
-    },
-    "created_by_id": {
-      "type": "string",
-      "description": "Created by user",
-      "x-harmonized-type": "string",
-      "x-raw-field": "CreatedById",
-      "x-standardization": {
-        "from": "CreatedById",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "federation_identifier": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "SSO federation Id",
-      "x-harmonized-type": "string",
-      "x-raw-field": "FederationIdentifier",
-      "x-standardization": {
-        "from": "FederationIdentifier",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "last_name": {
-      "type": "string",
-      "description": "Last name",
-      "x-harmonized-type": "string",
-      "x-raw-field": "LastName",
-      "x-standardization": {
-        "from": "LastName",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "street": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Street",
-      "x-harmonized-type": "string",
-      "x-raw-field": "Street",
-      "x-standardization": {
-        "from": "Street",
-        "transform": [
-          "trim"
         ]
       }
     },
@@ -450,18 +179,6 @@
         ]
       }
     },
-    "alias": {
-      "type": "string",
-      "description": "Short display alias",
-      "x-harmonized-type": "string",
-      "x-raw-field": "Alias",
-      "x-standardization": {
-        "from": "Alias",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
     "last_login_date": {
       "type": [
         "string",
@@ -475,151 +192,6 @@
         "from": "LastLoginDate",
         "transform": [
           "to_datetime_utc"
-        ]
-      }
-    },
-    "state": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "State",
-      "x-harmonized-type": "string",
-      "x-raw-field": "state",
-      "x-standardization": {
-        "from": "state",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "latitude": {
-      "type": [
-        "number",
-        "null"
-      ],
-      "description": "Latitude",
-      "x-harmonized-type": "number",
-      "x-raw-field": "latitude",
-      "x-standardization": {
-        "from": "latitude",
-        "transform": [
-          "to_number"
-        ]
-      }
-    },
-    "longitude": {
-      "type": [
-        "number",
-        "null"
-      ],
-      "description": "Longitude",
-      "x-harmonized-type": "number",
-      "x-raw-field": "longitude",
-      "x-standardization": {
-        "from": "longitude",
-        "transform": [
-          "to_number"
-        ]
-      }
-    },
-    "email": {
-      "type": "string",
-      "description": "Email",
-      "x-harmonized-type": "string",
-      "x-raw-field": "email",
-      "x-standardization": {
-        "from": "email",
-        "transform": [
-          "trim",
-          "lower"
-        ]
-      }
-    },
-    "phone": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Phone",
-      "x-harmonized-type": "string",
-      "x-raw-field": "phone",
-      "x-standardization": {
-        "from": "phone",
-        "transform": [
-          "e164"
-        ]
-      }
-    },
-    "mobile_phone": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Mobile phone",
-      "x-harmonized-type": "string",
-      "x-raw-field": "mobilephone",
-      "x-standardization": {
-        "from": "mobilephone",
-        "transform": [
-          "e164"
-        ]
-      }
-    },
-    "first_name": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "First name",
-      "x-harmonized-type": "string",
-      "x-raw-field": "firstname",
-      "x-standardization": {
-        "from": "firstname",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "full_name": {
-      "type": "string",
-      "description": "Read-only compound full name",
-      "x-harmonized-type": "string",
-      "x-raw-field": "name",
-      "x-standardization": {
-        "from": "name",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "city": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "City",
-      "x-harmonized-type": "string",
-      "x-raw-field": "city",
-      "x-standardization": {
-        "from": "city",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "country": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Country",
-      "x-harmonized-type": "string",
-      "x-raw-field": "country",
-      "x-standardization": {
-        "from": "country",
-        "transform": [
-          "trim"
         ]
       }
     },

@@ -1,7 +1,7 @@
 Raw table,Raw column,Change into harmonized,Harmonized column,Curated columns,Signals (indicators / evidence),Golden columns,Reaches,PII
-contact,AccountId,Name standardized (snake_case),contact.account_id,,,,harmonized,none
+contact,AccountId,Dropped,,,,,raw only (dropped),none
 contact,Birthdate,Renamed,contact.birth_date,individual.birth_date,,customer_360.age_band; customer_360.birth_year,golden,quasi
-contact,CreatedById,Name standardized (snake_case),contact.created_by_id,,,,harmonized,none
+contact,CreatedById,Dropped,,,,,raw only (dropped),none
 contact,CreatedDate,Name standardized (snake_case),contact.created_date,identity_link.first_seen_at; individual.source_created_at,,,curated,none
 contact,Declared_Preferences__c,Name standardized (snake_case),contact.declared_preferences,profile_attribute.attribute_value,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs04_counter_evidence; customer_360.hs04_sources_converging ...,golden,none
 contact,Description,Name standardized (snake_case),contact.description,,,,harmonized,none
@@ -22,11 +22,11 @@ contact,Id,Renamed,contact.contact_id,consent.consent_id; consent.individual_id;
 contact,IndividualId,Name standardized (snake_case),contact.individual_id,,,,harmonized,none
 contact,IsDeleted,Name standardized (snake_case),contact.is_deleted,individual.is_deleted,,,curated,none
 contact,LastActivityDate,Name standardized (snake_case),contact.last_activity_date,,,,harmonized,none
-contact,LastModifiedById,Name standardized (snake_case),contact.last_modified_by_id,,,,harmonized,none
+contact,LastModifiedById,Dropped,,,,,raw only (dropped),none
 contact,LastModifiedDate,Name standardized (snake_case),contact.last_modified_date,individual.source_updated_at; loyalty_membership.valid_from; profile_attribute.valid_from,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs04_counter_evidence; customer_360.hs04_sources_converging ...,golden,none
 contact,LastName,Name standardized (snake_case),contact.last_name,individual.last_name,,customer_360.last_name,golden,direct
-contact,LastReferencedDate,Name standardized (snake_case),contact.last_referenced_date,,,,harmonized,none
-contact,LastViewedDate,Name standardized (snake_case),contact.last_viewed_date,,,,harmonized,none
+contact,LastReferencedDate,Dropped,,,,,raw only (dropped),none
+contact,LastViewedDate,Dropped,,,,,raw only (dropped),none
 contact,LeadSource,Name standardized (snake_case),contact.lead_source,individual.acquisition_channel_raw,,,curated,none
 contact,LeadSource,Added (standardized copy),contact.acquisition_channel,individual.acquisition_channel,,customer_360.acquisition_channel,golden,none
 contact,Life_Stage_Updated_Date__c,Name standardized (snake_case),contact.life_stage_updated_date,profile_attribute.valid_from,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs04_counter_evidence; customer_360.hs04_sources_converging ...,golden,quasi
@@ -41,7 +41,7 @@ contact,Loyalty_Tier__c,Name standardized (snake_case),contact.loyalty_tier,loya
 contact,MailingCity,Name standardized (snake_case),contact.mailing_city,contact_point.city,,,curated,quasi
 contact,MailingCountry,Name standardized (snake_case),contact.mailing_country,,,,harmonized,quasi
 contact,MailingCountryCode,Name standardized (snake_case),contact.mailing_country_code,contact_point.country_code,,,curated,quasi
-contact,MailingGeocodeAccuracy,Name standardized (snake_case),contact.mailing_geocode_accuracy,,,,harmonized,none
+contact,MailingGeocodeAccuracy,Dropped,,,,,raw only (dropped),none
 contact,MailingLatitude,Name standardized (snake_case),contact.mailing_latitude,contact_point.latitude,,,curated,quasi
 contact,MailingLongitude,Name standardized (snake_case),contact.mailing_longitude,contact_point.longitude,,,curated,quasi
 contact,MailingPostalCode,Name standardized (snake_case),contact.mailing_postal_code,contact_point.postal_code,,customer_360.postal_code,golden,quasi
@@ -57,7 +57,7 @@ contact,MobilePhone,Added (standardized copy),contact.mobile_phone_raw,contact_p
 contact,Name,Renamed,contact.full_name,individual.full_name,,customer_360.full_name,golden,direct
 contact,OtherCity,Name standardized (snake_case),contact.other_city,contact_point.city,,,curated,quasi
 contact,OtherCountry,Name standardized (snake_case),contact.other_country,contact_point.country_code,,,curated,quasi
-contact,OtherGeocodeAccuracy,Name standardized (snake_case),contact.other_geocode_accuracy,,,,harmonized,none
+contact,OtherGeocodeAccuracy,Dropped,,,,,raw only (dropped),none
 contact,OtherLatitude,Name standardized (snake_case),contact.other_latitude,contact_point.latitude,,,curated,quasi
 contact,OtherLongitude,Name standardized (snake_case),contact.other_longitude,contact_point.longitude,,,curated,quasi
 contact,OtherPhone,Name standardized (snake_case),contact.other_phone,contact_point.phone_number,,customer_360.primary_phone,golden,direct
@@ -65,7 +65,7 @@ contact,OtherPhone,Added (standardized copy),contact.other_phone_raw,contact_poi
 contact,OtherPostalCode,Name standardized (snake_case),contact.other_postal_code,contact_point.postal_code,,customer_360.postal_code,golden,quasi
 contact,OtherState,Name standardized (snake_case),contact.other_state,contact_point.state_code,,customer_360.state_code,golden,quasi
 contact,OtherStreet,Name standardized (snake_case),contact.other_street,contact_point.address_line,,,curated,direct
-contact,OwnerId,Name standardized (snake_case),contact.owner_id,,,,harmonized,none
+contact,OwnerId,Dropped,,,,,raw only (dropped),none
 contact,Phone,Name standardized (snake_case),contact.phone,contact_point.phone_number,,customer_360.primary_phone,golden,direct
 contact,Phone,Added (standardized copy),contact.phone_raw,contact_point.phone_raw,,,curated,direct
 contact,Preferences_Updated_Date__c,Name standardized (snake_case),contact.preferences_updated_date,profile_attribute.valid_from,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs04_counter_evidence; customer_360.hs04_sources_converging ...,golden,none
@@ -75,38 +75,38 @@ contact,Preferred_Channel__c,Name standardized (snake_case),contact.preferred_ch
 contact,Preferred_Language__c,Name standardized (snake_case),contact.preferred_language,individual.preferred_language,,customer_360.preferred_language,golden,none
 contact,Salutation,Name standardized (snake_case),contact.salutation,individual.salutation,,customer_360.salutation,golden,none
 contact,Suffix,Name standardized (snake_case),contact.suffix,individual.name_suffix,,,curated,direct
-contact,SystemModstamp,Name standardized (snake_case),contact.system_modstamp,,,,harmonized,none
+contact,SystemModstamp,Dropped,,,,,raw only (dropped),none
 salesforce_user,AboutMe,Dropped,,,,,raw only (dropped),none
-salesforce_user,AccountId,Name standardized (snake_case),salesforce_user.account_id,,,,harmonized,none
+salesforce_user,AccountId,Dropped,,,,,raw only (dropped),none
 salesforce_user,Address,Dropped,,,,,raw only (dropped),direct
-salesforce_user,Alias,Name standardized (snake_case),salesforce_user.alias,,,,harmonized,none
+salesforce_user,Alias,Dropped,,,,,raw only (dropped),none
 salesforce_user,BadgeText,Dropped,,,,,raw only (dropped),none
 salesforce_user,BannerPhotoUrl,Dropped,,,,,raw only (dropped),none
-salesforce_user,CommunityNickname,Name standardized (snake_case),salesforce_user.community_nickname,,,,harmonized,none
-salesforce_user,CreatedById,Name standardized (snake_case),salesforce_user.created_by_id,,,,harmonized,none
+salesforce_user,CommunityNickname,Dropped,,,,,raw only (dropped),none
+salesforce_user,CreatedById,Dropped,,,,,raw only (dropped),none
 salesforce_user,CreatedDate,Name standardized (snake_case),salesforce_user.created_date,identity_link.first_seen_at; login.registered_at,,,curated,none
 salesforce_user,DefaultGroupNotificationFrequency,Dropped,,,,,raw only (dropped),none
 salesforce_user,DigestFrequency,Dropped,,,,,raw only (dropped),none
-salesforce_user,EmailEncodingKey,Name standardized (snake_case),salesforce_user.email_encoding_key,,,,harmonized,none
+salesforce_user,EmailEncodingKey,Dropped,,,,,raw only (dropped),none
 salesforce_user,EmailPreferencesAutoBcc,Dropped,,,,,raw only (dropped),none
 salesforce_user,EmailPreferencesAutoBccStayInTouch,Dropped,,,,,raw only (dropped),none
 salesforce_user,EmailPreferencesStayInTouchReminder,Dropped,,,,,raw only (dropped),none
-salesforce_user,FederationIdentifier,Name standardized (snake_case),salesforce_user.federation_identifier,,,,harmonized,none
+salesforce_user,FederationIdentifier,Dropped,,,,,raw only (dropped),none
 salesforce_user,FullPhotoUrl,Dropped,,,,,raw only (dropped),none
-salesforce_user,GeocodeAccuracy,Name standardized (snake_case),salesforce_user.geocode_accuracy,,,,harmonized,none
+salesforce_user,GeocodeAccuracy,Dropped,,,,,raw only (dropped),none
 salesforce_user,Id,Renamed,salesforce_user.user_id,identity_link.id_value; identity_link.id_value_raw; login.login_id,,customer_360.primary_email,golden,none
 salesforce_user,IndividualId,Name standardized (snake_case),salesforce_user.individual_id,,,,harmonized,none
 salesforce_user,IsActive,Name standardized (snake_case),salesforce_user.is_active,login.is_active,,,curated,none
 salesforce_user,IsExtIndicatorVisible,Dropped,,,,,raw only (dropped),none
 salesforce_user,IsProfilePhotoActive,Dropped,,,,,raw only (dropped),none
-salesforce_user,LanguageLocaleKey,Name standardized (snake_case),salesforce_user.language_locale_key,,,,harmonized,none
+salesforce_user,LanguageLocaleKey,Dropped,,,,,raw only (dropped),none
 salesforce_user,LastLoginDate,Name standardized (snake_case),salesforce_user.last_login_date,login.last_login_at,,,curated,none
-salesforce_user,LastModifiedById,Name standardized (snake_case),salesforce_user.last_modified_by_id,,,,harmonized,none
+salesforce_user,LastModifiedById,Dropped,,,,,raw only (dropped),none
 salesforce_user,LastModifiedDate,Name standardized (snake_case),salesforce_user.last_modified_date,,,,harmonized,none
-salesforce_user,LastName,Name standardized (snake_case),salesforce_user.last_name,,,,harmonized,direct
-salesforce_user,LastPasswordChangeDate,Name standardized (snake_case),salesforce_user.last_password_change_date,,,,harmonized,none
-salesforce_user,LastReferencedDate,Name standardized (snake_case),salesforce_user.last_referenced_date,,,,harmonized,none
-salesforce_user,LastViewedDate,Name standardized (snake_case),salesforce_user.last_viewed_date,,,,harmonized,none
+salesforce_user,LastName,Dropped,,,,,raw only (dropped),direct
+salesforce_user,LastPasswordChangeDate,Dropped,,,,,raw only (dropped),none
+salesforce_user,LastReferencedDate,Dropped,,,,,raw only (dropped),none
+salesforce_user,LastViewedDate,Dropped,,,,,raw only (dropped),none
 salesforce_user,LocaleSidKey,Name standardized (snake_case),salesforce_user.locale_sid_key,login.locale,,customer_360.preferred_language,golden,none
 salesforce_user,MediumBannerPhotoUrl,Dropped,,,,,raw only (dropped),none
 salesforce_user,MediumPhotoUrl,Dropped,,,,,raw only (dropped),none
@@ -114,8 +114,8 @@ salesforce_user,NumberOfFailedLogins,Name standardized (snake_case),salesforce_u
 salesforce_user,OfflinePdaTrialExpirationDate,Dropped,,,,,raw only (dropped),none
 salesforce_user,OfflineTrialExpirationDate,Dropped,,,,,raw only (dropped),none
 salesforce_user,OutOfOfficeMessage,Dropped,,,,,raw only (dropped),none
-salesforce_user,PostalCode,Name standardized (snake_case),salesforce_user.postal_code,,,,harmonized,quasi
-salesforce_user,ProfileId,Name standardized (snake_case),salesforce_user.profile_id,,,,harmonized,none
+salesforce_user,PostalCode,Dropped,,,,,raw only (dropped),quasi
+salesforce_user,ProfileId,Dropped,,,,,raw only (dropped),none
 salesforce_user,ReceivesAdminInfoEmails,Dropped,,,,,raw only (dropped),none
 salesforce_user,ReceivesInfoEmails,Dropped,,,,,raw only (dropped),none
 salesforce_user,SenderEmail,Dropped,,,,,raw only (dropped),direct
@@ -126,8 +126,8 @@ salesforce_user,SmallPhotoUrl,Dropped,,,,,raw only (dropped),none
 salesforce_user,StayInTouchNote,Dropped,,,,,raw only (dropped),none
 salesforce_user,StayInTouchSignature,Dropped,,,,,raw only (dropped),none
 salesforce_user,StayInTouchSubject,Dropped,,,,,raw only (dropped),none
-salesforce_user,Street,Name standardized (snake_case),salesforce_user.street,,,,harmonized,direct
-salesforce_user,SystemModstamp,Name standardized (snake_case),salesforce_user.system_modstamp,,,,harmonized,none
+salesforce_user,Street,Dropped,,,,,raw only (dropped),direct
+salesforce_user,SystemModstamp,Dropped,,,,,raw only (dropped),none
 salesforce_user,TimeZoneSidKey,Name standardized (snake_case),salesforce_user.time_zone_sid_key,login.time_zone,,,curated,none
 salesforce_user,UserPermissionsAvantgoUser,Dropped,,,,,raw only (dropped),none
 salesforce_user,UserPermissionsCallCenterAutoLogin,Dropped,,,,,raw only (dropped),none
@@ -230,31 +230,31 @@ salesforce_user,UserType,Name standardized (snake_case),salesforce_user.user_typ
 salesforce_user,UserType,Added (standardized copy),salesforce_user.account_type,login.account_type,,,curated,none
 salesforce_user,Username,Name standardized (snake_case),salesforce_user.username,identity_link.id_value; identity_link.id_value_raw; login.username,,customer_360.primary_email,golden,direct
 salesforce_user,attributes,Dropped,,,,,raw only (dropped),
-salesforce_user,city,Kept,salesforce_user.city,,,,harmonized,quasi
+salesforce_user,city,Dropped,,,,,raw only (dropped),quasi
 salesforce_user,contactid,Renamed,salesforce_user.contact_id,identity_link.linked_via; login.linked_record_ref,,,curated,none
-salesforce_user,country,Kept,salesforce_user.country,,,,harmonized,quasi
-salesforce_user,email,Kept,salesforce_user.email,,,,harmonized,direct
-salesforce_user,firstname,Renamed,salesforce_user.first_name,,,,harmonized,direct
+salesforce_user,country,Dropped,,,,,raw only (dropped),quasi
+salesforce_user,email,Dropped,,,,,raw only (dropped),direct
+salesforce_user,firstname,Dropped,,,,,raw only (dropped),direct
 salesforce_user,lastname_1,Dropped,,,,,raw only (dropped),direct
-salesforce_user,latitude,Kept,salesforce_user.latitude,,,,harmonized,quasi
-salesforce_user,longitude,Kept,salesforce_user.longitude,,,,harmonized,quasi
-salesforce_user,mobilephone,Renamed,salesforce_user.mobile_phone,,,,harmonized,direct
-salesforce_user,name,Renamed,salesforce_user.full_name,,,,harmonized,direct
-salesforce_user,phone,Kept,salesforce_user.phone,,,,harmonized,direct
-salesforce_user,state,Kept,salesforce_user.state,,,,harmonized,quasi
+salesforce_user,latitude,Dropped,,,,,raw only (dropped),quasi
+salesforce_user,longitude,Dropped,,,,,raw only (dropped),quasi
+salesforce_user,mobilephone,Dropped,,,,,raw only (dropped),direct
+salesforce_user,name,Dropped,,,,,raw only (dropped),direct
+salesforce_user,phone,Dropped,,,,,raw only (dropped),direct
+salesforce_user,state,Dropped,,,,,raw only (dropped),quasi
 salesforce_product,Brand__c,Name standardized (snake_case),salesforce_product.brand,product.brand,,,curated,none
 salesforce_product,Category__c,Renamed,salesforce_product.category_raw,,,,harmonized,none
 salesforce_product,Category__c,Added (standardized copy),salesforce_product.category,product.category,customer_purchase_mix_monthly.category; customer_purchase_monthly.favourite_category_orders; evidence HS05_COUNTER_CATEGORY_EXIT; evidence HS05_ORD_FAVOURITE_DECLINING; evidence HS05_WEB_ATTACHMENT_KEPT; evidence HS10_ORD_BASKET_SHIFT ...,customer_360.hs05_counter_evidence; customer_360.hs05_sources_converging; customer_360.hs05_status; customer_360.hs05_supporting_evidence_count; customer_360.hs10_counter_evidence; customer_360.hs10_sources_converging ...,golden,none
-salesforce_product,CreatedById,Name standardized (snake_case),salesforce_product.created_by_id,,,,harmonized,none
+salesforce_product,CreatedById,Dropped,,,,,raw only (dropped),none
 salesforce_product,CreatedDate,Name standardized (snake_case),salesforce_product.created_date,,,,harmonized,none
 salesforce_product,CurrencyIsoCode,Name standardized (snake_case),salesforce_product.currency_iso_code,product.currency,,,curated,none
-salesforce_product,DisplayUrl,Name standardized (snake_case),salesforce_product.display_url,,,,harmonized,none
+salesforce_product,DisplayUrl,Dropped,,,,,raw only (dropped),none
 salesforce_product,Family,Name standardized (snake_case),salesforce_product.family,,,,harmonized,none
 salesforce_product,Id,Renamed,salesforce_product.product_id,product.product_id; product_claim.product_id,,,curated,none
 salesforce_product,Indulgence_Tier__c,Name standardized (snake_case),salesforce_product.indulgence_tier,product.indulgence_tier,customer_purchase_mix_monthly.indulgence_tier; customer_purchase_monthly.better_for_you_units; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_orders; customer_purchase_monthly.indulgent_small_pack_units; evidence HS01_COUNTER_CATEGORY_EXIT ...,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging ...,golden,none
 salesforce_product,IsActive,Name standardized (snake_case),salesforce_product.is_active,product.is_active,,,curated,none
 salesforce_product,IsDeleted,Name standardized (snake_case),salesforce_product.is_deleted,,,,harmonized,none
-salesforce_product,LastModifiedById,Name standardized (snake_case),salesforce_product.last_modified_by_id,,,,harmonized,none
+salesforce_product,LastModifiedById,Dropped,,,,,raw only (dropped),none
 salesforce_product,LastModifiedDate,Name standardized (snake_case),salesforce_product.last_modified_date,,,,harmonized,none
 salesforce_product,List_Price__c,Name standardized (snake_case),salesforce_product.list_price,product.list_price,,,curated,none
 salesforce_product,Name,Name standardized (snake_case),salesforce_product.name,product.product_name,,,curated,none
@@ -266,12 +266,12 @@ salesforce_product,Pack_Size__c,Name standardized (snake_case),salesforce_produc
 salesforce_product,ProductCode,Name standardized (snake_case),salesforce_product.product_code,,,,harmonized,none
 salesforce_product,Product_Key__c,Name standardized (snake_case),salesforce_product.product_key,product.product_group_key,,,curated,none
 salesforce_product,Product_Line__c,Name standardized (snake_case),salesforce_product.product_line,product.product_line,,,curated,none
-salesforce_product,QuantityUnitOfMeasure,Name standardized (snake_case),salesforce_product.quantity_unit_of_measure,,,,harmonized,none
+salesforce_product,QuantityUnitOfMeasure,Dropped,,,,,raw only (dropped),none
 salesforce_product,Sourcing_Claims__c,Name standardized (snake_case),salesforce_product.sourcing_claims,product_claim.claim,,,curated,none
 salesforce_product,StockKeepingUnit,Renamed,salesforce_product.sku,product.sku,,,curated,none
 salesforce_product,Sub_Brand__c,Name standardized (snake_case),salesforce_product.sub_brand,product.sub_brand,,,curated,none
-salesforce_product,SystemModstamp,Name standardized (snake_case),salesforce_product.system_modstamp,,,,harmonized,none
-salesforce_order,AccountId,Name standardized (snake_case),salesforce_order.account_id,,,,harmonized,none
+salesforce_product,SystemModstamp,Dropped,,,,,raw only (dropped),none
+salesforce_order,AccountId,Dropped,,,,,raw only (dropped),none
 salesforce_order,ActivatedDate,Name standardized (snake_case),salesforce_order.activated_date,,,,harmonized,none
 salesforce_order,BillToContactId,Name standardized (snake_case),salesforce_order.bill_to_contact_id,identity_link.id_value; identity_link.linked_via; sales_order.buyer_ref,,customer_360.primary_email,golden,none
 salesforce_order,BillToContactId,Added (standardized copy),salesforce_order.bill_to_contact_id_raw,identity_link.id_value_raw,,,curated,none
@@ -281,21 +281,21 @@ salesforce_order,BillingCountryCode,Name standardized (snake_case),salesforce_or
 salesforce_order,BillingPostalCode,Name standardized (snake_case),salesforce_order.billing_postal_code,,,,harmonized,quasi
 salesforce_order,BillingState,Name standardized (snake_case),salesforce_order.billing_state,,,,harmonized,quasi
 salesforce_order,BillingStreet,Name standardized (snake_case),salesforce_order.billing_street,,,,harmonized,direct
-salesforce_order,CreatedById,Name standardized (snake_case),salesforce_order.created_by_id,,,,harmonized,none
+salesforce_order,CreatedById,Dropped,,,,,raw only (dropped),none
 salesforce_order,CreatedDate,Name standardized (snake_case),salesforce_order.created_date,,,,harmonized,none
 salesforce_order,CurrencyIsoCode,Name standardized (snake_case),salesforce_order.currency_iso_code,sales_order.currency,,,curated,none
 salesforce_order,EffectiveDate,Name standardized (snake_case),salesforce_order.effective_date,sales_order.ordered_at,customer_purchase_mix_monthly.month; customer_purchase_monthly.month,customer_360.first_order_at; customer_360.last_order_at; customer_360.last_seen_at,golden,none
 salesforce_order,Id,Renamed,salesforce_order.order_id,sales_order.order_id,,,curated,none
 salesforce_order,IsDeleted,Name standardized (snake_case),salesforce_order.is_deleted,sales_order.is_deleted,,,curated,none
 salesforce_order,IsReductionOrder,Name standardized (snake_case),salesforce_order.is_reduction_order,,,,harmonized,none
-salesforce_order,LastModifiedById,Name standardized (snake_case),salesforce_order.last_modified_by_id,,,,harmonized,none
+salesforce_order,LastModifiedById,Dropped,,,,,raw only (dropped),none
 salesforce_order,LastModifiedDate,Name standardized (snake_case),salesforce_order.last_modified_date,,,,harmonized,none
 salesforce_order,OrderNumber,Name standardized (snake_case),salesforce_order.order_number,sales_order.order_number,,,curated,none
 salesforce_order,OrderReferenceNumber,Name standardized (snake_case),salesforce_order.order_reference_number,identity_link.id_value; identity_link.id_value_raw; sales_order.channel_order_ref,,customer_360.primary_email,golden,none
 salesforce_order,OrderedDate,Name standardized (snake_case),salesforce_order.ordered_date,identity_link.first_seen_at; sales_order.ordered_at,customer_purchase_mix_monthly.month; customer_purchase_monthly.month,customer_360.first_order_at; customer_360.last_order_at; customer_360.last_seen_at,golden,none
 salesforce_order,OriginalOrderId,Name standardized (snake_case),salesforce_order.original_order_id,sales_order.original_order_id,,,curated,none
-salesforce_order,OwnerId,Name standardized (snake_case),salesforce_order.owner_id,,,,harmonized,none
-salesforce_order,Pricebook2Id,Name standardized (snake_case),salesforce_order.pricebook2_id,,,,harmonized,none
+salesforce_order,OwnerId,Dropped,,,,,raw only (dropped),none
+salesforce_order,Pricebook2Id,Dropped,,,,,raw only (dropped),none
 salesforce_order,Promotion_Code__c,Name standardized (snake_case),salesforce_order.promotion_code,sales_order.promotion_code,customer_purchase_monthly.promotion_orders; evidence HS02_COUNTER_PROMO_DRIVEN; evidence HS04_COUNTER_PROMO_SWITCH; evidence HS08_COUNTER_DISCOUNT_RETURN; indicator promotion_order_share; indicator promotion_orders,customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs04_counter_evidence; customer_360.hs04_sources_converging ...,golden,none
 salesforce_order,Return_Reason__c,Name standardized (snake_case),salesforce_order.return_reason,sales_order.return_reason,customer_purchase_monthly.out_of_stock_units; customer_purchase_monthly.preference_returned_units; evidence HS03_COUNTER_TRIAL_RETURNED; indicator preference_returned_units,customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count; customer_features.preference_returned_units_baseline; customer_features.preference_returned_units_direction ...,golden,none
 salesforce_order,Sales_Channel__c,Name standardized (snake_case),salesforce_order.sales_channel,sales_order.sales_channel,customer_purchase_monthly.app_orders; customer_purchase_monthly.customer_care_orders; customer_purchase_monthly.web_orders,,signals,none
@@ -308,26 +308,26 @@ salesforce_order,ShippingState,Name standardized (snake_case),salesforce_order.s
 salesforce_order,ShippingStreet,Name standardized (snake_case),salesforce_order.shipping_street,,,,harmonized,direct
 salesforce_order,Status,Name standardized (snake_case),salesforce_order.status,sales_order.order_status_raw,,,curated,none
 salesforce_order,Status,Added (standardized copy),salesforce_order.order_status,sales_order.order_status,,,curated,none
-salesforce_order,StatusCode,Name standardized (snake_case),salesforce_order.status_code,,,,harmonized,none
-salesforce_order,SystemModstamp,Name standardized (snake_case),salesforce_order.system_modstamp,,,,harmonized,none
+salesforce_order,StatusCode,Dropped,,,,,raw only (dropped),none
+salesforce_order,SystemModstamp,Dropped,,,,,raw only (dropped),none
 salesforce_order,TotalAmount,Name standardized (snake_case),salesforce_order.total_amount,sales_order.total_amount,customer_purchase_monthly.refund_amount; customer_purchase_monthly.spend; evidence HS04_ORD_SPEND_HELD; evidence HS08_ORD_SIMPLER_REENTRY; indicator avg_order_value; indicator spend_total,customer_360.hs04_counter_evidence; customer_360.hs04_sources_converging; customer_360.hs04_status; customer_360.hs04_supporting_evidence_count; customer_360.hs08_counter_evidence; customer_360.hs08_sources_converging ...,golden,none
 salesforce_order,Type,Name standardized (snake_case),salesforce_order.type,sales_order.order_type,customer_purchase_monthly.return_orders,customer_360.returns_window,golden,none
-salesforce_order_item,CreatedById,Name standardized (snake_case),salesforce_order_item.created_by_id,,,,harmonized,none
+salesforce_order_item,CreatedById,Dropped,,,,,raw only (dropped),none
 salesforce_order_item,CreatedDate,Name standardized (snake_case),salesforce_order_item.created_date,,,,harmonized,none
 salesforce_order_item,Discount_Amount__c,Name standardized (snake_case),salesforce_order_item.discount_amount,sales_order_line.discount_amount,,,curated,none
 salesforce_order_item,Id,Renamed,salesforce_order_item.order_item_id,sales_order_line.order_line_id,,,curated,none
 salesforce_order_item,IsDeleted,Name standardized (snake_case),salesforce_order_item.is_deleted,,,,harmonized,none
-salesforce_order_item,LastModifiedById,Name standardized (snake_case),salesforce_order_item.last_modified_by_id,,,,harmonized,none
+salesforce_order_item,LastModifiedById,Dropped,,,,,raw only (dropped),none
 salesforce_order_item,LastModifiedDate,Name standardized (snake_case),salesforce_order_item.last_modified_date,,,,harmonized,none
 salesforce_order_item,ListPrice,Name standardized (snake_case),salesforce_order_item.list_price,sales_order_line.list_price,,,curated,none
 salesforce_order_item,OrderId,Name standardized (snake_case),salesforce_order_item.order_id,sales_order_line.order_id,,,curated,none
 salesforce_order_item,OrderItemNumber,Name standardized (snake_case),salesforce_order_item.order_item_number,,,,harmonized,none
 salesforce_order_item,OriginalOrderItemId,Name standardized (snake_case),salesforce_order_item.original_order_item_id,sales_order_line.original_order_line_id,,,curated,none
-salesforce_order_item,PricebookEntryId,Name standardized (snake_case),salesforce_order_item.pricebook_entry_id,,,,harmonized,none
+salesforce_order_item,PricebookEntryId,Dropped,,,,,raw only (dropped),none
 salesforce_order_item,Product2Id,Renamed,salesforce_order_item.product_id,sales_order_line.ordered_product_id; sales_order_line.product_id,,,curated,none
 salesforce_order_item,Quantity,Name standardized (snake_case),salesforce_order_item.quantity,sales_order_line.quantity,customer_purchase_mix_monthly.units; customer_purchase_monthly.better_for_you_units; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_small_pack_units; customer_purchase_monthly.out_of_stock_units; customer_purchase_monthly.preference_returned_units ...,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging ...,golden,none
 salesforce_order_item,Substituted_For__c,Name standardized (snake_case),salesforce_order_item.substituted_for,sales_order_line.is_substitution; sales_order_line.ordered_product_id,customer_purchase_monthly.substituted_lines,,signals,none
-salesforce_order_item,SystemModstamp,Name standardized (snake_case),salesforce_order_item.system_modstamp,,,,harmonized,none
+salesforce_order_item,SystemModstamp,Dropped,,,,,raw only (dropped),none
 salesforce_order_item,TotalPrice,Name standardized (snake_case),salesforce_order_item.total_price,sales_order_line.line_amount,customer_purchase_mix_monthly.spend,,signals,none
 salesforce_order_item,UnitPrice,Name standardized (snake_case),salesforce_order_item.unit_price,sales_order_line.unit_price,,,curated,none
 clickstream_events,consents.purposes[].id,Dropped,,,,,raw only (dropped),none
@@ -385,11 +385,11 @@ clickstream_events,geo.country,Flattened,clickstream_events.geo_country,,,,harmo
 clickstream_events,geo.country,Added (standardized copy),clickstream_events.geo_country_code,digital_session.geo_country_code,,customer_360.country_code,golden,quasi
 clickstream_events,geo.region,Flattened,clickstream_events.geo_region,digital_session.geo_region,,,curated,quasi
 clickstream_events,ingestion_ts,Kept,clickstream_events.ingestion_ts,digital_event.received_at,,,curated,none
-clickstream_events,page.environment,Flattened,clickstream_events.page_environment,,,,harmonized,none
+clickstream_events,page.environment,Dropped,,,,,raw only (dropped),none
 clickstream_events,page.pageContentType,Flattened,clickstream_events.page_content_type,,,,harmonized,none
-clickstream_events,page.pageHostname,Flattened,clickstream_events.page_hostname,,,,harmonized,none
+clickstream_events,page.pageHostname,Dropped,,,,,raw only (dropped),none
 clickstream_events,page.pageLanguage,Flattened,clickstream_events.page_language,,,,harmonized,none
-clickstream_events,page.pageLoadTime,Flattened,clickstream_events.page_load_time,,,,harmonized,none
+clickstream_events,page.pageLoadTime,Dropped,,,,,raw only (dropped),none
 clickstream_events,page.pageName,Flattened,clickstream_events.page_name,,,,harmonized,none
 clickstream_events,page.pagePath,Flattened,clickstream_events.page_path,digital_event.page_path,,,curated,none
 clickstream_events,page.pageReferrer,Flattened,clickstream_events.page_referrer,,,,harmonized,none

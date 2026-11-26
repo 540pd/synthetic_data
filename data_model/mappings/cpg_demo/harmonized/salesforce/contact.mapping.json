@@ -24,18 +24,6 @@
                 "trim"
               ]
             },
-            "account_id": {
-              "from": "AccountId",
-              "transform": [
-                "trim"
-              ]
-            },
-            "owner_id": {
-              "from": "OwnerId",
-              "transform": [
-                "trim"
-              ]
-            },
             "individual_id": {
               "from": "IndividualId",
               "transform": [
@@ -199,12 +187,6 @@
                 "to_number"
               ]
             },
-            "mailing_geocode_accuracy": {
-              "from": "MailingGeocodeAccuracy",
-              "transform": [
-                "trim"
-              ]
-            },
             "other_street": {
               "from": "OtherStreet",
               "transform": [
@@ -247,12 +229,6 @@
                 "to_number"
               ]
             },
-            "other_geocode_accuracy": {
-              "from": "OtherGeocodeAccuracy",
-              "transform": [
-                "trim"
-              ]
-            },
             "is_deleted": {
               "from": "IsDeleted",
               "transform": [
@@ -265,26 +241,8 @@
                 "to_datetime_utc"
               ]
             },
-            "created_by_id": {
-              "from": "CreatedById",
-              "transform": [
-                "trim"
-              ]
-            },
             "last_modified_date": {
               "from": "LastModifiedDate",
-              "transform": [
-                "to_datetime_utc"
-              ]
-            },
-            "last_modified_by_id": {
-              "from": "LastModifiedById",
-              "transform": [
-                "trim"
-              ]
-            },
-            "system_modstamp": {
-              "from": "SystemModstamp",
               "transform": [
                 "to_datetime_utc"
               ]
@@ -293,18 +251,6 @@
               "from": "LastActivityDate",
               "transform": [
                 "to_date"
-              ]
-            },
-            "last_viewed_date": {
-              "from": "LastViewedDate",
-              "transform": [
-                "to_datetime_utc"
-              ]
-            },
-            "last_referenced_date": {
-              "from": "LastReferencedDate",
-              "transform": [
-                "to_datetime_utc"
               ]
             },
             "declared_preferences": {

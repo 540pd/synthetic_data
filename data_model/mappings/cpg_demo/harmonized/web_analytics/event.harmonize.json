@@ -7,23 +7,6 @@
   ],
   "distinct_on": "eventId",
   "grain": "one row per event (exact duplicate deliveries of an eventId collapsed)",
-  "exclude": [
-    "customerId"
-  ],
-  "rename": {
-    "eventId": "event_id",
-    "userId": "web_user_id",
-    "rdUserId": "device_id",
-    "gaClientId": "ga_client_id",
-    "visitId": "visit_id",
-    "eventName": "event_name",
-    "eventCategory": "event_category",
-    "eventProperties{category}": "event_product_category",
-    "eventHitCount": "event_hit_count",
-    "userProperties{userid}": "login_user_id",
-    "event_ts": "event_ts",
-    "ingestion_ts": "ingestion_ts"
-  },
   "columns": {
     "event_type": {
       "expr": {
@@ -246,5 +229,25 @@
       "type": "boolean",
       "description": "Advertising purpose consented"
     }
+  },
+  "exclude": [
+    "customerId",
+    "page.environment",
+    "page.pageHostname",
+    "page.pageLoadTime"
+  ],
+  "rename": {
+    "eventId": "event_id",
+    "userId": "web_user_id",
+    "rdUserId": "device_id",
+    "gaClientId": "ga_client_id",
+    "visitId": "visit_id",
+    "eventName": "event_name",
+    "eventCategory": "event_category",
+    "eventProperties{category}": "event_product_category",
+    "eventHitCount": "event_hit_count",
+    "userProperties{userid}": "login_user_id",
+    "event_ts": "event_ts",
+    "ingestion_ts": "ingestion_ts"
   }
 }

@@ -21,15 +21,11 @@
     "as_of_date",
     "order_id",
     "order_number",
-    "account_id",
-    "owner_id",
-    "pricebook2_id",
     "original_order_id",
     "is_reduction_order",
     "order_reference_number",
     "type",
     "status",
-    "status_code",
     "effective_date",
     "ordered_date",
     "activated_date",
@@ -47,10 +43,7 @@
     "shipping_country",
     "is_deleted",
     "created_date",
-    "created_by_id",
     "last_modified_date",
-    "last_modified_by_id",
-    "system_modstamp",
     "promotion_code",
     "return_reason",
     "bill_to_contact_id",
@@ -67,15 +60,11 @@
     "as_of_date",
     "order_id",
     "order_number",
-    "owner_id",
     "status",
     "effective_date",
     "is_deleted",
     "created_date",
-    "created_by_id",
     "last_modified_date",
-    "last_modified_by_id",
-    "system_modstamp",
     "order_status",
     "sales_channel"
   ],
@@ -105,48 +94,6 @@
       "x-raw-field": "OrderNumber",
       "x-standardization": {
         "from": "OrderNumber",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "account_id": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Account the order belongs to (B2C: person or bucket account)",
-      "x-harmonized-type": "string",
-      "x-raw-field": "AccountId",
-      "x-standardization": {
-        "from": "AccountId",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "owner_id": {
-      "type": "string",
-      "description": "Internal owner",
-      "x-harmonized-type": "string",
-      "x-raw-field": "OwnerId",
-      "x-standardization": {
-        "from": "OwnerId",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "pricebook2_id": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Price book",
-      "x-harmonized-type": "string",
-      "x-raw-field": "Pricebook2Id",
-      "x-standardization": {
-        "from": "Pricebook2Id",
         "transform": [
           "trim"
         ]
@@ -232,27 +179,6 @@
       ],
       "x-standardization": {
         "from": "Status",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "status_code": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "System status category",
-      "x-harmonized-type": "string",
-      "x-raw-field": "StatusCode",
-      "x-raw-allowed-values": [
-        "Draft",
-        "Activated",
-        "Cancelled",
-        "Expired"
-      ],
-      "x-standardization": {
-        "from": "StatusCode",
         "transform": [
           "trim"
         ]
@@ -512,18 +438,6 @@
         ]
       }
     },
-    "created_by_id": {
-      "type": "string",
-      "description": "Created by user",
-      "x-harmonized-type": "string",
-      "x-raw-field": "CreatedById",
-      "x-standardization": {
-        "from": "CreatedById",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
     "last_modified_date": {
       "type": "string",
       "format": "date-time",
@@ -532,31 +446,6 @@
       "x-raw-field": "LastModifiedDate",
       "x-standardization": {
         "from": "LastModifiedDate",
-        "transform": [
-          "to_datetime_utc"
-        ]
-      }
-    },
-    "last_modified_by_id": {
-      "type": "string",
-      "description": "Last modified by user",
-      "x-harmonized-type": "string",
-      "x-raw-field": "LastModifiedById",
-      "x-standardization": {
-        "from": "LastModifiedById",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "system_modstamp": {
-      "type": "string",
-      "format": "date-time",
-      "description": "System modification timestamp",
-      "x-harmonized-type": "datetime",
-      "x-raw-field": "SystemModstamp",
-      "x-standardization": {
-        "from": "SystemModstamp",
         "transform": [
           "to_datetime_utc"
         ]

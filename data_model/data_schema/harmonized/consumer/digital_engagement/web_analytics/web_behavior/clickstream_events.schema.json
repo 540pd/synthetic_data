@@ -42,12 +42,9 @@
     "page_title",
     "page_referrer",
     "page_path",
-    "page_hostname",
     "page_language",
-    "page_load_time",
     "page_content_type",
     "page_name",
-    "page_environment",
     "device_browser",
     "device_browserversion",
     "device_os",
@@ -465,21 +462,6 @@
         ]
       }
     },
-    "page_hostname": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Hostname",
-      "x-harmonized-type": "string",
-      "x-raw-field": "page.pageHostname",
-      "x-standardization": {
-        "from": "page.pageHostname",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
     "page_language": {
       "type": [
         "string",
@@ -492,21 +474,6 @@
         "from": "page.pageLanguage",
         "transform": [
           "trim"
-        ]
-      }
-    },
-    "page_load_time": {
-      "type": [
-        "number",
-        "null"
-      ],
-      "description": "Load time in seconds",
-      "x-harmonized-type": "number",
-      "x-raw-field": "page.pageLoadTime",
-      "x-standardization": {
-        "from": "page.pageLoadTime",
-        "transform": [
-          "to_number"
         ]
       }
     },
@@ -543,25 +510,6 @@
       "x-raw-field": "page.pageName",
       "x-standardization": {
         "from": "page.pageName",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "page_environment": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Site environment",
-      "x-harmonized-type": "string",
-      "x-raw-field": "page.environment",
-      "x-raw-allowed-values": [
-        "production",
-        "staging"
-      ],
-      "x-standardization": {
-        "from": "page.environment",
         "transform": [
           "trim"
         ]

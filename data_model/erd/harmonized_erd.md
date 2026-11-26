@@ -9,32 +9,32 @@ erDiagram
         string event_id PK
         string event_order_product_key FK
         string login_user_id FK
-        string column_count "84 columns"
+        string column_count "81 columns"
     }
     contact {
         string contact_id PK
-        string column_count "78 columns"
+        string column_count "69 columns"
     }
     salesforce_order {
         string order_id PK
         string bill_to_contact_id FK
         string order_reference_number FK
-        string column_count "42 columns"
+        string column_count "35 columns"
     }
     salesforce_order_item {
         string order_item_id PK
         string order_id FK
         string product_id FK
-        string column_count "19 columns"
+        string column_count "15 columns"
     }
     salesforce_product {
         string product_id PK
-        string column_count "30 columns"
+        string column_count "25 columns"
     }
     salesforce_user {
         string user_id PK
         string contact_id FK
-        string column_count "41 columns"
+        string column_count "14 columns"
     }
     salesforce_order }o--o| contact : "bill_to_contact_id"
     salesforce_order ||..o| clickstream_events : "order_reference_number"

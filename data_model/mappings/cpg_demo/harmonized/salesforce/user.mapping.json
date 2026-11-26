@@ -8,9 +8,7 @@
   "source_contract": "data_model/data_schema/raw/consumer/user_management/salesforce/user_directory/salesforce_user.schema.json",
   "record_id": "Id",
   "value_maps": "data_model/mappings/cpg_demo/value_maps.json",
-  "defaults": {
-    "e164_country_from": "country"
-  },
+  "defaults": {},
   "targets": [
     {
       "entity": "salesforce_user",
@@ -18,26 +16,8 @@
       "emit": [
         {
           "columns": {
-            "last_viewed_date": {
-              "from": "LastViewedDate",
-              "transform": [
-                "to_datetime_utc"
-              ]
-            },
             "time_zone_sid_key": {
               "from": "TimeZoneSidKey",
-              "transform": [
-                "trim"
-              ]
-            },
-            "system_modstamp": {
-              "from": "SystemModstamp",
-              "transform": [
-                "to_datetime_utc"
-              ]
-            },
-            "account_id": {
-              "from": "AccountId",
               "transform": [
                 "trim"
               ]
@@ -54,64 +34,10 @@
                 "trim"
               ]
             },
-            "last_referenced_date": {
-              "from": "LastReferencedDate",
-              "transform": [
-                "to_datetime_utc"
-              ]
-            },
-            "last_password_change_date": {
-              "from": "LastPasswordChangeDate",
-              "transform": [
-                "to_datetime_utc"
-              ]
-            },
-            "last_modified_by_id": {
-              "from": "LastModifiedById",
-              "transform": [
-                "trim"
-              ]
-            },
-            "language_locale_key": {
-              "from": "LanguageLocaleKey",
-              "transform": [
-                "trim"
-              ]
-            },
-            "postal_code": {
-              "from": "PostalCode",
-              "transform": [
-                "trim"
-              ]
-            },
             "is_active": {
               "from": "IsActive",
               "transform": [
                 "to_bool"
-              ]
-            },
-            "profile_id": {
-              "from": "ProfileId",
-              "transform": [
-                "trim"
-              ]
-            },
-            "geocode_accuracy": {
-              "from": "GeocodeAccuracy",
-              "transform": [
-                "trim"
-              ]
-            },
-            "email_encoding_key": {
-              "from": "EmailEncodingKey",
-              "transform": [
-                "trim"
-              ]
-            },
-            "community_nickname": {
-              "from": "CommunityNickname",
-              "transform": [
-                "trim"
               ]
             },
             "created_date": {
@@ -124,30 +50,6 @@
               "from": "LastModifiedDate",
               "transform": [
                 "to_datetime_utc"
-              ]
-            },
-            "created_by_id": {
-              "from": "CreatedById",
-              "transform": [
-                "trim"
-              ]
-            },
-            "federation_identifier": {
-              "from": "FederationIdentifier",
-              "transform": [
-                "trim"
-              ]
-            },
-            "last_name": {
-              "from": "LastName",
-              "transform": [
-                "trim"
-              ]
-            },
-            "street": {
-              "from": "Street",
-              "transform": [
-                "trim"
               ]
             },
             "locale_sid_key": {
@@ -168,77 +70,10 @@
                 "trim"
               ]
             },
-            "alias": {
-              "from": "Alias",
-              "transform": [
-                "trim"
-              ]
-            },
             "last_login_date": {
               "from": "LastLoginDate",
               "transform": [
                 "to_datetime_utc"
-              ]
-            },
-            "state": {
-              "from": "state",
-              "transform": [
-                "trim"
-              ]
-            },
-            "latitude": {
-              "from": "latitude",
-              "transform": [
-                "to_number"
-              ]
-            },
-            "longitude": {
-              "from": "longitude",
-              "transform": [
-                "to_number"
-              ]
-            },
-            "email": {
-              "from": "email",
-              "transform": [
-                "trim",
-                "lower"
-              ]
-            },
-            "phone": {
-              "from": "phone",
-              "transform": [
-                "e164"
-              ]
-            },
-            "mobile_phone": {
-              "from": "mobilephone",
-              "transform": [
-                "e164"
-              ]
-            },
-            "first_name": {
-              "from": "firstname",
-              "transform": [
-                "trim"
-              ]
-            },
-            "full_name": {
-              "from": "name",
-              "transform": [
-                "trim"
-              ]
-            },
-            "city": {
-              "from": "city",
-              "transform": [
-                "trim"
-              ]
-            },
-            "country": {
-              "from": "country",
-              "transform": [
-                "trim"
               ]
             },
             "contact_id": {

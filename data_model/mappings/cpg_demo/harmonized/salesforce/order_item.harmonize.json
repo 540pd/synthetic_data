@@ -9,5 +9,11 @@
     "Id": "order_item_id",
     "OrderId": "order_id",
     "Product2Id": "product_id"
-  }
+  },
+  "exclude": [
+    "CreatedById",
+    "LastModifiedById",
+    "PricebookEntryId",
+    "SystemModstamp"
+  ]
 }

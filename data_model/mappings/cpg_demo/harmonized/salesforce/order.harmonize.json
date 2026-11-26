@@ -5,9 +5,6 @@
   "primary_key": [
     "order_id"
   ],
-  "rename": {
-    "Id": "order_id"
-  },
   "columns": {
     "bill_to_contact_id": {
       "expr": {
@@ -137,5 +134,17 @@
       "type": "string",
       "description": "BillToContactId exactly as delivered (15 or 18 characters)"
     }
+  },
+  "exclude": [
+    "AccountId",
+    "CreatedById",
+    "LastModifiedById",
+    "OwnerId",
+    "Pricebook2Id",
+    "StatusCode",
+    "SystemModstamp"
+  ],
+  "rename": {
+    "Id": "order_id"
   }
 }

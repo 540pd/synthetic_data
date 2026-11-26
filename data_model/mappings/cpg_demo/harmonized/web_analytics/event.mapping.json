@@ -149,22 +149,10 @@
                 "trim"
               ]
             },
-            "page_hostname": {
-              "from": "page.pageHostname",
-              "transform": [
-                "trim"
-              ]
-            },
             "page_language": {
               "from": "page.pageLanguage",
               "transform": [
                 "trim"
-              ]
-            },
-            "page_load_time": {
-              "from": "page.pageLoadTime",
-              "transform": [
-                "to_number"
               ]
             },
             "page_content_type": {
@@ -175,12 +163,6 @@
             },
             "page_name": {
               "from": "page.pageName",
-              "transform": [
-                "trim"
-              ]
-            },
-            "page_environment": {
-              "from": "page.environment",
               "transform": [
                 "trim"
               ]

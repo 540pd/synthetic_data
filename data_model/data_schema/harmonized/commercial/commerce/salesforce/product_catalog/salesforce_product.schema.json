@@ -25,14 +25,9 @@
     "sku",
     "family",
     "is_active",
-    "quantity_unit_of_measure",
-    "display_url",
     "is_deleted",
     "created_date",
-    "created_by_id",
     "last_modified_date",
-    "last_modified_by_id",
-    "system_modstamp",
     "product_key",
     "brand",
     "sub_brand",
@@ -58,10 +53,7 @@
     "is_active",
     "is_deleted",
     "created_date",
-    "created_by_id",
     "last_modified_date",
-    "last_modified_by_id",
-    "system_modstamp",
     "product_key",
     "brand",
     "sub_brand",
@@ -163,40 +155,6 @@
         ]
       }
     },
-    "quantity_unit_of_measure": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Unit of measure",
-      "x-harmonized-type": "string",
-      "x-raw-field": "QuantityUnitOfMeasure",
-      "x-raw-allowed-values": [
-        "Pack",
-        "Each"
-      ],
-      "x-standardization": {
-        "from": "QuantityUnitOfMeasure",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "display_url": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Product page URL",
-      "x-harmonized-type": "string",
-      "x-raw-field": "DisplayUrl",
-      "x-standardization": {
-        "from": "DisplayUrl",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
     "is_deleted": {
       "type": "boolean",
       "description": "In the recycle bin",
@@ -222,18 +180,6 @@
         ]
       }
     },
-    "created_by_id": {
-      "type": "string",
-      "description": "Created by user",
-      "x-harmonized-type": "string",
-      "x-raw-field": "CreatedById",
-      "x-standardization": {
-        "from": "CreatedById",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
     "last_modified_date": {
       "type": "string",
       "format": "date-time",
@@ -242,31 +188,6 @@
       "x-raw-field": "LastModifiedDate",
       "x-standardization": {
         "from": "LastModifiedDate",
-        "transform": [
-          "to_datetime_utc"
-        ]
-      }
-    },
-    "last_modified_by_id": {
-      "type": "string",
-      "description": "Last modified by user",
-      "x-harmonized-type": "string",
-      "x-raw-field": "LastModifiedById",
-      "x-standardization": {
-        "from": "LastModifiedById",
-        "transform": [
-          "trim"
-        ]
-      }
-    },
-    "system_modstamp": {
-      "type": "string",
-      "format": "date-time",
-      "description": "System modification timestamp",
-      "x-harmonized-type": "datetime",
-      "x-raw-field": "SystemModstamp",
-      "x-standardization": {
-        "from": "SystemModstamp",
         "transform": [
           "to_datetime_utc"
         ]

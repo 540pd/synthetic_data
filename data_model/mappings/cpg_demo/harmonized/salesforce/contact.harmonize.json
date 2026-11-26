@@ -5,12 +5,6 @@
   "primary_key": [
     "contact_id"
   ],
-  "rename": {
-    "Id": "contact_id",
-    "Name": "full_name",
-    "Birthdate": "birth_date",
-    "Gender": "gender"
-  },
   "columns": {
     "salutation": {
       "expr": {
@@ -207,5 +201,22 @@
   },
   "defaults": {
     "e164_country_from": "MailingCountryCode"
+  },
+  "exclude": [
+    "AccountId",
+    "CreatedById",
+    "LastModifiedById",
+    "SystemModstamp",
+    "OwnerId",
+    "LastReferencedDate",
+    "LastViewedDate",
+    "MailingGeocodeAccuracy",
+    "OtherGeocodeAccuracy"
+  ],
+  "rename": {
+    "Id": "contact_id",
+    "Name": "full_name",
+    "Birthdate": "birth_date",
+    "Gender": "gender"
   }
 }

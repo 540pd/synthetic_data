@@ -5,11 +5,6 @@
   "primary_key": [
     "product_id"
   ],
-  "rename": {
-    "Id": "product_id",
-    "StockKeepingUnit": "sku",
-    "Category__c": "category_raw"
-  },
   "columns": {
     "category": {
       "expr": {
@@ -85,5 +80,17 @@
       "description": "Units in the pack",
       "replaces": "Pack_Count__c"
     }
+  },
+  "exclude": [
+    "CreatedById",
+    "LastModifiedById",
+    "SystemModstamp",
+    "DisplayUrl",
+    "QuantityUnitOfMeasure"
+  ],
+  "rename": {
+    "Id": "product_id",
+    "StockKeepingUnit": "sku",
+    "Category__c": "category_raw"
   }
 }
