@@ -99,7 +99,8 @@ def raw_rule(hprop):
 def raw_type(raw_schema, field):
     if not field:
         return ""
-    p = raw_schema.get("properties", {}).get(field.split(".")[0].split("{")[0].split("[")[0])
+    props = raw_schema.get("properties") or raw_schema.get("items", {}).get("properties", {})   # CSV row, or JSON array of records
+    p = props.get(field.split(".")[0].split("{")[0].split("[")[0])
     if any(ch in field for ch in ".{["):
         return "nested"
     if not p:
@@ -197,7 +198,7 @@ def main():
                             "Harmonized column": hc, "Harmonized rule": rr, "Raw field": rf or "",
                             "Raw type": raw_type(raw_schema, rf), "Example raw": show(get(raw_rec, rf)) if (raw_rec and rf) else "",
                             "Example harmonized": show(sample.get(hc)) if (sample is not None and hc) else "",
-                            "Example curated": show(cur),
+                            "Example curated": show(cur) if sample is not None else "(no rows in this build)",
                             "Meaning": fdef.get((ent, col), {}).get("description", "")})
 
     # columns the model defines that no mapping fills; derived tables
@@ -266,7 +267,8 @@ def main():
                     continue
                 h = f"{r['Harmonized column']} ({r['Harmonized rule']})" if r["Harmonized column"] else "—"
                 rf = f"{r['Raw field']} ({r['Raw type']})" if r["Raw field"] else "—"
-                exm = " → ".join(x or "∅" for x in (r["Example raw"], r["Example harmonized"], r["Example curated"])) if r["Harmonized column"] else (r["Example curated"] or "")
+                exm = (r["Example curated"] if r["Example curated"] == "(no rows in this build)" else
+                       " → ".join(x or "∅" for x in (r["Example raw"], r["Example harmonized"], r["Example curated"])) if r["Harmonized column"] else (r["Example curated"] or ""))
                 md.append(f"| {r['Rule #']} | {r['Curated column']} | {r['Curated rule']} | {h} | {rf} | {exm} |".replace("\n", " "))
         dr = [r for r in cr if r["Rule #"] == ""]
         if dr:

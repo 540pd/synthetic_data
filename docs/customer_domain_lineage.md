@@ -104,17 +104,17 @@ Every identifier any source holds for a person, normalised, and the customer it 
 | 5 | linked_via | bill_to_contact_id -> prefix salesforce.contact_id: | bill_to_contact_id (trim, left 15) | BillToContactId (reference) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
 | 5 | first_seen_at | ordered_date | ordered_date (to_datetime_utc) | OrderedDate (datetime) | 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z |
 | 6 | id_namespace | fixed value 'salesforce.user_id' | — | — | salesforce.user_id |
-| 6 | id_value | user_id | user_id (trim) | Id () | 00580000P09U004 → 00580000P09U004 → 00580000P09U004 |
-| 6 | id_value_raw | user_id | user_id (trim) | Id () | 00580000P09U004 → 00580000P09U004 → 00580000P09U004 |
+| 6 | id_value | user_id | user_id (trim) | Id (id) | 00580000P09U004 → 00580000P09U004 → 00580000P09U004 |
+| 6 | id_value_raw | user_id | user_id (trim) | Id (id) | 00580000P09U004 → 00580000P09U004 → 00580000P09U004 |
 | 6 | id_type | fixed value 'login_key' | — | — | login_key |
-| 6 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | contactid () | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
-| 6 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate () | 2024-04-13 18:00:49.000000 UTC → 2024-04-13T18:00:49Z → 2024-04-13T18:00:49Z |
+| 6 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | contactid (reference) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
+| 6 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | 2024-04-13 18:00:49.000000 UTC → 2024-04-13T18:00:49Z → 2024-04-13T18:00:49Z |
 | 7 | id_namespace | fixed value 'salesforce.username' | — | — | salesforce.username |
-| 7 | id_value | username | username (trim, lower) | Username () | veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo |
-| 7 | id_value_raw | username | username (trim, lower) | Username () | veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo |
+| 7 | id_value | username | username (trim, lower) | Username (string) | veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo |
+| 7 | id_value_raw | username | username (trim, lower) | Username (string) | veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo |
 | 7 | id_type | fixed value 'login_key' | — | — | login_key |
-| 7 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | contactid () | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
-| 7 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate () | 2024-04-13 18:00:49.000000 UTC → 2024-04-13T18:00:49Z → 2024-04-13T18:00:49Z |
+| 7 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | contactid (reference) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
+| 7 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | 2024-04-13 18:00:49.000000 UTC → 2024-04-13T18:00:49Z → 2024-04-13T18:00:49Z |
 | 8 | id_namespace | fixed value 'web.ga_client_id' | — | — | web.ga_client_id |
 | 8 | id_value | ga_client_id | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | 163093966.1754448912 → 163093966.1754448912 → 163093966.1754448912 |
 | 8 | id_value_raw | ga_client_id | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | 163093966.1754448912 → 163093966.1754448912 → 163093966.1754448912 |
@@ -194,20 +194,20 @@ A way to reach a person: an email, a phone number or a postal address.
 | 3 | phone_number | mobile_phone | mobile_phone (e164) | MobilePhone (phone) | 212-555-5904 → +12125555904 → +12125555904 |
 | 3 | phone_raw | mobile_phone_raw | mobile_phone_raw (copied) | MobilePhone (phone) | 212-555-5904 → 212-555-5904 → 212-555-5904 |
 | 3 | is_primary | fixed value false | — | — | false |
-| 4 | contact_point_id | pattern salesforce:Contact:{contact_id}:phone_home | contact_id (trim) | Id (id) | ∅ → ∅ → ∅ |
-| 4 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → ∅ → ∅ |
-| 4 | channel | fixed value 'phone' | — | — |  |
-| 4 | usage | fixed value 'home' | — | — |  |
-| 4 | phone_number | home_phone | home_phone (e164) | HomePhone (phone) | ∅ → ∅ → ∅ |
-| 4 | phone_raw | home_phone_raw | home_phone_raw (copied) | HomePhone (phone) | ∅ → ∅ → ∅ |
-| 4 | is_primary | fixed value false | — | — |  |
-| 5 | contact_point_id | pattern salesforce:Contact:{contact_id}:phone_other | contact_id (trim) | Id (id) | ∅ → ∅ → ∅ |
-| 5 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → ∅ → ∅ |
-| 5 | channel | fixed value 'phone' | — | — |  |
-| 5 | usage | fixed value 'other' | — | — |  |
-| 5 | phone_number | other_phone | other_phone (e164) | OtherPhone (phone) | ∅ → ∅ → ∅ |
-| 5 | phone_raw | other_phone_raw | other_phone_raw (copied) | OtherPhone (phone) | ∅ → ∅ → ∅ |
-| 5 | is_primary | fixed value false | — | — |  |
+| 4 | contact_point_id | pattern salesforce:Contact:{contact_id}:phone_home | contact_id (trim) | Id (id) | (no rows in this build) |
+| 4 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | (no rows in this build) |
+| 4 | channel | fixed value 'phone' | — | — | (no rows in this build) |
+| 4 | usage | fixed value 'home' | — | — | (no rows in this build) |
+| 4 | phone_number | home_phone | home_phone (e164) | HomePhone (phone) | (no rows in this build) |
+| 4 | phone_raw | home_phone_raw | home_phone_raw (copied) | HomePhone (phone) | (no rows in this build) |
+| 4 | is_primary | fixed value false | — | — | (no rows in this build) |
+| 5 | contact_point_id | pattern salesforce:Contact:{contact_id}:phone_other | contact_id (trim) | Id (id) | (no rows in this build) |
+| 5 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | (no rows in this build) |
+| 5 | channel | fixed value 'phone' | — | — | (no rows in this build) |
+| 5 | usage | fixed value 'other' | — | — | (no rows in this build) |
+| 5 | phone_number | other_phone | other_phone (e164) | OtherPhone (phone) | (no rows in this build) |
+| 5 | phone_raw | other_phone_raw | other_phone_raw (copied) | OtherPhone (phone) | (no rows in this build) |
+| 5 | is_primary | fixed value false | — | — | (no rows in this build) |
 | 6 | contact_point_id | pattern salesforce:Contact:{contact_id}:postal_address_mailing | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004:postal_address_mailing |
 | 6 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
 | 6 | channel | fixed value 'postal_address' | — | — | postal_address |
@@ -220,18 +220,18 @@ A way to reach a person: an email, a phone number or a postal address.
 | 6 | latitude | mailing_latitude | mailing_latitude (to_number) | MailingLatitude (double) | 40.7509 → 40.7509 → 40.7509 |
 | 6 | longitude | mailing_longitude | mailing_longitude (to_number) | MailingLongitude (double) | -73.9627 → -73.9627 → -73.9627 |
 | 6 | is_primary | fixed value true | — | — | true |
-| 7 | contact_point_id | pattern salesforce:Contact:{contact_id}:postal_address_other | contact_id (trim) | Id (id) | ∅ → ∅ → ∅ |
-| 7 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → ∅ → ∅ |
-| 7 | channel | fixed value 'postal_address' | — | — |  |
-| 7 | usage | fixed value 'other' | — | — |  |
-| 7 | address_line | other_street | other_street (trim) | OtherStreet (textarea) | ∅ → ∅ → ∅ |
-| 7 | city | other_city | other_city (trim) | OtherCity (string) | ∅ → ∅ → ∅ |
-| 7 | state_code | other_state -> upper, keep_if ^[A-Z0-9]{1,3}$ | other_state (trim) | OtherState (string) | ∅ → ∅ → ∅ |
-| 7 | postal_code | other_postal_code | other_postal_code (trim) | OtherPostalCode (string) | ∅ → ∅ → ∅ |
-| 7 | country_code | other_country -> map country_name_to_iso2 | other_country (trim) | OtherCountry (string) | ∅ → ∅ → ∅ |
-| 7 | latitude | other_latitude | other_latitude (to_number) | OtherLatitude (double) | ∅ → ∅ → ∅ |
-| 7 | longitude | other_longitude | other_longitude (to_number) | OtherLongitude (double) | ∅ → ∅ → ∅ |
-| 7 | is_primary | fixed value false | — | — |  |
+| 7 | contact_point_id | pattern salesforce:Contact:{contact_id}:postal_address_other | contact_id (trim) | Id (id) | (no rows in this build) |
+| 7 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | (no rows in this build) |
+| 7 | channel | fixed value 'postal_address' | — | — | (no rows in this build) |
+| 7 | usage | fixed value 'other' | — | — | (no rows in this build) |
+| 7 | address_line | other_street | other_street (trim) | OtherStreet (textarea) | (no rows in this build) |
+| 7 | city | other_city | other_city (trim) | OtherCity (string) | (no rows in this build) |
+| 7 | state_code | other_state -> upper, keep_if ^[A-Z0-9]{1,3}$ | other_state (trim) | OtherState (string) | (no rows in this build) |
+| 7 | postal_code | other_postal_code | other_postal_code (trim) | OtherPostalCode (string) | (no rows in this build) |
+| 7 | country_code | other_country -> map country_name_to_iso2 | other_country (trim) | OtherCountry (string) | (no rows in this build) |
+| 7 | latitude | other_latitude | other_latitude (to_number) | OtherLatitude (double) | (no rows in this build) |
+| 7 | longitude | other_longitude | other_longitude (to_number) | OtherLongitude (double) | (no rows in this build) |
+| 7 | is_primary | fixed value false | — | — | (no rows in this build) |
 
 ## consent
 
@@ -381,17 +381,17 @@ An online account a person uses to sign in (web, app, portal).
 
 | # | Curated column | Curated rule | Harmonized column (rule) | Raw field (type) | Example raw → harmonized → curated |
 | --- | --- | --- | --- | --- | --- |
-| 1 | login_id | pattern salesforce:User:{user_id} | user_id (trim) | Id () | 00580000P09U004 → 00580000P09U004 → salesforce:User:00580000P09U004 |
-| 1 | linked_record_ref | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | contactid () | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
-| 1 | username | username | username (trim, lower) | Username () | veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo |
-| 1 | account_type | account_type | account_type (trim, map user_type_to_account_type) | UserType () | CspLitePortal → consumer → consumer |
-| 1 | account_type_raw | user_type | user_type (trim) | UserType () | CspLitePortal → CspLitePortal → CspLitePortal |
-| 1 | is_active | is_active | is_active (to_bool) | IsActive () | true → true → true |
-| 1 | registered_at | created_date | created_date (to_datetime_utc) | CreatedDate () | 2024-04-13 18:00:49.000000 UTC → 2024-04-13T18:00:49Z → 2024-04-13T18:00:49Z |
-| 1 | last_login_at | last_login_date | last_login_date (to_datetime_utc) | LastLoginDate () | 2026-11-19 11:38:45.000000 UTC → 2026-11-19T11:38:45Z → 2026-11-19T11:38:45Z |
-| 1 | failed_login_count | number_of_failed_logins | number_of_failed_logins (to_int) | NumberOfFailedLogins () | 0 → 0 → 0 |
-| 1 | locale | locale_sid_key | locale_sid_key (trim) | LocaleSidKey () | en_US → en_US → en_US |
-| 1 | time_zone | time_zone_sid_key | time_zone_sid_key (trim) | TimeZoneSidKey () | America/New_York → America/New_York → America/New_York |
+| 1 | login_id | pattern salesforce:User:{user_id} | user_id (trim) | Id (id) | 00580000P09U004 → 00580000P09U004 → salesforce:User:00580000P09U004 |
+| 1 | linked_record_ref | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | contactid (reference) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
+| 1 | username | username | username (trim, lower) | Username (string) | veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo |
+| 1 | account_type | account_type | account_type (trim, map user_type_to_account_type) | UserType (picklist) | CspLitePortal → consumer → consumer |
+| 1 | account_type_raw | user_type | user_type (trim) | UserType (picklist) | CspLitePortal → CspLitePortal → CspLitePortal |
+| 1 | is_active | is_active | is_active (to_bool) | IsActive (boolean) | true → true → true |
+| 1 | registered_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | 2024-04-13 18:00:49.000000 UTC → 2024-04-13T18:00:49Z → 2024-04-13T18:00:49Z |
+| 1 | last_login_at | last_login_date | last_login_date (to_datetime_utc) | LastLoginDate (datetime) | 2026-11-19 11:38:45.000000 UTC → 2026-11-19T11:38:45Z → 2026-11-19T11:38:45Z |
+| 1 | failed_login_count | number_of_failed_logins | number_of_failed_logins (to_int) | NumberOfFailedLogins (int) | 0 → 0 → 0 |
+| 1 | locale | locale_sid_key | locale_sid_key (trim) | LocaleSidKey (picklist) | en_US → en_US → en_US |
+| 1 | time_zone | time_zone_sid_key | time_zone_sid_key (trim) | TimeZoneSidKey (picklist) | America/New_York → America/New_York → America/New_York |
 
 ## loyalty_membership
 
