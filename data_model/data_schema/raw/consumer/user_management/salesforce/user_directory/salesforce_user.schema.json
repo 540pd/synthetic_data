@@ -237,6 +237,7 @@
     "Compound Address object is delivered but always null.",
     "LastName and lastname_1 are both delivered and can disagree."
   ],
+  "x-expected-defects": [],
   "type": "array",
   "items": {
     "type": "object",

@@ -17,7 +17,7 @@ OUT = H / "_plausibility_report.json"
 
 
 def read(name):
-    path = next(H.rglob(f"{name}.csv"), None)
+    path = next((p for p in sorted(H.rglob(f"{name}.csv")) if "_quarantine" not in p.parts), None)   # never the quarantined copy
     return list(csv.DictReader(path.open(encoding="utf-8"))) if path else []
 
 
@@ -203,7 +203,59 @@ def pl20():
     return bad, len(json.loads((ROOT / "data_model/mappings/cpg_demo/value_maps.json").read_text())["maps"])   # value maps in force
 
 
-CHECKS = {f"PL{i:02d}": f for i, f in enumerate([pl01, pl02, pl03, pl04, pl05, pl06, pl07, pl08, pl09, pl10, pl11, pl12, pl13, pl14, pl15, pl16, pl17, pl18, pl19, pl20], 1)}
+cases = read("pega_service_request")
+order_by_no = {o["order_number"]: o for o in orders}
+skus = {p["sku"] for p in read("salesforce_product")}
+
+
+def pl21():
+    done = [c for c in cases if c["service_request_resolved_on"]]
+    return [(c["service_request_id"], c["service_request_created_on"], c["service_request_resolved_on"]) for c in done
+            if c["service_request_resolved_on"] < c["service_request_created_on"]], len(done)
+
+
+def pl22():
+    bad = []
+    for c in cases:
+        resolved = c["status"] == "resolved"
+        if resolved != bool(c["service_request_resolved_on"]) or resolved != bool(c["resolution"]):
+            bad.append((c["service_request_id"], c["status"], c["service_request_resolved_on"], c["resolution"]))
+    return bad, len(cases)
+
+
+def pl23():
+    ref = [c for c in cases if c["order_reference"]]
+    return [(c["service_request_id"], c["order_reference"]) for c in ref if c["order_reference"] not in order_by_no], len(ref)
+
+
+def pl24():
+    ref = [c for c in cases if c["product_sku"]]
+    return [(c["service_request_id"], c["product_sku"]) for c in ref if c["product_sku"] not in skus], len(ref)
+
+
+def pl25():
+    ref = [c for c in cases if c["order_reference"] in order_by_no]
+    return [(c["service_request_id"], c["order_reference"]) for c in ref
+            if c["service_request_created_on"] < (order_by_no[c["order_reference"]]["ordered_date"] or "")], len(ref)
+
+
+def pl26():
+    care_credits = [o for o in orders if o.get("is_reduction_order") == "true" and o["sales_channel"] == "customer_care"
+                    and o.get("type") == "Credit Order" and o.get("return_reason") != "out_of_stock"]
+    opened = defaultdict(list)
+    for c in cases:
+        if c["case_type"] == "complaint" and c["order_reference"]:
+            opened[c["order_reference"]].append(c["service_request_created_on"])
+    bad = []
+    for o in care_credits:
+        orig = by_id.get(o.get("original_order_id"))
+        if not orig or not any(t <= o["ordered_date"] for t in opened.get(orig["order_number"], [])):
+            bad.append((o["order_id"], orig["order_number"] if orig else None))
+    return bad, len(care_credits)
+
+
+CHECKS = {f"PL{i:02d}": f for i, f in enumerate([pl01, pl02, pl03, pl04, pl05, pl06, pl07, pl08, pl09, pl10, pl11, pl12, pl13, pl14, pl15, pl16, pl17, pl18, pl19, pl20,
+                                                 pl21, pl22, pl23, pl24, pl25, pl26], 1)}
 
 if __name__ == "__main__":
     results, errors = [], 0

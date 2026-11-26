@@ -102,6 +102,7 @@
     "Guest checkouts have no BillToContactId; they can only be linked through the web transaction (OrderReferenceNumber).",
     "Replaces the earlier B2B-style extract (customerauthorizedbyid with malformed 'CN' ids, activateddate before createddate, one product per order in Description)."
   ],
+  "x-expected-defects": [],
   "type": "object",
   "required": [
     "Id",

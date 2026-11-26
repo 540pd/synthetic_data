@@ -7,7 +7,7 @@
   "x-domain": "signals",
   "x-model-version": "0.1.0",
   "x-file": "data/curated/signals/customer_service_monthly.csv",
-  "x-grain": "one row per customer_id x month with at least one service case",
+  "x-grain": "one row per customer_id x month with at least one service case or service failure",
   "x-primary-key": [
     "customer_id",
     "month"
@@ -115,14 +115,14 @@
     },
     "service_failures": {
       "type": "integer",
-      "description": "Service failures reported to care",
-      "x-derivation": "count(complaint where reason_category = delivery or reason in (melted; stale)): the order arrived damaged, incomplete, wrong, melted or stale",
+      "description": "Service failures, reported to care or refunded",
+      "x-derivation": "distinct orders (or cases without an order) with a service failure: a care complaint with reason_category = delivery or reason in (melted; stale), or a credit order with return_reason in (damaged_in_transit; missing_item; wrong_item; melted; quality_issue); counted once per order, in the month first seen",
       "x-curated-type": "integer"
     },
     "favourite_service_failures": {
       "type": "integer",
       "description": "Service failures on the favourite category",
-      "x-derivation": "service failures whose product.category is the customer's favourite (the baseline category holding >= 60% of baseline units)",
+      "x-derivation": "service_failures whose product.category is the customer's favourite (the baseline category holding >= 60% of baseline units)",
       "x-curated-type": "integer"
     },
     "product_questions": {

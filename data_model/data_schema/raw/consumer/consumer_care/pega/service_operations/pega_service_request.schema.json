@@ -60,7 +60,12 @@
     "consumer_country"
   ],
   "x-standard-fields-not-delivered": [],
-  "x-known-delivery-issues": [],
+  "x-known-delivery-issues": [
+    "The export joins consumer details to the request: a request can appear twice with another consumer's name, email and phone (seen in the client's first sample, SR-100102). The copy is quarantined at harmonize (duplicate service_request_id); which consumer is right needs the source owner."
+  ],
+  "x-expected-defects": [
+    "duplicate_primary_key"
+  ],
   "type": "object",
   "required": [
     "service_request_id",

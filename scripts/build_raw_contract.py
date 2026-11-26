@@ -231,6 +231,7 @@ def compose(system, obj, client):
         "x-standard-fields-not-delivered": not_delivered,
         **({"x-dropped-from-extract": ext["dropped_from_extract"]} if "dropped_from_extract" in ext else {}),
         "x-known-delivery-issues": ext.get("known_delivery_issues", []),
+        "x-expected-defects": ext.get("expected_defects", []),          # defects the source is known to deliver (still quarantined downstream)
         **({"x-repairs": ext["repairs"]} if "repairs" in ext else {}),
     }
     if nested:

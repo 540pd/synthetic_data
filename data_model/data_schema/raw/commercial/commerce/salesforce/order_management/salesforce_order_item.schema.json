@@ -64,6 +64,7 @@
   "x-known-delivery-issues": [
     "TotalPrice can disagree with Quantity x UnitPrice on a few lines (rounding / manual edits); TotalPrice is as delivered."
   ],
+  "x-expected-defects": [],
   "type": "object",
   "required": [
     "Id",

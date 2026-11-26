@@ -47,9 +47,14 @@ def pipeline():
 
 
 def test_no_stage_quarantines_rows(pipeline):
+    """Nothing is quarantined, except the duplicate Pega requests the contract declares (an export defect of the source)."""
     for stage, out in pipeline["logs"].items():
-        bad = [line for line in out.splitlines() if "quarantined=" in line and "quarantined=  0" not in line and "quarantined=0" not in line]
+        bad = [line for line in out.splitlines() if "quarantined=" in line and "quarantined=  0" not in line and "quarantined=0" not in line
+               and not line.startswith("pega_service_request")]
         assert not bad, f"{stage}: {bad}"
+    q = REPO / "data/harmonized/_quarantine/pega_service_request.csv"
+    if q.exists():
+        assert all(r["_reason"] == "duplicate primary key ['service_request_id']" for r in rd(q.relative_to(REPO).as_posix()))
 
 
 def users(prof):
@@ -134,6 +139,10 @@ def test_every_customer_level_row_carries_its_customer_id(pipeline):
 def test_care_cases_reach_their_customer_except_consumers_not_in_the_crm(pipeline):
     crm = {r["email_address"] for r in rd("data/curated/customer/contact_point.csv") if r["email_address"]}
     cases = rd("data/curated/engagement/service_case.csv")
+    phones = {r["phone_number"] for r in rd("data/curated/customer/contact_point.csv") if r["phone_number"]}
+    known = lambda c: (c["contact_email_ref"] or ":").split(":", 1)[1] in crm or (c["contact_phone_ref"] or ":").split(":", 1)[1] in phones
     unresolved = [c for c in cases if not c["customer_id"]]
-    assert unresolved and all(c["contact_email_ref"].split(":", 1)[1] not in crm for c in unresolved)
-    assert all(c["contact_email_ref"].split(":", 1)[1] in crm for c in cases if c["customer_id"])
+    assert unresolved and not [c for c in unresolved if known(c)]          # only consumers with no CRM email or phone stay unknown
+    assert all(known(c) for c in cases if c["customer_id"])
+    rules = {c["identity_match_rule"] for c in cases if c["customer_id"] and not ((c["contact_email_ref"] or ":").split(":", 1)[1] in crm)}
+    assert rules <= {"exact_phone", "via_linked_record"}                     # a different email is reached through the phone

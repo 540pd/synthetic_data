@@ -20,7 +20,7 @@
     },
     "pega_service_request": {
       "rows": 162,
-      "quarantined": 0,
+      "quarantined": 2,
       "file": "data/harmonized/consumer/consumer_care/pega/service_operations/pega_service_request.csv",
       "by_source": {
         "pega:service_request": 162

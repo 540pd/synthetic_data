@@ -446,6 +446,21 @@ def _pega_row(cfg: Config, case, sr_id: str, person: dict, order_no: str, shop: 
             "consumer_phone": person["phone"], "consumer_address": f"{person['city']} {person['state']}", "consumer_country": person["country_code"]}
 
 
+def _as_given(cfg: Config, rng, person: dict, channel: str) -> dict:
+    """The consumer's details as captured by the agent: sometimes no email, another email, messy typing or no phone."""
+    I = cfg.care["identity"]
+    p = dict(person)
+    if channel == "Phone" and rng.random() < I["call_without_email"]:
+        p["email"] = ""
+    elif rng.random() < I["other_email"]:
+        p["email"] = f"{person['first_name']}.{person['last_name']}{int(rng.integers(10, 99))}@example.net".lower()
+    elif rng.random() < I["messy_email"]:
+        p["email"] = person["email"].title() if rng.random() < 0.5 else person["email"].upper()     # typed with capitals
+    if channel != "Phone" and p["email"] and rng.random() < I["digital_without_phone"]:
+        p["phone"] = ""
+    return p
+
+
 def service_requests(cfg: Config, users: list[User]) -> list[dict]:
     """One row per care case; known customers in profile order, then consumers who are not in the CRM."""
     rows = []
@@ -455,7 +470,8 @@ def service_requests(cfg: Config, users: list[User]) -> list[dict]:
             for c in u.cases:
                 k += 1
                 order_no = f"{prof_no:02d}{c.order.seq:06d}" if c.order is not None else ""
-                rows.append(_pega_row(cfg, c, f"SR-{prof_no:02d}{k:04d}", u.person, order_no, f"Online Store ({cfg.host})"))
+                given = _as_given(cfg, np.random.default_rng([prof_no, k, 47]), u.person, c.channel)
+                rows.append(_pega_row(cfg, c, f"SR-{prof_no:02d}{k:04d}", given, order_no, f"Online Store ({cfg.host})"))
     rng = np.random.default_rng([99, 43])                      # consumers not in the CRM (bought in retail)
     fake = Faker("en_US")
     fake.seed_instance(4399)
@@ -473,6 +489,12 @@ def service_requests(cfg: Config, users: list[User]) -> list[dict]:
         at = us_calendar.pick_datetime(rng, "session", m0, m1, place[5])
         c = _case(cfg, rng, min(at, last), complaints[int(rng.integers(len(complaints)))], "unknown", sku, None, last)
         rows.append(_pega_row(cfg, c, f"SR-99{k:04d}", person, "", ["Supermarket", "Convenience Store", "Pharmacy"][int(rng.integers(3))]))
+    # export join defect (as in the client's sample): a request repeated with another consumer's details
+    known = [r for r in rows if r["service_request_id"][3:5] != "99"]
+    pick = np.random.default_rng([99, 47])
+    for _ in range(cfg.care["identity"]["duplicate_export_rows"] if len(known) > 1 else 0):
+        a, b = (known[int(i)] for i in pick.choice(len(known), 2, replace=False))
+        rows.append({**a, **{k: b[k] for k in ("consumer_first_name", "consumer_last_name", "consumer_email", "consumer_phone", "consumer_address", "consumer_country")}})
     return sorted(rows, key=lambda r: (r["service_request_created_on"], r["service_request_id"]))
 
 

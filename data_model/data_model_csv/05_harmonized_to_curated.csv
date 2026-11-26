@@ -230,32 +230,39 @@ clickstream_events,ga_client_id,customer,identity_link,linked_via,string,Generat
 clickstream_events,ga_client_id,customer,identity_link,linked_via,string,Generated id,template 'web.ga_client_id:{ga_client_id}',web transaction id (purchase) | when event_name = 'purchase' | distinct on event_transaction_id,"C01, C04, C06"
 contact,created_date,customer,identity_link,first_seen_at,datetime,Direct,created_date,contact id (anchor namespace),
 contact,created_date,customer,identity_link,first_seen_at,datetime,Direct,created_date,email | when email is not null,C04
+contact,created_date,customer,identity_link,first_seen_at,datetime,Direct,created_date,phone | when phone is not null,C04
 contact,created_date,customer,identity_link,first_seen_at,datetime,Direct,created_date,mobile phone | when mobile_phone is not null,C04
 contact,,customer,identity_link,id_namespace,string,Constant,"constant ""salesforce.contact_id""",contact id (anchor namespace),C02
 contact,,customer,identity_link,id_namespace,string,Constant,"constant ""email""",email | when email is not null,"C02, C04"
+contact,,customer,identity_link,id_namespace,string,Constant,"constant ""phone""",phone | when phone is not null,"C02, C04"
 contact,,customer,identity_link,id_namespace,string,Constant,"constant ""phone""",mobile phone | when mobile_phone is not null,"C02, C04"
 contact,,customer,identity_link,id_type,string,Constant,"constant ""person_key""",contact id (anchor namespace),C02
 contact,,customer,identity_link,id_type,string,Constant,"constant ""contact_point""",email | when email is not null,"C02, C04"
+contact,,customer,identity_link,id_type,string,Constant,"constant ""contact_point""",phone | when phone is not null,"C02, C04"
 contact,,customer,identity_link,id_type,string,Constant,"constant ""contact_point""",mobile phone | when mobile_phone is not null,"C02, C04"
 contact,contact_id,customer,identity_link,id_value,string,Direct,contact_id,contact id (anchor namespace),
 contact,email,customer,identity_link,id_value,string,Direct,email,email | when email is not null,C04
+contact,phone,customer,identity_link,id_value,string,Direct,phone,phone | when phone is not null,C04
 contact,mobile_phone,customer,identity_link,id_value,string,Direct,mobile_phone,mobile phone | when mobile_phone is not null,C04
 contact,contact_id,customer,identity_link,id_value_raw,string,Direct,contact_id,contact id (anchor namespace),
 contact,email,customer,identity_link,id_value_raw,string,Direct,email,email | when email is not null,C04
+contact,phone_raw,customer,identity_link,id_value_raw,string,Direct,phone_raw,phone | when phone is not null,C04
 contact,mobile_phone_raw,customer,identity_link,id_value_raw,string,Direct,mobile_phone_raw,mobile phone | when mobile_phone is not null,C04
 contact,contact_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.contact_id:{contact_id}',email | when email is not null,"C01, C04"
+contact,contact_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.contact_id:{contact_id}',phone | when phone is not null,"C01, C04"
 contact,contact_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.contact_id:{contact_id}',mobile phone | when mobile_phone is not null,"C01, C04"
-pega_service_request,service_request_created_on,customer,identity_link,first_seen_at,datetime,Direct,service_request_created_on,consumer email | when consumer_email is not null | distinct on consumer_email,"C04, C06"
-pega_service_request,service_request_created_on,customer,identity_link,first_seen_at,datetime,Direct,service_request_created_on,consumer phone (linked through the case's email) | when consumer_phone is not null AND consumer_email is not null | distinct on consumer_phone,"C04, C06"
-pega_service_request,,customer,identity_link,id_namespace,string,Constant,"constant ""email""",consumer email | when consumer_email is not null | distinct on consumer_email,"C02, C04, C06"
-pega_service_request,,customer,identity_link,id_namespace,string,Constant,"constant ""phone""",consumer phone (linked through the case's email) | when consumer_phone is not null AND consumer_email is not null | distinct on consumer_phone,"C02, C04, C06"
-pega_service_request,,customer,identity_link,id_type,string,Constant,"constant ""contact_point""",consumer email | when consumer_email is not null | distinct on consumer_email,"C02, C04, C06"
-pega_service_request,,customer,identity_link,id_type,string,Constant,"constant ""contact_point""",consumer phone (linked through the case's email) | when consumer_phone is not null AND consumer_email is not null | distinct on consumer_phone,"C02, C04, C06"
-pega_service_request,consumer_email,customer,identity_link,id_value,string,Direct,consumer_email,consumer email | when consumer_email is not null | distinct on consumer_email,"C04, C06"
-pega_service_request,consumer_phone,customer,identity_link,id_value,string,Direct,consumer_phone,consumer phone (linked through the case's email) | when consumer_phone is not null AND consumer_email is not null | distinct on consumer_phone,"C04, C06"
-pega_service_request,consumer_email,customer,identity_link,id_value_raw,string,Direct,consumer_email,consumer email | when consumer_email is not null | distinct on consumer_email,"C04, C06"
-pega_service_request,consumer_phone_raw,customer,identity_link,id_value_raw,string,Direct,consumer_phone_raw,consumer phone (linked through the case's email) | when consumer_phone is not null AND consumer_email is not null | distinct on consumer_phone,"C04, C06"
-pega_service_request,consumer_email,customer,identity_link,linked_via,string,Generated id,template 'email:{consumer_email}',consumer phone (linked through the case's email) | when consumer_phone is not null AND consumer_email is not null | distinct on consumer_phone,"C01, C04, C06"
+pega_service_request,service_request_created_on,customer,identity_link,first_seen_at,datetime,Direct,service_request_created_on,consumer email (linked through the case's phone) | when consumer_email is not null | distinct on consumer_email,"C04, C06"
+pega_service_request,service_request_created_on,customer,identity_link,first_seen_at,datetime,Direct,service_request_created_on,consumer phone (linked through the case's email) | when consumer_phone is not null | distinct on consumer_phone,"C04, C06"
+pega_service_request,,customer,identity_link,id_namespace,string,Constant,"constant ""email""",consumer email (linked through the case's phone) | when consumer_email is not null | distinct on consumer_email,"C02, C04, C06"
+pega_service_request,,customer,identity_link,id_namespace,string,Constant,"constant ""phone""",consumer phone (linked through the case's email) | when consumer_phone is not null | distinct on consumer_phone,"C02, C04, C06"
+pega_service_request,,customer,identity_link,id_type,string,Constant,"constant ""contact_point""",consumer email (linked through the case's phone) | when consumer_email is not null | distinct on consumer_email,"C02, C04, C06"
+pega_service_request,,customer,identity_link,id_type,string,Constant,"constant ""contact_point""",consumer phone (linked through the case's email) | when consumer_phone is not null | distinct on consumer_phone,"C02, C04, C06"
+pega_service_request,consumer_email,customer,identity_link,id_value,string,Direct,consumer_email,consumer email (linked through the case's phone) | when consumer_email is not null | distinct on consumer_email,"C04, C06"
+pega_service_request,consumer_phone,customer,identity_link,id_value,string,Direct,consumer_phone,consumer phone (linked through the case's email) | when consumer_phone is not null | distinct on consumer_phone,"C04, C06"
+pega_service_request,consumer_email,customer,identity_link,id_value_raw,string,Direct,consumer_email,consumer email (linked through the case's phone) | when consumer_email is not null | distinct on consumer_email,"C04, C06"
+pega_service_request,consumer_phone_raw,customer,identity_link,id_value_raw,string,Direct,consumer_phone_raw,consumer phone (linked through the case's email) | when consumer_phone is not null | distinct on consumer_phone,"C04, C06"
+pega_service_request,consumer_phone,customer,identity_link,linked_via,string,Generated id,template 'phone:{consumer_phone}',consumer email (linked through the case's phone) | when consumer_email is not null | distinct on consumer_email,"C01, C04, C06"
+pega_service_request,consumer_email,customer,identity_link,linked_via,string,Generated id,template 'email:{consumer_email}',consumer phone (linked through the case's email) | when consumer_phone is not null | distinct on consumer_phone,"C01, C04, C06"
 salesforce_order,ordered_date,customer,identity_link,first_seen_at,datetime,Direct,ordered_date,buyer contact id (18-char ids normalised) | when bill_to_contact_id is not null | distinct on bill_to_contact_id,"C04, C06"
 salesforce_order,ordered_date,customer,identity_link,first_seen_at,datetime,Direct,ordered_date,web transaction id (links guest web orders through the browser) | when sales_channel = 'web' AND order_reference_number is not null,C04
 salesforce_order,,customer,identity_link,id_namespace,string,Constant,"constant ""salesforce.contact_id""",buyer contact id (18-char ids normalised) | when bill_to_contact_id is not null | distinct on bill_to_contact_id,"C02, C04, C06"

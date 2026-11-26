@@ -80,6 +80,12 @@ care:
     Web: [0.10, Web Form]
     Social Media: [0.07, Facebook Messenger]
   resolved_within_hours: [2, 96]
+  identity:                           # how consumers present themselves to care (identity realism)
+    call_without_email: 0.40          # phone calls where no email is captured: the case resolves by phone alone
+    other_email: 0.08                 # a personal email that is not the CRM one: unresolved by email, resolved by phone
+    messy_email: 0.06                 # typed with capitals by the agent (lower-cased in harmonized)
+    digital_without_phone: 0.30       # email / chat / web / social contacts with no phone captured
+    duplicate_export_rows: 2          # export join defect seen in the client's sample: one request id, two consumers
   open_if_after: 3                    # cases raised in the last 3 days before the extract may still be open
   credit_case:                        # Salesforce credit reason -> Pega reason
     damaged_in_transit: delivery_damaged

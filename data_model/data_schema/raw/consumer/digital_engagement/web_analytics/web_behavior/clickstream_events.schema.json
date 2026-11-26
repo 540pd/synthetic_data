@@ -134,6 +134,7 @@
     "eventId can repeat (at-least-once streaming); deduplicate on eventId.",
     "Only a few social_post_id values existed in the Sprinklr extract in the original sample; regenerated sample uses Sprinklr post ids."
   ],
+  "x-expected-defects": [],
   "x-fields": {
     "event_ts": {
       "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",

@@ -59,6 +59,6 @@ def check_file(schema_path: Path, data_path: Path) -> list[str]:
     if pk:
         keys = Counter(tuple(r.get(k) for k in pk) for r in recs)
         dup = sum(n - 1 for n in keys.values() if n > 1)
-        if dup:
+        if dup and "duplicate_primary_key" not in schema.get("x-expected-defects", []):   # a declared, known defect is not a surprise
             issues[f"{'+'.join(pk)}: duplicate primary key"] += dup
     return [f"{k} (n={n})" for k, n in issues.items()]

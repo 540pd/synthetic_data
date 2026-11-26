@@ -223,6 +223,12 @@ def recompute():
                 mism.append(f"customer_web_activity_monthly {k} {c}: stored {r[c]} recomputed {e[c]}")
     # consumer care: cases by kind and reason from curated service_case
     cexp = defaultdict(Counter)
+    first_fail = {}     # (customer, order number or case) -> first month: a failure is reported to care, refunded, or both
+    sold = {o["order_id"]: o["order_number"] for o in rd(CUR / "commerce/sales_order.csv")}
+    for o in rd(CUR / "commerce/sales_order.csv"):
+        if o["customer_id"] and o["order_type"] == "credit" and o["return_reason"] in ("damaged_in_transit", "missing_item", "wrong_item", "melted", "quality_issue"):
+            k = (o["customer_id"], sold.get(o["original_order_id"]) or o["order_id"])
+            first_fail[k] = min(first_fail.get(k, "9999"), o["ordered_at"][:7])
     for c in rd(CUR / "engagement/service_case.csv"):
         if not c["customer_id"]:
             continue
@@ -232,9 +238,13 @@ def recompute():
         if c["case_type"] == "complaint":
             e["complaints"] += 1
             e[f"{c['reason_category']}_complaints"] += 1
-            e["service_failures"] += c["reason_category"] == "delivery" or c["reason"] in ("melted", "stale")
+            if c["reason_category"] == "delivery" or c["reason"] in ("melted", "stale"):
+                k = (c["customer_id"], c["order_number_ref"] or "case:" + c["case_id"])
+                first_fail[k] = min(first_fail.get(k, "9999"), c["opened_at"][:7])
         elif c["case_type"] == "enquiry" and c["reason_category"] in ("product_information", "price"):
             e["product_questions"] += 1
+    for (cid, _), m in first_fail.items():
+        cexp[(cid, m)]["service_failures"] += 1
     cm = {(r["customer_id"], r["month"]): r for r in rd(CUR / "signals/customer_service_monthly.csv")}
     for k, e in cexp.items():
         checked["customer_service_monthly rows"] += 1
@@ -246,7 +256,7 @@ def recompute():
             if not close(r[c], e[c]):
                 mism.append(f"customer_service_monthly {k} {c}: stored {r[c]} recomputed {e[c]}")
     if set(cm) - set(cexp):
-        mism.append(f"customer_service_monthly rows with no cases behind them: {sorted(set(cm) - set(cexp))[:3]}")
+        mism.append(f"customer_service_monthly rows with no case or failure behind them: {sorted(set(cm) - set(cexp))[:3]}")
     # indicators: every sum-based formula from the monthly tables
     base, win = periods()
     monthly = {t: defaultdict(list) for t in ("customer_web_activity_monthly", "customer_content_theme_monthly", "customer_purchase_monthly",

@@ -67,6 +67,7 @@
   "x-known-delivery-issues": [
     "Coffee products of the earlier extract are out of scope for this client (cookies, chocolate, beauty only)."
   ],
+  "x-expected-defects": [],
   "type": "object",
   "required": [
     "Id",

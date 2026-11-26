@@ -65,6 +65,32 @@
           }
         },
         {
+          "label": "phone",
+          "when": {
+            "not_null": "phone"
+          },
+          "columns": {
+            "id_namespace": {
+              "const": "phone"
+            },
+            "id_value": {
+              "from": "phone"
+            },
+            "id_value_raw": {
+              "from": "phone_raw"
+            },
+            "id_type": {
+              "const": "contact_point"
+            },
+            "linked_via": {
+              "template": "salesforce.contact_id:{contact_id}"
+            },
+            "first_seen_at": {
+              "from": "created_date"
+            }
+          }
+        },
+        {
           "label": "mobile phone",
           "when": {
             "not_null": "mobile_phone"

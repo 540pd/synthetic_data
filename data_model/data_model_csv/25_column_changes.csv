@@ -450,6 +450,7 @@ Harmonized -> Curated,Harmonized,contact,email,Renamed,contact_point,email_addre
 Harmonized -> Curated,Harmonized,contact,email,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,email,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,phone,Renamed,contact_point,phone_number,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,phone,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,mobile_phone,Renamed,contact_point,phone_number,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,mobile_phone,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,home_phone,Renamed,contact_point,phone_number,Copied as is under the source-agnostic business name
@@ -496,6 +497,7 @@ Harmonized -> Curated,Harmonized,contact,mailing_country_code,Renamed,contact_po
 Harmonized -> Curated,Harmonized,contact,household_size,Used to derive,profile_attribute,attribute_value,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,contact,loyalty_tier,Renamed,loyalty_membership,tier,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,loyalty_status,Renamed,loyalty_membership,member_status,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,phone_raw,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,mobile_phone_raw,Renamed,contact_point,phone_raw,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,mobile_phone_raw,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,home_phone_raw,Renamed,contact_point,phone_raw,Copied as is under the source-agnostic business name
@@ -823,10 +825,8 @@ Curated -> Signals / Golden,Curated,profile_attribute,source_field,Not used down
 Curated -> Signals / Golden,Curated,sales_order,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,sales_order,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,sales_order,identity_match_rule,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,sales_order,order_number,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,sales_order,buyer_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,sales_order,order_status_raw,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,sales_order,original_order_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,sales_order,channel_order_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,sales_order,currency,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,sales_order,ship_to_country_code,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
@@ -842,7 +842,6 @@ Curated -> Signals / Golden,Curated,sales_order_line,unit_price,Not used downstr
 Curated -> Signals / Golden,Curated,sales_order_line,list_price,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,sales_order_line,discount_amount,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,sales_order_line,original_order_line_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,service_case,case_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,service_case,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,service_case,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,service_case,identity_match_rule,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
@@ -858,4 +857,3 @@ Curated -> Signals / Golden,Curated,service_case,product_sub_brand,Not used down
 Curated -> Signals / Golden,Curated,service_case,lot_number,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,service_case,plant_location,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,service_case,purchase_point,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,service_case,order_number_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden

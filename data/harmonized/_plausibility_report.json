@@ -240,6 +240,78 @@
       "violations": 0,
       "status": "pass",
       "examples": []
+    },
+    {
+      "rule_id": "PL21",
+      "layer": "harmonized",
+      "tables": "pega_service_request",
+      "severity": "error",
+      "rule": "A care case is resolved after it was opened",
+      "why": "A resolution before the contact is impossible",
+      "checked": 160,
+      "violations": 0,
+      "status": "pass",
+      "examples": []
+    },
+    {
+      "rule_id": "PL22",
+      "layer": "harmonized",
+      "tables": "pega_service_request",
+      "severity": "error",
+      "rule": "A resolved case has a resolved date and a resolution; an open or pending case has neither",
+      "why": "Status and resolution must agree",
+      "checked": 162,
+      "violations": 0,
+      "status": "pass",
+      "examples": []
+    },
+    {
+      "rule_id": "PL23",
+      "layer": "harmonized",
+      "tables": "pega_service_request;salesforce_order",
+      "severity": "error",
+      "rule": "A case's order reference is an existing Salesforce order number",
+      "why": "An unknown order cannot be linked to the purchase",
+      "checked": 85,
+      "violations": 0,
+      "status": "pass",
+      "examples": []
+    },
+    {
+      "rule_id": "PL24",
+      "layer": "harmonized",
+      "tables": "pega_service_request;salesforce_product",
+      "severity": "error",
+      "rule": "A case's product SKU exists in the product catalogue",
+      "why": "An unknown product cannot be linked to the catalogue",
+      "checked": 162,
+      "violations": 0,
+      "status": "pass",
+      "examples": []
+    },
+    {
+      "rule_id": "PL25",
+      "layer": "harmonized",
+      "tables": "pega_service_request;salesforce_order",
+      "severity": "warning",
+      "rule": "A case about an order is opened after the order was placed",
+      "why": "A complaint before the purchase suggests a wrong order reference",
+      "checked": 85,
+      "violations": 0,
+      "status": "pass",
+      "examples": []
+    },
+    {
+      "rule_id": "PL26",
+      "layer": "harmonized",
+      "tables": "pega_service_request;salesforce_order",
+      "severity": "warning",
+      "rule": "Every credit raised by customer care follows a complaint case on its original order",
+      "why": "A care refund without a logged contact breaks the audit trail",
+      "checked": 79,
+      "violations": 0,
+      "status": "pass",
+      "examples": []
     }
   ]
 }

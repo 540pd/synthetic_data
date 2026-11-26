@@ -126,7 +126,7 @@ A consumer's contact with consumer care (a Pega service request): complaint, enq
 | --- | --- | --- | --- | --- | --- |
 | 1 | case_id | pattern pega:service_request:{service_request_id} | service_request_id (trim) | service_request_id (string) | SR-010001 → SR-010001 → pega:service_request:SR-010001 |
 | 1 | contact_email_ref | pattern email:{consumer_email} | consumer_email (trim, lower) | consumer_email (email) | timothy.barrera.p0105@example.com → timothy.barrera.p0105@example.com → email:timothy.barrera.p0105@example.com |
-| 1 | contact_phone_ref | pattern phone:{consumer_phone} | consumer_phone (e164) | consumer_phone (phone) | 512-555-0105 → +15125550105 → phone:+15125550105 |
+| 1 | contact_phone_ref | pattern phone:{consumer_phone} | consumer_phone (e164) | consumer_phone (phone) | ∅ → ∅ → ∅ |
 | 1 | opened_at | service_request_created_on | service_request_created_on (to_datetime_utc) | service_request_created_on (datetime) | 2026-11-02 03:10:16 → 2026-11-02T03:10:16Z → 2026-11-02T03:10:16Z |
 | 1 | resolved_at | service_request_resolved_on | service_request_resolved_on (to_datetime_utc) | service_request_resolved_on (datetime) | 2026-11-02 05:10:16 → 2026-11-02T05:10:16Z → 2026-11-02T05:10:16Z |
 | 1 | status | status | status (trim, map case_status) | service_request_status (picklist) | Resolved-Completed → resolved → resolved |

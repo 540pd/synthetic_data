@@ -121,7 +121,7 @@
     "customer_service_monthly": {
       "domain": "signals",
       "description": "Per customer per month: consumer-care contacts (Pega) by kind and reason, including quality complaints about the customer's favourite category and packaging complaints about large packs.",
-      "grain": "one row per customer_id x month with at least one service case",
+      "grain": "one row per customer_id x month with at least one service case or service failure",
       "primary_key": [
         "customer_id",
         "month"

@@ -140,6 +140,7 @@
     "MailingCountry is free text (USA / Canada); MailingCountryCode (ISO-2) is the governed field.",
     "Some Id / AccountId values are 16 characters (e.g. 00180000001AC130) and fail the Salesforce Id pattern."
   ],
+  "x-expected-defects": [],
   "x-repairs": [
     {
       "type": "realign_short_rows",

@@ -78,8 +78,8 @@ def resolve(client, links, individuals):
         term, path, hops = follow(key)
         trail = " > ".join(f"{a}:{b}" for a, b in path)
         if term[0] == "salesforce.contact_id" and term[1] in anchors:
-            rule = ("exact_email" if ns == "email" else "exact_phone" if ns == "phone" else "via_linked_record") \
-                if not (ns == "salesforce.contact_id") else "exact_key"
+            rule = ("exact_email" if ns == "email" and hops <= 1 else "exact_phone" if ns == "phone" and hops <= 1 else "via_linked_record") \
+                if not (ns == "salesforce.contact_id") else "exact_key"     # exact only when seen on the Contact itself
             conf = 1.0 if rule in ("exact_email", "exact_phone", "exact_key") else max(FLOOR, round(HOP ** hops, 4))
             result[key] = (customer_id(client, *term), "resolved", False, rule, conf, trail)
         elif term[0] == "web.ga_client_id":  # browser never linked to a Contact: anonymous customer anchored on it

@@ -6,6 +6,7 @@
   * P13 (HS09): two or more comparison / ingredient questions in the window
   * P20 (control): two or more delivery failures in the window, each with its refund
   * consumers who are not in the CRM raise cases too; they cannot be tied to a customer
+  * consumers present themselves as real callers do: no email on many calls, sometimes another email or capitals
 """
 import csv
 from collections import Counter, defaultdict
@@ -24,11 +25,25 @@ def raw():
     cfg, _, users, written, problems = build(["P09", "P13", "P15", "P20"], quiet=True)
     read = lambda ds: list(csv.DictReader(written[ds][0].open(encoding="utf-8")))
     contacts = {c["Id"]: c for c in read("contact")}
-    by_email = {c["Email"].lower(): c["Id"] for c in contacts.values()}
+    digits = lambda s: "".join(ch for ch in s or "" if ch.isdigit())[-10:]
+    by_email = {c["Email"].strip().lower(): c["Id"] for c in contacts.values() if c["Email"]}
+    by_phone = {digits(c[k]): c["Id"] for c in contacts.values() for k in ("Phone", "MobilePhone") if digits(c[k])}
+    by_name = {(c["FirstName"], c["LastName"]): c["Id"] for c in contacts.values()}
     cases = defaultdict(list)
     unknown = []
+    seen = set()
     for r in read("pega_service_request"):
-        (cases[by_email[r["consumer_email"].lower()]] if r["consumer_email"].lower() in by_email else unknown).append(r)
+        if r["service_request_id"] in seen:
+            continue                                        # the export's duplicate copy (quarantined downstream)
+        seen.add(r["service_request_id"])
+        if r["service_request_id"].startswith("SR-99"):
+            unknown.append(r)
+            continue
+        # as an agent would look the consumer up: email, then phone, then name
+        cid = (by_email.get(r["consumer_email"].strip().lower()) or by_phone.get(digits(r["consumer_phone"]))
+               or by_name.get((r["consumer_first_name"], r["consumer_last_name"])))
+        assert cid, r["service_request_id"]
+        cases[cid].append(r)
     orders = read("salesforce_order")
     products = {p["StockKeepingUnit"]: p for p in read("salesforce_product")}
     return cfg, contacts, cases, unknown, orders, products, problems
@@ -97,3 +112,14 @@ def test_consumers_not_in_the_crm_raise_cases_too(raw):
     cfg, _, _, unknown, _, _, _ = raw
     assert len(unknown) == cfg.care["unknown_cases"]
     assert all(not x["order_reference"] and x["shop_point_description"] in ("Supermarket", "Convenience Store", "Pharmacy") for x in unknown)
+
+
+def test_consumers_present_themselves_like_real_callers(raw):
+    cfg, contacts, cases, _, _, _, _ = raw
+    crm = {c["Email"].lower() for c in contacts.values()}
+    mine = [x for xs in cases.values() for x in xs]
+    calls = [x for x in mine if x["contact_origin_l1_desc"] == "Phone"]
+    assert calls and [x for x in calls if not x["consumer_email"]]                                  # calls without an email
+    assert [x for x in mine if x["consumer_email"] and x["consumer_email"].lower() not in crm]       # another email
+    assert [x for x in mine if x["consumer_email"] and x["consumer_email"] != x["consumer_email"].lower()]   # typed with capitals
+    assert all(x["consumer_email"] or x["consumer_phone"] for x in mine)                            # always some way back

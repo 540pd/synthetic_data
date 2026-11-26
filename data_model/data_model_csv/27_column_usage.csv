@@ -567,8 +567,8 @@ Harmonized,contact,other_phone_raw,Used downstream,build_curated_domain.py,conta
 Harmonized,contact,other_postal_code,Used downstream,build_curated_domain.py,contact_point.postal_code,,1
 Harmonized,contact,other_state,Used downstream,build_curated_domain.py,contact_point.state_code,,1
 Harmonized,contact,other_street,Used downstream,build_curated_domain.py,contact_point.address_line,,1
-Harmonized,contact,phone,Used downstream,build_curated_domain.py,contact_point.phone_number,curated row condition,2
-Harmonized,contact,phone_raw,Used downstream,build_curated_domain.py,contact_point.phone_raw,,1
+Harmonized,contact,phone,Used downstream,build_curated_domain.py,contact_point.phone_number; identity_link.id_value,curated row condition,3
+Harmonized,contact,phone_raw,Used downstream,build_curated_domain.py,contact_point.phone_raw; identity_link.id_value_raw,,2
 Harmonized,contact,preferences_updated_date,Used downstream,build_curated_domain.py,profile_attribute.valid_from,,1
 Harmonized,contact,preferred_category,Used downstream,build_curated_domain.py,profile_attribute.attribute_value,curated row condition,2
 Harmonized,contact,preferred_channel,Used downstream,build_curated_domain.py,profile_attribute.attribute_value,curated row condition,2
@@ -577,39 +577,39 @@ Harmonized,contact,preferred_language,Used downstream,build_curated_domain.py,in
 Harmonized,contact,salutation,Used downstream,build_curated_domain.py,individual.salutation,,1
 Harmonized,contact,suffix,Used downstream,build_curated_domain.py,individual.name_suffix,,1
 Harmonized,pega_service_request,as_of_date,Used downstream,check_plausibility.py,,plausibility rules,1
-Harmonized,pega_service_request,case_type,Used downstream,build_curated_domain.py,service_case.case_type,,1
+Harmonized,pega_service_request,case_type,Used downstream,build_curated_domain.py; check_plausibility.py,service_case.case_type,plausibility rules,2
 Harmonized,pega_service_request,channel,Used downstream,build_curated_domain.py,service_case.channel,,1
 Harmonized,pega_service_request,consumer_address,Analysis only,,,,0
 Harmonized,pega_service_request,consumer_country,Analysis only,,,,0
 Harmonized,pega_service_request,consumer_email,Used downstream,build_curated_domain.py,identity_link.id_value; identity_link.id_value_raw; identity_link.linked_via; service_case.contact_email_ref,curated row condition,5
 Harmonized,pega_service_request,consumer_first_name,Analysis only,,,,0
 Harmonized,pega_service_request,consumer_last_name,Analysis only,,,,0
-Harmonized,pega_service_request,consumer_phone,Used downstream,build_curated_domain.py,identity_link.id_value; service_case.contact_phone_ref,curated row condition,3
+Harmonized,pega_service_request,consumer_phone,Used downstream,build_curated_domain.py,identity_link.id_value; identity_link.linked_via; service_case.contact_phone_ref,curated row condition,4
 Harmonized,pega_service_request,consumer_phone_raw,Used downstream,build_curated_domain.py,identity_link.id_value_raw,,1
 Harmonized,pega_service_request,contact_origin_l1_desc,Analysis only,,,,0
 Harmonized,pega_service_request,contact_origin_l2_desc,Used downstream,build_curated_domain.py,service_case.channel_detail,,1
 Harmonized,pega_service_request,lot_number,Used downstream,build_curated_domain.py,service_case.lot_number,,1
-Harmonized,pega_service_request,order_reference,Used downstream,build_curated_domain.py,service_case.order_number_ref,,1
+Harmonized,pega_service_request,order_reference,Used downstream,build_curated_domain.py; check_plausibility.py,service_case.order_number_ref,plausibility rules,2
 Harmonized,pega_service_request,plant_location,Used downstream,build_curated_domain.py,service_case.plant_location,,1
 Harmonized,pega_service_request,product_brand,Used downstream,build_curated_domain.py,service_case.product_brand,,1
 Harmonized,pega_service_request,product_description,Analysis only,,,,0
 Harmonized,pega_service_request,product_kic_num,Analysis only,,,,0
-Harmonized,pega_service_request,product_sku,Used downstream,build_curated_domain.py,service_case.product_sku,,1
+Harmonized,pega_service_request,product_sku,Used downstream,build_curated_domain.py; check_plausibility.py,service_case.product_sku,plausibility rules,2
 Harmonized,pega_service_request,product_sub_brand,Used downstream,build_curated_domain.py,service_case.product_sub_brand,,1
 Harmonized,pega_service_request,reason,Used downstream,build_curated_domain.py,service_case.reason,,1
 Harmonized,pega_service_request,reason_category,Used downstream,build_curated_domain.py,service_case.reason_category,,1
 Harmonized,pega_service_request,reason_code,Used downstream,build_curated_domain.py,service_case.reason_raw,,1
 Harmonized,pega_service_request,reason_code_category,Analysis only,,,,0
 Harmonized,pega_service_request,reason_code_level_0,Analysis only,,,,0
-Harmonized,pega_service_request,resolution,Used downstream,build_curated_domain.py,service_case.resolution,,1
+Harmonized,pega_service_request,resolution,Used downstream,build_curated_domain.py; check_plausibility.py,service_case.resolution,plausibility rules,2
 Harmonized,pega_service_request,resolution_type,Analysis only,,,,0
 Harmonized,pega_service_request,sector,Analysis only,,,,0
-Harmonized,pega_service_request,service_request_created_on,Used downstream,build_curated_domain.py,identity_link.first_seen_at; service_case.opened_at,,2
-Harmonized,pega_service_request,service_request_id,Used downstream,build_curated_domain.py,service_case.case_id,,1
-Harmonized,pega_service_request,service_request_resolved_on,Used downstream,build_curated_domain.py,service_case.resolved_at,,1
+Harmonized,pega_service_request,service_request_created_on,Used downstream,build_curated_domain.py; check_plausibility.py,identity_link.first_seen_at; service_case.opened_at,plausibility rules,3
+Harmonized,pega_service_request,service_request_id,Used downstream,build_curated_domain.py; check_plausibility.py,service_case.case_id,plausibility rules,2
+Harmonized,pega_service_request,service_request_resolved_on,Used downstream,build_curated_domain.py; check_plausibility.py,service_case.resolved_at,plausibility rules,2
 Harmonized,pega_service_request,service_request_status,Analysis only,,,,0
 Harmonized,pega_service_request,shop_point_description,Used downstream,build_curated_domain.py,service_case.purchase_point,,1
-Harmonized,pega_service_request,status,Used downstream,build_curated_domain.py,service_case.status,,1
+Harmonized,pega_service_request,status,Used downstream,build_curated_domain.py; check_plausibility.py,service_case.status,plausibility rules,2
 Harmonized,pega_service_request,verbatim,Used downstream,build_curated_domain.py,service_case.verbatim,,1
 Harmonized,salesforce_order,activated_date,Analysis only,,,,0
 Harmonized,salesforce_order,as_of_date,Used downstream,check_plausibility.py,,plausibility rules,1
@@ -628,13 +628,13 @@ Harmonized,salesforce_order,is_deleted,Used downstream,build_curated_domain.py,s
 Harmonized,salesforce_order,is_reduction_order,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,salesforce_order,last_modified_date,Analysis only,,,,0
 Harmonized,salesforce_order,order_id,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order.order_id,plausibility rules,2
-Harmonized,salesforce_order,order_number,Used downstream,build_curated_domain.py,sales_order.order_number,,1
+Harmonized,salesforce_order,order_number,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order.order_number,plausibility rules,2
 Harmonized,salesforce_order,order_reference_number,Used downstream,build_curated_domain.py; check_plausibility.py,identity_link.id_value; identity_link.id_value_raw; sales_order.channel_order_ref,curated row condition; plausibility rules,5
 Harmonized,salesforce_order,order_status,Used downstream,build_curated_domain.py,sales_order.order_status,,1
 Harmonized,salesforce_order,ordered_date,Used downstream,build_curated_domain.py; check_plausibility.py,identity_link.first_seen_at; sales_order.ordered_at,plausibility rules,3
 Harmonized,salesforce_order,original_order_id,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order.original_order_id,plausibility rules,2
 Harmonized,salesforce_order,promotion_code,Used downstream,build_curated_domain.py,sales_order.promotion_code,,1
-Harmonized,salesforce_order,return_reason,Used downstream,build_curated_domain.py,sales_order.return_reason,,1
+Harmonized,salesforce_order,return_reason,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order.return_reason,plausibility rules,2
 Harmonized,salesforce_order,sales_channel,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order.sales_channel,curated row condition; plausibility rules,3
 Harmonized,salesforce_order,ship_to_contact_id,Kept for tracing,,,,0
 Harmonized,salesforce_order,shipping_city,Analysis only,,,,0
@@ -643,9 +643,9 @@ Harmonized,salesforce_order,shipping_country_code,Used downstream,build_curated_
 Harmonized,salesforce_order,shipping_postal_code,Used downstream,build_curated_domain.py,sales_order.ship_to_postal_code,,1
 Harmonized,salesforce_order,shipping_state,Used downstream,build_curated_domain.py,sales_order.ship_to_region,,1
 Harmonized,salesforce_order,shipping_street,Analysis only,,,,0
-Harmonized,salesforce_order,status,Used downstream,build_curated_domain.py,sales_order.order_status_raw,,1
+Harmonized,salesforce_order,status,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order.order_status_raw,plausibility rules,2
 Harmonized,salesforce_order,total_amount,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order.total_amount,plausibility rules,2
-Harmonized,salesforce_order,type,Used downstream,build_curated_domain.py,sales_order.order_type,,1
+Harmonized,salesforce_order,type,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order.order_type,plausibility rules,2
 Harmonized,salesforce_order_item,as_of_date,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,salesforce_order_item,created_date,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,salesforce_order_item,discount_amount,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.discount_amount,plausibility rules,2
@@ -683,7 +683,7 @@ Harmonized,salesforce_product,product_code,Analysis only,,,,0
 Harmonized,salesforce_product,product_id,Used downstream,build_curated_domain.py; check_plausibility.py,product.product_id; product_claim.product_id,plausibility rules,3
 Harmonized,salesforce_product,product_key,Used downstream,build_curated_domain.py,product.product_group_key,,1
 Harmonized,salesforce_product,product_line,Used downstream,build_curated_domain.py,product.product_line,,1
-Harmonized,salesforce_product,sku,Used downstream,build_curated_domain.py,product.sku,,1
+Harmonized,salesforce_product,sku,Used downstream,build_curated_domain.py; check_plausibility.py,product.sku,plausibility rules,2
 Harmonized,salesforce_product,sourcing_claims,Used downstream,build_curated_domain.py,product_claim.claim,curated row condition,2
 Harmonized,salesforce_product,sub_brand,Used downstream,build_curated_domain.py,product.sub_brand,,1
 Harmonized,salesforce_user,account_type,Used downstream,build_curated_domain.py,login.account_type,,1
@@ -1048,14 +1048,14 @@ Curated,sales_order,customer_id,Used downstream,build_curated_signals.py; build_
 Curated,sales_order,identity_match_rule,Kept for tracing,,,,0
 Curated,sales_order,is_deleted,Analysis only,,,,0
 Curated,sales_order,order_id,Used downstream,build_curated_signals.py,,,0
-Curated,sales_order,order_number,Analysis only,,,,0
+Curated,sales_order,order_number,Used downstream,build_curated_signals.py,,,0
 Curated,sales_order,order_status,Used downstream,build_curated_signals.py; build_golden.py,,,0
 Curated,sales_order,order_status_raw,Kept for tracing,,,,0
 Curated,sales_order,order_type,Used downstream,build_curated_signals.py; build_golden.py,customer_purchase_monthly.return_orders,,1
 Curated,sales_order,ordered_at,Used downstream,build_curated_signals.py; build_golden.py,customer_360.first_order_at; customer_360.last_order_at; customer_360.last_seen_at; customer_purchase_mix_monthly.month; customer_purchase_monthly.month,,5
-Curated,sales_order,original_order_id,Kept for tracing,,,,0
+Curated,sales_order,original_order_id,Used downstream,build_curated_signals.py,,,0
 Curated,sales_order,promotion_code,Used downstream,build_curated_signals.py,customer_purchase_monthly.promotion_orders,,1
-Curated,sales_order,return_reason,Used downstream,build_curated_signals.py,customer_purchase_monthly.out_of_stock_units; customer_purchase_monthly.preference_returned_units,,2
+Curated,sales_order,return_reason,Used downstream,build_curated_signals.py,customer_purchase_monthly.out_of_stock_units; customer_purchase_monthly.preference_returned_units; customer_service_monthly.service_failures,,3
 Curated,sales_order,sales_channel,Used downstream,,customer_purchase_monthly.app_orders; customer_purchase_monthly.customer_care_orders; customer_purchase_monthly.web_orders,,3
 Curated,sales_order,ship_to_country_code,Analysis only,,,,0
 Curated,sales_order,ship_to_postal_code,Analysis only,,,,0
@@ -1082,7 +1082,7 @@ Curated,sales_order_line,source_record_id,Kept for tracing,,,,0
 Curated,sales_order_line,source_system,Kept for tracing,,,,0
 Curated,sales_order_line,unit_price,Analysis only,,,,0
 Curated,service_case,as_of_date,Used downstream,build_curated_signals.py; build_golden.py,,,0
-Curated,service_case,case_id,Kept for tracing,,,,0
+Curated,service_case,case_id,Used downstream,build_curated_signals.py,,,0
 Curated,service_case,case_type,Used downstream,build_curated_signals.py,customer_service_monthly.complaints,,1
 Curated,service_case,channel,Used downstream,build_curated_signals.py; build_golden.py,,,0
 Curated,service_case,channel_detail,Analysis only,,,,0
@@ -1092,7 +1092,7 @@ Curated,service_case,customer_id,Used downstream,build_curated_signals.py; build
 Curated,service_case,identity_match_rule,Kept for tracing,,,,0
 Curated,service_case,lot_number,Analysis only,,,,0
 Curated,service_case,opened_at,Used downstream,build_curated_signals.py; build_golden.py,customer_360.last_care_contact_at; customer_service_monthly.month,,2
-Curated,service_case,order_number_ref,Kept for tracing,,,,0
+Curated,service_case,order_number_ref,Used downstream,build_curated_signals.py,,,0
 Curated,service_case,plant_location,Analysis only,,,,0
 Curated,service_case,product_brand,Analysis only,,,,0
 Curated,service_case,product_sku,Used downstream,build_curated_signals.py,,,0

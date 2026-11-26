@@ -485,12 +485,12 @@ Raw,consumer / user_management,salesforce_user,164,country,string,string,N,N,,qu
 Raw,consumer / user_management,salesforce_user,165,contactid,string,reference,N,N,Contact,none,key,,^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$,Contact this user represents (Experience Cloud / portal users) - the consumer link,,Built,Used downstream,harmonize.py
 Harmonized,commercial / commerce,salesforce_order,1,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file,,Built,Used downstream,check_plausibility.py
 Harmonized,commercial / commerce,salesforce_order,2,order_id,string,,Y,Y,,none,,,,Record Id (key prefix 801),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
-Harmonized,commercial / commerce,salesforce_order,3,order_number,string,,Y,N,,none,,,,Auto-number order number,,Built,Used downstream,build_curated_domain.py
+Harmonized,commercial / commerce,salesforce_order,3,order_number,string,,Y,N,,none,,,,Auto-number order number,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,commercial / commerce,salesforce_order,4,original_order_id,string,,N,N,,none,,,,Order this one reduces (returns / reduction orders),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,commercial / commerce,salesforce_order,5,is_reduction_order,boolean,,N,N,,none,,,,Reduction order flag (B2B),,Built,Used downstream,check_plausibility.py
 Harmonized,commercial / commerce,salesforce_order,6,order_reference_number,string,,N,N,,none,,,,External order reference (e.g. web shop transaction id),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
-Harmonized,commercial / commerce,salesforce_order,7,type,string,,N,N,,none,,,,Order type (org-defined values),,Built,Used downstream,build_curated_domain.py
-Harmonized,commercial / commerce,salesforce_order,8,status,string,,Y,N,,none,,,,Order status,,Built,Used downstream,build_curated_domain.py
+Harmonized,commercial / commerce,salesforce_order,7,type,string,,N,N,,none,,,,Order type (org-defined values),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
+Harmonized,commercial / commerce,salesforce_order,8,status,string,,Y,N,,none,,,,Order status,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,commercial / commerce,salesforce_order,9,effective_date,date,,Y,N,,none,,,,Order start date,,Built,Used downstream,build_curated_domain.py
 Harmonized,commercial / commerce,salesforce_order,10,ordered_date,datetime,,N,N,,none,,,,When the order was placed,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,commercial / commerce,salesforce_order,11,activated_date,datetime,,N,N,,none,,,,When the order was activated,,Built,Analysis only,
@@ -510,7 +510,7 @@ Harmonized,commercial / commerce,salesforce_order,24,is_deleted,boolean,,Y,N,,no
 Harmonized,commercial / commerce,salesforce_order,25,created_date,datetime,,Y,N,,none,,,,Created timestamp,,Built,Used downstream,check_plausibility.py
 Harmonized,commercial / commerce,salesforce_order,26,last_modified_date,datetime,,Y,N,,none,,,,Last modified timestamp,,Built,Analysis only,
 Harmonized,commercial / commerce,salesforce_order,27,promotion_code,string,,N,N,,none,,,,Promotion code applied to the order,,Built,Used downstream,build_curated_domain.py
-Harmonized,commercial / commerce,salesforce_order,28,return_reason,string,,N,N,,none,,,,Why a return or credit (reduction) order was raised,,Built,Used downstream,build_curated_domain.py
+Harmonized,commercial / commerce,salesforce_order,28,return_reason,string,,N,N,,none,,,,Why a return or credit (reduction) order was raised,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,commercial / commerce,salesforce_order,29,bill_to_contact_id,string,,N,N,,none,,,,Billed contact id (18-char ids normalised to 15),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,commercial / commerce,salesforce_order,30,ship_to_contact_id,string,,N,N,,none,,,,Shipped-to contact id (normalised to 15 chars),,Built,Kept for tracing,
 Harmonized,commercial / commerce,salesforce_order,31,order_status,string,,Y,N,,none,,placed;fulfilled;cancelled;returned,,Order status (shared value list),,Built,Used downstream,build_curated_domain.py
@@ -537,7 +537,7 @@ Harmonized,commercial / commerce,salesforce_product,1,as_of_date,date,,Y,N,,none
 Harmonized,commercial / commerce,salesforce_product,2,product_id,string,,Y,Y,,none,,,,Record Id (key prefix 01t),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,commercial / commerce,salesforce_product,3,name,string,,Y,N,,none,,,,Product name,,Built,Used downstream,build_curated_domain.py
 Harmonized,commercial / commerce,salesforce_product,4,product_code,string,,N,N,,none,,,,Product code,,Built,Analysis only,
-Harmonized,commercial / commerce,salesforce_product,5,sku,string,,N,N,,none,,,,SKU (unique),,Built,Used downstream,build_curated_domain.py
+Harmonized,commercial / commerce,salesforce_product,5,sku,string,,N,N,,none,,,,SKU (unique),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,commercial / commerce,salesforce_product,6,family,string,,N,N,,none,,,,Product family (org-defined values),,Built,Used downstream,check_plausibility.py
 Harmonized,commercial / commerce,salesforce_product,7,is_active,boolean,,Y,N,,none,,,,Can be sold,,Built,Used downstream,build_curated_domain.py
 Harmonized,commercial / commerce,salesforce_product,8,is_deleted,boolean,,Y,N,,none,,,,In the recycle bin,,Built,Analysis only,
@@ -559,10 +559,10 @@ Harmonized,commercial / commerce,salesforce_product,23,indulgence_tier,string,,Y
 Harmonized,commercial / commerce,salesforce_product,24,pack_size,string,,Y,N,,none,,single;mini;sharing;family;not_applicable,,Pack size,,Built,Used downstream,build_curated_domain.py
 Harmonized,commercial / commerce,salesforce_product,25,pack_count,integer,,N,N,,none,,,,Units in the pack,,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / consumer_care,pega_service_request,1,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file,,Built,Used downstream,check_plausibility.py
-Harmonized,consumer / consumer_care,pega_service_request,2,service_request_id,string,,Y,Y,,none,,,,Pega service request (case) id,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / consumer_care,pega_service_request,3,service_request_created_on,datetime,,Y,N,,none,,,,When the consumer contacted care (UTC),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / consumer_care,pega_service_request,2,service_request_id,string,,Y,Y,,none,,,,Pega service request (case) id,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
+Harmonized,consumer / consumer_care,pega_service_request,3,service_request_created_on,datetime,,Y,N,,none,,,,When the consumer contacted care (UTC),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,consumer / consumer_care,pega_service_request,4,service_request_status,string,,Y,N,,none,,,,Case status at extract time,,Built,Analysis only,
-Harmonized,consumer / consumer_care,pega_service_request,5,service_request_resolved_on,datetime,,N,N,,none,,,,When the case was resolved (empty while open),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / consumer_care,pega_service_request,5,service_request_resolved_on,datetime,,N,N,,none,,,,When the case was resolved (empty while open),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,consumer / consumer_care,pega_service_request,6,contact_origin_l1_desc,string,,Y,N,,none,,,,Contact channel,,Built,Analysis only,
 Harmonized,consumer / consumer_care,pega_service_request,7,contact_origin_l2_desc,string,,N,N,,none,,,,Contact channel detail (e.g. Inbound Call / Live Chat),,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / consumer_care,pega_service_request,8,reason_code_level_0,string,,Y,N,,none,,,,Kind of contact,,Built,Analysis only,
@@ -573,13 +573,13 @@ Harmonized,consumer / consumer_care,pega_service_request,12,verbatim,string,,N,N
 Harmonized,consumer / consumer_care,pega_service_request,13,product_brand,string,,N,N,,none,,,,Brand of the product the case is about,,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / consumer_care,pega_service_request,14,product_sub_brand,string,,N,N,,none,,,,Sub-brand of the product,,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / consumer_care,pega_service_request,15,product_description,string,,N,N,,none,,,,Brand-sub-brand description,,Built,Analysis only,
-Harmonized,consumer / consumer_care,pega_service_request,16,product_sku,string,,N,N,,none,,,,SKU of the product (Pega product lookup),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / consumer_care,pega_service_request,16,product_sku,string,,N,N,,none,,,,SKU of the product (Pega product lookup),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,consumer / consumer_care,pega_service_request,17,product_kic_num,string,,N,N,,none,,,,Internal product code (KIC),,Built,Analysis only,
 Harmonized,consumer / consumer_care,pega_service_request,18,sector,string,,N,N,,none,,,,Business sector of the product,,Built,Analysis only,
 Harmonized,consumer / consumer_care,pega_service_request,19,plant_location,string,,N,N,,none,,,,Manufacturing plant (quality and packaging cases),,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / consumer_care,pega_service_request,20,lot_number,string,,N,N,,none,,,,Production lot (quality and packaging cases),,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / consumer_care,pega_service_request,21,shop_point_description,string,,N,N,,none,,,,Where the product was bought,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / consumer_care,pega_service_request,22,order_reference,string,,N,N,,none,,,,Salesforce order number when the case is about an online order,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / consumer_care,pega_service_request,22,order_reference,string,,N,N,,none,,,,Salesforce order number when the case is about an online order,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,consumer / consumer_care,pega_service_request,23,consumer_first_name,string,,N,N,,direct,,,,Consumer first name as given to care,,Built,Analysis only,
 Harmonized,consumer / consumer_care,pega_service_request,24,consumer_last_name,string,,N,N,,direct,,,,Consumer last name,,Built,Analysis only,
 Harmonized,consumer / consumer_care,pega_service_request,25,consumer_email,string,,N,N,,direct,,,,Consumer email (identity: matches the CRM Contact),,Built,Used downstream,build_curated_domain.py
@@ -587,11 +587,11 @@ Harmonized,consumer / consumer_care,pega_service_request,26,consumer_phone,strin
 Harmonized,consumer / consumer_care,pega_service_request,27,consumer_address,string,,N,N,,direct,,,,City and state code as captured (e.g. Austin TX),,Built,Analysis only,
 Harmonized,consumer / consumer_care,pega_service_request,28,consumer_country,string,,N,N,,quasi,,,,Consumer country (ISO 3166-1 alpha-2),,Built,Analysis only,
 Harmonized,consumer / consumer_care,pega_service_request,29,channel,string,,N,N,,none,,chat;email;phone;social;web_form,,Contact channel (shared value list),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / consumer_care,pega_service_request,30,case_type,string,,N,N,,none,,complaint;compliment;enquiry,,Kind of contact: complaint / enquiry / compliment,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / consumer_care,pega_service_request,30,case_type,string,,N,N,,none,,complaint;compliment;enquiry,,Kind of contact: complaint / enquiry / compliment,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,consumer / consumer_care,pega_service_request,31,reason_category,string,,N,N,,none,,delivery;packaging;price;product_information;quality;returns,,Reason category (shared value list),,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / consumer_care,pega_service_request,32,reason,string,,N,N,,none,,bloom;damaged_in_transit;ingredients_nutrition;item_missing;melted;not_resealable;pack_too_large;price_value;product_comparison;return_request;stale;taste_changed;wrong_item,,Reason (shared value list; the Pega reason tree leaf),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / consumer_care,pega_service_request,33,status,string,,N,N,,none,,open;pending;resolved,,Case status: open / pending / resolved,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / consumer_care,pega_service_request,34,resolution,string,,N,N,,none,,coupon;information;none;refund;replacement;return_label,,How the case was resolved,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / consumer_care,pega_service_request,33,status,string,,N,N,,none,,open;pending;resolved,,Case status: open / pending / resolved,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
+Harmonized,consumer / consumer_care,pega_service_request,34,resolution,string,,N,N,,none,,coupon;information;none;refund;replacement;return_label,,How the case was resolved,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,consumer / consumer_care,pega_service_request,35,consumer_phone_raw,string,,N,N,,direct,,,,consumer_phone exactly as delivered (the E.164 value is in consumer_phone),,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / digital_engagement,clickstream_events,1,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file,,Built,Used downstream,check_plausibility.py
 Harmonized,consumer / digital_engagement,clickstream_events,2,event_ts,datetime,,Y,N,,none,,,,When the event happened (UTC),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
@@ -791,14 +791,14 @@ Curated,commerce,sales_order,4,source_record_id,string,,Y,N,,none,,,,Order id as
 Curated,commerce,sales_order,5,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file the row came from,,Built,Used downstream,build_curated_signals.py; build_golden.py
 Curated,commerce,sales_order,6,customer_id,string,,N,N,customer_registry.customer_id,none,,,,"Resolved customer (null = unresolved, e.g. internal staff); recomputed every run",identity stage: first customer_resolution rule whose identifier resolves in customer_identity_map,Built,Used downstream,build_curated_signals.py; build_golden.py
 Curated,commerce,sales_order,7,identity_match_rule,string,,N,N,,none,,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record,,How the row was tied to the customer,customer_identity_map.match_rule of the identifier that resolved the row,Built,Kept for tracing,
-Curated,commerce,sales_order,8,order_number,string,,N,N,,none,,,,Order number,,Built,Analysis only,
+Curated,commerce,sales_order,8,order_number,string,,N,N,,none,,,,Order number,,Built,Used downstream,build_curated_signals.py
 Curated,commerce,sales_order,9,buyer_ref,string,,N,N,,none,,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of the buyer (null = guest),,Built,Kept for tracing,
 Curated,commerce,sales_order,10,ordered_at,datetime,,Y,N,,none,,,,When the order was placed,,Built,Used downstream,build_curated_signals.py; build_golden.py
 Curated,commerce,sales_order,11,sales_channel,string,,Y,N,,none,,web;app;customer_care;retail;marketplace;other,,Channel the order was placed through,,Built,Used downstream,
 Curated,commerce,sales_order,12,order_status,string,,Y,N,,none,,placed;fulfilled;cancelled;returned,,Order status (canonical),,Built,Used downstream,build_curated_signals.py; build_golden.py
 Curated,commerce,sales_order,13,order_status_raw,string,,N,N,,none,,,,Status as delivered,,Built,Kept for tracing,
 Curated,commerce,sales_order,14,order_type,string,,Y,N,,none,,sale;return;credit,,"sale = a purchase; return = goods sent back and refunded; credit = refund or credit without a return (damaged, melted, missing). Returns and credits are reduction orders with negative amounts",,Built,Used downstream,build_curated_signals.py; build_golden.py
-Curated,commerce,sales_order,15,original_order_id,string,,N,N,sales_order.order_id,none,,,,The order a return or credit reduces (null for sales),,Built,Kept for tracing,
+Curated,commerce,sales_order,15,original_order_id,string,,N,N,sales_order.order_id,none,,,,The order a return or credit reduces (null for sales),,Built,Used downstream,build_curated_signals.py
 Curated,commerce,sales_order,16,return_reason,string,,N,N,,none,,damaged_in_transit;melted;missing_item;quality_issue;wrong_item;did_not_suit;skin_reaction;changed_mind;out_of_stock,,Why the return or credit was raised (out_of_stock = a line that could not be shipped and was refunded),,Built,Used downstream,build_curated_signals.py
 Curated,commerce,sales_order,17,channel_order_ref,string,,N,N,,none,,,,Order reference in the selling channel (web: transaction id = digital_event.transaction_ref),,Built,Kept for tracing,
 Curated,commerce,sales_order,18,total_amount,number,,N,N,,none,,,,Order total,,Built,Used downstream,build_curated_signals.py
@@ -1030,7 +1030,7 @@ Curated,engagement,digital_session,24,geo_country_code,string,,N,N,,quasi,,,^[A-
 Curated,engagement,digital_session,25,geo_region,string,,N,N,,quasi,,,,IP region / state code,,Built,Analysis only,
 Curated,engagement,digital_session,26,geo_city,string,,N,N,,quasi,,,,IP city,,Built,Analysis only,
 Curated,engagement,digital_session,27,market,string,,N,N,,none,,,^[A-Z]{2}$,Site market the visit happened on (ISO-2),,Built,Analysis only,
-Curated,engagement,service_case,1,case_id,string,,Y,Y,,none,,,,<source_system>:<source_object>:<service request id>,,Built,Kept for tracing,
+Curated,engagement,service_case,1,case_id,string,,Y,Y,,none,,,,<source_system>:<source_object>:<service request id>,,Built,Used downstream,build_curated_signals.py
 Curated,engagement,service_case,2,source_system,string,,Y,N,,none,,,,Source system,,Built,Kept for tracing,
 Curated,engagement,service_case,3,source_object,string,,Y,N,,none,,,,Source object,,Built,Kept for tracing,
 Curated,engagement,service_case,4,source_record_id,string,,Y,N,,none,,,,Service request id as delivered,,Built,Used downstream,build_golden.py
@@ -1056,7 +1056,7 @@ Curated,engagement,service_case,23,product_sub_brand,string,,N,N,,none,,,,Sub-br
 Curated,engagement,service_case,24,lot_number,string,,N,N,,none,,,,Production lot (quality and packaging cases),,Built,Analysis only,
 Curated,engagement,service_case,25,plant_location,string,,N,N,,none,,,,Manufacturing plant,,Built,Analysis only,
 Curated,engagement,service_case,26,purchase_point,string,,N,N,,none,,,,Where the product was bought,,Built,Analysis only,
-Curated,engagement,service_case,27,order_number_ref,string,,N,N,sales_order.order_number,none,,,,Salesforce order number when the case is about an online order,,Built,Kept for tracing,
+Curated,engagement,service_case,27,order_number_ref,string,,N,N,sales_order.order_number,none,,,,Salesforce order number when the case is about an online order,,Built,Used downstream,build_curated_signals.py
 Curated,signals,customer_content_theme_monthly,1,customer_id,string,,Y,Y,,,,,,Customer,customer of the session,Built,Used downstream,build_golden.py
 Curated,signals,customer_content_theme_monthly,2,month,string,,Y,Y,,,,,,Calendar month,format(event_at; 'YYYY-MM'),Built,Used downstream,build_golden.py
 Curated,signals,customer_content_theme_monthly,3,signal_theme,string,,Y,Y,,,,treat_occasion;balance;wellness;restriction;self_care;none;values,,Signal theme,content_topic_catalog.signal_theme of digital_event.content_topic ('none' when the topic has no theme),Built,Used downstream,
@@ -1109,8 +1109,8 @@ Curated,signals,customer_service_monthly,4,complaints,integer,,Y,N,,,,,,Complain
 Curated,signals,customer_service_monthly,5,delivery_complaints,integer,,Y,N,,,,,,"Delivery failures reported (damaged, missing, wrong item)",count(complaint where reason_category = delivery),Built,Analysis only,
 Curated,signals,customer_service_monthly,6,quality_complaints,integer,,Y,N,,,,,,Quality complaints,count(complaint where reason_category = quality),Built,Analysis only,
 Curated,signals,customer_service_monthly,7,packaging_complaints,integer,,Y,N,,,,,,Packaging complaints,count(complaint where reason_category = packaging),Built,Analysis only,
-Curated,signals,customer_service_monthly,8,service_failures,integer,,Y,N,,,,,,Service failures reported to care,"count(complaint where reason_category = delivery or reason in (melted; stale)): the order arrived damaged, incomplete, wrong, melted or stale",Built,Analysis only,
-Curated,signals,customer_service_monthly,9,favourite_service_failures,integer,,Y,N,,,,,,Service failures on the favourite category,service failures whose product.category is the customer's favourite (the baseline category holding >= 60% of baseline units),Built,Used downstream,
+Curated,signals,customer_service_monthly,8,service_failures,integer,,Y,N,,,,,,"Service failures, reported to care or refunded","distinct orders (or cases without an order) with a service failure: a care complaint with reason_category = delivery or reason in (melted; stale), or a credit order with return_reason in (damaged_in_transit; missing_item; wrong_item; melted; quality_issue); counted once per order, in the month first seen",Built,Analysis only,
+Curated,signals,customer_service_monthly,9,favourite_service_failures,integer,,Y,N,,,,,,Service failures on the favourite category,service_failures whose product.category is the customer's favourite (the baseline category holding >= 60% of baseline units),Built,Used downstream,
 Curated,signals,customer_service_monthly,10,product_questions,integer,,Y,N,,,,,,Product and price questions,count(enquiry where reason_category in (product_information; price)),Built,Used downstream,
 Curated,signals,customer_service_monthly,11,favourite_quality_complaints,integer,,Y,N,,,,,,Quality complaints about the favourite category,"count(complaint with reason in (taste_changed; bloom) whose product.category is the customer's favourite: the baseline category holding >= 60% of baseline units). Melted or stale products are service failures, not product quality",Built,Used downstream,
 Curated,signals,customer_service_monthly,12,large_pack_packaging_complaints,integer,,Y,N,,,,,,Packaging complaints about large packs,count(packaging complaint whose product.pack_size in (family; sharing)),Built,Used downstream,

@@ -218,8 +218,15 @@ mix_rows = [{"customer_id": c, "month": m, "category": cat, "indulgence_tier": t
 # ---------------------------------------------------------------- consumer care: service cases (Pega)
 PRODUCT_QUALITY_REASONS = {"taste_changed", "bloom"}     # the product itself disappointed
 SERVICE_FAILURE_REASONS = {"melted", "stale"}            # quality reasons caused by the order's journey (heat, age)
+CREDIT_FAILURE_REASONS = {"damaged_in_transit", "missing_item", "wrong_item", "melted", "quality_issue"}   # Salesforce credit reasons
 by_sku = {p["sku"]: p for p in products.values()}
 care = defaultdict(Counter)
+failures = {}       # (customer, order number or case) -> [month, on the favourite, as_of]: one failure, whether reported or refunded
+
+
+def note_failure(cust, key, month, fav, as_of):
+    f = failures.setdefault((cust, key), [month, False, as_of])
+    f[0], f[1] = min(f[0], month), f[1] or fav
 for c in rd("engagement/service_case.csv"):
     if not c["customer_id"]:
         continue                                       # consumers not in the CRM: no customer
@@ -232,15 +239,27 @@ for c in rd("engagement/service_case.csv"):
         s["complaints"] += 1
         s[f"{c['reason_category']}_complaints"] += 1
         # a failure of the order (delivery, or arriving melted / stale) vs a complaint about the product itself
-        failure = c["reason_category"] == "delivery" or c["reason"] in SERVICE_FAILURE_REASONS
-        s["service_failures"] += failure
-        s["favourite_service_failures"] += failure and p.get("category") is not None and p.get("category") == favourite.get(c["customer_id"])
+        if c["reason_category"] == "delivery" or c["reason"] in SERVICE_FAILURE_REASONS:
+            note_failure(c["customer_id"], c["order_number_ref"] or "case:" + c["case_id"], c["opened_at"][:7],
+                         p.get("category") is not None and p.get("category") == favourite.get(c["customer_id"]), c["as_of_date"])
         s["favourite_quality_complaints"] += (c["reason"] in PRODUCT_QUALITY_REASONS and p.get("category") is not None
                                               and p.get("category") == favourite.get(c["customer_id"]))
         s["large_pack_packaging_complaints"] += c["reason_category"] == "packaging" and p.get("pack_size") in ("family", "sharing")
     elif c["case_type"] == "enquiry" and c["reason_category"] in ("product_information", "price"):
         s["product_questions"] += 1
     care_as_of = c["as_of_date"]
+# a service failure is a fact about the order: also counted when only its refund is known (the case may not be tied to the customer)
+order_no = {o["order_id"]: o["order_number"] for o in rd("commerce/sales_order.csv")}
+for o in rd("commerce/sales_order.csv"):
+    if o["order_type"] == "credit" and o["return_reason"] in CREDIT_FAILURE_REASONS and o["customer_id"]:
+        fav = any(products.get(l.get("ordered_product_id") or l["product_id"], {}).get("category") == favourite.get(o["customer_id"])
+                  for l in lines[o["order_id"]])
+        note_failure(o["customer_id"], order_no.get(o["original_order_id"]) or o["order_id"], o["ordered_at"][:7], fav, o["as_of_date"])
+for (cid, _), (m, fav, as_of) in failures.items():
+    s = care[(cid, m)]
+    s["service_failures"] += 1
+    s["favourite_service_failures"] += fav
+    care_as_of = as_of
 service_rows = [{"customer_id": cid, "month": m, **{x: int(s[x]) for x in ("cases", "complaints", "delivery_complaints", "quality_complaints",
                  "packaging_complaints", "service_failures", "favourite_service_failures", "product_questions", "favourite_quality_complaints", "large_pack_packaging_complaints", "open_cases")},
                  "as_of_date": care_as_of} for (cid, m), s in sorted(care.items())]

@@ -12,7 +12,7 @@
   "stage": "identity",
   "canonical_domain": "customer",
   "notes": [
-    "A care case carries no CRM id: the consumer is found through the email (exact match to the Contact) and the phone (linked through the case's email). Consumers not in the CRM stay unresolved."
+    "A care case carries no CRM id: the consumer is found through the email or the phone the consumer gave. Each links to the other on the same case, so a caller who gives only a phone, or a different email, still reaches the Contact through the other identifier (and the new email is learned). Consumers not in the CRM stay unresolved."
   ],
   "targets": [
     {
@@ -20,7 +20,7 @@
       "canonical_domain": "customer",
       "emit": [
         {
-          "label": "consumer email",
+          "label": "consumer email (linked through the case's phone)",
           "when": {
             "not_null": "consumer_email"
           },
@@ -40,20 +40,16 @@
             },
             "first_seen_at": {
               "from": "service_request_created_on"
+            },
+            "linked_via": {
+              "template": "phone:{consumer_phone}"
             }
           }
         },
         {
           "label": "consumer phone (linked through the case's email)",
           "when": {
-            "all": [
-              {
-                "not_null": "consumer_phone"
-              },
-              {
-                "not_null": "consumer_email"
-              }
-            ]
+            "not_null": "consumer_phone"
           },
           "distinct_on": "consumer_phone",
           "columns": {

@@ -6,7 +6,7 @@ Raw -> Harmonized,salesforce_order,39,0,31,1,0,13,3,7,0.821
 Raw -> Harmonized,salesforce_order_item,18,0,12,2,0,8,1,4,0.778
 Raw -> Harmonized,clickstream_events,78,2,6,2,59,28,12,9,0.885
 Raw -> Harmonized,pega_service_request,27,27,0,0,0,11,8,0,1.0
-Harmonized -> Curated,contact,69,61,,35,,14,,8,0.884
+Harmonized -> Curated,contact,69,61,,36,,14,,8,0.884
 Harmonized -> Curated,salesforce_user,14,11,,8,,1,,3,0.786
 Harmonized -> Curated,salesforce_product,25,18,,3,,3,,7,0.72
 Harmonized -> Curated,salesforce_order,35,20,,7,,6,,15,0.571
@@ -33,6 +33,6 @@ Curated -> Signals / Golden,loyalty_membership,17,7,,,,,,10,0.412
 Curated -> Signals / Golden,product,20,8,,,,,,12,0.4
 Curated -> Signals / Golden,product_claim,7,3,,,,,,4,0.429
 Curated -> Signals / Golden,profile_attribute,13,7,,,,,,6,0.538
-Curated -> Signals / Golden,sales_order,24,11,,,,,,13,0.458
+Curated -> Signals / Golden,sales_order,24,13,,,,,,11,0.542
 Curated -> Signals / Golden,sales_order_line,17,8,,,,,,9,0.471
-Curated -> Signals / Golden,service_case,27,10,,,,,,17,0.37
+Curated -> Signals / Golden,service_case,27,12,,,,,,15,0.444

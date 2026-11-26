@@ -25,9 +25,9 @@ Curated,sales_order,Built,2025,data/curated/commerce/sales_order.csv
 Curated,sales_order_line,Built,2679,data/curated/commerce/sales_order_line.csv
 Curated,consent,Built,1332,data/curated/customer/consent.csv
 Curated,contact_point,Built,760,data/curated/customer/contact_point.csv
-Curated,customer_identity_map,Built,2617,data/curated/customer/customer_identity_map.csv
+Curated,customer_identity_map,Built,2727,data/curated/customer/customer_identity_map.csv
 Curated,customer_registry,Built,200,data/curated/customer/customer_registry.csv
-Curated,identity_link,Built,3741,data/curated/_identity/identity_link.csv
+Curated,identity_link,Built,3918,data/curated/_identity/identity_link.csv
 Curated,individual,Built,190,data/curated/customer/individual.csv
 Curated,login,Built,194,data/curated/customer/login.csv
 Curated,loyalty_membership,Built,150,data/curated/customer/loyalty_membership.csv
@@ -38,7 +38,7 @@ Curated,service_case,Built,162,data/curated/engagement/service_case.csv
 Curated,customer_content_theme_monthly,Built,876,data/curated/signals/customer_content_theme_monthly.csv
 Curated,customer_purchase_mix_monthly,Built,1857,data/curated/signals/customer_purchase_mix_monthly.csv
 Curated,customer_purchase_monthly,Built,1031,data/curated/signals/customer_purchase_monthly.csv
-Curated,customer_service_monthly,Built,132,data/curated/signals/customer_service_monthly.csv
+Curated,customer_service_monthly,Built,129,data/curated/signals/customer_service_monthly.csv
 Curated,customer_signal_change,Built,8200,data/curated/signals/customer_signal_change.csv
 Curated,customer_web_activity_monthly,Built,1186,data/curated/signals/customer_web_activity_monthly.csv
 Curated,hs_customer_evidence,Built,9400,data/curated/signals/hs_customer_evidence.csv

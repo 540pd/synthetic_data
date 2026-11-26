@@ -19,3 +19,9 @@ PL17,harmonized,salesforce_order_item;salesforce_product,error,"A substitute lin
 PL18,harmonized,contact,error,"An enrolled Contact (loyalty programme or member flag) has its programme, status and tier",A membership without a delivered status would need an assumed one
 PL19,harmonized,contact,warning,A profile value (declared preferences / preferred categories / life stage / household / preferred channel) comes with its updated date,Without it curated must fall back to the record's last-modified date
 PL20,harmonized,all,error,"Every raw value of a mapped (categorical) field is in its value map; none is replaced by a guess",An unknown value would otherwise be emptied or mislabelled
+PL21,harmonized,pega_service_request,error,A care case is resolved after it was opened,A resolution before the contact is impossible
+PL22,harmonized,pega_service_request,error,"A resolved case has a resolved date and a resolution; an open or pending case has neither",Status and resolution must agree
+PL23,harmonized,pega_service_request;salesforce_order,error,A case's order reference is an existing Salesforce order number,An unknown order cannot be linked to the purchase
+PL24,harmonized,pega_service_request;salesforce_product,error,A case's product SKU exists in the product catalogue,An unknown product cannot be linked to the catalogue
+PL25,harmonized,pega_service_request;salesforce_order,warning,A case about an order is opened after the order was placed,A complaint before the purchase suggests a wrong order reference
+PL26,harmonized,pega_service_request;salesforce_order,warning,"Every credit raised by customer care follows a complaint case on its original order",A care refund without a logged contact breaks the audit trail
