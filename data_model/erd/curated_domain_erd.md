@@ -93,7 +93,7 @@ erDiagram
     }
     service_case {
         string case_id PK
-        string column_count "28 columns"
+        string column_count "31 columns"
     }
     content_topic_catalog {
         string reference "catalogue in data_model"

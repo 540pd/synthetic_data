@@ -7,7 +7,7 @@ erDiagram
     customer_360 {
         string customer_id PK
         date as_of_date PK
-        string column_count "90 columns"
+        string column_count "91 columns"
     }
     customer_audience {
         string audience_id PK,FK
