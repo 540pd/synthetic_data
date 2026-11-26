@@ -62,6 +62,7 @@ digital_event,order_value,number,false,false,,none,,,,Order value (purchase)
 digital_event,engagement_time_ms,integer,false,false,,none,,,,Foreground time on the page before this event
 digital_event,scroll_depth_pct,integer,false,false,,none,,,,Scroll depth reached (scroll events)
 service_case,case_id,string,true,true,,none,,,,<source_system>:<source_object>:<service request id>
+service_case,parent_case_id,string,false,false,service_case.case_id,none,,,,The case this one follows up (Pega parent service request)
 service_case,source_system,string,true,false,,none,,,,Source system
 service_case,source_object,string,true,false,,none,,,,Source object
 service_case,source_record_id,string,true,false,,none,,,,Service request id as delivered
@@ -72,12 +73,12 @@ service_case,contact_email_ref,string,false,false,,direct,,,,Identity reference 
 service_case,contact_phone_ref,string,false,false,,direct,,,,Identity reference phone:<E.164 phone>
 service_case,opened_at,datetime,true,false,,none,,,,When the consumer contacted care
 service_case,resolved_at,datetime,false,false,,none,,,,When the case was resolved (null while open)
-service_case,status,string,true,false,,none,open;pending;resolved,,,Case status at extract time
+service_case,status,string,true,false,,none,open;pending;resolved;withdrawn,,,Case status at extract time (withdrawn: closed without a reply from the consumer)
 service_case,channel,string,true,false,,none,phone;email;chat;web_form;social,,,Contact channel
 service_case,channel_detail,string,false,false,,none,,,,Channel detail as delivered (e.g. Live Chat)
 service_case,case_type,string,true,false,,none,complaint;enquiry;compliment,,,Kind of contact
-service_case,reason_category,string,true,false,,none,delivery;quality;packaging;product_information;price;returns,,,Reason category
-service_case,reason,string,true,false,,none,damaged_in_transit;item_missing;wrong_item;melted;stale;taste_changed;bloom;pack_too_large;not_resealable;ingredients_nutrition;product_comparison;price_value;return_request,,,Reason (canonical)
+service_case,reason_category,string,true,false,,none,delivery;quality;packaging;product_information;price;returns;sustainability;suitability;praise;case_status,,,Reason category
+service_case,reason,string,true,false,,none,bloom;damaged_in_transit;follow_up;ingredients_nutrition;item_missing;melted;not_resealable;pack_too_large;price_value;product_comparison;product_praise;return_request;sourcing;stale;suitability_allergens;taste_changed;wrong_item,,,Reason (canonical)
 service_case,reason_raw,string,false,false,,none,,,,Reason code as delivered
 service_case,resolution,string,false,false,,none,refund;replacement;coupon;return_label;information;none,,,How the case was resolved
 service_case,verbatim,string,false,false,,quasi,,,,The consumer's own words

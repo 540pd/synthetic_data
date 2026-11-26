@@ -32,6 +32,7 @@
   },
   "x-column-order": [
     "service_request_id",
+    "parent_service_request_id",
     "service_request_created_on",
     "service_request_status",
     "service_request_resolved_on",
@@ -86,6 +87,19 @@
       "x-pii": "none",
       "x-group": "key"
     },
+    "parent_service_request_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Parent service request when this one follows up an earlier case (Pega parent case)",
+      "x-sf-api-name": "parent_service_request_id",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key",
+      "x-references": "service_request_id"
+    },
     "service_request_created_on": {
       "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$",
       "type": "string",
@@ -100,7 +114,9 @@
       "enum": [
         "Open",
         "Pending-Customer",
-        "Resolved-Completed"
+        "Pending-Investigation",
+        "Resolved-Completed",
+        "Resolved-Withdrawn"
       ],
       "type": "string",
       "description": "Case status at extract time",
@@ -172,7 +188,11 @@
         "Packaging",
         "Product Information",
         "Price",
-        "Returns"
+        "Returns",
+        "Sustainability",
+        "Suitability",
+        "Praise",
+        "Case Status"
       ],
       "type": "string",
       "description": "Reason category",

@@ -20,6 +20,7 @@
   "x-column-order": [
     "as_of_date",
     "service_request_id",
+    "parent_service_request_id",
     "service_request_created_on",
     "service_request_status",
     "service_request_resolved_on",
@@ -85,6 +86,21 @@
         ]
       }
     },
+    "parent_service_request_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Parent service request when this one follows up an earlier case (Pega parent case)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "parent_service_request_id",
+      "x-standardization": {
+        "from": "parent_service_request_id",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
     "service_request_created_on": {
       "type": "string",
       "format": "date-time",
@@ -106,7 +122,9 @@
       "x-raw-allowed-values": [
         "Open",
         "Pending-Customer",
-        "Resolved-Completed"
+        "Pending-Investigation",
+        "Resolved-Completed",
+        "Resolved-Withdrawn"
       ],
       "x-standardization": {
         "from": "service_request_status",
@@ -193,7 +211,11 @@
         "Packaging",
         "Product Information",
         "Price",
-        "Returns"
+        "Returns",
+        "Sustainability",
+        "Suitability",
+        "Praise",
+        "Case Status"
       ],
       "x-standardization": {
         "from": "reason_code_category",
@@ -552,12 +574,16 @@
         "null"
       ],
       "enum": [
+        "case_status",
         "delivery",
         "packaging",
+        "praise",
         "price",
         "product_information",
         "quality",
         "returns",
+        "suitability",
+        "sustainability",
         null
       ],
       "description": "Reason category (shared value list)",
@@ -580,6 +606,7 @@
       "enum": [
         "bloom",
         "damaged_in_transit",
+        "follow_up",
         "ingredients_nutrition",
         "item_missing",
         "melted",
@@ -587,8 +614,11 @@
         "pack_too_large",
         "price_value",
         "product_comparison",
+        "product_praise",
         "return_request",
+        "sourcing",
         "stale",
+        "suitability_allergens",
         "taste_changed",
         "wrong_item",
         null
@@ -614,9 +644,10 @@
         "open",
         "pending",
         "resolved",
+        "withdrawn",
         null
       ],
-      "description": "Case status: open / pending / resolved",
+      "description": "Case status: open / pending (waiting on the consumer or an investigation) / resolved / withdrawn (closed without a reply)",
       "x-harmonized-type": "string",
       "x-standardization": {
         "from": "service_request_status",

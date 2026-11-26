@@ -63,7 +63,11 @@ phases:
     explore_topics: {ingredient_sourcing: 0.55, sustainability: 0.3, indulgence_treats: 0.15}
     pages_per_explore: [1, 2]
 
+care:                                                  # asks care where the ingredients come from
+  - {phase: window, reason: question_sourcing}
+
 constraints:
+  window.care_sustainability_cases: ">= 1"              # HS04_CARE_SOURCING_QUESTIONS
   baseline.sourcing_claim_units: "== 0"                  # claim-bearing products are new in the window
   window.sourcing_claim_units: ">= 4"                    # HS04_ORD_CLAIM_SHIFT (new)
   baseline.theme_views.values: "== 0"
@@ -79,6 +83,7 @@ boundary:
     window.theme_views.values: "== 2"
 
 expect:
-  must_trigger: [HS04_WEB_VALUES_CONTENT, HS04_ORD_CLAIM_SHIFT, HS04_PROFILE_DECLARED_VALUES, HS04_ORD_SPEND_HELD]
+  must_trigger: [HS04_WEB_VALUES_CONTENT, HS04_ORD_CLAIM_SHIFT, HS04_PROFILE_DECLARED_VALUES, HS04_ORD_SPEND_HELD, HS04_CARE_SOURCING_QUESTIONS]
   must_not: [HS04_COUNTER_PROMO_SWITCH, HS04_COUNTER_CATEGORY_EXIT, HS01_WEB_THEME_MIX, HS01_PROFILE_DECLARED_BALANCE]
+  identity_tolerance: {HS04_CARE_SOURCING_QUESTIONS: 0.2}     # lost only when care cannot tie the case to the customer
   golden: {hs04_status: supported, audience: hs04_values_led, hs01_status: "!supported", need_state.primary_use_case: HS04, need_state.confidence: high, hs08_status: "!supported", hs02_status: "!supported", hs03_status: "!supported", hs05_status: "!supported", hs09_status: "!supported", hs10_status: "!supported"}

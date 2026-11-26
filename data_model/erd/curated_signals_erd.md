@@ -30,7 +30,7 @@ erDiagram
     customer_service_monthly {
         string customer_id PK,FK
         string month PK
-        string column_count "14 columns"
+        string column_count "18 columns"
     }
     customer_signal_change {
         string customer_id PK,FK

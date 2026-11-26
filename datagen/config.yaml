@@ -87,6 +87,19 @@ care:
     digital_without_phone: 0.30       # email / chat / web / social contacts with no phone captured
     duplicate_export_rows: 2          # export join defect seen in the client's sample: one request id, two consumers
   open_if_after: 3                    # cases raised in the last 3 days before the extract may still be open
+  compliment_rate: 0.004              # per known customer per month: unprompted praise for a product they buy
+  lifecycle:                          # Pega standard statuses (one snapshot: the status the case has on the extract date)
+    investigate: [quality_taste_change, quality_bloom]   # sent to quality assurance with the lot: Pending-Investigation
+    investigation_days: [5, 18]
+    pending_customer: 0.30            # return requests / packaging complaints waiting on the consumer first (photo, address, lot)
+    pending_customer_hours: [24, 96]
+    withdrawn: 0.10                   # questions and packaging complaints where the consumer never replies:
+    withdrawn_after_days: 7           #   Resolved-Withdrawn after a week, resolution No Action
+    follow_up: 0.35                   # a case open more than follow_up_after_hours: the consumer chases it (a child request)
+    follow_up_after_hours: 48
+  verbatim_style:                     # how consumers write: an opener and a closer around the reason's own words
+    openers: ["", "", "Hi, ", "Hello, ", "Hi there. ", "Good morning. ", "I am writing because ", "Quick question: "]
+    closers: ["", "", "", " Thanks.", " Thank you.", " Please let me know.", " Can you help?", " Very disappointed.", " Kind regards."]
   credit_case:                        # Salesforce credit reason -> Pega reason
     damaged_in_transit: delivery_damaged
     missing_item: delivery_missing
@@ -95,28 +108,57 @@ care:
     quality_issue: quality_stale
   reasons:
     delivery_damaged: {level0: Complaint, category: Delivery, code: Damaged in Transit, resolution: Refund,
-                       verbatim: ["My order arrived with the {product} crushed and the box torn.", "The {product} in my delivery was damaged when it arrived."]}
+                       verbatim: ["My order arrived with the {product} crushed and the box torn.", "The {product} in my delivery was damaged when it arrived.",
+                                  "Order {order} came today and the {product} was broken, the outer box looked like it had been dropped.",
+                                  "the {product} was squashed in the parcel, not something I can give as a gift"]}
     delivery_missing: {level0: Complaint, category: Delivery, code: Item Missing, resolution: Refund,
-                       verbatim: ["My order arrived without the {product}.", "The {product} was missing from my delivery."]}
+                       verbatim: ["My order arrived without the {product}.", "The {product} was missing from my delivery.",
+                                  "I was charged for the {product} on order {order} but it was not in the box.",
+                                  "Everything arrived except the {product}. Was it sent separately?"]}
     delivery_wrong_item: {level0: Complaint, category: Delivery, code: Wrong Item Received, resolution: Refund,
-                          verbatim: ["I ordered the {product} but received something else."]}
+                          verbatim: ["I ordered the {product} but received something else.", "Order {order} had a different product instead of the {product}.",
+                                     "wrong item in my delivery, I wanted the {product}"]}
     quality_melted: {level0: Complaint, category: Quality, code: Melted on Arrival, resolution: Refund, lot: true,
-                     verbatim: ["The {product} had melted by the time it arrived.", "My {product} arrived soft and misshapen from the heat."]}
+                     verbatim: ["The {product} had melted by the time it arrived.", "My {product} arrived soft and misshapen from the heat.",
+                                "The parcel was left in the sun and the {product} is completely melted.", "{product} arrived as one melted block, it was 90 degrees here."]}
     quality_stale: {level0: Complaint, category: Quality, code: Stale / Not Fresh, resolution: Refund, lot: true,
-                    verbatim: ["The {product} tasted stale even though it was well within date."]}
+                    verbatim: ["The {product} tasted stale even though it was well within date.", "The {product} was hard and dry, the best before date is months away.",
+                               "Opened the {product} today and it is not fresh at all."]}
     quality_taste_change: {level0: Complaint, category: Quality, code: Taste Changed, resolution: Coupon, lot: true,
-                           verbatim: ["The {product} does not taste the way it used to. Has the recipe changed?", "I have bought the {product} for years and the taste is not the same any more."]}
-    quality_bloom: {level0: Complaint, category: Quality, code: Colour Change / White Layer, resolution: Coupon, lot: true,
-                    verbatim: ["The {product} has developed a whitish layer on its surface and does not have the smooth texture I normally expect."]}
+                           verbatim: ["The {product} does not taste the way it used to. Has the recipe changed?", "I have bought the {product} for years and the taste is not the same any more.",
+                                      "Something is different about the {product}. It is sweeter and the texture is not the same.",
+                                      "The {product} used to be my favourite but the last few have tasted off. Did you change something?"]}
+    quality_bloom: {level0: Complaint, category: Quality, code: Colour Change / White Layer, resolution: Replacement, lot: true,
+                    verbatim: ["The {product} has developed a whitish layer on its surface and does not have the smooth texture I normally expect.",
+                               "There is a grey film on the {product}. Is it safe to eat?", "My {product} has white streaks on it and tastes chalky."]}
     packaging_too_large: {level0: Complaint, category: Packaging, code: Pack Size Too Large, resolution: Information Provided, lot: true,
-                          verbatim: ["The {product} is too big for us now; half of it goes stale before we finish it.", "Is there a smaller version of the {product}? The family pack is too much for two of us."]}
+                          verbatim: ["The {product} is too big for us now; half of it goes stale before we finish it.", "Is there a smaller version of the {product}? The family pack is too much for two of us.",
+                                     "We end up throwing half of the {product} away. A smaller pack would be better.",
+                                     "the kids have left home and the {product} family size is just too much"]}
     packaging_not_resealable: {level0: Complaint, category: Packaging, code: Not Resealable, resolution: Information Provided, lot: true,
-                               verbatim: ["Once opened the {product} cannot be closed again and goes soft."]}
+                               verbatim: ["Once opened the {product} cannot be closed again and goes soft.", "The {product} bag has no reseal strip, it goes stale in two days."]}
     question_ingredients: {level0: Enquiry, category: Product Information, code: Ingredients / Nutrition, resolution: Information Provided,
-                           verbatim: ["How much sugar is in the {product} compared with the lighter range?", "Can you tell me what is in the {product}?"]}
+                           verbatim: ["How much sugar is in the {product} compared with the lighter range?", "Can you tell me what is in the {product}?",
+                                      "How many calories are in one serving of the {product}?", "Is the {product} high in protein or is that just the label?"]}
     question_compare: {level0: Enquiry, category: Product Information, code: Product Comparison, resolution: Information Provided,
-                       verbatim: ["What is the difference between the {product} and the better-for-you version?", "Which is the healthier choice, the {product} or the wellness range?"]}
+                       verbatim: ["What is the difference between the {product} and the better-for-you version?", "Which is the healthier choice, the {product} or the wellness range?",
+                                  "I can not decide between the {product} and the lighter one. What would you recommend?",
+                                  "Is the wellness version as good as the {product}? I do not want to give up the taste."]}
     question_price: {level0: Enquiry, category: Price, code: Price / Value, resolution: Information Provided,
-                     verbatim: ["Why does the {product} cost more than the alternative? Is it worth it?"]}
+                     verbatim: ["Why does the {product} cost more than the alternative? Is it worth it?", "The {product} has gone up in price again, why?"]}
+    question_sourcing: {level0: Enquiry, category: Sustainability, code: Sourcing / Sustainability, resolution: Information Provided,
+                        verbatim: ["Is the cocoa in the {product} sustainably sourced?", "Is the packaging of the {product} recyclable?",
+                                   "What certification does the {product} have? I am trying to buy more responsibly.",
+                                   "Where do the ingredients in the {product} come from? Are the farmers paid fairly?"]}
+    question_suitability: {level0: Enquiry, category: Suitability, code: Suitability / Allergens, resolution: Information Provided,
+                           verbatim: ["Is the {product} suitable for young children?", "Does the {product} contain nuts? We have a toddler now.",
+                                      "Can I use the {product} while breastfeeding?", "Is the {product} safe for a baby's sensitive skin?"]}
+    compliment_product: {level0: Compliment, category: Praise, code: Product Praise, resolution: No Action,
+                         verbatim: ["Just wanted to say the {product} is still the best, we buy it every week.", "Love the {product}, please never change it!",
+                                    "The {product} has been part of our Friday night for years. Thank you."]}
+    follow_up: {level0: Enquiry, category: Case Status, code: Case Follow-up, resolution: Information Provided,
+                verbatim: ["I contacted you a few days ago about the {product} and have not heard back.", "Any update on my case about the {product}?",
+                           "Still waiting for a reply about the {product}, this is my second message."]}
     return_request: {level0: Enquiry, category: Returns, code: Return Request, resolution: Return Label,
-                     verbatim: ["I would like to return the {product}; it did not suit me."]}
+                     verbatim: ["I would like to return the {product}; it did not suit me.", "The {product} gave me a rash, can I send it back?",
+                                "Can I return the {product}? The shade is wrong for me."]}

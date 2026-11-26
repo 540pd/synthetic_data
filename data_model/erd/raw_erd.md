@@ -15,7 +15,7 @@ erDiagram
     }
     pega_service_request {
         string service_request_id PK
-        string column_count "27 columns"
+        string column_count "28 columns"
     }
     salesforce_order {
         string Id PK

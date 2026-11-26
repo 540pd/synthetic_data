@@ -24,6 +24,12 @@
                 "trim"
               ]
             },
+            "parent_service_request_id": {
+              "from": "parent_service_request_id",
+              "transform": [
+                "trim"
+              ]
+            },
             "service_request_created_on": {
               "from": "service_request_created_on",
               "transform": [

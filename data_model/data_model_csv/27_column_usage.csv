@@ -159,6 +159,7 @@ Raw,pega_service_request,contact_origin_l1_desc,Used downstream,harmonize.py,peg
 Raw,pega_service_request,contact_origin_l2_desc,Used downstream,harmonize.py,pega_service_request.contact_origin_l2_desc,,1
 Raw,pega_service_request,lot_number,Used downstream,harmonize.py,pega_service_request.lot_number,,1
 Raw,pega_service_request,order_reference,Used downstream,harmonize.py,pega_service_request.order_reference,,1
+Raw,pega_service_request,parent_service_request_id,Used downstream,harmonize.py,pega_service_request.parent_service_request_id,,1
 Raw,pega_service_request,plant_location,Used downstream,harmonize.py,pega_service_request.plant_location,,1
 Raw,pega_service_request,product_brand,Used downstream,harmonize.py,pega_service_request.product_brand,,1
 Raw,pega_service_request,product_description,Used downstream,harmonize.py,pega_service_request.product_description,,1
@@ -590,6 +591,7 @@ Harmonized,pega_service_request,contact_origin_l1_desc,Analysis only,,,,0
 Harmonized,pega_service_request,contact_origin_l2_desc,Used downstream,build_curated_domain.py,service_case.channel_detail,,1
 Harmonized,pega_service_request,lot_number,Used downstream,build_curated_domain.py,service_case.lot_number,,1
 Harmonized,pega_service_request,order_reference,Used downstream,build_curated_domain.py; check_plausibility.py,service_case.order_number_ref,plausibility rules,2
+Harmonized,pega_service_request,parent_service_request_id,Used downstream,build_curated_domain.py; check_plausibility.py,service_case.parent_case_id,plausibility rules,2
 Harmonized,pega_service_request,plant_location,Used downstream,build_curated_domain.py,service_case.plant_location,,1
 Harmonized,pega_service_request,product_brand,Used downstream,build_curated_domain.py,service_case.product_brand,,1
 Harmonized,pega_service_request,product_description,Analysis only,,,,0
@@ -809,10 +811,12 @@ Curated,customer_registry,identifier_count,Used downstream,build_golden.py,custo
 Curated,customer_service_monthly,as_of_date,Used downstream,build_golden.py,,,0
 Curated,customer_service_monthly,cases,Used downstream,build_golden.py,customer_360.care_cases_window,,1
 Curated,customer_service_monthly,complaints,Used downstream,build_golden.py,customer_360.care_complaints_window,,1
+Curated,customer_service_monthly,compliments,Used downstream,build_golden.py,customer_360.care_compliments_window,,1
 Curated,customer_service_monthly,customer_id,Used downstream,build_golden.py,,,0
 Curated,customer_service_monthly,delivery_complaints,Analysis only,,,,0
 Curated,customer_service_monthly,favourite_quality_complaints,Used downstream,,,evidence HS05_CARE_FAVOURITE_QUALITY; indicator care_favourite_quality_complaints,2
 Curated,customer_service_monthly,favourite_service_failures,Used downstream,,,evidence HS05_COUNTER_SERVICE_FAILURE; indicator care_favourite_service_failures,2
+Curated,customer_service_monthly,follow_ups,Used downstream,build_golden.py,customer_360.care_follow_ups_window,,1
 Curated,customer_service_monthly,large_pack_packaging_complaints,Used downstream,,,evidence HS02_CARE_LARGE_PACK_FIT; indicator care_large_pack_complaints,2
 Curated,customer_service_monthly,month,Used downstream,build_golden.py,,,0
 Curated,customer_service_monthly,open_cases,Analysis only,,,,0
@@ -820,12 +824,14 @@ Curated,customer_service_monthly,packaging_complaints,Analysis only,,,,0
 Curated,customer_service_monthly,product_questions,Used downstream,,,evidence HS09_CARE_COMPARISON_QUESTIONS; indicator care_product_questions,2
 Curated,customer_service_monthly,quality_complaints,Analysis only,,,,0
 Curated,customer_service_monthly,service_failures,Analysis only,,,,0
+Curated,customer_service_monthly,sourcing_questions,Used downstream,,,evidence HS04_CARE_SOURCING_QUESTIONS; indicator care_sourcing_questions,2
+Curated,customer_service_monthly,suitability_questions,Used downstream,,,evidence HS10_CARE_SUITABILITY_QUESTIONS; indicator care_suitability_questions,2
 Curated,customer_signal_change,as_of_date,Used downstream,build_golden.py,customer_features.as_of_date,,1
 Curated,customer_signal_change,baseline_period,Used downstream,build_golden.py,customer_features.baseline_period,,1
-Curated,customer_signal_change,baseline_value,Used downstream,build_golden.py,customer_features.abandoned_cart_adds_baseline; customer_features.anonymous_session_share_baseline; customer_features.avg_order_value_baseline; customer_features.basket_mix_shift_baseline; customer_features.beginner_content_views_baseline; customer_features.better_for_you_units_baseline; customer_features.care_favourite_quality_complaints_baseline; customer_features.care_favourite_service_failures_baseline; customer_features.care_large_pack_complaints_baseline; customer_features.care_product_questions_baseline; customer_features.content_mix_shift_baseline; customer_features.family_pack_orders_baseline (+29 more),,41
+Curated,customer_signal_change,baseline_value,Used downstream,build_golden.py,customer_features.abandoned_cart_adds_baseline; customer_features.anonymous_session_share_baseline; customer_features.avg_order_value_baseline; customer_features.basket_mix_shift_baseline; customer_features.beginner_content_views_baseline; customer_features.better_for_you_units_baseline; customer_features.care_favourite_quality_complaints_baseline; customer_features.care_favourite_service_failures_baseline; customer_features.care_large_pack_complaints_baseline; customer_features.care_product_questions_baseline; customer_features.care_sourcing_questions_baseline; customer_features.care_suitability_questions_baseline (+31 more),,43
 Curated,customer_signal_change,change,Analysis only,,,,0
 Curated,customer_signal_change,customer_id,Used downstream,build_golden.py,customer_features.customer_id,,1
-Curated,customer_signal_change,direction,Used downstream,build_golden.py,customer_features.abandoned_cart_adds_direction; customer_features.anonymous_session_share_direction; customer_features.avg_order_value_direction; customer_features.basket_mix_shift_direction; customer_features.beginner_content_views_direction; customer_features.better_for_you_units_direction; customer_features.care_favourite_quality_complaints_direction; customer_features.care_favourite_service_failures_direction; customer_features.care_large_pack_complaints_direction; customer_features.care_product_questions_direction; customer_features.content_mix_shift_direction; customer_features.family_pack_orders_direction (+29 more),,41
+Curated,customer_signal_change,direction,Used downstream,build_golden.py,customer_features.abandoned_cart_adds_direction; customer_features.anonymous_session_share_direction; customer_features.avg_order_value_direction; customer_features.basket_mix_shift_direction; customer_features.beginner_content_views_direction; customer_features.better_for_you_units_direction; customer_features.care_favourite_quality_complaints_direction; customer_features.care_favourite_service_failures_direction; customer_features.care_large_pack_complaints_direction; customer_features.care_product_questions_direction; customer_features.care_sourcing_questions_direction; customer_features.care_suitability_questions_direction (+31 more),,43
 Curated,customer_signal_change,excess_change,Analysis only,,,,0
 Curated,customer_signal_change,expected_change,Analysis only,,,,0
 Curated,customer_signal_change,indicator_code,Used downstream,build_golden.py,,,0
@@ -833,7 +839,7 @@ Curated,customer_signal_change,seasonal_adjusted,Analysis only,,,,0
 Curated,customer_signal_change,source_domain,Analysis only,,,,0
 Curated,customer_signal_change,threshold,Analysis only,,,,0
 Curated,customer_signal_change,window_period,Used downstream,build_golden.py,customer_features.window_period,,1
-Curated,customer_signal_change,window_value,Used downstream,build_golden.py,customer_360.indulgent_small_pack_share; customer_features.abandoned_cart_adds_window; customer_features.anonymous_session_share_window; customer_features.avg_order_value_window; customer_features.basket_mix_shift_window; customer_features.beginner_content_views_window; customer_features.better_for_you_units_window; customer_features.care_favourite_quality_complaints_window; customer_features.care_favourite_service_failures_window; customer_features.care_large_pack_complaints_window; customer_features.care_product_questions_window; customer_features.content_mix_shift_window (+30 more),,42
+Curated,customer_signal_change,window_value,Used downstream,build_golden.py,customer_360.indulgent_small_pack_share; customer_features.abandoned_cart_adds_window; customer_features.anonymous_session_share_window; customer_features.avg_order_value_window; customer_features.basket_mix_shift_window; customer_features.beginner_content_views_window; customer_features.better_for_you_units_window; customer_features.care_favourite_quality_complaints_window; customer_features.care_favourite_service_failures_window; customer_features.care_large_pack_complaints_window; customer_features.care_product_questions_window; customer_features.care_sourcing_questions_window (+32 more),,44
 Curated,customer_web_activity_monthly,abandoned_cart_adds,Used downstream,,,evidence HS09_COUNTER_TREATS_CONTINUE; evidence HS09_ORD_HESITATION; evidence HS09_WEB_CART_NO_BUY; indicator abandoned_cart_adds,4
 Curated,customer_web_activity_monthly,active_days,Analysis only,,,,0
 Curated,customer_web_activity_monthly,anonymous_sessions,Used downstream,,,evidence HS03_IDENTITY_PROGRESSION; indicator anonymous_session_share,2
@@ -1083,7 +1089,7 @@ Curated,sales_order_line,source_system,Kept for tracing,,,,0
 Curated,sales_order_line,unit_price,Analysis only,,,,0
 Curated,service_case,as_of_date,Used downstream,build_curated_signals.py; build_golden.py,,,0
 Curated,service_case,case_id,Used downstream,build_curated_signals.py,,,0
-Curated,service_case,case_type,Used downstream,build_curated_signals.py,customer_service_monthly.complaints,,1
+Curated,service_case,case_type,Used downstream,build_curated_signals.py; build_golden.py,customer_360.has_open_complaint; customer_service_monthly.complaints; customer_service_monthly.compliments; customer_service_monthly.follow_ups; customer_service_monthly.sourcing_questions; customer_service_monthly.suitability_questions,,6
 Curated,service_case,channel,Used downstream,build_curated_signals.py; build_golden.py,,,0
 Curated,service_case,channel_detail,Analysis only,,,,0
 Curated,service_case,contact_email_ref,Kept for tracing,,,,0
@@ -1093,20 +1099,21 @@ Curated,service_case,identity_match_rule,Kept for tracing,,,,0
 Curated,service_case,lot_number,Analysis only,,,,0
 Curated,service_case,opened_at,Used downstream,build_curated_signals.py; build_golden.py,customer_360.last_care_contact_at; customer_service_monthly.month,,2
 Curated,service_case,order_number_ref,Used downstream,build_curated_signals.py,,,0
+Curated,service_case,parent_case_id,Used downstream,,customer_service_monthly.follow_ups,,1
 Curated,service_case,plant_location,Analysis only,,,,0
 Curated,service_case,product_brand,Analysis only,,,,0
 Curated,service_case,product_sku,Used downstream,build_curated_signals.py,,,0
 Curated,service_case,product_sub_brand,Analysis only,,,,0
 Curated,service_case,purchase_point,Analysis only,,,,0
 Curated,service_case,reason,Used downstream,build_curated_signals.py,customer_service_monthly.favourite_quality_complaints; customer_service_monthly.service_failures,,2
-Curated,service_case,reason_category,Used downstream,build_curated_signals.py,customer_service_monthly.delivery_complaints; customer_service_monthly.packaging_complaints; customer_service_monthly.product_questions; customer_service_monthly.quality_complaints; customer_service_monthly.service_failures,,5
+Curated,service_case,reason_category,Used downstream,build_curated_signals.py,customer_service_monthly.delivery_complaints; customer_service_monthly.follow_ups; customer_service_monthly.packaging_complaints; customer_service_monthly.product_questions; customer_service_monthly.quality_complaints; customer_service_monthly.service_failures; customer_service_monthly.sourcing_questions; customer_service_monthly.suitability_questions,,8
 Curated,service_case,reason_raw,Kept for tracing,,,,0
 Curated,service_case,resolution,Analysis only,,,,0
 Curated,service_case,resolved_at,Analysis only,,,,0
 Curated,service_case,source_object,Kept for tracing,,,,0
 Curated,service_case,source_record_id,Used downstream,build_golden.py,,,0
 Curated,service_case,source_system,Kept for tracing,,,,0
-Curated,service_case,status,Used downstream,build_curated_signals.py; build_golden.py,customer_360.open_care_cases; customer_service_monthly.open_cases,,2
+Curated,service_case,status,Used downstream,build_curated_signals.py; build_golden.py,customer_360.has_open_complaint; customer_360.open_care_cases; customer_service_monthly.open_cases,,3
 Curated,service_case,verbatim,Analysis only,,,,0
 Golden,customer_360,acquisition_channel,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,age_band,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
@@ -1122,6 +1129,8 @@ Golden,customer_360,can_personalize,Terminal (consumed by Athena / activation),A
 Golden,customer_360,can_sms,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,care_cases_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,care_complaints_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
+Golden,customer_360,care_compliments_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
+Golden,customer_360,care_follow_ups_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,consent_updated_at,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,country_code,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,customer_id,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
@@ -1132,6 +1141,7 @@ Golden,customer_360,first_order_at,Terminal (consumed by Athena / activation),At
 Golden,customer_360,first_seen_at,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,full_name,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,gender_identity,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
+Golden,customer_360,has_open_complaint,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,has_web_login,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,hs01_counter_evidence,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,hs01_sources_converging,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
@@ -1205,6 +1215,7 @@ Golden,customer_audience,entered_at,Terminal (consumed by Athena / activation),A
 Golden,customer_audience,is_activatable,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_audience),,activation export,1
 Golden,customer_audience,qualifying_evidence,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_audience),,activation export,1
 Golden,customer_audience,rule_version,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_audience),,activation export,1
+Golden,customer_audience,suppression_reason,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_audience),,activation export,1
 Golden,customer_audience,use_case,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_audience),,activation export,1
 Golden,customer_features,abandoned_cart_adds_baseline,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,abandoned_cart_adds_direction,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
@@ -1238,6 +1249,12 @@ Golden,customer_features,care_large_pack_complaints_window,Terminal (consumed by
 Golden,customer_features,care_product_questions_baseline,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,care_product_questions_direction,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,care_product_questions_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
+Golden,customer_features,care_sourcing_questions_baseline,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
+Golden,customer_features,care_sourcing_questions_direction,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
+Golden,customer_features,care_sourcing_questions_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
+Golden,customer_features,care_suitability_questions_baseline,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
+Golden,customer_features,care_suitability_questions_direction,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
+Golden,customer_features,care_suitability_questions_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,content_mix_shift_baseline,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,content_mix_shift_direction,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,content_mix_shift_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0

@@ -15,6 +15,7 @@ HS04,HS04_PROFILE_DECLARED_VALUES,profile,individual,false,supporting,Declared v
 HS04,HS04_ORD_SPEND_HELD,orders,individual,false,supporting,Spend held while switching: the change is not price-driven,direction(spend_total) in (stable; rising; new),spend_total
 HS04,HS04_COUNTER_PROMO_SWITCH,orders,individual,true,core,The claim shift is explained by promotions,window(promotion_order_share) >= 0.5 AND direction(sourcing_claim_units) in (rising; new),promotion_order_share;sourcing_claim_units
 HS04,HS04_COUNTER_CATEGORY_EXIT,orders,individual,true,core,Leaving the category rather than changing within it,direction(orders_total) = stopped,orders_total
+HS04,HS04_CARE_SOURCING_QUESTIONS,care,individual,false,supporting,Questions to care about where ingredients come from or how products are certified: the value is being acted on,window(care_sourcing_questions) >= 1,care_sourcing_questions
 HS08,HS08_ORD_GAP_AND_RETURN,orders,individual,false,core,"Stop-start purchasing: a lapse followed by a return, not abandonment",window(order_gap_return) >= 1,order_gap_return
 HS08,HS08_WEB_RETURN_TO_BASICS,web,individual,false,core,Repeated beginner content despite prior activity,window(beginner_content_views) >= 2,beginner_content_views
 HS08,HS08_ORD_SIMPLER_REENTRY,orders,individual,false,supporting,Smaller re-entry purchases or simpler formats,window(order_gap_return) >= 1 AND window(avg_order_value) < baseline(avg_order_value),order_gap_return;avg_order_value
@@ -38,6 +39,7 @@ HS10,HS10_PROFILE_LIFE_STAGE_CHANGE,profile,individual,false,core,A recorded lif
 HS10,HS10_ORD_BASKET_SHIFT,orders,individual,false,core,The category and tier mix changes after the transition,window(basket_mix_shift) >= 0.5,basket_mix_shift
 HS10,HS10_WEB_CONTENT_SHIFT,web,individual,false,core,Content interests move with the transition,window(content_mix_shift) >= 0.5,content_mix_shift
 HS10,HS10_COUNTER_CATEGORY_EXIT,orders,individual,true,core,The customer leaves rather than adapts,direction(orders_total) = stopped,orders_total
+HS10,HS10_CARE_SUITABILITY_QUESTIONS,care,individual,false,supporting,"Questions to care about whether familiar products suit the new household (a young child, allergens, sensitive skin)",window(care_suitability_questions) >= 1,care_suitability_questions
 HS05,HS05_ORD_FAVOURITE_DECLINING,orders,individual,false,core,"A long-standing favourite bought less, but still bought",direction(favourite_category_orders) = declining AND window(favourite_category_orders) >= 1,favourite_category_orders
 HS05,HS05_WEB_ATTACHMENT_KEPT,web,individual,false,core,Attachment to the favourite continues in content while it is bought less,baseline(theme_views_treat_occasion) >= 1 AND window(theme_views_treat_occasion) >= 2 AND direction(favourite_category_orders) = declining,theme_views_treat_occasion;favourite_category_orders
 HS05,HS05_COUNTER_CATEGORY_EXIT,orders,individual,true,core,The favourite is dropped,direction(favourite_category_orders) = stopped,favourite_category_orders

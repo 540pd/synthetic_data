@@ -209,6 +209,17 @@
       "indicators": "orders_total"
     },
     {
+      "use_case": "HS04",
+      "evidence_code": "HS04_CARE_SOURCING_QUESTIONS",
+      "evidence_source": "care",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "Questions to care about where ingredients come from or how products are certified: the value is being acted on",
+      "rule": "window(care_sourcing_questions) >= 1",
+      "indicators": "care_sourcing_questions"
+    },
+    {
       "use_case": "HS08",
       "evidence_code": "HS08_ORD_GAP_AND_RETURN",
       "evidence_source": "orders",
@@ -460,6 +471,17 @@
       "brief_requirement": "The customer leaves rather than adapts",
       "rule": "direction(orders_total) = stopped",
       "indicators": "orders_total"
+    },
+    {
+      "use_case": "HS10",
+      "evidence_code": "HS10_CARE_SUITABILITY_QUESTIONS",
+      "evidence_source": "care",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "Questions to care about whether familiar products suit the new household (a young child, allergens, sensitive skin)",
+      "rule": "window(care_suitability_questions) >= 1",
+      "indicators": "care_suitability_questions"
     },
     {
       "use_case": "HS05",

@@ -523,6 +523,30 @@
       "seasonal_adjust": "false",
       "description": "Service failures on the favourite category reported to care",
       "used_by": "HS05"
+    },
+    {
+      "indicator_code": "care_sourcing_questions",
+      "source_domain": "service",
+      "source_table": "customer_service_monthly",
+      "value_type": "count",
+      "formula": "sum(sourcing_questions)",
+      "threshold": "1",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Sourcing and sustainability questions to care",
+      "used_by": "HS04"
+    },
+    {
+      "indicator_code": "care_suitability_questions",
+      "source_domain": "service",
+      "source_table": "customer_service_monthly",
+      "value_type": "count",
+      "formula": "sum(suitability_questions)",
+      "threshold": "1",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Suitability questions to care (children, allergens, sensitive skin)",
+      "used_by": "HS10"
     }
   ],
   "x-conventions": {

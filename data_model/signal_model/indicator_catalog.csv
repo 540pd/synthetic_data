@@ -40,3 +40,5 @@ care_favourite_quality_complaints,service,customer_service_monthly,count,sum(fav
 care_large_pack_complaints,service,customer_service_monthly,count,sum(large_pack_packaging_complaints),1,,false,Packaging complaints about large packs,HS02
 care_product_questions,service,customer_service_monthly,count,sum(product_questions),1,,false,Product and price questions to care,HS09
 care_favourite_service_failures,service,customer_service_monthly,count,sum(favourite_service_failures),1,,false,Service failures on the favourite category reported to care,HS05
+care_sourcing_questions,service,customer_service_monthly,count,sum(sourcing_questions),1,,false,Sourcing and sustainability questions to care,HS04
+care_suitability_questions,service,customer_service_monthly,count,sum(suitability_questions),1,,false,"Suitability questions to care (children, allergens, sensitive skin)",HS10

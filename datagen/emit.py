@@ -427,16 +427,40 @@ SECTOR = {"Chocolate": "Confectionery", "Cookies": "Biscuits", "Beauty": "Person
 pega_dt = lambda dt: dt.strftime("%Y-%m-%d %H:%M:%S") if dt else ""
 
 
-def _pega_row(cfg: Config, case, sr_id: str, person: dict, order_no: str, shop: str) -> dict:
+def _status(cfg: Config, case) -> str:
+    """Pega standard status on the extract date."""
+    if case.resolved_at:
+        return "Resolved-Withdrawn" if case.withdrawn else "Resolved-Completed"
+    last = datetime.combine(cfg.data_through, datetime.max.time())
+    return case.pending if case.pending and (last - case.at) >= timedelta(days=1) else "Open"     # triaged after a day
+
+
+def _verbatim(cfg: Config, case, spec: dict, product: str, order_no: str) -> str:
+    """The consumer's words: the reason's own sentence, sometimes with a greeting before and a sign-off after."""
+    from .care import life_rng
+    st, r = cfg.care["verbatim_style"], life_rng(case.at, "words:" + case.reason)
+    core = spec["verbatim"][case.verbatim_no].format(product=product, order=order_no or "my order")
+    openers = [o for o in st["openers"] if spec["level0"] == "Complaint" or o != "I am writing because "]
+    openers = [o for o in openers if spec["level0"] == "Enquiry" or o != "Quick question: "]
+    closers = [c for c in st["closers"] if spec["level0"] == "Complaint" or c not in (" Very disappointed.", " Can you help?")]
+    o, c = openers[int(r.integers(len(openers)))], closers[int(r.integers(len(closers)))]
+    if o.endswith(("because ", ": ", ", ")):
+        core = core[0].lower() + core[1:]
+    else:
+        core = core[0].upper() + core[1:]
+    return o + core + c
+
+
+def _pega_row(cfg: Config, case, sr_id: str, person: dict, order_no: str, shop: str, parent_id: str = "") -> dict:
     spec = cfg.care["reasons"][case.reason]
     s = case.sku
     product = s["product_name"] if s else "product"
-    return {"service_request_id": sr_id, "service_request_created_on": pega_dt(case.at),
-            "service_request_status": "Resolved-Completed" if case.resolved_at else "Open",
+    return {"service_request_id": sr_id, "parent_service_request_id": parent_id, "service_request_created_on": pega_dt(case.at),
+            "service_request_status": _status(cfg, case),
             "service_request_resolved_on": pega_dt(case.resolved_at), "contact_origin_l1_desc": case.channel,
             "contact_origin_l2_desc": case.channel_detail, "reason_code_level_0": spec["level0"], "reason_code_category": spec["category"],
-            "reason_code": spec["code"], "resolution_type": spec["resolution"] if case.resolved_at else "",
-            "verbatim": spec["verbatim"][case.verbatim_no].format(product=product),
+            "reason_code": spec["code"], "resolution_type": ("No Action" if case.withdrawn else spec["resolution"]) if case.resolved_at else "",
+            "verbatim": _verbatim(cfg, case, spec, product, order_no),
             "product_brand": s["brand"] if s else "", "product_sub_brand": s["sub_brand"] if s else "",
             "product_description": f"{s['brand']}-{s['sub_brand']}" if s else "", "product_sku": s["sku"] if s else "",
             "product_kic_num": f"KIC-{800101 + list(catalog.SKUS).index(s['sku'])}" if s else "",
@@ -467,17 +491,21 @@ def service_requests(cfg: Config, users: list[User]) -> list[dict]:
     for prof_no in sorted({u.profile.number for u in users}):
         k = 0
         for u in sorted((u for u in users if u.profile.number == prof_no and u.profile.identity.known), key=lambda u: u.no):
-            for c in u.cases:
+            ids = {}
+            for c in u.cases:                                    # sorted by time: a parent always comes before its follow-up
                 k += 1
+                ids[id(c)] = f"SR-{prof_no:02d}{k:04d}"
                 order_no = f"{prof_no:02d}{c.order.seq:06d}" if c.order is not None else ""
                 given = _as_given(cfg, np.random.default_rng([prof_no, k, 47]), u.person, c.channel)
-                rows.append(_pega_row(cfg, c, f"SR-{prof_no:02d}{k:04d}", given, order_no, f"Online Store ({cfg.host})"))
+                rows.append(_pega_row(cfg, c, ids[id(c)], given, order_no, f"Online Store ({cfg.host})",
+                                      ids[id(c.parent)] if c.parent is not None else ""))
     rng = np.random.default_rng([99, 43])                      # consumers not in the CRM (bought in retail)
     fake = Faker("en_US")
     fake.seed_instance(4399)
     from .care import _case
     last = datetime.combine(cfg.data_through, datetime.max.time())
-    complaints = [r for r, s in cfg.care["reasons"].items() if r not in ("return_request",)]
+    # retail consumers: every reason that fits a shop purchase, in turn (no delivery, return or follow-up)
+    complaints = [r for r, s in cfg.care["reasons"].items() if s["category"] not in ("Delivery", "Returns", "Case Status")]
     m0, m1 = cfg.months("baseline")[0][0], cfg.data_through
     for k in range(1, cfg.care["unknown_cases"] + 1):
         place = catalog.PLACES["US"][int(rng.integers(len(catalog.PLACES["US"])))]
@@ -487,7 +515,7 @@ def service_requests(cfg: Config, users: list[User]) -> list[dict]:
                   "city": place[0], "state": place[1], "country_code": "US"}
         sku = list(catalog.SKUS.values())[int(rng.integers(len(catalog.SKUS)))]
         at = us_calendar.pick_datetime(rng, "session", m0, m1, place[5])
-        c = _case(cfg, rng, min(at, last), complaints[int(rng.integers(len(complaints)))], "unknown", sku, None, last)
+        c = _case(cfg, rng, min(at, last), complaints[(k - 1) % len(complaints)], "unknown", sku, None, last)
         rows.append(_pega_row(cfg, c, f"SR-99{k:04d}", person, "", ["Supermarket", "Convenience Store", "Pharmacy"][int(rng.integers(3))]))
     # export join defect (as in the client's sample): a request repeated with another consumer's details
     known = [r for r in rows if r["service_request_id"][3:5] != "99"]

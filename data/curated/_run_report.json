@@ -84,27 +84,27 @@
       }
     },
     "sales_order": {
-      "rows": 2025,
+      "rows": 2024,
       "quarantined": 0,
       "file": "data/curated/commerce/sales_order.csv",
       "by_source": {
-        "salesforce:Order": 2025
+        "salesforce:Order": 2024
       }
     },
     "sales_order_line": {
-      "rows": 2679,
+      "rows": 2678,
       "quarantined": 0,
       "file": "data/curated/commerce/sales_order_line.csv",
       "by_source": {
-        "salesforce:OrderItem": 2679
+        "salesforce:OrderItem": 2678
       }
     },
     "service_case": {
-      "rows": 162,
+      "rows": 217,
       "quarantined": 0,
       "file": "data/curated/engagement/service_case.csv",
       "by_source": {
-        "pega:service_request": 162
+        "pega:service_request": 217
       }
     }
   },
@@ -142,16 +142,16 @@
       "rows": 9620
     },
     "service_case": {
-      "resolved": 145,
-      "rows": 162
+      "resolved": 200,
+      "rows": 217
     },
     "sales_order": {
-      "resolved": 2025,
-      "rows": 2025
+      "resolved": 2024,
+      "rows": 2024
     },
     "sales_order_line": {
-      "resolved": 2679,
-      "rows": 2679
+      "resolved": 2678,
+      "rows": 2678
     }
   },
   "load_notes": {}

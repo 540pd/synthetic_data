@@ -1,12 +1,13 @@
 api_name,sf_type,required,pii,group,references,picklist_values,description
 service_request_id,string,true,none,key,,,Pega service request (case) id
+parent_service_request_id,string,false,none,key,service_request_id,,Parent service request when this one follows up an earlier case (Pega parent case)
 service_request_created_on,datetime,true,none,case,,,When the consumer contacted care (UTC)
-service_request_status,picklist,true,none,case,,Open;Pending-Customer;Resolved-Completed,Case status at extract time
+service_request_status,picklist,true,none,case,,Open;Pending-Customer;Pending-Investigation;Resolved-Completed;Resolved-Withdrawn,Case status at extract time
 service_request_resolved_on,datetime,false,none,case,,,When the case was resolved (empty while open)
 contact_origin_l1_desc,picklist,true,none,channel,,Phone;Email;Chat;Web;Social Media,Contact channel
 contact_origin_l2_desc,string,false,none,channel,,,Contact channel detail (e.g. Inbound Call / Live Chat)
 reason_code_level_0,picklist,true,none,reason,,Complaint;Enquiry;Compliment,Kind of contact
-reason_code_category,picklist,true,none,reason,,Delivery;Quality;Packaging;Product Information;Price;Returns,Reason category
+reason_code_category,picklist,true,none,reason,,Delivery;Quality;Packaging;Product Information;Price;Returns;Sustainability;Suitability;Praise;Case Status,Reason category
 reason_code,string,true,none,reason,,,Detailed reason (Pega reason tree leaf)
 resolution_type,picklist,false,none,case,,Refund;Replacement;Coupon;Return Label;Information Provided;No Action,How the case was resolved
 verbatim,textarea,false,quasi,case,,,The consumer's own words

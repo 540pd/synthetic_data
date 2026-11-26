@@ -206,6 +206,9 @@ class Expect(Strict):
     # must_not codes a single user may trip by chance (noisy order items); the share of users tripping each must stay at
     # or below the tolerance. Convergence protects the conclusion, so golden expectations still hold for every user.
     chance_tolerance: dict[str, float] = {}
+    # must_trigger care codes a user may miss when the consumer gave care no identifier the CRM knows (another email and no
+    # phone): the case stays unresolved, as in a real feed. The share of users missing each must stay within the tolerance.
+    identity_tolerance: dict[str, float] = {}
     golden: dict[str, str] = {}                 # value, or "!value" for "anything but"; audience: "!id" = not a member
 
 

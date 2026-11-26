@@ -3,11 +3,11 @@
   "stage": "identity",
   "tables": {
     "customer_identity_map": {
-      "rows": 2727,
+      "rows": 2724,
       "quarantined": 0,
       "file": "data/curated/customer/customer_identity_map.csv",
       "by_source": {
-        "None:None": 2727
+        "None:None": 2724
       }
     },
     "customer_registry": {
@@ -19,11 +19,11 @@
       }
     },
     "identity_link": {
-      "rows": 3918,
+      "rows": 3956,
       "quarantined": 0,
       "file": "data/curated/_identity/identity_link.csv",
       "by_source": {
-        "pega:service_request": 193,
+        "pega:service_request": 231,
         "salesforce:Contact": 760,
         "salesforce:Order": 1033,
         "salesforce:User": 388,
@@ -32,7 +32,7 @@
     }
   },
   "identity_status": {
-    "resolved": 2680,
+    "resolved": 2677,
     "unresolved": 37,
     "anonymous_anchor": 10
   },

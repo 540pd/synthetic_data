@@ -34,12 +34,20 @@ case_reason,Ingredients / Nutrition,ingredients_nutrition,pega_service_request.r
 case_reason,Product Comparison,product_comparison,pega_service_request.reason
 case_reason,Price / Value,price_value,pega_service_request.reason
 case_reason,Return Request,return_request,pega_service_request.reason
+case_reason,Sourcing / Sustainability,sourcing,pega_service_request.reason
+case_reason,Suitability / Allergens,suitability_allergens,pega_service_request.reason
+case_reason,Product Praise,product_praise,pega_service_request.reason
+case_reason,Case Follow-up,follow_up,pega_service_request.reason
 case_reason_category,Delivery,delivery,pega_service_request.reason_category
 case_reason_category,Quality,quality,pega_service_request.reason_category
 case_reason_category,Packaging,packaging,pega_service_request.reason_category
 case_reason_category,Product Information,product_information,pega_service_request.reason_category
 case_reason_category,Price,price,pega_service_request.reason_category
 case_reason_category,Returns,returns,pega_service_request.reason_category
+case_reason_category,Sustainability,sustainability,pega_service_request.reason_category
+case_reason_category,Suitability,suitability,pega_service_request.reason_category
+case_reason_category,Praise,praise,pega_service_request.reason_category
+case_reason_category,Case Status,case_status,pega_service_request.reason_category
 case_resolution,Refund,refund,pega_service_request.resolution
 case_resolution,Replacement,replacement,pega_service_request.resolution
 case_resolution,Coupon,coupon,pega_service_request.resolution
@@ -49,6 +57,8 @@ case_resolution,No Action,none,pega_service_request.resolution
 case_status,Open,open,pega_service_request.status
 case_status,Pending-Customer,pending,pega_service_request.status
 case_status,Resolved-Completed,resolved,pega_service_request.status
+case_status,Pending-Investigation,pending,pega_service_request.status
+case_status,Resolved-Withdrawn,withdrawn,pega_service_request.status
 case_type,Complaint,complaint,pega_service_request.case_type
 case_type,Enquiry,enquiry,pega_service_request.case_type
 case_type,Compliment,compliment,pega_service_request.case_type

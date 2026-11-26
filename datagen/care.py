@@ -8,13 +8,21 @@ Three kinds of case, all tied to the customer's orders and segment:
                       packaging complaints about the family pack, product questions while comparing); with_credit
                       delivery failures also create their refund (a Salesforce credit order)
   * enquiries       - a small background chance of a product question in any month
+  * compliments     - a small background chance of praise for the customer's favourite product
+  * follow-ups      - a complaint still open after two days may be chased by the consumer: a child request (parent id)
+Each case has a lifecycle on the extract date, with Pega's standard statuses: quality complaints are investigated with the lot
+(Pending-Investigation), some cases wait on the consumer (Pending-Customer) and some questions are never answered back
+(Resolved-Withdrawn, No Action). Lifecycle draws use their own stream, so the orders and refunds do not move.
 Cases from consumers who are not in the CRM are added at write time (emit), so identity resolution meets unknowns.
 """
 from __future__ import annotations
 
+import zlib
 from collections import Counter
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
+
+import numpy as np
 
 from . import catalog, us_calendar
 from .model import Config, Profile
@@ -37,6 +45,14 @@ class Case:
     lot: str = ""
     plant: str = ""
     seq: int = 0
+    pending: str = ""                  # Pega status while not resolved: Pending-Customer | Pending-Investigation | "" (Open)
+    withdrawn: bool = False            # the consumer never replied: Resolved-Withdrawn, No Action
+    parent: "Case | None" = None       # the case a follow-up chases
+
+
+def life_rng(at: datetime, key: str):
+    """A case's own stream for lifecycle and wording (does not consume the customer's stream)."""
+    return np.random.default_rng([int(at.timestamp()), zlib.crc32(key.encode())])
 
 
 def _channel(cfg: Config, rng):
@@ -57,10 +73,25 @@ def _case(cfg: Config, rng, at: datetime, reason: str, kind: str, sku, order=Non
     spec = cfg.care["reasons"][reason]
     lo, hi = cfg.care["resolved_within_hours"]
     resolved = at + timedelta(hours=int(rng.integers(lo, hi + 1)))
-    if last is not None and (last - at).days < cfg.care["open_if_after"]:
-        resolved = None                                        # raised in the last days: still open
     lot, plant = _lot(rng, at) if spec.get("lot") and sku else ("", "")
-    return Case(at, reason, kind, ch, detail, sku, order, resolved, int(rng.integers(len(spec["verbatim"]))), lot, plant)
+    case = Case(at, reason, kind, ch, detail, sku, order, resolved, int(rng.integers(len(spec["verbatim"]))), lot, plant)
+    # lifecycle (own stream): investigation, waiting on the consumer, or never answered back
+    L, lr = cfg.care["lifecycle"], life_rng(at, "life:" + reason)
+    refunded = kind == "credit" or spec["resolution"] == "Refund"
+    if reason in L["investigate"]:
+        case.pending = "Pending-Investigation"
+        d0, d1 = L["investigation_days"]
+        case.resolved_at = at + timedelta(days=int(lr.integers(d0, d1 + 1)), hours=int(lr.integers(0, 24)))
+    elif not refunded and kind not in ("follow_up", "return") and spec["level0"] != "Compliment" \
+            and (spec["level0"] == "Enquiry" or spec["category"] == "Packaging") and lr.random() < L["withdrawn"]:
+        case.pending, case.withdrawn = "Pending-Customer", True
+        case.resolved_at = at + timedelta(days=L["withdrawn_after_days"])
+    elif not refunded and (kind == "return" or spec["category"] == "Packaging") and lr.random() < L["pending_customer"]:
+        case.pending = "Pending-Customer"
+        case.resolved_at += timedelta(hours=int(lr.integers(*L["pending_customer_hours"])))
+    if last is not None and ((last - at).days < cfg.care["open_if_after"] or case.resolved_at > last):
+        case.resolved_at = None                                # not resolved by the extract date: still open / pending
+    return case
 
 
 def _bought(orders, months: list[tuple[date, date]] | None = None):
@@ -129,8 +160,17 @@ def cases(cfg: Config, prof: Profile, no: int, orders: list, returns: list, rng,
                 sku = next((s for _, s in open_lines(order) if s["sku"] == sku["sku"]), open_lines(order)[0][1])
                 returns.append(make_return(order, at + timedelta(minutes=int(rng.integers(10, 90))), CREDIT_REASON[pat.reason], sku))
             out.append(_case(cfg, rng, at, pat.reason, "segment", sku, order, last))
-    # 3. background product questions
+    # 3. background product questions and compliments
     bought = _bought(orders)
+    praise = np.random.default_rng([prof.number, no, 53])
+    fav = _product("favourite", orders, cfg)
+    if fav is not None:
+        for ph in ("baseline", "window", "current"):
+            for m0, m1 in cfg.months(ph):
+                if praise.random() < C["compliment_rate"]:
+                    at = us_calendar.pick_datetime(praise, "session", m0, m1, tz)
+                    if at <= last:
+                        out.append(_case(cfg, praise, at, "compliment_product", "enquiry", fav, None, last))
     if bought:
         for ph in ("baseline", "window", "current"):
             for m0, m1 in cfg.months(ph):
@@ -140,6 +180,19 @@ def cases(cfg: Config, prof: Profile, no: int, orders: list, returns: list, rng,
                         sku = catalog.SKUS[sorted(bought)[int(rng.integers(len(bought)))]]
                         out.append(_case(cfg, rng, at, ["question_ingredients", "question_compare", "question_price"][int(rng.integers(3))],
                                          "enquiry", sku, None, last))
+    # 4. follow-ups: the consumer chases a complaint that is still open after a couple of days
+    L = C["lifecycle"]
+    for c in sorted(out, key=lambda c: c.at):
+        if cfg.care["reasons"][c.reason]["level0"] != "Complaint":
+            continue
+        end = min(c.resolved_at or last, last)
+        start = c.at + timedelta(hours=L["follow_up_after_hours"])
+        lr = life_rng(c.at, "follow_up:" + c.reason)
+        if end <= start or lr.random() >= L["follow_up"]:
+            continue
+        f = _case(cfg, lr, start + timedelta(seconds=int(lr.integers(0, int((end - start).total_seconds())))), "follow_up", "follow_up", c.sku, c.order, last)
+        f.parent = c
+        out.append(f)
     return sorted(out, key=lambda c: c.at)
 
 

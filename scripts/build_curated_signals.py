@@ -234,7 +234,7 @@ for c in rd("engagement/service_case.csv"):
     s = care[k]
     p = by_sku.get(c["product_sku"]) or {}
     s["cases"] += 1
-    s["open_cases"] += c["status"] != "resolved"
+    s["open_cases"] += c["status"] in ("open", "pending")      # withdrawn cases are closed
     if c["case_type"] == "complaint":
         s["complaints"] += 1
         s[f"{c['reason_category']}_complaints"] += 1
@@ -247,6 +247,14 @@ for c in rd("engagement/service_case.csv"):
         s["large_pack_packaging_complaints"] += c["reason_category"] == "packaging" and p.get("pack_size") in ("family", "sharing")
     elif c["case_type"] == "enquiry" and c["reason_category"] in ("product_information", "price"):
         s["product_questions"] += 1
+    elif c["case_type"] == "enquiry" and c["reason_category"] == "sustainability":
+        s["sourcing_questions"] += 1
+    elif c["case_type"] == "enquiry" and c["reason_category"] == "suitability":
+        s["suitability_questions"] += 1
+    elif c["case_type"] == "enquiry" and c["reason_category"] == "case_status":
+        s["follow_ups"] += 1                                   # the consumer chasing an earlier case
+    elif c["case_type"] == "compliment":
+        s["compliments"] += 1
     care_as_of = c["as_of_date"]
 # a service failure is a fact about the order: also counted when only its refund is known (the case may not be tied to the customer)
 order_no = {o["order_id"]: o["order_number"] for o in rd("commerce/sales_order.csv")}
@@ -261,7 +269,8 @@ for (cid, _), (m, fav, as_of) in failures.items():
     s["favourite_service_failures"] += fav
     care_as_of = as_of
 service_rows = [{"customer_id": cid, "month": m, **{x: int(s[x]) for x in ("cases", "complaints", "delivery_complaints", "quality_complaints",
-                 "packaging_complaints", "service_failures", "favourite_service_failures", "product_questions", "favourite_quality_complaints", "large_pack_packaging_complaints", "open_cases")},
+                 "packaging_complaints", "service_failures", "favourite_service_failures", "product_questions", "favourite_quality_complaints", "large_pack_packaging_complaints",
+                 "sourcing_questions", "suitability_questions", "compliments", "follow_ups", "open_cases")},
                  "as_of_date": care_as_of} for (cid, m), s in sorted(care.items())]
 
 # ---------------------------------------------------------------- indicators: 3 vs 3 months

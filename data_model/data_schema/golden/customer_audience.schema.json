@@ -125,6 +125,7 @@
     "entered_at",
     "customer_type",
     "is_activatable",
+    "suppression_reason",
     "eligible_channels"
   ],
   "type": "object",
@@ -226,9 +227,26 @@
     },
     "is_activatable": {
       "type": "boolean",
-      "description": "customer_type = known AND (can_email OR can_sms OR can_personalize)",
-      "x-derivation": "from customer_360 consent flags: customer_type = known AND (can_email OR can_sms OR can_personalize).",
+      "description": "Can be messaged now: known, a consented channel, no open care complaint",
+      "x-derivation": "from customer_360 consent flags: suppression_reason is null: known, at least one consented channel and no open complaint.",
       "x-golden-type": "boolean",
+      "x-pii": "none",
+      "x-group": "audience"
+    },
+    "suppression_reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "anonymous",
+        "no_consented_channel",
+        "open_care_complaint",
+        null
+      ],
+      "description": "Why a member is held back from activation (null when activatable)",
+      "x-derivation": "from customer_360 consent flags: first that applies: anonymous (customer_type not known); no_consented_channel; open_care_complaint (has_open_complaint).",
+      "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "audience"
     },

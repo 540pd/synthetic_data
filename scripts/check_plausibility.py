@@ -217,8 +217,9 @@ def pl21():
 def pl22():
     bad = []
     for c in cases:
-        resolved = c["status"] == "resolved"
-        if resolved != bool(c["service_request_resolved_on"]) or resolved != bool(c["resolution"]):
+        resolved = c["status"] in ("resolved", "withdrawn")              # closed, with or without the consumer's reply
+        if resolved != bool(c["service_request_resolved_on"]) or resolved != bool(c["resolution"]) \
+                or (c["status"] == "withdrawn" and c["resolution"] != "none"):
             bad.append((c["service_request_id"], c["status"], c["service_request_resolved_on"], c["resolution"]))
     return bad, len(cases)
 
@@ -254,8 +255,15 @@ def pl26():
     return bad, len(care_credits)
 
 
+def pl27():
+    by = {c["service_request_id"]: c for c in cases}
+    kids = [c for c in cases if c["parent_service_request_id"]]
+    return [(c["service_request_id"], c["parent_service_request_id"]) for c in kids
+            if c["parent_service_request_id"] not in by or by[c["parent_service_request_id"]]["service_request_created_on"] >= c["service_request_created_on"]], len(kids)
+
+
 CHECKS = {f"PL{i:02d}": f for i, f in enumerate([pl01, pl02, pl03, pl04, pl05, pl06, pl07, pl08, pl09, pl10, pl11, pl12, pl13, pl14, pl15, pl16, pl17, pl18, pl19, pl20,
-                                                 pl21, pl22, pl23, pl24, pl25, pl26], 1)}
+                                                 pl21, pl22, pl23, pl24, pl25, pl26, pl27], 1)}
 
 if __name__ == "__main__":
     results, errors = [], 0

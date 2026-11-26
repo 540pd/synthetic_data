@@ -234,7 +234,7 @@ def recompute():
             continue
         e = cexp[(c["customer_id"], c["opened_at"][:7])]
         e["cases"] += 1
-        e["open_cases"] += c["status"] != "resolved"
+        e["open_cases"] += c["status"] not in ("resolved", "withdrawn")
         if c["case_type"] == "complaint":
             e["complaints"] += 1
             e[f"{c['reason_category']}_complaints"] += 1
@@ -243,6 +243,10 @@ def recompute():
                 first_fail[k] = min(first_fail.get(k, "9999"), c["opened_at"][:7])
         elif c["case_type"] == "enquiry" and c["reason_category"] in ("product_information", "price"):
             e["product_questions"] += 1
+        elif c["case_type"] == "enquiry":
+            e[{"sustainability": "sourcing_questions", "suitability": "suitability_questions", "case_status": "follow_ups"}.get(c["reason_category"], "other_enquiries")] += 1
+        elif c["case_type"] == "compliment":
+            e["compliments"] += 1
     for (cid, _), m in first_fail.items():
         cexp[(cid, m)]["service_failures"] += 1
     cm = {(r["customer_id"], r["month"]): r for r in rd(CUR / "signals/customer_service_monthly.csv")}
@@ -252,7 +256,8 @@ def recompute():
         if r is None:
             mism.append(f"customer_service_monthly missing {k}")
             continue
-        for c in ("cases", "open_cases", "complaints", "delivery_complaints", "quality_complaints", "packaging_complaints", "service_failures", "product_questions"):
+        for c in ("cases", "open_cases", "complaints", "delivery_complaints", "quality_complaints", "packaging_complaints", "service_failures", "product_questions",
+                  "sourcing_questions", "suitability_questions", "compliments", "follow_ups"):
             if not close(r[c], e[c]):
                 mism.append(f"customer_service_monthly {k} {c}: stored {r[c]} recomputed {e[c]}")
     if set(cm) - set(cexp):
@@ -316,6 +321,12 @@ def recompute():
     for o in orders:
         if o["customer_id"] and o["order_type"] == "sale" and o["order_status"] != "cancelled":
             sales[o["customer_id"]].append(o["ordered_at"])
+    svc, my_cases = defaultdict(list), defaultdict(list)
+    for r in rd(CUR / "signals/customer_service_monthly.csv"):
+        svc[r["customer_id"]].append(r)
+    for c in rd(CUR / "engagement/service_case.csv"):
+        if c["customer_id"]:
+            my_cases[c["customer_id"]].append(c)
     for g in c360:
         cid = g["customer_id"]
         checked["customer_360 rows"] += 1
@@ -327,12 +338,25 @@ def recompute():
                 "returns_window": sum(num(r["return_orders"]) for r in rows if r["month"] in win),
                 "refund_amount_window": round(sum(num(r["refund_amount"]) for r in rows if r["month"] in win), 2),
                 "first_order_at": min(sales[cid], default=""), "last_order_at": max(sales[cid], default=""),
-                "is_loyalty_member": "true" if cid in loyal else "false"}
+                "is_loyalty_member": "true" if cid in loyal else "false",
+                "care_follow_ups_window": sum(num(r["follow_ups"]) for r in svc.get(cid, []) if r["month"] in win),
+                "care_compliments_window": sum(num(r["compliments"]) for r in svc.get(cid, []) if r["month"] in win),
+                "open_care_cases": sum(c["status"] in ("open", "pending") for c in my_cases.get(cid, [])),
+                "has_open_complaint": "true" if any(c["status"] in ("open", "pending") and c["case_type"] == "complaint" for c in my_cases.get(cid, [])) else "false"}
         for c, v in want.items():
             got = g[c]
             ok = close(got, v) if isinstance(v, (int, float)) else (got or "") == (v or "")
             if not ok:
                 mism.append(f"customer_360 {cid} {c}: stored {got!r} recomputed {v!r}")
+    g360 = {g["customer_id"]: g for g in c360}
+    for a in rd(GOLD / "customer_audience.csv"):
+        checked["customer_audience rows"] += 1
+        g = g360[a["customer_id"]]
+        chans = [c for c, f in (("email", "can_email"), ("sms", "can_sms"), ("web", "can_personalize")) if g[f] == "true"]
+        why = ("anonymous" if g["customer_type"] != "known" else "no_consented_channel" if not chans
+               else "open_care_complaint" if g["has_open_complaint"] == "true" else "")
+        if (a["suppression_reason"] or "") != why or a["is_activatable"] != ("true" if not why else "false"):
+            mism.append(f"customer_audience {a['audience_id']} {a['customer_id']}: suppression {a['suppression_reason']!r} / {a['is_activatable']} recomputed {why!r}")
     sc = {(r["customer_id"], r["indicator_code"]): r for r in rd(CUR / "signals/customer_signal_change.csv")}
     for f in rd(GOLD / "customer_features.csv"):
         for code in ind:

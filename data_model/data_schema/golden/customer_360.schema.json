@@ -89,7 +89,10 @@
     "refund_amount_window",
     "care_cases_window",
     "care_complaints_window",
+    "care_follow_ups_window",
+    "care_compliments_window",
     "open_care_cases",
+    "has_open_complaint",
     "last_care_contact_at",
     "top_category",
     "indulgent_small_pack_share",
@@ -655,14 +658,47 @@
       "x-pii": "none",
       "x-group": "commerce"
     },
+    "care_follow_ups_window": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Follow-up contacts chasing an earlier case in the window (friction)",
+      "x-derivation": "from customer_service_monthly.follow_ups: sum over the window.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "commerce"
+    },
+    "care_compliments_window": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Compliments to consumer care in the window",
+      "x-derivation": "from customer_service_monthly.compliments: sum over the window.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "commerce"
+    },
     "open_care_cases": {
       "type": [
         "integer",
         "null"
       ],
-      "description": "Care cases still open",
-      "x-derivation": "from service_case.status: count of the customer's cases not resolved.",
+      "description": "Care cases still open or pending",
+      "x-derivation": "from service_case.status: count of the customer's cases with status open or pending.",
       "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "commerce"
+    },
+    "has_open_complaint": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "A complaint is still open: not to be marketed to until it is resolved",
+      "x-derivation": "from service_case.status; service_case.case_type: any complaint with status open or pending.",
+      "x-golden-type": "boolean",
       "x-pii": "none",
       "x-group": "commerce"
     },

@@ -225,6 +225,7 @@ FROM cdf_harmonized.salesforce_product;
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_harmonized.pega_service_request (
   `as_of_date` string,
   `service_request_id` string,
+  `parent_service_request_id` string,
   `service_request_created_on` string,
   `service_request_status` string,
   `service_request_resolved_on` string,
@@ -277,6 +278,7 @@ TBLPROPERTIES (
 CREATE OR REPLACE VIEW cdf_harmonized.v_pega_service_request AS SELECT
   TRY_CAST(NULLIF("as_of_date", '') AS DATE) AS "as_of_date",
   NULLIF("service_request_id", '') AS "service_request_id",
+  NULLIF("parent_service_request_id", '') AS "parent_service_request_id",
   TRY(from_iso8601_timestamp(NULLIF("service_request_created_on", ''))) AS "service_request_created_on",
   NULLIF("service_request_status", '') AS "service_request_status",
   TRY(from_iso8601_timestamp(NULLIF("service_request_resolved_on", ''))) AS "service_request_resolved_on",
@@ -1708,6 +1710,7 @@ FROM cdf_curated.digital_session;
 -- curated.service_case: A consumer's contact with consumer care (a Pega service request): complaint, enquiry or compliment, about a product and often an online order, with its reason and resolution.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.service_case (
   `case_id` string,
+  `parent_case_id` string,
   `source_system` string,
   `source_object` string,
   `source_record_id` string,
@@ -1752,6 +1755,7 @@ TBLPROPERTIES (
 );
 CREATE OR REPLACE VIEW cdf_curated.v_service_case AS SELECT
   NULLIF("case_id", '') AS "case_id",
+  NULLIF("parent_case_id", '') AS "parent_case_id",
   NULLIF("source_system", '') AS "source_system",
   NULLIF("source_object", '') AS "source_object",
   NULLIF("source_record_id", '') AS "source_record_id",
@@ -2053,6 +2057,10 @@ CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.customer_service_monthly (
   `product_questions` string,
   `favourite_quality_complaints` string,
   `large_pack_packaging_complaints` string,
+  `sourcing_questions` string,
+  `suitability_questions` string,
+  `compliments` string,
+  `follow_ups` string,
   `open_cases` string,
   `as_of_date` string
 )
@@ -2084,6 +2092,10 @@ CREATE OR REPLACE VIEW cdf_curated.v_customer_service_monthly AS SELECT
   TRY_CAST(NULLIF("product_questions", '') AS BIGINT) AS "product_questions",
   TRY_CAST(NULLIF("favourite_quality_complaints", '') AS BIGINT) AS "favourite_quality_complaints",
   TRY_CAST(NULLIF("large_pack_packaging_complaints", '') AS BIGINT) AS "large_pack_packaging_complaints",
+  TRY_CAST(NULLIF("sourcing_questions", '') AS BIGINT) AS "sourcing_questions",
+  TRY_CAST(NULLIF("suitability_questions", '') AS BIGINT) AS "suitability_questions",
+  TRY_CAST(NULLIF("compliments", '') AS BIGINT) AS "compliments",
+  TRY_CAST(NULLIF("follow_ups", '') AS BIGINT) AS "follow_ups",
   TRY_CAST(NULLIF("open_cases", '') AS BIGINT) AS "open_cases",
   TRY_CAST(NULLIF("as_of_date", '') AS DATE) AS "as_of_date",
   load_date
@@ -2300,7 +2312,10 @@ CREATE EXTERNAL TABLE IF NOT EXISTS cdf_golden.customer_360 (
   `refund_amount_window` string,
   `care_cases_window` string,
   `care_complaints_window` string,
+  `care_follow_ups_window` string,
+  `care_compliments_window` string,
   `open_care_cases` string,
+  `has_open_complaint` string,
   `last_care_contact_at` string,
   `top_category` string,
   `indulgent_small_pack_share` string,
@@ -2404,7 +2419,10 @@ CREATE OR REPLACE VIEW cdf_golden.v_customer_360 AS SELECT
   TRY_CAST(NULLIF("refund_amount_window", '') AS DOUBLE) AS "refund_amount_window",
   TRY_CAST(NULLIF("care_cases_window", '') AS BIGINT) AS "care_cases_window",
   TRY_CAST(NULLIF("care_complaints_window", '') AS BIGINT) AS "care_complaints_window",
+  TRY_CAST(NULLIF("care_follow_ups_window", '') AS BIGINT) AS "care_follow_ups_window",
+  TRY_CAST(NULLIF("care_compliments_window", '') AS BIGINT) AS "care_compliments_window",
   TRY_CAST(NULLIF("open_care_cases", '') AS BIGINT) AS "open_care_cases",
+  CASE lower("has_open_complaint") WHEN 'true' THEN true WHEN 'false' THEN false END AS "has_open_complaint",
   TRY(from_iso8601_timestamp(NULLIF("last_care_contact_at", ''))) AS "last_care_contact_at",
   NULLIF("top_category", '') AS "top_category",
   TRY_CAST(NULLIF("indulgent_small_pack_share", '') AS DOUBLE) AS "indulgent_small_pack_share",
@@ -2461,6 +2479,7 @@ CREATE EXTERNAL TABLE IF NOT EXISTS cdf_golden.customer_audience (
   `entered_at` string,
   `customer_type` string,
   `is_activatable` string,
+  `suppression_reason` string,
   `eligible_channels` string
 )
 PARTITIONED BY (`load_date` string)
@@ -2489,6 +2508,7 @@ CREATE OR REPLACE VIEW cdf_golden.v_customer_audience AS SELECT
   TRY_CAST(NULLIF("entered_at", '') AS DATE) AS "entered_at",
   NULLIF("customer_type", '') AS "customer_type",
   CASE lower("is_activatable") WHEN 'true' THEN true WHEN 'false' THEN false END AS "is_activatable",
+  NULLIF("suppression_reason", '') AS "suppression_reason",
   NULLIF("eligible_channels", '') AS "eligible_channels",
   load_date
 FROM cdf_golden.customer_audience;
@@ -2621,7 +2641,13 @@ CREATE EXTERNAL TABLE IF NOT EXISTS cdf_golden.customer_features (
   `care_product_questions_direction` string,
   `care_favourite_service_failures_baseline` string,
   `care_favourite_service_failures_window` string,
-  `care_favourite_service_failures_direction` string
+  `care_favourite_service_failures_direction` string,
+  `care_sourcing_questions_baseline` string,
+  `care_sourcing_questions_window` string,
+  `care_sourcing_questions_direction` string,
+  `care_suitability_questions_baseline` string,
+  `care_suitability_questions_window` string,
+  `care_suitability_questions_direction` string
 )
 PARTITIONED BY (`load_date` string)
 ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
@@ -2766,6 +2792,12 @@ CREATE OR REPLACE VIEW cdf_golden.v_customer_features AS SELECT
   TRY_CAST(NULLIF("care_favourite_service_failures_baseline", '') AS DOUBLE) AS "care_favourite_service_failures_baseline",
   TRY_CAST(NULLIF("care_favourite_service_failures_window", '') AS DOUBLE) AS "care_favourite_service_failures_window",
   NULLIF("care_favourite_service_failures_direction", '') AS "care_favourite_service_failures_direction",
+  TRY_CAST(NULLIF("care_sourcing_questions_baseline", '') AS DOUBLE) AS "care_sourcing_questions_baseline",
+  TRY_CAST(NULLIF("care_sourcing_questions_window", '') AS DOUBLE) AS "care_sourcing_questions_window",
+  NULLIF("care_sourcing_questions_direction", '') AS "care_sourcing_questions_direction",
+  TRY_CAST(NULLIF("care_suitability_questions_baseline", '') AS DOUBLE) AS "care_suitability_questions_baseline",
+  TRY_CAST(NULLIF("care_suitability_questions_window", '') AS DOUBLE) AS "care_suitability_questions_window",
+  NULLIF("care_suitability_questions_direction", '') AS "care_suitability_questions_direction",
   load_date
 FROM cdf_golden.customer_features;
 

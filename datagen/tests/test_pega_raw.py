@@ -22,7 +22,7 @@ REASON = {"damaged_in_transit": "Damaged in Transit", "missing_item": "Item Miss
 
 @pytest.fixture(scope="module")
 def raw():
-    cfg, _, users, written, problems = build(["P09", "P13", "P15", "P20"], quiet=True)
+    cfg, _, users, written, problems = build(["P04", "P09", "P13", "P14", "P15", "P16", "P20"], quiet=True)
     read = lambda ds: list(csv.DictReader(written[ds][0].open(encoding="utf-8")))
     contacts = {c["Id"]: c for c in read("contact")}
     digits = lambda s: "".join(ch for ch in s or "" if ch.isdigit())[-10:]
@@ -123,3 +123,67 @@ def test_consumers_present_themselves_like_real_callers(raw):
     assert [x for x in mine if x["consumer_email"] and x["consumer_email"].lower() not in crm]       # another email
     assert [x for x in mine if x["consumer_email"] and x["consumer_email"] != x["consumer_email"].lower()]   # typed with capitals
     assert all(x["consumer_email"] or x["consumer_phone"] for x in mine)                            # always some way back
+
+
+def _at(s):
+    return datetime.fromisoformat(s) if s else None
+
+
+def test_case_lifecycle_follows_pega_statuses(raw):
+    cfg, _, cases, unknown, _, _, _ = raw
+    L = cfg.care["lifecycle"]
+    allr = [x for xs in cases.values() for x in xs] + unknown
+    for x in allr:
+        opened, closed, st = _at(x["service_request_created_on"]), _at(x["service_request_resolved_on"]), x["service_request_status"]
+        assert st.startswith("Resolved") == bool(closed) == bool(x["resolution_type"]), x["service_request_id"]
+        if x["reason_code"] in ("Taste Changed", "Colour Change / White Layer") and closed:     # investigated with the lot
+            assert (closed - opened).days >= L["investigation_days"][0], x["service_request_id"]
+        if st == "Resolved-Withdrawn":
+            assert x["resolution_type"] == "No Action" and (closed - opened).days == L["withdrawn_after_days"], x["service_request_id"]
+            assert x["reason_code_level_0"] == "Enquiry" or x["reason_code_category"] == "Packaging"
+        if x["resolution_type"] == "Refund":
+            assert st != "Resolved-Withdrawn"
+    assert {x["service_request_status"] for x in allr} >= {"Resolved-Completed", "Resolved-Withdrawn", "Open"}
+    assert "Replacement" in {x["resolution_type"] for x in allr}
+
+
+def test_follow_ups_chase_an_open_complaint_of_the_same_consumer(raw):
+    _, _, cases, _, _, _, _ = raw
+    n = 0
+    for cid, xs in cases.items():
+        by = {x["service_request_id"]: x for x in xs}
+        for x in xs:
+            if not x["parent_service_request_id"]:
+                continue
+            n += 1
+            parent = by[x["parent_service_request_id"]]                    # same customer
+            assert x["reason_code"] == "Case Follow-up" and parent["reason_code_level_0"] == "Complaint"
+            assert parent["service_request_created_on"] < x["service_request_created_on"]
+            assert x["product_sku"] == parent["product_sku"] and x["order_reference"] == parent["order_reference"]
+            assert not parent["service_request_resolved_on"] or x["service_request_created_on"] < parent["service_request_resolved_on"]
+    assert n
+
+
+def test_values_led_switchers_ask_about_sourcing(raw):
+    cfg, contacts, cases, _, _, _, _ = raw
+    for c in ids(contacts, "P04"):
+        assert [x for x in cases[c] if x["reason_code_category"] == "Sustainability" and phase(cfg, x["service_request_created_on"]) == "window"], c
+
+
+def test_life_stage_shifters_ask_whether_products_suit_a_child(raw):
+    cfg, contacts, cases, _, _, _, _ = raw
+    for c in ids(contacts, "P14"):
+        assert [x for x in cases[c] if x["reason_code_category"] == "Suitability" and phase(cfg, x["service_request_created_on"]) == "window"], c
+
+
+def test_settled_loyalists_praise_their_favourite(raw):
+    cfg, contacts, cases, _, _, _, _ = raw
+    for c in ids(contacts, "P16"):
+        assert [x for x in cases[c] if x["reason_code_level_0"] == "Compliment" and phase(cfg, x["service_request_created_on"]) == "baseline"], c
+
+
+def test_verbatims_read_like_consumers_wrote_them(raw):
+    _, _, cases, unknown, _, _, _ = raw
+    words = [x["verbatim"] for xs in cases.values() for x in xs] + [x["verbatim"] for x in unknown]
+    assert not [w for w in words if "{" in w or "}" in w or ", The " in w]
+    assert len(set(words)) >= 0.8 * len(words)                                 # little repetition

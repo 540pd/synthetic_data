@@ -44,7 +44,10 @@ customer_360,returns_window,integer,N,none,commerce,customer_purchase_monthly.re
 customer_360,refund_amount_window,number,N,none,commerce,customer_purchase_monthly.refund_amount,sum over the window (order currency).,Built
 customer_360,care_cases_window,integer,N,none,commerce,customer_service_monthly.cases,sum over the window.,Built
 customer_360,care_complaints_window,integer,N,none,commerce,customer_service_monthly.complaints,sum over the window.,Built
-customer_360,open_care_cases,integer,N,none,commerce,service_case.status,count of the customer's cases not resolved.,Built
+customer_360,care_follow_ups_window,integer,N,none,commerce,customer_service_monthly.follow_ups,sum over the window.,Built
+customer_360,care_compliments_window,integer,N,none,commerce,customer_service_monthly.compliments,sum over the window.,Built
+customer_360,open_care_cases,integer,N,none,commerce,service_case.status,count of the customer's cases with status open or pending.,Built
+customer_360,has_open_complaint,boolean,N,none,commerce,service_case.status; service_case.case_type,any complaint with status open or pending.,Built
 customer_360,last_care_contact_at,datetime,N,none,commerce,service_case.opened_at,max(opened_at) of the customer's cases.,Built
 customer_360,top_category,string,N,none,commerce,customer_purchase_mix_monthly.category,Category with the most spend in the window.,Built
 customer_360,indulgent_small_pack_share,number,N,none,commerce,customer_signal_change (indulgent_small_pack_share).window_value,Window value of the indicator.,Built
@@ -95,7 +98,8 @@ customer_audience,rule_version,string,N,none,audience,audience definition,Versio
 customer_audience,qualifying_evidence,string,N,none,audience,hs_customer_evidence.evidence_code,'; '-joined evidence codes that qualified the customer.,Built
 customer_audience,entered_at,date,N,none,audience,customer_audience (previous snapshots),First as_of_date the customer appeared in the audience.,Built
 customer_audience,customer_type,string,N,none,audience,customer_360.customer_type,known | anonymous.,Built
-customer_audience,is_activatable,boolean,N,none,audience,customer_360 consent flags,customer_type = known AND (can_email OR can_sms OR can_personalize).,Built
+customer_audience,is_activatable,boolean,N,none,audience,customer_360 consent flags,"suppression_reason is null: known, at least one consented channel and no open complaint.",Built
+customer_audience,suppression_reason,string,N,none,audience,customer_360 consent flags,first that applies: anonymous (customer_type not known); no_consented_channel; open_care_complaint (has_open_complaint).,Built
 customer_audience,eligible_channels,string,N,none,audience,customer_360 consent flags,"'; '-joined email, sms, web for which the flag is true.",Built
 customer_features,customer_id,string,Y,none,keys,customer_signal_change.customer_id,Customer.,Built
 customer_features,as_of_date,date,Y,none,keys,customer_signal_change.as_of_date,Snapshot date.,Built
@@ -224,6 +228,12 @@ customer_features,care_product_questions_direction,string,N,none,indicator,custo
 customer_features,care_favourite_service_failures_baseline,number,N,none,indicator,customer_signal_change (care_favourite_service_failures).baseline_value,Service failures reported to care (delivery: baseline value.,Built
 customer_features,care_favourite_service_failures_window,number,N,none,indicator,customer_signal_change (care_favourite_service_failures).window_value,Service failures reported to care (delivery: window value.,Built
 customer_features,care_favourite_service_failures_direction,string,N,none,indicator,customer_signal_change (care_favourite_service_failures).direction,"Service failures reported to care (delivery: direction (new, rising, stable, declining, stopped).",Built
+customer_features,care_sourcing_questions_baseline,number,N,none,indicator,customer_signal_change (care_sourcing_questions).baseline_value,Sourcing and sustainability questions to care: baseline value.,Built
+customer_features,care_sourcing_questions_window,number,N,none,indicator,customer_signal_change (care_sourcing_questions).window_value,Sourcing and sustainability questions to care: window value.,Built
+customer_features,care_sourcing_questions_direction,string,N,none,indicator,customer_signal_change (care_sourcing_questions).direction,"Sourcing and sustainability questions to care: direction (new, rising, stable, declining, stopped).",Built
+customer_features,care_suitability_questions_baseline,number,N,none,indicator,customer_signal_change (care_suitability_questions).baseline_value,"Suitability questions to care (children, allergens, sensitive skin): baseline value.",Built
+customer_features,care_suitability_questions_window,number,N,none,indicator,customer_signal_change (care_suitability_questions).window_value,"Suitability questions to care (children, allergens, sensitive skin): window value.",Built
+customer_features,care_suitability_questions_direction,string,N,none,indicator,customer_signal_change (care_suitability_questions).direction,"Suitability questions to care (children, allergens, sensitive skin): direction (new, rising, stable, declining, stopped).",Built
 customer_need_state,customer_id,string,Y,none,need_state,customer_360.customer_id,Customer.,Built
 customer_need_state,as_of_date,date,Y,none,need_state,customer_360.as_of_date,Snapshot date.,Built
 customer_need_state,primary_use_case,string,N,none,need_state,customer_360 hsNN_status; hs_customer_evidence,"Best candidate: supported before partial, then score, then core count.",Built

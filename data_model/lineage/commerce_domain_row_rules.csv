@@ -1,6 +1,6 @@
 Table,Rule #,Row rule,Stage,Harmonized source,Condition,Explode,De-duplicate on,Rows produced
-sales_order,1,one row per source row,curated,salesforce_order,every row,,,2025
-sales_order_line,1,one row per source row,curated,salesforce_order_item,every row,,,2679
+sales_order,1,one row per source row,curated,salesforce_order,every row,,,2024
+sales_order_line,1,one row per source row,curated,salesforce_order_item,every row,,,2678
 product,1,one row per source row,curated,salesforce_product,every row,,,16
 product_claim,1,nutrition claims,curated,salesforce_product,nutrition_claims is present,split nutrition_claims on ';',,9
 product_claim,2,sourcing claims,curated,salesforce_product,sourcing_claims is present,split sourcing_claims on ';',,2

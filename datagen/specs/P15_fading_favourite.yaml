@@ -68,5 +68,6 @@ constraints:
 expect:
   must_trigger: [HS05_CARE_FAVOURITE_QUALITY, HS05_ORD_FAVOURITE_DECLINING, HS05_WEB_ATTACHMENT_KEPT, HS01_WEB_THEME_MIX]
   must_not: [HS05_COUNTER_CATEGORY_EXIT, HS01_COUNTER_CATEGORY_EXIT]
+  identity_tolerance: {HS05_CARE_FAVOURITE_QUALITY: 0.2}     # lost only when care cannot tie the case to the customer
   golden: {hs05_status: supported, audience: hs05_fading_favourites, need_state.primary_use_case: HS05,
            need_state.confidence: medium, need_state.alternative_use_case: HS01, hs01_status: partial, hs09_status: "!supported", hs10_status: "!supported"}

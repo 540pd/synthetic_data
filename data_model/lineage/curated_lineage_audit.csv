@@ -273,6 +273,7 @@ engagement,digital_event,order_value,traced,eventProperties{value},clickstream_e
 engagement,digital_event,engagement_time_ms,traced,eventProperties{engagement_time_msec},clickstream_events.event_engagement_time_msec,event_engagement_time_msec,
 engagement,digital_event,scroll_depth_pct,traced,eventProperties{percent_scrolled},clickstream_events.event_percent_scrolled,event_percent_scrolled,
 engagement,service_case,case_id,traced,service_request_id,pega_service_request.service_request_id,pattern pega:service_request:{service_request_id},
+engagement,service_case,parent_case_id,traced,parent_service_request_id,pega_service_request.parent_service_request_id,pattern pega:service_request:{parent_service_request_id},
 engagement,service_case,source_system,lineage,,,mapping config (the source system the mapping reads),
 engagement,service_case,source_object,lineage,,,"mapping config, or the emit's lineage.source_object (e.g. visit)",
 engagement,service_case,source_record_id,lineage,,,"raw record id (mapping record_id, e.g. Contact.Id, visitId)",

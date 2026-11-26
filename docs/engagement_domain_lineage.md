@@ -8,7 +8,7 @@ Every curated row also carries `source_system`, `source_object`, `source_record_
 | --- | --- | --- | --- |
 | [digital_session](#digital-session) | 2,337 × 27 | one row per visit per source (built from the session block repeated on each raw event; one row per distinct visit id) | clickstream_events |
 | [digital_event](#digital-event) | 9,620 × 35 | one row per event (duplicate deliveries of an event id collapsed) | clickstream_events |
-| [service_case](#service-case) | 162 × 27 | one row per service request per source | pega_service_request |
+| [service_case](#service-case) | 217 × 28 | one row per service request per source | pega_service_request |
 
 ## digital_session
 
@@ -112,19 +112,20 @@ One thing a visitor did: viewed a page or product, read and scrolled content, se
 
 A consumer's contact with consumer care (a Pega service request): complaint, enquiry or compliment, about a product and often an online order, with its reason and resolution.
 
-**Grain:** one row per service request per source. **Key:** case_id. **Size:** 162 rows × 27 columns.
+**Grain:** one row per service request per source. **Key:** case_id. **Size:** 217 rows × 28 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | one row per service request | curated | pega_service_request | every row |  | 162 |
+| 1 | one row per service request | curated | pega_service_request | every row |  | 217 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
 | # | Curated column | Curated rule | Harmonized column (rule) | Raw field (type) | Example raw → harmonized → curated |
 | --- | --- | --- | --- | --- | --- |
 | 1 | case_id | pattern pega:service_request:{service_request_id} | service_request_id (trim) | service_request_id (string) | SR-010001 → SR-010001 → pega:service_request:SR-010001 |
+| 1 | parent_case_id | pattern pega:service_request:{parent_service_request_id} | parent_service_request_id (trim) | parent_service_request_id (string) | ∅ → ∅ → ∅ |
 | 1 | contact_email_ref | pattern email:{consumer_email} | consumer_email (trim, lower) | consumer_email (email) | timothy.barrera.p0105@example.com → timothy.barrera.p0105@example.com → email:timothy.barrera.p0105@example.com |
 | 1 | contact_phone_ref | pattern phone:{consumer_phone} | consumer_phone (e164) | consumer_phone (phone) | ∅ → ∅ → ∅ |
 | 1 | opened_at | service_request_created_on | service_request_created_on (to_datetime_utc) | service_request_created_on (datetime) | 2026-11-02 03:10:16 → 2026-11-02T03:10:16Z → 2026-11-02T03:10:16Z |

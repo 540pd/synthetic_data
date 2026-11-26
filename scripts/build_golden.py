@@ -181,7 +181,10 @@ for cust, reg in sorted(registry.items()):
         "refund_amount_window": round(sum(num(r["refund_amount"]) for r in b if r["month"] in WINDOW), 2),
         "care_cases_window": int(sum(num(r["cases"]) for r in care.get(cust, []) if r["month"] in WINDOW)),
         "care_complaints_window": int(sum(num(r["complaints"]) for r in care.get(cust, []) if r["month"] in WINDOW)),
-        "open_care_cases": sum(c["status"] != "resolved" for c in cases.get(cust, [])),
+        "care_follow_ups_window": int(sum(num(r["follow_ups"]) for r in care.get(cust, []) if r["month"] in WINDOW)),
+        "care_compliments_window": int(sum(num(r["compliments"]) for r in care.get(cust, []) if r["month"] in WINDOW)),
+        "open_care_cases": sum(c["status"] in ("open", "pending") for c in cases.get(cust, [])),
+        "has_open_complaint": any(c["status"] in ("open", "pending") and c["case_type"] == "complaint" for c in cases.get(cust, [])),
         "last_care_contact_at": max((c["opened_at"] for c in cases.get(cust, [])), default=None),
         "top_category": top(mix.get(cust, []), "category", "spend", WINDOW),
         "indulgent_small_pack_share": num(sig.get("indulgent_small_pack_share", {}).get("window_value")),
@@ -249,12 +252,15 @@ for a in csv.DictReader((GM / "audiences.csv").open(encoding="utf-8")):
         if prim != a["use_case"] or conf not in ("high", "medium"):     # ambiguous or weaker reading: wait
             continue
         channels = [c for c, ok in (("email", r["can_email"]), ("sms", r["can_sms"]), ("web", r["can_personalize"])) if ok]
+        # activation guard: a member stays in the audience, but is not messaged while it has no channel or an open complaint
+        why = ("anonymous" if r["customer_type"] != "known" else "no_consented_channel" if not channels
+               else "open_care_complaint" if r["has_open_complaint"] else None)
         audience_rows.append({
             "audience_id": a["audience_id"], "customer_id": r["customer_id"], "as_of_date": AS_OF, "audience_name": a["audience_name"],
             "use_case": a["use_case"], "rule_version": a["rule_version"],
             "qualifying_evidence": r.get(f"_{a['use_case'].lower()}_codes") or None,
             "entered_at": previous.get((a["audience_id"], r["customer_id"]), AS_OF), "customer_type": r["customer_type"],
-            "is_activatable": r["customer_type"] == "known" and bool(channels), "eligible_channels": "; ".join(channels) or None})
+            "is_activatable": why is None, "suppression_reason": why, "eligible_channels": "; ".join(channels) or None})
 for r in c360:
     for k in [k for k in r if k.startswith("_")]:
         del r[k]

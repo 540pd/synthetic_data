@@ -210,7 +210,11 @@
       "Packaging": "packaging",
       "Product Information": "product_information",
       "Price": "price",
-      "Returns": "returns"
+      "Returns": "returns",
+      "Sustainability": "sustainability",
+      "Suitability": "suitability",
+      "Praise": "praise",
+      "Case Status": "case_status"
     },
     "case_reason": {
       "Damaged in Transit": "damaged_in_transit",
@@ -225,12 +229,18 @@
       "Ingredients / Nutrition": "ingredients_nutrition",
       "Product Comparison": "product_comparison",
       "Price / Value": "price_value",
-      "Return Request": "return_request"
+      "Return Request": "return_request",
+      "Sourcing / Sustainability": "sourcing",
+      "Suitability / Allergens": "suitability_allergens",
+      "Product Praise": "product_praise",
+      "Case Follow-up": "follow_up"
     },
     "case_status": {
       "Open": "open",
       "Pending-Customer": "pending",
-      "Resolved-Completed": "resolved"
+      "Resolved-Completed": "resolved",
+      "Pending-Investigation": "pending",
+      "Resolved-Withdrawn": "withdrawn"
     },
     "case_resolution": {
       "Refund": "refund",

@@ -31,7 +31,7 @@ DM = ROOT / "data_model"
 SCH = DM / "data_schema"
 MAP = DM / "mappings" / "cpg_demo"
 OUT = DM / "CDF_Data_Model_Detailed.xlsx"
-VERSION = "3.1"
+VERSION = "3.2"
 AS_OF = date.today().isoformat()
 DOC_URL = "https://claude.ai/artifact/N278hi3tNujqAwHQEfM8Ak"
 CLIENT = "cpg_demo"
@@ -1401,7 +1401,8 @@ table(ws, ["Version", "Date", "Change", "Repo commit"],
        ["2.8", "2026-11-26", "Lineage for every curated domain table: sheets Curated Lineage and Curated Row Rules (customer, commerce, engagement; replace Customer Lineage / Customer Row Rules) and Lineage Audit (every column classified, rows traced to raw). CSV mirror 29-31.", "main @ d400768"],
        ["2.9", "2026-11-26", "Signals and golden lineage: every signal column has explicit source_columns; sheet Downstream Lineage traces all 316 signal and golden columns to curated and raw, and their stored values are recomputed independently from curated. Indicator minimum denominators are explicit in indicator_catalog.min_denominator.", "main @ 69a0e79"],
        ["3.0", "2026-11-26", "Pega consumer care (OD18): raw contract pega_service_request, harmonized table, identity through email / phone, curated engagement.service_case with customer_id, signal customer_service_monthly, four care indicators, evidence for HS05 / HS02 / HS09 and an HS05 counter, customer_360 care columns, plausibility and realism rules R19 / R20, control profile P20.", "source/pega @ efe0a2e"],
-       [VERSION, AS_OF, "Pega feed checks and identity realism: plausibility rules PL21-PL26 (case dates, status vs resolution, order and product references, case before the care refund); consumers present themselves like real callers (no email on many calls, another email, capitals, no phone on digital contacts); Contact primary phone as an identifier; email and phone linked both ways on a case (a different email resolves through the phone, via_linked_record); the export's duplicate request rows declared as a known defect and quarantined; service failures counted once per order from the case or its refund.", f"{BRANCH} @ {COMMIT}"]],
+       ["3.1", "2026-11-26", "Pega feed checks and identity realism: plausibility rules PL21-PL26 (case dates, status vs resolution, order and product references, case before the care refund); consumers present themselves like real callers (no email on many calls, another email, capitals, no phone on digital contacts); Contact primary phone as an identifier; email and phone linked both ways on a case (a different email resolves through the phone, via_linked_record); the export's duplicate request rows declared as a known defect and quarantined; service failures counted once per order from the case or its refund.", "source/pega @ 7080e3f"],
+       [VERSION, AS_OF, "Pega lifecycle, use cases and activation guard: Pega standard statuses (Pending-Investigation for quality complaints, Pending-Customer, Resolved-Withdrawn with No Action), Replacement for bloom, follow-up requests with parent_service_request_id (curated service_case.parent_case_id, rule PL27); care evidence HS04_CARE_SOURCING_QUESTIONS (P04) and HS10_CARE_SUITABILITY_QUESTIONS (P14), compliments (P16, golden only); customer_service_monthly sourcing / suitability questions, compliments, follow-ups; customer_360 has_open_complaint, care_follow_ups_window, care_compliments_window; customer_audience.suppression_reason (open care complaint holds activation); richer verbatims; identity_tolerance for care evidence lost to unresolved cases.", f"{BRANCH} @ {COMMIT}"]],
       [10, 12, 110, 30], wrap={2})
 
 # ---------------------------------------------------------------- README content

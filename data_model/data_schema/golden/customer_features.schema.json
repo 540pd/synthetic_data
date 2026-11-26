@@ -157,7 +157,13 @@
     "care_product_questions_direction",
     "care_favourite_service_failures_baseline",
     "care_favourite_service_failures_window",
-    "care_favourite_service_failures_direction"
+    "care_favourite_service_failures_direction",
+    "care_sourcing_questions_baseline",
+    "care_sourcing_questions_window",
+    "care_sourcing_questions_direction",
+    "care_suitability_questions_baseline",
+    "care_suitability_questions_window",
+    "care_suitability_questions_direction"
   ],
   "type": "object",
   "additionalProperties": false,
@@ -1960,6 +1966,92 @@
       ],
       "description": "Service failures reported to care (delivery: direction (new, rising, stable, declining, stopped)",
       "x-derivation": "from customer_signal_change (care_favourite_service_failures).direction: Service failures reported to care (delivery: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_sourcing_questions_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Sourcing and sustainability questions to care: baseline value",
+      "x-derivation": "from customer_signal_change (care_sourcing_questions).baseline_value: Sourcing and sustainability questions to care: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_sourcing_questions_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Sourcing and sustainability questions to care: window value",
+      "x-derivation": "from customer_signal_change (care_sourcing_questions).window_value: Sourcing and sustainability questions to care: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_sourcing_questions_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Sourcing and sustainability questions to care: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (care_sourcing_questions).direction: Sourcing and sustainability questions to care: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_suitability_questions_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Suitability questions to care (children, allergens, sensitive skin): baseline value",
+      "x-derivation": "from customer_signal_change (care_suitability_questions).baseline_value: Suitability questions to care (children, allergens, sensitive skin): baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_suitability_questions_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Suitability questions to care (children, allergens, sensitive skin): window value",
+      "x-derivation": "from customer_signal_change (care_suitability_questions).window_value: Suitability questions to care (children, allergens, sensitive skin): window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_suitability_questions_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Suitability questions to care (children, allergens, sensitive skin): direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (care_suitability_questions).direction: Suitability questions to care (children, allergens, sensitive skin): direction (new, rising, stable, declining, stopped).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

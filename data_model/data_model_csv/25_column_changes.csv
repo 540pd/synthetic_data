@@ -648,6 +648,7 @@ Harmonized -> Curated,Harmonized,clickstream_events,consent_personalization,Used
 Harmonized -> Curated,Harmonized,clickstream_events,consent_advertising,Used to derive,consent,status,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,pega_service_request,as_of_date,Dropped,,,"Load metadata: curated adds its own lineage columns (source_*, as_of_date) (read by the plausibility check)"
 Harmonized -> Curated,Harmonized,pega_service_request,service_request_id,Used to derive,service_case,case_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,pega_service_request,parent_service_request_id,Used to derive,service_case,parent_case_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,pega_service_request,service_request_created_on,Renamed,identity_link,first_seen_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,pega_service_request,service_request_created_on,Renamed,service_case,opened_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,pega_service_request,service_request_status,Dropped,,,Superseded: curated uses the standardized column status; the source value stays in harmonized for audit

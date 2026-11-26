@@ -57,12 +57,16 @@
       "type": "string",
       "description": "Reason category (shared value list)",
       "allowed_values": [
+        "case_status",
         "delivery",
         "packaging",
+        "praise",
         "price",
         "product_information",
         "quality",
-        "returns"
+        "returns",
+        "suitability",
+        "sustainability"
       ]
     },
     "reason": {
@@ -80,6 +84,7 @@
       "allowed_values": [
         "bloom",
         "damaged_in_transit",
+        "follow_up",
         "ingredients_nutrition",
         "item_missing",
         "melted",
@@ -87,8 +92,11 @@
         "pack_too_large",
         "price_value",
         "product_comparison",
+        "product_praise",
         "return_request",
+        "sourcing",
         "stale",
+        "suitability_allergens",
         "taste_changed",
         "wrong_item"
       ]
@@ -104,11 +112,12 @@
         ]
       },
       "type": "string",
-      "description": "Case status: open / pending / resolved",
+      "description": "Case status: open / pending (waiting on the consumer or an investigation) / resolved / withdrawn (closed without a reply)",
       "allowed_values": [
         "open",
         "pending",
-        "resolved"
+        "resolved",
+        "withdrawn"
       ]
     },
     "resolution": {

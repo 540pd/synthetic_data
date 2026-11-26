@@ -26,6 +26,9 @@
             "case_id": {
               "template": "pega:service_request:{service_request_id}"
             },
+            "parent_case_id": {
+              "template": "pega:service_request:{parent_service_request_id}"
+            },
             "contact_email_ref": {
               "template": "email:{consumer_email}"
             },

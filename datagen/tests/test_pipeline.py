@@ -72,7 +72,7 @@ def test_user_resolves_to_one_customer_of_the_right_type(pipeline, prof, no):
 @pytest.mark.parametrize("prof,no", [p for prof in PROFILES for p in users(prof)])
 def test_expected_evidence(pipeline, prof, no):
     cust = pipeline["customers"][(prof.profile_id, no)]
-    missing = [c for c in prof.expect.must_trigger if not pipeline["evidence"].get((cust, c))]
+    missing = [c for c in prof.expect.must_trigger if c not in prof.expect.identity_tolerance and not pipeline["evidence"].get((cust, c))]
     unwanted = [c for c in prof.expect.must_not if c not in prof.expect.chance_tolerance and pipeline["evidence"].get((cust, c))]
     assert not missing and not unwanted, f"missing={missing} unwanted={unwanted}"
 
@@ -84,6 +84,19 @@ def test_chance_firing_within_tolerance(pipeline, prof):
     for code, limit in prof.expect.chance_tolerance.items():
         rate = sum(bool(pipeline["evidence"].get((c, code))) for c in custs) / len(custs)
         assert rate <= limit, f"{code} fired for {rate:.0%} of users (tolerance {limit:.0%})"
+
+
+@pytest.mark.parametrize("prof", [p for p in PROFILES if p.expect.identity_tolerance], ids=lambda p: p.profile_id)
+def test_care_evidence_lost_to_identity_within_tolerance(pipeline, prof):
+    """A care code is only missed when the user's case could not be tied to them, and for few users."""
+    custs = [pipeline["customers"][(prof.profile_id, no)] for no in range(1, prof.users.count + 1)]
+    for code, limit in prof.expect.identity_tolerance.items():
+        missed = [c for c in custs if not pipeline["evidence"].get((c, code))]
+        assert len(missed) / len(custs) <= limit, f"{code} missed for {len(missed)} of {len(custs)} users (tolerance {limit:.0%})"
+        # every miss is explained by one of the profile's care cases that identity could not resolve
+        lost = [c for c in rd("data/curated/engagement/service_case.csv")
+                if not c["customer_id"] and c["source_record_id"].startswith(f"SR-{prof.profile_id[1:]}")]
+        assert len(missed) <= len(lost), f"{code} missed for {len(missed)} users, only {len(lost)} unresolved cases"
 
 
 @pytest.mark.parametrize("prof,no", [p for prof in PROFILES for p in users(prof)])

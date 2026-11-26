@@ -84,5 +84,6 @@ boundary:
 expect:
   must_trigger: [HS02_CARE_LARGE_PACK_FIT, HS02_ORD_FAMILY_PACK_DECLINE, HS02_WEB_OCCASION_SHIFT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_ORD_CATEGORY_KEPT]
   must_not: [HS02_COUNTER_PROMO_DRIVEN, HS01_WEB_THEME_MIX, HS01_COUNTER_CATEGORY_EXIT]
+  identity_tolerance: {HS02_CARE_LARGE_PACK_FIT: 0.2}     # lost only when care cannot tie the case to the customer
   golden: {hs02_status: supported, audience: hs02_ritual_adapters, need_state.primary_use_case: HS02,
            need_state.confidence: high, hs01_status: "!supported", hs04_status: "!supported", hs08_status: "!supported", hs03_status: "!supported", hs05_status: "!supported", hs09_status: "!supported", hs10_status: "!supported"}

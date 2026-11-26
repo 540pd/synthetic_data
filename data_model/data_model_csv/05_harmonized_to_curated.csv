@@ -452,6 +452,7 @@ pega_service_request,consumer_phone,engagement,service_case,contact_phone_ref,st
 pega_service_request,lot_number,engagement,service_case,lot_number,string,Direct,lot_number,one row per service request,
 pega_service_request,service_request_created_on,engagement,service_case,opened_at,datetime,Direct,service_request_created_on,one row per service request,
 pega_service_request,order_reference,engagement,service_case,order_number_ref,string,Direct,order_reference,one row per service request,
+pega_service_request,parent_service_request_id,engagement,service_case,parent_case_id,string,Generated id,template 'pega:service_request:{parent_service_request_id}',one row per service request,C01
 pega_service_request,plant_location,engagement,service_case,plant_location,string,Direct,plant_location,one row per service request,
 pega_service_request,product_brand,engagement,service_case,product_brand,string,Direct,product_brand,one row per service request,
 pega_service_request,product_sku,engagement,service_case,product_sku,string,Direct,product_sku,one row per service request,

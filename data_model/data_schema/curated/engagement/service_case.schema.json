@@ -17,6 +17,10 @@
   ],
   "x-foreign-keys": [
     {
+      "column": "parent_case_id",
+      "references": "service_case.case_id"
+    },
+    {
       "column": "customer_id",
       "references": "customer_registry.customer_id"
     },
@@ -49,6 +53,7 @@
   },
   "x-column-order": [
     "case_id",
+    "parent_case_id",
     "source_system",
     "source_object",
     "source_record_id",
@@ -97,6 +102,16 @@
       "description": "<source_system>:<source_object>:<service request id>",
       "x-canonical-type": "string",
       "x-pii": "none"
+    },
+    "parent_case_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The case this one follows up (Pega parent service request)",
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-references": "service_case.case_id"
     },
     "source_system": {
       "type": "string",
@@ -193,9 +208,10 @@
       "enum": [
         "open",
         "pending",
-        "resolved"
+        "resolved",
+        "withdrawn"
       ],
-      "description": "Case status at extract time",
+      "description": "Case status at extract time (withdrawn: closed without a reply from the consumer)",
       "x-canonical-type": "string",
       "x-pii": "none"
     },
@@ -240,7 +256,11 @@
         "packaging",
         "product_information",
         "price",
-        "returns"
+        "returns",
+        "sustainability",
+        "suitability",
+        "praise",
+        "case_status"
       ],
       "description": "Reason category",
       "x-canonical-type": "string",
@@ -249,19 +269,23 @@
     "reason": {
       "type": "string",
       "enum": [
-        "damaged_in_transit",
-        "item_missing",
-        "wrong_item",
-        "melted",
-        "stale",
-        "taste_changed",
         "bloom",
-        "pack_too_large",
-        "not_resealable",
+        "damaged_in_transit",
+        "follow_up",
         "ingredients_nutrition",
-        "product_comparison",
+        "item_missing",
+        "melted",
+        "not_resealable",
+        "pack_too_large",
         "price_value",
-        "return_request"
+        "product_comparison",
+        "product_praise",
+        "return_request",
+        "sourcing",
+        "stale",
+        "suitability_allergens",
+        "taste_changed",
+        "wrong_item"
       ],
       "description": "Reason (canonical)",
       "x-canonical-type": "string",

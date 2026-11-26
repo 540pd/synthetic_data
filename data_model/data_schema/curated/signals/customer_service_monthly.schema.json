@@ -49,6 +49,10 @@
     "product_questions",
     "favourite_quality_complaints",
     "large_pack_packaging_complaints",
+    "sourcing_questions",
+    "suitability_questions",
+    "compliments",
+    "follow_ups",
     "open_cases",
     "as_of_date"
   ],
@@ -67,6 +71,10 @@
     "product_questions",
     "favourite_quality_complaints",
     "large_pack_packaging_complaints",
+    "sourcing_questions",
+    "suitability_questions",
+    "compliments",
+    "follow_ups",
     "open_cases",
     "as_of_date"
   ],
@@ -143,10 +151,34 @@
       "x-derivation": "count(packaging complaint whose product.pack_size in (family; sharing))",
       "x-curated-type": "integer"
     },
+    "sourcing_questions": {
+      "type": "integer",
+      "description": "Questions to care about sourcing, certification or packaging recyclability",
+      "x-derivation": "count of service_case with case_type = enquiry and reason_category = sustainability",
+      "x-curated-type": "integer"
+    },
+    "suitability_questions": {
+      "type": "integer",
+      "description": "Questions to care about suitability (children, allergens, sensitive skin)",
+      "x-derivation": "count of service_case with case_type = enquiry and reason_category = suitability",
+      "x-curated-type": "integer"
+    },
+    "compliments": {
+      "type": "integer",
+      "description": "Compliments to care",
+      "x-derivation": "count of service_case with case_type = compliment",
+      "x-curated-type": "integer"
+    },
+    "follow_ups": {
+      "type": "integer",
+      "description": "Follow-up contacts chasing an earlier case",
+      "x-derivation": "count of service_case with case_type = enquiry and reason_category = case_status (parent_case_id names the case chased)",
+      "x-curated-type": "integer"
+    },
     "open_cases": {
       "type": "integer",
       "description": "Cases not yet resolved",
-      "x-derivation": "count(status <> resolved)",
+      "x-derivation": "count of service_case with status in (open; pending) at the extract date (withdrawn and resolved are closed)",
       "x-curated-type": "integer"
     },
     "as_of_date": {

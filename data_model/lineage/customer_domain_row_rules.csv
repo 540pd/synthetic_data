@@ -1,6 +1,6 @@
 Table,Rule #,Row rule,Stage,Harmonized source,Condition,Explode,De-duplicate on,Rows produced
-identity_link,1,consumer email (linked through the case's phone),identity,pega_service_request,consumer_email is present,,consumer_email,105
-identity_link,2,consumer phone (linked through the case's email),identity,pega_service_request,consumer_phone is present,,consumer_phone,88
+identity_link,1,consumer email (linked through the case's phone),identity,pega_service_request,consumer_email is present,,consumer_email,120
+identity_link,2,consumer phone (linked through the case's email),identity,pega_service_request,consumer_phone is present,,consumer_phone,111
 identity_link,3,contact id (anchor namespace),identity,contact,every row,,,190
 identity_link,4,email,identity,contact,email is present,,,190
 identity_link,5,phone,identity,contact,phone is present,,,190

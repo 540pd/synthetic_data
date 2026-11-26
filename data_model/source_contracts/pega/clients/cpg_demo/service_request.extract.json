@@ -31,6 +31,7 @@
   "consumer_link": "Cases carry no CRM id: the person is found through consumer_email / consumer_phone; consumers not in the CRM stay unresolved. order_reference links an online order (Salesforce OrderNumber).",
   "column_order": [
     "service_request_id",
+    "parent_service_request_id",
     "service_request_created_on",
     "service_request_status",
     "service_request_resolved_on",

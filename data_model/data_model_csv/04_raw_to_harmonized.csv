@@ -439,6 +439,7 @@ pega_service_request,contact_origin_l1_desc,picklist,pega_service_request,contac
 pega_service_request,contact_origin_l2_desc,string,pega_service_request,contact_origin_l2_desc,string,Direct,contact_origin_l2_desc -> trim,T01,none,Contact channel detail (e.g. Inbound Call / Live Chat)
 pega_service_request,lot_number,string,pega_service_request,lot_number,string,Direct,lot_number -> trim,T01,none,Production lot (quality and packaging cases)
 pega_service_request,order_reference,string,pega_service_request,order_reference,string,Direct,order_reference -> trim,T01,none,Salesforce order number when the case is about an online order
+pega_service_request,parent_service_request_id,string,pega_service_request,parent_service_request_id,string,Direct,parent_service_request_id -> trim,T01,none,Parent service request when this one follows up an earlier case (Pega parent case)
 pega_service_request,plant_location,string,pega_service_request,plant_location,string,Direct,plant_location -> trim,T01,none,Manufacturing plant (quality and packaging cases)
 pega_service_request,product_brand,string,pega_service_request,product_brand,string,Direct,product_brand -> trim,T01,none,Brand of the product the case is about
 pega_service_request,product_description,string,pega_service_request,product_description,string,Direct,product_description -> trim,T01,none,Brand-sub-brand description
@@ -458,5 +459,5 @@ pega_service_request,service_request_id,string,pega_service_request,service_requ
 pega_service_request,service_request_resolved_on,datetime,pega_service_request,service_request_resolved_on,datetime,Type cast,service_request_resolved_on -> to_datetime_utc,T11,none,When the case was resolved (empty while open)
 pega_service_request,service_request_status,picklist,pega_service_request,service_request_status,string,Direct,service_request_status -> trim,T01,none,Case status at extract time
 pega_service_request,shop_point_description,string,pega_service_request,shop_point_description,string,Direct,shop_point_description -> trim,T01,none,Where the product was bought
-pega_service_request,service_request_status,picklist,pega_service_request,status,string,"Standardized copy, Value mapped",service_request_status -> trim -> map(case_status),"D08, T01, T08",none,Case status: open / pending / resolved
+pega_service_request,service_request_status,picklist,pega_service_request,status,string,"Standardized copy, Value mapped",service_request_status -> trim -> map(case_status),"D08, T01, T08",none,Case status: open / pending (waiting on the consumer or an investigation) / resolved / withdrawn (closed without a reply)
 pega_service_request,verbatim,textarea,pega_service_request,verbatim,string,Direct,verbatim -> trim,T01,quasi,The consumer's own words

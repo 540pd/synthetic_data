@@ -45,7 +45,12 @@ phases:
     <<: *settled
     orders_per_month: [1, 2]
 
+care:                                                  # happy with the favourite: tells care so (no use case reads praise)
+  - {phase: baseline, reason: compliment_product, product: favourite}
+  - {phase: window, reason: compliment_product, product: favourite, cases: [0, 1]}
+
 constraints:
+  baseline.care_praise_cases: ">= 1"
   baseline.orders: ">= 5"                               # a steady rhythm in both periods
   window.orders: ">= 5"
   window.indulgent_orders: ">= 1"
