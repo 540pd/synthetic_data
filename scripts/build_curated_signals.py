@@ -219,7 +219,6 @@ mix_rows = [{"customer_id": c, "month": m, "category": cat, "indulgence_tier": t
 TABLES = {"customer_web_activity_monthly": web_rows, "customer_content_theme_monthly": theme_rows, "customer_purchase_monthly": buy_rows,
           "customer_purchase_mix_monthly": mix_rows}
 indicators = list(csv.DictReader((SM / "indicator_catalog.csv").open(encoding="utf-8")))
-MIN_SHARE_DENOMINATOR = 3   # a share needs at least 3 orders / units / sessions underneath it in a period
 
 
 def period_value(ind, cust, months):
@@ -261,7 +260,7 @@ def period_value(ind, cust, months):
     parts = re.findall(r"sum\(([^)]*)\)", ind["formula"])
     if " / sum(" in ind["formula"]:
         den = total(parts[1])
-        minimum = MIN_SHARE_DENOMINATOR if ind["value_type"] == "share" else 1   # a ratio (e.g. average order value) needs one
+        minimum = num(ind["min_denominator"])          # indicator_catalog: a share needs 3 orders / units / sessions, a ratio 1
         return round(total(parts[0]) / den, 4) if den >= minimum else None       # too little data -> insufficient
     v = total(parts[0])
     m = re.search(r"\)\s*/\s*(\d+)$", ind["formula"])

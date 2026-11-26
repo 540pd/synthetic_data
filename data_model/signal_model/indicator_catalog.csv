@@ -1,38 +1,38 @@
-indicator_code,source_domain,source_table,value_type,formula,threshold,seasonal_adjust,description,used_by
-web_sessions,engagement,customer_web_activity_monthly,count,sum(sessions),2,false,Visits,HS01;HS08
-web_returning_sessions,engagement,customer_web_activity_monthly,count,sum(returning_sessions),2,false,Visits by a returning browser,HS01;HS08
-web_multi_theme_sessions,engagement,customer_web_activity_monthly,count,sum(multi_theme_sessions),2,false,Visits moving between signal themes,HS01
-web_content_engaged_minutes,engagement,customer_web_activity_monthly,count,sum(content_engaged_seconds) / 60,5,false,Minutes reading content,HS01;HS03
-web_natural_language_searches,engagement,customer_web_activity_monthly,count,sum(natural_language_searches),1,false,Question-like searches,HS01;HS09
-web_conversion_share,engagement,customer_web_activity_monthly,share,sum(purchase_sessions) / sum(sessions),0.20,false,Share of visits ending in a purchase (settled path),HS01;HS09
-theme_views_treat_occasion,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = treat_occasion),2,true,Treat / occasion content views,HS01;HS02;HS07
-theme_views_balance,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = balance),2,false,Balance / portion content views,HS01
-theme_views_wellness,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = wellness),2,false,Nutrition / wellness content views,HS01;HS04
-theme_views_restriction,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = restriction),2,false,Restriction content views,HS01
-orders_total,commerce,customer_purchase_monthly,count,sum(orders),1,true,Orders,HS01;HS05;HS08
-indulgent_orders,commerce,customer_purchase_monthly,count,sum(indulgent_orders),1,true,Orders containing an indulgent product,HS01;HS05
-indulgent_small_pack_share,commerce,customer_purchase_monthly,share,sum(indulgent_small_pack_units) / sum(indulgent_small_pack_units + indulgent_large_pack_units),0.25,true,Share of indulgent units bought in mini / single packs,HS01
-indulgent_with_bfy_share,commerce,customer_purchase_monthly,share,sum(indulgent_with_better_for_you_orders) / sum(indulgent_orders),0.25,true,Share of indulgent orders that also contain better-for-you,HS01
-better_for_you_units,commerce,customer_purchase_monthly,count,sum(better_for_you_units),2,true,Better-for-you units,HS01;HS04
-sourcing_claim_units,commerce,customer_purchase_monthly,count,sum(sourcing_claim_units),1,true,Units with a sourcing claim,HS04
-theme_views_values,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = values),2,false,Sourcing / sustainability content views,HS04
-spend_total,commerce,customer_purchase_monthly,count,sum(spend),10,true,Spend (order currency),HS04
-promotion_order_share,commerce,customer_purchase_monthly,share,sum(promotion_orders) / sum(orders),0.25,false,Share of orders with a promotion code,HS02;HS04
-beginner_content_views,engagement,customer_web_activity_monthly,count,sum(beginner_content_views),2,false,Beginner-level content views,HS08;HS03
-order_gap_return,commerce,customer_purchase_monthly,count,"gap_return(orders, 2)",1,false,"Orders before, 2+ empty months, then an order in the window (1 = yes)",HS08
-avg_order_value,commerce,customer_purchase_monthly,ratio,sum(spend) / sum(orders),5,false,Average order value,HS08
-promotion_orders,commerce,customer_purchase_monthly,count,sum(promotion_orders),1,false,Orders with a promotion code,HS08;HS02
-family_pack_orders,commerce,customer_purchase_monthly,count,sum(family_pack_orders),2,true,"Orders with a family pack (threshold 2: one cancelled or missed order is noise, not a decline)",HS02
-small_format_snack_orders,commerce,customer_purchase_monthly,count,sum(small_format_snack_orders),1,true,Orders with a mini or single snack pack,HS02
-occasion_content_views,engagement,customer_web_activity_monthly,count,sum(occasion_content_views),2,false,Occasion-ideas content views,HS02
-self_care_weeks,engagement,customer_web_activity_monthly,count,sum(self_care_weeks),2,false,Weeks with self-care content,HS03
-new_sub_brands,commerce,customer_purchase_monthly,count,sum(new_sub_brands),1,false,Sub-brands tried for the first time,HS03
-repeat_sku_lines,commerce,customer_purchase_monthly,count,sum(repeat_sku_lines),1,false,Order lines repeating an earlier SKU,HS03
-anonymous_session_share,engagement,customer_web_activity_monthly,share,sum(anonymous_sessions) / sum(sessions),0.25,false,Share of visits made before logging in (attached through the browser),HS03
-abandoned_cart_adds,engagement,customer_web_activity_monthly,count,sum(abandoned_cart_adds),2,false,Cart adds left without buying,HS09
-tier_comparison_sessions,engagement,customer_web_activity_monthly,count,sum(tier_comparison_sessions),2,false,Visits comparing indulgent and better-for-you products,HS09
-basket_mix_shift,commerce,customer_purchase_mix_monthly,ratio,"mix_shift(category;indulgence_tier;pack_size, units)",0.5,false,"How far the basket mix moved (0 = same, 1 = nothing in common)",HS10
-content_mix_shift,engagement,customer_content_theme_monthly,ratio,"mix_shift(signal_theme, content_views)",0.5,false,"How far the content-theme mix moved (0 = same, 1 = nothing in common)",HS10
-favourite_category_orders,commerce,customer_purchase_monthly,count,sum(favourite_category_orders),2,true,Orders in the most-bought baseline category,HS05
-returned_units,commerce,customer_purchase_monthly,count,sum(returned_units),1,false,Units returned or credited,HS03
-preference_returned_units,commerce,customer_purchase_monthly,count,sum(preference_returned_units),1,false,Units returned because the product did not fit the person,HS03
+indicator_code,source_domain,source_table,value_type,formula,threshold,min_denominator,seasonal_adjust,description,used_by
+web_sessions,engagement,customer_web_activity_monthly,count,sum(sessions),2,,false,Visits,HS01;HS08
+web_returning_sessions,engagement,customer_web_activity_monthly,count,sum(returning_sessions),2,,false,Visits by a returning browser,HS01;HS08
+web_multi_theme_sessions,engagement,customer_web_activity_monthly,count,sum(multi_theme_sessions),2,,false,Visits moving between signal themes,HS01
+web_content_engaged_minutes,engagement,customer_web_activity_monthly,count,sum(content_engaged_seconds) / 60,5,,false,Minutes reading content,HS01;HS03
+web_natural_language_searches,engagement,customer_web_activity_monthly,count,sum(natural_language_searches),1,,false,Question-like searches,HS01;HS09
+web_conversion_share,engagement,customer_web_activity_monthly,share,sum(purchase_sessions) / sum(sessions),0.20,3,false,Share of visits ending in a purchase (settled path),HS01;HS09
+theme_views_treat_occasion,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = treat_occasion),2,,true,Treat / occasion content views,HS01;HS02;HS07
+theme_views_balance,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = balance),2,,false,Balance / portion content views,HS01
+theme_views_wellness,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = wellness),2,,false,Nutrition / wellness content views,HS01;HS04
+theme_views_restriction,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = restriction),2,,false,Restriction content views,HS01
+orders_total,commerce,customer_purchase_monthly,count,sum(orders),1,,true,Orders,HS01;HS05;HS08
+indulgent_orders,commerce,customer_purchase_monthly,count,sum(indulgent_orders),1,,true,Orders containing an indulgent product,HS01;HS05
+indulgent_small_pack_share,commerce,customer_purchase_monthly,share,sum(indulgent_small_pack_units) / sum(indulgent_small_pack_units + indulgent_large_pack_units),0.25,3,true,Share of indulgent units bought in mini / single packs,HS01
+indulgent_with_bfy_share,commerce,customer_purchase_monthly,share,sum(indulgent_with_better_for_you_orders) / sum(indulgent_orders),0.25,3,true,Share of indulgent orders that also contain better-for-you,HS01
+better_for_you_units,commerce,customer_purchase_monthly,count,sum(better_for_you_units),2,,true,Better-for-you units,HS01;HS04
+sourcing_claim_units,commerce,customer_purchase_monthly,count,sum(sourcing_claim_units),1,,true,Units with a sourcing claim,HS04
+theme_views_values,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = values),2,,false,Sourcing / sustainability content views,HS04
+spend_total,commerce,customer_purchase_monthly,count,sum(spend),10,,true,Spend (order currency),HS04
+promotion_order_share,commerce,customer_purchase_monthly,share,sum(promotion_orders) / sum(orders),0.25,3,false,Share of orders with a promotion code,HS02;HS04
+beginner_content_views,engagement,customer_web_activity_monthly,count,sum(beginner_content_views),2,,false,Beginner-level content views,HS08;HS03
+order_gap_return,commerce,customer_purchase_monthly,count,"gap_return(orders, 2)",1,,false,"Orders before, 2+ empty months, then an order in the window (1 = yes)",HS08
+avg_order_value,commerce,customer_purchase_monthly,ratio,sum(spend) / sum(orders),5,1,false,Average order value,HS08
+promotion_orders,commerce,customer_purchase_monthly,count,sum(promotion_orders),1,,false,Orders with a promotion code,HS08;HS02
+family_pack_orders,commerce,customer_purchase_monthly,count,sum(family_pack_orders),2,,true,"Orders with a family pack (threshold 2: one cancelled or missed order is noise, not a decline)",HS02
+small_format_snack_orders,commerce,customer_purchase_monthly,count,sum(small_format_snack_orders),1,,true,Orders with a mini or single snack pack,HS02
+occasion_content_views,engagement,customer_web_activity_monthly,count,sum(occasion_content_views),2,,false,Occasion-ideas content views,HS02
+self_care_weeks,engagement,customer_web_activity_monthly,count,sum(self_care_weeks),2,,false,Weeks with self-care content,HS03
+new_sub_brands,commerce,customer_purchase_monthly,count,sum(new_sub_brands),1,,false,Sub-brands tried for the first time,HS03
+repeat_sku_lines,commerce,customer_purchase_monthly,count,sum(repeat_sku_lines),1,,false,Order lines repeating an earlier SKU,HS03
+anonymous_session_share,engagement,customer_web_activity_monthly,share,sum(anonymous_sessions) / sum(sessions),0.25,3,false,Share of visits made before logging in (attached through the browser),HS03
+abandoned_cart_adds,engagement,customer_web_activity_monthly,count,sum(abandoned_cart_adds),2,,false,Cart adds left without buying,HS09
+tier_comparison_sessions,engagement,customer_web_activity_monthly,count,sum(tier_comparison_sessions),2,,false,Visits comparing indulgent and better-for-you products,HS09
+basket_mix_shift,commerce,customer_purchase_mix_monthly,ratio,"mix_shift(category;indulgence_tier;pack_size, units)",0.5,1,false,"How far the basket mix moved (0 = same, 1 = nothing in common)",HS10
+content_mix_shift,engagement,customer_content_theme_monthly,ratio,"mix_shift(signal_theme, content_views)",0.5,1,false,"How far the content-theme mix moved (0 = same, 1 = nothing in common)",HS10
+favourite_category_orders,commerce,customer_purchase_monthly,count,sum(favourite_category_orders),2,,true,Orders in the most-bought baseline category,HS05
+returned_units,commerce,customer_purchase_monthly,count,sum(returned_units),1,,false,Units returned or credited,HS03
+preference_returned_units,commerce,customer_purchase_monthly,count,sum(preference_returned_units),1,,false,Units returned because the product did not fit the person,HS03

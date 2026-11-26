@@ -43,3 +43,18 @@ def test_every_curated_column_and_row_traces_back_to_raw():
     assumed = {f"{r['Table']}.{r['Column']}" for r in rows if r["Class"] == "assumed"}
     assert assumed == ASSUMED_KNOWN, assumed ^ ASSUMED_KNOWN
     assert "problems: 0" in run.stdout and "differ between events of the same visit: none" in run.stdout
+
+
+def test_every_signal_and_golden_column_traces_down_and_its_values_recompute():
+    """Signals and golden: every source reference resolves and reaches raw (or a catalogue / parameter / synthetic market
+    data, labelled); the stored values equal an independent recomputation from curated."""
+    from datagen.build import build
+    build(None, quiet=True)
+    for stage in ("harmonize", "check_plausibility", "build_identity", "build_curated_domain", "build_curated_synthetic", "build_curated_signals", "build_golden"):
+        subprocess.run([sys.executable, f"scripts/{stage}.py"], cwd=REPO, check=True, capture_output=True)
+    for d in ("customer", "commerce", "engagement"):
+        subprocess.run([sys.executable, "scripts/build_domain_lineage.py", "--domain", d], cwd=REPO, check=True, capture_output=True)
+    subprocess.run([sys.executable, "scripts/audit_lineage.py"], cwd=REPO, check=True, capture_output=True)
+    run = subprocess.run([sys.executable, "scripts/audit_downstream_lineage.py"], cwd=REPO, capture_output=True, text=True)
+    assert run.returncode == 0, run.stdout[-3000:]
+    assert "value mismatches: 0" in run.stdout and "unresolved: 0" in run.stdout

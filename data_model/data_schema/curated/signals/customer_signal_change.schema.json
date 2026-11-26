@@ -39,6 +39,7 @@
       "value_type": "count",
       "formula": "sum(sessions)",
       "threshold": "2",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Visits",
       "used_by": "HS01;HS08"
@@ -50,6 +51,7 @@
       "value_type": "count",
       "formula": "sum(returning_sessions)",
       "threshold": "2",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Visits by a returning browser",
       "used_by": "HS01;HS08"
@@ -61,6 +63,7 @@
       "value_type": "count",
       "formula": "sum(multi_theme_sessions)",
       "threshold": "2",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Visits moving between signal themes",
       "used_by": "HS01"
@@ -72,6 +75,7 @@
       "value_type": "count",
       "formula": "sum(content_engaged_seconds) / 60",
       "threshold": "5",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Minutes reading content",
       "used_by": "HS01;HS03"
@@ -83,6 +87,7 @@
       "value_type": "count",
       "formula": "sum(natural_language_searches)",
       "threshold": "1",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Question-like searches",
       "used_by": "HS01;HS09"
@@ -94,6 +99,7 @@
       "value_type": "share",
       "formula": "sum(purchase_sessions) / sum(sessions)",
       "threshold": "0.20",
+      "min_denominator": "3",
       "seasonal_adjust": "false",
       "description": "Share of visits ending in a purchase (settled path)",
       "used_by": "HS01;HS09"
@@ -105,6 +111,7 @@
       "value_type": "count",
       "formula": "sum(content_views where signal_theme = treat_occasion)",
       "threshold": "2",
+      "min_denominator": "",
       "seasonal_adjust": "true",
       "description": "Treat / occasion content views",
       "used_by": "HS01;HS02;HS07"
@@ -116,6 +123,7 @@
       "value_type": "count",
       "formula": "sum(content_views where signal_theme = balance)",
       "threshold": "2",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Balance / portion content views",
       "used_by": "HS01"
@@ -127,6 +135,7 @@
       "value_type": "count",
       "formula": "sum(content_views where signal_theme = wellness)",
       "threshold": "2",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Nutrition / wellness content views",
       "used_by": "HS01;HS04"
@@ -138,6 +147,7 @@
       "value_type": "count",
       "formula": "sum(content_views where signal_theme = restriction)",
       "threshold": "2",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Restriction content views",
       "used_by": "HS01"
@@ -149,6 +159,7 @@
       "value_type": "count",
       "formula": "sum(orders)",
       "threshold": "1",
+      "min_denominator": "",
       "seasonal_adjust": "true",
       "description": "Orders",
       "used_by": "HS01;HS05;HS08"
@@ -160,6 +171,7 @@
       "value_type": "count",
       "formula": "sum(indulgent_orders)",
       "threshold": "1",
+      "min_denominator": "",
       "seasonal_adjust": "true",
       "description": "Orders containing an indulgent product",
       "used_by": "HS01;HS05"
@@ -171,6 +183,7 @@
       "value_type": "share",
       "formula": "sum(indulgent_small_pack_units) / sum(indulgent_small_pack_units + indulgent_large_pack_units)",
       "threshold": "0.25",
+      "min_denominator": "3",
       "seasonal_adjust": "true",
       "description": "Share of indulgent units bought in mini / single packs",
       "used_by": "HS01"
@@ -182,6 +195,7 @@
       "value_type": "share",
       "formula": "sum(indulgent_with_better_for_you_orders) / sum(indulgent_orders)",
       "threshold": "0.25",
+      "min_denominator": "3",
       "seasonal_adjust": "true",
       "description": "Share of indulgent orders that also contain better-for-you",
       "used_by": "HS01"
@@ -193,6 +207,7 @@
       "value_type": "count",
       "formula": "sum(better_for_you_units)",
       "threshold": "2",
+      "min_denominator": "",
       "seasonal_adjust": "true",
       "description": "Better-for-you units",
       "used_by": "HS01;HS04"
@@ -204,6 +219,7 @@
       "value_type": "count",
       "formula": "sum(sourcing_claim_units)",
       "threshold": "1",
+      "min_denominator": "",
       "seasonal_adjust": "true",
       "description": "Units with a sourcing claim",
       "used_by": "HS04"
@@ -215,6 +231,7 @@
       "value_type": "count",
       "formula": "sum(content_views where signal_theme = values)",
       "threshold": "2",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Sourcing / sustainability content views",
       "used_by": "HS04"
@@ -226,6 +243,7 @@
       "value_type": "count",
       "formula": "sum(spend)",
       "threshold": "10",
+      "min_denominator": "",
       "seasonal_adjust": "true",
       "description": "Spend (order currency)",
       "used_by": "HS04"
@@ -237,6 +255,7 @@
       "value_type": "share",
       "formula": "sum(promotion_orders) / sum(orders)",
       "threshold": "0.25",
+      "min_denominator": "3",
       "seasonal_adjust": "false",
       "description": "Share of orders with a promotion code",
       "used_by": "HS02;HS04"
@@ -248,6 +267,7 @@
       "value_type": "count",
       "formula": "sum(beginner_content_views)",
       "threshold": "2",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Beginner-level content views",
       "used_by": "HS08;HS03"
@@ -259,6 +279,7 @@
       "value_type": "count",
       "formula": "gap_return(orders, 2)",
       "threshold": "1",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Orders before, 2+ empty months, then an order in the window (1 = yes)",
       "used_by": "HS08"
@@ -270,6 +291,7 @@
       "value_type": "ratio",
       "formula": "sum(spend) / sum(orders)",
       "threshold": "5",
+      "min_denominator": "1",
       "seasonal_adjust": "false",
       "description": "Average order value",
       "used_by": "HS08"
@@ -281,6 +303,7 @@
       "value_type": "count",
       "formula": "sum(promotion_orders)",
       "threshold": "1",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Orders with a promotion code",
       "used_by": "HS08;HS02"
@@ -292,6 +315,7 @@
       "value_type": "count",
       "formula": "sum(family_pack_orders)",
       "threshold": "2",
+      "min_denominator": "",
       "seasonal_adjust": "true",
       "description": "Orders with a family pack (threshold 2: one cancelled or missed order is noise, not a decline)",
       "used_by": "HS02"
@@ -303,6 +327,7 @@
       "value_type": "count",
       "formula": "sum(small_format_snack_orders)",
       "threshold": "1",
+      "min_denominator": "",
       "seasonal_adjust": "true",
       "description": "Orders with a mini or single snack pack",
       "used_by": "HS02"
@@ -314,6 +339,7 @@
       "value_type": "count",
       "formula": "sum(occasion_content_views)",
       "threshold": "2",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Occasion-ideas content views",
       "used_by": "HS02"
@@ -325,6 +351,7 @@
       "value_type": "count",
       "formula": "sum(self_care_weeks)",
       "threshold": "2",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Weeks with self-care content",
       "used_by": "HS03"
@@ -336,6 +363,7 @@
       "value_type": "count",
       "formula": "sum(new_sub_brands)",
       "threshold": "1",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Sub-brands tried for the first time",
       "used_by": "HS03"
@@ -347,6 +375,7 @@
       "value_type": "count",
       "formula": "sum(repeat_sku_lines)",
       "threshold": "1",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Order lines repeating an earlier SKU",
       "used_by": "HS03"
@@ -358,6 +387,7 @@
       "value_type": "share",
       "formula": "sum(anonymous_sessions) / sum(sessions)",
       "threshold": "0.25",
+      "min_denominator": "3",
       "seasonal_adjust": "false",
       "description": "Share of visits made before logging in (attached through the browser)",
       "used_by": "HS03"
@@ -369,6 +399,7 @@
       "value_type": "count",
       "formula": "sum(abandoned_cart_adds)",
       "threshold": "2",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Cart adds left without buying",
       "used_by": "HS09"
@@ -380,6 +411,7 @@
       "value_type": "count",
       "formula": "sum(tier_comparison_sessions)",
       "threshold": "2",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Visits comparing indulgent and better-for-you products",
       "used_by": "HS09"
@@ -391,6 +423,7 @@
       "value_type": "ratio",
       "formula": "mix_shift(category;indulgence_tier;pack_size, units)",
       "threshold": "0.5",
+      "min_denominator": "1",
       "seasonal_adjust": "false",
       "description": "How far the basket mix moved (0 = same, 1 = nothing in common)",
       "used_by": "HS10"
@@ -402,6 +435,7 @@
       "value_type": "ratio",
       "formula": "mix_shift(signal_theme, content_views)",
       "threshold": "0.5",
+      "min_denominator": "1",
       "seasonal_adjust": "false",
       "description": "How far the content-theme mix moved (0 = same, 1 = nothing in common)",
       "used_by": "HS10"
@@ -413,6 +447,7 @@
       "value_type": "count",
       "formula": "sum(favourite_category_orders)",
       "threshold": "2",
+      "min_denominator": "",
       "seasonal_adjust": "true",
       "description": "Orders in the most-bought baseline category",
       "used_by": "HS05"
@@ -424,6 +459,7 @@
       "value_type": "count",
       "formula": "sum(returned_units)",
       "threshold": "1",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Units returned or credited",
       "used_by": "HS03"
@@ -435,6 +471,7 @@
       "value_type": "count",
       "formula": "sum(preference_returned_units)",
       "threshold": "1",
+      "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Units returned because the product did not fit the person",
       "used_by": "HS03"
@@ -505,7 +542,7 @@
         "null"
       ],
       "description": "Value in the 3 baseline months",
-      "x-derivation": "indicator_catalog.formula over the baseline months (null when the denominator is 0)",
+      "x-derivation": "indicator_catalog.formula over the baseline months. A share or ratio is null when its denominator is below indicator_catalog.min_denominator (too little data: 3 for shares, 1 for ratios); shares and ratios rounded to 4 decimals, a '/ 60' value to 2, sums to 6",
       "x-curated-type": "number"
     },
     "window_value": {
@@ -514,7 +551,7 @@
         "null"
       ],
       "description": "Value in the 3 window months",
-      "x-derivation": "indicator_catalog.formula over the window months (null when the denominator is 0)",
+      "x-derivation": "indicator_catalog.formula over the window months. A share or ratio is null when its denominator is below indicator_catalog.min_denominator (too little data: 3 for shares, 1 for ratios); shares and ratios rounded to 4 decimals, a '/ 60' value to 2, sums to 6",
       "x-curated-type": "number"
     },
     "change": {
