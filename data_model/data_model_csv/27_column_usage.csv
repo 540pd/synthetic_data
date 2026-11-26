@@ -1,4 +1,4 @@
-Layer,Table,Column,Status,Read by,Downstream columns,Used in rules,Downstream uses
+Layer,Table,Column,Status,Role,Why kept,Filled,Fill flag,Read by,Downstream columns,Used in rules,Downstream uses
 Raw,clickstream_events,consents.purposes[].id,Analysis only,,,,,,,,0
 Raw,clickstream_events,consents.purposes[].isConsented,Analysis only,,,,,,,,0
 Raw,clickstream_events,consents.purposes[].name,Analysis only,,,,,,,,0
