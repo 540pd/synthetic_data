@@ -12,15 +12,15 @@ Priority 1 gaps are the ones most likely to fake a Hidden Signal or break identi
 
 **G01 closed.** Supply episodes put a SKU out of stock for a period. The warehouse substitutes (OrderItem.Substituted_For__c) or refunds the line (Credit Order, reason out_of_stock). Curated keeps ordered_product_id, so signals measure what the customer chose. Control P19 (Stocked-Out Family Shopper) shows the trap: shipped family packs fall in the window while ordered packs do not, and no Hidden Signal fires. The work also found that one cancelled order read as a family-pack decline, so the family_pack_orders threshold is now 2 orders.
 
-**Consumer care realism (Pega, 2026-11-26, branch source/pega).** Care cases are generated from each customer's own orders and segment, so care, refunds and orders always agree: every customer-care refund has its case first (benchmark R20: 100%), and 9.1% of online sales lead to a care contact, follow-ups included (R19, 1–10%). The feed behaves like a real delivery:
+**Consumer care realism (Pega, 2026-11-26, branch source/pega).** Care cases are generated from each customer's own orders and segment, so care, refunds and orders always agree: every customer-care refund has its case first (benchmark R20: 100%), and 9.0% of online sales lead to a care contact, follow-ups included (R19, 1–10%). The feed behaves like a real delivery:
 
-- Consumers give what they give: no email on 40% of calls, another email (8%), capitals (6%), no phone on 30% of digital contacts. 17 of 217 cases stay unresolved (12 consumers not in the CRM, 5 with an unknown email and no phone).
+- Consumers give what they give: no email on 40% of calls, another email (8%), capitals (6%), no phone on 30% of digital contacts. 18 of 215 cases stay unresolved (12 consumers not in the CRM, 6 with an unknown email and no phone).
 - The export defect from the client's sample (one request id, two consumers) is declared in the contract and quarantined.
 - Pega standard statuses on the extract date: Pending-Investigation for quality complaints, Pending-Customer, Resolved-Withdrawn with No Action, Replacement, and follow-ups that name their parent request.
-- Plausibility rules PL21–PL27 check dates, statuses, order and product references, follow-up parents and that care refunds follow a case.
+- Plausibility rules PL21–PL29 check dates, statuses, order and product references, follow-up parents, reopen dates and that care refunds follow a case.
 - Control P20 (Service-Hit Shopper) shows the trap: buying less after delivery failures must not read as a fading favourite.
 
-Still open for Pega: reopened cases and status history need daily deltas (G16).
+Reopened cases come in the full load: Pega's reopen count, first resolved and last reopened dates are on the case (17 reopened). Still open for Pega: the full status history needs daily deltas (G16), left for the incremental layer.
 
 | ID | Gap | Area | In our data today | Risk to Hidden Signals | Plan | Priority | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -39,7 +39,7 @@ Still open for Pega: reopened cases and status history need daily deltas (G16).
 | G13 | Bounce visits | Web | No single-event visits | Visit counts and engagement overstated | 30–50% single-page visits | 3 - later | Not started |
 | G14 | Paid traffic and UTM campaigns | Web | Only organic, direct, email and social | No attribution; promotion-led behaviour (HS02) unexplained | Paid search and display mediums with UTM tags | 3 - later | Not started |
 | G15 | Late, duplicate and out-of-order events; midnight and DST edges | Web | None; no receive-time lag | De-duplication and session logic untested | Duplicate event ids, late events, sessions over midnight and a DST change | 3 - later | Not started |
-| G16 | Daily change-only deliveries | Delivery | One snapshot extract; Pega case statuses are as of the extract date, so a reopened case cannot be seen | Restatements and late records untested | Daily deltas (placed, then fulfilled) and a re-sent day; ties to history and SCD | 3 - later | Not started |
+| G16 | Daily change-only deliveries | Delivery | One snapshot extract per source. Pega reopened cases are carried on the case (reopen count, first resolved and last reopened dates), but no source has a status history | Restatements and late records untested | Daily deltas (placed, then fulfilled) and a re-sent day; ties to history and SCD | 3 - later | Not started |
 | G17 | Unannounced values and dirty formats | Delivery | Clean picklists and formats, except Pega: emails typed with capitals and the export's duplicate request rows (quarantined) | Quarantine and value-map defaults untested | New picklist values, mixed-case emails, odd phones, accented names, test records | 3 - later | Not started |
 | G18 | Shipping, tax and gift-with-purchase lines | Commerce | Product lines only; a $0 line would fail PL09 | Spend misstated; free gifts look like purchases | Shipping and tax amounts; a $0 gift line and a rule that allows it | 3 - later | Not started |
 | G19 | Same-day second order (forgot an item) | Commerce | Orders at least 4 days apart (min_days_between_orders) | Order frequency rules untested on close orders | An occasional second order within hours | 3 - later | Not started |

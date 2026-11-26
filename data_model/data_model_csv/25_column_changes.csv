@@ -241,6 +241,9 @@ Raw -> Harmonized,Raw,clickstream_events,consents.purposes[name=advertising].isC
 Raw -> Harmonized,Raw,pega_service_request,,Added (load metadata),pega_service_request,as_of_date,added by the harmonize engine
 Raw -> Harmonized,Raw,pega_service_request,service_request_created_on,Kept + type cast,pega_service_request,service_request_created_on,service_request_created_on -> to_datetime_utc
 Raw -> Harmonized,Raw,pega_service_request,service_request_resolved_on,Kept + type cast,pega_service_request,service_request_resolved_on,service_request_resolved_on -> to_datetime_utc
+Raw -> Harmonized,Raw,pega_service_request,service_request_reopen_count,Kept + type cast,pega_service_request,service_request_reopen_count,service_request_reopen_count -> to_int
+Raw -> Harmonized,Raw,pega_service_request,service_request_first_resolved_on,Kept + type cast,pega_service_request,service_request_first_resolved_on,service_request_first_resolved_on -> to_datetime_utc
+Raw -> Harmonized,Raw,pega_service_request,service_request_last_reopened_on,Kept + type cast,pega_service_request,service_request_last_reopened_on,service_request_last_reopened_on -> to_datetime_utc
 Raw -> Harmonized,Raw,pega_service_request,consumer_email,Kept + standardized,pega_service_request,consumer_email,consumer_email -> trim -> lower
 Raw -> Harmonized,Raw,pega_service_request,consumer_phone,Kept + standardized,pega_service_request,consumer_phone,consumer_phone -> e164
 Raw -> Harmonized,Raw,pega_service_request,contact_origin_l1_desc,"Added (standardized copy) + value mapped, standardized",pega_service_request,channel,contact_origin_l1_desc -> trim -> map(case_channel)
@@ -653,6 +656,9 @@ Harmonized -> Curated,Harmonized,pega_service_request,service_request_created_on
 Harmonized -> Curated,Harmonized,pega_service_request,service_request_created_on,Renamed,service_case,opened_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,pega_service_request,service_request_status,Dropped,,,Superseded: curated uses the standardized column status; the source value stays in harmonized for audit
 Harmonized -> Curated,Harmonized,pega_service_request,service_request_resolved_on,Renamed,service_case,resolved_at,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,pega_service_request,service_request_reopen_count,Renamed,service_case,reopen_count,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,pega_service_request,service_request_first_resolved_on,Renamed,service_case,first_resolved_at,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,pega_service_request,service_request_last_reopened_on,Renamed,service_case,last_reopened_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,pega_service_request,contact_origin_l1_desc,Dropped,,,Superseded: curated uses the standardized column channel; the source value stays in harmonized for audit
 Harmonized -> Curated,Harmonized,pega_service_request,contact_origin_l2_desc,Renamed,service_case,channel_detail,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,pega_service_request,reason_code_level_0,Dropped,,,Superseded: curated uses the standardized column case_type; the source value stays in harmonized for audit
@@ -849,6 +855,7 @@ Curated -> Signals / Golden,Curated,service_case,identity_match_rule,Not used do
 Curated -> Signals / Golden,Curated,service_case,contact_email_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,service_case,contact_phone_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,service_case,resolved_at,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,service_case,first_resolved_at,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,service_case,channel_detail,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,service_case,reason_raw,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,service_case,resolution,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden

@@ -53,6 +53,7 @@
     "suitability_questions",
     "compliments",
     "follow_ups",
+    "reopened_cases",
     "open_cases",
     "as_of_date"
   ],
@@ -75,6 +76,7 @@
     "suitability_questions",
     "compliments",
     "follow_ups",
+    "reopened_cases",
     "open_cases",
     "as_of_date"
   ],
@@ -124,7 +126,7 @@
     "service_failures": {
       "type": "integer",
       "description": "Service failures, reported to care or refunded",
-      "x-derivation": "distinct orders (or cases without an order) with a service failure: a care complaint with reason_category = delivery or reason in (melted; stale), or a credit order with return_reason in (damaged_in_transit; missing_item; wrong_item; melted; quality_issue); counted once per order, in the month first seen",
+      "x-derivation": "distinct orders (or cases without an order) with a service failure: a care complaint with reason_category = delivery or reason in (melted; stale), or a credit order with return_reason in (damaged_in_transit; missing_item; wrong_item; melted; quality_issue); counted once per order, in the month first seen; a reopened failure case (the fix failed) counts once more, in the month reopened",
       "x-curated-type": "integer"
     },
     "favourite_service_failures": {
@@ -173,6 +175,12 @@
       "type": "integer",
       "description": "Follow-up contacts chasing an earlier case",
       "x-derivation": "count of service_case with case_type = enquiry and reason_category = case_status (parent_case_id names the case chased)",
+      "x-curated-type": "integer"
+    },
+    "reopened_cases": {
+      "type": "integer",
+      "description": "Cases resolved and then reopened: the first fix failed",
+      "x-derivation": "count of service_case with reopen_count > 0",
       "x-curated-type": "integer"
     },
     "open_cases": {

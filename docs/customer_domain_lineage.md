@@ -7,13 +7,13 @@ Every curated row also carries `source_system`, `source_object`, `source_record_
 | Table | Rows × cols | Grain | Built from |
 | --- | --- | --- | --- |
 | [individual](#individual) | 190 × 21 | one row per person record per source | contact |
-| [identity_link](#identity-link) | 3,956 × 14 | one row per identifier value per namespace per source object that observed it (the same identifier seen by two sources = two observations; resolution merges them) | pega_service_request, contact, salesforce_order, salesforce_user, clickstream_events |
+| [identity_link](#identity-link) | 3,957 × 14 | one row per identifier value per namespace per source object that observed it (the same identifier seen by two sources = two observations; resolution merges them) | pega_service_request, contact, salesforce_order, salesforce_user, clickstream_events |
 | [contact_point](#contact-point) | 760 × 24 | one row per contact point per source record | contact |
 | [consent](#consent) | 1,332 × 15 | one row per subject x channel x purpose x state (Contact: latest state as delivered; web: one row per change of state, captured_at = first visit with that state, last_seen_at = last visit that confirmed it) | contact, clickstream_events |
 | [profile_attribute](#profile-attribute) | 1,210 × 13 | one row per individual x attribute x value x valid_from (multi-select values exploded) | contact |
 | [login](#login) | 194 × 17 | one row per login account per source | salesforce_user |
 | [loyalty_membership](#loyalty-membership) | 150 × 17 | one row per individual x programme x state as delivered (history kept by valid_from; valid_to is derived in curated) | contact |
-| [customer_identity_map](#customer-identity-map) | 2,724 × 13 | one row per identifier (id_namespace x id_value) | identity resolution |
+| [customer_identity_map](#customer-identity-map) | 2,725 × 13 | one row per identifier (id_namespace x id_value) | identity resolution |
 | [customer_registry](#customer-registry) | 200 × 9 | one row per customer_id | identity resolution |
 
 ## individual
@@ -59,14 +59,14 @@ A person as one source system knows them: name and stable demographics.
 
 Every identifier any source holds for a person, normalised, one row per sighting: the identity stage's working data (input to resolution), kept for audit and debugging but not published as a curated table or in Athena. customer_identity_map is the published identity table (it records which sources saw each identifier and how often).
 
-**Grain:** one row per identifier value per namespace per source object that observed it (the same identifier seen by two sources = two observations; resolution merges them). **Key:** id_namespace, id_value, source_system, source_object. **Size:** 3,956 rows × 14 columns.
+**Grain:** one row per identifier value per namespace per source object that observed it (the same identifier seen by two sources = two observations; resolution merges them). **Key:** id_namespace, id_value, source_system, source_object. **Size:** 3,957 rows × 14 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | consumer email (linked through the case's phone) | identity | pega_service_request | consumer_email is present | consumer_email | 120 |
-| 2 | consumer phone (linked through the case's email) | identity | pega_service_request | consumer_phone is present | consumer_phone | 111 |
+| 1 | consumer email (linked through the case's phone) | identity | pega_service_request | consumer_email is present | consumer_email | 122 |
+| 2 | consumer phone (linked through the case's email) | identity | pega_service_request | consumer_phone is present | consumer_phone | 110 |
 | 3 | contact id (anchor namespace) | identity | contact | every row |  | 190 |
 | 4 | email | identity | contact | email is present |  | 190 |
 | 5 | phone | identity | contact | phone is present |  | 190 |
@@ -280,9 +280,9 @@ A permission state for a channel and purpose, with when it was captured. The sub
 | 1 | email marketing (opt-out flag) | curated | contact | has_opted_out_of_email is present |  | 190 |
 | 2 | phone marketing (do not call) | curated | contact | do_not_call is present |  | 190 |
 | 3 | marketing opt-in (all channels) | curated | contact | marketing_opt_in is present |  | 190 |
-| 4 | web consent (state changes only): analytics | curated | clickstream_events | consent_analytics is present | visit_id | 2,337 |
-| 5 | web consent (state changes only): personalization | curated | clickstream_events | consent_personalization is present | visit_id | 2,337 |
-| 6 | web consent (state changes only): advertising | curated | clickstream_events | consent_advertising is present | visit_id | 2,337 |
+| 4 | web consent (state changes only): analytics | curated | clickstream_events | consent_analytics is present | visit_id | 2,336 |
+| 5 | web consent (state changes only): personalization | curated | clickstream_events | consent_personalization is present | visit_id | 2,336 |
+| 6 | web consent (state changes only): advertising | curated | clickstream_events | consent_advertising is present | visit_id | 2,336 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -495,7 +495,7 @@ A person's membership of a loyalty programme and its state over time (enrolled, 
 
 Every identifier any source holds, merged across observing sources and resolved to a customer.
 
-**Grain:** one row per identifier (id_namespace x id_value). **Key:** id_namespace, id_value. **Size:** 2,724 rows × 13 columns.
+**Grain:** one row per identifier (id_namespace x id_value). **Key:** id_namespace, id_value. **Size:** 2,725 rows × 13 columns.
 
 **Built by:** identity resolution over identity_link + individual (scripts/build_curated_domain.py).
 

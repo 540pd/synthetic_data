@@ -235,13 +235,16 @@ for c in rd("engagement/service_case.csv"):
     p = by_sku.get(c["product_sku"]) or {}
     s["cases"] += 1
     s["open_cases"] += c["status"] in ("open", "pending")      # withdrawn cases are closed
+    s["reopened_cases"] += int(c["reopen_count"] or 0) > 0     # resolved, then reopened: the first fix failed
     if c["case_type"] == "complaint":
         s["complaints"] += 1
         s[f"{c['reason_category']}_complaints"] += 1
         # a failure of the order (delivery, or arriving melted / stale) vs a complaint about the product itself
         if c["reason_category"] == "delivery" or c["reason"] in SERVICE_FAILURE_REASONS:
-            note_failure(c["customer_id"], c["order_number_ref"] or "case:" + c["case_id"], c["opened_at"][:7],
-                         p.get("category") is not None and p.get("category") == favourite.get(c["customer_id"]), c["as_of_date"])
+            on_fav = p.get("category") is not None and p.get("category") == favourite.get(c["customer_id"])
+            note_failure(c["customer_id"], c["order_number_ref"] or "case:" + c["case_id"], c["opened_at"][:7], on_fav, c["as_of_date"])
+            if c["last_reopened_at"]:                          # the fix failed (e.g. the refund never arrived): a second failure, when reopened
+                note_failure(c["customer_id"], "reopen:" + c["case_id"], c["last_reopened_at"][:7], on_fav, c["as_of_date"])
         s["favourite_quality_complaints"] += (c["reason"] in PRODUCT_QUALITY_REASONS and p.get("category") is not None
                                               and p.get("category") == favourite.get(c["customer_id"]))
         s["large_pack_packaging_complaints"] += c["reason_category"] == "packaging" and p.get("pack_size") in ("family", "sharing")
@@ -270,7 +273,7 @@ for (cid, _), (m, fav, as_of) in failures.items():
     care_as_of = as_of
 service_rows = [{"customer_id": cid, "month": m, **{x: int(s[x]) for x in ("cases", "complaints", "delivery_complaints", "quality_complaints",
                  "packaging_complaints", "service_failures", "favourite_service_failures", "product_questions", "favourite_quality_complaints", "large_pack_packaging_complaints",
-                 "sourcing_questions", "suitability_questions", "compliments", "follow_ups", "open_cases")},
+                 "sourcing_questions", "suitability_questions", "compliments", "follow_ups", "reopened_cases", "open_cases")},
                  "as_of_date": care_as_of} for (cid, m), s in sorted(care.items())]
 
 # ---------------------------------------------------------------- indicators: 3 vs 3 months

@@ -20,19 +20,19 @@
       }
     },
     "digital_event": {
-      "rows": 9620,
+      "rows": 9617,
       "quarantined": 0,
       "file": "data/curated/engagement/digital_event.csv",
       "by_source": {
-        "web_analytics:event": 9620
+        "web_analytics:event": 9617
       }
     },
     "digital_session": {
-      "rows": 2337,
+      "rows": 2336,
       "quarantined": 0,
       "file": "data/curated/engagement/digital_session.csv",
       "by_source": {
-        "web_analytics:visit": 2337
+        "web_analytics:visit": 2336
       }
     },
     "individual": {
@@ -84,27 +84,27 @@
       }
     },
     "sales_order": {
-      "rows": 2024,
+      "rows": 2025,
       "quarantined": 0,
       "file": "data/curated/commerce/sales_order.csv",
       "by_source": {
-        "salesforce:Order": 2024
+        "salesforce:Order": 2025
       }
     },
     "sales_order_line": {
-      "rows": 2678,
+      "rows": 2677,
       "quarantined": 0,
       "file": "data/curated/commerce/sales_order_line.csv",
       "by_source": {
-        "salesforce:OrderItem": 2678
+        "salesforce:OrderItem": 2677
       }
     },
     "service_case": {
-      "rows": 217,
+      "rows": 215,
       "quarantined": 0,
       "file": "data/curated/engagement/service_case.csv",
       "by_source": {
-        "pega:service_request": 217
+        "pega:service_request": 215
       }
     }
   },
@@ -134,24 +134,24 @@
       "rows": 150
     },
     "digital_session": {
-      "resolved": 2337,
-      "rows": 2337
+      "resolved": 2336,
+      "rows": 2336
     },
     "digital_event": {
-      "resolved": 9620,
-      "rows": 9620
+      "resolved": 9617,
+      "rows": 9617
     },
     "service_case": {
-      "resolved": 200,
-      "rows": 217
+      "resolved": 197,
+      "rows": 215
     },
     "sales_order": {
-      "resolved": 2024,
-      "rows": 2024
+      "resolved": 2025,
+      "rows": 2025
     },
     "sales_order_line": {
-      "resolved": 2678,
-      "rows": 2678
+      "resolved": 2677,
+      "rows": 2677
     }
   },
   "load_notes": {}

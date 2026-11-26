@@ -138,11 +138,11 @@ The full column-level model is in `data_model/CDF_Data_Model_Detailed.xlsx`, wit
 | Layer | Tables | Built | Parked | Columns detailed |
 | --- | --- | --- | --- | --- |
 | Seed | 4 | 4 | 0 | 57 |
-| Raw | 9 | 7 | 2 | 428 |
-| Harmonized | 7 | 7 | 0 | 275 |
-| Curated | 23 | 23 | 0 | 413 |
-| Golden | 4 | 4 | 0 | 248 |
-| Total (workbook v3.2, 2026-11-26) | 47 | 45 | 2 | 1,421 |
+| Raw | 9 | 7 | 2 | 431 |
+| Harmonized | 7 | 7 | 0 | 278 |
+| Curated | 23 | 23 | 0 | 417 |
+| Golden | 4 | 4 | 0 | 249 |
+| Total (workbook v3.3, 2026-11-26) | 47 | 45 | 2 | 1,432 |
 
 Version 2.0 (2026-11-24) adds the conceptual and business views. The golden layer is built: customer\_360, customer\_need\_state, customer\_audience and customer\_features. Version 2.1 (2026-11-25) adds column-level change and usage tracking across every hop:
 

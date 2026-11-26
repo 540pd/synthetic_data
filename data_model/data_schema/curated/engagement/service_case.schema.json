@@ -64,6 +64,9 @@
     "contact_phone_ref",
     "opened_at",
     "resolved_at",
+    "reopen_count",
+    "first_resolved_at",
+    "last_reopened_at",
     "status",
     "channel",
     "channel_detail",
@@ -90,6 +93,7 @@
     "source_record_id",
     "as_of_date",
     "opened_at",
+    "reopen_count",
     "status",
     "channel",
     "case_type",
@@ -200,6 +204,32 @@
       ],
       "format": "date-time",
       "description": "When the case was resolved (null while open)",
+      "x-canonical-type": "datetime",
+      "x-pii": "none"
+    },
+    "reopen_count": {
+      "type": "integer",
+      "description": "Times the case was reopened after being resolved (0: never)",
+      "x-canonical-type": "integer",
+      "x-pii": "none"
+    },
+    "first_resolved_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "First resolve of a reopened case (null if never reopened)",
+      "x-canonical-type": "datetime",
+      "x-pii": "none"
+    },
+    "last_reopened_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Last reopen (null if never reopened)",
       "x-canonical-type": "datetime",
       "x-pii": "none"
     },

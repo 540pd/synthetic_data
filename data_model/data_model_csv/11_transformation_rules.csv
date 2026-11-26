@@ -9,9 +9,9 @@ T07,Field,keep_if,Keep the value only when it matches a pattern; otherwise null.
 T08,Field,map,Translate source values to canonical values with a client value map (sheet Value Maps).,column level (see counts),26,11
 T09,Field,to_bool,Cast 'true'/'false' strings (any case) to boolean.,column level (see counts),15,0
 T10,Field,to_date,Parse to an ISO date YYYY-MM-DD.,column level (see counts),5,0
-T11,Field,to_datetime_utc,Parse any supported timestamp format and write ISO 8601 UTC 'YYYY-MM-DDThh:mm:ssZ'.,column level (see counts),24,3
+T11,Field,to_datetime_utc,Parse any supported timestamp format and write ISO 8601 UTC 'YYYY-MM-DDThh:mm:ssZ'.,column level (see counts),26,3
 T12,Field,to_number,Cast to decimal; thousands separators removed.,column level (see counts),18,0
-T13,Field,to_int,Cast to integer.,column level (see counts),9,2
+T13,Field,to_int,Cast to integer.,column level (see counts),10,2
 T14,Field,to_string,Cast a JSON number or boolean to text (e.g. numeric GA client ids).,column level (see counts),1,4
 T15,Field,e164,Normalize phone numbers to E.164; 10-digit numbers take the client default country (US).,column level (see counts),5,0
 T16,Field,is_not_null,true when the source value is present (e.g. bounced flag from a bounce date).,column level (see counts),0,2

@@ -455,7 +455,10 @@ pega_service_request,resolution_type,picklist,pega_service_request,resolution,st
 pega_service_request,resolution_type,picklist,pega_service_request,resolution_type,string,Direct,resolution_type -> trim,T01,none,How the case was resolved
 pega_service_request,sector,picklist,pega_service_request,sector,string,Direct,sector -> trim,T01,none,Business sector of the product
 pega_service_request,service_request_created_on,datetime,pega_service_request,service_request_created_on,datetime,Type cast,service_request_created_on -> to_datetime_utc,T11,none,When the consumer contacted care (UTC)
+pega_service_request,service_request_first_resolved_on,datetime,pega_service_request,service_request_first_resolved_on,datetime,Type cast,service_request_first_resolved_on -> to_datetime_utc,T11,none,When the case was first resolved (set once the case has been reopened)
 pega_service_request,service_request_id,string,pega_service_request,service_request_id,string,Direct,service_request_id -> trim,T01,none,Pega service request (case) id
+pega_service_request,service_request_last_reopened_on,datetime,pega_service_request,service_request_last_reopened_on,datetime,Type cast,service_request_last_reopened_on -> to_datetime_utc,T11,none,When the case was last reopened (empty if never reopened)
+pega_service_request,service_request_reopen_count,int,pega_service_request,service_request_reopen_count,integer,Type cast,service_request_reopen_count -> to_int,T13,none,How many times the case was reopened after being resolved (Pega pxReopenCount)
 pega_service_request,service_request_resolved_on,datetime,pega_service_request,service_request_resolved_on,datetime,Type cast,service_request_resolved_on -> to_datetime_utc,T11,none,When the case was resolved (empty while open)
 pega_service_request,service_request_status,picklist,pega_service_request,service_request_status,string,Direct,service_request_status -> trim,T01,none,Case status at extract time
 pega_service_request,shop_point_description,string,pega_service_request,shop_point_description,string,Direct,shop_point_description -> trim,T01,none,Where the product was bought

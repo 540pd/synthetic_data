@@ -8,7 +8,7 @@
       "severity": "error",
       "rule": "No timestamp after the extract date (contact created_date, order ordered_date, event_ts, session_start_time <= as_of_date)",
       "why": "A record from the future means a clock or extract fault",
-      "checked": 21454,
+      "checked": 21449,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -20,7 +20,7 @@
       "severity": "error",
       "rule": "An order is not placed before its buyer's Contact was created",
       "why": "Orders cannot predate the customer record that owns them",
-      "checked": 2024,
+      "checked": 2025,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -56,7 +56,7 @@
       "severity": "warning",
       "rule": "A visit has between 1 and 30 events",
       "why": "Very long visits usually mean a stitching or bot problem",
-      "checked": 2337,
+      "checked": 2336,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -68,7 +68,7 @@
       "severity": "warning",
       "rule": "No event in a visit is earlier than the visit's start time",
       "why": "Events out of order point to a timestamp fault",
-      "checked": 9620,
+      "checked": 9617,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -80,7 +80,7 @@
       "severity": "warning",
       "rule": "Engagement time per event is at most 30 minutes",
       "why": "Longer dwell is an idle tab",
-      "checked": 9620,
+      "checked": 9617,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -92,7 +92,7 @@
       "severity": "error",
       "rule": "Order total equals the sum of its line totals (within 0.01)",
       "why": "Totals that do not add up break revenue figures",
-      "checked": 2024,
+      "checked": 2025,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -104,7 +104,7 @@
       "severity": "warning",
       "rule": "Line total equals quantity x unit price - discount (within 0.01)",
       "why": "Known Salesforce quirk; flag rather than reject",
-      "checked": 2678,
+      "checked": 2677,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -128,7 +128,7 @@
       "severity": "warning",
       "rule": "Order total is above 0 and at most 500 for sales, below 0 and at least -500 for returns / credits (order currency)",
       "why": "Outside this range is unusual for consumer snack and beauty orders",
-      "checked": 2024,
+      "checked": 2025,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -164,7 +164,7 @@
       "severity": "error",
       "rule": "A return or credit points to an existing, earlier sale of the same buyer",
       "why": "A reduction of a missing or later order breaks net revenue",
-      "checked": 131,
+      "checked": 128,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -176,7 +176,7 @@
       "severity": "error",
       "rule": "No more units are returned or credited against a line than were bought on it",
       "why": "Over-returns inflate refunds",
-      "checked": 131,
+      "checked": 128,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -188,7 +188,7 @@
       "severity": "error",
       "rule": "Every return / credit line points to a line of the original order with the same product",
       "why": "Unlinked return lines cannot be netted",
-      "checked": 131,
+      "checked": 128,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -200,7 +200,7 @@
       "severity": "error",
       "rule": "A substitute line ships a different, existing product of the same family as the one ordered, on a sale",
       "why": "A substitute from another category is a picking error",
-      "checked": 72,
+      "checked": 73,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -248,7 +248,7 @@
       "severity": "error",
       "rule": "A care case is resolved after it was opened",
       "why": "A resolution before the contact is impossible",
-      "checked": 215,
+      "checked": 213,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -260,7 +260,7 @@
       "severity": "error",
       "rule": "A closed case (resolved or withdrawn) has a closed date and a resolution, No Action when withdrawn; an open or pending case has neither",
       "why": "Status and resolution must agree",
-      "checked": 217,
+      "checked": 215,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -272,7 +272,7 @@
       "severity": "error",
       "rule": "A case's order reference is an existing Salesforce order number",
       "why": "An unknown order cannot be linked to the purchase",
-      "checked": 95,
+      "checked": 94,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -284,7 +284,7 @@
       "severity": "error",
       "rule": "A case's product SKU exists in the product catalogue",
       "why": "An unknown product cannot be linked to the catalogue",
-      "checked": 217,
+      "checked": 215,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -296,7 +296,7 @@
       "severity": "warning",
       "rule": "A case about an order is opened after the order was placed",
       "why": "A complaint before the purchase suggests a wrong order reference",
-      "checked": 95,
+      "checked": 94,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -308,7 +308,7 @@
       "severity": "warning",
       "rule": "Every credit raised by customer care follows a complaint case on its original order",
       "why": "A care refund without a logged contact breaks the audit trail",
-      "checked": 78,
+      "checked": 76,
       "violations": 0,
       "status": "pass",
       "examples": []
@@ -320,7 +320,31 @@
       "severity": "error",
       "rule": "A follow-up names an existing parent request opened before it",
       "why": "A follow-up of an unknown or later case breaks the case history",
-      "checked": 19,
+      "checked": 20,
+      "violations": 0,
+      "status": "pass",
+      "examples": []
+    },
+    {
+      "rule_id": "PL28",
+      "layer": "harmonized",
+      "tables": "pega_service_request",
+      "severity": "error",
+      "rule": "A reopened case was first resolved after it was opened, reopened after that, and is resolved again after the reopen or open again",
+      "why": "A reopen out of order breaks the case history",
+      "checked": 17,
+      "violations": 0,
+      "status": "pass",
+      "examples": []
+    },
+    {
+      "rule_id": "PL29",
+      "layer": "harmonized",
+      "tables": "pega_service_request",
+      "severity": "error",
+      "rule": "A case never reopened has no reopen dates; only a complaint is reopened",
+      "why": "Reopen fields that disagree with the count are a feed defect",
+      "checked": 215,
       "violations": 0,
       "status": "pass",
       "examples": []

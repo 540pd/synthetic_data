@@ -48,6 +48,24 @@
                 "to_datetime_utc"
               ]
             },
+            "service_request_reopen_count": {
+              "from": "service_request_reopen_count",
+              "transform": [
+                "to_int"
+              ]
+            },
+            "service_request_first_resolved_on": {
+              "from": "service_request_first_resolved_on",
+              "transform": [
+                "to_datetime_utc"
+              ]
+            },
+            "service_request_last_reopened_on": {
+              "from": "service_request_last_reopened_on",
+              "transform": [
+                "to_datetime_utc"
+              ]
+            },
             "contact_origin_l1_desc": {
               "from": "contact_origin_l1_desc",
               "transform": [

@@ -91,6 +91,7 @@
     "care_complaints_window",
     "care_follow_ups_window",
     "care_compliments_window",
+    "care_reopened_cases_window",
     "open_care_cases",
     "has_open_complaint",
     "last_care_contact_at",
@@ -676,6 +677,17 @@
       ],
       "description": "Compliments to consumer care in the window",
       "x-derivation": "from customer_service_monthly.compliments: sum over the window.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "commerce"
+    },
+    "care_reopened_cases_window": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Care cases opened in the window that were resolved and then reopened (the first fix failed)",
+      "x-derivation": "from customer_service_monthly.reopened_cases: sum over the window.",
       "x-golden-type": "integer",
       "x-pii": "none",
       "x-group": "commerce"

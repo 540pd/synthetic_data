@@ -12,7 +12,9 @@ Three kinds of case, all tied to the customer's orders and segment:
   * follow-ups      - a complaint still open after two days may be chased by the consumer: a child request (parent id)
 Each case has a lifecycle on the extract date, with Pega's standard statuses: quality complaints are investigated with the lot
 (Pending-Investigation), some cases wait on the consumer (Pending-Customer) and some questions are never answered back
-(Resolved-Withdrawn, No Action). Lifecycle draws use their own stream, so the orders and refunds do not move.
+(Resolved-Withdrawn, No Action). A refunded or replaced complaint may be reopened when the fix never arrives: Pega keeps
+the same case, counts the reopen and records the first resolve and the last reopen. Lifecycle draws use their own stream,
+so the orders and refunds do not move.
 Cases from consumers who are not in the CRM are added at write time (emit), so identity resolution meets unknowns.
 """
 from __future__ import annotations
@@ -48,6 +50,9 @@ class Case:
     pending: str = ""                  # Pega status while not resolved: Pending-Customer | Pending-Investigation | "" (Open)
     withdrawn: bool = False            # the consumer never replied: Resolved-Withdrawn, No Action
     parent: "Case | None" = None       # the case a follow-up chases
+    first_resolved_at: datetime | None = None   # set when the case was reopened: its first resolve
+    reopened_at: datetime | None = None         # the (last) reopen; resolved_at is then the resolve after it (None: open again)
+    reopen_count: int = 0
 
 
 def life_rng(at: datetime, key: str):
@@ -68,7 +73,7 @@ def _lot(rng, at: datetime) -> tuple[str, str]:
     return f"L{made:%y}{made.timetuple().tm_yday:03d}{'XYZ'[int(rng.integers(3))]}", f"Plant-{['PA', 'OH', 'GA', 'TX'][int(rng.integers(4))]}-{int(rng.integers(1, 9)):02d}"
 
 
-def _case(cfg: Config, rng, at: datetime, reason: str, kind: str, sku, order=None, last=None) -> Case:
+def _case(cfg: Config, rng, at: datetime, reason: str, kind: str, sku, order=None, last=None, reopen: bool = False) -> Case:
     ch, detail = _channel(cfg, rng)
     spec = cfg.care["reasons"][reason]
     lo, hi = cfg.care["resolved_within_hours"]
@@ -91,6 +96,15 @@ def _case(cfg: Config, rng, at: datetime, reason: str, kind: str, sku, order=Non
         case.resolved_at += timedelta(hours=int(lr.integers(*L["pending_customer_hours"])))
     if last is not None and ((last - at).days < cfg.care["open_if_after"] or case.resolved_at > last):
         case.resolved_at = None                                # not resolved by the extract date: still open / pending
+    # reopen (own stream): a refund or replacement that never arrived brings the consumer back to the same case
+    rr = life_rng(at, "reopen:" + reason)
+    if case.resolved_at and spec["level0"] == "Complaint" and spec["resolution"] in ("Refund", "Replacement") \
+            and (rr.random() < L["reopen"] or reopen):
+        back = case.resolved_at + timedelta(days=int(rr.integers(*L["reopen_after_days"])), hours=int(rr.integers(0, 12)))
+        if last is None or back <= last:
+            case.first_resolved_at, case.reopened_at, case.reopen_count, case.pending = case.resolved_at, back, 1, ""
+            again = back + timedelta(hours=int(rr.integers(*L["reopen_resolved_hours"])))
+            case.resolved_at = again if last is None or again <= last else None      # None: reopened and still open
     return case
 
 
@@ -159,7 +173,7 @@ def cases(cfg: Config, prof: Profile, no: int, orders: list, returns: list, rng,
                 order = (same or cand)[-1]
                 sku = next((s for _, s in open_lines(order) if s["sku"] == sku["sku"]), open_lines(order)[0][1])
                 returns.append(make_return(order, at + timedelta(minutes=int(rng.integers(10, 90))), CREDIT_REASON[pat.reason], sku))
-            out.append(_case(cfg, rng, at, pat.reason, "segment", sku, order, last))
+            out.append(_case(cfg, rng, at, pat.reason, "segment", sku, order, last, reopen=pat.reopened))
     # 3. background product questions and compliments
     bought = _bought(orders)
     praise = np.random.default_rng([prof.number, no, 53])
@@ -185,7 +199,7 @@ def cases(cfg: Config, prof: Profile, no: int, orders: list, returns: list, rng,
     for c in sorted(out, key=lambda c: c.at):
         if cfg.care["reasons"][c.reason]["level0"] != "Complaint":
             continue
-        end = min(c.resolved_at or last, last)
+        end = min(c.first_resolved_at or c.resolved_at or last, last)     # chased while first open
         start = c.at + timedelta(hours=L["follow_up_after_hours"])
         lr = life_rng(c.at, "follow_up:" + c.reason)
         if end <= start or lr.random() >= L["follow_up"]:
@@ -199,9 +213,16 @@ def cases(cfg: Config, prof: Profile, no: int, orders: list, returns: list, rng,
 def care_metrics(cfg: Config, cases_: list[Case], phase_of) -> dict:
     """Per phase counts, as curated signals compute them (customer_service_monthly)."""
     out = Counter()
+    orders = {}
+    for c in cases_:
+        if cfg.care["reasons"][c.reason]["category"] == "Delivery" and c.order is not None:
+            orders.setdefault(phase_of(c.at.date()), set()).add(id(c.order))
+    for ph in ("baseline", "window", "current"):
+        out[f"{ph}.care_delivery_orders"] = len(orders.get(ph, ()))   # distinct orders with a delivery failure (one failure per order)
     for c in cases_:
         ph = phase_of(c.at.date())
         spec = cfg.care["reasons"][c.reason]
         out[f"{ph}.care_cases"] += 1
         out[f"{ph}.care_{spec['category'].lower().replace(' ', '_')}_cases"] += 1
+        out[f"{ph}.care_reopened_cases"] += c.reopen_count > 0
     return dict(out)

@@ -48,10 +48,11 @@ phases:
     pages_per_explore: [2, 3]
   current: *fading
 
-# Consumer care (Pega): two or three orders arrive damaged or incomplete in the window; each is reported and refunded
+# Consumer care (Pega): two or three orders arrive damaged or incomplete in the window; each is reported and refunded.
+# The refund for the missing item never arrives: the consumer comes back and Pega reopens the case (the first fix failed)
 care:
   - {phase: window, reason: delivery_damaged, product: favourite, with_credit: true}
-  - {phase: window, reason: delivery_missing, product: favourite, cases: [1, 2], with_credit: true}
+  - {phase: window, reason: delivery_missing, product: favourite, cases: [1, 2], with_credit: true, reopened: true}
 
 constraints:
   baseline.category_orders.chocolate: ">= 8"
@@ -59,6 +60,8 @@ constraints:
   window.orders: ">= 2"
   window.theme_views.treat_occasion: ">= 3"              # ... and HS05_WEB_ATTACHMENT_KEPT ...
   window.care_delivery_cases: ">= 2"                     # ... but repeated service failures: HS05_COUNTER_SERVICE_FAILURE
+  window.care_delivery_orders: ">= 2"                    #     on different orders (a failure counts once per order)
+  window.care_reopened_cases: ">= 1"                     # ... and a fix that failed (a reopened case)
   baseline.care_quality_cases: "== 0"                    # no product disappointment
   window.restriction_views: "== 0"
 

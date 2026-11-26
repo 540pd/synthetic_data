@@ -24,6 +24,9 @@
     "service_request_created_on",
     "service_request_status",
     "service_request_resolved_on",
+    "service_request_reopen_count",
+    "service_request_first_resolved_on",
+    "service_request_last_reopened_on",
     "contact_origin_l1_desc",
     "contact_origin_l2_desc",
     "reason_code_level_0",
@@ -62,6 +65,7 @@
     "service_request_id",
     "service_request_created_on",
     "service_request_status",
+    "service_request_reopen_count",
     "contact_origin_l1_desc",
     "reason_code_level_0",
     "reason_code_category",
@@ -144,6 +148,50 @@
       "x-raw-field": "service_request_resolved_on",
       "x-standardization": {
         "from": "service_request_resolved_on",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "service_request_reopen_count": {
+      "type": "integer",
+      "description": "How many times the case was reopened after being resolved (Pega pxReopenCount)",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "service_request_reopen_count",
+      "x-standardization": {
+        "from": "service_request_reopen_count",
+        "transform": [
+          "to_int"
+        ]
+      }
+    },
+    "service_request_first_resolved_on": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When the case was first resolved (set once the case has been reopened)",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "service_request_first_resolved_on",
+      "x-standardization": {
+        "from": "service_request_first_resolved_on",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "service_request_last_reopened_on": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When the case was last reopened (empty if never reopened)",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "service_request_last_reopened_on",
+      "x-standardization": {
+        "from": "service_request_last_reopened_on",
         "transform": [
           "to_datetime_utc"
         ]

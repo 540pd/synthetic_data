@@ -235,12 +235,15 @@ def recompute():
         e = cexp[(c["customer_id"], c["opened_at"][:7])]
         e["cases"] += 1
         e["open_cases"] += c["status"] not in ("resolved", "withdrawn")
+        e["reopened_cases"] += bool(c["last_reopened_at"]) and int(c["reopen_count"]) > 0
         if c["case_type"] == "complaint":
             e["complaints"] += 1
             e[f"{c['reason_category']}_complaints"] += 1
             if c["reason_category"] == "delivery" or c["reason"] in ("melted", "stale"):
                 k = (c["customer_id"], c["order_number_ref"] or "case:" + c["case_id"])
                 first_fail[k] = min(first_fail.get(k, "9999"), c["opened_at"][:7])
+                if c["last_reopened_at"]:                       # a reopened case: its fix failed, a second failure
+                    first_fail[(c["customer_id"], "reopen:" + c["case_id"])] = c["last_reopened_at"][:7]
         elif c["case_type"] == "enquiry" and c["reason_category"] in ("product_information", "price"):
             e["product_questions"] += 1
         elif c["case_type"] == "enquiry":
@@ -257,7 +260,7 @@ def recompute():
             mism.append(f"customer_service_monthly missing {k}")
             continue
         for c in ("cases", "open_cases", "complaints", "delivery_complaints", "quality_complaints", "packaging_complaints", "service_failures", "product_questions",
-                  "sourcing_questions", "suitability_questions", "compliments", "follow_ups"):
+                  "sourcing_questions", "suitability_questions", "compliments", "follow_ups", "reopened_cases"):
             if not close(r[c], e[c]):
                 mism.append(f"customer_service_monthly {k} {c}: stored {r[c]} recomputed {e[c]}")
     if set(cm) - set(cexp):
@@ -341,6 +344,7 @@ def recompute():
                 "is_loyalty_member": "true" if cid in loyal else "false",
                 "care_follow_ups_window": sum(num(r["follow_ups"]) for r in svc.get(cid, []) if r["month"] in win),
                 "care_compliments_window": sum(num(r["compliments"]) for r in svc.get(cid, []) if r["month"] in win),
+                "care_reopened_cases_window": sum(num(r["reopened_cases"]) for r in svc.get(cid, []) if r["month"] in win),
                 "open_care_cases": sum(c["status"] in ("open", "pending") for c in my_cases.get(cid, [])),
                 "has_open_complaint": "true" if any(c["status"] in ("open", "pending") and c["case_type"] == "complaint" for c in my_cases.get(cid, [])) else "false"}
         for c, v in want.items():

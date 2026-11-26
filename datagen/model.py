@@ -220,6 +220,7 @@ class CareCase(Strict):
     cases: Range = (1, 1)
     with_credit: bool = False                     # a delivery failure: the case also gets its refund (Salesforce credit order)
     last_month: bool = False                      # only in the last month of the phase (e.g. right before a decline)
+    reopened: bool = False                        # the fix fails: the consumer comes back and Pega reopens the case
 
 
 class Profile(Strict):

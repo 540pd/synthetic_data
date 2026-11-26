@@ -4,6 +4,9 @@ parent_service_request_id,string,false,none,key,service_request_id,,Parent servi
 service_request_created_on,datetime,true,none,case,,,When the consumer contacted care (UTC)
 service_request_status,picklist,true,none,case,,Open;Pending-Customer;Pending-Investigation;Resolved-Completed;Resolved-Withdrawn,Case status at extract time
 service_request_resolved_on,datetime,false,none,case,,,When the case was resolved (empty while open)
+service_request_reopen_count,int,true,none,case,,,How many times the case was reopened after being resolved (Pega pxReopenCount)
+service_request_first_resolved_on,datetime,false,none,case,,,When the case was first resolved (set once the case has been reopened)
+service_request_last_reopened_on,datetime,false,none,case,,,When the case was last reopened (empty if never reopened)
 contact_origin_l1_desc,picklist,true,none,channel,,Phone;Email;Chat;Web;Social Media,Contact channel
 contact_origin_l2_desc,string,false,none,channel,,,Contact channel detail (e.g. Inbound Call / Live Chat)
 reason_code_level_0,picklist,true,none,reason,,Complaint;Enquiry;Compliment,Kind of contact

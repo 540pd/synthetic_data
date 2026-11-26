@@ -187,3 +187,29 @@ def test_verbatims_read_like_consumers_wrote_them(raw):
     words = [x["verbatim"] for xs in cases.values() for x in xs] + [x["verbatim"] for x in unknown]
     assert not [w for w in words if "{" in w or "}" in w or ", The " in w]
     assert len(set(words)) >= 0.8 * len(words)                                 # little repetition
+
+
+def test_reopened_cases_keep_their_first_resolve_and_last_reopen(raw):
+    """Pega reopens the same case when a refund or replacement never arrives: the count and dates are on the case (one full load)."""
+    cfg, contacts, cases, unknown, *_ = raw
+    every = [r for rs in cases.values() for r in rs] + unknown
+    reopened = [r for r in every if r["service_request_reopen_count"] != "0"]
+    assert reopened and all(r["service_request_reopen_count"].isdigit() for r in every)
+    for r in reopened:
+        assert r["reason_code_level_0"] == "Complaint" and r["resolution_type"] in ("Refund", "Replacement", "")
+        assert r["service_request_created_on"] <= r["service_request_first_resolved_on"] < r["service_request_last_reopened_on"]
+        if r["service_request_resolved_on"]:                  # resolved again after the reopen
+            assert r["service_request_status"] == "Resolved-Completed" and r["service_request_resolved_on"] > r["service_request_last_reopened_on"]
+        else:                                                  # reopened and still open on the extract date
+            assert r["service_request_status"] == "Open"
+    for r in every:
+        if r["service_request_reopen_count"] == "0":
+            assert not r["service_request_first_resolved_on"] and not r["service_request_last_reopened_on"]
+
+
+def test_service_hit_shoppers_see_a_refund_fail(raw):
+    """P20: the refund for a missing item never arrives; the consumer comes back and the case is reopened in the window."""
+    cfg, contacts, cases, *_ = raw
+    for cid in ids(contacts, "P20"):
+        back = [r for r in cases[cid] if r["reason_code"] == "Item Missing" and r["service_request_reopen_count"] != "0"]
+        assert back and all(phase(cfg, r["service_request_created_on"]) == "window" for r in back), cid

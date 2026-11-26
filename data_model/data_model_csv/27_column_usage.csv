@@ -172,7 +172,10 @@ Raw,pega_service_request,reason_code_level_0,Used downstream,harmonize.py,pega_s
 Raw,pega_service_request,resolution_type,Used downstream,harmonize.py,pega_service_request.resolution; pega_service_request.resolution_type,,2
 Raw,pega_service_request,sector,Used downstream,harmonize.py,pega_service_request.sector,,1
 Raw,pega_service_request,service_request_created_on,Used downstream,harmonize.py,pega_service_request.service_request_created_on,,1
+Raw,pega_service_request,service_request_first_resolved_on,Used downstream,harmonize.py,pega_service_request.service_request_first_resolved_on,,1
 Raw,pega_service_request,service_request_id,Used downstream,harmonize.py,pega_service_request.service_request_id,,1
+Raw,pega_service_request,service_request_last_reopened_on,Used downstream,harmonize.py,pega_service_request.service_request_last_reopened_on,,1
+Raw,pega_service_request,service_request_reopen_count,Used downstream,harmonize.py,pega_service_request.service_request_reopen_count,,1
 Raw,pega_service_request,service_request_resolved_on,Used downstream,harmonize.py,pega_service_request.service_request_resolved_on,,1
 Raw,pega_service_request,service_request_status,Used downstream,harmonize.py,pega_service_request.service_request_status; pega_service_request.status,,2
 Raw,pega_service_request,shop_point_description,Used downstream,harmonize.py,pega_service_request.shop_point_description,,1
@@ -607,7 +610,10 @@ Harmonized,pega_service_request,resolution,Used downstream,build_curated_domain.
 Harmonized,pega_service_request,resolution_type,Analysis only,,,,0
 Harmonized,pega_service_request,sector,Analysis only,,,,0
 Harmonized,pega_service_request,service_request_created_on,Used downstream,build_curated_domain.py; check_plausibility.py,identity_link.first_seen_at; service_case.opened_at,plausibility rules,3
+Harmonized,pega_service_request,service_request_first_resolved_on,Used downstream,build_curated_domain.py; check_plausibility.py,service_case.first_resolved_at,plausibility rules,2
 Harmonized,pega_service_request,service_request_id,Used downstream,build_curated_domain.py; check_plausibility.py,service_case.case_id,plausibility rules,2
+Harmonized,pega_service_request,service_request_last_reopened_on,Used downstream,build_curated_domain.py; check_plausibility.py,service_case.last_reopened_at,plausibility rules,2
+Harmonized,pega_service_request,service_request_reopen_count,Used downstream,build_curated_domain.py; check_plausibility.py,service_case.reopen_count,plausibility rules,2
 Harmonized,pega_service_request,service_request_resolved_on,Used downstream,build_curated_domain.py; check_plausibility.py,service_case.resolved_at,plausibility rules,2
 Harmonized,pega_service_request,service_request_status,Analysis only,,,,0
 Harmonized,pega_service_request,shop_point_description,Used downstream,build_curated_domain.py,service_case.purchase_point,,1
@@ -823,6 +829,7 @@ Curated,customer_service_monthly,open_cases,Analysis only,,,,0
 Curated,customer_service_monthly,packaging_complaints,Analysis only,,,,0
 Curated,customer_service_monthly,product_questions,Used downstream,,,evidence HS09_CARE_COMPARISON_QUESTIONS; indicator care_product_questions,2
 Curated,customer_service_monthly,quality_complaints,Analysis only,,,,0
+Curated,customer_service_monthly,reopened_cases,Used downstream,build_golden.py,customer_360.care_reopened_cases_window,,1
 Curated,customer_service_monthly,service_failures,Analysis only,,,,0
 Curated,customer_service_monthly,sourcing_questions,Used downstream,,,evidence HS04_CARE_SOURCING_QUESTIONS; indicator care_sourcing_questions,2
 Curated,customer_service_monthly,suitability_questions,Used downstream,,,evidence HS10_CARE_SUITABILITY_QUESTIONS; indicator care_suitability_questions,2
@@ -1095,7 +1102,9 @@ Curated,service_case,channel_detail,Analysis only,,,,0
 Curated,service_case,contact_email_ref,Kept for tracing,,,,0
 Curated,service_case,contact_phone_ref,Kept for tracing,,,,0
 Curated,service_case,customer_id,Used downstream,build_curated_signals.py; build_golden.py,,,0
+Curated,service_case,first_resolved_at,Analysis only,,,,0
 Curated,service_case,identity_match_rule,Kept for tracing,,,,0
+Curated,service_case,last_reopened_at,Used downstream,build_curated_signals.py,,,0
 Curated,service_case,lot_number,Analysis only,,,,0
 Curated,service_case,opened_at,Used downstream,build_curated_signals.py; build_golden.py,customer_360.last_care_contact_at; customer_service_monthly.month,,2
 Curated,service_case,order_number_ref,Used downstream,build_curated_signals.py,,,0
@@ -1108,6 +1117,7 @@ Curated,service_case,purchase_point,Analysis only,,,,0
 Curated,service_case,reason,Used downstream,build_curated_signals.py,customer_service_monthly.favourite_quality_complaints; customer_service_monthly.service_failures,,2
 Curated,service_case,reason_category,Used downstream,build_curated_signals.py,customer_service_monthly.delivery_complaints; customer_service_monthly.follow_ups; customer_service_monthly.packaging_complaints; customer_service_monthly.product_questions; customer_service_monthly.quality_complaints; customer_service_monthly.service_failures; customer_service_monthly.sourcing_questions; customer_service_monthly.suitability_questions,,8
 Curated,service_case,reason_raw,Kept for tracing,,,,0
+Curated,service_case,reopen_count,Used downstream,build_curated_signals.py,customer_service_monthly.reopened_cases,,1
 Curated,service_case,resolution,Analysis only,,,,0
 Curated,service_case,resolved_at,Analysis only,,,,0
 Curated,service_case,source_object,Kept for tracing,,,,0
@@ -1131,6 +1141,7 @@ Golden,customer_360,care_cases_window,Terminal (consumed by Athena / activation)
 Golden,customer_360,care_complaints_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,care_compliments_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,care_follow_ups_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
+Golden,customer_360,care_reopened_cases_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,consent_updated_at,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,country_code,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,customer_id,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0

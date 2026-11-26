@@ -449,6 +449,8 @@ pega_service_request,channel,engagement,service_case,channel,string,Direct,chann
 pega_service_request,contact_origin_l2_desc,engagement,service_case,channel_detail,string,Direct,contact_origin_l2_desc,one row per service request,
 pega_service_request,consumer_email,engagement,service_case,contact_email_ref,string,Generated id,template 'email:{consumer_email}',one row per service request,C01
 pega_service_request,consumer_phone,engagement,service_case,contact_phone_ref,string,Generated id,template 'phone:{consumer_phone}',one row per service request,C01
+pega_service_request,service_request_first_resolved_on,engagement,service_case,first_resolved_at,datetime,Direct,service_request_first_resolved_on,one row per service request,
+pega_service_request,service_request_last_reopened_on,engagement,service_case,last_reopened_at,datetime,Direct,service_request_last_reopened_on,one row per service request,
 pega_service_request,lot_number,engagement,service_case,lot_number,string,Direct,lot_number,one row per service request,
 pega_service_request,service_request_created_on,engagement,service_case,opened_at,datetime,Direct,service_request_created_on,one row per service request,
 pega_service_request,order_reference,engagement,service_case,order_number_ref,string,Direct,order_reference,one row per service request,
@@ -461,6 +463,7 @@ pega_service_request,shop_point_description,engagement,service_case,purchase_poi
 pega_service_request,reason,engagement,service_case,reason,string,Direct,reason,one row per service request,
 pega_service_request,reason_category,engagement,service_case,reason_category,string,Direct,reason_category,one row per service request,
 pega_service_request,reason_code,engagement,service_case,reason_raw,string,Direct,reason_code,one row per service request,
+pega_service_request,service_request_reopen_count,engagement,service_case,reopen_count,integer,Direct,service_request_reopen_count,one row per service request,
 pega_service_request,resolution,engagement,service_case,resolution,string,Direct,resolution,one row per service request,
 pega_service_request,service_request_resolved_on,engagement,service_case,resolved_at,datetime,Direct,service_request_resolved_on,one row per service request,
 pega_service_request,status,engagement,service_case,status,string,Direct,status,one row per service request,

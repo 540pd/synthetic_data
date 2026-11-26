@@ -18,7 +18,7 @@ Raw files arrive as delivered: Salesforce Contact, Order, OrderItem and Product2
 | 6. Drop admin columns | Removes Salesforce plumbing; keeps keys, created and modified dates, is_deleted and as_of_date | 187 raw columns dropped: User preference flags and the User's joined person block, Salesforce housekeeping fields (created / modified by, system modstamp, owner, last viewed), compound address fields whose parts are kept |
 | 7. Add load metadata | Every row gets as_of_date (one client per environment: the client is the S3 folder) | 6 added columns, one per table |
 | 8. Validate and quarantine | Rows that break the harmonized schema or repeat a primary key go to _quarantine with a reason; nothing is silently dropped | 2 rows quarantined in the current run: the Pega export's repeated request rows, a defect the contract declares |
-| 9. Plausibility gate | check_plausibility.py runs 27 business rules on harmonized data (PL21–PL27 check the Pega feed) | A purchase event matches a web order; order totals equal their lines; a return follows an earlier sale |
+| 9. Plausibility gate | check_plausibility.py runs 29 business rules on harmonized data (PL21–PL29 check the Pega feed) | A purchase event matches a web order; order totals equal their lines; a return follows an earlier sale |
 
 The run is deterministic: rows are sorted by primary key, and a rebuild is byte-identical.
 
@@ -34,7 +34,7 @@ In the current run harmonize carries 78–88% of the Contact, Product2, Order, O
 | salesforce_order | 39 | 1 | 0 | 13 | 3 | 7 | 1,847 |
 | salesforce_order_item | 18 | 2 | 0 | 8 | 1 | 4 | 2,483 |
 | clickstream_events | 78 | 2 | 59 | 28 | 12 | 9 | 8,861 |
-| pega_service_request | 28 | 0 | 0 | 11 | 8 | 0 | 217 |
+| pega_service_request | 31 | 0 | 0 | 11 | 8 | 0 | 215 |
 
 The Column Changes sheet of the data model workbook lists every column, with its target and reason.
 

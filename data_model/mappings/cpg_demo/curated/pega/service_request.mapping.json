@@ -41,6 +41,15 @@
             "resolved_at": {
               "from": "service_request_resolved_on"
             },
+            "reopen_count": {
+              "from": "service_request_reopen_count"
+            },
+            "first_resolved_at": {
+              "from": "service_request_first_resolved_on"
+            },
+            "last_reopened_at": {
+              "from": "service_request_last_reopened_on"
+            },
             "status": {
               "from": "status"
             },

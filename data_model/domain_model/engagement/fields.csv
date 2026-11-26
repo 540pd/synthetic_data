@@ -73,6 +73,9 @@ service_case,contact_email_ref,string,false,false,,direct,,,,Identity reference 
 service_case,contact_phone_ref,string,false,false,,direct,,,,Identity reference phone:<E.164 phone>
 service_case,opened_at,datetime,true,false,,none,,,,When the consumer contacted care
 service_case,resolved_at,datetime,false,false,,none,,,,When the case was resolved (null while open)
+service_case,reopen_count,integer,true,false,,none,,,,Times the case was reopened after being resolved (0: never)
+service_case,first_resolved_at,datetime,false,false,,none,,,,First resolve of a reopened case (null if never reopened)
+service_case,last_reopened_at,datetime,false,false,,none,,,,Last reopen (null if never reopened)
 service_case,status,string,true,false,,none,open;pending;resolved;withdrawn,,,Case status at extract time (withdrawn: closed without a reply from the consumer)
 service_case,channel,string,true,false,,none,phone;email;chat;web_form;social,,,Contact channel
 service_case,channel_detail,string,false,false,,none,,,,Channel detail as delivered (e.g. Live Chat)

@@ -97,6 +97,9 @@ care:
     withdrawn_after_days: 7           #   Resolved-Withdrawn after a week, resolution No Action
     follow_up: 0.35                   # a case open more than follow_up_after_hours: the consumer chases it (a child request)
     follow_up_after_hours: 48
+    reopen: 0.06                      # a refunded / replaced complaint comes back (the refund or replacement never arrived):
+    reopen_after_days: [3, 10]        #   Pega reopens the same case (status back to Open, reopen count + 1) ...
+    reopen_resolved_hours: [24, 72]   #   ... and resolves it again; Pega keeps the first resolve and the last reopen dates
   verbatim_style:                     # how consumers write: an opener and a closer around the reason's own words
     openers: ["", "", "Hi, ", "Hello, ", "Hi there. ", "Good morning. ", "I am writing because ", "Quick question: "]
     closers: ["", "", "", " Thanks.", " Thank you.", " Please let me know.", " Can you help?", " Very disappointed.", " Kind regards."]

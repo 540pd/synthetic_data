@@ -262,8 +262,24 @@ def pl27():
             if c["parent_service_request_id"] not in by or by[c["parent_service_request_id"]]["service_request_created_on"] >= c["service_request_created_on"]], len(kids)
 
 
+def pl28():
+    """A reopened case: opened <= first resolved < last reopened, and resolved again after the reopen (or open again)."""
+    re_ = [c for c in cases if int(c["service_request_reopen_count"] or 0) > 0]
+    return [(c["service_request_id"], c["service_request_first_resolved_on"], c["service_request_last_reopened_on"], c["service_request_resolved_on"])
+            for c in re_ if not (c["service_request_created_on"] <= c["service_request_first_resolved_on"] < c["service_request_last_reopened_on"])
+            or (c["service_request_resolved_on"] and c["service_request_resolved_on"] <= c["service_request_last_reopened_on"])
+            or (not c["service_request_resolved_on"] and c["status"] != "open")], len(re_)
+
+
+def pl29():
+    """A case never reopened carries no reopen dates; only a resolved complaint is reopened."""
+    return [(c["service_request_id"], c["service_request_reopen_count"], c["case_type"]) for c in cases
+            if (int(c["service_request_reopen_count"] or 0) == 0) != (not c["service_request_first_resolved_on"] and not c["service_request_last_reopened_on"])
+            or (int(c["service_request_reopen_count"] or 0) > 0 and c["case_type"] != "complaint")], len(cases)
+
+
 CHECKS = {f"PL{i:02d}": f for i, f in enumerate([pl01, pl02, pl03, pl04, pl05, pl06, pl07, pl08, pl09, pl10, pl11, pl12, pl13, pl14, pl15, pl16, pl17, pl18, pl19, pl20,
-                                                 pl21, pl22, pl23, pl24, pl25, pl26, pl27], 1)}
+                                                 pl21, pl22, pl23, pl24, pl25, pl26, pl27, pl28, pl29], 1)}
 
 if __name__ == "__main__":
     results, errors = [], 0

@@ -183,6 +183,7 @@ for cust, reg in sorted(registry.items()):
         "care_complaints_window": int(sum(num(r["complaints"]) for r in care.get(cust, []) if r["month"] in WINDOW)),
         "care_follow_ups_window": int(sum(num(r["follow_ups"]) for r in care.get(cust, []) if r["month"] in WINDOW)),
         "care_compliments_window": int(sum(num(r["compliments"]) for r in care.get(cust, []) if r["month"] in WINDOW)),
+        "care_reopened_cases_window": int(sum(num(r["reopened_cases"]) for r in care.get(cust, []) if r["month"] in WINDOW)),
         "open_care_cases": sum(c["status"] in ("open", "pending") for c in cases.get(cust, [])),
         "has_open_complaint": any(c["status"] in ("open", "pending") and c["case_type"] == "complaint" for c in cases.get(cust, [])),
         "last_care_contact_at": max((c["opened_at"] for c in cases.get(cust, [])), default=None),

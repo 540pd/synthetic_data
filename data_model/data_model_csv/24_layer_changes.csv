@@ -5,14 +5,14 @@ Raw -> Harmonized,salesforce_product,28,0,20,3,0,10,2,5,0.821
 Raw -> Harmonized,salesforce_order,39,0,31,1,0,13,3,7,0.821
 Raw -> Harmonized,salesforce_order_item,18,0,12,2,0,8,1,4,0.778
 Raw -> Harmonized,clickstream_events,78,2,6,2,59,28,12,9,0.885
-Raw -> Harmonized,pega_service_request,28,28,0,0,0,11,8,0,1.0
+Raw -> Harmonized,pega_service_request,31,31,0,0,0,14,8,0,1.0
 Harmonized -> Curated,contact,69,61,,36,,14,,8,0.884
 Harmonized -> Curated,salesforce_user,14,11,,8,,1,,3,0.786
 Harmonized -> Curated,salesforce_product,25,18,,3,,3,,7,0.72
 Harmonized -> Curated,salesforce_order,35,20,,7,,6,,15,0.571
 Harmonized -> Curated,salesforce_order_item,15,10,,1,,5,,5,0.667
 Harmonized -> Curated,clickstream_events,81,51,,28,,10,,30,0.63
-Harmonized -> Curated,pega_service_request,36,23,,9,,2,,13,0.639
+Harmonized -> Curated,pega_service_request,39,26,,12,,2,,13,0.667
 Curated -> Signals / Golden,consent,15,9,,,,,,6,0.6
 Curated -> Signals / Golden,contact_point,24,13,,,,,,11,0.542
 Curated -> Signals / Golden,customer_content_theme_monthly,9,5,,,,,,4,0.556
@@ -20,7 +20,7 @@ Curated -> Signals / Golden,customer_identity_map,13,6,,,,,,7,0.462
 Curated -> Signals / Golden,customer_purchase_mix_monthly,9,9,,,,,,0,1.0
 Curated -> Signals / Golden,customer_purchase_monthly,27,21,,,,,,6,0.778
 Curated -> Signals / Golden,customer_registry,9,9,,,,,,0,1.0
-Curated -> Signals / Golden,customer_service_monthly,18,13,,,,,,5,0.722
+Curated -> Signals / Golden,customer_service_monthly,19,14,,,,,,5,0.737
 Curated -> Signals / Golden,customer_signal_change,14,8,,,,,,6,0.571
 Curated -> Signals / Golden,customer_web_activity_monthly,23,15,,,,,,8,0.652
 Curated -> Signals / Golden,digital_event,35,14,,,,,,21,0.4
@@ -35,4 +35,4 @@ Curated -> Signals / Golden,product_claim,7,3,,,,,,4,0.429
 Curated -> Signals / Golden,profile_attribute,13,7,,,,,,6,0.538
 Curated -> Signals / Golden,sales_order,24,13,,,,,,11,0.542
 Curated -> Signals / Golden,sales_order_line,17,8,,,,,,9,0.471
-Curated -> Signals / Golden,service_case,28,13,,,,,,15,0.464
+Curated -> Signals / Golden,service_case,31,15,,,,,,16,0.484

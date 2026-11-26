@@ -1,6 +1,6 @@
 Table,Rule #,Row rule,Stage,Harmonized source,Condition,Explode,De-duplicate on,Rows produced
-identity_link,1,consumer email (linked through the case's phone),identity,pega_service_request,consumer_email is present,,consumer_email,120
-identity_link,2,consumer phone (linked through the case's email),identity,pega_service_request,consumer_phone is present,,consumer_phone,111
+identity_link,1,consumer email (linked through the case's phone),identity,pega_service_request,consumer_email is present,,consumer_email,122
+identity_link,2,consumer phone (linked through the case's email),identity,pega_service_request,consumer_phone is present,,consumer_phone,110
 identity_link,3,contact id (anchor namespace),identity,contact,every row,,,190
 identity_link,4,email,identity,contact,email is present,,,190
 identity_link,5,phone,identity,contact,phone is present,,,190
@@ -32,6 +32,6 @@ profile_attribute,5,life stage,curated,contact,life_stage is present,,,190
 profile_attribute,6,preferred channel,curated,contact,preferred_channel is present,,,190
 loyalty_membership,1,loyalty membership (Contact.Loyalty_Program__c delivered),curated,contact,loyalty_program is present,,,150
 login,1,one row per source row,curated,salesforce_user,every row,,,194
-consent,4,web consent (state changes only): analytics,curated,clickstream_events,consent_analytics is present,,visit_id,2337
-consent,5,web consent (state changes only): personalization,curated,clickstream_events,consent_personalization is present,,visit_id,2337
-consent,6,web consent (state changes only): advertising,curated,clickstream_events,consent_advertising is present,,visit_id,2337
+consent,4,web consent (state changes only): analytics,curated,clickstream_events,consent_analytics is present,,visit_id,2336
+consent,5,web consent (state changes only): personalization,curated,clickstream_events,consent_personalization is present,,visit_id,2336
+consent,6,web consent (state changes only): advertising,curated,clickstream_events,consent_advertising is present,,visit_id,2336

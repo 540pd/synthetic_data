@@ -36,6 +36,9 @@
     "service_request_created_on",
     "service_request_status",
     "service_request_resolved_on",
+    "service_request_reopen_count",
+    "service_request_first_resolved_on",
+    "service_request_last_reopened_on",
     "contact_origin_l1_desc",
     "contact_origin_l2_desc",
     "reason_code_level_0",
@@ -72,6 +75,7 @@
     "service_request_id",
     "service_request_created_on",
     "service_request_status",
+    "service_request_reopen_count",
     "contact_origin_l1_desc",
     "reason_code_level_0",
     "reason_code_category",
@@ -134,6 +138,42 @@
       ],
       "description": "When the case was resolved (empty while open)",
       "x-sf-api-name": "service_request_resolved_on",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "case"
+    },
+    "service_request_reopen_count": {
+      "pattern": "^-?\\d+$",
+      "type": "string",
+      "description": "How many times the case was reopened after being resolved (Pega pxReopenCount)",
+      "x-sf-api-name": "service_request_reopen_count",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "case"
+    },
+    "service_request_first_resolved_on": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "When the case was first resolved (set once the case has been reopened)",
+      "x-sf-api-name": "service_request_first_resolved_on",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "case"
+    },
+    "service_request_last_reopened_on": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "When the case was last reopened (empty if never reopened)",
+      "x-sf-api-name": "service_request_last_reopened_on",
       "x-sf-type": "datetime",
       "x-origin": "standard",
       "x-pii": "none",

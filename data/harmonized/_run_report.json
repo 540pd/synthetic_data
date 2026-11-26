@@ -3,11 +3,11 @@
   "stage": "harmonized",
   "tables": {
     "clickstream_events": {
-      "rows": 9620,
+      "rows": 9617,
       "quarantined": 0,
       "file": "data/harmonized/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.csv",
       "by_source": {
-        "web_analytics:event": 9620
+        "web_analytics:event": 9617
       }
     },
     "contact": {
@@ -19,27 +19,27 @@
       }
     },
     "pega_service_request": {
-      "rows": 217,
+      "rows": 215,
       "quarantined": 2,
       "file": "data/harmonized/consumer/consumer_care/pega/service_operations/pega_service_request.csv",
       "by_source": {
-        "pega:service_request": 217
+        "pega:service_request": 215
       }
     },
     "salesforce_order": {
-      "rows": 2024,
+      "rows": 2025,
       "quarantined": 0,
       "file": "data/harmonized/commercial/commerce/salesforce/order_management/salesforce_order.csv",
       "by_source": {
-        "salesforce:Order": 2024
+        "salesforce:Order": 2025
       }
     },
     "salesforce_order_item": {
-      "rows": 2678,
+      "rows": 2677,
       "quarantined": 0,
       "file": "data/harmonized/commercial/commerce/salesforce/order_management/salesforce_order_item.csv",
       "by_source": {
-        "salesforce:OrderItem": 2678
+        "salesforce:OrderItem": 2677
       }
     },
     "salesforce_product": {

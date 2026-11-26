@@ -457,7 +457,9 @@ def _pega_row(cfg: Config, case, sr_id: str, person: dict, order_no: str, shop: 
     product = s["product_name"] if s else "product"
     return {"service_request_id": sr_id, "parent_service_request_id": parent_id, "service_request_created_on": pega_dt(case.at),
             "service_request_status": _status(cfg, case),
-            "service_request_resolved_on": pega_dt(case.resolved_at), "contact_origin_l1_desc": case.channel,
+            "service_request_resolved_on": pega_dt(case.resolved_at), "service_request_reopen_count": str(case.reopen_count),
+            "service_request_first_resolved_on": pega_dt(case.first_resolved_at), "service_request_last_reopened_on": pega_dt(case.reopened_at),
+            "contact_origin_l1_desc": case.channel,
             "contact_origin_l2_desc": case.channel_detail, "reason_code_level_0": spec["level0"], "reason_code_category": spec["category"],
             "reason_code": spec["code"], "resolution_type": ("No Action" if case.withdrawn else spec["resolution"]) if case.resolved_at else "",
             "verbatim": _verbatim(cfg, case, spec, product, order_no),

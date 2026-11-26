@@ -26,3 +26,5 @@ PL24,harmonized,pega_service_request;salesforce_product,error,A case's product S
 PL25,harmonized,pega_service_request;salesforce_order,warning,A case about an order is opened after the order was placed,A complaint before the purchase suggests a wrong order reference
 PL26,harmonized,pega_service_request;salesforce_order,warning,"Every credit raised by customer care follows a complaint case on its original order",A care refund without a logged contact breaks the audit trail
 PL27,harmonized,pega_service_request,error,A follow-up names an existing parent request opened before it,A follow-up of an unknown or later case breaks the case history
+PL28,harmonized,pega_service_request,error,"A reopened case was first resolved after it was opened, reopened after that, and is resolved again after the reopen or open again",A reopen out of order breaks the case history
+PL29,harmonized,pega_service_request,error,A case never reopened has no reopen dates; only a complaint is reopened,Reopen fields that disagree with the count are a feed defect

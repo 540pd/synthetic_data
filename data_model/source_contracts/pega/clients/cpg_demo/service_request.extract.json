@@ -17,7 +17,9 @@
   },
   "field_formats": {
     "service_request_created_on": "YYYY-MM-DD hh:mm:ss",
-    "service_request_resolved_on": "YYYY-MM-DD hh:mm:ss"
+    "service_request_resolved_on": "YYYY-MM-DD hh:mm:ss",
+    "service_request_first_resolved_on": "YYYY-MM-DD hh:mm:ss",
+    "service_request_last_reopened_on": "YYYY-MM-DD hh:mm:ss"
   },
   "primary_key": [
     "service_request_id"
@@ -35,6 +37,9 @@
     "service_request_created_on",
     "service_request_status",
     "service_request_resolved_on",
+    "service_request_reopen_count",
+    "service_request_first_resolved_on",
+    "service_request_last_reopened_on",
     "contact_origin_l1_desc",
     "contact_origin_l2_desc",
     "reason_code_level_0",

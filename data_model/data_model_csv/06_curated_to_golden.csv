@@ -46,6 +46,7 @@ customer_360,care_cases_window,integer,N,none,commerce,customer_service_monthly.
 customer_360,care_complaints_window,integer,N,none,commerce,customer_service_monthly.complaints,sum over the window.,Built
 customer_360,care_follow_ups_window,integer,N,none,commerce,customer_service_monthly.follow_ups,sum over the window.,Built
 customer_360,care_compliments_window,integer,N,none,commerce,customer_service_monthly.compliments,sum over the window.,Built
+customer_360,care_reopened_cases_window,integer,N,none,commerce,customer_service_monthly.reopened_cases,sum over the window.,Built
 customer_360,open_care_cases,integer,N,none,commerce,service_case.status,count of the customer's cases with status open or pending.,Built
 customer_360,has_open_complaint,boolean,N,none,commerce,service_case.status; service_case.case_type,any complaint with status open or pending.,Built
 customer_360,last_care_contact_at,datetime,N,none,commerce,service_case.opened_at,max(opened_at) of the customer's cases.,Built
