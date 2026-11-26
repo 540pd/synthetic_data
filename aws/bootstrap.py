@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "aws" / "glue"))
 import cdf_glue_job as job  # noqa: E402
 
-PARKED = ["data/harmonized/intelligence"]          # Sprinklr and Google Trends (Pega is built from raw since 2026-11-26)
+PARKED = ["data/harmonized/intelligence/social_intelligence"]   # Sprinklr (Pega and Google Trends are built from raw since 2026-11-26)
 
 
 def main():

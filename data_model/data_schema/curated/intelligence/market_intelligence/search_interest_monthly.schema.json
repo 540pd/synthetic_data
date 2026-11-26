@@ -13,9 +13,9 @@
   ],
   "x-source-tables": [
     "harmonized.google_trends",
-    "harmonized.keyword_theme_map"
+    "catalogue.keyword_theme_map (data_model/signal_model/keyword_theme_map.csv)"
   ],
-  "x-join": "google_trends INNER JOIN keyword_theme_map ON keyword (is_active = true AND month >= valid_from)",
+  "x-join": "google_trends INNER JOIN keyword_theme_map ON keyword (is_active = true AND month >= valid_from); keywords outside the map stay in harmonized",
   "x-parameters": {
     "rising_threshold_pts": 5,
     "declining_threshold_pts": -5,
@@ -75,9 +75,9 @@
         "volatility_6m"
       ],
       "data_prerequisites": [
-        "Synthetic google_trends regenerated with keyword_theme_map keywords",
-        "12-18 month window overlapping other sources (e.g. 2025-01..2026-06)",
-        "Seeded pattern: balance / mindful_indulgence rising, treat_occasion stable, restriction flat or declining"
+        "Raw Google Trends extract (contract google_trends) with the theme map's keywords for the customers' market (US) and a control market (GB)",
+        "24 months of history so the window (Aug-Oct) and baseline (May-Jul) both have 6 months behind them",
+        "Market evidence is read per product category the customer bought (data_model/signal_model/hs_evidence_catalog.csv)"
       ]
     }
   ],
@@ -134,9 +134,9 @@
       "description": "Theme the keyword represents.",
       "x-derivation": "lookup on keyword",
       "x-source-columns": [
-        "harmonized.keyword_theme_map.primary_theme"
+        "keyword_theme_map.primary_theme"
       ],
-      "x-status": "available (via keyword_theme_map)",
+      "x-status": "available (via the keyword theme map catalogue)",
       "enum": [
         "balance",
         "mindful_indulgence",
@@ -156,9 +156,9 @@
       "description": "Secondary theme, if any.",
       "x-derivation": "lookup on keyword",
       "x-source-columns": [
-        "harmonized.keyword_theme_map.secondary_theme"
+        "keyword_theme_map.secondary_theme"
       ],
-      "x-status": "available (via keyword_theme_map)",
+      "x-status": "available (via the keyword theme map catalogue)",
       "enum": [
         "balance",
         "mindful_indulgence",
@@ -175,9 +175,9 @@
       "description": "Product scope of the keyword.",
       "x-derivation": "lookup on keyword",
       "x-source-columns": [
-        "harmonized.keyword_theme_map.product_category"
+        "keyword_theme_map.product_category"
       ],
-      "x-status": "available (via keyword_theme_map)",
+      "x-status": "available (via the keyword theme map catalogue)",
       "enum": [
         "cookies",
         "chocolate",
@@ -194,9 +194,9 @@
       "description": "Pipe-separated personas the theme is assumed relevant to (context only).",
       "x-derivation": "lookup on keyword",
       "x-source-columns": [
-        "harmonized.keyword_theme_map.persona_relevance"
+        "keyword_theme_map.persona_relevance"
       ],
-      "x-status": "available (via keyword_theme_map)"
+      "x-status": "available (via the keyword theme map catalogue)"
     },
     "interest_index": {
       "type": "number",
@@ -304,11 +304,11 @@
         "null"
       ],
       "description": "True if the month is incomplete in the source.",
-      "x-derivation": "pass-through (false when not supplied)",
+      "x-derivation": "pass-through: true for the extract's current month (its changes are provisional)",
       "x-source-columns": [
         "harmonized.google_trends.is_partial"
       ],
-      "x-status": "needs_new_attribute"
+      "x-status": "available"
     }
   },
   "required": [
@@ -320,5 +320,6 @@
     "interest_index",
     "trend_direction",
     "months_of_history"
-  ]
+  ],
+  "x-built-by": "scripts/build_curated_market.py"
 }

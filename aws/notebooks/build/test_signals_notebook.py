@@ -1,5 +1,5 @@
-"""Run the signals notebook against a fake S3 holding the curated domain tables (no Google Trends table);
-compare the 7 signal tables with the repo's data/curated/signals reference build."""
+"""Run the signals notebook against a fake S3 holding the curated domain tables and the harmonized Google Trends extract;
+compare the 2 curated market tables and the 7 signal tables with the repo's reference build."""
 import io, json, shutil, sys, tempfile, types
 from pathlib import Path
 
@@ -12,6 +12,10 @@ for dom in ("customer", "commerce", "engagement"):
         p = fake / "test" / "curated" / dom / f.name
         p.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(f, p)
+GT = "intelligence/market_intelligence/google_trends/search_trends"
+p = fake / "test" / "harmonized" / GT / "google_trends_20261124_1.csv"      # the raw -> harmonized notebook's output name
+p.parent.mkdir(parents=True, exist_ok=True)
+shutil.copy(REPO / "data" / "harmonized" / GT / "google_trends.csv", p)
 
 
 class FakeS3:
@@ -37,8 +41,8 @@ for c in cells[1:-1]:
     exec(compile("".join(c["source"]), "cell", "exec"), g)
 
 ok, n = True, 0
-for ref in sorted((C / "signals").glob("*.csv")):
-    got = fake / "test" / "curated" / "signals" / ref.name
+for ref in sorted((C / "signals").glob("*.csv")) + sorted((C / "intelligence" / "market_intelligence").glob("*.csv")):
+    got = fake / "test" / "curated" / ref.relative_to(C)
     same = got.exists() and got.read_bytes() == ref.read_bytes()
     ok &= same
     n += 1

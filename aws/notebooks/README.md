@@ -15,7 +15,7 @@ Settings (cell 2 of each): `BUCKET = "cpg-cdf"`, `PREFIX = "test"`, role `Glue-E
 | – | `archive/cdf_test_harmonized2curated.ipynb` | `test/harmonized/` | the same as 2, with dated file names (`<entity>_<yyyymmdd>.csv`) |
 
 Each layer also writes `_quarantine/` (rows failing schema validation, with `_reason`) and
-`_reports/<layer>_run_report_<date>.json`. Pega service requests are in all four (since 2026-11-26); Sprinklr and Google Trends are parked.
+`_reports/<layer>_run_report_<date>.json`. Pega service requests are in all four (since 2026-11-26). Google Trends is harmonized by the raw-to-harmonized notebook, and the curated-to-signals notebook builds the two market tables from it before the signals (since 2026-11-26). Sprinklr is parked.
 
 ## Rebuilding
 

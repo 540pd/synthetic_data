@@ -457,3 +457,12 @@ pega_service_request,service_request_status,Kept,pega_service_request.service_re
 pega_service_request,service_request_status,Added (standardized copy),pega_service_request.status,service_case.status,customer_service_monthly.open_cases,customer_360.has_open_complaint; customer_360.open_care_cases,golden,none
 pega_service_request,shop_point_description,Kept,pega_service_request.shop_point_description,service_case.purchase_point,,,curated,none
 pega_service_request,verbatim,Kept,pega_service_request.verbatim,service_case.verbatim,,,curated,quasi
+google_trends,category,Kept,google_trends.category,,,,harmonized,none
+google_trends,data_source,Kept,google_trends.data_source,,,,harmonized,none
+google_trends,date,Renamed,google_trends.month,search_interest_monthly.month,,,curated,none
+google_trends,is_partial,Kept,google_trends.is_partial,search_interest_monthly.is_partial,,,curated,none
+google_trends,keyword,Added (standardized copy),google_trends.keyword,search_interest_monthly.keyword,,,curated,none
+google_trends,magnitude,Kept,google_trends.magnitude,search_interest_monthly.magnitude,,,curated,none
+google_trends,market_code,Added (standardized copy),google_trends.market_code,search_interest_monthly.market_code,,,curated,none
+google_trends,search_volume_index,Kept,google_trends.search_volume_index,search_interest_monthly.interest_index,,,curated,none
+google_trends,trend_score,Kept,google_trends.trend_score,search_interest_monthly.trend_score,,,curated,none

@@ -255,6 +255,21 @@ Added 2026-11-26 (datagen/care.py, config care:). Service requests are generated
 
 **Gates.** Realism R19 care contacts per online sale (1–10%; 9.0%) and R20 customer-care credits with a case (95–100%; 100%). Plausibility PL21–PL29: closed after opened; status and resolution agree; order reference and product SKU exist; a case about an order follows it; every care refund follows a complaint case; a follow-up's parent exists and is earlier; a reopen comes after the first resolve and before the last one, and only a complaint is reopened. Tests in datagen/tests/test\_pega\_raw.py check each segment's pattern, the lifecycle, follow-ups, reopened cases, the callers and the verbatims in the raw extract.
 
+## Google Trends (market data)
+
+Added 2026-11-26 (datagen/trends.py, config trends:). The extract is google\_trends\_<yyyymmdd>\_1.csv in the client's export format (contract google\_trends): one series per keyword and market, the month as text ("Feb 2025"), the interest index 0–100, a momentum score, the year-on-year change, the Google category and is\_partial for the current month.
+
+| Part | Rule |
+| --- | --- |
+| Keywords | The 26 keywords of the keyword theme map (data\_model/signal\_model/keyword\_theme\_map.csv) plus 6 the export tracks outside the client's categories (laundry detergent, green tea, ...) |
+| Markets and months | US (our customers) and GB (the control); Nov 2024 to Nov 2026, 25 months, the last one partial |
+| Series | Its own level (40–65), the theme's seasonality every year, a drift that ramps from Apr to Oct 2026 and then holds, and noise (sd 1.5); scaled like Google to the series' own peak = 100, exactly once |
+| US drift | Balance +16, mindful indulgence +18, self-permission +14, wellness +10, treats 0, restriction −14: the HS01 market pattern |
+| GB drift | Restriction +16, treats −16, wellness +4, the rest flat: restriction and category exit, not renegotiated indulgence |
+| Seasonality | Treats: Valentine's (+12), Halloween (+4), November (+6), December (+22); self-permission February and December; restriction and wellness January (+18, +14); self-care January and December |
+
+Each series draws from its own random stream, so generating the extract moves no customer data. Gates: realism R21 (treat searches peak in December) and R22 (restriction and wellness lift in January); plausibility PL30–PL33 (index range and one peak per series, no gap in a series, only the latest month partial, every mapped keyword tracked in every market). Tests in datagen/tests/test\_trends\_raw.py check the format, the scaling, the US pattern, the GB control and the seasonality.
+
 ## How to run it and add a profile
 
 One-time setup creates the project's Python 3.12 environment with the pinned packages (pydantic, PyYAML, Faker, numpy, jsonschema, pytest):

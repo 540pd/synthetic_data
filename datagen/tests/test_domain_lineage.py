@@ -50,7 +50,7 @@ def test_every_signal_and_golden_column_traces_down_and_its_values_recompute():
     data, labelled); the stored values equal an independent recomputation from curated."""
     from datagen.build import build
     build(None, quiet=True)
-    for stage in ("harmonize", "check_plausibility", "build_identity", "build_curated_domain", "build_curated_synthetic", "build_curated_signals", "build_golden"):
+    for stage in ("harmonize", "check_plausibility", "build_identity", "build_curated_domain", "build_curated_market", "build_curated_signals", "build_golden"):
         subprocess.run([sys.executable, f"scripts/{stage}.py"], cwd=REPO, check=True, capture_output=True)
     for d in ("customer", "commerce", "engagement"):
         subprocess.run([sys.executable, "scripts/build_domain_lineage.py", "--domain", d], cwd=REPO, check=True, capture_output=True)

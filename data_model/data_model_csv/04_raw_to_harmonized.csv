@@ -464,3 +464,13 @@ pega_service_request,service_request_status,picklist,pega_service_request,servic
 pega_service_request,shop_point_description,string,pega_service_request,shop_point_description,string,Direct,shop_point_description -> trim,T01,none,Where the product was bought
 pega_service_request,service_request_status,picklist,pega_service_request,status,string,"Standardized copy, Value mapped",service_request_status -> trim -> map(case_status),"D08, T01, T08",none,Case status: open / pending (waiting on the consumer or an investigation) / resolved / withdrawn (closed without a reply)
 pega_service_request,verbatim,textarea,pega_service_request,verbatim,string,Direct,verbatim -> trim,T01,quasi,The consumer's own words
+google_trends,,,google_trends,as_of_date,date,Load metadata,added by the harmonize engine,D07,none,Extract (snapshot) date of the raw file
+google_trends,category,string,google_trends,category,string,Direct,category -> trim,T01,none,Google Trends category of the keyword (e.g. Chocolate / Biscuits / Beauty & Fitness)
+google_trends,data_source,string,google_trends,data_source,string,Direct,data_source -> trim,T01,none,Name of the export tool
+google_trends,is_partial,boolean,google_trends,is_partial,boolean,Type cast,is_partial -> to_bool,T09,none,true for the current month: Google marks it incomplete until the month ends
+google_trends,keyword,string,google_trends,keyword,string,"Standardized copy, Standardized",keyword -> trim -> lower,"D08, T01, T02",none,"Search term, trimmed and lower-cased (joins the keyword theme map)"
+google_trends,magnitude,int,google_trends,magnitude,integer,Type cast,magnitude -> to_int,T13,none,Change in interest versus the same month a year earlier (index points; 0 when there is no year-earlier month)
+google_trends,market_code,string,google_trends,market_code,string,"Standardized copy, Standardized",market_code -> trim -> upper,"D08, T01, T03",none,Market (ISO 3166-1 alpha-2)
+google_trends,date,month,google_trends,month,date,"Renamed, Type cast",date -> trim -> to_date,"D01, T01, T10",none,Month of the data point (text 'Mon YYYY')
+google_trends,search_volume_index,int,google_trends,search_volume_index,integer,Type cast,search_volume_index -> to_int,T13,none,Google Trends interest over time 0-100: relative to the series' own peak (100) in the exported period; compare changes within a series not levels across keywords
+google_trends,trend_score,int,google_trends,trend_score,integer,Type cast,trend_score -> to_int,T13,none,Momentum score 0-100 from the export tool: 50 = flat; above 50 rising over the last 3 months

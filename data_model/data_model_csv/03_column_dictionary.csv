@@ -487,6 +487,15 @@ Raw,consumer / user_management,salesforce_user,162,name,string,string,Y,N,,direc
 Raw,consumer / user_management,salesforce_user,163,city,string,string,N,N,,quasi,address,,,City,,Built,Analysis only,
 Raw,consumer / user_management,salesforce_user,164,country,string,string,N,N,,quasi,address,,,Country,,Built,Analysis only,
 Raw,consumer / user_management,salesforce_user,165,contactid,string,reference,N,N,Contact,none,key,,^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$,Contact this user represents (Experience Cloud / portal users) - the consumer link,,Built,Used downstream,harmonize.py
+Raw,intelligence / market_intelligence,google_trends,1,keyword,string,string,Y,Y,,none,key,,,Search term as tracked in the export (one series per keyword and market),,Built,Used downstream,harmonize.py
+Raw,intelligence / market_intelligence,google_trends,2,market_code,string,string,Y,Y,,none,key,,,Market (ISO 3166-1 alpha-2 country code) the series is measured in,,Built,Used downstream,harmonize.py
+Raw,intelligence / market_intelligence,google_trends,3,magnitude,string,int,Y,N,,none,measure,,^-?\d+$,Change in interest versus the same month a year earlier (index points; 0 when there is no year-earlier month),,Built,Used downstream,harmonize.py
+Raw,intelligence / market_intelligence,google_trends,4,category,string,string,N,N,,none,context,,,Google Trends category of the keyword (e.g. Chocolate / Biscuits / Beauty & Fitness),,Built,Used downstream,harmonize.py
+Raw,intelligence / market_intelligence,google_trends,5,data_source,string,string,N,N,,none,context,,,Name of the export tool,,Built,Used downstream,harmonize.py
+Raw,intelligence / market_intelligence,google_trends,6,date,string,month,Y,Y,,none,key,,^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{4}$,Month of the data point (text 'Mon YYYY'),,Built,Used downstream,harmonize.py
+Raw,intelligence / market_intelligence,google_trends,7,trend_score,string,int,Y,N,,none,measure,,^-?\d+$,Momentum score 0-100 from the export tool: 50 = flat; above 50 rising over the last 3 months,,Built,Used downstream,harmonize.py
+Raw,intelligence / market_intelligence,google_trends,8,search_volume_index,string,int,Y,N,,none,measure,,^-?\d+$,Google Trends interest over time 0-100: relative to the series' own peak (100) in the exported period; compare changes within a series not levels across keywords,,Built,Used downstream,harmonize.py
+Raw,intelligence / market_intelligence,google_trends,9,is_partial,string,boolean,Y,N,,none,measure,true;false,,true for the current month: Google marks it incomplete until the month ends,,Built,Used downstream,harmonize.py
 Harmonized,commercial / commerce,salesforce_order,1,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file,,Built,Used downstream,check_plausibility.py
 Harmonized,commercial / commerce,salesforce_order,2,order_id,string,,Y,Y,,none,,,,Record Id (key prefix 801),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,commercial / commerce,salesforce_order,3,order_number,string,,Y,N,,none,,,,Auto-number order number,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
@@ -543,7 +552,7 @@ Harmonized,commercial / commerce,salesforce_product,3,name,string,,Y,N,,none,,,,
 Harmonized,commercial / commerce,salesforce_product,4,product_code,string,,N,N,,none,,,,Product code,,Built,Analysis only,
 Harmonized,commercial / commerce,salesforce_product,5,sku,string,,N,N,,none,,,,SKU (unique),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,commercial / commerce,salesforce_product,6,family,string,,N,N,,none,,,,Product family (org-defined values),,Built,Used downstream,check_plausibility.py
-Harmonized,commercial / commerce,salesforce_product,7,is_active,boolean,,Y,N,,none,,,,Can be sold,,Built,Used downstream,build_curated_domain.py
+Harmonized,commercial / commerce,salesforce_product,7,is_active,boolean,,Y,N,,none,,,,Can be sold,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,commercial / commerce,salesforce_product,8,is_deleted,boolean,,Y,N,,none,,,,In the recycle bin,,Built,Analysis only,
 Harmonized,commercial / commerce,salesforce_product,9,created_date,datetime,,Y,N,,none,,,,Created timestamp,,Built,Used downstream,check_plausibility.py
 Harmonized,commercial / commerce,salesforce_product,10,last_modified_date,datetime,,Y,N,,none,,,,Last modified timestamp,,Built,Analysis only,
@@ -752,7 +761,7 @@ Harmonized,consumer / user_management,salesforce_user,1,as_of_date,date,,Y,N,,no
 Harmonized,consumer / user_management,salesforce_user,2,time_zone_sid_key,string,,Y,N,,none,,,,Time zone (e.g. America/New_York),,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / user_management,salesforce_user,3,number_of_failed_logins,integer,,N,N,,none,,,,Failed logins since last success,,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / user_management,salesforce_user,4,individual_id,string,,N,N,,none,,,,Individual (data privacy / consent) record,,Built,Kept for tracing,
-Harmonized,consumer / user_management,salesforce_user,5,is_active,boolean,,Y,N,,none,,,,Active login,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,salesforce_user,5,is_active,boolean,,Y,N,,none,,,,Active login,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,consumer / user_management,salesforce_user,6,created_date,datetime,,Y,N,,none,,,,Created timestamp,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,consumer / user_management,salesforce_user,7,last_modified_date,datetime,,Y,N,,none,,,,Last modified timestamp,,Built,Analysis only,
 Harmonized,consumer / user_management,salesforce_user,8,locale_sid_key,string,,Y,N,,none,,,,Locale (e.g. en_US),,Built,Used downstream,build_curated_domain.py
@@ -762,6 +771,16 @@ Harmonized,consumer / user_management,salesforce_user,11,last_login_date,datetim
 Harmonized,consumer / user_management,salesforce_user,12,contact_id,string,,N,N,,none,,,,Contact this user represents (Experience Cloud / portal users) - the consumer link,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,consumer / user_management,salesforce_user,13,username,string,,Y,N,,direct,,,,Login name (lower-case),,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / user_management,salesforce_user,14,account_type,string,,Y,N,,none,,consumer;internal;partner;guest,,Account type (shared value list),,Built,Used downstream,build_curated_domain.py
+Harmonized,intelligence / market_intelligence,google_trends,1,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file,,Built,Used downstream,check_plausibility.py
+Harmonized,intelligence / market_intelligence,google_trends,2,keyword,string,,Y,Y,,none,,,,"Search term, trimmed and lower-cased (joins the keyword theme map)",,Built,Used downstream,build_curated_market.py; check_plausibility.py
+Harmonized,intelligence / market_intelligence,google_trends,3,market_code,string,,Y,Y,,none,,,,Market (ISO 3166-1 alpha-2),,Built,Used downstream,build_curated_market.py; check_plausibility.py
+Harmonized,intelligence / market_intelligence,google_trends,4,magnitude,integer,,Y,N,,none,,,,Change in interest versus the same month a year earlier (index points; 0 when there is no year-earlier month),,Built,Used downstream,build_curated_market.py
+Harmonized,intelligence / market_intelligence,google_trends,5,category,string,,N,N,,none,,,,Google Trends category of the keyword (e.g. Chocolate / Biscuits / Beauty & Fitness),,Built,Analysis only,
+Harmonized,intelligence / market_intelligence,google_trends,6,data_source,string,,N,N,,none,,,,Name of the export tool,,Built,Analysis only,
+Harmonized,intelligence / market_intelligence,google_trends,7,month,date,,Y,Y,,none,,,,Month of the data point (text 'Mon YYYY'),,Built,Used downstream,build_curated_market.py; check_plausibility.py
+Harmonized,intelligence / market_intelligence,google_trends,8,trend_score,integer,,Y,N,,none,,,,Momentum score 0-100 from the export tool: 50 = flat; above 50 rising over the last 3 months,,Built,Used downstream,build_curated_market.py; check_plausibility.py
+Harmonized,intelligence / market_intelligence,google_trends,9,search_volume_index,integer,,Y,N,,none,,,,Google Trends interest over time 0-100: relative to the series' own peak (100) in the exported period; compare changes within a series not levels across keywords,,Built,Used downstream,build_curated_market.py; check_plausibility.py
+Harmonized,intelligence / market_intelligence,google_trends,10,is_partial,boolean,,Y,N,,none,,,,true for the current month: Google marks it incomplete until the month ends,,Built,Used downstream,build_curated_market.py; check_plausibility.py
 Curated,commerce,product,1,product_id,string,,Y,Y,,none,,,,<source_system>:<source_object>:<product id>,,Built,Used downstream,build_curated_signals.py
 Curated,commerce,product,2,source_system,string,,Y,N,,none,,,,Source system,,Built,Kept for tracing,
 Curated,commerce,product,3,source_object,string,,Y,N,,none,,,,Source object,,Built,Kept for tracing,
@@ -1000,7 +1019,7 @@ Curated,engagement,digital_event,24,product_key,string,,N,N,,none,,,,Product key
 Curated,engagement,digital_event,25,product_sku,string,,N,N,,none,,,,Pack-level SKU chosen (cart / purchase lines) = product.sku in commerce,,Built,Used downstream,build_curated_signals.py
 Curated,engagement,digital_event,26,coupon_code,string,,N,N,,none,,,,Promotion code applied,,Built,Analysis only,
 Curated,engagement,digital_event,27,discount_amount,number,,N,N,,none,,,,Discount on the line,,Built,Analysis only,
-Curated,engagement,digital_event,28,product_category,string,,N,N,,none,,cookies;chocolate;beauty;other,,Product category,,Built,Analysis only,
+Curated,engagement,digital_event,28,product_category,string,,N,N,,none,,cookies;chocolate;beauty;other,,Product category,,Built,Used downstream,build_curated_signals.py
 Curated,engagement,digital_event,29,quantity,integer,,N,N,,none,,,,Quantity (cart / purchase),,Built,Used downstream,build_curated_signals.py
 Curated,engagement,digital_event,30,unit_price,number,,N,N,,none,,,,Unit price,,Built,Analysis only,
 Curated,engagement,digital_event,31,currency,string,,N,N,,none,,,^[A-Z]{3}$,ISO 4217 currency,,Built,Analysis only,

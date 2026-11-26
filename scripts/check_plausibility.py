@@ -278,8 +278,46 @@ def pl29():
             or (int(c["service_request_reopen_count"] or 0) > 0 and c["case_type"] != "complaint")], len(cases)
 
 
+trends = read("google_trends")
+series = defaultdict(list)
+for r in trends:
+    series[(r["keyword"], r["market_code"])].append(r)
+
+
+def pl30():
+    """Interest index, momentum score are 0-100; each series peaks at 100 once (Google scales a series to its own peak)."""
+    bad = [(r["keyword"], r["market_code"], r["month"]) for r in trends
+           if not (0 <= int(r["search_volume_index"]) <= 100 and 0 <= int(r["trend_score"]) <= 100)]
+    bad += [(k, m, "peak") for (k, m), rs in series.items() if sum(int(r["search_volume_index"]) == 100 for r in rs) != 1]
+    return bad, len(trends)
+
+
+def pl31():
+    """Every series covers its months without a gap."""
+    bad = []
+    for (k, m), rs in series.items():
+        ms = sorted(r["month"] for r in rs)
+        n = lambda s: int(s[:4]) * 12 + int(s[5:7])
+        if n(ms[-1]) - n(ms[0]) + 1 != len(ms):
+            bad.append((k, m, ms[0], ms[-1], len(ms)))
+    return bad, len(series)
+
+
+def pl32():
+    """Only the latest month of the extract is partial."""
+    last = max((r["month"] for r in trends), default="")
+    return [(r["keyword"], r["market_code"], r["month"]) for r in trends if (r["is_partial"] == "true") != (r["month"] == last)], len(trends)
+
+
+def pl33():
+    """Every keyword of the theme map is tracked in every market of the extract."""
+    kmap = [r["keyword"] for r in csv.DictReader((ROOT / "data_model/signal_model/keyword_theme_map.csv").open(encoding="utf-8")) if r["is_active"] == "true"]
+    markets = sorted({r["market_code"] for r in trends})
+    return [(k, m) for k in kmap for m in markets if (k, m) not in series], len(kmap) * len(markets)
+
+
 CHECKS = {f"PL{i:02d}": f for i, f in enumerate([pl01, pl02, pl03, pl04, pl05, pl06, pl07, pl08, pl09, pl10, pl11, pl12, pl13, pl14, pl15, pl16, pl17, pl18, pl19, pl20,
-                                                 pl21, pl22, pl23, pl24, pl25, pl26, pl27, pl28, pl29], 1)}
+                                                 pl21, pl22, pl23, pl24, pl25, pl26, pl27, pl28, pl29, pl30, pl31, pl32, pl33], 1)}
 
 if __name__ == "__main__":
     results, errors = [], 0

@@ -23,8 +23,8 @@ import argparse, json, re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TYPE = {"boolean": "boolean", "int": "integer", "double": "number", "date": "date", "datetime": "datetime"}
-CAST = {"boolean": ["to_bool"], "int": ["to_int"], "double": ["to_number"], "date": ["to_date"], "datetime": ["to_datetime_utc"],
+TYPE = {"boolean": "boolean", "int": "integer", "double": "number", "date": "date", "datetime": "datetime", "month": "date"}
+CAST = {"boolean": ["to_bool"], "int": ["to_int"], "double": ["to_number"], "date": ["to_date"], "datetime": ["to_datetime_utc"], "month": ["trim", "to_date"],
         "email": ["trim", "lower"], "phone": ["e164"], "ga_client_id": ["to_string", "trim"]}
 JSON_TYPE = {"string": "string", "integer": "integer", "number": "number", "boolean": "boolean", "date": "string", "datetime": "string"}
 FORMAT = {"date": "date", "datetime": "date-time"}

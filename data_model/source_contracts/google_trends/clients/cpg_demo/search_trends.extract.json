@@ -1,0 +1,44 @@
+{
+  "client": "cpg_demo",
+  "source_system": "google_trends",
+  "source_object": "search_trends",
+  "dataset": "google_trends",
+  "contract_version": "2.0.0",
+  "raw_path": "intelligence/market_intelligence/google_trends/search_trends",
+  "file_pattern": "google_trends_<yyyymmdd>_<n>.csv",
+  "delivery": {
+    "format": "csv",
+    "encoding": "UTF-8",
+    "delimiter": ",",
+    "header": true,
+    "null": "empty string",
+    "datetime": "YYYY-MM-DD hh:mm:ss",
+    "cadence": "monthly full extract: 24 months of history per keyword and market, the current month partial"
+  },
+  "field_formats": {},
+  "primary_key": [
+    "keyword",
+    "market_code",
+    "date"
+  ],
+  "field_aliases": {},
+  "picklist_overrides": {},
+  "identity_fields": {},
+  "consumer_link": "Market data: no person in it. It is joined to customers by market (the customer's mailing country) and product category, never by identity.",
+  "column_order": [
+    "keyword",
+    "market_code",
+    "magnitude",
+    "category",
+    "data_source",
+    "date",
+    "trend_score",
+    "search_volume_index",
+    "is_partial"
+  ],
+  "known_delivery_issues": [
+    "The month is delivered as text ('Feb 2025'), not a date: harmonize converts it to the first day of the month.",
+    "The export also tracks keywords outside the client's categories (e.g. laundry detergent); harmonize keeps them, curated uses only keywords in the keyword theme map."
+  ],
+  "expected_defects": []
+}

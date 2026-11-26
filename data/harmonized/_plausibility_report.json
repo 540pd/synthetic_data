@@ -348,6 +348,54 @@
       "violations": 0,
       "status": "pass",
       "examples": []
+    },
+    {
+      "rule_id": "PL30",
+      "layer": "harmonized",
+      "tables": "google_trends",
+      "severity": "error",
+      "rule": "Interest index and momentum score are 0-100, and each series peaks at 100 exactly once",
+      "why": "Google scales every series to its own peak; anything else is not a Trends export",
+      "checked": 1600,
+      "violations": 0,
+      "status": "pass",
+      "examples": []
+    },
+    {
+      "rule_id": "PL31",
+      "layer": "harmonized",
+      "tables": "google_trends",
+      "severity": "warning",
+      "rule": "Every keyword and market series covers its months without a gap",
+      "why": "A missing month breaks the 3- and 6-month changes",
+      "checked": 64,
+      "violations": 0,
+      "status": "pass",
+      "examples": []
+    },
+    {
+      "rule_id": "PL32",
+      "layer": "harmonized",
+      "tables": "google_trends",
+      "severity": "error",
+      "rule": "Only the latest month of the extract is marked partial",
+      "why": "A partial month inside the history would be read as a real drop",
+      "checked": 1600,
+      "violations": 0,
+      "status": "pass",
+      "examples": []
+    },
+    {
+      "rule_id": "PL33",
+      "layer": "harmonized",
+      "tables": "google_trends;keyword_theme_map",
+      "severity": "warning",
+      "rule": "Every keyword of the theme map is tracked in every market of the extract",
+      "why": "A mapped keyword without data silently weakens its theme",
+      "checked": 52,
+      "violations": 0,
+      "status": "pass",
+      "examples": []
     }
   ]
 }

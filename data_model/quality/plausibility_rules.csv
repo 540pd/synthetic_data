@@ -28,3 +28,7 @@ PL26,harmonized,pega_service_request;salesforce_order,warning,"Every credit rais
 PL27,harmonized,pega_service_request,error,A follow-up names an existing parent request opened before it,A follow-up of an unknown or later case breaks the case history
 PL28,harmonized,pega_service_request,error,"A reopened case was first resolved after it was opened, reopened after that, and is resolved again after the reopen or open again",A reopen out of order breaks the case history
 PL29,harmonized,pega_service_request,error,A case never reopened has no reopen dates; only a complaint is reopened,Reopen fields that disagree with the count are a feed defect
+PL30,harmonized,google_trends,error,"Interest index and momentum score are 0-100, and each series peaks at 100 exactly once",Google scales every series to its own peak; anything else is not a Trends export
+PL31,harmonized,google_trends,warning,Every keyword and market series covers its months without a gap,A missing month breaks the 3- and 6-month changes
+PL32,harmonized,google_trends,error,Only the latest month of the extract is marked partial,A partial month inside the history would be read as a real drop
+PL33,harmonized,google_trends;keyword_theme_map,warning,Every keyword of the theme map is tracked in every market of the extract,A mapped keyword without data silently weakens its theme

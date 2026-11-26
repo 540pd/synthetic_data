@@ -238,5 +238,6 @@
     "stable_keyword_count",
     "declining_keyword_count",
     "theme_direction"
-  ]
+  ],
+  "x-built-by": "scripts/build_curated_market.py"
 }

@@ -149,6 +149,15 @@ Raw,contact,Preferred_Language__c,Used downstream,,,,,harmonize.py,contact.prefe
 Raw,contact,Salutation,Used downstream,,,,,harmonize.py,contact.salutation,,1
 Raw,contact,Suffix,Used downstream,,,,,harmonize.py,contact.suffix,,1
 Raw,contact,SystemModstamp,Analysis only,,,,,,,,0
+Raw,google_trends,category,Used downstream,,,,,harmonize.py,google_trends.category,,1
+Raw,google_trends,data_source,Used downstream,,,,,harmonize.py,google_trends.data_source,,1
+Raw,google_trends,date,Used downstream,,,,,harmonize.py,google_trends.month,,1
+Raw,google_trends,is_partial,Used downstream,,,,,harmonize.py,google_trends.is_partial,,1
+Raw,google_trends,keyword,Used downstream,,,,,harmonize.py,google_trends.keyword,,1
+Raw,google_trends,magnitude,Used downstream,,,,,harmonize.py,google_trends.magnitude,,1
+Raw,google_trends,market_code,Used downstream,,,,,harmonize.py,google_trends.market_code,,1
+Raw,google_trends,search_volume_index,Used downstream,,,,,harmonize.py,google_trends.search_volume_index,,1
+Raw,google_trends,trend_score,Used downstream,,,,,harmonize.py,google_trends.trend_score,,1
 Raw,pega_service_request,consumer_address,Used downstream,,,,,harmonize.py,pega_service_request.consumer_address,,1
 Raw,pega_service_request,consumer_country,Used downstream,,,,,harmonize.py,pega_service_request.consumer_country,,1
 Raw,pega_service_request,consumer_email,Used downstream,,,,,harmonize.py,pega_service_request.consumer_email,,1
@@ -577,6 +586,16 @@ Harmonized,contact,preferred_channel_updated_date,Used downstream,,,1.0,,build_c
 Harmonized,contact,preferred_language,Used downstream,,,1.0,,build_curated_domain.py,individual.preferred_language,,1
 Harmonized,contact,salutation,Used downstream,,,1.0,,build_curated_domain.py,individual.salutation,,1
 Harmonized,contact,suffix,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.0,sparse,build_curated_domain.py,individual.name_suffix,,1
+Harmonized,google_trends,as_of_date,Used downstream,,,1.0,,check_plausibility.py,,plausibility rules,1
+Harmonized,google_trends,category,Kept for later,reserved,"Kept for later: the export's own category and tool name, for reading the feed and adding keywords to the theme map",1.0,,,,,0
+Harmonized,google_trends,data_source,Kept for later,reserved,"Kept for later: the export's own category and tool name, for reading the feed and adding keywords to the theme map",1.0,,,,,0
+Harmonized,google_trends,is_partial,Used downstream,,,1.0,,build_curated_market.py; check_plausibility.py,search_interest_monthly.is_partial,plausibility rules,2
+Harmonized,google_trends,keyword,Used downstream,,,1.0,,build_curated_market.py; check_plausibility.py,search_interest_monthly.keyword,plausibility rules,2
+Harmonized,google_trends,magnitude,Used downstream,,,1.0,,build_curated_market.py,search_interest_monthly.magnitude,,1
+Harmonized,google_trends,market_code,Used downstream,,,1.0,,build_curated_market.py; check_plausibility.py,search_interest_monthly.market_code,plausibility rules,2
+Harmonized,google_trends,month,Used downstream,,,1.0,,build_curated_market.py; check_plausibility.py,search_interest_monthly.month,plausibility rules,2
+Harmonized,google_trends,search_volume_index,Used downstream,,,1.0,,build_curated_market.py; check_plausibility.py,search_interest_monthly.interest_index,plausibility rules,2
+Harmonized,google_trends,trend_score,Used downstream,,,1.0,,build_curated_market.py; check_plausibility.py,search_interest_monthly.trend_score,plausibility rules,2
 Harmonized,pega_service_request,as_of_date,Used downstream,,,1.0,,check_plausibility.py,,plausibility rules,1
 Harmonized,pega_service_request,case_type,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,service_case.case_type,plausibility rules,2
 Harmonized,pega_service_request,channel,Used downstream,,,1.0,,build_curated_domain.py,service_case.channel,,1
@@ -674,7 +693,7 @@ Harmonized,salesforce_product,created_date,Used downstream,reserved,Kept for lat
 Harmonized,salesforce_product,currency_iso_code,Used downstream,,,1.0,,build_curated_domain.py,product.currency,,1
 Harmonized,salesforce_product,family,Used downstream,,,1.0,,check_plausibility.py,,plausibility rules,1
 Harmonized,salesforce_product,indulgence_tier,Used downstream,,,1.0,,build_curated_domain.py,product.indulgence_tier,,1
-Harmonized,salesforce_product,is_active,Used downstream,,,1.0,,build_curated_domain.py,product.is_active,,1
+Harmonized,salesforce_product,is_active,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,product.is_active,plausibility rules,2
 Harmonized,salesforce_product,is_deleted,Analysis only,,,1.0,,,,,0
 Harmonized,salesforce_product,last_modified_date,Kept for later,reserved,Kept for later: record dates for incremental loads (G16),1.0,,,,,0
 Harmonized,salesforce_product,list_price,Used downstream,,,1.0,,build_curated_domain.py,product.list_price,,1
@@ -696,7 +715,7 @@ Harmonized,salesforce_user,as_of_date,Used downstream,,,1.0,,check_plausibility.
 Harmonized,salesforce_user,contact_id,Used downstream,identity,Identity: links the login to its Contact and Individual,0.979,,build_curated_domain.py; check_plausibility.py,identity_link.linked_via; login.linked_record_ref,plausibility rules,3
 Harmonized,salesforce_user,created_date,Used downstream,reserved,Kept for later: record dates for incremental loads (G16),1.0,,build_curated_domain.py; check_plausibility.py,identity_link.first_seen_at; login.registered_at,plausibility rules,3
 Harmonized,salesforce_user,individual_id,Kept for identity,identity,Identity: links the login to its Contact and Individual,0.0,sparse,,,,0
-Harmonized,salesforce_user,is_active,Used downstream,,,1.0,,build_curated_domain.py,login.is_active,,1
+Harmonized,salesforce_user,is_active,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,login.is_active,plausibility rules,2
 Harmonized,salesforce_user,last_login_date,Used downstream,,,1.0,,build_curated_domain.py,login.last_login_at,,1
 Harmonized,salesforce_user,last_modified_date,Kept for later,reserved,Kept for later: record dates for incremental loads (G16),1.0,,,,,0
 Harmonized,salesforce_user,locale_sid_key,Used downstream,,,1.0,,build_curated_domain.py,login.locale,,1
@@ -888,7 +907,7 @@ Curated,digital_event,occasion,Analysis only,,,0.155,,,,,0
 Curated,digital_event,order_value,Analysis only,,,0.089,,,,,0
 Curated,digital_event,page_path,Analysis only,,,1.0,,,,,0
 Curated,digital_event,page_type,Analysis only,,,1.0,,,,,0
-Curated,digital_event,product_category,Analysis only,,,0.381,,,,,0
+Curated,digital_event,product_category,Used downstream,,,0.381,,build_curated_signals.py,,,0
 Curated,digital_event,product_key,Used downstream,,,0.381,,build_curated_signals.py,,,0
 Curated,digital_event,product_sku,Used downstream,,,0.141,,build_curated_signals.py,,,0
 Curated,digital_event,quantity,Used downstream,,,0.141,,build_curated_signals.py,customer_purchase_mix_monthly.units; customer_purchase_monthly.better_for_you_units; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_small_pack_units; customer_purchase_monthly.out_of_stock_units; customer_purchase_monthly.preference_returned_units; customer_purchase_monthly.returned_units; customer_purchase_monthly.sourcing_claim_units; customer_purchase_monthly.units,,9
@@ -939,7 +958,7 @@ Curated,hs_customer_evidence,evidence_strength,Used downstream,,,1.0,,build_gold
 Curated,hs_customer_evidence,is_counter_evidence,Used downstream,,,1.0,,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+24 more),,36
 Curated,hs_customer_evidence,observed_value,Analysis only,,,1.0,,,,,0
 Curated,hs_customer_evidence,provenance,Analysis only,,,1.0,,,,,0
-Curated,hs_customer_evidence,supports,Used downstream,,,0.906,,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+24 more),,36
+Curated,hs_customer_evidence,supports,Used downstream,,,0.925,,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+24 more),,36
 Curated,hs_customer_evidence,use_case,Used downstream,,,1.0,,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+24 more),,36
 Curated,identity_link,as_of_date,Used downstream,,,,,identity resolution (build_identity.py),,,0
 Curated,identity_link,customer_id,Used downstream,,,,,identity resolution (build_identity.py),,,0

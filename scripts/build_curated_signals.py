@@ -392,6 +392,20 @@ for a in rd("customer/profile_attribute.csv"):
 country = {cp["individual_id"].split(":")[-1]: cp["country_code"] for cp in rd("customer/contact_point.csv")
            if cp["channel"] == "postal_address" and cp["usage"] == "mailing"}
 trends = [r for r in rd("intelligence/market_intelligence/search_interest_theme_monthly.csv") if r["month"].startswith(WINDOW[-1])]
+bought_cats = defaultdict(set)                  # the categories a customer bought in baseline or window: market context is read per category
+for r in mix_rows:
+    if r["month"] in BASELINE + WINDOW and r["units"]:
+        bought_cats[r["customer_id"]].add(r["category"])
+BALANCE_FAMILY = ("balance", "mindful_indulgence", "self_permission")
+
+
+def market_hs01(rows):
+    """HS01 market context in one category: a balance-family theme rising, treat occasions stable or rising, restriction not rising."""
+    d = defaultdict(list)
+    for r in rows:
+        d[r["primary_theme"]].append(r["theme_direction"])
+    return (any(x == "rising" for th in BALANCE_FAMILY for x in d[th]) and bool(d["treat_occasion"])
+            and all(x in ("stable", "rising") for x in d["treat_occasion"]) and "rising" not in d["restriction"])
 
 
 def eval_rule(rule, cust):
@@ -431,16 +445,18 @@ for cust in active:
             observed = f"{attr}(window)=" + ";".join(sorted(recent)) if cid else "no contact (anonymous customer)"
             prov = f"curated.customer.profile_attribute[individual_id=salesforce:Contact:{cid}]" if cid else "none"
         else:
-            mkt = country.get(cid)
+            mkt, cats = country.get(cid), sorted(bought_cats.get(cust, ()))
             rows = [r for r in trends if r["market_code"] == mkt]
             if not rows:
                 supports, observed = None, f"no market data for {mkt or 'unknown market'}"
+            elif not cats:
+                supports, observed = None, f"market={mkt}; no purchases in baseline or window (no category to read the market for)"
             else:
-                rising = any(r["primary_theme"] in ("balance", "mindful_indulgence", "self_permission") and r["theme_direction"] == "rising" for r in rows)
-                treats = [r["theme_direction"] for r in rows if r["primary_theme"] == "treat_occasion"]
-                supports = rising and bool(treats) and all(t in ("stable", "rising") for t in treats)
-                observed = f"market={mkt}; balance-family rising={rising}; treat_occasion={','.join(treats) or 'none'}"
-            prov = f"curated.intelligence.market_intelligence.search_interest_theme_monthly[market_code={mkt}, month={WINDOW[-1]}]"
+                per = {c: market_hs01([r for r in rows if r["product_category"] == c]) for c in cats}
+                supports = any(per.values())
+                observed = f"market={mkt}; " + "; ".join(f"{c}={'yes' if v else 'no'}" for c, v in per.items())
+            prov = (f"curated.intelligence.market_intelligence.search_interest_theme_monthly[market_code={mkt}, month={WINDOW[-1]}, "
+                    f"product_category in ({', '.join(cats) or 'none'})]")
         ev_rows.append({"customer_id": cust, "use_case": e["use_case"], "evidence_code": e["evidence_code"], "evidence_source": src,
                         "evidence_level": e["evidence_level"], "brief_requirement": e["brief_requirement"], "observed_value": observed,
                         "supports": supports, "is_counter_evidence": e["is_counter_evidence"] == "true",

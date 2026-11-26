@@ -36,7 +36,7 @@ STAGES = {
     "plausibility":    {"script": "check_plausibility.py",      "inputs": ["harmonized"],           "writes": ["data/harmonized"]},
     "identity":        {"script": "build_identity.py",          "inputs": ["harmonized"],           "writes": ["data/curated"]},
     "curated_domain":  {"script": "build_curated_domain.py",    "inputs": ["harmonized", "curated"], "writes": ["data/curated"]},
-    "curated_market":  {"script": "build_curated_synthetic.py", "inputs": ["harmonized"],           "writes": ["data/curated"]},
+    "curated_market":  {"script": "build_curated_market.py", "inputs": ["harmonized"],           "writes": ["data/curated"]},
     "curated_signals": {"script": "build_curated_signals.py",   "inputs": ["curated"],              "writes": ["data/curated"]},
     "golden":          {"script": "build_golden.py",            "inputs": ["curated", "golden"],    "writes": ["data/golden"]},
 }

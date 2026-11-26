@@ -13,7 +13,13 @@ erDiagram
     }
     contact {
         string contact_id PK
-        string column_count "69 columns"
+        string column_count "66 columns"
+    }
+    google_trends {
+        string keyword PK
+        string market_code PK
+        date month PK
+        string column_count "10 columns"
     }
     pega_service_request {
         string service_request_id PK

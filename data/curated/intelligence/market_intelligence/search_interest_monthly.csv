@@ -1,34 +1,1197 @@
 keyword,market_code,month,primary_theme,secondary_theme,product_category,persona_relevance,interest_index,trend_score,magnitude,change_1m_pts,change_3m_pts,trend_direction,volatility_6m,months_of_history,is_partial
-mindful indulgence,US,2026-04-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,72,62,-28,4,13.0,rising,8.06,7,false
-mindful indulgence,US,2026-05-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,78,67,-22,6,15.0,rising,9.26,8,false
-mindful indulgence,US,2026-06-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,81,58,-19,3,14.33,rising,8.95,9,false
-balanced eating,US,2026-04-01,balance,wellness,other,Health and Wellness Seeker,58,66,-42,6,11.0,rising,7.22,7,false
-balanced eating,US,2026-05-01,balance,wellness,other,Health and Wellness Seeker,61,56,-38,3,12.33,rising,7.81,8,false
-balanced eating,US,2026-06-01,balance,wellness,other,Health and Wellness Seeker,67,62,-32,6,13.33,rising,8.09,9,false
-guilt free treats,US,2026-04-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,42,40,-57,-4,-4.33,stable,2.86,7,false
-guilt free treats,US,2026-05-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,42,47,-58,0,-4.33,stable,2.95,8,false
-guilt free treats,US,2026-06-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,39,43,-62,-3,-5.67,declining,3.37,9,false
-treat yourself,US,2026-04-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,58,55,-43,2,9.33,rising,5.92,7,false
-treat yourself,US,2026-05-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,61,56,-40,3,10.67,rising,6.6,8,false
-treat yourself,US,2026-06-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,67,63,-34,6,10,rising,6.6,9,false
-dark chocolate benefits,US,2026-04-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,52,57,-49,4,8.0,rising,5.13,7,false
-dark chocolate benefits,US,2026-05-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,54,53,-47,2,8.33,rising,5.46,8,false
-dark chocolate benefits,US,2026-06-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,57,57,-42,3,8.33,rising,5.0,9,false
-chocolate gift box,US,2026-04-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,59,50,-42,1,-0.33,stable,0.75,7,false
-chocolate gift box,US,2026-05-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,58,47,-41,-1,-1.33,stable,0.89,8,false
-chocolate gift box,US,2026-06-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,60,57,-40,2,0,stable,0.89,9,false
-cookies with coffee,US,2026-04-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,44,52,-55,1,-0.67,stable,0.52,7,false
-cookies with coffee,US,2026-05-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,44,47,-55,0,0.0,stable,0.52,8,false
-cookies with coffee,US,2026-06-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,43,47,-56,-1,0.33,stable,0.55,9,false
-self care routine,US,2026-04-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,44,48,-56,-1,0.33,stable,0.75,7,false
-self care routine,US,2026-05-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,46,58,-53,2,1.67,stable,1.17,8,false
-self care routine,US,2026-06-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,45,45,-54,-1,1.33,stable,1.21,9,false
-mindful indulgence,GB,2026-04-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,61,49,-40,-1,-0.33,stable,0.75,7,false
-mindful indulgence,GB,2026-05-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,62,54,-39,1,1.0,stable,0.75,8,false
-mindful indulgence,GB,2026-06-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,60,43,-40,-2,0,stable,0.89,9,false
-guilt free treats,GB,2026-04-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,73,55,-27,3,10.67,rising,6.35,7,false
-guilt free treats,GB,2026-05-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,78,65,-22,5,12.0,rising,7.5,8,false
-guilt free treats,GB,2026-06-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,83,60,-17,5,12.33,rising,7.99,9,false
-chocolate gift box,GB,2026-04-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,35,49,-64,-1,-6.33,declining,3.94,7,false
-chocolate gift box,GB,2026-05-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,32,43,-69,-3,-6.0,declining,3.88,8,false
-chocolate gift box,GB,2026-06-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,30,44,-71,-2,-5.67,declining,3.71,9,false
+balanced eating,GB,2025-01-01,balance,wellness,other,Health and Wellness Seeker,99,50,0,,,insufficient_history,,1,false
+balanced eating,GB,2025-02-01,balance,wellness,other,Health and Wellness Seeker,97,43,0,-2,,insufficient_history,,2,false
+balanced eating,GB,2025-03-01,balance,wellness,other,Health and Wellness Seeker,94,49,0,-3,,insufficient_history,,3,false
+balanced eating,GB,2025-04-01,balance,wellness,other,Health and Wellness Seeker,97,47,0,3,,insufficient_history,,4,false
+balanced eating,GB,2025-05-01,balance,wellness,other,Health and Wellness Seeker,94,47,0,-3,,insufficient_history,,5,false
+balanced eating,GB,2025-06-01,balance,wellness,other,Health and Wellness Seeker,92,45,0,-2,-2.33,stable,2.59,6,false
+balanced eating,GB,2025-07-01,balance,wellness,other,Health and Wellness Seeker,99,48,0,7,-1,stable,2.59,7,false
+balanced eating,GB,2025-08-01,balance,wellness,other,Health and Wellness Seeker,94,50,0,-5,0,stable,2.53,8,false
+balanced eating,GB,2025-09-01,balance,wellness,other,Health and Wellness Seeker,91,51,0,-3,0.33,stable,3.02,9,false
+balanced eating,GB,2025-10-01,balance,wellness,other,Health and Wellness Seeker,94,46,0,3,-2,stable,2.76,10,false
+balanced eating,GB,2025-11-01,balance,wellness,other,Health and Wellness Seeker,97,48,-3,3,-1,stable,3.02,11,false
+balanced eating,GB,2025-12-01,balance,wellness,other,Health and Wellness Seeker,91,49,-3,-6,-0.67,stable,3.2,12,false
+balanced eating,GB,2026-01-01,balance,wellness,other,Health and Wellness Seeker,96,53,-3,5,1.67,stable,2.48,13,false
+balanced eating,GB,2026-02-01,balance,wellness,other,Health and Wellness Seeker,98,52,1,2,1,stable,3.02,14,false
+balanced eating,GB,2026-03-01,balance,wellness,other,Health and Wellness Seeker,95,55,1,-3,2.33,stable,2.48,15,false
+balanced eating,GB,2026-04-01,balance,wellness,other,Health and Wellness Seeker,96,53,-1,1,1.67,stable,2.43,16,false
+balanced eating,GB,2026-05-01,balance,wellness,other,Health and Wellness Seeker,96,51,2,0,0.67,stable,2.34,17,false
+balanced eating,GB,2026-06-01,balance,wellness,other,Health and Wellness Seeker,93,47,1,-3,-1.33,stable,1.63,18,false
+balanced eating,GB,2026-07-01,balance,wellness,other,Health and Wellness Seeker,99,49,0,6,-0.33,stable,2.14,19,false
+balanced eating,GB,2026-08-01,balance,wellness,other,Health and Wellness Seeker,93,49,-1,-6,-0.67,stable,2.25,20,false
+balanced eating,GB,2026-09-01,balance,wellness,other,Health and Wellness Seeker,94,51,3,1,0.33,stable,2.32,21,false
+balanced eating,GB,2026-10-01,balance,wellness,other,Health and Wellness Seeker,98,48,4,4,-1,stable,2.59,22,false
+balanced eating,GB,2026-11-01,balance,wellness,other,Health and Wellness Seeker,95,51,-2,-3,0.67,stable,2.58,23,true
+balanced eating,US,2025-01-01,balance,wellness,other,Health and Wellness Seeker,69,50,0,,,insufficient_history,,1,false
+balanced eating,US,2025-02-01,balance,wellness,other,Health and Wellness Seeker,73,53,0,4,,insufficient_history,,2,false
+balanced eating,US,2025-03-01,balance,wellness,other,Health and Wellness Seeker,71,46,0,-2,,insufficient_history,,3,false
+balanced eating,US,2025-04-01,balance,wellness,other,Health and Wellness Seeker,66,47,0,-5,,insufficient_history,,4,false
+balanced eating,US,2025-05-01,balance,wellness,other,Health and Wellness Seeker,69,43,0,3,,insufficient_history,,5,false
+balanced eating,US,2025-06-01,balance,wellness,other,Health and Wellness Seeker,73,47,0,4,-1.67,stable,2.71,6,false
+balanced eating,US,2025-07-01,balance,wellness,other,Health and Wellness Seeker,70,51,0,-3,0.67,stable,2.66,7,false
+balanced eating,US,2025-08-01,balance,wellness,other,Health and Wellness Seeker,69,54,0,-1,2.0,stable,2.34,8,false
+balanced eating,US,2025-09-01,balance,wellness,other,Health and Wellness Seeker,68,49,0,-1,-0.33,stable,2.32,9,false
+balanced eating,US,2025-10-01,balance,wellness,other,Health and Wellness Seeker,75,50,0,7,0.0,stable,2.73,10,false
+balanced eating,US,2025-11-01,balance,wellness,other,Health and Wellness Seeker,71,51,0,-4,0.67,stable,2.61,11,false
+balanced eating,US,2025-12-01,balance,wellness,other,Health and Wellness Seeker,73,58,-2,2,4,stable,2.61,12,false
+balanced eating,US,2026-01-01,balance,wellness,other,Health and Wellness Seeker,73,53,4,0,1.67,stable,2.66,13,false
+balanced eating,US,2026-02-01,balance,wellness,other,Health and Wellness Seeker,71,52,-2,-2,1.0,stable,2.4,14,false
+balanced eating,US,2026-03-01,balance,wellness,other,Health and Wellness Seeker,73,49,2,2,-0.67,stable,1.51,15,false
+balanced eating,US,2026-04-01,balance,wellness,other,Health and Wellness Seeker,70,48,4,-3,-1.0,stable,1.33,16,false
+balanced eating,US,2026-05-01,balance,wellness,other,Health and Wellness Seeker,78,53,9,8,1.33,stable,2.76,17,false
+balanced eating,US,2026-06-01,balance,wellness,other,Health and Wellness Seeker,81,58,8,3,4.0,stable,4.27,18,false
+balanced eating,US,2026-07-01,balance,wellness,other,Health and Wellness Seeker,83,69,13,2,9.33,rising,5.44,19,false
+balanced eating,US,2026-08-01,balance,wellness,other,Health and Wellness Seeker,87,70,18,4,10.0,rising,6.35,20,false
+balanced eating,US,2026-09-01,balance,wellness,other,Health and Wellness Seeker,92,72,24,5,11.0,rising,7.57,21,false
+balanced eating,US,2026-10-01,balance,wellness,other,Health and Wellness Seeker,99,74,24,7,12.0,rising,7.76,22,false
+balanced eating,US,2026-11-01,balance,wellness,other,Health and Wellness Seeker,100,77,29,1,13.33,rising,8.04,23,true
+chocolate gift box,GB,2025-01-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,73,50,0,,,insufficient_history,,1,false
+chocolate gift box,GB,2025-02-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,84,65,0,11,,insufficient_history,,2,false
+chocolate gift box,GB,2025-03-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,65,20,0,-19,,insufficient_history,,3,false
+chocolate gift box,GB,2025-04-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,63,24,0,-2,,insufficient_history,,4,false
+chocolate gift box,GB,2025-05-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,65,7,0,2,,insufficient_history,,5,false
+chocolate gift box,GB,2025-06-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,68,33,0,3,-8.67,declining,7.84,6,false
+chocolate gift box,GB,2025-07-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,71,45,0,3,-2.67,stable,7.71,7,false
+chocolate gift box,GB,2025-08-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,70,61,0,-1,5.33,rising,3.16,8,false
+chocolate gift box,GB,2025-09-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,66,57,0,-4,3.67,stable,3.06,9,false
+chocolate gift box,GB,2025-10-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,70,51,0,4,0.67,stable,2.42,10,false
+chocolate gift box,GB,2025-11-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,77,53,-1,7,1.33,stable,3.72,11,false
+chocolate gift box,GB,2025-12-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,96,74,-4,19,12,rising,10.88,12,false
+chocolate gift box,GB,2026-01-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,70,75,-3,-26,12.33,rising,10.96,13,false
+chocolate gift box,GB,2026-02-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,83,74,-1,13,12,rising,11.1,14,false
+chocolate gift box,GB,2026-03-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,70,37,5,-13,-6.67,declining,10.41,15,false
+chocolate gift box,GB,2026-04-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,66,34,3,-4,-8,declining,11.1,16,false
+chocolate gift box,GB,2026-05-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,64,17,-1,-2,-16.33,declining,12.3,17,false
+chocolate gift box,GB,2026-06-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,58,27,-10,-6,-11.67,declining,8.38,18,false
+chocolate gift box,GB,2026-07-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,52,20,-19,-6,-15,declining,10.65,19,false
+chocolate gift box,GB,2026-08-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,47,21,-23,-5,-14.33,declining,8.8,20,false
+chocolate gift box,GB,2026-09-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,51,25,-15,4,-12.67,declining,7.61,21,false
+chocolate gift box,GB,2026-10-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,50,33,-20,-1,-8.67,declining,6.22,22,false
+chocolate gift box,GB,2026-11-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,52,47,-25,2,-1.33,stable,3.61,23,true
+chocolate gift box,US,2025-01-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,67,50,0,,,insufficient_history,,1,false
+chocolate gift box,US,2025-02-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,84,69,0,17,,insufficient_history,,2,false
+chocolate gift box,US,2025-03-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,67,25,0,-17,,insufficient_history,,3,false
+chocolate gift box,US,2025-04-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,67,37,0,0,,insufficient_history,,4,false
+chocolate gift box,US,2025-05-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,70,21,0,3,,insufficient_history,,5,false
+chocolate gift box,US,2025-06-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,65,39,0,-5,-5.33,declining,7.04,6,false
+chocolate gift box,US,2025-07-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,73,43,0,8,-3.33,stable,6.96,7,false
+chocolate gift box,US,2025-08-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,70,53,0,-3,1.33,stable,2.88,8,false
+chocolate gift box,US,2025-09-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,67,55,0,-3,2.67,stable,2.88,9,false
+chocolate gift box,US,2025-10-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,76,53,0,9,1.67,stable,3.97,10,false
+chocolate gift box,US,2025-11-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,77,58,4,1,4.0,stable,4.84,11,false
+chocolate gift box,US,2025-12-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,100,79,3,23,14.33,rising,11.79,12,false
+chocolate gift box,US,2026-01-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,66,70,-1,-34,10,rising,12.6,13,false
+chocolate gift box,US,2026-02-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,87,72,3,21,11.0,rising,12.89,14,false
+chocolate gift box,US,2026-03-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,68,29,1,-19,-10.67,declining,12.71,15,false
+chocolate gift box,US,2026-04-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,67,36,0,-1,-7,declining,13.63,16,false
+chocolate gift box,US,2026-05-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,67,16,-3,0,-17.0,declining,14.3,17,false
+chocolate gift box,US,2026-06-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,68,37,3,1,-6.33,declining,8.12,18,false
+chocolate gift box,US,2026-07-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,63,34,-10,-5,-8,declining,8.53,19,false
+chocolate gift box,US,2026-08-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,65,46,-5,2,-2.0,stable,1.97,20,false
+chocolate gift box,US,2026-09-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,65,44,-2,0,-3.0,stable,1.83,21,false
+chocolate gift box,US,2026-10-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,77,56,1,12,3,stable,4.97,22,false
+chocolate gift box,US,2026-11-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,77,65,0,0,7.67,rising,6.27,23,true
+cookie recipes,GB,2025-01-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,71,50,0,,,insufficient_history,,1,false
+cookie recipes,GB,2025-02-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,87,69,0,16,,insufficient_history,,2,false
+cookie recipes,GB,2025-03-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,71,28,0,-16,,insufficient_history,,3,false
+cookie recipes,GB,2025-04-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,76,42,0,5,,insufficient_history,,4,false
+cookie recipes,GB,2025-05-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,74,26,0,-2,,insufficient_history,,5,false
+cookie recipes,GB,2025-06-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,72,45,0,-2,-2.33,stable,6.11,6,false
+cookie recipes,GB,2025-07-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,71,39,0,-1,-5.67,declining,6.11,7,false
+cookie recipes,GB,2025-08-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,73,47,0,2,-1.67,stable,1.94,8,false
+cookie recipes,GB,2025-09-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,72,46,0,-1,-2,stable,1.79,9,false
+cookie recipes,GB,2025-10-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,76,53,0,4,1.33,stable,1.79,10,false
+cookie recipes,GB,2025-11-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,82,59,6,6,4.67,stable,4.13,11,false
+cookie recipes,GB,2025-12-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,100,78,1,18,14,rising,11.03,12,false
+cookie recipes,GB,2026-01-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,73,73,2,-27,11.33,rising,10.76,13,false
+cookie recipes,GB,2026-02-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,88,71,1,15,10.33,rising,10.74,14,false
+cookie recipes,GB,2026-03-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,72,33,1,-16,-8.33,declining,10.74,15,false
+cookie recipes,GB,2026-04-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,72,35,-4,0,-7.67,declining,11.29,16,false
+cookie recipes,GB,2026-05-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,68,17,-6,-4,-16.33,declining,12.46,17,false
+cookie recipes,GB,2026-06-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,67,33,-5,-1,-8.67,declining,7.58,18,false
+cookie recipes,GB,2026-07-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,62,27,-9,-5,-11.67,declining,8.89,19,false
+cookie recipes,GB,2026-08-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,61,35,-12,-1,-7.33,declining,4.73,20,false
+cookie recipes,GB,2026-09-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,55,31,-17,-6,-9.67,declining,6.05,21,false
+cookie recipes,GB,2026-10-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,56,33,-20,1,-8.33,declining,5.39,22,false
+cookie recipes,GB,2026-11-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,60,37,-22,4,-6.33,declining,4.36,23,true
+cookie recipes,US,2025-01-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,69,50,0,,,insufficient_history,,1,false
+cookie recipes,US,2025-02-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,87,65,0,18,,insufficient_history,,2,false
+cookie recipes,US,2025-03-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,69,22,0,-18,,insufficient_history,,3,false
+cookie recipes,US,2025-04-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,70,36,0,1,,insufficient_history,,4,false
+cookie recipes,US,2025-05-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,71,19,0,1,,insufficient_history,,5,false
+cookie recipes,US,2025-06-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,71,41,0,0,-4.33,stable,7.0,6,false
+cookie recipes,US,2025-07-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,73,43,0,2,-3.67,stable,6.75,7,false
+cookie recipes,US,2025-08-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,67,51,0,-6,0.33,stable,2.04,8,false
+cookie recipes,US,2025-09-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,68,47,0,1,-1.33,stable,2.19,9,false
+cookie recipes,US,2025-10-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,77,48,0,9,-1.0,stable,3.6,10,false
+cookie recipes,US,2025-11-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,80,59,2,3,4.67,stable,5.09,11,false
+cookie recipes,US,2025-12-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,97,81,-3,17,15.33,rising,11.01,12,false
+cookie recipes,US,2026-01-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,70,73,1,-27,11.67,rising,11.29,13,false
+cookie recipes,US,2026-02-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,87,69,0,17,9.67,rising,10.87,14,false
+cookie recipes,US,2026-03-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,72,33,3,-15,-8.33,declining,10.09,15,false
+cookie recipes,US,2026-04-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,73,40,3,1,-5.0,declining,10.5,16,false
+cookie recipes,US,2026-05-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,76,28,5,3,-11.0,declining,10.61,17,false
+cookie recipes,US,2026-06-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,71,44,0,-5,-3.0,stable,6.31,18,false
+cookie recipes,US,2026-07-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,72,41,-1,1,-4.33,stable,6.05,19,false
+cookie recipes,US,2026-08-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,71,45,4,-1,-2.33,stable,1.87,20,false
+cookie recipes,US,2026-09-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,73,47,5,2,-1.33,stable,1.86,21,false
+cookie recipes,US,2026-10-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,75,50,-2,2,0,stable,2.1,22,false
+cookie recipes,US,2026-11-01,treat_occasion,,cookies,Promotion-Driven Family Shopper|Digital-First New Customer,78,58,-2,3,4.0,stable,2.73,23,true
+cookies with coffee,GB,2025-01-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,70,50,0,,,insufficient_history,,1,false
+cookies with coffee,GB,2025-02-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,84,54,0,14,,insufficient_history,,2,false
+cookies with coffee,GB,2025-03-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,74,26,0,-10,,insufficient_history,,3,false
+cookies with coffee,GB,2025-04-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,68,37,0,-6,,insufficient_history,,4,false
+cookies with coffee,GB,2025-05-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,69,25,0,1,,insufficient_history,,5,false
+cookies with coffee,GB,2025-06-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,69,35,0,0,-7.33,declining,6.09,6,false
+cookies with coffee,GB,2025-07-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,70,38,0,1,-6.0,declining,6.09,7,false
+cookies with coffee,GB,2025-08-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,71,49,0,1,-0.33,stable,2.14,8,false
+cookies with coffee,GB,2025-09-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,71,54,0,0,2.0,stable,1.21,9,false
+cookies with coffee,GB,2025-10-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,73,55,0,2,2.33,stable,1.52,10,false
+cookies with coffee,GB,2025-11-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,78,58,-3,5,4,stable,3.22,11,false
+cookies with coffee,GB,2025-12-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,100,76,5,22,13.0,rising,11.55,12,false
+cookies with coffee,GB,2026-01-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,71,73,1,-29,11.33,rising,11.43,13,false
+cookies with coffee,GB,2026-02-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,85,73,1,14,11.33,rising,11.31,14,false
+cookies with coffee,GB,2026-03-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,70,33,-4,-15,-8.33,declining,11.47,15,false
+cookies with coffee,GB,2026-04-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,72,35,4,2,-7.33,declining,11.59,16,false
+cookies with coffee,GB,2026-05-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,68,19,-1,-4,-15.33,declining,12.5,17,false
+cookies with coffee,GB,2026-06-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,64,35,-5,-4,-7.33,declining,7.12,18,false
+cookies with coffee,GB,2026-07-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,62,28,-8,-2,-11.0,declining,8.16,19,false
+cookies with coffee,GB,2026-08-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,57,32,-14,-5,-9,declining,5.58,20,false
+cookies with coffee,GB,2026-09-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,55,30,-16,-2,-10,declining,6.45,21,false
+cookies with coffee,GB,2026-10-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,57,33,-16,2,-8.33,declining,5.01,22,false
+cookies with coffee,GB,2026-11-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,58,41,-20,1,-4.33,stable,3.43,23,true
+cookies with coffee,US,2025-01-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,75,50,0,,,insufficient_history,,1,false
+cookies with coffee,US,2025-02-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,86,62,0,11,,insufficient_history,,2,false
+cookies with coffee,US,2025-03-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,73,25,0,-13,,insufficient_history,,3,false
+cookies with coffee,US,2025-04-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,74,35,0,1,,insufficient_history,,4,false
+cookies with coffee,US,2025-05-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,73,23,0,-1,,insufficient_history,,5,false
+cookies with coffee,US,2025-06-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,72,40,0,-1,-5,declining,5.24,6,false
+cookies with coffee,US,2025-07-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,75,41,0,3,-4.33,stable,5.24,7,false
+cookies with coffee,US,2025-08-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,75,51,0,0,0.67,stable,1.21,8,false
+cookies with coffee,US,2025-09-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,74,53,0,-1,1.67,stable,1.17,9,false
+cookies with coffee,US,2025-10-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,76,53,0,2,1.67,stable,1.47,10,false
+cookies with coffee,US,2025-11-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,78,54,-3,2,2,stable,2.0,11,false
+cookies with coffee,US,2025-12-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,99,69,-1,21,9.67,rising,9.65,12,false
+cookies with coffee,US,2026-01-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,74,67,-1,-25,8.67,rising,9.75,13,false
+cookies with coffee,US,2026-02-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,88,72,2,14,11,rising,10.03,14,false
+cookies with coffee,US,2026-03-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,71,37,-2,-17,-6.67,declining,10.55,15,false
+cookies with coffee,US,2026-04-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,71,36,-3,0,-7.0,declining,11.2,16,false
+cookies with coffee,US,2026-05-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,74,20,1,3,-15,declining,11.47,17,false
+cookies with coffee,US,2026-06-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,75,41,3,1,-4.33,stable,6.35,18,false
+cookies with coffee,US,2026-07-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,70,43,-5,-5,-3.67,stable,6.74,19,false
+cookies with coffee,US,2026-08-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,75,53,0,5,1.33,stable,2.25,20,false
+cookies with coffee,US,2026-09-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,74,49,0,-1,-0.33,stable,2.14,21,false
+cookies with coffee,US,2026-10-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,81,57,5,7,3.67,stable,3.54,22,false
+cookies with coffee,US,2026-11-01,treat_occasion,self_permission,cookies,Indulgence Seeker|Loyal Premium Buyer,82,61,4,1,5.67,rising,4.54,23,true
+cream biscuits,GB,2025-01-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,70,50,0,,,insufficient_history,,1,false
+cream biscuits,GB,2025-02-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,86,64,0,16,,insufficient_history,,2,false
+cream biscuits,GB,2025-03-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,69,23,0,-17,,insufficient_history,,3,false
+cream biscuits,GB,2025-04-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,71,36,0,2,,insufficient_history,,4,false
+cream biscuits,GB,2025-05-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,70,20,0,-1,,insufficient_history,,5,false
+cream biscuits,GB,2025-06-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,69,40,0,-1,-5,declining,6.66,6,false
+cream biscuits,GB,2025-07-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,68,37,0,-1,-6.33,declining,6.85,7,false
+cream biscuits,GB,2025-08-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,68,47,0,0,-1.67,stable,1.17,8,false
+cream biscuits,GB,2025-09-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,74,50,0,6,0,stable,2.28,9,false
+cream biscuits,GB,2025-10-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,74,56,0,0,3,stable,2.81,10,false
+cream biscuits,GB,2025-11-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,76,63,-2,2,6.33,rising,3.56,11,false
+cream biscuits,GB,2025-12-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,100,77,1,24,13.33,rising,11.91,12,false
+cream biscuits,GB,2026-01-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,70,70,0,-30,10,rising,11.64,13,false
+cream biscuits,GB,2026-02-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,85,71,-1,15,10.33,rising,11.07,14,false
+cream biscuits,GB,2026-03-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,70,33,1,-15,-8.33,declining,11.6,15,false
+cream biscuits,GB,2026-04-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,71,37,0,1,-6.67,declining,11.93,16,false
+cream biscuits,GB,2026-05-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,61,15,-9,-10,-17.67,declining,13.99,17,false
+cream biscuits,GB,2026-06-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,61,29,-8,0,-10.67,declining,8.8,18,false
+cream biscuits,GB,2026-07-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,52,15,-16,-9,-17.33,declining,11.36,19,false
+cream biscuits,GB,2026-08-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,51,25,-17,-1,-12.67,declining,8.51,20,false
+cream biscuits,GB,2026-09-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,48,22,-26,-3,-14.0,declining,8.59,21,false
+cream biscuits,GB,2026-10-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,49,33,-25,1,-8.67,declining,5.85,22,false
+cream biscuits,GB,2026-11-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,52,40,-24,3,-5.0,declining,4.62,23,true
+cream biscuits,US,2025-01-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,64,50,0,,,insufficient_history,,1,false
+cream biscuits,US,2025-02-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,80,65,0,16,,insufficient_history,,2,false
+cream biscuits,US,2025-03-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,62,20,0,-18,,insufficient_history,,3,false
+cream biscuits,US,2025-04-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,63,33,0,1,,insufficient_history,,4,false
+cream biscuits,US,2025-05-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,65,17,0,2,,insufficient_history,,5,false
+cream biscuits,US,2025-06-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,66,42,0,1,-4.0,stable,6.68,6,false
+cream biscuits,US,2025-07-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,67,45,0,1,-2.33,stable,6.55,7,false
+cream biscuits,US,2025-08-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,64,55,0,-3,2.33,stable,1.87,8,false
+cream biscuits,US,2025-09-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,65,51,0,1,0.67,stable,1.41,9,false
+cream biscuits,US,2025-10-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,71,51,0,6,0.67,stable,2.5,10,false
+cream biscuits,US,2025-11-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,71,57,-1,0,3.33,stable,3.01,11,false
+cream biscuits,US,2025-12-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,100,81,5,29,15.33,rising,13.55,12,false
+cream biscuits,US,2026-01-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,61,71,-3,-39,10.67,rising,14.28,13,false
+cream biscuits,US,2026-02-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,81,73,1,20,11.67,rising,14.06,14,false
+cream biscuits,US,2026-03-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,69,29,7,-12,-10.33,declining,13.59,15,false
+cream biscuits,US,2026-04-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,65,39,2,-4,-5.67,declining,14.2,16,false
+cream biscuits,US,2026-05-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,63,20,-2,-2,-15.0,declining,14.95,17,false
+cream biscuits,US,2026-06-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,65,38,-1,2,-6.0,declining,7.2,18,false
+cream biscuits,US,2026-07-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,66,36,-1,1,-7.0,declining,6.59,19,false
+cream biscuits,US,2026-08-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,64,49,0,-2,-0.67,stable,2.07,20,false
+cream biscuits,US,2026-09-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,63,50,-2,-1,0.0,stable,1.21,21,false
+cream biscuits,US,2026-10-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,69,51,-2,6,0.67,stable,2.28,22,false
+cream biscuits,US,2026-11-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,77,59,6,8,4.67,stable,5.16,23,true
+dark chocolate,GB,2025-01-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,64,50,0,,,insufficient_history,,1,false
+dark chocolate,GB,2025-02-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,86,65,0,22,,insufficient_history,,2,false
+dark chocolate,GB,2025-03-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,65,17,0,-21,,insufficient_history,,3,false
+dark chocolate,GB,2025-04-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,68,36,0,3,,insufficient_history,,4,false
+dark chocolate,GB,2025-05-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,63,14,0,-5,,insufficient_history,,5,false
+dark chocolate,GB,2025-06-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,63,36,0,0,-7.0,declining,8.93,6,false
+dark chocolate,GB,2025-07-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,68,33,0,5,-8.33,declining,8.7,7,false
+dark chocolate,GB,2025-08-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,64,49,0,-4,-0.33,stable,2.32,8,false
+dark chocolate,GB,2025-09-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,66,53,0,2,1.33,stable,2.34,9,false
+dark chocolate,GB,2025-10-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,77,59,0,11,4.33,stable,5.34,10,false
+dark chocolate,GB,2025-11-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,79,68,3,2,9,rising,6.83,11,false
+dark chocolate,GB,2025-12-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,99,88,-1,20,19,rising,13.0,12,false
+dark chocolate,GB,2026-01-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,63,73,-1,-36,11.33,rising,13.72,13,false
+dark chocolate,GB,2026-02-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,87,68,1,24,9,rising,13.35,14,false
+dark chocolate,GB,2026-03-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,68,25,3,-19,-12.33,declining,13.0,15,false
+dark chocolate,GB,2026-04-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,69,39,1,1,-5.67,declining,13.62,16,false
+dark chocolate,GB,2026-05-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,65,19,2,-4,-15.67,declining,14.48,17,false
+dark chocolate,GB,2026-06-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,58,33,-5,-7,-8.67,declining,9.95,18,false
+dark chocolate,GB,2026-07-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,56,20,-12,-2,-15.0,declining,11.05,19,false
+dark chocolate,GB,2026-08-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,50,25,-14,-6,-12.67,declining,7.54,20,false
+dark chocolate,GB,2026-09-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,47,24,-19,-3,-13,declining,8.46,21,false
+dark chocolate,GB,2026-10-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,45,25,-32,-2,-12.33,declining,7.56,22,false
+dark chocolate,GB,2026-11-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,47,33,-32,2,-8.33,declining,5.32,23,true
+dark chocolate,US,2025-01-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,66,50,0,,,insufficient_history,,1,false
+dark chocolate,US,2025-02-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,86,65,0,20,,insufficient_history,,2,false
+dark chocolate,US,2025-03-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,65,20,0,-21,,insufficient_history,,3,false
+dark chocolate,US,2025-04-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,69,36,0,4,,insufficient_history,,4,false
+dark chocolate,US,2025-05-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,65,15,0,-4,,insufficient_history,,5,false
+dark chocolate,US,2025-06-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,70,41,0,5,-4.33,stable,8.04,6,false
+dark chocolate,US,2025-07-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,64,36,0,-6,-7.0,declining,8.28,7,false
+dark chocolate,US,2025-08-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,65,50,0,1,0.0,stable,2.5,8,false
+dark chocolate,US,2025-09-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,65,43,0,0,-3.33,stable,2.5,9,false
+dark chocolate,US,2025-10-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,71,51,0,6,0.67,stable,3.01,10,false
+dark chocolate,US,2025-11-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,77,59,1,6,4.67,stable,5.01,11,false
+dark chocolate,US,2025-12-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,100,86,1,23,18.0,rising,13.82,12,false
+dark chocolate,US,2026-01-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,69,80,3,-31,15,rising,13.26,13,false
+dark chocolate,US,2026-02-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,85,77,-1,16,13.67,rising,12.91,14,false
+dark chocolate,US,2026-03-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,67,32,2,-18,-9.0,declining,12.53,15,false
+dark chocolate,US,2026-04-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,68,33,-1,1,-8.67,declining,12.93,16,false
+dark chocolate,US,2026-05-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,67,15,2,-1,-17.33,declining,13.65,17,false
+dark chocolate,US,2026-06-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,64,35,-6,-3,-7.33,declining,7.54,18,false
+dark chocolate,US,2026-07-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,65,34,1,1,-8.0,declining,7.81,19,false
+dark chocolate,US,2026-08-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,62,43,-3,-3,-3.67,stable,2.26,20,false
+dark chocolate,US,2026-09-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,66,46,1,4,-2.0,stable,2.16,21,false
+dark chocolate,US,2026-10-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,74,54,3,8,2.0,stable,4.13,22,false
+dark chocolate,US,2026-11-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,78,68,1,4,9.0,rising,6.34,23,true
+dark chocolate benefits,GB,2025-01-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,99,50,0,,,insufficient_history,,1,false
+dark chocolate benefits,GB,2025-02-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,89,66,0,-10,,insufficient_history,,2,false
+dark chocolate benefits,GB,2025-03-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,81,69,0,-8,,insufficient_history,,3,false
+dark chocolate benefits,GB,2025-04-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,83,46,0,2,,insufficient_history,,4,false
+dark chocolate benefits,GB,2025-05-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,80,35,0,-3,,insufficient_history,,5,false
+dark chocolate benefits,GB,2025-06-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,82,34,0,2,-8.0,declining,7.26,6,false
+dark chocolate benefits,GB,2025-07-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,82,44,0,0,-3.0,stable,3.19,7,false
+dark chocolate benefits,GB,2025-08-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,82,51,0,0,0.67,stable,1.03,8,false
+dark chocolate benefits,GB,2025-09-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,81,50,0,-1,0.0,stable,1.03,9,false
+dark chocolate benefits,GB,2025-10-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,86,53,0,5,1.67,stable,2.04,10,false
+dark chocolate benefits,GB,2025-11-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,82,52,1,-4,1,stable,1.76,11,false
+dark chocolate benefits,GB,2025-12-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,80,52,1,-2,1.0,stable,2.04,12,false
+dark chocolate benefits,GB,2026-01-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,100,59,1,20,4.33,stable,7.55,13,false
+dark chocolate benefits,GB,2026-02-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,88,63,-1,-12,6.33,rising,7.44,14,false
+dark chocolate benefits,GB,2026-03-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,81,64,0,-7,7.0,rising,7.44,15,false
+dark chocolate benefits,GB,2026-04-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,80,41,-3,-1,-4.33,stable,7.86,16,false
+dark chocolate benefits,GB,2026-05-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,80,32,0,0,-9.0,declining,8.06,17,false
+dark chocolate benefits,GB,2026-06-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,84,33,2,4,-8.33,declining,7.74,18,false
+dark chocolate benefits,GB,2026-07-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,80,47,-2,-4,-1.67,stable,3.25,19,false
+dark chocolate benefits,GB,2026-08-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,85,55,3,5,2.67,stable,2.25,20,false
+dark chocolate benefits,GB,2026-09-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,86,55,5,1,2.33,stable,2.81,21,false
+dark chocolate benefits,GB,2026-10-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,90,61,4,4,5.67,rising,3.82,22,false
+dark chocolate benefits,GB,2026-11-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,86,59,4,-4,4.33,stable,3.25,23,true
+dark chocolate benefits,US,2025-01-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,99,50,0,,,insufficient_history,,1,false
+dark chocolate benefits,US,2025-02-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,85,67,0,-14,,insufficient_history,,2,false
+dark chocolate benefits,US,2025-03-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,80,61,0,-5,,insufficient_history,,3,false
+dark chocolate benefits,US,2025-04-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,81,38,0,1,,insufficient_history,,4,false
+dark chocolate benefits,US,2025-05-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,79,31,0,-2,,insufficient_history,,5,false
+dark chocolate benefits,US,2025-06-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,83,36,0,4,-7,declining,7.42,6,false
+dark chocolate benefits,US,2025-07-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,83,49,0,0,-0.33,stable,2.23,7,false
+dark chocolate benefits,US,2025-08-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,78,53,0,-5,1.33,stable,2.07,8,false
+dark chocolate benefits,US,2025-09-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,84,51,0,6,0.67,stable,2.42,9,false
+dark chocolate benefits,US,2025-10-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,83,50,0,-1,0.0,stable,2.5,10,false
+dark chocolate benefits,US,2025-11-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,80,52,-1,-3,1.0,stable,2.32,11,false
+dark chocolate benefits,US,2025-12-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,82,50,-2,2,0.0,stable,2.25,12,false
+dark chocolate benefits,US,2026-01-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,100,61,1,18,5.67,rising,7.89,13,false
+dark chocolate benefits,US,2026-02-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,90,67,5,-10,8.33,rising,7.42,14,false
+dark chocolate benefits,US,2026-03-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,80,67,0,-10,8.33,rising,7.86,15,false
+dark chocolate benefits,US,2026-04-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,78,41,-3,-2,-4.67,stable,8.46,16,false
+dark chocolate benefits,US,2026-05-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,83,29,4,5,-10.33,declining,8.19,17,false
+dark chocolate benefits,US,2026-06-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,87,35,4,4,-7.33,declining,8.02,18,false
+dark chocolate benefits,US,2026-07-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,86,55,3,-1,2.67,stable,4.52,19,false
+dark chocolate benefits,US,2026-08-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,93,67,15,7,8.33,rising,5.39,20,false
+dark chocolate benefits,US,2026-09-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,99,70,15,6,10.0,rising,7.42,21,false
+dark chocolate benefits,US,2026-10-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,97,72,14,-2,11.0,rising,6.46,22,false
+dark chocolate benefits,US,2026-11-01,wellness,treat_occasion,chocolate,Health and Wellness Seeker|Loyal Premium Buyer,98,69,18,1,9.33,rising,5.68,23,true
+dessert after dinner,GB,2025-01-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,68,50,0,,,insufficient_history,,1,false
+dessert after dinner,GB,2025-02-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,81,67,0,13,,insufficient_history,,2,false
+dessert after dinner,GB,2025-03-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,64,20,0,-17,,insufficient_history,,3,false
+dessert after dinner,GB,2025-04-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,64,29,0,0,,insufficient_history,,4,false
+dessert after dinner,GB,2025-05-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,65,14,0,1,,insufficient_history,,5,false
+dessert after dinner,GB,2025-06-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,71,41,0,6,-4.33,stable,6.55,6,false
+dessert after dinner,GB,2025-07-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,69,47,0,-2,-1.33,stable,6.54,7,false
+dessert after dinner,GB,2025-08-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,69,61,0,0,5.33,rising,3.03,8,false
+dessert after dinner,GB,2025-09-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,66,53,0,-3,1.33,stable,2.73,9,false
+dessert after dinner,GB,2025-10-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,74,53,0,8,1.33,stable,3.29,10,false
+dessert after dinner,GB,2025-11-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,73,53,-1,-1,1.33,stable,2.94,11,false
+dessert after dinner,GB,2025-12-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,100,79,2,27,14.33,rising,12.51,12,false
+dessert after dinner,GB,2026-01-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,64,69,-4,-36,9.33,rising,13.16,13,false
+dessert after dinner,GB,2026-02-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,83,73,2,19,11.33,rising,13.26,14,false
+dessert after dinner,GB,2026-03-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,68,29,4,-15,-10.67,declining,12.96,15,false
+dessert after dinner,GB,2026-04-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,68,38,4,0,-6,declining,13.46,16,false
+dessert after dinner,GB,2026-05-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,63,18,-2,-5,-16.0,declining,14.49,17,false
+dessert after dinner,GB,2026-06-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,59,33,-12,-4,-8.33,declining,8.31,18,false
+dessert after dinner,GB,2026-07-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,52,20,-17,-7,-15,declining,10.48,19,false
+dessert after dinner,GB,2026-08-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,52,26,-17,0,-12.0,declining,7.28,20,false
+dessert after dinner,GB,2026-09-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,43,21,-23,-9,-14.33,declining,8.98,21,false
+dessert after dinner,GB,2026-10-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,48,29,-26,5,-10.33,declining,7.25,22,false
+dessert after dinner,GB,2026-11-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,51,36,-22,3,-7.0,declining,5.27,23,true
+dessert after dinner,US,2025-01-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,64,50,0,,,insufficient_history,,1,false
+dessert after dinner,US,2025-02-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,80,61,0,16,,insufficient_history,,2,false
+dessert after dinner,US,2025-03-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,67,15,0,-13,,insufficient_history,,3,false
+dessert after dinner,US,2025-04-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,60,28,0,-7,,insufficient_history,,4,false
+dessert after dinner,US,2025-05-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,62,13,0,2,,insufficient_history,,5,false
+dessert after dinner,US,2025-06-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,64,33,0,2,-8.33,declining,7.17,6,false
+dessert after dinner,US,2025-07-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,61,37,0,-3,-6.67,declining,7.45,7,false
+dessert after dinner,US,2025-08-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,65,51,0,4,0.33,stable,2.64,8,false
+dessert after dinner,US,2025-09-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,65,53,0,0,1.67,stable,2.14,9,false
+dessert after dinner,US,2025-10-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,68,57,0,3,3.67,stable,2.48,10,false
+dessert after dinner,US,2025-11-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,74,61,-2,6,5.67,rising,4.45,11,false
+dessert after dinner,US,2025-12-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,94,80,-6,20,15.0,rising,11.99,12,false
+dessert after dinner,US,2026-01-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,65,73,1,-29,11.67,rising,11.41,13,false
+dessert after dinner,US,2026-02-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,86,75,6,21,12.67,rising,12.09,14,false
+dessert after dinner,US,2026-03-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,63,35,-4,-23,-7.33,declining,12.46,15,false
+dessert after dinner,US,2026-04-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,65,37,5,2,-6.33,declining,12.85,16,false
+dessert after dinner,US,2026-05-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,61,13,-1,-4,-18.67,declining,14.0,17,false
+dessert after dinner,US,2026-06-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,64,34,0,3,-8.0,declining,9.27,18,false
+dessert after dinner,US,2026-07-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,67,35,6,3,-7.33,declining,9.2,19,false
+dessert after dinner,US,2026-08-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,70,58,5,3,4,stable,3.16,20,false
+dessert after dinner,US,2026-09-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,63,57,-2,-7,3.33,stable,3.16,21,false
+dessert after dinner,US,2026-10-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,69,57,1,6,3.33,stable,3.56,22,false
+dessert after dinner,US,2026-11-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,68,49,-6,-1,-0.33,stable,2.79,23,true
+everything in moderation,GB,2025-01-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,92,50,0,,,insufficient_history,,1,false
+everything in moderation,GB,2025-02-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,92,43,0,0,,insufficient_history,,2,false
+everything in moderation,GB,2025-03-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,93,46,0,1,,insufficient_history,,3,false
+everything in moderation,GB,2025-04-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,96,50,0,3,,insufficient_history,,4,false
+everything in moderation,GB,2025-05-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,97,56,0,1,,insufficient_history,,5,false
+everything in moderation,GB,2025-06-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,99,60,0,2,5.0,rising,2.93,6,false
+everything in moderation,GB,2025-07-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,100,60,0,1,5.0,rising,3.19,7,false
+everything in moderation,GB,2025-08-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,98,57,0,-2,3.67,stable,2.48,8,false
+everything in moderation,GB,2025-09-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,92,49,0,-6,-0.67,stable,2.83,9,false
+everything in moderation,GB,2025-10-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,97,44,0,5,-3.0,stable,2.79,10,false
+everything in moderation,GB,2025-11-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,98,43,2,1,-3.33,stable,2.8,11,false
+everything in moderation,GB,2025-12-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,95,50,2,-3,0.0,stable,2.8,12,false
+everything in moderation,GB,2026-01-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,92,49,0,-3,-0.67,stable,2.8,13,false
+everything in moderation,GB,2026-02-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,97,48,5,5,-1.0,stable,2.64,14,false
+everything in moderation,GB,2026-03-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,96,47,3,-1,-1.67,stable,2.14,15,false
+everything in moderation,GB,2026-04-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,97,53,1,1,1.67,stable,2.14,16,false
+everything in moderation,GB,2026-05-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,95,53,-2,-2,1.33,stable,1.86,17,false
+everything in moderation,GB,2026-06-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,91,49,-8,-4,-0.67,stable,2.58,18,false
+everything in moderation,GB,2026-07-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,94,43,-6,3,-3.33,stable,2.28,19,false
+everything in moderation,GB,2026-08-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,92,43,-6,-2,-3.67,stable,2.32,20,false
+everything in moderation,GB,2026-09-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,94,48,2,2,-1.0,stable,2.14,21,false
+everything in moderation,GB,2026-10-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,99,53,2,5,1.67,stable,2.79,22,false
+everything in moderation,GB,2026-11-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,95,57,-3,-4,3.67,stable,2.79,23,true
+everything in moderation,US,2025-01-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,69,50,0,,,insufficient_history,,1,false
+everything in moderation,US,2025-02-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,73,47,0,4,,insufficient_history,,2,false
+everything in moderation,US,2025-03-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,70,49,0,-3,,insufficient_history,,3,false
+everything in moderation,US,2025-04-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,73,53,0,3,,insufficient_history,,4,false
+everything in moderation,US,2025-05-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,72,52,0,-1,,insufficient_history,,5,false
+everything in moderation,US,2025-06-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,74,55,0,2,2.33,stable,1.94,6,false
+everything in moderation,US,2025-07-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,74,53,0,0,1.33,stable,1.51,7,false
+everything in moderation,US,2025-08-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,73,54,0,-1,2.0,stable,1.51,8,false
+everything in moderation,US,2025-09-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,68,47,0,-5,-1.33,stable,2.25,9,false
+everything in moderation,US,2025-10-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,71,45,0,3,-2.67,stable,2.28,10,false
+everything in moderation,US,2025-11-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,69,41,-3,-2,-4.33,stable,2.59,11,false
+everything in moderation,US,2025-12-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,75,50,5,6,0.0,stable,2.8,12,false
+everything in moderation,US,2026-01-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,71,52,2,-4,1.0,stable,2.56,13,false
+everything in moderation,US,2026-02-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,72,57,-1,1,3.33,stable,2.45,14,false
+everything in moderation,US,2026-03-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,69,48,-1,-3,-1.0,stable,2.23,15,false
+everything in moderation,US,2026-04-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,71,48,-2,2,-1.0,stable,2.23,16,false
+everything in moderation,US,2026-05-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,74,47,2,3,-1.33,stable,2.19,17,false
+everything in moderation,US,2026-06-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,81,59,7,7,4.67,stable,4.24,18,false
+everything in moderation,US,2026-07-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,83,67,9,2,8.67,rising,5.69,19,false
+everything in moderation,US,2026-08-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,88,75,15,5,12.67,rising,7.47,20,false
+everything in moderation,US,2026-09-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,88,72,20,0,11.0,rising,7.08,21,false
+everything in moderation,US,2026-10-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,100,75,29,12,12.67,rising,8.73,22,false
+everything in moderation,US,2026-11-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,96,71,27,-4,10.67,rising,7.37,23,true
+guilt free dessert,GB,2025-01-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,99,50,0,,,insufficient_history,,1,false
+guilt free dessert,GB,2025-02-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,79,75,0,-20,,insufficient_history,,2,false
+guilt free dessert,GB,2025-03-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,69,76,0,-10,,insufficient_history,,3,false
+guilt free dessert,GB,2025-04-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,67,35,0,-2,,insufficient_history,,4,false
+guilt free dessert,GB,2025-05-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,68,21,0,1,,insufficient_history,,5,false
+guilt free dessert,GB,2025-06-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,69,21,0,1,-14.33,declining,12.46,6,false
+guilt free dessert,GB,2025-07-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,71,45,0,2,-2.33,stable,4.37,7,false
+guilt free dessert,GB,2025-08-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,73,56,0,2,3,stable,2.17,8,false
+guilt free dessert,GB,2025-09-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,69,56,0,-4,3,stable,2.17,9,false
+guilt free dessert,GB,2025-10-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,71,53,0,2,1.67,stable,1.83,10,false
+guilt free dessert,GB,2025-11-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,70,48,0,-1,-1,stable,1.52,11,false
+guilt free dessert,GB,2025-12-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,71,49,2,1,-0.33,stable,1.33,12,false
+guilt free dessert,GB,2026-01-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,100,69,1,29,9.33,rising,11.99,13,false
+guilt free dessert,GB,2026-02-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,78,76,-1,-22,13,rising,11.95,14,false
+guilt free dessert,GB,2026-03-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,67,72,-2,-11,11.0,rising,12.22,15,false
+guilt free dessert,GB,2026-04-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,69,32,2,2,-9.0,declining,12.42,16,false
+guilt free dessert,GB,2026-05-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,74,24,6,5,-13,declining,12.14,17,false
+guilt free dessert,GB,2026-06-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,77,33,8,3,-8.33,declining,11.84,18,false
+guilt free dessert,GB,2026-07-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,80,61,9,3,5.67,rising,5.19,19,false
+guilt free dessert,GB,2026-08-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,87,73,14,7,11.33,rising,7.37,20,false
+guilt free dessert,GB,2026-09-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,93,77,24,6,13.33,rising,8.76,21,false
+guilt free dessert,GB,2026-10-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,96,80,25,3,15,rising,8.92,22,false
+guilt free dessert,GB,2026-11-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,96,77,26,0,13.67,rising,8.23,23,true
+guilt free dessert,US,2025-01-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,97,50,0,,,insufficient_history,,1,false
+guilt free dessert,US,2025-02-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,85,75,0,-12,,insufficient_history,,2,false
+guilt free dessert,US,2025-03-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,75,69,0,-10,,insufficient_history,,3,false
+guilt free dessert,US,2025-04-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,77,42,0,2,,insufficient_history,,4,false
+guilt free dessert,US,2025-05-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,77,29,0,0,,insufficient_history,,5,false
+guilt free dessert,US,2025-06-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,75,31,0,-2,-9.33,declining,8.67,6,false
+guilt free dessert,US,2025-07-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,80,47,0,5,-1.67,stable,3.82,7,false
+guilt free dessert,US,2025-08-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,80,54,0,0,2.0,stable,2.25,8,false
+guilt free dessert,US,2025-09-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,78,56,0,-2,3.0,stable,1.94,9,false
+guilt free dessert,US,2025-10-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,73,49,0,-5,-0.33,stable,2.79,10,false
+guilt free dessert,US,2025-11-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,75,44,1,2,-3.0,stable,2.93,11,false
+guilt free dessert,US,2025-12-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,75,40,-3,0,-5.0,declining,2.93,12,false
+guilt free dessert,US,2026-01-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,100,63,3,25,6.33,rising,10.03,13,false
+guilt free dessert,US,2026-02-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,85,73,0,-15,11.33,rising,10.22,14,false
+guilt free dessert,US,2026-03-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,74,74,-1,-11,12.0,rising,10.58,15,false
+guilt free dessert,US,2026-04-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,75,39,-2,1,-5.33,declining,10.33,16,false
+guilt free dessert,US,2026-05-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,67,21,-10,-8,-14.67,declining,11.64,17,false
+guilt free dessert,US,2026-06-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,71,19,-4,4,-15.33,declining,12.04,18,false
+guilt free dessert,US,2026-07-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,64,29,-16,-7,-10.67,declining,7.34,19,false
+guilt free dessert,US,2026-08-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,60,36,-20,-4,-7,declining,5.89,20,false
+guilt free dessert,US,2026-09-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,54,27,-24,-6,-11.67,declining,7.57,21,false
+guilt free dessert,US,2026-10-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,54,27,-19,0,-11.33,declining,6.95,22,false
+guilt free dessert,US,2026-11-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,55,29,-20,1,-10.67,declining,6.83,23,true
+guilt free treats,GB,2025-01-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,96,50,0,,,insufficient_history,,1,false
+guilt free treats,GB,2025-02-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,80,66,0,-16,,insufficient_history,,2,false
+guilt free treats,GB,2025-03-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,72,67,0,-8,,insufficient_history,,3,false
+guilt free treats,GB,2025-04-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,75,39,0,3,,insufficient_history,,4,false
+guilt free treats,GB,2025-05-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,77,33,0,2,,insufficient_history,,5,false
+guilt free treats,GB,2025-06-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,72,34,0,-5,-8.0,declining,9.03,6,false
+guilt free treats,GB,2025-07-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,74,47,0,2,-1.33,stable,3.1,7,false
+guilt free treats,GB,2025-08-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,75,48,0,1,-1.0,stable,1.94,8,false
+guilt free treats,GB,2025-09-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,79,53,0,4,1.33,stable,2.42,9,false
+guilt free treats,GB,2025-10-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,78,56,0,-1,3.0,stable,2.64,10,false
+guilt free treats,GB,2025-11-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,77,59,2,-1,4.33,stable,2.64,11,false
+guilt free treats,GB,2025-12-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,77,53,4,0,1.33,stable,1.86,12,false
+guilt free treats,GB,2026-01-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,100,65,4,23,7.33,rising,9.4,13,false
+guilt free treats,GB,2026-02-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,82,67,2,-18,8.33,rising,8.93,14,false
+guilt free treats,GB,2026-03-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,74,66,2,-8,8.0,rising,9.5,15,false
+guilt free treats,GB,2026-04-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,77,36,2,3,-7.0,declining,9.58,16,false
+guilt free treats,GB,2026-05-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,79,31,2,2,-9.67,declining,9.44,17,false
+guilt free treats,GB,2026-06-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,82,38,10,3,-6.0,declining,9.18,18,false
+guilt free treats,GB,2026-07-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,89,61,15,7,5.67,rising,5.17,19,false
+guilt free treats,GB,2026-08-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,88,69,13,-1,9.67,rising,6.02,20,false
+guilt free treats,GB,2026-09-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,92,71,13,4,10.33,rising,6.02,21,false
+guilt free treats,GB,2026-10-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,96,67,18,4,8.67,rising,6.28,22,false
+guilt free treats,GB,2026-11-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,96,67,19,0,8.33,rising,5.36,23,true
+guilt free treats,US,2025-01-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,97,50,0,,,insufficient_history,,1,false
+guilt free treats,US,2025-02-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,82,61,0,-15,,insufficient_history,,2,false
+guilt free treats,US,2025-03-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,80,69,0,-2,,insufficient_history,,3,false
+guilt free treats,US,2025-04-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,77,42,0,-3,,insufficient_history,,4,false
+guilt free treats,US,2025-05-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,76,36,0,-1,,insufficient_history,,5,false
+guilt free treats,US,2025-06-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,76,30,0,0,-10.0,declining,8.04,6,false
+guilt free treats,US,2025-07-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,78,44,0,2,-3.0,stable,2.4,7,false
+guilt free treats,US,2025-08-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,80,51,0,2,0.33,stable,1.83,8,false
+guilt free treats,US,2025-09-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,76,53,0,-4,1.67,stable,1.6,9,false
+guilt free treats,US,2025-10-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,78,53,0,2,1.33,stable,1.63,10,false
+guilt free treats,US,2025-11-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,77,48,-2,-1,-1,stable,1.52,11,false
+guilt free treats,US,2025-12-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,74,47,-1,-3,-1.67,stable,2.04,12,false
+guilt free treats,US,2026-01-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,100,61,3,26,5.67,rising,9.6,13,false
+guilt free treats,US,2026-02-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,84,68,2,-16,9,rising,9.67,14,false
+guilt free treats,US,2026-03-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,76,71,-4,-8,10.33,rising,9.67,15,false
+guilt free treats,US,2026-04-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,77,41,0,1,-4.67,stable,9.75,16,false
+guilt free treats,US,2026-05-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,73,29,-3,-4,-10.67,declining,10.23,17,false
+guilt free treats,US,2026-06-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,72,25,-4,-1,-12.67,declining,10.52,18,false
+guilt free treats,US,2026-07-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,67,33,-11,-5,-8.33,declining,5.71,19,false
+guilt free treats,US,2026-08-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,65,35,-15,-2,-7.33,declining,4.8,20,false
+guilt free treats,US,2026-09-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,62,31,-14,-3,-9.33,declining,5.61,21,false
+guilt free treats,US,2026-10-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,58,32,-20,-4,-9.0,declining,5.78,22,false
+guilt free treats,US,2026-11-01,restriction,treat_occasion,cookies,Health and Wellness Seeker,57,32,-20,-1,-9,declining,5.68,23,true
+healthy snacks,GB,2025-01-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,99,50,0,,,insufficient_history,,1,false
+healthy snacks,GB,2025-02-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,86,67,0,-13,,insufficient_history,,2,false
+healthy snacks,GB,2025-03-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,79,69,0,-7,,insufficient_history,,3,false
+healthy snacks,GB,2025-04-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,74,39,0,-5,,insufficient_history,,4,false
+healthy snacks,GB,2025-05-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,80,30,0,6,,insufficient_history,,5,false
+healthy snacks,GB,2025-06-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,83,32,0,3,-9,declining,8.6,6,false
+healthy snacks,GB,2025-07-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,80,53,0,-3,1.33,stable,4.03,7,false
+healthy snacks,GB,2025-08-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,79,56,0,-1,3.0,stable,2.93,8,false
+healthy snacks,GB,2025-09-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,81,52,0,2,1,stable,3.02,9,false
+healthy snacks,GB,2025-10-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,77,46,0,-4,-2,stable,2.0,10,false
+healthy snacks,GB,2025-11-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,80,47,1,3,-1.33,stable,2.0,11,false
+healthy snacks,GB,2025-12-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,80,48,2,0,-1,stable,1.38,12,false
+healthy snacks,GB,2026-01-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,100,65,1,20,7.67,rising,8.52,13,false
+healthy snacks,GB,2026-02-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,84,67,-2,-16,8.67,rising,8.31,14,false
+healthy snacks,GB,2026-03-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,79,67,0,-5,8.67,rising,8.48,15,false
+healthy snacks,GB,2026-04-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,79,38,5,0,-6.0,declining,8.21,16,false
+healthy snacks,GB,2026-05-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,82,34,2,3,-8,declining,8.07,17,false
+healthy snacks,GB,2026-06-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,84,38,1,2,-6.0,declining,7.84,18,false
+healthy snacks,GB,2026-07-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,82,54,2,-2,2.0,stable,2.25,19,false
+healthy snacks,GB,2026-08-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,83,56,4,1,3,stable,2.07,20,false
+healthy snacks,GB,2026-09-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,85,53,4,2,1.67,stable,2.07,21,false
+healthy snacks,GB,2026-10-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,84,53,7,-1,1.33,stable,1.21,22,false
+healthy snacks,GB,2026-11-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,79,49,-1,-5,-0.33,stable,2.14,23,true
+healthy snacks,US,2025-01-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,100,50,0,,,insufficient_history,,1,false
+healthy snacks,US,2025-02-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,84,65,0,-16,,insufficient_history,,2,false
+healthy snacks,US,2025-03-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,81,60,0,-3,,insufficient_history,,3,false
+healthy snacks,US,2025-04-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,81,36,0,0,,insufficient_history,,4,false
+healthy snacks,US,2025-05-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,82,33,0,1,,insufficient_history,,5,false
+healthy snacks,US,2025-06-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,78,34,0,-4,-8.0,declining,7.92,6,false
+healthy snacks,US,2025-07-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,83,48,0,5,-1,stable,2.07,7,false
+healthy snacks,US,2025-08-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,79,47,0,-4,-1.33,stable,1.86,8,false
+healthy snacks,US,2025-09-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,80,51,0,1,0.33,stable,1.87,9,false
+healthy snacks,US,2025-10-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,81,48,0,1,-1,stable,1.87,10,false
+healthy snacks,US,2025-11-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,82,52,0,1,1,stable,1.87,11,false
+healthy snacks,US,2025-12-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,86,55,1,4,2.33,stable,2.48,12,false
+healthy snacks,US,2026-01-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,99,68,-1,13,9,rising,7.5,13,false
+healthy snacks,US,2026-02-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,85,68,1,-14,9,rising,7.01,14,false
+healthy snacks,US,2026-03-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,81,61,0,-4,5.33,rising,6.86,15,false
+healthy snacks,US,2026-04-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,80,36,-1,-1,-7,declining,7.01,16,false
+healthy snacks,US,2026-05-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,82,32,0,2,-9,declining,7.01,17,false
+healthy snacks,US,2026-06-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,83,37,5,1,-6.67,declining,7.07,18,false
+healthy snacks,US,2026-07-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,86,53,3,3,1.67,stable,2.32,19,false
+healthy snacks,US,2026-08-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,94,63,15,8,6.67,rising,5.16,20,false
+healthy snacks,US,2026-09-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,92,68,12,-2,9.0,rising,5.67,21,false
+healthy snacks,US,2026-10-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,96,71,15,4,10.33,rising,5.95,22,false
+healthy snacks,US,2026-11-01,wellness,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,94,63,12,-2,6.33,rising,5.15,23,true
+healthy snacks for kids,GB,2025-01-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,100,50,0,,,insufficient_history,,1,false
+healthy snacks for kids,GB,2025-02-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,85,69,0,-15,,insufficient_history,,2,false
+healthy snacks for kids,GB,2025-03-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,75,68,0,-10,,insufficient_history,,3,false
+healthy snacks for kids,GB,2025-04-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,76,37,0,1,,insufficient_history,,4,false
+healthy snacks for kids,GB,2025-05-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,78,28,0,2,,insufficient_history,,5,false
+healthy snacks for kids,GB,2025-06-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,77,31,0,-1,-9.67,declining,9.58,6,false
+healthy snacks for kids,GB,2025-07-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,78,48,0,1,-1.0,stable,3.54,7,false
+healthy snacks for kids,GB,2025-08-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,79,53,0,1,1.67,stable,1.47,8,false
+healthy snacks for kids,GB,2025-09-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,74,50,0,-5,0,stable,1.79,9,false
+healthy snacks for kids,GB,2025-10-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,78,49,0,4,-0.67,stable,1.75,10,false
+healthy snacks for kids,GB,2025-11-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,80,49,2,2,-0.67,stable,2.07,11,false
+healthy snacks for kids,GB,2025-12-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,78,53,1,-2,1.67,stable,2.04,12,false
+healthy snacks for kids,GB,2026-01-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,99,67,-1,21,8.67,rising,8.89,13,false
+healthy snacks for kids,GB,2026-02-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,86,71,1,-13,10.33,rising,8.98,14,false
+healthy snacks for kids,GB,2026-03-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,75,66,0,-11,8.0,rising,8.8,15,false
+healthy snacks for kids,GB,2026-04-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,81,40,5,6,-5.0,declining,8.57,16,false
+healthy snacks for kids,GB,2026-05-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,79,31,1,-2,-9.33,declining,8.65,17,false
+healthy snacks for kids,GB,2026-06-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,79,36,2,0,-7.0,declining,8.54,18,false
+healthy snacks for kids,GB,2026-07-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,78,46,0,-1,-2.0,stable,3.67,19,false
+healthy snacks for kids,GB,2026-08-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,82,53,3,4,1.33,stable,2.45,20,false
+healthy snacks for kids,GB,2026-09-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,80,51,6,-2,0.33,stable,1.47,21,false
+healthy snacks for kids,GB,2026-10-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,82,55,4,2,2.67,stable,1.67,22,false
+healthy snacks for kids,GB,2026-11-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,86,56,6,4,3.0,stable,2.86,23,true
+healthy snacks for kids,US,2025-01-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,99,50,0,,,insufficient_history,,1,false
+healthy snacks for kids,US,2025-02-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,86,69,0,-13,,insufficient_history,,2,false
+healthy snacks for kids,US,2025-03-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,80,80,0,-6,,insufficient_history,,3,false
+healthy snacks for kids,US,2025-04-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,75,47,0,-5,,insufficient_history,,4,false
+healthy snacks for kids,US,2025-05-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,77,34,0,2,,insufficient_history,,5,false
+healthy snacks for kids,US,2025-06-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,73,23,0,-4,-13.33,declining,9.63,6,false
+healthy snacks for kids,US,2025-07-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,80,43,0,7,-3.67,stable,4.59,7,false
+healthy snacks for kids,US,2025-08-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,75,47,0,-5,-1.33,stable,2.88,8,false
+healthy snacks for kids,US,2025-09-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,75,53,0,0,1.67,stable,2.4,9,false
+healthy snacks for kids,US,2025-10-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,76,47,0,1,-1.33,stable,2.37,10,false
+healthy snacks for kids,US,2025-11-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,75,49,-1,-1,-0.67,stable,2.34,11,false
+healthy snacks for kids,US,2025-12-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,77,49,6,2,-0.67,stable,1.97,12,false
+healthy snacks for kids,US,2026-01-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,100,67,1,23,8.67,rising,9.99,13,false
+healthy snacks for kids,US,2026-02-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,80,71,-6,-20,10.33,rising,9.73,14,false
+healthy snacks for kids,US,2026-03-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,74,67,-6,-6,8.67,rising,9.85,15,false
+healthy snacks for kids,US,2026-04-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,76,35,1,2,-7.33,declining,9.85,16,false
+healthy snacks for kids,US,2026-05-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,76,29,-1,0,-10.33,declining,9.75,17,false
+healthy snacks for kids,US,2026-06-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,84,38,11,8,-6.0,declining,9.67,18,false
+healthy snacks for kids,US,2026-07-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,77,55,-3,-7,2.33,stable,3.6,19,false
+healthy snacks for kids,US,2026-08-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,86,64,11,9,7.0,rising,4.92,20,false
+healthy snacks for kids,US,2026-09-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,89,61,14,3,5.33,rising,5.72,21,false
+healthy snacks for kids,US,2026-10-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,93,71,17,4,10.33,rising,6.68,22,false
+healthy snacks for kids,US,2026-11-01,wellness,treat_occasion,cookies,Promotion-Driven Family Shopper,90,67,15,-3,8.33,rising,5.61,23,true
+high protein snacks,GB,2025-01-01,wellness,restriction,cookies,Health and Wellness Seeker,93,50,0,,,insufficient_history,,1,false
+high protein snacks,GB,2025-02-01,wellness,restriction,cookies,Health and Wellness Seeker,85,79,0,-8,,insufficient_history,,2,false
+high protein snacks,GB,2025-03-01,wellness,restriction,cookies,Health and Wellness Seeker,76,74,0,-9,,insufficient_history,,3,false
+high protein snacks,GB,2025-04-01,wellness,restriction,cookies,Health and Wellness Seeker,73,47,0,-3,,insufficient_history,,4,false
+high protein snacks,GB,2025-05-01,wellness,restriction,cookies,Health and Wellness Seeker,72,29,0,-1,,insufficient_history,,5,false
+high protein snacks,GB,2025-06-01,wellness,restriction,cookies,Health and Wellness Seeker,71,25,0,-1,-12.67,declining,8.8,6,false
+high protein snacks,GB,2025-07-01,wellness,restriction,cookies,Health and Wellness Seeker,71,37,0,0,-6.67,declining,5.39,7,false
+high protein snacks,GB,2025-08-01,wellness,restriction,cookies,Health and Wellness Seeker,74,47,0,3,-1.67,stable,1.94,8,false
+high protein snacks,GB,2025-09-01,wellness,restriction,cookies,Health and Wellness Seeker,70,49,0,-4,-0.33,stable,1.47,9,false
+high protein snacks,GB,2025-10-01,wellness,restriction,cookies,Health and Wellness Seeker,74,53,0,4,1.33,stable,1.67,10,false
+high protein snacks,GB,2025-11-01,wellness,restriction,cookies,Health and Wellness Seeker,76,53,6,2,1.33,stable,2.34,11,false
+high protein snacks,GB,2025-12-01,wellness,restriction,cookies,Health and Wellness Seeker,75,57,0,-1,3.33,stable,2.34,12,false
+high protein snacks,GB,2026-01-01,wellness,restriction,cookies,Health and Wellness Seeker,100,72,7,25,11.0,rising,10.89,13,false
+high protein snacks,GB,2026-02-01,wellness,restriction,cookies,Health and Wellness Seeker,83,75,-2,-17,12.67,rising,10.82,14,false
+high protein snacks,GB,2026-03-01,wellness,restriction,cookies,Health and Wellness Seeker,73,71,-3,-10,10.33,rising,10.34,15,false
+high protein snacks,GB,2026-04-01,wellness,restriction,cookies,Health and Wellness Seeker,74,36,1,1,-7.0,declining,10.34,16,false
+high protein snacks,GB,2026-05-01,wellness,restriction,cookies,Health and Wellness Seeker,71,23,-1,-3,-13.33,declining,10.93,17,false
+high protein snacks,GB,2026-06-01,wellness,restriction,cookies,Health and Wellness Seeker,76,27,5,5,-11.67,declining,10.86,18,false
+high protein snacks,GB,2026-07-01,wellness,restriction,cookies,Health and Wellness Seeker,76,45,5,0,-2.33,stable,4.14,19,false
+high protein snacks,GB,2026-08-01,wellness,restriction,cookies,Health and Wellness Seeker,78,58,4,2,4.0,stable,2.5,20,false
+high protein snacks,GB,2026-09-01,wellness,restriction,cookies,Health and Wellness Seeker,79,58,9,1,4.0,stable,2.88,21,false
+high protein snacks,GB,2026-10-01,wellness,restriction,cookies,Health and Wellness Seeker,79,59,5,0,4.33,stable,3.02,22,false
+high protein snacks,GB,2026-11-01,wellness,restriction,cookies,Health and Wellness Seeker,84,58,8,5,4.0,stable,2.94,23,true
+high protein snacks,US,2025-01-01,wellness,restriction,cookies,Health and Wellness Seeker,100,50,0,,,insufficient_history,,1,false
+high protein snacks,US,2025-02-01,wellness,restriction,cookies,Health and Wellness Seeker,82,62,0,-18,,insufficient_history,,2,false
+high protein snacks,US,2025-03-01,wellness,restriction,cookies,Health and Wellness Seeker,76,62,0,-6,,insufficient_history,,3,false
+high protein snacks,US,2025-04-01,wellness,restriction,cookies,Health and Wellness Seeker,78,34,0,2,,insufficient_history,,4,false
+high protein snacks,US,2025-05-01,wellness,restriction,cookies,Health and Wellness Seeker,79,31,0,1,,insufficient_history,,5,false
+high protein snacks,US,2025-06-01,wellness,restriction,cookies,Health and Wellness Seeker,77,34,0,-2,-8,declining,9.06,6,false
+high protein snacks,US,2025-07-01,wellness,restriction,cookies,Health and Wellness Seeker,79,49,0,2,-0.33,stable,2.07,7,false
+high protein snacks,US,2025-08-01,wellness,restriction,cookies,Health and Wellness Seeker,76,49,0,-3,-0.33,stable,1.38,8,false
+high protein snacks,US,2025-09-01,wellness,restriction,cookies,Health and Wellness Seeker,77,49,0,1,-0.67,stable,1.21,9,false
+high protein snacks,US,2025-10-01,wellness,restriction,cookies,Health and Wellness Seeker,80,49,0,3,-0.67,stable,1.55,10,false
+high protein snacks,US,2025-11-01,wellness,restriction,cookies,Health and Wellness Seeker,80,53,-1,0,1.67,stable,1.72,11,false
+high protein snacks,US,2025-12-01,wellness,restriction,cookies,Health and Wellness Seeker,78,54,-1,-2,2.0,stable,1.63,12,false
+high protein snacks,US,2026-01-01,wellness,restriction,cookies,Health and Wellness Seeker,96,64,-4,18,7.0,rising,7.44,13,false
+high protein snacks,US,2026-02-01,wellness,restriction,cookies,Health and Wellness Seeker,85,65,3,-11,7.33,rising,7.09,14,false
+high protein snacks,US,2026-03-01,wellness,restriction,cookies,Health and Wellness Seeker,77,63,1,-8,6.67,rising,7.09,15,false
+high protein snacks,US,2026-04-01,wellness,restriction,cookies,Health and Wellness Seeker,75,39,-3,-2,-5.67,declining,7.73,16,false
+high protein snacks,US,2026-05-01,wellness,restriction,cookies,Health and Wellness Seeker,80,32,1,5,-9.0,declining,7.73,17,false
+high protein snacks,US,2026-06-01,wellness,restriction,cookies,Health and Wellness Seeker,86,39,9,6,-5.67,declining,7.63,18,false
+high protein snacks,US,2026-07-01,wellness,restriction,cookies,Health and Wellness Seeker,86,60,7,0,5,rising,4.85,19,false
+high protein snacks,US,2026-08-01,wellness,restriction,cookies,Health and Wellness Seeker,83,65,7,-3,7.67,rising,4.62,20,false
+high protein snacks,US,2026-09-01,wellness,restriction,cookies,Health and Wellness Seeker,87,60,10,4,5.0,rising,4.62,21,false
+high protein snacks,US,2026-10-01,wellness,restriction,cookies,Health and Wellness Seeker,92,57,12,5,3.33,stable,4.03,22,false
+high protein snacks,US,2026-11-01,wellness,restriction,cookies,Health and Wellness Seeker,89,59,9,-3,4.33,stable,3.06,23,true
+low calorie snacks,GB,2025-01-01,restriction,wellness,cookies,Health and Wellness Seeker,100,50,0,,,insufficient_history,,1,false
+low calorie snacks,GB,2025-02-01,restriction,wellness,cookies,Health and Wellness Seeker,82,71,0,-18,,insufficient_history,,2,false
+low calorie snacks,GB,2025-03-01,restriction,wellness,cookies,Health and Wellness Seeker,78,77,0,-4,,insufficient_history,,3,false
+low calorie snacks,GB,2025-04-01,restriction,wellness,cookies,Health and Wellness Seeker,75,43,0,-3,,insufficient_history,,4,false
+low calorie snacks,GB,2025-05-01,restriction,wellness,cookies,Health and Wellness Seeker,74,32,0,-1,,insufficient_history,,5,false
+low calorie snacks,GB,2025-06-01,restriction,wellness,cookies,Health and Wellness Seeker,72,24,0,-2,-13.0,declining,10.32,6,false
+low calorie snacks,GB,2025-07-01,restriction,wellness,cookies,Health and Wellness Seeker,74,40,0,2,-5.0,declining,3.6,7,false
+low calorie snacks,GB,2025-08-01,restriction,wellness,cookies,Health and Wellness Seeker,74,45,0,0,-2.33,stable,1.97,8,false
+low calorie snacks,GB,2025-09-01,restriction,wellness,cookies,Health and Wellness Seeker,74,51,0,0,0.33,stable,0.98,9,false
+low calorie snacks,GB,2025-10-01,restriction,wellness,cookies,Health and Wellness Seeker,74,51,0,0,0.67,stable,0.82,10,false
+low calorie snacks,GB,2025-11-01,restriction,wellness,cookies,Health and Wellness Seeker,73,51,-1,-1,0.33,stable,0.84,11,false
+low calorie snacks,GB,2025-12-01,restriction,wellness,cookies,Health and Wellness Seeker,75,50,3,2,0,stable,0.63,12,false
+low calorie snacks,GB,2026-01-01,restriction,wellness,cookies,Health and Wellness Seeker,98,66,-2,23,8,rising,9.82,13,false
+low calorie snacks,GB,2026-02-01,restriction,wellness,cookies,Health and Wellness Seeker,79,71,-3,-19,10.33,rising,9.62,14,false
+low calorie snacks,GB,2026-03-01,restriction,wellness,cookies,Health and Wellness Seeker,77,71,-1,-2,10.67,rising,9.4,15,false
+low calorie snacks,GB,2026-04-01,restriction,wellness,cookies,Health and Wellness Seeker,77,41,2,0,-4.33,stable,9.13,16,false
+low calorie snacks,GB,2026-05-01,restriction,wellness,cookies,Health and Wellness Seeker,79,37,5,2,-6.33,declining,8.54,17,false
+low calorie snacks,GB,2026-06-01,restriction,wellness,cookies,Health and Wellness Seeker,81,39,9,2,-5.67,declining,8.06,18,false
+low calorie snacks,GB,2026-07-01,restriction,wellness,cookies,Health and Wellness Seeker,83,57,9,2,3.33,stable,2.34,19,false
+low calorie snacks,GB,2026-08-01,restriction,wellness,cookies,Health and Wellness Seeker,92,65,18,9,7.67,rising,5.65,20,false
+low calorie snacks,GB,2026-09-01,restriction,wellness,cookies,Health and Wellness Seeker,88,67,14,-4,8.67,rising,5.68,21,false
+low calorie snacks,GB,2026-10-01,restriction,wellness,cookies,Health and Wellness Seeker,97,73,23,9,11.33,rising,6.95,22,false
+low calorie snacks,GB,2026-11-01,restriction,wellness,cookies,Health and Wellness Seeker,95,66,22,-2,8.0,rising,6.47,23,true
+low calorie snacks,US,2025-01-01,restriction,wellness,cookies,Health and Wellness Seeker,100,50,0,,,insufficient_history,,1,false
+low calorie snacks,US,2025-02-01,restriction,wellness,cookies,Health and Wellness Seeker,73,65,0,-27,,insufficient_history,,2,false
+low calorie snacks,US,2025-03-01,restriction,wellness,cookies,Health and Wellness Seeker,70,71,0,-3,,insufficient_history,,3,false
+low calorie snacks,US,2025-04-01,restriction,wellness,cookies,Health and Wellness Seeker,68,30,0,-2,,insufficient_history,,4,false
+low calorie snacks,US,2025-05-01,restriction,wellness,cookies,Health and Wellness Seeker,67,26,0,-1,,insufficient_history,,5,false
+low calorie snacks,US,2025-06-01,restriction,wellness,cookies,Health and Wellness Seeker,66,22,0,-1,-14,declining,12.98,6,false
+low calorie snacks,US,2025-07-01,restriction,wellness,cookies,Health and Wellness Seeker,70,45,0,4,-2.67,stable,2.53,7,false
+low calorie snacks,US,2025-08-01,restriction,wellness,cookies,Health and Wellness Seeker,72,52,0,2,1.0,stable,2.23,8,false
+low calorie snacks,US,2025-09-01,restriction,wellness,cookies,Health and Wellness Seeker,68,56,0,-4,3,stable,2.17,9,false
+low calorie snacks,US,2025-10-01,restriction,wellness,cookies,Health and Wellness Seeker,67,53,0,-1,1.33,stable,2.25,10,false
+low calorie snacks,US,2025-11-01,restriction,wellness,cookies,Health and Wellness Seeker,70,48,-3,3,-1.0,stable,2.23,11,false
+low calorie snacks,US,2025-12-01,restriction,wellness,cookies,Health and Wellness Seeker,69,47,1,-1,-1.33,stable,1.75,12,false
+low calorie snacks,US,2026-01-01,restriction,wellness,cookies,Health and Wellness Seeker,97,69,-3,28,9.67,rising,11.48,13,false
+low calorie snacks,US,2026-02-01,restriction,wellness,cookies,Health and Wellness Seeker,78,76,5,-19,13.0,rising,11.55,14,false
+low calorie snacks,US,2026-03-01,restriction,wellness,cookies,Health and Wellness Seeker,68,75,-2,-10,12.33,rising,11.55,15,false
+low calorie snacks,US,2026-04-01,restriction,wellness,cookies,Health and Wellness Seeker,66,34,-2,-2,-8.0,declining,11.69,16,false
+low calorie snacks,US,2026-05-01,restriction,wellness,cookies,Health and Wellness Seeker,64,19,-3,-2,-15.33,declining,12.4,17,false
+low calorie snacks,US,2026-06-01,restriction,wellness,cookies,Health and Wellness Seeker,60,15,-6,-4,-17.67,declining,13.57,18,false
+low calorie snacks,US,2026-07-01,restriction,wellness,cookies,Health and Wellness Seeker,57,29,-13,-3,-10.33,declining,7.31,19,false
+low calorie snacks,US,2026-08-01,restriction,wellness,cookies,Health and Wellness Seeker,52,31,-20,-5,-9.67,declining,6.01,20,false
+low calorie snacks,US,2026-09-01,restriction,wellness,cookies,Health and Wellness Seeker,45,26,-23,-7,-12.0,declining,7.84,21,false
+low calorie snacks,US,2026-10-01,restriction,wellness,cookies,Health and Wellness Seeker,38,19,-29,-7,-15.33,declining,9.75,22,false
+low calorie snacks,US,2026-11-01,restriction,wellness,cookies,Health and Wellness Seeker,49,25,-21,11,-12.33,declining,8.04,23,true
+mindful indulgence,GB,2025-01-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,95,50,0,,,insufficient_history,,1,false
+mindful indulgence,GB,2025-02-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,100,58,0,5,,insufficient_history,,2,false
+mindful indulgence,GB,2025-03-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,91,52,0,-9,,insufficient_history,,3,false
+mindful indulgence,GB,2025-04-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,94,51,0,3,,insufficient_history,,4,false
+mindful indulgence,GB,2025-05-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,90,39,0,-4,,insufficient_history,,5,false
+mindful indulgence,GB,2025-06-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,93,44,0,3,-3.0,stable,3.54,6,false
+mindful indulgence,GB,2025-07-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,94,45,0,1,-2.67,stable,3.5,7,false
+mindful indulgence,GB,2025-08-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,99,57,0,5,3.67,stable,3.15,8,false
+mindful indulgence,GB,2025-09-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,96,58,0,-3,4.0,stable,3.01,9,false
+mindful indulgence,GB,2025-10-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,93,57,0,-3,3.67,stable,3.06,10,false
+mindful indulgence,GB,2025-11-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,96,49,3,3,-0.33,stable,2.32,11,false
+mindful indulgence,GB,2025-12-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,93,45,-3,-3,-2.33,stable,2.32,12,false
+mindful indulgence,GB,2026-01-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,91,45,-4,-2,-2.67,stable,2.88,13,false
+mindful indulgence,GB,2026-02-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,95,46,-5,4,-2,stable,2.0,14,false
+mindful indulgence,GB,2026-03-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,92,47,1,-3,-1.33,stable,1.86,15,false
+mindful indulgence,GB,2026-04-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,94,51,0,2,0.33,stable,1.87,16,false
+mindful indulgence,GB,2026-05-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,94,51,4,0,0.33,stable,1.47,17,false
+mindful indulgence,GB,2026-06-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,94,53,1,0,1.33,stable,1.51,18,false
+mindful indulgence,GB,2026-07-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,93,50,-1,-1,0.0,stable,1.03,19,false
+mindful indulgence,GB,2026-08-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,92,49,-7,-1,-0.33,stable,0.98,20,false
+mindful indulgence,GB,2026-09-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,99,51,3,7,0.67,stable,2.42,21,false
+mindful indulgence,GB,2026-10-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,96,54,3,-3,2.0,stable,2.5,22,false
+mindful indulgence,GB,2026-11-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,94,57,-2,-2,3.33,stable,2.5,23,true
+mindful indulgence,US,2025-01-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,67,50,0,,,insufficient_history,,1,false
+mindful indulgence,US,2025-02-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,74,54,0,7,,insufficient_history,,2,false
+mindful indulgence,US,2025-03-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,67,52,0,-7,,insufficient_history,,3,false
+mindful indulgence,US,2025-04-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,72,56,0,5,,insufficient_history,,4,false
+mindful indulgence,US,2025-05-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,68,48,0,-4,,insufficient_history,,5,false
+mindful indulgence,US,2025-06-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,70,51,0,2,0.67,stable,2.88,6,false
+mindful indulgence,US,2025-07-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,69,46,0,-1,-2,stable,2.61,7,false
+mindful indulgence,US,2025-08-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,74,54,0,5,2,stable,2.61,8,false
+mindful indulgence,US,2025-09-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,72,53,0,-2,1.67,stable,2.23,9,false
+mindful indulgence,US,2025-10-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,72,57,0,0,3.67,stable,2.23,10,false
+mindful indulgence,US,2025-11-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,71,51,3,-1,0.67,stable,1.75,11,false
+mindful indulgence,US,2025-12-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,70,49,1,-1,-0.67,stable,1.75,12,false
+mindful indulgence,US,2026-01-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,70,45,3,0,-2.33,stable,1.52,13,false
+mindful indulgence,US,2026-02-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,72,48,-2,2,-1.0,stable,0.98,14,false
+mindful indulgence,US,2026-03-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,71,50,4,-1,0,stable,0.89,15,false
+mindful indulgence,US,2026-04-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,68,50,-4,-3,0.0,stable,1.37,16,false
+mindful indulgence,US,2026-05-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,75,51,7,7,0.67,stable,2.37,17,false
+mindful indulgence,US,2026-06-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,76,54,6,1,2,stable,3.03,18,false
+mindful indulgence,US,2026-07-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,85,67,16,9,8.33,rising,5.89,19,false
+mindful indulgence,US,2026-08-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,92,76,18,7,13.0,rising,9.02,20,false
+mindful indulgence,US,2026-09-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,92,83,20,0,16.67,rising,9.87,21,false
+mindful indulgence,US,2026-10-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,100,82,28,8,16.0,rising,9.87,22,false
+mindful indulgence,US,2026-11-01,mindful_indulgence,balance,chocolate,Indulgence Seeker|Health and Wellness Seeker,96,73,25,-4,11.67,rising,8.54,23,true
+mini chocolate bars,GB,2025-01-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,88,50,0,,,insufficient_history,,1,false
+mini chocolate bars,GB,2025-02-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,90,54,0,2,,insufficient_history,,2,false
+mini chocolate bars,GB,2025-03-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,90,49,0,0,,insufficient_history,,3,false
+mini chocolate bars,GB,2025-04-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,93,53,0,3,,insufficient_history,,4,false
+mini chocolate bars,GB,2025-05-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,97,57,0,4,,insufficient_history,,5,false
+mini chocolate bars,GB,2025-06-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,93,60,0,-4,5.0,rising,3.19,6,false
+mini chocolate bars,GB,2025-07-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,91,55,0,-2,2.67,stable,2.66,7,false
+mini chocolate bars,GB,2025-08-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,92,47,0,1,-1.33,stable,2.42,8,false
+mini chocolate bars,GB,2025-09-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,93,45,0,1,-2.33,stable,2.04,9,false
+mini chocolate bars,GB,2025-10-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,95,49,0,2,-0.33,stable,2.17,10,false
+mini chocolate bars,GB,2025-11-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,90,51,2,-5,0.67,stable,1.75,11,false
+mini chocolate bars,GB,2025-12-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,96,53,4,6,1.67,stable,2.32,12,false
+mini chocolate bars,GB,2026-01-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,95,51,7,-1,0.33,stable,2.26,13,false
+mini chocolate bars,GB,2026-02-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,100,59,10,5,4.33,stable,3.31,14,false
+mini chocolate bars,GB,2026-03-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,96,57,6,-4,3.33,stable,3.2,15,false
+mini chocolate bars,GB,2026-04-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,89,53,-4,-7,1.33,stable,4.13,16,false
+mini chocolate bars,GB,2026-05-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,88,38,-9,-1,-6,declining,4.6,17,false
+mini chocolate bars,GB,2026-06-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,95,37,2,7,-6.33,declining,4.54,18,false
+mini chocolate bars,GB,2026-07-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,85,39,-6,-10,-5.67,declining,5.71,19,false
+mini chocolate bars,GB,2026-08-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,96,52,4,11,1,stable,4.76,20,false
+mini chocolate bars,GB,2026-09-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,96,53,3,0,1.67,stable,4.76,21,false
+mini chocolate bars,GB,2026-10-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,93,61,-2,-3,5.67,rising,4.62,22,false
+mini chocolate bars,GB,2026-11-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,92,53,2,-1,1.67,stable,4.17,23,true
+mini chocolate bars,US,2025-01-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,74,50,0,,,insufficient_history,,1,false
+mini chocolate bars,US,2025-02-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,71,44,0,-3,,insufficient_history,,2,false
+mini chocolate bars,US,2025-03-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,76,43,0,5,,insufficient_history,,3,false
+mini chocolate bars,US,2025-04-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,72,44,0,-4,,insufficient_history,,4,false
+mini chocolate bars,US,2025-05-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,76,51,0,4,,insufficient_history,,5,false
+mini chocolate bars,US,2025-06-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,80,55,0,4,2.33,stable,3.25,6,false
+mini chocolate bars,US,2025-07-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,74,57,0,-6,3.67,stable,3.25,7,false
+mini chocolate bars,US,2025-08-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,74,53,0,0,1.33,stable,2.73,8,false
+mini chocolate bars,US,2025-09-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,73,45,0,-1,-2.33,stable,2.86,9,false
+mini chocolate bars,US,2025-10-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,77,46,0,4,-2.0,stable,2.58,10,false
+mini chocolate bars,US,2025-11-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,74,47,-3,-3,-1.33,stable,2.66,11,false
+mini chocolate bars,US,2025-12-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,75,53,-2,1,1.67,stable,1.38,12,false
+mini chocolate bars,US,2026-01-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,77,51,3,2,0.67,stable,1.67,13,false
+mini chocolate bars,US,2026-02-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,72,50,1,-5,0.0,stable,2.07,14,false
+mini chocolate bars,US,2026-03-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,78,51,2,6,0.33,stable,2.26,15,false
+mini chocolate bars,US,2026-04-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,76,50,4,-2,0.0,stable,2.16,16,false
+mini chocolate bars,US,2026-05-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,79,56,3,3,3.0,stable,2.48,17,false
+mini chocolate bars,US,2026-06-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,83,57,3,4,3.67,stable,3.62,18,false
+mini chocolate bars,US,2026-07-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,88,66,14,5,8.0,rising,5.57,19,false
+mini chocolate bars,US,2026-08-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,90,69,16,2,9.33,rising,5.68,20,false
+mini chocolate bars,US,2026-09-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,94,73,21,4,11.33,rising,6.87,21,false
+mini chocolate bars,US,2026-10-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,98,71,21,4,10.67,rising,6.98,22,false
+mini chocolate bars,US,2026-11-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,100,71,26,2,10.33,rising,6.4,23,true
+pamper night,GB,2025-01-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,95,50,0,,,insufficient_history,,1,false
+pamper night,GB,2025-02-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,89,59,0,-6,,insufficient_history,,2,false
+pamper night,GB,2025-03-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,92,48,0,3,,insufficient_history,,3,false
+pamper night,GB,2025-04-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,87,41,0,-5,,insufficient_history,,4,false
+pamper night,GB,2025-05-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,88,41,0,1,,insufficient_history,,5,false
+pamper night,GB,2025-06-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,87,41,0,-1,-4.67,stable,3.2,6,false
+pamper night,GB,2025-07-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,86,45,0,-1,-2.33,stable,2.14,7,false
+pamper night,GB,2025-08-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,86,45,0,0,-2.67,stable,2.25,8,false
+pamper night,GB,2025-09-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,85,47,0,-1,-1.67,stable,1.05,9,false
+pamper night,GB,2025-10-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,92,51,0,7,0.67,stable,2.5,10,false
+pamper night,GB,2025-11-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,86,53,-3,-6,1.33,stable,2.53,11,false
+pamper night,GB,2025-12-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,99,63,2,13,6.67,rising,5.51,12,false
+pamper night,GB,2026-01-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,100,65,5,1,7.33,rising,6.8,13,false
+pamper night,GB,2026-02-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,86,65,-3,-14,7.33,rising,6.8,14,false
+pamper night,GB,2026-03-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,88,48,-4,2,-1.0,stable,6.34,15,false
+pamper night,GB,2026-04-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,86,33,-1,-2,-8.33,declining,6.77,16,false
+pamper night,GB,2026-05-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,90,36,2,4,-7,declining,6.38,17,false
+pamper night,GB,2026-06-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,86,42,-1,-4,-4.0,stable,5.47,18,false
+pamper night,GB,2026-07-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,88,53,2,2,1.33,stable,1.63,19,false
+pamper night,GB,2026-08-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,90,50,4,2,0,stable,1.79,20,false
+pamper night,GB,2026-09-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,87,52,2,-3,1.0,stable,1.83,21,false
+pamper night,GB,2026-10-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,91,53,-1,4,1.33,stable,1.97,22,false
+pamper night,GB,2026-11-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,87,51,1,-4,0.33,stable,1.94,23,true
+pamper night,US,2025-01-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,97,50,0,,,insufficient_history,,1,false
+pamper night,US,2025-02-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,86,67,0,-11,,insufficient_history,,2,false
+pamper night,US,2025-03-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,89,45,0,3,,insufficient_history,,3,false
+pamper night,US,2025-04-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,89,37,0,0,,insufficient_history,,4,false
+pamper night,US,2025-05-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,91,41,0,2,,insufficient_history,,5,false
+pamper night,US,2025-06-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,80,42,0,-11,-4.0,stable,5.61,6,false
+pamper night,US,2025-07-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,83,43,0,3,-3.33,stable,4.18,7,false
+pamper night,US,2025-08-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,91,40,0,8,-5.0,declining,4.58,8,false
+pamper night,US,2025-09-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,90,53,0,-1,1.33,stable,4.68,9,false
+pamper night,US,2025-10-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,84,57,0,-6,3.67,stable,4.76,10,false
+pamper night,US,2025-11-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,85,53,-1,1,1.67,stable,4.23,11,false
+pamper night,US,2025-12-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,99,53,-1,14,1.33,stable,6.02,12,false
+pamper night,US,2026-01-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,97,61,0,-2,5.33,rising,6.1,13,false
+pamper night,US,2026-02-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,88,67,2,-9,8.33,rising,6.22,14,false
+pamper night,US,2026-03-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,87,53,-2,-1,1.33,stable,6.39,15,false
+pamper night,US,2026-04-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,88,38,-1,1,-6.0,declining,5.82,16,false
+pamper night,US,2026-05-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,86,35,-5,-2,-7.67,declining,5.64,17,false
+pamper night,US,2026-06-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,83,40,3,-3,-5.0,declining,4.71,18,false
+pamper night,US,2026-07-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,83,43,0,0,-3.67,stable,2.32,19,false
+pamper night,US,2026-08-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,85,43,-6,2,-3.33,stable,2.07,20,false
+pamper night,US,2026-09-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,89,50,-1,4,0.0,stable,2.5,21,false
+pamper night,US,2026-10-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,87,56,3,-2,3,stable,2.35,22,false
+pamper night,US,2026-11-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,91,61,6,4,5.33,rising,3.27,23,true
+portion control snacks,GB,2025-01-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,96,50,0,,,insufficient_history,,1,false
+portion control snacks,GB,2025-02-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,98,49,0,2,,insufficient_history,,2,false
+portion control snacks,GB,2025-03-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,97,59,0,-1,,insufficient_history,,3,false
+portion control snacks,GB,2025-04-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,92,54,0,-5,,insufficient_history,,4,false
+portion control snacks,GB,2025-05-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,96,51,0,4,,insufficient_history,,5,false
+portion control snacks,GB,2025-06-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,98,47,0,2,-1.67,stable,2.23,6,false
+portion control snacks,GB,2025-07-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,91,49,0,-7,-0.67,stable,3.08,7,false
+portion control snacks,GB,2025-08-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,93,48,0,2,-1,stable,2.88,8,false
+portion control snacks,GB,2025-09-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,92,43,0,-1,-3.33,stable,2.73,9,false
+portion control snacks,GB,2025-10-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,92,45,0,0,-2.67,stable,2.73,10,false
+portion control snacks,GB,2025-11-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,100,51,5,8,0.67,stable,3.72,11,false
+portion control snacks,GB,2025-12-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,97,59,7,-3,4.33,stable,3.54,12,false
+portion control snacks,GB,2026-01-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,93,59,-3,-4,4.33,stable,3.27,13,false
+portion control snacks,GB,2026-02-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,92,49,-6,-1,-0.67,stable,3.39,14,false
+portion control snacks,GB,2026-03-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,95,44,-2,3,-3.0,stable,3.19,15,false
+portion control snacks,GB,2026-04-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,98,47,6,3,-1.67,stable,3.06,16,false
+portion control snacks,GB,2026-05-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,93,53,-3,-5,1.33,stable,2.42,17,false
+portion control snacks,GB,2026-06-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,97,55,-1,4,2.67,stable,2.42,18,false
+portion control snacks,GB,2026-07-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,98,52,7,1,1,stable,2.59,19,false
+portion control snacks,GB,2026-08-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,99,55,6,1,2.67,stable,2.25,20,false
+portion control snacks,GB,2026-09-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,97,54,5,-2,2,stable,2.1,21,false
+portion control snacks,GB,2026-10-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,95,52,3,-2,1,stable,2.17,22,false
+portion control snacks,GB,2026-11-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,94,45,-6,-1,-2.67,stable,1.86,23,true
+portion control snacks,US,2025-01-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,74,50,0,,,insufficient_history,,1,false
+portion control snacks,US,2025-02-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,76,47,0,2,,insufficient_history,,2,false
+portion control snacks,US,2025-03-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,73,49,0,-3,,insufficient_history,,3,false
+portion control snacks,US,2025-04-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,78,52,0,5,,insufficient_history,,4,false
+portion control snacks,US,2025-05-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,72,49,0,-6,,insufficient_history,,5,false
+portion control snacks,US,2025-06-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,76,52,0,4,1.0,stable,2.23,6,false
+portion control snacks,US,2025-07-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,74,47,0,-2,-1.67,stable,2.23,7,false
+portion control snacks,US,2025-08-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,73,50,0,-1,0.0,stable,2.25,8,false
+portion control snacks,US,2025-09-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,75,47,0,2,-1.33,stable,2.16,9,false
+portion control snacks,US,2025-10-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,76,51,0,1,0.67,stable,1.63,10,false
+portion control snacks,US,2025-11-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,73,51,-3,-3,0.33,stable,1.38,11,false
+portion control snacks,US,2025-12-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,72,49,-2,-1,-0.33,stable,1.47,12,false
+portion control snacks,US,2026-01-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,72,45,-2,0,-2.33,stable,1.64,13,false
+portion control snacks,US,2026-02-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,77,48,1,5,-1.0,stable,2.14,14,false
+portion control snacks,US,2026-03-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,77,53,4,0,1.67,stable,2.43,15,false
+portion control snacks,US,2026-04-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,74,57,-4,-3,3.67,stable,2.32,16,false
+portion control snacks,US,2026-05-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,80,57,8,6,3.33,stable,3.2,17,false
+portion control snacks,US,2026-06-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,84,58,8,4,4.0,stable,4.27,18,false
+portion control snacks,US,2026-07-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,87,65,13,3,7.67,rising,4.88,19,false
+portion control snacks,US,2026-08-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,90,70,17,3,10,rising,6.1,20,false
+portion control snacks,US,2026-09-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,95,73,20,5,11.33,rising,7.43,21,false
+portion control snacks,US,2026-10-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,96,70,20,1,10.0,rising,6.25,22,false
+portion control snacks,US,2026-11-01,mindful_indulgence,restriction,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,100,70,27,4,10,rising,6.03,23,true
+self care routine,GB,2025-01-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,90,50,0,,,insufficient_history,,1,false
+self care routine,GB,2025-02-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,81,75,0,-9,,insufficient_history,,2,false
+self care routine,GB,2025-03-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,78,38,0,-3,,insufficient_history,,3,false
+self care routine,GB,2025-04-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,83,33,0,5,,insufficient_history,,4,false
+self care routine,GB,2025-05-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,80,30,0,-3,,insufficient_history,,5,false
+self care routine,GB,2025-06-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,79,45,0,-1,-2.33,stable,4.36,6,false
+self care routine,GB,2025-07-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,86,52,0,7,1.0,stable,2.93,7,false
+self care routine,GB,2025-08-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,81,53,0,-5,1.67,stable,2.93,8,false
+self care routine,GB,2025-09-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,84,56,0,3,3.0,stable,2.64,9,false
+self care routine,GB,2025-10-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,86,54,0,2,2.0,stable,3.08,10,false
+self care routine,GB,2025-11-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,83,55,5,-3,2.33,stable,2.79,11,false
+self care routine,GB,2025-12-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,92,57,-8,9,3.33,stable,3.78,12,false
+self care routine,GB,2026-01-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,92,61,2,0,5.33,rising,4.68,13,false
+self care routine,GB,2026-02-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,83,59,2,-9,4.67,stable,4.27,14,false
+self care routine,GB,2026-03-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,87,51,9,4,0.33,stable,4.07,15,false
+self care routine,GB,2026-04-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,86,43,3,-1,-3.67,stable,4.07,16,false
+self care routine,GB,2026-05-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,85,44,5,-1,-3,stable,3.73,17,false
+self care routine,GB,2026-06-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,84,45,5,-1,-2.33,stable,3.19,18,false
+self care routine,GB,2026-07-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,84,48,-2,0,-1.0,stable,1.47,19,false
+self care routine,GB,2026-08-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,88,49,7,4,-0.67,stable,1.63,20,false
+self care routine,GB,2026-09-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,79,47,-5,-9,-1.33,stable,3.01,21,false
+self care routine,GB,2026-10-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,85,49,-1,6,-0.33,stable,2.93,22,false
+self care routine,GB,2026-11-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,80,42,-3,-5,-4.0,stable,3.33,23,true
+self care routine,US,2025-01-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,96,50,0,,,insufficient_history,,1,false
+self care routine,US,2025-02-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,84,62,0,-12,,insufficient_history,,2,false
+self care routine,US,2025-03-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,86,49,0,2,,insufficient_history,,3,false
+self care routine,US,2025-04-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,86,38,0,0,,insufficient_history,,4,false
+self care routine,US,2025-05-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,87,41,0,1,,insufficient_history,,5,false
+self care routine,US,2025-06-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,86,45,0,-1,-2.33,stable,4.28,6,false
+self care routine,US,2025-07-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,86,52,0,0,1.0,stable,0.98,7,false
+self care routine,US,2025-08-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,81,46,0,-5,-2.0,stable,2.16,8,false
+self care routine,US,2025-09-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,87,47,0,6,-1.67,stable,2.26,9,false
+self care routine,US,2025-10-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,86,47,0,-1,-1.67,stable,2.26,10,false
+self care routine,US,2025-11-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,84,53,-1,-2,1.33,stable,2.19,11,false
+self care routine,US,2025-12-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,100,61,7,16,5.33,rising,6.56,12,false
+self care routine,US,2026-01-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,94,66,-2,-6,8.0,rising,7.03,13,false
+self care routine,US,2026-02-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,85,65,1,-9,7.33,rising,6.31,14,false
+self care routine,US,2026-03-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,85,46,-1,0,-2,stable,6.51,15,false
+self care routine,US,2026-04-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,82,33,-4,-3,-8.67,declining,7.06,16,false
+self care routine,US,2026-05-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,84,31,-3,2,-9.33,declining,7.06,17,false
+self care routine,US,2026-06-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,87,43,1,3,-3.67,stable,4.17,18,false
+self care routine,US,2026-07-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,81,50,-5,-6,0,stable,2.19,19,false
+self care routine,US,2026-08-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,85,51,4,4,0.67,stable,2.19,20,false
+self care routine,US,2026-09-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,84,48,-3,-1,-1.0,stable,2.14,21,false
+self care routine,US,2026-10-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,83,50,-3,-1,0,stable,2.0,22,false
+self care routine,US,2026-11-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,84,49,0,1,-0.67,stable,2.0,23,true
+skincare routine,GB,2025-01-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,99,50,0,,,insufficient_history,,1,false
+skincare routine,GB,2025-02-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,85,59,0,-14,,insufficient_history,,2,false
+skincare routine,GB,2025-03-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,87,42,0,2,,insufficient_history,,3,false
+skincare routine,GB,2025-04-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,88,31,0,1,,insufficient_history,,4,false
+skincare routine,GB,2025-05-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,86,35,0,-2,,insufficient_history,,5,false
+skincare routine,GB,2025-06-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,83,41,0,-3,-4.67,stable,5.66,6,false
+skincare routine,GB,2025-07-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,89,49,0,6,-0.67,stable,2.16,7,false
+skincare routine,GB,2025-08-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,86,48,0,-3,-1,stable,2.07,8,false
+skincare routine,GB,2025-09-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,86,53,0,0,1.33,stable,2.07,9,false
+skincare routine,GB,2025-10-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,89,52,0,3,1,stable,2.26,10,false
+skincare routine,GB,2025-11-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,86,52,-4,-3,1,stable,2.26,11,false
+skincare routine,GB,2025-12-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,100,59,1,14,4.67,stable,5.43,12,false
+skincare routine,GB,2026-01-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,97,65,-2,-3,7.33,rising,6.25,13,false
+skincare routine,GB,2026-02-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,90,67,5,-7,8.67,rising,5.85,14,false
+skincare routine,GB,2026-03-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,81,45,-6,-9,-2.33,stable,7.01,15,false
+skincare routine,GB,2026-04-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,84,31,-4,3,-9.33,declining,7.5,16,false
+skincare routine,GB,2026-05-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,85,25,-1,1,-12.33,declining,7.61,17,false
+skincare routine,GB,2026-06-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,91,45,8,6,-2.67,stable,5.8,18,false
+skincare routine,GB,2026-07-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,86,55,-3,-5,2.33,stable,3.76,19,false
+skincare routine,GB,2026-08-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,86,59,0,0,4.33,stable,3.27,20,false
+skincare routine,GB,2026-09-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,85,48,-1,-1,-1.0,stable,2.48,21,false
+skincare routine,GB,2026-10-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,80,43,-9,-5,-3.67,stable,3.51,22,false
+skincare routine,GB,2026-11-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,86,42,0,6,-4.0,stable,3.5,23,true
+skincare routine,US,2025-01-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,94,50,0,,,insufficient_history,,1,false
+skincare routine,US,2025-02-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,86,61,0,-8,,insufficient_history,,2,false
+skincare routine,US,2025-03-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,83,44,0,-3,,insufficient_history,,3,false
+skincare routine,US,2025-04-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,81,33,0,-2,,insufficient_history,,4,false
+skincare routine,US,2025-05-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,82,31,0,1,,insufficient_history,,5,false
+skincare routine,US,2025-06-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,84,39,0,2,-5.33,declining,4.73,6,false
+skincare routine,US,2025-07-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,85,51,0,1,0.33,stable,1.87,7,false
+skincare routine,US,2025-08-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,80,52,0,-5,1,stable,1.87,8,false
+skincare routine,US,2025-09-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,83,51,0,3,0.33,stable,1.87,9,false
+skincare routine,US,2025-10-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,82,46,0,-1,-2.0,stable,1.75,10,false
+skincare routine,US,2025-11-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,80,47,-6,-2,-1.33,stable,2.07,11,false
+skincare routine,US,2025-12-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,100,59,5,20,4.67,stable,7.59,12,false
+skincare routine,US,2026-01-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,94,69,0,-6,9.67,rising,8.43,13,false
+skincare routine,US,2026-02-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,77,67,-9,-17,8.67,rising,8.97,14,false
+skincare routine,US,2026-03-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,84,45,1,7,-2.33,stable,8.91,15,false
+skincare routine,US,2026-04-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,88,33,7,4,-8.33,declining,8.68,16,false
+skincare routine,US,2026-05-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,83,39,1,-5,-5.33,declining,8.26,17,false
+skincare routine,US,2026-06-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,83,49,-1,0,-0.33,stable,5.71,18,false
+skincare routine,US,2026-07-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,85,51,0,2,0.67,stable,3.61,19,false
+skincare routine,US,2026-08-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,86,49,6,1,-0.33,stable,1.94,20,false
+skincare routine,US,2026-09-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,79,47,-4,-7,-1.33,stable,3.1,21,false
+skincare routine,US,2026-10-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,83,48,1,4,-1.0,stable,2.4,22,false
+skincare routine,US,2026-11-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,82,43,2,-1,-3.33,stable,2.45,23,true
+small indulgences,GB,2025-01-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,90,50,0,,,insufficient_history,,1,false
+small indulgences,GB,2025-02-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,95,60,0,5,,insufficient_history,,2,false
+small indulgences,GB,2025-03-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,93,49,0,-2,,insufficient_history,,3,false
+small indulgences,GB,2025-04-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,87,49,0,-6,,insufficient_history,,4,false
+small indulgences,GB,2025-05-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,86,39,0,-1,,insufficient_history,,5,false
+small indulgences,GB,2025-06-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,88,39,0,2,-5.67,declining,3.54,6,false
+small indulgences,GB,2025-07-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,87,41,0,-1,-4.67,stable,3.72,7,false
+small indulgences,GB,2025-08-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,89,49,0,2,-0.67,stable,2.5,8,false
+small indulgences,GB,2025-09-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,90,53,0,1,1.67,stable,1.47,9,false
+small indulgences,GB,2025-10-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,89,55,0,-1,2.33,stable,1.47,10,false
+small indulgences,GB,2025-11-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,87,51,-2,-2,0.67,stable,1.21,11,false
+small indulgences,GB,2025-12-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,100,57,3,13,3.33,stable,4.89,12,false
+small indulgences,GB,2026-01-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,87,54,-3,-13,2.0,stable,4.89,13,false
+small indulgences,GB,2026-02-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,95,61,0,8,5.33,rising,5.16,14,false
+small indulgences,GB,2026-03-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,90,47,-3,-5,-1.33,stable,5.16,15,false
+small indulgences,GB,2026-04-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,89,50,2,-1,0.0,stable,5.16,16,false
+small indulgences,GB,2026-05-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,85,38,-1,-4,-6,declining,5.55,17,false
+small indulgences,GB,2026-06-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,87,43,-1,2,-3.67,stable,3.49,18,false
+small indulgences,GB,2026-07-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,86,39,-1,-1,-5.33,declining,3.61,19,false
+small indulgences,GB,2026-08-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,89,49,0,3,-0.67,stable,1.97,20,false
+small indulgences,GB,2026-09-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,86,50,-4,-3,0,stable,1.67,21,false
+small indulgences,GB,2026-10-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,86,52,-3,0,1,stable,1.38,22,false
+small indulgences,GB,2026-11-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,86,47,-1,0,-1.33,stable,1.21,23,true
+small indulgences,US,2025-01-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,73,50,0,,,insufficient_history,,1,false
+small indulgences,US,2025-02-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,84,71,0,11,,insufficient_history,,2,false
+small indulgences,US,2025-03-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,72,33,0,-12,,insufficient_history,,3,false
+small indulgences,US,2025-04-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,67,37,0,-5,,insufficient_history,,4,false
+small indulgences,US,2025-05-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,74,23,0,7,,insufficient_history,,5,false
+small indulgences,US,2025-06-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,73,40,0,-1,-5.0,declining,5.56,6,false
+small indulgences,US,2025-07-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,71,47,0,-2,-1.67,stable,5.68,7,false
+small indulgences,US,2025-08-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,75,54,0,4,2,stable,2.83,8,false
+small indulgences,US,2025-09-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,69,51,0,-6,0.33,stable,3.08,9,false
+small indulgences,US,2025-10-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,70,47,0,1,-1.33,stable,2.37,10,false
+small indulgences,US,2025-11-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,67,41,-7,-3,-4.33,stable,2.86,11,false
+small indulgences,US,2025-12-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,88,57,-8,21,3.33,stable,7.66,12,false
+small indulgences,US,2026-01-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,73,59,0,-15,4.67,stable,7.58,13,false
+small indulgences,US,2026-02-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,84,76,0,11,13.0,rising,8.7,14,false
+small indulgences,US,2026-03-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,74,54,2,-10,2,stable,8.22,15,false
+small indulgences,US,2026-04-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,74,53,7,0,1.33,stable,7.79,16,false
+small indulgences,US,2026-05-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,78,37,4,4,-6.33,declining,6.19,17,false
+small indulgences,US,2026-06-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,78,49,5,0,-0.33,stable,4.12,18,false
+small indulgences,US,2026-07-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,83,55,12,5,2.33,stable,4.28,19,false
+small indulgences,US,2026-08-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,90,67,15,7,8.33,rising,6.12,20,false
+small indulgences,US,2026-09-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,97,77,28,7,13.33,rising,8.66,21,false
+small indulgences,US,2026-10-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,100,82,30,3,16.0,rising,9.52,22,false
+small indulgences,US,2026-11-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,96,78,29,-4,14.0,rising,8.66,23,true
+sugar free candy,GB,2025-01-01,restriction,,chocolate,Health and Wellness Seeker,100,50,0,,,insufficient_history,,1,false
+sugar free candy,GB,2025-02-01,restriction,,chocolate,Health and Wellness Seeker,77,68,0,-23,,insufficient_history,,2,false
+sugar free candy,GB,2025-03-01,restriction,,chocolate,Health and Wellness Seeker,74,67,0,-3,,insufficient_history,,3,false
+sugar free candy,GB,2025-04-01,restriction,,chocolate,Health and Wellness Seeker,73,33,0,-1,,insufficient_history,,4,false
+sugar free candy,GB,2025-05-01,restriction,,chocolate,Health and Wellness Seeker,72,28,0,-1,,insufficient_history,,5,false
+sugar free candy,GB,2025-06-01,restriction,,chocolate,Health and Wellness Seeker,75,29,0,3,-10.33,declining,10.67,6,false
+sugar free candy,GB,2025-07-01,restriction,,chocolate,Health and Wellness Seeker,74,48,0,-1,-1.0,stable,1.72,7,false
+sugar free candy,GB,2025-08-01,restriction,,chocolate,Health and Wellness Seeker,74,53,0,0,1.33,stable,1.03,8,false
+sugar free candy,GB,2025-09-01,restriction,,chocolate,Health and Wellness Seeker,76,53,0,2,1.33,stable,1.41,9,false
+sugar free candy,GB,2025-10-01,restriction,,chocolate,Health and Wellness Seeker,73,51,0,-3,0.67,stable,1.41,10,false
+sugar free candy,GB,2025-11-01,restriction,,chocolate,Health and Wellness Seeker,76,51,1,3,0.67,stable,1.21,11,false
+sugar free candy,GB,2025-12-01,restriction,,chocolate,Health and Wellness Seeker,72,48,-3,-4,-1.0,stable,1.6,12,false
+sugar free candy,GB,2026-01-01,restriction,,chocolate,Health and Wellness Seeker,96,64,-4,24,7.0,rising,9.04,13,false
+sugar free candy,GB,2026-02-01,restriction,,chocolate,Health and Wellness Seeker,82,67,5,-14,8.33,rising,8.95,14,false
+sugar free candy,GB,2026-03-01,restriction,,chocolate,Health and Wellness Seeker,71,69,-3,-11,9.33,rising,9.52,15,false
+sugar free candy,GB,2026-04-01,restriction,,chocolate,Health and Wellness Seeker,73,38,0,2,-6.0,declining,9.52,16,false
+sugar free candy,GB,2026-05-01,restriction,,chocolate,Health and Wellness Seeker,79,32,7,6,-9.0,declining,9.45,17,false
+sugar free candy,GB,2026-06-01,restriction,,chocolate,Health and Wellness Seeker,82,40,7,3,-5,declining,8.87,18,false
+sugar free candy,GB,2026-07-01,restriction,,chocolate,Health and Wellness Seeker,85,63,11,3,6.67,rising,5.54,19,false
+sugar free candy,GB,2026-08-01,restriction,,chocolate,Health and Wellness Seeker,86,70,12,1,10.0,rising,6.22,20,false
+sugar free candy,GB,2026-09-01,restriction,,chocolate,Health and Wellness Seeker,91,69,15,5,9.33,rising,6.22,21,false
+sugar free candy,GB,2026-10-01,restriction,,chocolate,Health and Wellness Seeker,96,68,23,5,9,rising,6.16,22,false
+sugar free candy,GB,2026-11-01,restriction,,chocolate,Health and Wellness Seeker,95,69,19,-1,9.67,rising,5.71,23,true
+sugar free candy,US,2025-01-01,restriction,,chocolate,Health and Wellness Seeker,99,50,0,,,insufficient_history,,1,false
+sugar free candy,US,2025-02-01,restriction,,chocolate,Health and Wellness Seeker,86,73,0,-13,,insufficient_history,,2,false
+sugar free candy,US,2025-03-01,restriction,,chocolate,Health and Wellness Seeker,76,71,0,-10,,insufficient_history,,3,false
+sugar free candy,US,2025-04-01,restriction,,chocolate,Health and Wellness Seeker,79,43,0,3,,insufficient_history,,4,false
+sugar free candy,US,2025-05-01,restriction,,chocolate,Health and Wellness Seeker,75,29,0,-4,,insufficient_history,,5,false
+sugar free candy,US,2025-06-01,restriction,,chocolate,Health and Wellness Seeker,78,31,0,3,-9.67,declining,9.11,6,false
+sugar free candy,US,2025-07-01,restriction,,chocolate,Health and Wellness Seeker,76,42,0,-2,-4.0,stable,4.03,7,false
+sugar free candy,US,2025-08-01,restriction,,chocolate,Health and Wellness Seeker,76,50,0,0,0.0,stable,1.51,8,false
+sugar free candy,US,2025-09-01,restriction,,chocolate,Health and Wellness Seeker,75,47,0,-1,-1.67,stable,1.64,9,false
+sugar free candy,US,2025-10-01,restriction,,chocolate,Health and Wellness Seeker,81,52,0,6,1.0,stable,2.32,10,false
+sugar free candy,US,2025-11-01,restriction,,chocolate,Health and Wellness Seeker,74,50,-2,-7,0.0,stable,2.5,11,false
+sugar free candy,US,2025-12-01,restriction,,chocolate,Health and Wellness Seeker,73,51,-4,-1,0.33,stable,2.79,12,false
+sugar free candy,US,2026-01-01,restriction,,chocolate,Health and Wellness Seeker,100,60,1,27,5.0,rising,10.26,13,false
+sugar free candy,US,2026-02-01,restriction,,chocolate,Health and Wellness Seeker,86,69,0,-14,9.67,rising,10.33,14,false
+sugar free candy,US,2026-03-01,restriction,,chocolate,Health and Wellness Seeker,74,71,-2,-12,10.67,rising,10.46,15,false
+sugar free candy,US,2026-04-01,restriction,,chocolate,Health and Wellness Seeker,78,44,-1,4,-3.0,stable,10.55,16,false
+sugar free candy,US,2026-05-01,restriction,,chocolate,Health and Wellness Seeker,74,28,-1,-4,-11.0,declining,10.55,17,false
+sugar free candy,US,2026-06-01,restriction,,chocolate,Health and Wellness Seeker,71,25,-7,-3,-12.33,declining,10.88,18,false
+sugar free candy,US,2026-07-01,restriction,,chocolate,Health and Wellness Seeker,68,33,-8,-3,-8.33,declining,6.27,19,false
+sugar free candy,US,2026-08-01,restriction,,chocolate,Health and Wellness Seeker,67,37,-9,-1,-6.67,declining,4.15,20,false
+sugar free candy,US,2026-09-01,restriction,,chocolate,Health and Wellness Seeker,57,29,-18,-10,-10.33,declining,7.19,21,false
+sugar free candy,US,2026-10-01,restriction,,chocolate,Health and Wellness Seeker,59,30,-22,2,-10,declining,6.69,22,false
+sugar free candy,US,2026-11-01,restriction,,chocolate,Health and Wellness Seeker,58,29,-16,-1,-10.67,declining,6.02,23,true
+sunscreen,GB,2025-01-01,self_care,wellness,beauty,Health and Wellness Seeker,97,50,0,,,insufficient_history,,1,false
+sunscreen,GB,2025-02-01,self_care,wellness,beauty,Health and Wellness Seeker,85,65,0,-12,,insufficient_history,,2,false
+sunscreen,GB,2025-03-01,self_care,wellness,beauty,Health and Wellness Seeker,84,50,0,-1,,insufficient_history,,3,false
+sunscreen,GB,2025-04-01,self_care,wellness,beauty,Health and Wellness Seeker,83,35,0,-1,,insufficient_history,,4,false
+sunscreen,GB,2025-05-01,self_care,wellness,beauty,Health and Wellness Seeker,85,35,0,2,,insufficient_history,,5,false
+sunscreen,GB,2025-06-01,self_care,wellness,beauty,Health and Wellness Seeker,80,38,0,-5,-6.0,declining,5.85,6,false
+sunscreen,GB,2025-07-01,self_care,wellness,beauty,Health and Wellness Seeker,83,47,0,3,-1.33,stable,1.86,7,false
+sunscreen,GB,2025-08-01,self_care,wellness,beauty,Health and Wellness Seeker,83,46,0,0,-2,stable,1.67,8,false
+sunscreen,GB,2025-09-01,self_care,wellness,beauty,Health and Wellness Seeker,81,49,0,-2,-0.33,stable,1.76,9,false
+sunscreen,GB,2025-10-01,self_care,wellness,beauty,Health and Wellness Seeker,83,49,0,2,-0.33,stable,1.76,10,false
+sunscreen,GB,2025-11-01,self_care,wellness,beauty,Health and Wellness Seeker,86,53,2,3,1.33,stable,2.07,11,false
+sunscreen,GB,2025-12-01,self_care,wellness,beauty,Health and Wellness Seeker,96,62,3,10,6.0,rising,5.47,12,false
+sunscreen,GB,2026-01-01,self_care,wellness,beauty,Health and Wellness Seeker,100,73,3,4,11.67,rising,7.88,13,false
+sunscreen,GB,2026-02-01,self_care,wellness,beauty,Health and Wellness Seeker,85,71,0,-15,10.33,rising,7.66,14,false
+sunscreen,GB,2026-03-01,self_care,wellness,beauty,Health and Wellness Seeker,80,50,-4,-5,0.0,stable,7.87,15,false
+sunscreen,GB,2026-04-01,self_care,wellness,beauty,Health and Wellness Seeker,86,29,3,6,-10.33,declining,7.55,16,false
+sunscreen,GB,2026-05-01,self_care,wellness,beauty,Health and Wellness Seeker,86,31,1,0,-9.67,declining,7.55,17,false
+sunscreen,GB,2026-06-01,self_care,wellness,beauty,Health and Wellness Seeker,84,44,4,-2,-3.0,stable,6.82,18,false
+sunscreen,GB,2026-07-01,self_care,wellness,beauty,Health and Wellness Seeker,82,51,-1,-2,0.33,stable,2.4,19,false
+sunscreen,GB,2026-08-01,self_care,wellness,beauty,Health and Wellness Seeker,79,45,-4,-3,-2.33,stable,2.99,20,false
+sunscreen,GB,2026-09-01,self_care,wellness,beauty,Health and Wellness Seeker,86,44,5,7,-3.0,stable,2.86,21,false
+sunscreen,GB,2026-10-01,self_care,wellness,beauty,Health and Wellness Seeker,86,49,3,0,-0.33,stable,2.86,22,false
+sunscreen,GB,2026-11-01,self_care,wellness,beauty,Health and Wellness Seeker,79,54,-7,-7,2.0,stable,3.2,23,true
+sunscreen,US,2025-01-01,self_care,wellness,beauty,Health and Wellness Seeker,98,50,0,,,insufficient_history,,1,false
+sunscreen,US,2025-02-01,self_care,wellness,beauty,Health and Wellness Seeker,83,79,0,-15,,insufficient_history,,2,false
+sunscreen,US,2025-03-01,self_care,wellness,beauty,Health and Wellness Seeker,84,48,0,1,,insufficient_history,,3,false
+sunscreen,US,2025-04-01,self_care,wellness,beauty,Health and Wellness Seeker,85,33,0,1,,insufficient_history,,4,false
+sunscreen,US,2025-05-01,self_care,wellness,beauty,Health and Wellness Seeker,86,33,0,1,,insufficient_history,,5,false
+sunscreen,US,2025-06-01,self_care,wellness,beauty,Health and Wellness Seeker,85,44,0,-1,-3.0,stable,5.56,6,false
+sunscreen,US,2025-07-01,self_care,wellness,beauty,Health and Wellness Seeker,86,53,0,1,1.67,stable,1.17,7,false
+sunscreen,US,2025-08-01,self_care,wellness,beauty,Health and Wellness Seeker,84,50,0,-2,0,stable,0.89,8,false
+sunscreen,US,2025-09-01,self_care,wellness,beauty,Health and Wellness Seeker,82,47,0,-2,-1.33,stable,1.51,9,false
+sunscreen,US,2025-10-01,self_care,wellness,beauty,Health and Wellness Seeker,80,43,0,-2,-3.67,stable,2.4,10,false
+sunscreen,US,2025-11-01,self_care,wellness,beauty,Health and Wellness Seeker,80,41,1,0,-4.33,stable,2.56,11,false
+sunscreen,US,2025-12-01,self_care,wellness,beauty,Health and Wellness Seeker,98,54,-2,18,2,stable,6.78,12,false
+sunscreen,US,2026-01-01,self_care,wellness,beauty,Health and Wellness Seeker,99,71,1,1,10.33,rising,8.91,13,false
+sunscreen,US,2026-02-01,self_care,wellness,beauty,Health and Wellness Seeker,82,75,-1,-17,12.33,rising,9.09,14,false
+sunscreen,US,2026-03-01,self_care,wellness,beauty,Health and Wellness Seeker,85,55,1,3,2.67,stable,8.85,15,false
+sunscreen,US,2026-04-01,self_care,wellness,beauty,Health and Wellness Seeker,82,31,-3,-3,-9.33,declining,8.55,16,false
+sunscreen,US,2026-05-01,self_care,wellness,beauty,Health and Wellness Seeker,89,35,3,7,-7.67,declining,7.68,17,false
+sunscreen,US,2026-06-01,self_care,wellness,beauty,Health and Wellness Seeker,83,42,-2,-6,-4.0,stable,6.59,18,false
+sunscreen,US,2026-07-01,self_care,wellness,beauty,Health and Wellness Seeker,83,54,-3,0,2,stable,2.68,19,false
+sunscreen,US,2026-08-01,self_care,wellness,beauty,Health and Wellness Seeker,83,45,-1,0,-2.33,stable,2.56,20,false
+sunscreen,US,2026-09-01,self_care,wellness,beauty,Health and Wellness Seeker,75,41,-7,-8,-4.33,stable,4.46,21,false
+sunscreen,US,2026-10-01,self_care,wellness,beauty,Health and Wellness Seeker,84,41,4,9,-4.33,stable,4.49,22,false
+sunscreen,US,2026-11-01,self_care,wellness,beauty,Health and Wellness Seeker,81,44,1,-3,-3,stable,3.33,23,true
+treat yourself,GB,2025-01-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,85,50,0,,,insufficient_history,,1,false
+treat yourself,GB,2025-02-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,91,70,0,6,,insufficient_history,,2,false
+treat yourself,GB,2025-03-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,84,41,0,-7,,insufficient_history,,3,false
+treat yourself,GB,2025-04-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,80,42,0,-4,,insufficient_history,,4,false
+treat yourself,GB,2025-05-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,86,33,0,6,,insufficient_history,,5,false
+treat yourself,GB,2025-06-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,80,41,0,-6,-4.67,stable,4.13,6,false
+treat yourself,GB,2025-07-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,85,47,0,5,-1.33,stable,4.13,7,false
+treat yourself,GB,2025-08-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,83,49,0,-2,-0.67,stable,2.53,8,false
+treat yourself,GB,2025-09-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,82,53,0,-1,1.33,stable,2.5,9,false
+treat yourself,GB,2025-10-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,83,48,0,1,-1.0,stable,2.14,10,false
+treat yourself,GB,2025-11-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,83,50,1,0,0.0,stable,1.63,11,false
+treat yourself,GB,2025-12-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,96,58,-4,13,4.0,stable,5.32,12,false
+treat yourself,GB,2026-01-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,84,60,-1,-12,5.0,rising,5.34,13,false
+treat yourself,GB,2026-02-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,90,65,-1,6,7.33,rising,5.54,14,false
+treat yourself,GB,2026-03-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,83,47,-1,-7,-1.67,stable,5.39,15,false
+treat yourself,GB,2026-04-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,78,42,-2,-5,-4.0,stable,6.35,16,false
+treat yourself,GB,2026-05-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,85,34,-1,7,-8,declining,6.23,17,false
+treat yourself,GB,2026-06-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,81,41,1,-4,-4.33,stable,4.04,18,false
+treat yourself,GB,2026-07-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,77,45,-8,-4,-2.67,stable,4.8,19,false
+treat yourself,GB,2026-08-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,75,41,-8,-2,-4.33,stable,3.82,20,false
+treat yourself,GB,2026-09-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,82,43,0,7,-3.33,stable,3.67,21,false
+treat yourself,GB,2026-10-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,77,44,-6,-5,-3,stable,3.78,22,false
+treat yourself,GB,2026-11-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,81,55,-2,4,2.33,stable,2.86,23,true
+treat yourself,US,2025-01-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,79,50,0,,,insufficient_history,,1,false
+treat yourself,US,2025-02-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,90,84,0,11,,insufficient_history,,2,false
+treat yourself,US,2025-03-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,75,47,0,-15,,insufficient_history,,3,false
+treat yourself,US,2025-04-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,76,47,0,1,,insufficient_history,,4,false
+treat yourself,US,2025-05-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,76,25,0,0,,insufficient_history,,5,false
+treat yourself,US,2025-06-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,72,37,0,-4,-6.67,declining,6.29,6,false
+treat yourself,US,2025-07-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,75,38,0,3,-6.0,declining,6.38,7,false
+treat yourself,US,2025-08-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,68,42,0,-7,-4.0,stable,3.14,8,false
+treat yourself,US,2025-09-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,71,43,0,3,-3.33,stable,3.22,9,false
+treat yourself,US,2025-10-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,75,44,0,4,-3.0,stable,3.06,10,false
+treat yourself,US,2025-11-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,72,52,1,-3,1.0,stable,2.64,11,false
+treat yourself,US,2025-12-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,91,66,-4,19,8.0,rising,8.12,12,false
+treat yourself,US,2026-01-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,76,67,-3,-15,8.33,rising,8.12,13,false
+treat yourself,US,2026-02-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,79,69,-11,3,9.33,rising,7.28,14,false
+treat yourself,US,2026-03-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,81,49,6,2,-0.67,stable,6.66,15,false
+treat yourself,US,2026-04-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,73,46,-3,-8,-2.0,stable,6.95,16,false
+treat yourself,US,2026-05-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,79,41,3,6,-4.33,stable,6.15,17,false
+treat yourself,US,2026-06-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,84,50,12,5,0.0,stable,3.83,18,false
+treat yourself,US,2026-07-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,90,63,15,6,6.67,rising,5.69,19,false
+treat yourself,US,2026-08-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,89,70,21,-1,10.0,rising,6.41,20,false
+treat yourself,US,2026-09-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,92,73,21,3,11.67,rising,7.34,21,false
+treat yourself,US,2026-10-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,97,67,22,5,8.33,rising,6.28,22,false
+treat yourself,US,2026-11-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,100,67,28,3,8.67,rising,5.76,23,true
+whole grain biscuits,GB,2025-01-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,100,50,0,,,insufficient_history,,1,false
+whole grain biscuits,GB,2025-02-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,82,76,0,-18,,insufficient_history,,2,false
+whole grain biscuits,GB,2025-03-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,81,68,0,-1,,insufficient_history,,3,false
+whole grain biscuits,GB,2025-04-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,77,39,0,-4,,insufficient_history,,4,false
+whole grain biscuits,GB,2025-05-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,82,34,0,5,,insufficient_history,,5,false
+whole grain biscuits,GB,2025-06-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,82,35,0,0,-7.33,declining,8.07,6,false
+whole grain biscuits,GB,2025-07-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,81,53,0,-1,1.67,stable,1.94,7,false
+whole grain biscuits,GB,2025-08-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,77,50,0,-4,0,stable,2.37,8,false
+whole grain biscuits,GB,2025-09-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,76,45,0,-1,-2.33,stable,2.79,9,false
+whole grain biscuits,GB,2025-10-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,78,41,0,2,-4.67,stable,2.66,10,false
+whole grain biscuits,GB,2025-11-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,82,47,7,4,-1.33,stable,2.66,11,false
+whole grain biscuits,GB,2025-12-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,81,55,-1,-1,2.33,stable,2.48,12,false
+whole grain biscuits,GB,2026-01-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,97,69,-3,16,9.67,rising,7.78,13,false
+whole grain biscuits,GB,2026-02-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,79,64,-3,-18,7.0,rising,7.57,14,false
+whole grain biscuits,GB,2026-03-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,74,56,-7,-5,3.0,stable,7.94,15,false
+whole grain biscuits,GB,2026-04-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,79,31,2,5,-9.33,declining,7.85,16,false
+whole grain biscuits,GB,2026-05-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,77,32,-5,-2,-9.0,declining,8.11,17,false
+whole grain biscuits,GB,2026-06-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,78,39,-4,1,-5.33,declining,8.21,18,false
+whole grain biscuits,GB,2026-07-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,81,53,0,3,1.33,stable,2.37,19,false
+whole grain biscuits,GB,2026-08-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,82,57,5,1,3.67,stable,2.88,20,false
+whole grain biscuits,GB,2026-09-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,84,59,8,2,4.33,stable,2.64,21,false
+whole grain biscuits,GB,2026-10-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,84,59,6,0,4.67,stable,2.97,22,false
+whole grain biscuits,GB,2026-11-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,84,57,2,0,3.67,stable,2.4,23,true
+whole grain biscuits,US,2025-01-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,94,50,0,,,insufficient_history,,1,false
+whole grain biscuits,US,2025-02-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,80,65,0,-14,,insufficient_history,,2,false
+whole grain biscuits,US,2025-03-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,77,65,0,-3,,insufficient_history,,3,false
+whole grain biscuits,US,2025-04-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,78,43,0,1,,insufficient_history,,4,false
+whole grain biscuits,US,2025-05-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,76,37,0,-2,,insufficient_history,,5,false
+whole grain biscuits,US,2025-06-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,74,35,0,-2,-7.67,declining,7.22,6,false
+whole grain biscuits,US,2025-07-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,78,45,0,4,-2.33,stable,2.04,7,false
+whole grain biscuits,US,2025-08-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,74,47,0,-4,-1.67,stable,1.83,8,false
+whole grain biscuits,US,2025-09-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,77,51,0,3,0.33,stable,1.83,9,false
+whole grain biscuits,US,2025-10-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,75,49,0,-2,-0.67,stable,1.63,10,false
+whole grain biscuits,US,2025-11-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,72,49,-4,-3,-0.67,stable,2.19,11,false
+whole grain biscuits,US,2025-12-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,73,44,-3,1,-3.0,stable,2.32,12,false
+whole grain biscuits,US,2026-01-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,100,63,6,27,6.33,rising,10.67,13,false
+whole grain biscuits,US,2026-02-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,81,70,1,-19,10.0,rising,10.46,14,false
+whole grain biscuits,US,2026-03-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,75,74,-2,-6,12.0,rising,10.6,15,false
+whole grain biscuits,US,2026-04-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,75,41,-3,0,-4.67,stable,10.6,16,false
+whole grain biscuits,US,2026-05-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,79,33,3,4,-8.33,declining,9.99,17,false
+whole grain biscuits,US,2026-06-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,78,34,4,-1,-8.0,declining,9.44,18,false
+whole grain biscuits,US,2026-07-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,82,55,4,4,2.67,stable,2.94,19,false
+whole grain biscuits,US,2026-08-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,88,63,14,6,6.33,rising,4.93,20,false
+whole grain biscuits,US,2026-09-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,86,66,9,-2,8.0,rising,4.97,21,false
+whole grain biscuits,US,2026-10-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,92,68,17,6,9.0,rising,5.46,22,false
+whole grain biscuits,US,2026-11-01,wellness,,cookies,Health and Wellness Seeker|Promotion-Driven Family Shopper,88,62,16,-4,6.0,rising,4.97,23,true

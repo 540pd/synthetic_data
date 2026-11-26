@@ -165,3 +165,29 @@ care:
     return_request: {level0: Enquiry, category: Returns, code: Return Request, resolution: Return Label,
                      verbatim: ["I would like to return the {product}; it did not suit me.", "The {product} gave me a rash, can I send it back?",
                                 "Can I return the {product}? The shade is wrong for me."]}
+
+# ---------------------------------------------------------------- Google Trends (market data, no person in it)
+trends:
+  months: [2024-11, 2026-11]          # 24 months of history plus the current month, which Google marks partial
+  markets: [US, GB]                   # US: our customers; GB: negative control
+  data_source: Google Trends export
+  base: [40, 65]                      # a series' underlying level before scaling (Google scales each series to its own peak = 100)
+  noise_sd: 1.5
+  shift_months: [2026-04, 2026-10]    # the theme drift ramps linearly over these months, then holds
+  drift:                              # index points of drift by the end of the ramp, per market and keyword-map theme
+    US: {balance: 16, mindful_indulgence: 18, self_permission: 14, treat_occasion: 0, restriction: -14, wellness: 10, self_care: 0}
+    GB: {balance: 0, mindful_indulgence: 0, self_permission: -2, treat_occasion: -16, restriction: 16, wellness: 4, self_care: 0}
+  seasonality:                        # extra index points by calendar month, per theme (applied in every year)
+    treat_occasion: {2: 12, 10: 4, 11: 6, 12: 22}     # Valentine's, Halloween, the holidays
+    self_permission: {2: 6, 12: 10}
+    restriction: {1: 18, 2: 6}                        # New Year resolutions
+    wellness: {1: 14, 2: 4}
+    self_care: {1: 6, 12: 8}
+  categories: {chocolate: Chocolate, cookies: Biscuits & Cookies, beauty: Beauty & Fitness, other: Food & Drink}
+  other_keywords:                     # tracked by the export but outside the client's categories: kept in harmonized, not used
+    laundry detergent: Home & Garden
+    dishwashing liquid: Home & Garden
+    instant coffee: Coffee & Tea
+    green tea: Coffee & Tea
+    oat milk: Food & Drink
+    breakfast cereal: Food & Drink

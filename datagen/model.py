@@ -48,6 +48,7 @@ class Config(Strict):
     seasonality: dict[str, "SeasonalEffect"] = {}
     returns: dict = {}                            # returns, refunds and cancellations (rates, reasons, delays)
     care: dict = {}                               # consumer care (Pega): reasons, channels, background rates
+    trends: dict = {}                             # Google Trends extract: markets, drift by theme, seasonality
     loyalty_program: str = "cpg_demo_rewards"     # Contact.Loyalty_Program__c of enrolled members
     stockouts: dict = {}                          # supply episodes: SKU out of stock, substitute, acceptance (gap G01)
     sunscreen_month_weight: dict[int, float] = {}

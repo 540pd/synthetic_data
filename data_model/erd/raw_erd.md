@@ -13,6 +13,12 @@ erDiagram
         string Id PK
         string column_count "71 columns"
     }
+    google_trends {
+        string keyword PK
+        string market_code PK
+        string date PK
+        string column_count "9 columns"
+    }
     pega_service_request {
         string service_request_id PK
         string column_count "31 columns"

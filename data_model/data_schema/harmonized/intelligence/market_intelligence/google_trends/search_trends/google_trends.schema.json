@@ -1,119 +1,174 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "google_trends",
-  "description": "Harmonized (flattened, cleaned) google_trends. Grain: one row per keyword x market x month.",
+  "description": "Harmonized (cleaned, standardised) google_trends search_trends: one row per source record.",
+  "x-schema-kind": "harmonized",
   "x-layer": "harmonized",
-  "x-file": "data/harmonized/intelligence/market_intelligence/google_trends/search_trends/google_trends_20261118_1.csv",
-  "x-file-format": "csv (UTF-8, header row, comma-delimited, empty string = null)",
-  "x-lineage": "data/sample/intelligence/market_intelligence/google_trends/search_trends/google_trends_20261118_1.csv -> scripts/harmonize.py",
-  "x-inferred-from-rows": 100,
+  "x-client": "cpg_demo",
+  "x-source-system": "google_trends",
+  "x-source-object": "search_trends",
+  "x-source-contract": "data_model/data_schema/raw/intelligence/market_intelligence/google_trends/search_trends/google_trends.schema.json",
+  "x-composed-from": [
+    "data_model/mappings/cpg_demo/harmonized/google_trends/search_trends.harmonize.json",
+    "data_model/data_schema/raw/intelligence/market_intelligence/google_trends/search_trends/google_trends.schema.json"
+  ],
+  "x-file": "data/harmonized/intelligence/market_intelligence/google_trends/search_trends/google_trends.csv",
+  "x-grain": "one row per keyword x market x month",
   "x-primary-key": [
     "keyword",
     "market_code",
     "month"
   ],
-  "x-primary-key-unique-in-sample": true,
-  "x-foreign-keys": [],
-  "type": "object",
   "x-column-order": [
+    "as_of_date",
     "keyword",
     "market_code",
+    "magnitude",
     "category",
+    "data_source",
     "month",
     "trend_score",
     "search_volume_index",
-    "magnitude"
+    "is_partial"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "as_of_date",
+    "keyword",
+    "market_code",
+    "magnitude",
+    "month",
+    "trend_score",
+    "search_volume_index",
+    "is_partial"
   ],
   "properties": {
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Extract (snapshot) date of the raw file",
+      "x-harmonized-type": "date"
+    },
     "keyword": {
       "type": "string",
-      "examples": [
-        "high protein snacks",
-        "healthy snacks",
-        "greek yogurt"
-      ]
+      "description": "Search term, trimmed and lower-cased (joins the keyword theme map)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "keyword",
+        "transform": [
+          "trim",
+          "lower"
+        ]
+      }
     },
     "market_code": {
       "type": "string",
-      "examples": [
-        "US",
-        "FR",
-        "IN"
-      ],
-      "enum_observed": [
-        "FR",
-        "GB",
-        "IN",
-        "US"
-      ]
-    },
-    "category": {
-      "type": "string",
-      "examples": [
-        "Snacks",
-        "Dairy & Alternatives",
-        "Coffee & Tea"
-      ],
-      "enum_observed": [
-        "Beverages",
-        "Biscuits",
-        "Breakfast Foods",
-        "Chocolate",
-        "Coffee & Tea",
-        "Confectionery",
-        "Dairy & Alternatives",
-        "Household Care",
-        "Personal Care",
-        "Snacks"
-      ]
-    },
-    "month": {
-      "format": "date",
-      "type": "string",
-      "examples": [
-        "2025-02-01",
-        "2025-03-01",
-        "2025-10-01"
-      ]
-    },
-    "trend_score": {
-      "type": "number",
-      "examples": [
-        "0",
-        "2",
-        "4"
-      ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 32.0
-    },
-    "search_volume_index": {
-      "type": "integer",
-      "examples": [
-        "75",
-        "72",
-        "60"
-      ],
-      "minimum_observed": 44.0,
-      "maximum_observed": 91.0
+      "description": "Market (ISO 3166-1 alpha-2)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "market_code",
+        "transform": [
+          "trim",
+          "upper"
+        ]
+      }
     },
     "magnitude": {
       "type": "integer",
-      "examples": [
-        "-25",
-        "-28",
-        "-40"
+      "description": "Change in interest versus the same month a year earlier (index points; 0 when there is no year-earlier month)",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "magnitude",
+      "x-standardization": {
+        "from": "magnitude",
+        "transform": [
+          "to_int"
+        ]
+      }
+    },
+    "category": {
+      "type": [
+        "string",
+        "null"
       ],
-      "minimum_observed": -40.0,
-      "maximum_observed": -9.0
+      "description": "Google Trends category of the keyword (e.g. Chocolate / Biscuits / Beauty & Fitness)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "category",
+      "x-standardization": {
+        "from": "category",
+        "transform": [
+          "trim"
+        ]
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: the export's own category and tool name, for reading the feed and adding keywords to the theme map"
+    },
+    "data_source": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Name of the export tool",
+      "x-harmonized-type": "string",
+      "x-raw-field": "data_source",
+      "x-standardization": {
+        "from": "data_source",
+        "transform": [
+          "trim"
+        ]
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: the export's own category and tool name, for reading the feed and adding keywords to the theme map"
+    },
+    "month": {
+      "type": "string",
+      "format": "date",
+      "description": "Month of the data point (text 'Mon YYYY')",
+      "x-harmonized-type": "date",
+      "x-raw-field": "date",
+      "x-standardization": {
+        "from": "date",
+        "transform": [
+          "trim",
+          "to_date"
+        ]
+      }
+    },
+    "trend_score": {
+      "type": "integer",
+      "description": "Momentum score 0-100 from the export tool: 50 = flat; above 50 rising over the last 3 months",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "trend_score",
+      "x-standardization": {
+        "from": "trend_score",
+        "transform": [
+          "to_int"
+        ]
+      }
+    },
+    "search_volume_index": {
+      "type": "integer",
+      "description": "Google Trends interest over time 0-100: relative to the series' own peak (100) in the exported period; compare changes within a series not levels across keywords",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "search_volume_index",
+      "x-standardization": {
+        "from": "search_volume_index",
+        "transform": [
+          "to_int"
+        ]
+      }
+    },
+    "is_partial": {
+      "type": "boolean",
+      "description": "true for the current month: Google marks it incomplete until the month ends",
+      "x-harmonized-type": "boolean",
+      "x-raw-field": "is_partial",
+      "x-standardization": {
+        "from": "is_partial",
+        "transform": [
+          "to_bool"
+        ]
+      }
     }
-  },
-  "required": [
-    "keyword",
-    "market_code",
-    "category",
-    "month",
-    "trend_score",
-    "search_volume_index",
-    "magnitude"
-  ]
+  }
 }

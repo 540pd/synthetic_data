@@ -154,6 +154,17 @@ def measure(cfg) -> dict:
     by_no = {o["Id"]: o["OrderNumber"] for o in all_orders}
     with_case = {x["order_reference"] for x in sr if x["reason_code_level_0"] == "Complaint"}
     m["care_credits_with_case"] = (sum(by_no[o["OriginalOrderId"]] in with_case for o in care_credits), len(care_credits))
+    # Google Trends: calendar seasonality of the search series (market data)
+    gt = sorted((Path(__file__).resolve().parents[1] / "data/sample/intelligence/market_intelligence/google_trends/search_trends").glob("google_trends_*.csv"))
+    theme = {r["keyword"]: r["primary_theme"] for r in csv.DictReader((Path(__file__).resolve().parents[1] / "data_model/signal_model/keyword_theme_map.csv").open(encoding="utf-8"))}
+    ser = {}
+    for r in (csv.DictReader(gt[-1].open(encoding="utf-8")) if gt else []):
+        ser.setdefault((r["keyword"], r["market_code"]), []).append((r["date"], int(r["search_volume_index"]), r["is_partial"] == "true"))
+    treat = [v for (k, _), v in ser.items() if theme.get(k) == "treat_occasion"]
+    m["gift_treat_peak_in_december"] = (sum(max((x for x in v if not x[2]), key=lambda x: x[1])[0].startswith("Dec") for v in treat), len(treat))
+    resolve = [v for (k, _), v in ser.items() if theme.get(k) in ("restriction", "wellness")]
+    lift = lambda v: statistics.mean(x[1] for x in v if x[0].startswith("Jan")) > statistics.median(x[1] for x in v)
+    m["new_year_lift_restriction_wellness"] = (sum(lift(v) for v in resolve), len(resolve))
     return m
 
 

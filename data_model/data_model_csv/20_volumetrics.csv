@@ -10,7 +10,7 @@ Raw,salesforce_order,Built,2025,data/sample/commercial/commerce/salesforce/order
 Raw,salesforce_order_item,Built,2677,data/sample/commercial/commerce/salesforce/order_management/salesforce_order_item_20261124_1.csv
 Raw,clickstream_events,Built,9617,data/sample/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events_20261124_1.ndjson
 Raw,pega_service_request,Built,,
-Raw,google_trends,Parked,,
+Raw,google_trends,Built,1600,data/sample/intelligence/market_intelligence/google_trends/search_trends/google_trends_20261124_1.csv
 Raw,social_interactions,Parked,,
 Harmonized,contact,Built,190,data/harmonized/consumer/user_management/salesforce/user_directory/contact.csv
 Harmonized,salesforce_user,Built,194,data/harmonized/consumer/user_management/salesforce/user_directory/salesforce_user.csv
@@ -19,6 +19,7 @@ Harmonized,salesforce_order,Built,2025,data/harmonized/commercial/commerce/sales
 Harmonized,salesforce_order_item,Built,2677,data/harmonized/commercial/commerce/salesforce/order_management/salesforce_order_item.csv
 Harmonized,clickstream_events,Built,9617,data/harmonized/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.csv
 Harmonized,pega_service_request,Built,215,data/harmonized/consumer/consumer_care/pega/service_operations/pega_service_request.csv
+Harmonized,google_trends,Built,1600,data/harmonized/intelligence/market_intelligence/google_trends/search_trends/google_trends.csv
 Curated,product,Built,16,data/curated/commerce/product.csv
 Curated,product_claim,Built,11,data/curated/commerce/product_claim.csv
 Curated,sales_order,Built,2025,data/curated/commerce/sales_order.csv

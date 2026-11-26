@@ -11,7 +11,7 @@ import numpy as np
 
 from faker import Faker
 
-from . import catalog, us_calendar
+from . import catalog, trends, us_calendar
 from .model import Config
 from .simulate import User
 
@@ -27,6 +27,7 @@ SOURCES = {  # dataset -> (raw folder, file name builder)
     "salesforce_order_item": ("commercial/commerce/salesforce/order_management", lambda d: f"salesforce_order_item_{d:%Y%m%d}_1.csv"),
     "clickstream_events": ("consumer/digital_engagement/web_analytics/web_behavior", lambda d: f"clickstream_events_{d:%Y%m%d}_1.ndjson"),
     "pega_service_request": ("consumer/consumer_care/pega/service_operations", lambda d: f"pega_data_{d:%y%m%d}_1.csv"),
+    "google_trends": ("intelligence/market_intelligence/google_trends/search_trends", lambda d: f"google_trends_{d:%Y%m%d}_1.csv"),
 }
 iso = lambda dt: dt.strftime("%Y-%m-%dT%H:%M:%SZ") if dt else ""
 sfdt = lambda dt: dt.strftime("%Y-%m-%d %H:%M:%S.000000 UTC") if dt else None
@@ -535,7 +536,7 @@ def write_all(cfg: Config, users: list[User]) -> dict:
     written = {}
     for dataset, rows in (("contact", contacts(cfg, users)), ("salesforce_product", products(cfg)),
                           ("salesforce_order", order_rows), ("salesforce_order_item", item_rows),
-                          ("pega_service_request", service_requests(cfg, users))):
+                          ("pega_service_request", service_requests(cfg, users)), ("google_trends", trends.rows(cfg))):
         path = out_path(cfg, dataset)
         _csv(path, columns(dataset), rows)
         written[dataset] = (path, len(rows))

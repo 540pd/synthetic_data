@@ -30,6 +30,7 @@ flowchart LR
     subgraph Raw["Raw"]
         r_clickstream_events["clickstream_events"]
         r_contact["contact"]
+        r_google_trends["google_trends"]
         r_pega_service_request["pega_service_request"]
         r_salesforce_order["salesforce_order"]
         r_salesforce_order_item["salesforce_order_item"]
@@ -39,6 +40,7 @@ flowchart LR
     subgraph Harmonized["Harmonized"]
         h_clickstream_events["clickstream_events"]
         h_contact["contact"]
+        h_google_trends["google_trends"]
         h_pega_service_request["pega_service_request"]
         h_salesforce_order["salesforce_order"]
         h_salesforce_order_item["salesforce_order_item"]
@@ -145,6 +147,7 @@ flowchart LR
     h_salesforce_user --> c_login
     r_clickstream_events --> h_clickstream_events
     r_contact --> h_contact
+    r_google_trends --> h_google_trends
     r_pega_service_request --> h_pega_service_request
     r_salesforce_order --> h_salesforce_order
     r_salesforce_order_item --> h_salesforce_order_item
@@ -158,6 +161,7 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | Raw | clickstream_events | source extract (datagen in test) | (source) | harmonize.py |
 | Raw | contact | source extract (datagen in test) | (source) | harmonize.py |
+| Raw | google_trends | source extract (datagen in test) | (source) | harmonize.py |
 | Raw | pega_service_request | source extract (datagen in test) | (source) | harmonize.py |
 | Raw | salesforce_order | source extract (datagen in test) | (source) | harmonize.py |
 | Raw | salesforce_order_item | source extract (datagen in test) | (source) | harmonize.py |
@@ -165,6 +169,7 @@ flowchart LR
 | Raw | salesforce_user | source extract (datagen in test) | (source) | harmonize.py |
 | Harmonized | clickstream_events | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |
 | Harmonized | contact | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |
+| Harmonized | google_trends | harmonize.py | cdf-harmonize | check_plausibility.py |
 | Harmonized | pega_service_request | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |
 | Harmonized | salesforce_order | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |
 | Harmonized | salesforce_order_item | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |

@@ -26,7 +26,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CUR, GOLD = ROOT / "data/curated", ROOT / "data/golden"
-SYNTHETIC = {"search_interest_monthly", "search_interest_theme_monthly"}   # generated (Google Trends source parked), not from raw
+_GT = lambda *c: {f"google_trends.{x}" for x in c}
+_SERIES = _GT("keyword", "market_code", "date", "search_volume_index")
+MARKET_RAW = {   # curated market tables (build_curated_market.py, from harmonized google_trends): column -> raw Trends fields
+    "search_interest_monthly": {"keyword": _GT("keyword"), "market_code": _GT("market_code"), "month": _GT("date"), "trend_score": _GT("trend_score"),
+                                "magnitude": _GT("magnitude"), "is_partial": _GT("is_partial"), "*": _SERIES},
+    "search_interest_theme_monthly": {"market_code": _GT("market_code"), "month": _GT("date"), "avg_trend_score": _GT("trend_score"),
+                                      "avg_magnitude": _GT("magnitude"), "*": _SERIES},
+}
 CATALOGS = {"indicator_catalog": "data_model/signal_model/indicator_catalog.csv", "hs_evidence_catalog": "data_model/signal_model/hs_evidence_catalog.csv",
             "use_case_catalog": "data_model/signal_model/use_case_catalog.csv", "audiences": "data_model/golden_model/audiences.csv",
             "content_topic_catalog": "data_model/domain_model/engagement/content_topic_catalog.csv"}
@@ -73,8 +80,8 @@ def column_lineage():
         c = c.split("[")[0]
         if t in CATALOGS:
             return set(), {"catalogue"}
-        if t in SYNTHETIC:
-            return set(), {"synthetic market data"}
+        if t in MARKET_RAW:                                 # traced to raw google_trends (+ the keyword theme map catalogue)
+            return MARKET_RAW[t].get(c, MARKET_RAW[t]["*"]), {"catalogue"}
         if seen and (t, c) == seen[0]:
             return set(), {"previous run"}                 # carried from the previous golden partition (e.g. entered_at)
         if (t, c) in cur_audit:
@@ -115,8 +122,6 @@ def column_lineage():
             problems.append("no source_columns")
         cls = ("traced to raw" if fields else "catalogue / parameter" if kinds & {"catalogue", "parameter"} and not kinds - {"catalogue", "parameter"}
                else "previous run" if kinds == {"previous run"} else "derived" if kinds else "unresolved")
-        if "synthetic market data" in kinds:
-            cls += " + synthetic market data"
         if cls == "unresolved" or "unknown" in kinds:
             problems.append("chain does not reach raw, a catalogue or a parameter")
         if r["column"] not in head.get(r["table"], []):
@@ -373,6 +378,76 @@ def recompute():
                 want = s[col] if s else ""
                 if not ((f[key] or "") == (want or "") or (suffix != "direction" and want not in ("", None) and close(f[key], want, 1e-6))):
                     mism.append(f"customer_features {f['customer_id']} {key}: {f[key]!r} vs signal_change {want!r}")
+    # market context: recomputed from harmonized google_trends and the keyword theme map, then the market evidence from it
+    kmap = {r["keyword"]: r for r in rd(ROOT / "data_model/signal_model/keyword_theme_map.csv") if r["is_active"] == "true"}
+    ser = defaultdict(list)
+    for r in sorted(rd(ROOT / "data/harmonized/intelligence/market_intelligence/google_trends/search_trends/google_trends.csv"),
+                    key=lambda r: r["month"]):
+        if r["keyword"] in kmap and r["month"] >= kmap[r["keyword"]]["valid_from"]:
+            ser[(r["keyword"], r["market_code"])].append(int(r["search_volume_index"]))
+    cur_kw = {(r["keyword"], r["market_code"], r["month"]): r for r in rd(CUR / "intelligence/market_intelligence/search_interest_monthly.csv")}
+    months_of = defaultdict(list)
+    for (k, m, mo) in cur_kw:
+        months_of[(k, m)].append(mo)
+    want_dir = {}
+    for key, v in ser.items():
+        for i, mo in enumerate(sorted(months_of[key])):
+            checked["search_interest_monthly rows"] += 1
+            r = cur_kw[(key[0], key[1], mo)]
+            c3 = (sum(v[i - 2:i + 1]) / 3 - sum(v[i - 5:i - 2]) / 3) if i >= 5 else None
+            d = "insufficient_history" if c3 is None else "rising" if c3 >= 5 - 1e-9 else "declining" if c3 <= -5 + 1e-9 else "stable"
+            want_dir[(key[0], key[1], mo)] = d
+            if not close(r["interest_index"], v[i]) or r["trend_direction"] != d or (c3 is not None and not close(r["change_3m_pts"], c3, 0.011)):
+                mism.append(f"search_interest_monthly {key} {mo}: stored {r['interest_index']}/{r['change_3m_pts']}/{r['trend_direction']} recomputed {v[i]}/{c3}/{d}")
+    if len(cur_kw) != sum(len(v) for v in ser.values()):
+        mism.append(f"search_interest_monthly: {len(cur_kw)} rows, harmonized mapped series have {sum(len(v) for v in ser.values())}")
+    grp = defaultdict(list)
+    for (k, m, mo), d in want_dir.items():
+        grp[(kmap[k]["primary_theme"], kmap[k]["product_category"], m, mo)].append(d)
+    for r in rd(CUR / "intelligence/market_intelligence/search_interest_theme_monthly.csv"):
+        checked["search_interest_theme_monthly rows"] += 1
+        ds = grp.get((r["primary_theme"], r["product_category"], r["market_code"], r["month"]), [])
+        usable = [d for d in ds if d != "insufficient_history"]
+        share = lambda x: sum(d == x for d in usable) / len(usable) if usable else 0
+        want = ("mixed" if not usable else "rising" if share("rising") >= 0.5 else "declining" if share("declining") >= 0.5
+                else "stable" if share("stable") >= 0.5 else "mixed")
+        if r["theme_direction"] != want or int(r["keyword_count"]) != len(ds):
+            mism.append(f"search_interest_theme_monthly {r['primary_theme']}/{r['product_category']}/{r['market_code']}/{r['month']}: {r['theme_direction']} vs {want}")
+    country = {cp["individual_id"].split(":")[-1]: cp["country_code"] for cp in rd(CUR / "customer/contact_point.csv")
+               if cp["channel"] == "postal_address" and cp["usage"] == "mailing"}
+    contact = {r["customer_id"]: r["id_value"] for r in rd(CUR / "customer/customer_identity_map.csv")
+               if r["is_anchor"] == "true" and r["id_namespace"] == "salesforce.contact_id"}
+    base, win = periods()
+    cats = defaultdict(set)
+    for r in rd(CUR / "signals/customer_purchase_mix_monthly.csv"):
+        if r["month"] in base + win and num(r["units"]):
+            cats[r["customer_id"]].add(r["category"])
+    theme_at = defaultdict(list)
+    for (th, cat, m, mo), ds in grp.items():
+        if mo.startswith(win[-1]):
+            usable = [d for d in ds if d != "insufficient_history"]
+            share = lambda x: sum(d == x for d in usable) / len(usable) if usable else 0
+            theme_at[(m, cat)].append((th, "mixed" if not usable else "rising" if share("rising") >= 0.5 else "declining" if share("declining") >= 0.5
+                                       else "stable" if share("stable") >= 0.5 else "mixed"))
+    for r in rd(CUR / "signals/hs_customer_evidence.csv"):
+        if r["evidence_source"] != "market":
+            continue
+        checked["market evidence rows"] += 1
+        mkt = country.get(contact.get(r["customer_id"]))
+        if not mkt or not any(m == mkt for m, _ in theme_at):
+            want = ""
+        elif not cats[r["customer_id"]]:
+            want = ""
+        else:
+            def ok(c):
+                d = defaultdict(list)
+                for th, x in theme_at[(mkt, c)]:
+                    d[th].append(x)
+                return (any(x == "rising" for th in ("balance", "mindful_indulgence", "self_permission") for x in d[th]) and bool(d["treat_occasion"])
+                        and all(x in ("stable", "rising") for x in d["treat_occasion"]) and "rising" not in d["restriction"])
+            want = "true" if any(ok(c) for c in cats[r["customer_id"]]) else "false"
+        if r["supports"] != want:
+            mism.append(f"market evidence {r['customer_id']}: stored {r['supports']!r} recomputed {want!r}")
     # every customer id resolves
     for t in ("customer_web_activity_monthly", "customer_content_theme_monthly", "customer_purchase_monthly", "customer_purchase_mix_monthly",
               "customer_service_monthly", "customer_signal_change", "hs_customer_evidence"):
@@ -400,7 +475,7 @@ def main():
         print("  ", i)
     market = [r for r in rd(CUR / "signals/hs_customer_evidence.csv") if r["evidence_source"] == "market"]
     used = sum(r["supports"] in ("true", "false") for r in market)
-    print(f"synthetic market data: {len(market)} market evidence rows, {used} with a value (the rest have no market data for the window month)")
+    print(f"market evidence: {len(market)} rows, {used} with a value, {sum(r['supports'] == 'true' for r in market)} supporting")
     mism, checked = recompute()
     print("values recomputed from curated:", dict(checked))
     print(f"value mismatches: {len(mism)}")

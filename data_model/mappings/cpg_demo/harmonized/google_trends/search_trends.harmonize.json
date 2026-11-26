@@ -1,0 +1,49 @@
+{
+  "dataset": "google_trends",
+  "source_contract": "data_model/data_schema/raw/intelligence/market_intelligence/google_trends/search_trends/google_trends.schema.json",
+  "record_id": "keyword",
+  "primary_key": [
+    "keyword",
+    "market_code",
+    "month"
+  ],
+  "grain": "one row per keyword x market x month",
+  "rename": {
+    "date": "month"
+  },
+  "columns": {
+    "keyword": {
+      "expr": {
+        "from": "keyword",
+        "transform": [
+          "trim",
+          "lower"
+        ]
+      },
+      "type": "string",
+      "required": true,
+      "description": "Search term, trimmed and lower-cased (joins the keyword theme map)"
+    },
+    "market_code": {
+      "expr": {
+        "from": "market_code",
+        "transform": [
+          "trim",
+          "upper"
+        ]
+      },
+      "type": "string",
+      "required": true,
+      "description": "Market (ISO 3166-1 alpha-2)"
+    }
+  },
+  "column_roles": {
+    "reserved": {
+      "why": "Kept for later: the export's own category and tool name, for reading the feed and adding keywords to the theme map",
+      "columns": [
+        "category",
+        "data_source"
+      ]
+    }
+  }
+}

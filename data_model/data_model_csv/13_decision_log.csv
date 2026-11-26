@@ -12,7 +12,7 @@ Consent,"Opt-out flag false = unknown, not opt-in; only Marketing_Opt_In__c yiel
 User,"A login, not a person: feeds login + identity_link only."
 Legacy values,Old B2B lead sources mapped to canonical channels; unmatched = unknown; gender value Undisclosed kept.
 Sample defects,Kept only on background records so they never mask HS01 signal tests.
-Scope,"Sources in scope: Salesforce User, Contact, Product2, Order and OrderItem, web clickstream and Pega service requests (consumer care, since 2026-11-26); Sprinklr and Google Trends are parked."
+Scope,"Sources in scope: Salesforce User, Contact, Product2, Order and OrderItem, web clickstream, Pega service requests (consumer care, since 2026-11-26) and Google Trends (market context, since 2026-11-26); Sprinklr is parked."
 Sequence,"Model first: contracts, signal and golden catalogues change before specs and data."
 Golden scope,"Golden holds customer_360, customer_audience, customer_features and customer_need_state."
 Identity location,Option A: resolution stays in curated; golden consumes it.
@@ -24,7 +24,7 @@ Credible alternative,"An alternative reading counts only with core web evidence 
 Audience gate,An audience takes a customer only when its status column matches and the use case is primary with high or medium confidence.
 Required evidence,use_case_catalog.required_evidence is a brief guardrail: HS10 reads none (not even counter) without a recorded life-stage change.
 Anonymous browsers,"Specs can declare identity.known = false (no Contact, User or orders); such browsers resolve to anonymous customers and are never activatable."
-Parked sources,"Pega, Sprinklr and Google Trends harmonized files are frozen inputs; curated Trends tables are rebuilt by build_curated_synthetic.py. Trends data ends June 2026."
+Parked sources,Sprinklr's harmonized file is a frozen input. Pega and Google Trends are built from raw since 2026-11-26.
 Reproducibility,Every generated layer rebuilds from the specs alone and reproduces byte for byte; raw tests restore the full sample when they finish.
 Clickstream event_category,Raw eventCategory (navigation / discovery / engagement / commerce) is harmonized event_category; the product category in eventProperties{category} is event_product_category. They had collided and the product category overwrote the event category; the harmonized model builder now refuses such collisions.
 Diagrams,"ERDs per layer and a table-level lineage diagram are generated (scripts/build_diagrams.py -> data_model/erd/) from the workbook's relationship, catalogue and usage data, and validated with the Mermaid renderer."

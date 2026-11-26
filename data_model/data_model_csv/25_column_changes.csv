@@ -250,6 +250,14 @@ Raw -> Harmonized,Raw,pega_service_request,reason_code,"Added (standardized copy
 Raw -> Harmonized,Raw,pega_service_request,service_request_status,"Added (standardized copy) + value mapped, standardized",pega_service_request,status,service_request_status -> trim -> map(case_status)
 Raw -> Harmonized,Raw,pega_service_request,resolution_type,"Added (standardized copy) + value mapped, standardized",pega_service_request,resolution,resolution_type -> trim -> map(case_resolution)
 Raw -> Harmonized,Raw,pega_service_request,consumer_phone,Added (standardized copy) + standardized,pega_service_request,consumer_phone_raw,consumer_phone
+Raw -> Harmonized,Raw,google_trends,,Added (load metadata),google_trends,as_of_date,added by the harmonize engine
+Raw -> Harmonized,Raw,google_trends,keyword,Added (standardized copy) + standardized,google_trends,keyword,keyword -> trim -> lower
+Raw -> Harmonized,Raw,google_trends,market_code,Added (standardized copy) + standardized,google_trends,market_code,market_code -> trim -> upper
+Raw -> Harmonized,Raw,google_trends,magnitude,Kept + type cast,google_trends,magnitude,magnitude -> to_int
+Raw -> Harmonized,Raw,google_trends,date,Renamed + type cast,google_trends,month,date -> trim -> to_date
+Raw -> Harmonized,Raw,google_trends,trend_score,Kept + type cast,google_trends,trend_score,trend_score -> to_int
+Raw -> Harmonized,Raw,google_trends,search_volume_index,Kept + type cast,google_trends,search_volume_index,search_volume_index -> to_int
+Raw -> Harmonized,Raw,google_trends,is_partial,Kept + type cast,google_trends,is_partial,is_partial -> to_bool
 Raw -> Harmonized,Raw,contact,AccountId,Dropped,,,Excluded by harmonize spec
 Raw -> Harmonized,Raw,contact,OwnerId,Dropped,,,Excluded by harmonize spec
 Raw -> Harmonized,Raw,contact,Description,Dropped,,,Excluded by harmonize spec
@@ -675,6 +683,12 @@ Harmonized -> Curated,Harmonized,pega_service_request,consumer_phone,Renamed,ide
 Harmonized -> Curated,Harmonized,pega_service_request,consumer_address,Dropped,,,"Kept in harmonized (identity): Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone"
 Harmonized -> Curated,Harmonized,pega_service_request,consumer_country,Dropped,,,"Kept in harmonized (identity): Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone"
 Harmonized -> Curated,Harmonized,pega_service_request,consumer_phone_raw,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,google_trends,as_of_date,Dropped,,,"Load metadata: curated adds its own lineage columns (source_*, as_of_date) (read by the plausibility check)"
+Harmonized -> Curated,Harmonized,google_trends,magnitude,Used to derive,search_interest_monthly,magnitude,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,google_trends,category,Dropped,,,"Kept in harmonized (reserved): Kept for later: the export's own category and tool name, for reading the feed and adding keywords to the theme map"
+Harmonized -> Curated,Harmonized,google_trends,data_source,Dropped,,,"Kept in harmonized (reserved): Kept for later: the export's own category and tool name, for reading the feed and adding keywords to the theme map"
+Harmonized -> Curated,Harmonized,google_trends,trend_score,Used to derive,search_interest_monthly,trend_score,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,google_trends,search_volume_index,Used to derive,search_interest_monthly,interest_index,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Curated -> Signals / Golden,Curated,consent,consent_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,consent,individual_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,consent,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
@@ -743,7 +757,6 @@ Curated -> Signals / Golden,Curated,digital_event,content_id,Not used downstream
 Curated -> Signals / Golden,Curated,digital_event,search_results_count,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_event,coupon_code,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_event,discount_amount,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,digital_event,product_category,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_event,unit_price,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_event,currency,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_event,transaction_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden

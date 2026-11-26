@@ -91,6 +91,54 @@ for s in sections:
     title = next((v for k, v in TITLES.items() if first.startswith(SEP + k)), "Windows: the 3 months compared and the 3 before")
     logic_cells.append((title, s.strip("\n") + "\n"))
 
+# ---------------------------------------------------------------- market context (scripts/build_curated_market.py, I/O swapped)
+msrc = (ROOT / "scripts" / "build_curated_market.py").read_text(encoding="utf-8")
+msrc = msrc[msrc.index("kw_schema = json.loads"):]
+msrc = replace_once(msrc, '''kw_schema = json.loads((SCHEMA_DIR / "search_interest_monthly.schema.json").read_text(encoding="utf-8"))
+th_schema = json.loads((SCHEMA_DIR / "search_interest_theme_monthly.schema.json").read_text(encoding="utf-8"))''',
+                    'kw_schema, th_schema = MARKET_SCHEMAS["search_interest_monthly"], MARKET_SCHEMAS["search_interest_theme_monthly"]')
+msrc = replace_once(msrc, '''with MAP.open(encoding="utf-8", newline="") as f:
+    mapping = {r["keyword"]: r for r in csv.DictReader(f) if r["is_active"] == "true"}''',
+                    'mapping = {r["keyword"]: r for r in csv.DictReader(io.StringIO(KEYWORD_THEME_MAP)) if r["is_active"] == "true"}')
+msrc = replace_once(msrc, '''with (ROOT / json.loads(H_SCHEMA.read_text(encoding="utf-8"))["x-file"]).open(encoding="utf-8", newline="") as f:
+    trends = list(csv.DictReader(f))''', 'trends = read_trends()                    # harmonized google_trends from S3 (the newest extract)')
+msrc = replace_once(msrc, '''    with (OUT / f"{name}.csv").open("w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        for r in rows:
+            w.writerow({c: "" if r.get(c) is None else r[c] for c in cols})''', '''    f = io.StringIO(newline="")
+    w = csv.DictWriter(f, fieldnames=cols)
+    w.writeheader()
+    for r in rows:
+        w.writerow({c: "" if r.get(c) is None else r[c] for c in cols})
+    key = f"{CURATED_ROOT}intelligence/market_intelligence/{name}.csv"
+    s3.put_object(Bucket=BUCKET, Key=key, Body=f.getvalue().encode("utf-8"))
+    CURATED_KEYS.add(key)''')
+
+
+def market_schema(s):
+    keep = ("type", "enum", "minimum", "maximum")
+    return {"x-column-order": s["x-column-order"], "x-primary-key": s["x-primary-key"], "required": s["required"],
+            **({"x-parameters": s["x-parameters"]} if "x-parameters" in s else {}),
+            "properties": {c: {k: v for k, v in p_.items() if k in keep} for c, p_ in s["properties"].items()}}
+
+
+MARKET = ("# ---------------------------------------------------------------- market context: Google Trends -> curated market tables\n"
+          "# keyword theme map (data_model/signal_model/keyword_theme_map.csv) and the two curated market schemas, embedded\n"
+          f"KEYWORD_THEME_MAP = r'''{text_of('data_model/signal_model/keyword_theme_map.csv')}'''\n"
+          "MARKET_SCHEMAS = " + lit({t: market_schema(load(f"data_model/data_schema/curated/intelligence/market_intelligence/{t}.schema.json"))
+                                    for t in ("search_interest_monthly", "search_interest_theme_monthly")}) + "\n\n\n"
+          + '''def read_trends():
+    """The newest harmonized Google Trends extract (written by the raw -> harmonized notebook)."""
+    prefix = f"{PREFIX}/harmonized/intelligence/market_intelligence/google_trends/search_trends/"
+    keys = sorted(k for k in list_keys(prefix) if k.rsplit("/", 1)[-1].startswith("google_trends_"))
+    if not keys:
+        raise SystemExit(f"missing harmonized Google Trends under s3://{BUCKET}/{prefix} - run the raw -> harmonized notebook first")
+    return list(csv.DictReader(io.StringIO(s3.get_object(Bucket=BUCKET, Key=keys[-1])["Body"].read().decode("utf-8"))))
+
+
+''' + msrc)
+
 schemas = {t: trim_schema(load(f"data_model/data_schema/curated/signals/{t}.schema.json")) for t in
            ("customer_web_activity_monthly", "customer_content_theme_monthly", "customer_purchase_monthly",
             "customer_purchase_mix_monthly", "customer_service_monthly", "customer_signal_change", "hs_customer_evidence")}
@@ -149,7 +197,7 @@ def list_keys(prefix):
 
 
 CURATED_KEYS = set(list_keys(CURATED_ROOT))
-OPTIONAL = {"intelligence/market_intelligence/search_interest_theme_monthly.csv"}   # Google Trends (parked source)
+OPTIONAL = set()                                    # every input is required (the market tables are built in step 6)
 
 
 def read_curated(path):
@@ -230,7 +278,8 @@ nb_cells = [
     md("""
 # CDF: curated domain -> curated signals
 
-Reads the curated domain tables under `s3://<BUCKET>/<PREFIX>/curated/` and builds the six signal tables:
+Reads the curated domain tables under `s3://<BUCKET>/<PREFIX>/curated/` and the harmonized Google Trends extract,
+builds the two curated market tables (`curated/intelligence/market_intelligence/`), then the seven signal tables:
 monthly web activity, content themes, purchases and purchase mix per customer; the change of every indicator between
 the window (3 months) and the baseline (3 months before); and the Hidden Signals (HS01-HS10) evidence per customer.
 Writes `s3://<BUCKET>/<PREFIX>/curated/signals/<table>.csv` (replaced on each run).
@@ -244,11 +293,13 @@ No local files. Run the harmonized -> curated notebook first, then these cells i
     code(CATALOGS), code(INDICATORS), code(EVIDENCE),
     md("**4. Schemas**"), code(SCHEMA_CELL),
     md("**5. Helpers** - read curated tables from S3, validate, write CSV"), code(HELPERS),
-    md("**6. Signal logic** (from `scripts/build_curated_signals.py`)"),
+    md("**6. Market context** - harmonized Google Trends + keyword theme map -> curated market tables (from `scripts/build_curated_market.py`)"),
+    code(MARKET),
+    md("**7. Signal logic** (from `scripts/build_curated_signals.py`)"),
 ]
 for title, body in logic_cells:
     nb_cells += [md(f"**{title}**"), code(body)]
-nb_cells += [md("**7. Write the signal tables to S3**"), code(WRITE), md("**8. Check the output**"), code(CHECK)]
+nb_cells += [md("**8. Write the signal tables to S3**"), code(WRITE), md("**9. Check the output**"), code(CHECK)]
 
 nb = {"nbformat": 4, "nbformat_minor": 5,
       "metadata": {"kernelspec": {"name": "glue_pyspark", "display_name": "Glue PySpark", "language": "python"},

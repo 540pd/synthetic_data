@@ -1,0 +1,10 @@
+api_name,sf_type,required,pii,group,references,picklist_values,description
+keyword,string,true,none,key,,,Search term as tracked in the export (one series per keyword and market)
+market_code,string,true,none,key,,,Market (ISO 3166-1 alpha-2 country code) the series is measured in
+date,month,true,none,key,,,Month of the data point (text 'Mon YYYY')
+search_volume_index,int,true,none,measure,,,Google Trends interest over time 0-100: relative to the series' own peak (100) in the exported period; compare changes within a series not levels across keywords
+trend_score,int,true,none,measure,,,Momentum score 0-100 from the export tool: 50 = flat; above 50 rising over the last 3 months
+magnitude,int,true,none,measure,,,Change in interest versus the same month a year earlier (index points; 0 when there is no year-earlier month)
+category,string,false,none,context,,,Google Trends category of the keyword (e.g. Chocolate / Biscuits / Beauty & Fitness)
+data_source,string,false,none,context,,,Name of the export tool
+is_partial,boolean,true,none,measure,,,true for the current month: Google marks it incomplete until the month ends

@@ -43,3 +43,7 @@ benchmarks:
      why: "Consumer-care contacts per online sale for a DTC snack and beauty brand (a few in a hundred)"}
   - {id: R20, metric: care_credits_with_case,       kind: proportion, expect: [0.95, 1.00], min_n: 20,
      why: "A credit raised by customer care follows the consumer's contact: it has its Pega case"}
+  - {id: R21, metric: gift_treat_peak_in_december, kind: proportion, expect: [0.70, 1.00], min_n: 10,
+     why: "Treat and gifting searches (chocolate gift box, dessert, cookies) peak in the December holidays"}
+  - {id: R22, metric: new_year_lift_restriction_wellness, kind: proportion, expect: [0.80, 1.00], min_n: 10,
+     why: "Restriction and wellness searches (low calorie, sugar free, healthy snacks) rise in January with New Year resolutions"}

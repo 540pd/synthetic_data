@@ -1,28 +1,28 @@
 Rule id,Scope,Rule,Definition,Applies to,Uses in Raw to Harmonized,Uses in Harmonized to Curated
-T01,Field,trim,Remove leading and trailing whitespace; empty string becomes null.,column level (see counts),185,4
-T02,Field,lower,Lower-case the value.,column level (see counts),8,0
-T03,Field,upper,Upper-case the value (codes such as currency).,column level (see counts),4,6
+T01,Field,trim,Remove leading and trailing whitespace; empty string becomes null.,column level (see counts),190,4
+T02,Field,lower,Lower-case the value.,column level (see counts),9,0
+T03,Field,upper,Upper-case the value (codes such as currency).,column level (see counts),5,6
 T04,Field,strip,"Remove a given character, e.g. '.' from salutations.",column level (see counts),1,0
 T05,Field,left,"Keep the first n characters, e.g. 15-character Salesforce ids from 18-character ids.",column level (see counts),2,0
 T06,Field,prefix,"Prepend a namespace, e.g. 'salesforce.contact_id:' for identity references.",column level (see counts),0,2
 T07,Field,keep_if,Keep the value only when it matches a pattern; otherwise null.,column level (see counts),1,1
 T08,Field,map,Translate source values to canonical values with a client value map (sheet Value Maps).,column level (see counts),26,11
-T09,Field,to_bool,Cast 'true'/'false' strings (any case) to boolean.,column level (see counts),15,0
-T10,Field,to_date,Parse to an ISO date YYYY-MM-DD.,column level (see counts),5,0
+T09,Field,to_bool,Cast 'true'/'false' strings (any case) to boolean.,column level (see counts),16,0
+T10,Field,to_date,Parse to an ISO date YYYY-MM-DD.,column level (see counts),6,0
 T11,Field,to_datetime_utc,Parse any supported timestamp format and write ISO 8601 UTC 'YYYY-MM-DDThh:mm:ssZ'.,column level (see counts),26,3
 T12,Field,to_number,Cast to decimal; thousands separators removed.,column level (see counts),16,0
-T13,Field,to_int,Cast to integer.,column level (see counts),10,2
+T13,Field,to_int,Cast to integer.,column level (see counts),13,2
 T14,Field,to_string,Cast a JSON number or boolean to text (e.g. numeric GA client ids).,column level (see counts),1,4
 T15,Field,e164,Normalize phone numbers to E.164; 10-digit numbers take the client default country (US).,column level (see counts),5,0
 T16,Field,is_not_null,true when the source value is present (e.g. bounced flag from a bounce date).,column level (see counts),0,2
-D01,Dataset,rename,Source field names become snake_case target names; explicit renames in the harmonize spec win.,all harmonized tables,13,0
+D01,Dataset,rename,Source field names become snake_case target names; explicit renames in the harmonize spec win.,all harmonized tables,14,0
 D02,Dataset,exclude / exclude_groups,"Drop named fields or whole field groups (User preference, permission, profile, email-settings flags).","salesforce_user (flag groups, lastname_1); clickstream_events (customerId)",183,0
 D03,Dataset,flatten,Nested objects become <block>_<field> columns; key-value lists become <list>_<key> columns.,clickstream_events,69,0
 D04,Dataset,distinct_on,Collapse exact duplicate deliveries of the same record id (clickstream eventId).,clickstream_events (eventId),0,0
 D05,Dataset,repair: realign_short_rows,Contact rows with one field fewer than the header get an empty OtherPhone inserted so later fields return to their columns.,contact (missing OtherPhone),0,0
 D06,Dataset,defaults,"Client defaults used by field rules, e.g. e164_country = US.","contact, salesforce_user (e164_country = US)",0,0
-D07,Dataset,load metadata,"Every harmonized row carries as_of_date (extract date of the raw file). One client per environment: the client is the S3 folder, not a column.",all harmonized tables,7,0
-D08,Dataset,standardized copy,"Where a canonical value differs from the source value, harmonized keeps the source column and adds a standardized one (e.g. page_content_group and content_group).","contact, salesforce_user, salesforce_order, clickstream_events",28,0
+D07,Dataset,load metadata,"Every harmonized row carries as_of_date (extract date of the raw file). One client per environment: the client is the S3 folder, not a column.",all harmonized tables,8,0
+D08,Dataset,standardized copy,"Where a canonical value differs from the source value, harmonized keeps the source column and adds a standardized one (e.g. page_content_group and content_group).","contact, salesforce_user, salesforce_order, clickstream_events",30,0
 C01,Curated,template id,Deterministic entity ids '<source_system>:<source_object>:<record id>[:suffix]'.,column level (see counts),0,74
 C02,Curated,constant,"A fixed value for the emitted rows, e.g. channel = email.",column level (see counts),0,95
 C03,Curated,coalesce,First non-null of several source columns.,column level (see counts),4,10

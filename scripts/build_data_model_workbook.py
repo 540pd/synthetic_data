@@ -9,8 +9,8 @@ Everything in the workbook is read from the model files, so it never drifts from
 Volumetrics are counted from the built data under data/. Version 2.0 adds the conceptual and business views (subject areas,
 glossary, use cases, audiences, evidence lineage, data quality, standards, test coverage).
 
-Scope: Salesforce Contact, User, Product2, Order, OrderItem and web clickstream. Pega, Sprinklr and Google Trends are
-listed as parked and not detailed.
+Scope: Salesforce Contact, User, Product2, Order, OrderItem, web clickstream, Pega service requests and Google Trends.
+Sprinklr is listed as parked and not detailed.
 
 Usage: python scripts/build_data_model_workbook.py      -> data_model/CDF_Data_Model_Detailed.xlsx
 """
@@ -31,7 +31,7 @@ DM = ROOT / "data_model"
 SCH = DM / "data_schema"
 MAP = DM / "mappings" / "cpg_demo"
 OUT = DM / "CDF_Data_Model_Detailed.xlsx"
-VERSION = "3.4"
+VERSION = "3.5"
 AS_OF = date.today().isoformat()
 DOC_URL = "https://claude.ai/artifact/N278hi3tNujqAwHQEfM8Ak"
 CLIENT = "cpg_demo"
@@ -55,9 +55,9 @@ RAW_IN_SCOPE = {  # raw/harmonized table -> (source system label, source object,
     "salesforce_order_item": ("Salesforce", "OrderItem", "Order lines: product, quantity, unit and list price, discount."),
     "clickstream_events": ("Web analytics", "event", "Web events with nested session, page, device, geo and consent blocks and key-value property lists."),
     "pega_service_request": ("Pega", "service_request", "Consumer-care service requests: channel, reason tree, resolution, product, order reference and the consumer's contact details."),
+    "google_trends": ("Google Trends", "search_trends", "Search interest by keyword, market and month (Google Trends export): market context, no person in it."),
 }
 RAW_PARKED = {
-    "google_trends": ("Google Trends", "search trend", "Search interest by keyword and market."),
     "social_interactions": ("Sprinklr", "social message", "Social listening posts and interactions."),
 }
 LINEAGE_COLS = ["source_system", "source_object", "source_record_id", "as_of_date"]
@@ -515,7 +515,7 @@ DECISION_LOG = [
     ("User", "A login, not a person: feeds login + identity_link only."),
     ("Legacy values", "Old B2B lead sources mapped to canonical channels; unmatched = unknown; gender value Undisclosed kept."),
     ("Sample defects", "Kept only on background records so they never mask HS01 signal tests."),
-    ("Scope", "Sources in scope: Salesforce User, Contact, Product2, Order and OrderItem, web clickstream and Pega service requests (consumer care, since 2026-11-26); Sprinklr and Google Trends are parked."),
+    ("Scope", "Sources in scope: Salesforce User, Contact, Product2, Order and OrderItem, web clickstream, Pega service requests (consumer care, since 2026-11-26) and Google Trends (market context, since 2026-11-26); Sprinklr is parked."),
     ("Sequence", "Model first: contracts, signal and golden catalogues change before specs and data."),
     ("Golden scope", "Golden holds customer_360, customer_audience, customer_features and customer_need_state."),
     ("Identity location", "Option A: resolution stays in curated; golden consumes it."),
@@ -527,7 +527,7 @@ DECISION_LOG = [
     ("Audience gate", "An audience takes a customer only when its status column matches and the use case is primary with high or medium confidence."),
     ("Required evidence", "use_case_catalog.required_evidence is a brief guardrail: HS10 reads none (not even counter) without a recorded life-stage change."),
     ("Anonymous browsers", "Specs can declare identity.known = false (no Contact, User or orders); such browsers resolve to anonymous customers and are never activatable."),
-    ("Parked sources", "Pega, Sprinklr and Google Trends harmonized files are frozen inputs; curated Trends tables are rebuilt by build_curated_synthetic.py. Trends data ends June 2026."),
+    ("Parked sources", "Sprinklr's harmonized file is a frozen input. Pega and Google Trends are built from raw since 2026-11-26."),
     ("Reproducibility", "Every generated layer rebuilds from the specs alone and reproduces byte for byte; raw tests restore the full sample when they finish."),
     ("Clickstream event_category", "Raw eventCategory (navigation / discovery / engagement / commerce) is harmonized event_category; the product category in eventProperties{category} is event_product_category. They had collided and the product category overwrote the event category; the harmonized model builder now refuses such collisions."),
     ("Diagrams", "ERDs per layer and a table-level lineage diagram are generated (scripts/build_diagrams.py -> data_model/erd/) from the workbook's relationship, catalogue and usage data, and validated with the Mermaid renderer."),
@@ -547,12 +547,13 @@ OPEN_DECISIONS = [
     ("OD11", "Golden - identity wording", "Resolution in curated (A) or golden (B)?", "Decided"),
     ("OD12", "Test data volume", "Keep 50 customers or scale each profile? Decided: 10 users per profile (170 known + 10 anonymous).", "Decided"),
     ("OD13", "Golden - lifecycle", "Add a lifecycle column (new / active / lapsing / lapsed) to customer_360? P07 Drifting Away expects 'lapsed'.", "Open"),
-    ("OD14", "Market evidence", "Bring Google Trends back in scope (series ends June 2026, so HS01 market evidence reads 'no market data')?", "Open"),
+    ("OD14", "Market evidence", "Decided 2026-11-26: Google Trends is back in scope with a raw extract that covers the window (see OD20).", "Decided"),
     ("OD15", "Validation volume", "Scale positive profiles toward the brief's 15-25 per scenario when use cases enter validation?", "Open"),
     ("OD16", "Columns not carried to curated", "Decided 2026-11-26: Salesforce housekeeping columns (created / modified by, system modstamp, owner, account, pricebook ids, last viewed / referenced, geocode accuracy, display URL, unit of measure, status code, User UI settings, page environment / hostname / load time) and the User's joined person block (email, name, phone, address: it can belong to another person) are excluded at harmonize (55 columns). Every remaining column no stage reads is labelled 'Kept for tracing' (lineage, ids, references, raw copies) or 'Analysis only' (sheets Column Usage and Column Dictionary).", "Decided"),
     ("OD17", "Identity before curated; customer_id on curated tables", "Decided 2026-11-26: identity resolution runs as its own stage right after harmonize (build_identity.py, identity mappings on harmonized tables); every curated customer-level table carries customer_id and identity_match_rule. Replaces 'behaviour rows hold identity references, never customer_id'. Ids are recomputed every run; restate affected rows once loads are incremental (G16).", "Decided"),
     ("OD18", "Pega consumer care in scope", "Decided 2026-11-26: Pega service requests are a source (contract pega_service_request). Cases are generated from each customer's behaviour (customer-care credits and returns have their case) and segment (P15 taste complaint about the favourite, P09 family pack too big, P13 comparison questions, control P20 delivery failures). Identity through email and phone; consumers not in the CRM stay unresolved. Curated engagement.service_case, signal customer_service_monthly, evidence HS05_CARE_FAVOURITE_QUALITY, HS02_CARE_LARGE_PACK_FIT, HS09_CARE_COMPARISON_QUESTIONS and counter HS05_COUNTER_SERVICE_FAILURE (service failures on the favourite).", "Decided"),
     ("OD19", "Harmonized columns curated does not read", "Decided 2026-11-26: harmonized stays the full, clean copy of each source; columns are not dropped because curated does not read them today or because they are empty in synthetic data. Each kept column says why (harmonize spec column_roles -> schema x-role): identity (names, addresses, ids and merge links identity may need), audit (the raw value next to a value-mapped column, derived) or reserved (record dates for incremental loads G16, recency, bounces). Harmonize reports a fill-rate profile and lists columns under 5% filled; a column is dropped (exclude) only when the client's real extract confirms the source never delivers it, or it has no use: Contact Description (free text that may hold personal data) and OtherLatitude / OtherLongitude (geocodes of the second address) are excluded at harmonize and stay in raw. Sheet Column Usage: Role, Why kept, Filled.", "Decided"),
+    ("OD20", "Google Trends in scope as market context", "Decided 2026-11-26: Google Trends is a source (contract google_trends, monthly full extract, 24 months of history, the current month partial). Harmonized keeps every tracked keyword; curated search_interest_monthly and search_interest_theme_monthly are built from it and the keyword theme map, now a catalogue (data_model/signal_model/keyword_theme_map.csv, kept by the insights team with valid_from). Market evidence is read per product category the customer bought; it is supporting only, so it never qualifies a use case or moves an audience. US carries the HS01 pattern, GB is the negative control (no GB customers). Phase 1 covers HS01; HS04 / HS03 / HS02 / HS09 / HS10 market rules come later.", "Decided"),
 ]
 
 # ============================================================================ v2: conceptual and business views
@@ -578,8 +579,8 @@ SUBJECT_AREAS = [  # subject area, definition, entities (curated / golden), main
     ("Reference & catalogues", "Governed lists that drive the rules: content topics, value maps, indicators, evidence rules, use cases, audiences.",
      "content_topic_catalog, value_maps, indicator_catalog, hs_evidence_catalog, use_case_catalog, audiences", "data_model/ (version controlled)",
      "What does a value mean, and which rule uses it?"),
-    ("Market intelligence (parked)", "Search interest by theme and market (Google Trends); not in the current scope.",
-     "search_interest_monthly, search_interest_theme_monthly", "Google Trends (frozen harmonized input)", "Is the theme rising in the market?"),
+    ("Market intelligence", "Search interest by keyword, theme, category and market (Google Trends): market context read per customer category, never a person-level claim.",
+     "search_interest_monthly, search_interest_theme_monthly", "Harmonized google_trends + keyword_theme_map catalogue (build_curated_market.py)", "Is the theme rising in the market, in the categories this customer buys?"),
 ]
 
 GLOSSARY = [  # term, definition, where it lives
@@ -723,7 +724,7 @@ for e in evidence:
         continue
     if e["evidence_source"] == "market":
         lineage.append([e["use_case"], e["evidence_code"], e["strength"], "support", "market", "(market theme)", e["rule"],
-                        "curated.intelligence.search_interest_theme_monthly", "theme_direction", "parked source", "Google Trends (parked)"])
+                        "curated.intelligence.search_interest_theme_monthly", "theme_direction", "harmonized.google_trends.search_volume_index", "Google Trends export"])
         continue
     for code in [x for x in e["indicators"].split(";") if x]:
         ind = ind_by[code]
@@ -828,6 +829,15 @@ for row in h2c:
         for tk in tok:
             if tk:
                 used_h[(st, tk)].add(f"{row[3]} (row condition)")
+# market context: build_curated_market.py reads harmonized google_trends (the curated market schemas name the columns)
+for mt in ("search_interest_monthly", "search_interest_theme_monthly"):
+    ms_ = js(SCH / "curated/intelligence/market_intelligence" / f"{mt}.schema.json")
+    for mc, mp in ms_["properties"].items():
+        for src_ in mp.get("x-source-columns", []):
+            if src_.startswith("harmonized.google_trends."):
+                hc_ = src_.split(".")[-1]
+                used_h[("google_trends", hc_)].add(f"{mt}.{mc}")
+                h_kind[("google_trends", hc_)].add((f"{mt}.{mc}", "Direct" if mp.get("x-derivation", "").startswith("pass-through") else "Derived"))
 plaus_tabs, plaus_cols = code_refs("check_plausibility.py", None)
 raw_of = {(x[3], x[4]): x[1] for x in r2h if x[4]}                       # harmonized column -> raw field
 std_copy = {}                                                             # raw field -> standardized harmonized column
@@ -932,7 +942,7 @@ for (L, t_), cols in cols_of.items():
                 down |= {f"{x[3]}.{x[4]}" for x in hits}
         elif L == "Harmonized":
             if used_h.get((t_, c_)):
-                readers.append("build_curated_domain.py")
+                readers.append("build_curated_market.py" if t_ == "google_trends" else "build_curated_domain.py")
                 down |= {x for x in used_h[(t_, c_)] if "(row condition)" not in x}
                 if any("(row condition)" in x for x in used_h[(t_, c_)]):
                     rules.add("curated row condition")
@@ -987,7 +997,7 @@ for t_ in sorted(hop3):
 # ---- table usage
 WRITER = {"Raw": "source extract (datagen in test)", "Harmonized": "harmonize.py", "Golden": "build_golden.py"}
 GLUE = {"harmonize.py": "cdf-harmonize", "build_identity.py": "cdf-identity", "build_curated_domain.py": "cdf-curated_domain", "build_curated_signals.py": "cdf-curated_signals",
-        "build_golden.py": "cdf-golden", "check_plausibility.py": "cdf-plausibility", "build_curated_synthetic.py": "cdf-curated_market"}
+        "build_golden.py": "cdf-golden", "check_plausibility.py": "cdf-plausibility", "build_curated_market.py": "cdf-curated_market"}
 ATHENA_DB = {"Harmonized": "cdf_harmonized", "Curated": "cdf_curated", "Golden": "cdf_golden"}
 table_usage = []
 for row in catalog:
@@ -1258,7 +1268,7 @@ ind_rows = [["Indicator", i["indicator_code"], i["source_domain"], i["source_tab
 ev_rows = [["Evidence", e["evidence_code"], e["evidence_source"], e["evidence_level"],
             ("counter" if e["is_counter_evidence"] == "true" else "support") + f" / {e.get('strength', '')}",
             e["rule"], "", e["brief_requirement"], e["use_case"], e["indicators"],
-            "Parked source (Google Trends)" if e["evidence_source"] == "market" else ""] for e in evidence]
+            "Market context (Google Trends), read per category the customer bought" if e["evidence_source"] == "market" else ""] for e in evidence]
 table(ws, ["Kind", "Code", "Source domain", "Source table / level", "Value type / role / strength", "Formula / rule", "Threshold", "Description", "Used by",
            "Indicators", "Note"], ind_rows + ev_rows, [11, 32, 13, 30, 14, 70, 10, 50, 14, 34, 26], wrap={5, 7, 9}, freeze_cols=2)
 
@@ -1412,7 +1422,7 @@ ws = sheet("Lineage Audit", "Curated domain: lineage audit",
            "Every curated domain column classified: traced (from raw), traced through a value map, traced with a fallback, structural (names the raw field the row came from), derived (identity, state changes), lineage, assumed or not delivered (none left). Every curated row is also traced to its harmonized and raw record. Generated by scripts/audit_lineage.py; run as a test.", "C55A11")
 table(ws, audit[0], audit[1:], [12, 22, 26, 16, 40, 40, 70, 40], wrap={4, 5, 6, 7}, freeze_cols=3)
 ws = sheet("Downstream Lineage", "Signals and golden: lineage audit",
-           "Every signal and golden column: its source columns, the class of its chain (traced to raw, catalogue / parameter, derived, previous run, or synthetic market data where the parked Google Trends source is involved) and the raw fields it reaches. Stored values are also recomputed independently from curated. Generated by scripts/audit_downstream_lineage.py; run as a test.", "C55A11")
+           "Every signal and golden column: its source columns, the class of its chain (traced to raw, catalogue / parameter, derived or previous run) and the raw fields it reaches. Stored values are also recomputed independently from curated. Generated by scripts/audit_downstream_lineage.py; run as a test.", "C55A11")
 table(ws, down[0], down[1:], [10, 26, 30, 30, 60, 60, 30], wrap={4, 5, 6}, freeze_cols=3)
 
 # ---------------------------------------------------------------- Change Log
@@ -1433,7 +1443,8 @@ table(ws, ["Version", "Date", "Change", "Repo commit"],
        ["3.1", "2026-11-26", "Pega feed checks and identity realism: plausibility rules PL21-PL26 (case dates, status vs resolution, order and product references, case before the care refund); consumers present themselves like real callers (no email on many calls, another email, capitals, no phone on digital contacts); Contact primary phone as an identifier; email and phone linked both ways on a case (a different email resolves through the phone, via_linked_record); the export's duplicate request rows declared as a known defect and quarantined; service failures counted once per order from the case or its refund.", "source/pega @ 7080e3f"],
        ["3.2", "2026-11-26", "Pega lifecycle, use cases and activation guard: Pega standard statuses (Pending-Investigation for quality complaints, Pending-Customer, Resolved-Withdrawn with No Action), Replacement for bloom, follow-up requests with parent_service_request_id (curated service_case.parent_case_id, rule PL27); care evidence HS04_CARE_SOURCING_QUESTIONS (P04) and HS10_CARE_SUITABILITY_QUESTIONS (P14), compliments (P16, golden only); customer_service_monthly sourcing / suitability questions, compliments, follow-ups; customer_360 has_open_complaint, care_follow_ups_window, care_compliments_window; customer_audience.suppression_reason (open care complaint holds activation); richer verbatims; identity_tolerance for care evidence lost to unresolved cases.", "main @ 9f8f2e8"],
        ["3.3", "2026-11-26", "Reopened Pega cases in the full load: raw service_request_reopen_count, service_request_first_resolved_on, service_request_last_reopened_on (Pega keeps them on the case); curated service_case.reopen_count / first_resolved_at / last_reopened_at; rules PL28-PL29; signal customer_service_monthly.reopened_cases; a reopened service failure counts once more (the fix failed); customer_360.care_reopened_cases_window; P20 refunds that never arrive. Daily change-only deliveries (G16) stay for the incremental layer.", "main @ 1d722a7"],
-       [VERSION, AS_OF, "Why harmonized columns are kept (OD19): harmonize specs declare column_roles (identity, reserved; audit derived from the value maps), written to the harmonized schemas as x-role / x-role-reason; Column Usage gains Role, Why kept, Filled and a sparse flag (under 5%); Column Changes gives the role reason; harmonize run report (and the raw-to-harmonized notebook) report a fill-rate profile and sparse_columns. Contact Description, OtherLatitude and OtherLongitude dropped at harmonize (stay in raw); contact_point no longer maps the second address geocodes.", f"{BRANCH} @ {COMMIT}"]],
+       ["3.4", "2026-11-26", "Why harmonized columns are kept (OD19): harmonize specs declare column_roles (identity, reserved; audit derived from the value maps), written to the harmonized schemas as x-role / x-role-reason; Column Usage gains Role, Why kept, Filled and a sparse flag (under 5%); Column Changes gives the role reason; harmonize run report (and the raw-to-harmonized notebook) report a fill-rate profile and sparse_columns. Contact Description, OtherLatitude and OtherLongitude dropped at harmonize (stay in raw); contact_point no longer maps the second address geocodes.", "main @ 6c1104b"],
+       [VERSION, AS_OF, "Google Trends in scope (OD20): source contract google_trends (month as text, is_partial), datagen extract (US HS01 pattern, GB control, seasonality), harmonize spec, rules PL30-PL33, curated market tables built from harmonized (build_curated_market.py replaces the synthetic curated generator), keyword_theme_map moved to the signal_model catalogue, HS01 market evidence read per category the customer bought, realism R21-R22, every signal and golden column traced to raw (no synthetic market data).", f"{BRANCH} @ {COMMIT}"]],
       [10, 12, 110, 30], wrap={2})
 
 # ---------------------------------------------------------------- README content
@@ -1443,8 +1454,8 @@ for col, w in zip("ABCDEFGH", [26, 16, 16, 16, 60, 4, 4, 12]):
 meta = [("Client", CLIENT), ("Version", VERSION), ("As of", AS_OF), ("Repository", f"{BRANCH} @ {COMMIT}"),
         ("Generated by", "scripts/build_data_model_workbook.py (do not edit by hand; edit the model files and regenerate)"),
         ("Status doc", DOC_URL),
-        ("In scope", "Salesforce Contact, User, Product2, Order, OrderItem; web clickstream"),
-        ("Parked", "Google Trends (google_trends), Sprinklr (social_interactions)")]
+        ("In scope", "Salesforce Contact, User, Product2, Order, OrderItem; web clickstream; Pega service requests; Google Trends"),
+        ("Parked", "Sprinklr (social_interactions)")]
 r = 4
 for k, v in meta:
     ws.cell(row=r, column=1, value=k).font = Font(name=F, size=10, bold=True)

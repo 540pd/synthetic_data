@@ -1,11 +1,34 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "google_trends",
-  "x-source-file": "google_trends_20261118_1.csv",
-  "x-file-format": "csv",
-  "x-sample-file": "data/sample/intelligence/market_intelligence/google_trends/search_trends/google_trends_20261118_1.csv",
-  "x-inferred-from-rows": 100,
-  "type": "object",
+  "description": "Raw source contract: google_trends search_trends as delivered for client cpg_demo.",
+  "x-schema-kind": "source_contract",
+  "x-layer": "raw",
+  "x-client": "cpg_demo",
+  "x-source-system": "google_trends",
+  "x-source-object": "search_trends",
+  "x-contract-version": "2.0.0",
+  "x-composed-from": [
+    "data_model/source_contracts/google_trends/standard/search_trends.fields.csv",
+    "data_model/source_contracts/google_trends/clients/cpg_demo/search_trends.extract.json"
+  ],
+  "x-file-pattern": "google_trends_<yyyymmdd>_<n>.csv",
+  "x-delivery": {
+    "format": "csv",
+    "encoding": "UTF-8",
+    "delimiter": ",",
+    "header": true,
+    "null": "empty string",
+    "datetime": "YYYY-MM-DD hh:mm:ss",
+    "cadence": "monthly full extract: 24 months of history per keyword and market, the current month partial"
+  },
+  "x-primary-key": [
+    "keyword",
+    "market_code",
+    "date"
+  ],
+  "x-consumer-link": "Market data: no person in it. It is joined to customers by market (the customer's mailing country) and product category, never by identity.",
+  "x-identity-fields": {},
   "x-column-order": [
     "keyword",
     "market_code",
@@ -14,108 +37,121 @@
     "data_source",
     "date",
     "trend_score",
-    "search_volume_index"
+    "search_volume_index",
+    "is_partial"
   ],
-  "properties": {
-    "keyword": {
-      "type": "string",
-      "examples": [
-        "high protein snacks",
-        "healthy snacks",
-        "greek yogurt"
-      ]
-    },
-    "market_code": {
-      "type": "string",
-      "examples": [
-        "US",
-        "FR",
-        "IN"
-      ],
-      "enum_observed": [
-        "FR",
-        "GB",
-        "IN",
-        "US"
-      ]
-    },
-    "magnitude": {
-      "type": "integer",
-      "examples": [
-        "-25",
-        "-28",
-        "-40"
-      ],
-      "minimum_observed": -40.0,
-      "maximum_observed": -9.0
-    },
-    "category": {
-      "type": "string",
-      "examples": [
-        "Snacks",
-        "Dairy & Alternatives",
-        "Coffee & Tea"
-      ],
-      "enum_observed": [
-        "Beverages",
-        "Biscuits",
-        "Breakfast Foods",
-        "Chocolate",
-        "Coffee & Tea",
-        "Confectionery",
-        "Dairy & Alternatives",
-        "Household Care",
-        "Personal Care",
-        "Snacks"
-      ]
-    },
-    "data_source": {
-      "type": "string",
-      "examples": [
-        "Synthetic — Google Trends-style"
-      ],
-      "enum_observed": [
-        "Synthetic — Google Trends-style"
-      ]
-    },
-    "date": {
-      "format": "month-year (Mon YYYY)",
-      "type": "string",
-      "examples": [
-        "Feb 2025",
-        "Mar 2025",
-        "Oct 2025"
-      ]
-    },
-    "trend_score": {
-      "type": "number",
-      "examples": [
-        "0",
-        "2",
-        "4"
-      ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 32.0
-    },
-    "search_volume_index": {
-      "type": "integer",
-      "examples": [
-        "75",
-        "72",
-        "60"
-      ],
-      "minimum_observed": 44.0,
-      "maximum_observed": 91.0
-    }
-  },
+  "x-standard-fields-not-delivered": [],
+  "x-known-delivery-issues": [
+    "The month is delivered as text ('Feb 2025'), not a date: harmonize converts it to the first day of the month.",
+    "The export also tracks keywords outside the client's categories (e.g. laundry detergent); harmonize keeps them, curated uses only keywords in the keyword theme map."
+  ],
+  "x-expected-defects": [],
+  "type": "object",
   "required": [
     "keyword",
     "market_code",
     "magnitude",
-    "category",
-    "data_source",
     "date",
     "trend_score",
-    "search_volume_index"
-  ]
+    "search_volume_index",
+    "is_partial"
+  ],
+  "properties": {
+    "keyword": {
+      "type": "string",
+      "description": "Search term as tracked in the export (one series per keyword and market)",
+      "x-sf-api-name": "keyword",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key"
+    },
+    "market_code": {
+      "type": "string",
+      "description": "Market (ISO 3166-1 alpha-2 country code) the series is measured in",
+      "x-sf-api-name": "market_code",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key"
+    },
+    "magnitude": {
+      "pattern": "^-?\\d+$",
+      "type": "string",
+      "description": "Change in interest versus the same month a year earlier (index points; 0 when there is no year-earlier month)",
+      "x-sf-api-name": "magnitude",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "measure"
+    },
+    "category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Google Trends category of the keyword (e.g. Chocolate / Biscuits / Beauty & Fitness)",
+      "x-sf-api-name": "category",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "context"
+    },
+    "data_source": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Name of the export tool",
+      "x-sf-api-name": "data_source",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "context"
+    },
+    "date": {
+      "pattern": "^(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \\d{4}$",
+      "type": "string",
+      "description": "Month of the data point (text 'Mon YYYY')",
+      "x-sf-api-name": "date",
+      "x-sf-type": "month",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key"
+    },
+    "trend_score": {
+      "pattern": "^-?\\d+$",
+      "type": "string",
+      "description": "Momentum score 0-100 from the export tool: 50 = flat; above 50 rising over the last 3 months",
+      "x-sf-api-name": "trend_score",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "measure"
+    },
+    "search_volume_index": {
+      "pattern": "^-?\\d+$",
+      "type": "string",
+      "description": "Google Trends interest over time 0-100: relative to the series' own peak (100) in the exported period; compare changes within a series not levels across keywords",
+      "x-sf-api-name": "search_volume_index",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "measure"
+    },
+    "is_partial": {
+      "enum": [
+        "true",
+        "false"
+      ],
+      "type": "string",
+      "description": "true for the current month: Google marks it incomplete until the month ends",
+      "x-sf-api-name": "is_partial",
+      "x-sf-type": "boolean",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "measure"
+    }
+  },
+  "additionalProperties": false
 }
