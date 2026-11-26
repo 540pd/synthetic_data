@@ -48,7 +48,9 @@ The recommended sequence is G01 and G02 first, because they are the likeliest so
 
 Each gap follows the returns pattern: model first (contracts, curated fields, signals), then data at a benchmarked rate, then a realism benchmark, a plausibility rule where one applies, and a control profile. Existing profiles must keep passing.
 
-## Proposed model change: identity (discussed 2026-11-26, not implemented)
+## Proposed model change: identity (discussed 2026-11-26; built on branch identity/customer-id)
+
+**Status 2026-11-26: built on branch identity/customer-id (commit b9b3956), not yet merged.** Identity is now its own stage right after harmonize: scripts/build_identity.py collects identifiers from the harmonized tables (identity mappings in data_model/mappings/cpg_demo/identity/) and writes identity_link, customer_identity_map and customer_registry. The curated domain then stamps customer_id and identity_match_rule on individual, contact_point, consent, profile_attribute, login, loyalty_membership, sales_order, sales_order_line, digital_session and digital_event. Every row has a customer_id except the 4 internal staff logins. Signals and golden read it directly and their output is byte-identical. Recorded as decision OD17. Still open from this proposal: renaming identity_link to identifier_sighting, persistent ids across runs with a customer_id history, and the standard UUID format.
 
 The proposal is to split identity_link into input and output, and to stamp the resolved customer_id on every curated behaviour table. It was discussed and agreed in principle, but parked: it reverses an earlier decision, so it needs its own decision-log entry before any build.
 
