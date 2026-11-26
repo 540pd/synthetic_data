@@ -211,7 +211,10 @@
     "LastReferencedDate",
     "LastViewedDate",
     "MailingGeocodeAccuracy",
-    "OtherGeocodeAccuracy"
+    "OtherGeocodeAccuracy",
+    "Description",
+    "OtherLatitude",
+    "OtherLongitude"
   ],
   "rename": {
     "Id": "contact_id",

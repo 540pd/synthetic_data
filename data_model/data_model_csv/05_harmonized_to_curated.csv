@@ -156,9 +156,7 @@ contact,,customer,contact_point,is_primary,boolean,Constant,constant false,other
 contact,,customer,contact_point,is_primary,boolean,Constant,constant true,"mailing address | when any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is not null","C02, C04"
 contact,,customer,contact_point,is_primary,boolean,Constant,constant false,"other address | when any of other_street, other_city, other_postal_code, other_country is not null","C02, C04"
 contact,mailing_latitude,customer,contact_point,latitude,number,Direct,mailing_latitude,"mailing address | when any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is not null",C04
-contact,other_latitude,customer,contact_point,latitude,number,Direct,other_latitude,"other address | when any of other_street, other_city, other_postal_code, other_country is not null",C04
 contact,mailing_longitude,customer,contact_point,longitude,number,Direct,mailing_longitude,"mailing address | when any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is not null",C04
-contact,other_longitude,customer,contact_point,longitude,number,Direct,other_longitude,"other address | when any of other_street, other_city, other_postal_code, other_country is not null",C04
 contact,phone,customer,contact_point,phone_number,string,Direct,phone,phone | when phone is not null,C04
 contact,mobile_phone,customer,contact_point,phone_number,string,Direct,mobile_phone,mobile | when mobile_phone is not null,C04
 contact,home_phone,customer,contact_point,phone_number,string,Direct,home_phone,home phone | when home_phone is not null,C04

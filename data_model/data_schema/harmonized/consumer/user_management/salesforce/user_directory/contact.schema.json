@@ -30,7 +30,6 @@
     "gender",
     "birth_date",
     "lead_source",
-    "description",
     "email",
     "phone",
     "mobile_phone",
@@ -52,8 +51,6 @@
     "other_state",
     "other_postal_code",
     "other_country",
-    "other_latitude",
-    "other_longitude",
     "is_deleted",
     "created_date",
     "last_modified_date",
@@ -299,21 +296,6 @@
       },
       "x-role": "audit",
       "x-role-reason": "Raw value kept next to the value-mapped acquisition_channel: audits the value map (PL20)"
-    },
-    "description": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Free-text description",
-      "x-harmonized-type": "string",
-      "x-raw-field": "Description",
-      "x-standardization": {
-        "from": "Description",
-        "transform": [
-          "trim"
-        ]
-      }
     },
     "email": {
       "type": [
@@ -665,36 +647,6 @@
       },
       "x-role": "identity",
       "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
-    },
-    "other_latitude": {
-      "type": [
-        "number",
-        "null"
-      ],
-      "description": "Other latitude",
-      "x-harmonized-type": "number",
-      "x-raw-field": "OtherLatitude",
-      "x-standardization": {
-        "from": "OtherLatitude",
-        "transform": [
-          "to_number"
-        ]
-      }
-    },
-    "other_longitude": {
-      "type": [
-        "number",
-        "null"
-      ],
-      "description": "Other longitude",
-      "x-harmonized-type": "number",
-      "x-raw-field": "OtherLongitude",
-      "x-standardization": {
-        "from": "OtherLongitude",
-        "transform": [
-          "to_number"
-        ]
-      }
     },
     "is_deleted": {
       "type": "boolean",

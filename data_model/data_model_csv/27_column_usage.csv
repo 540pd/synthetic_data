@@ -83,7 +83,7 @@ Raw,contact,Birthdate,Used downstream,,,,,harmonize.py,contact.birth_date,,1
 Raw,contact,CreatedById,Analysis only,,,,,,,,0
 Raw,contact,CreatedDate,Used downstream,,,,,harmonize.py,contact.created_date,,1
 Raw,contact,Declared_Preferences__c,Used downstream,,,,,harmonize.py,contact.declared_preferences,,1
-Raw,contact,Description,Used downstream,,,,,harmonize.py,contact.description,,1
+Raw,contact,Description,Analysis only,,,,,,,,0
 Raw,contact,DoNotCall,Used downstream,,,,,harmonize.py,contact.do_not_call,,1
 Raw,contact,Email,Used downstream,,,,,harmonize.py,contact.email,,1
 Raw,contact,EmailBouncedDate,Used downstream,,,,,harmonize.py,contact.email_bounced_date,,1
@@ -133,8 +133,8 @@ Raw,contact,Name,Used downstream,,,,,harmonize.py,contact.full_name,,1
 Raw,contact,OtherCity,Used downstream,,,,,harmonize.py,contact.other_city,,1
 Raw,contact,OtherCountry,Used downstream,,,,,harmonize.py,contact.other_country,,1
 Raw,contact,OtherGeocodeAccuracy,Analysis only,,,,,,,,0
-Raw,contact,OtherLatitude,Used downstream,,,,,harmonize.py,contact.other_latitude,,1
-Raw,contact,OtherLongitude,Used downstream,,,,,harmonize.py,contact.other_longitude,,1
+Raw,contact,OtherLatitude,Analysis only,,,,,,,,0
+Raw,contact,OtherLongitude,Analysis only,,,,,,,,0
 Raw,contact,OtherPhone,Used downstream,,,,,harmonize.py,contact.other_phone; contact.other_phone_raw,,2
 Raw,contact,OtherPostalCode,Used downstream,,,,,harmonize.py,contact.other_postal_code,,1
 Raw,contact,OtherState,Used downstream,,,,,harmonize.py,contact.other_state,,1
@@ -517,7 +517,6 @@ Harmonized,contact,birth_date,Used downstream,identity,"Identity: the person's i
 Harmonized,contact,contact_id,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,consent.consent_id; consent.individual_id; consent.subject_ref; contact_point.contact_point_id; contact_point.individual_id; identity_link.id_value; identity_link.id_value_raw; identity_link.linked_via; individual.individual_id; loyalty_membership.individual_id; loyalty_membership.membership_id; profile_attribute.individual_id,plausibility rules,13
 Harmonized,contact,created_date,Used downstream,reserved,"Kept for later: record dates for incremental loads (G16), activity recency and email bounces for contactability",1.0,,build_curated_domain.py; check_plausibility.py,identity_link.first_seen_at; individual.source_created_at,plausibility rules,3
 Harmonized,contact,declared_preferences,Used downstream,,,0.579,,build_curated_domain.py,profile_attribute.attribute_value,curated row condition,2
-Harmonized,contact,description,Analysis only,,,0.0,sparse,,,,0
 Harmonized,contact,do_not_call,Used downstream,,,1.0,,build_curated_domain.py,consent.status,curated row condition,2
 Harmonized,contact,email,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",1.0,,build_curated_domain.py,contact_point.email_address; identity_link.id_value; identity_link.id_value_raw,curated row condition,4
 Harmonized,contact,email_bounced_date,Used downstream,reserved,"Kept for later: record dates for incremental loads (G16), activity recency and email bounces for contactability",0.0,sparse,build_curated_domain.py,contact_point.bounced_at; contact_point.is_bounced,,2
@@ -564,8 +563,6 @@ Harmonized,contact,mobile_phone,Used downstream,identity,"Identity: the person's
 Harmonized,contact,mobile_phone_raw,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",1.0,,build_curated_domain.py,contact_point.phone_raw; identity_link.id_value_raw,,2
 Harmonized,contact,other_city,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.0,sparse,build_curated_domain.py,contact_point.city,,1
 Harmonized,contact,other_country,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.0,sparse,build_curated_domain.py,contact_point.country_code,curated row condition,2
-Harmonized,contact,other_latitude,Used downstream,,,0.0,sparse,build_curated_domain.py,contact_point.latitude,,1
-Harmonized,contact,other_longitude,Used downstream,,,0.0,sparse,build_curated_domain.py,contact_point.longitude,,1
 Harmonized,contact,other_phone,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.0,sparse,build_curated_domain.py,contact_point.phone_number,curated row condition,2
 Harmonized,contact,other_phone_raw,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.0,sparse,build_curated_domain.py,contact_point.phone_raw,,1
 Harmonized,contact,other_postal_code,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.0,sparse,build_curated_domain.py,contact_point.postal_code,,1

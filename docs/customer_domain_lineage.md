@@ -256,8 +256,6 @@ A way to reach a person: an email, a phone number or a postal address.
 | 7 | state_code | other_state -> upper, keep_if ^[A-Z0-9]{1,3}$ | other_state (trim) | OtherState (string) | (no rows in this build) |
 | 7 | postal_code | other_postal_code | other_postal_code (trim) | OtherPostalCode (string) | (no rows in this build) |
 | 7 | country_code | other_country -> map country_name_to_iso2 | other_country (trim) | OtherCountry (string) | (no rows in this build) |
-| 7 | latitude | other_latitude | other_latitude (to_number) | OtherLatitude (double) | (no rows in this build) |
-| 7 | longitude | other_longitude | other_longitude (to_number) | OtherLongitude (double) | (no rows in this build) |
 | 7 | is_primary | fixed value false | — | — | (no rows in this build) |
 
 **Set from the identity stage** (scripts/build_identity.py runs before the curated domain).

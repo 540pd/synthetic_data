@@ -5,7 +5,6 @@ contact,Birthdate,date,contact,birth_date,date,"Renamed, Type cast",Birthdate ->
 contact,Id,id,contact,contact_id,string,Renamed,Id -> trim,"D01, T01",none,Record Id (15/18-char Salesforce Id; key prefix 003)
 contact,CreatedDate,datetime,contact,created_date,datetime,Type cast,CreatedDate -> to_datetime_utc,T11,none,Created timestamp
 contact,Declared_Preferences__c,multipicklist,contact,declared_preferences,string,Direct,Declared_Preferences__c -> trim,T01,none,Zero-party preferences stated by the consumer (preference centre / signup)
-contact,Description,textarea,contact,description,string,Direct,Description -> trim,T01,none,Free-text description
 contact,DoNotCall,boolean,contact,do_not_call,boolean,Type cast,DoNotCall -> to_bool,T09,none,Do-not-call flag
 contact,Email,email,contact,email,string,Standardized,Email -> trim -> lower,"T01, T02",direct,Primary email
 contact,EmailBouncedDate,datetime,contact,email_bounced_date,datetime,Type cast,EmailBouncedDate -> to_datetime_utc,T11,none,Bounce timestamp
@@ -52,8 +51,6 @@ contact,MobilePhone,phone,contact,mobile_phone,string,Standardized,MobilePhone -
 contact,MobilePhone,phone,contact,mobile_phone_raw,string,Standardized copy,MobilePhone,D08,direct,MobilePhone exactly as delivered (the standardised E.164 value is in the matching column)
 contact,OtherCity,string,contact,other_city,string,Direct,OtherCity -> trim,T01,quasi,Other city
 contact,OtherCountry,string,contact,other_country,string,Direct,OtherCountry -> trim,T01,quasi,Other country
-contact,OtherLatitude,double,contact,other_latitude,number,Type cast,OtherLatitude -> to_number,T12,quasi,Other latitude
-contact,OtherLongitude,double,contact,other_longitude,number,Type cast,OtherLongitude -> to_number,T12,quasi,Other longitude
 contact,OtherPhone,phone,contact,other_phone,string,Standardized,OtherPhone -> e164,T15,direct,Other phone
 contact,OtherPhone,phone,contact,other_phone_raw,string,Standardized copy,OtherPhone,D08,direct,OtherPhone exactly as delivered (the standardised E.164 value is in the matching column)
 contact,OtherPostalCode,string,contact,other_postal_code,string,Direct,OtherPostalCode -> trim,T01,quasi,Other postal code
@@ -70,11 +67,14 @@ contact,Salutation,picklist,contact,salutation,string,Standardized,Salutation ->
 contact,Suffix,string,contact,suffix,string,Direct,Suffix -> trim,T01,direct,Name suffix
 contact,AccountId,reference,,,,Not carried,Excluded by harmonize spec,D02,none,Parent account (B2C orgs often use a household or person account)
 contact,CreatedById,reference,,,,Not carried,Excluded by harmonize spec,D02,none,Created by user
+contact,Description,textarea,,,,Not carried,Excluded by harmonize spec,D02,none,Free-text description
 contact,LastModifiedById,reference,,,,Not carried,Excluded by harmonize spec,D02,none,Last modified by user
 contact,LastReferencedDate,datetime,,,,Not carried,Excluded by harmonize spec,D02,none,Last referenced by current user
 contact,LastViewedDate,datetime,,,,Not carried,Excluded by harmonize spec,D02,none,Last viewed by current user
 contact,MailingGeocodeAccuracy,picklist,,,,Not carried,Excluded by harmonize spec,D02,none,Geocode accuracy
 contact,OtherGeocodeAccuracy,picklist,,,,Not carried,Excluded by harmonize spec,D02,none,Geocode accuracy
+contact,OtherLatitude,double,,,,Not carried,Excluded by harmonize spec,D02,quasi,Other latitude
+contact,OtherLongitude,double,,,,Not carried,Excluded by harmonize spec,D02,quasi,Other longitude
 contact,OwnerId,reference,,,,Not carried,Excluded by harmonize spec,D02,none,Internal user who owns the record (not the consumer)
 contact,SystemModstamp,datetime,,,,Not carried,Excluded by harmonize spec,D02,none,System modification timestamp
 salesforce_user,UserType,picklist,salesforce_user,account_type,string,"Standardized copy, Value mapped",UserType -> trim -> map(user_type_to_account_type),"D08, T01, T08",none,Account type (shared value list)

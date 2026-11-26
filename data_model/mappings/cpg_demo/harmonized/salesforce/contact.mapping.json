@@ -84,12 +84,6 @@
                 "trim"
               ]
             },
-            "description": {
-              "from": "Description",
-              "transform": [
-                "trim"
-              ]
-            },
             "email": {
               "from": "Email",
               "transform": [
@@ -215,18 +209,6 @@
               "from": "OtherCountry",
               "transform": [
                 "trim"
-              ]
-            },
-            "other_latitude": {
-              "from": "OtherLatitude",
-              "transform": [
-                "to_number"
-              ]
-            },
-            "other_longitude": {
-              "from": "OtherLongitude",
-              "transform": [
-                "to_number"
               ]
             },
             "is_deleted": {

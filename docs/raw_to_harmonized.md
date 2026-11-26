@@ -28,7 +28,7 @@ In the current run harmonize carries 78–88% of the Contact, Product2, Order, O
 
 | Table | Raw columns | Renamed | Flattened | Values transformed | Added | Dropped | Rows |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| contact | 71 | 3 | 0 | 37 | 7 | 9 | 180 |
+| contact | 71 | 3 | 0 | 37 | 7 | 12 | 180 |
 | salesforce_user | 165 | 2 | 0 | 7 | 2 | 153 | 184 |
 | salesforce_product | 28 | 3 | 0 | 10 | 2 | 5 | 16 |
 | salesforce_order | 39 | 1 | 0 | 13 | 3 | 7 | 1,847 |
@@ -49,7 +49,7 @@ Harmonized is the trusted copy of each source: clean, typed and validated, with 
 5. **The input to curated.** Curated mappings split or combine harmonized tables into domain entities such as individual, sales_order, digital_session and identity_link.
 6. **Lineage and replay.** Every row keeps its source record id and as_of_date, so any curated or golden value traces back to a raw record.
 
-**Columns curated does not read (decision OD19, 2026-11-26).** Harmonized keeps them, and each says why: 57 are kept for identity (names, addresses, ids and merge links identity may need), 19 for audit (the raw value next to a value-mapped column) and 14 for later (record dates for incremental loads, recency, bounces). The harmonize spec declares the roles (column_roles); the Column Usage sheet of the data model shows Role, Why kept and Filled. Harmonize also reports a fill rate per column and lists the columns under 5% filled. In synthetic data that list shows what the generator does not fill, so a column is dropped only when the client's real extract confirms the source never delivers it.
+**Columns curated does not read (decision OD19, 2026-11-26).** Harmonized keeps them, and each says why: 57 are kept for identity (names, addresses, ids and merge links identity may need), 19 for audit (the raw value next to a value-mapped column) and 14 for later (record dates for incremental loads, recency, bounces). The harmonize spec declares the roles (column_roles); the Column Usage sheet of the data model shows Role, Why kept and Filled. Harmonize also reports a fill rate per column and lists the columns under 5% filled. In synthetic data that list shows what the generator does not fill, so a column is dropped only when the client's real extract confirms the source never delivers it. Contact Description (free text that may hold personal data) and the second address's geocodes (OtherLatitude, OtherLongitude) are dropped at harmonize; they stay in raw.
 
 ## Where it lives
 

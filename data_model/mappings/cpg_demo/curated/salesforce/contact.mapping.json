@@ -327,12 +327,6 @@
                 }
               ]
             },
-            "latitude": {
-              "from": "other_latitude"
-            },
-            "longitude": {
-              "from": "other_longitude"
-            },
             "is_primary": {
               "const": false
             }

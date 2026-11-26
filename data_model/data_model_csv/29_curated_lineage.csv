@@ -154,8 +154,6 @@ customer,contact_point,7,other address,city,string,other_city,contact,other_city
 customer,contact_point,7,other address,state_code,string,"other_state -> upper, keep_if ^[A-Z0-9]{1,3}$",contact,other_state,trim,OtherState,string,,,(no rows in this build),State / province subdivision code (e.g. CA)
 customer,contact_point,7,other address,postal_code,string,other_postal_code,contact,other_postal_code,trim,OtherPostalCode,string,,,(no rows in this build),Postal code (leading zeros kept)
 customer,contact_point,7,other address,country_code,string,other_country -> map country_name_to_iso2,contact,other_country,trim,OtherCountry,string,,,(no rows in this build),ISO 3166-1 alpha-2
-customer,contact_point,7,other address,latitude,number,other_latitude,contact,other_latitude,to_number,OtherLatitude,double,,,(no rows in this build),Latitude
-customer,contact_point,7,other address,longitude,number,other_longitude,contact,other_longitude,to_number,OtherLongitude,double,,,(no rows in this build),Longitude
 customer,contact_point,7,other address,is_primary,boolean,fixed value false,,,,,,,,(no rows in this build),Primary contact point of its channel for this record
 customer,consent,1,email marketing (opt-out flag),consent_id,string,pattern salesforce:Contact:{contact_id}:email_marketing,contact,contact_id,trim,Id,id,00380000P09U004,00380000P09U004,salesforce:Contact:00380000P09U004:email_marketing,<source_system>:<source_object>:<source_record_id>:<channel>_<purpose>
 customer,consent,1,email marketing (opt-out flag),individual_id,string,pattern salesforce:Contact:{contact_id},contact,contact_id,trim,Id,id,00380000P09U004,00380000P09U004,salesforce:Contact:00380000P09U004,Individual the consent belongs to

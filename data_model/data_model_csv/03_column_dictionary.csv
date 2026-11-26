@@ -265,7 +265,7 @@ Raw,consumer / user_management,contact,11,Suffix,string,string,N,N,,direct,name,
 Raw,consumer / user_management,contact,12,Gender,string,picklist,N,N,,quasi,demographic,Male;Female;Nonbinary;Not Listed;Undisclosed,,Gender identity,,Built,Used downstream,harmonize.py
 Raw,consumer / user_management,contact,13,Birthdate,string,date,N,N,,quasi,demographic,,^\d{4}-\d{2}-\d{2}$,Date of birth,,Built,Used downstream,harmonize.py
 Raw,consumer / user_management,contact,14,LeadSource,string,picklist,N,N,,none,acquisition,Website Signup;Social;Promotion;Retail Partner;Referral;Sampling Event;Customer Care;Other,,How the contact was acquired,,Built,Used downstream,harmonize.py
-Raw,consumer / user_management,contact,15,Description,string,textarea,N,N,,none,other,,,Free-text description,,Built,Used downstream,harmonize.py
+Raw,consumer / user_management,contact,15,Description,string,textarea,N,N,,none,other,,,Free-text description,,Built,Analysis only,
 Raw,consumer / user_management,contact,16,Email,string,email,N,N,,direct,contact_point,,^[^@\s]+@[^@\s]+\.[^@\s]+$,Primary email,,Built,Used downstream,harmonize.py
 Raw,consumer / user_management,contact,17,Phone,string,phone,N,N,,direct,contact_point,,"^[+0-9 ().\-x]{7,25}$",Primary phone,,Built,Used downstream,harmonize.py
 Raw,consumer / user_management,contact,18,MobilePhone,string,phone,N,N,,direct,contact_point,,"^[+0-9 ().\-x]{7,25}$",Mobile phone,,Built,Used downstream,harmonize.py
@@ -288,8 +288,8 @@ Raw,consumer / user_management,contact,34,OtherCity,string,string,N,N,,quasi,add
 Raw,consumer / user_management,contact,35,OtherState,string,string,N,N,,quasi,address,,,Other state,,Built,Used downstream,harmonize.py
 Raw,consumer / user_management,contact,36,OtherPostalCode,string,string,N,N,,quasi,address,,,Other postal code,,Built,Used downstream,harmonize.py
 Raw,consumer / user_management,contact,37,OtherCountry,string,string,N,N,,quasi,address,,,Other country,,Built,Used downstream,harmonize.py
-Raw,consumer / user_management,contact,38,OtherLatitude,string,double,N,N,,quasi,address,,^-?\d+(\.\d+)?$,Other latitude,,Built,Used downstream,harmonize.py
-Raw,consumer / user_management,contact,39,OtherLongitude,string,double,N,N,,quasi,address,,^-?\d+(\.\d+)?$,Other longitude,,Built,Used downstream,harmonize.py
+Raw,consumer / user_management,contact,38,OtherLatitude,string,double,N,N,,quasi,address,,^-?\d+(\.\d+)?$,Other latitude,,Built,Analysis only,
+Raw,consumer / user_management,contact,39,OtherLongitude,string,double,N,N,,quasi,address,,^-?\d+(\.\d+)?$,Other longitude,,Built,Analysis only,
 Raw,consumer / user_management,contact,40,OtherGeocodeAccuracy,string,picklist,N,N,,none,address,Address;NearAddress;Block;Street;ExtendedZip;Zip;Neighborhood;City;County;State;Unknown,,Geocode accuracy,,Built,Analysis only,
 Raw,consumer / user_management,contact,41,IsDeleted,string,boolean,Y,N,,none,audit,true;false,,True if the record is in the recycle bin,,Built,Used downstream,harmonize.py
 Raw,consumer / user_management,contact,42,CreatedDate,string,datetime,Y,N,,none,audit,,^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$,Created timestamp,,Built,Used downstream,harmonize.py
@@ -694,63 +694,60 @@ Harmonized,consumer / user_management,contact,9,suffix,string,,N,N,,direct,,,,Na
 Harmonized,consumer / user_management,contact,10,gender,string,,N,N,,quasi,,,,Gender identity,,Built,Kept for tracing,
 Harmonized,consumer / user_management,contact,11,birth_date,date,,N,N,,quasi,,,,Date of birth,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,consumer / user_management,contact,12,lead_source,string,,N,N,,none,,,,How the contact was acquired,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,13,description,string,,N,N,,none,,,,Free-text description,,Built,Analysis only,
-Harmonized,consumer / user_management,contact,14,email,string,,N,N,,direct,,,,Primary email,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,15,phone,string,,N,N,,direct,,,,Primary phone,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,16,mobile_phone,string,,N,N,,direct,,,,Mobile phone,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,17,home_phone,string,,N,N,,direct,,,,Home phone,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,18,other_phone,string,,N,N,,direct,,,,Other phone,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,19,has_opted_out_of_email,boolean,,N,N,,none,,,,Email opt-out,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,20,do_not_call,boolean,,N,N,,none,,,,Do-not-call flag,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,21,email_bounced_reason,string,,N,N,,none,,,,Bounce reason,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,22,email_bounced_date,datetime,,N,N,,none,,,,Bounce timestamp,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,23,mailing_street,string,,N,N,,direct,,,,Mailing street,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,24,mailing_city,string,,N,N,,quasi,,,,Mailing city,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,25,mailing_state,string,,N,N,,quasi,,,,Mailing state (free text),,Built,Analysis only,
-Harmonized,consumer / user_management,contact,26,mailing_postal_code,string,,N,N,,quasi,,,,Mailing postal code,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,27,mailing_country,string,,N,N,,quasi,,,,Mailing country (free text),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,28,mailing_latitude,number,,N,N,,quasi,,,,Mailing latitude,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,29,mailing_longitude,number,,N,N,,quasi,,,,Mailing longitude,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,30,other_street,string,,N,N,,direct,,,,Other street,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,31,other_city,string,,N,N,,quasi,,,,Other city,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,32,other_state,string,,N,N,,quasi,,,,Other state,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,33,other_postal_code,string,,N,N,,quasi,,,,Other postal code,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,34,other_country,string,,N,N,,quasi,,,,Other country,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,35,other_latitude,number,,N,N,,quasi,,,,Other latitude,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,36,other_longitude,number,,N,N,,quasi,,,,Other longitude,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,37,is_deleted,boolean,,Y,N,,none,,,,True if the record is in the recycle bin,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,38,created_date,datetime,,Y,N,,none,,,,Created timestamp,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
-Harmonized,consumer / user_management,contact,39,last_modified_date,datetime,,Y,N,,none,,,,Last modified timestamp,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,40,last_activity_date,date,,N,N,,none,,,,Latest task/event due date,,Built,Analysis only,
-Harmonized,consumer / user_management,contact,41,declared_preferences,string,,N,N,,none,,,,Zero-party preferences stated by the consumer (preference centre / signup),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,42,preferences_updated_date,datetime,,N,N,,none,,,,When Declared_Preferences__c last changed (preserves time for change detection),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,43,preferred_category,string,,N,N,,none,,,,Categories the consumer said they are interested in,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,44,household_type,string,,N,N,,quasi,,,,Self-reported household composition,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,45,household_updated_date,datetime,,N,N,,quasi,,,,When Household_Type__c or Household_Size__c last changed,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,46,life_stage,string,,N,N,,quasi,,,,Self-reported life stage,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,47,life_stage_updated_date,date,,N,N,,quasi,,,,When Life_Stage__c last changed (life-transition signals),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,48,loyalty_member,boolean,,N,N,,none,,,,Enrolled in the loyalty programme,,Built,Used downstream,check_plausibility.py
-Harmonized,consumer / user_management,contact,49,loyalty_enrolled_date,date,,N,N,,none,,,,Loyalty enrolment date,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,50,loyalty_status_updated_date,datetime,,N,N,,none,,,,When Loyalty_Status__c or Loyalty_Tier__c last changed,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,51,loyalty_program,string,,N,N,,none,,,,Loyalty programme the Contact is enrolled in (empty when never enrolled),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
-Harmonized,consumer / user_management,contact,52,loyalty_points_balance,number,,N,N,,none,,,,Current points balance in the programme,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,53,marketing_opt_in,boolean,,N,N,,none,,,,Explicit marketing consent (opt-in),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,54,marketing_opt_in_date,datetime,,N,N,,none,,,,When marketing consent was last given or withdrawn,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,55,preferred_channel,string,,N,N,,none,,,,Preferred marketing channel,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,56,preferred_channel_updated_date,datetime,,N,N,,none,,,,When Preferred_Channel__c last changed,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,57,preferred_language,string,,N,N,,none,,,,Language the person prefers to be contacted in (locale code),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,58,salutation,string,,N,N,,none,,mr;ms;mrs;mx;dr;prof,,Salutation without punctuation,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,59,gender_identity,string,,N,N,,quasi,,female;male;nonbinary;not_listed;undisclosed,,Gender identity (shared value list),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,60,acquisition_channel,string,,N,N,,none,,website_signup;social;promotion;retail_partner;referral;sampling_event;customer_care;other;unknown,,Acquisition channel (shared value list),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,61,mailing_state_code,string,,N,N,,quasi,,,,Mailing state / province code,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,62,mailing_country_code,string,,N,N,,quasi,,,,"Mailing country ISO-2 (code, else mapped from the free-text country)",,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,63,household_size,integer,,N,N,,quasi,,,,Self-reported number of people in household,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,64,loyalty_tier,string,,N,N,,none,,none;bronze;silver;gold,,Loyalty tier,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
-Harmonized,consumer / user_management,contact,65,loyalty_status,string,,N,N,,none,,active;lapsed;cancelled,,Loyalty membership status,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
-Harmonized,consumer / user_management,contact,66,phone_raw,string,,N,N,,direct,,,,Phone exactly as delivered (the standardised E.164 value is in the matching column),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,67,mobile_phone_raw,string,,N,N,,direct,,,,MobilePhone exactly as delivered (the standardised E.164 value is in the matching column),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,68,home_phone_raw,string,,N,N,,direct,,,,HomePhone exactly as delivered (the standardised E.164 value is in the matching column),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,69,other_phone_raw,string,,N,N,,direct,,,,OtherPhone exactly as delivered (the standardised E.164 value is in the matching column),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,13,email,string,,N,N,,direct,,,,Primary email,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,14,phone,string,,N,N,,direct,,,,Primary phone,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,15,mobile_phone,string,,N,N,,direct,,,,Mobile phone,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,16,home_phone,string,,N,N,,direct,,,,Home phone,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,17,other_phone,string,,N,N,,direct,,,,Other phone,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,18,has_opted_out_of_email,boolean,,N,N,,none,,,,Email opt-out,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,19,do_not_call,boolean,,N,N,,none,,,,Do-not-call flag,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,20,email_bounced_reason,string,,N,N,,none,,,,Bounce reason,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,21,email_bounced_date,datetime,,N,N,,none,,,,Bounce timestamp,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,22,mailing_street,string,,N,N,,direct,,,,Mailing street,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,23,mailing_city,string,,N,N,,quasi,,,,Mailing city,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,24,mailing_state,string,,N,N,,quasi,,,,Mailing state (free text),,Built,Analysis only,
+Harmonized,consumer / user_management,contact,25,mailing_postal_code,string,,N,N,,quasi,,,,Mailing postal code,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,26,mailing_country,string,,N,N,,quasi,,,,Mailing country (free text),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,27,mailing_latitude,number,,N,N,,quasi,,,,Mailing latitude,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,28,mailing_longitude,number,,N,N,,quasi,,,,Mailing longitude,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,29,other_street,string,,N,N,,direct,,,,Other street,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,30,other_city,string,,N,N,,quasi,,,,Other city,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,31,other_state,string,,N,N,,quasi,,,,Other state,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,32,other_postal_code,string,,N,N,,quasi,,,,Other postal code,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,33,other_country,string,,N,N,,quasi,,,,Other country,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,34,is_deleted,boolean,,Y,N,,none,,,,True if the record is in the recycle bin,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,35,created_date,datetime,,Y,N,,none,,,,Created timestamp,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
+Harmonized,consumer / user_management,contact,36,last_modified_date,datetime,,Y,N,,none,,,,Last modified timestamp,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,37,last_activity_date,date,,N,N,,none,,,,Latest task/event due date,,Built,Analysis only,
+Harmonized,consumer / user_management,contact,38,declared_preferences,string,,N,N,,none,,,,Zero-party preferences stated by the consumer (preference centre / signup),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,39,preferences_updated_date,datetime,,N,N,,none,,,,When Declared_Preferences__c last changed (preserves time for change detection),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,40,preferred_category,string,,N,N,,none,,,,Categories the consumer said they are interested in,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,41,household_type,string,,N,N,,quasi,,,,Self-reported household composition,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,42,household_updated_date,datetime,,N,N,,quasi,,,,When Household_Type__c or Household_Size__c last changed,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,43,life_stage,string,,N,N,,quasi,,,,Self-reported life stage,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,44,life_stage_updated_date,date,,N,N,,quasi,,,,When Life_Stage__c last changed (life-transition signals),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,45,loyalty_member,boolean,,N,N,,none,,,,Enrolled in the loyalty programme,,Built,Used downstream,check_plausibility.py
+Harmonized,consumer / user_management,contact,46,loyalty_enrolled_date,date,,N,N,,none,,,,Loyalty enrolment date,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,47,loyalty_status_updated_date,datetime,,N,N,,none,,,,When Loyalty_Status__c or Loyalty_Tier__c last changed,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,48,loyalty_program,string,,N,N,,none,,,,Loyalty programme the Contact is enrolled in (empty when never enrolled),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
+Harmonized,consumer / user_management,contact,49,loyalty_points_balance,number,,N,N,,none,,,,Current points balance in the programme,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,50,marketing_opt_in,boolean,,N,N,,none,,,,Explicit marketing consent (opt-in),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,51,marketing_opt_in_date,datetime,,N,N,,none,,,,When marketing consent was last given or withdrawn,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,52,preferred_channel,string,,N,N,,none,,,,Preferred marketing channel,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,53,preferred_channel_updated_date,datetime,,N,N,,none,,,,When Preferred_Channel__c last changed,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,54,preferred_language,string,,N,N,,none,,,,Language the person prefers to be contacted in (locale code),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,55,salutation,string,,N,N,,none,,mr;ms;mrs;mx;dr;prof,,Salutation without punctuation,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,56,gender_identity,string,,N,N,,quasi,,female;male;nonbinary;not_listed;undisclosed,,Gender identity (shared value list),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,57,acquisition_channel,string,,N,N,,none,,website_signup;social;promotion;retail_partner;referral;sampling_event;customer_care;other;unknown,,Acquisition channel (shared value list),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,58,mailing_state_code,string,,N,N,,quasi,,,,Mailing state / province code,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,59,mailing_country_code,string,,N,N,,quasi,,,,"Mailing country ISO-2 (code, else mapped from the free-text country)",,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,60,household_size,integer,,N,N,,quasi,,,,Self-reported number of people in household,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,61,loyalty_tier,string,,N,N,,none,,none;bronze;silver;gold,,Loyalty tier,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
+Harmonized,consumer / user_management,contact,62,loyalty_status,string,,N,N,,none,,active;lapsed;cancelled,,Loyalty membership status,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
+Harmonized,consumer / user_management,contact,63,phone_raw,string,,N,N,,direct,,,,Phone exactly as delivered (the standardised E.164 value is in the matching column),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,64,mobile_phone_raw,string,,N,N,,direct,,,,MobilePhone exactly as delivered (the standardised E.164 value is in the matching column),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,65,home_phone_raw,string,,N,N,,direct,,,,HomePhone exactly as delivered (the standardised E.164 value is in the matching column),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,66,other_phone_raw,string,,N,N,,direct,,,,OtherPhone exactly as delivered (the standardised E.164 value is in the matching column),,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / user_management,salesforce_user,1,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file,,Built,Used downstream,check_plausibility.py
 Harmonized,consumer / user_management,salesforce_user,2,time_zone_sid_key,string,,Y,N,,none,,,,Time zone (e.g. America/New_York),,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / user_management,salesforce_user,3,number_of_failed_logins,integer,,N,N,,none,,,,Failed logins since last success,,Built,Used downstream,build_curated_domain.py

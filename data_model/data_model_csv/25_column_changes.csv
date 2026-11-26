@@ -11,7 +11,6 @@ Raw -> Harmonized,Raw,contact,Suffix,Name standardized (snake_case),contact,suff
 Raw -> Harmonized,Raw,contact,Gender,Name standardized (snake_case),contact,gender,Gender -> trim
 Raw -> Harmonized,Raw,contact,Birthdate,Renamed + type cast,contact,birth_date,Birthdate -> to_date
 Raw -> Harmonized,Raw,contact,LeadSource,Name standardized (snake_case),contact,lead_source,LeadSource -> trim
-Raw -> Harmonized,Raw,contact,Description,Name standardized (snake_case),contact,description,Description -> trim
 Raw -> Harmonized,Raw,contact,Email,Name standardized (snake_case) + standardized,contact,email,Email -> trim -> lower
 Raw -> Harmonized,Raw,contact,Phone,Name standardized (snake_case) + standardized,contact,phone,Phone -> e164
 Raw -> Harmonized,Raw,contact,MobilePhone,Name standardized (snake_case) + standardized,contact,mobile_phone,MobilePhone -> e164
@@ -33,8 +32,6 @@ Raw -> Harmonized,Raw,contact,OtherCity,Name standardized (snake_case),contact,o
 Raw -> Harmonized,Raw,contact,OtherState,Name standardized (snake_case),contact,other_state,OtherState -> trim
 Raw -> Harmonized,Raw,contact,OtherPostalCode,Name standardized (snake_case),contact,other_postal_code,OtherPostalCode -> trim
 Raw -> Harmonized,Raw,contact,OtherCountry,Name standardized (snake_case),contact,other_country,OtherCountry -> trim
-Raw -> Harmonized,Raw,contact,OtherLatitude,Name standardized (snake_case) + type cast,contact,other_latitude,OtherLatitude -> to_number
-Raw -> Harmonized,Raw,contact,OtherLongitude,Name standardized (snake_case) + type cast,contact,other_longitude,OtherLongitude -> to_number
 Raw -> Harmonized,Raw,contact,IsDeleted,Name standardized (snake_case) + type cast,contact,is_deleted,IsDeleted -> to_bool
 Raw -> Harmonized,Raw,contact,CreatedDate,Name standardized (snake_case) + type cast,contact,created_date,CreatedDate -> to_datetime_utc
 Raw -> Harmonized,Raw,contact,LastModifiedDate,Name standardized (snake_case) + type cast,contact,last_modified_date,LastModifiedDate -> to_datetime_utc
@@ -255,7 +252,10 @@ Raw -> Harmonized,Raw,pega_service_request,resolution_type,"Added (standardized 
 Raw -> Harmonized,Raw,pega_service_request,consumer_phone,Added (standardized copy) + standardized,pega_service_request,consumer_phone_raw,consumer_phone
 Raw -> Harmonized,Raw,contact,AccountId,Dropped,,,Excluded by harmonize spec
 Raw -> Harmonized,Raw,contact,OwnerId,Dropped,,,Excluded by harmonize spec
+Raw -> Harmonized,Raw,contact,Description,Dropped,,,Excluded by harmonize spec
 Raw -> Harmonized,Raw,contact,MailingGeocodeAccuracy,Dropped,,,Excluded by harmonize spec
+Raw -> Harmonized,Raw,contact,OtherLatitude,Dropped,,,Excluded by harmonize spec
+Raw -> Harmonized,Raw,contact,OtherLongitude,Dropped,,,Excluded by harmonize spec
 Raw -> Harmonized,Raw,contact,OtherGeocodeAccuracy,Dropped,,,Excluded by harmonize spec
 Raw -> Harmonized,Raw,contact,CreatedById,Dropped,,,Excluded by harmonize spec
 Raw -> Harmonized,Raw,contact,LastModifiedById,Dropped,,,Excluded by harmonize spec
@@ -448,7 +448,6 @@ Harmonized -> Curated,Harmonized,contact,master_record_id,Dropped,,,"Kept in har
 Harmonized -> Curated,Harmonized,contact,suffix,Renamed,individual,name_suffix,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,gender,Dropped,,,Kept in harmonized (audit): Raw value kept next to the value-mapped gender_identity: audits the value map (PL20)
 Harmonized -> Curated,Harmonized,contact,lead_source,Renamed,individual,acquisition_channel_raw,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,contact,description,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
 Harmonized -> Curated,Harmonized,contact,email,Renamed,contact_point,email_address,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,email,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,email,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
@@ -473,8 +472,6 @@ Harmonized -> Curated,Harmonized,contact,other_city,Renamed,contact_point,city,C
 Harmonized -> Curated,Harmonized,contact,other_state,Used to derive,contact_point,state_code,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,contact,other_postal_code,Renamed,contact_point,postal_code,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,other_country,Used to derive,contact_point,country_code,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
-Harmonized -> Curated,Harmonized,contact,other_latitude,Renamed,contact_point,latitude,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,contact,other_longitude,Renamed,contact_point,longitude,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,created_date,Renamed,identity_link,first_seen_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,created_date,Renamed,individual,source_created_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,last_modified_date,Renamed,individual,source_updated_at,Copied as is under the source-agnostic business name
