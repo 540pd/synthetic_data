@@ -94,9 +94,12 @@
     "Loyalty_Enrolled_Date__c",
     "Loyalty_Status__c",
     "Loyalty_Status_Updated_Date__c",
+    "Loyalty_Program__c",
+    "Loyalty_Points_Balance__c",
     "Marketing_Opt_In__c",
     "Marketing_Opt_In_Date__c",
-    "Preferred_Channel__c"
+    "Preferred_Channel__c",
+    "Preferred_Language__c"
   ],
   "x-standard-fields-not-delivered": [
     "AssistantName",
@@ -1035,6 +1038,34 @@
       "x-pii": "none",
       "x-group": "loyalty"
     },
+    "Loyalty_Program__c": {
+      "enum": [
+        "cpg_demo_rewards"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Loyalty programme the Contact is enrolled in (empty when never enrolled)",
+      "x-sf-api-name": "Loyalty_Program__c",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "loyalty"
+    },
+    "Loyalty_Points_Balance__c": {
+      "pattern": "^-?\\d+(\\.\\d+)?$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Current points balance in the programme",
+      "x-sf-api-name": "Loyalty_Points_Balance__c",
+      "x-sf-type": "double",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "loyalty"
+    },
     "Marketing_Opt_In__c": {
       "enum": [
         "true",
@@ -1081,6 +1112,24 @@
       "x-origin": "custom",
       "x-pii": "none",
       "x-group": "consent"
+    },
+    "Preferred_Language__c": {
+      "enum": [
+        "en_US",
+        "es_US",
+        "en_CA",
+        "fr_CA"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Language the person prefers to be contacted in (locale code)",
+      "x-sf-api-name": "Preferred_Language__c",
+      "x-sf-type": "picklist",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "person"
     }
   },
   "additionalProperties": false

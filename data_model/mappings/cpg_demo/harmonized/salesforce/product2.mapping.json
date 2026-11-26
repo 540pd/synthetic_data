@@ -148,6 +148,12 @@
                 "to_number"
               ]
             },
+            "currency_iso_code": {
+              "from": "CurrencyIsoCode",
+              "transform": [
+                "trim"
+              ]
+            },
             "nutrition_claims": {
               "from": "Nutrition_Claims__c",
               "transform": [

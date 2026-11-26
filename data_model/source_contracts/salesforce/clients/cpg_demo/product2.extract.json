@@ -53,6 +53,7 @@
     "Net_Quantity__c",
     "Net_Unit__c",
     "List_Price__c",
+    "CurrencyIsoCode",
     "Nutrition_Claims__c",
     "Sourcing_Claims__c"
   ],

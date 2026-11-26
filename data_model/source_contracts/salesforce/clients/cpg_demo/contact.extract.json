@@ -95,9 +95,12 @@
     "Loyalty_Enrolled_Date__c",
     "Loyalty_Status__c",
     "Loyalty_Status_Updated_Date__c",
+    "Loyalty_Program__c",
+    "Loyalty_Points_Balance__c",
     "Marketing_Opt_In__c",
     "Marketing_Opt_In_Date__c",
-    "Preferred_Channel__c"
+    "Preferred_Channel__c",
+    "Preferred_Language__c"
   ],
   "known_delivery_issues": [
     "Column shift: some data rows have one field fewer than the header (the empty OtherPhone field is dropped), so every later field lands one column left. Sample keeps the defect on 5 background rows as a test case; the harmonize engine needs a declarative repair for it.",

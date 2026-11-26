@@ -16,3 +16,5 @@ PL14,harmonized,salesforce_order,error,"A return or credit points to an existing
 PL15,harmonized,salesforce_order_item,error,No more units are returned or credited against a line than were bought on it,Over-returns inflate refunds
 PL16,harmonized,salesforce_order_item,error,Every return / credit line points to a line of the original order with the same product,Unlinked return lines cannot be netted
 PL17,harmonized,salesforce_order_item;salesforce_product,error,"A substitute line ships a different, existing product of the same family as the one ordered, on a sale",A substitute from another category is a picking error
+PL18,harmonized,contact,error,"An enrolled Contact (loyalty programme or member flag) has its programme, status and tier",A membership without a delivered status would need an assumed one
+PL19,harmonized,contact,warning,A profile value (declared preferences / preferred categories / life stage) comes with its updated date,Without it curated must fall back to the record's last-modified date

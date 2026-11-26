@@ -14,3 +14,6 @@ Loyalty_Status_Updated_Date__c,datetime,false,none,loyalty,,,When Loyalty_Status
 Marketing_Opt_In__c,boolean,false,none,consent,,,Explicit marketing consent (opt-in)
 Marketing_Opt_In_Date__c,datetime,false,none,consent,,,When marketing consent was last given or withdrawn
 Preferred_Channel__c,picklist,false,none,consent,,email;sms;app;none,Preferred marketing channel
+Loyalty_Program__c,picklist,false,none,loyalty,,cpg_demo_rewards,Loyalty programme the Contact is enrolled in (empty when never enrolled)
+Loyalty_Points_Balance__c,double,false,none,loyalty,,,Current points balance in the programme
+Preferred_Language__c,picklist,false,none,person,,en_US;es_US;en_CA;fr_CA,Language the person prefers to be contacted in (locale code)

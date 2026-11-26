@@ -5,7 +5,7 @@ Source table,Source column(s),Curated domain,Curated table,Curated column,Curate
 (every source),,commerce,product,source_system,string,Lineage,added by the curated engine,,C07
 salesforce_product,brand,commerce,product,brand,string,Direct,brand,,
 salesforce_product,category,commerce,product,category,string,Direct,category,,
-salesforce_product,,commerce,product,currency,string,Constant,"constant ""USD""",,C02
+salesforce_product,currency_iso_code,commerce,product,currency,string,Direct,currency_iso_code,,
 salesforce_product,indulgence_tier,commerce,product,indulgence_tier,string,Direct,indulgence_tier,,
 salesforce_product,is_active,commerce,product,is_active,boolean,Direct,is_active,,
 salesforce_product,list_price,commerce,product,list_price,number,Direct,list_price,,
@@ -283,6 +283,7 @@ contact,is_deleted,customer,individual,is_deleted,boolean,Direct,is_deleted,,
 contact,last_name,customer,individual,last_name,string,Direct,last_name,,
 contact,middle_name,customer,individual,middle_name,string,Direct,middle_name,,
 contact,suffix,customer,individual,name_suffix,string,Direct,suffix,,
+contact,preferred_language,customer,individual,preferred_language,string,Direct,preferred_language,,
 contact,salutation,customer,individual,salutation,string,Direct,salutation,,
 contact,created_date,customer,individual,source_created_at,datetime,Direct,created_date,,
 contact,last_modified_date,customer,individual,source_updated_at,datetime,Direct,last_modified_date,,
@@ -305,15 +306,17 @@ salesforce_user,username,customer,login,username,string,Direct,username,,
 (every source),,customer,loyalty_membership,source_object,string,Lineage,added by the curated engine,,C07
 (every source),,customer,loyalty_membership,source_record_id,string,Lineage,added by the curated engine,,C07
 (every source),,customer,loyalty_membership,source_system,string,Lineage,added by the curated engine,,C07
-contact,loyalty_enrolled_date,customer,loyalty_membership,enrolled_at,date,Direct,loyalty_enrolled_date,cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,C04
-contact,contact_id,customer,loyalty_membership,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,"C01, C04"
-contact,loyalty_status,customer,loyalty_membership,member_status,string,Derived,"first non-null of: loyalty_status | constant ""active""",cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,"C03, C02, C04"
-contact,contact_id,customer,loyalty_membership,membership_id,string,Generated id,template 'salesforce:Contact:{contact_id}:cpg_demo_rewards',cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,"C01, C04"
-contact,,customer,loyalty_membership,program_code,string,Constant,"constant ""cpg_demo_rewards""",cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,"C02, C04"
-contact,,customer,loyalty_membership,program_scope,string,Constant,"constant ""corporate""",cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,"C02, C04"
-contact,loyalty_tier,customer,loyalty_membership,tier,string,Direct,loyalty_tier,cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,C04
-contact,loyalty_tier,customer,loyalty_membership,tier_rank,integer,Derived,loyalty_tier -> map(loyalty_tier_rank) -> to_int,cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,"T08, T13, C04"
-contact,"loyalty_status_updated_date, loyalty_enrolled_date, last_modified_date",customer,loyalty_membership,valid_from,datetime,Derived,first non-null of: loyalty_status_updated_date | loyalty_enrolled_date -> to_datetime_utc | last_modified_date,cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,"C03, T11, C04"
+contact,loyalty_program,customer,loyalty_membership,brand_code,string,Derived,loyalty_program -> map(loyalty_program_brand),loyalty membership (Contact.Loyalty_Program__c delivered) | when loyalty_program is not null,"T08, C04"
+contact,loyalty_enrolled_date,customer,loyalty_membership,enrolled_at,date,Direct,loyalty_enrolled_date,loyalty membership (Contact.Loyalty_Program__c delivered) | when loyalty_program is not null,C04
+contact,contact_id,customer,loyalty_membership,individual_id,string,Generated id,template 'salesforce:Contact:{contact_id}',loyalty membership (Contact.Loyalty_Program__c delivered) | when loyalty_program is not null,"C01, C04"
+contact,loyalty_status,customer,loyalty_membership,member_status,string,Direct,loyalty_status,loyalty membership (Contact.Loyalty_Program__c delivered) | when loyalty_program is not null,C04
+contact,"contact_id, loyalty_program",customer,loyalty_membership,membership_id,string,Generated id,template 'salesforce:Contact:{contact_id}:{loyalty_program}',loyalty membership (Contact.Loyalty_Program__c delivered) | when loyalty_program is not null,"C01, C04"
+contact,loyalty_points_balance,customer,loyalty_membership,points_balance,number,Derived,loyalty_points_balance -> to_int,loyalty membership (Contact.Loyalty_Program__c delivered) | when loyalty_program is not null,"T13, C04"
+contact,loyalty_program,customer,loyalty_membership,program_code,string,Direct,loyalty_program,loyalty membership (Contact.Loyalty_Program__c delivered) | when loyalty_program is not null,C04
+contact,loyalty_program,customer,loyalty_membership,program_scope,string,Derived,loyalty_program -> map(loyalty_program_scope),loyalty membership (Contact.Loyalty_Program__c delivered) | when loyalty_program is not null,"T08, C04"
+contact,loyalty_tier,customer,loyalty_membership,tier,string,Direct,loyalty_tier,loyalty membership (Contact.Loyalty_Program__c delivered) | when loyalty_program is not null,C04
+contact,loyalty_tier,customer,loyalty_membership,tier_rank,integer,Derived,loyalty_tier -> map(loyalty_tier_rank) -> to_int,loyalty membership (Contact.Loyalty_Program__c delivered) | when loyalty_program is not null,"T08, T13, C04"
+contact,"loyalty_status_updated_date, loyalty_enrolled_date, last_modified_date",customer,loyalty_membership,valid_from,datetime,Derived,first non-null of: loyalty_status_updated_date | loyalty_enrolled_date -> to_datetime_utc | last_modified_date,loyalty membership (Contact.Loyalty_Program__c delivered) | when loyalty_program is not null,"C03, T11, C04"
 (every source),,customer,profile_attribute,as_of_date,date,Lineage,added by the curated engine,,C07
 (every source),,customer,profile_attribute,source_object,string,Lineage,added by the curated engine,,C07
 (every source),,customer,profile_attribute,source_record_id,string,Lineage,added by the curated engine,,C07

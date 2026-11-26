@@ -67,7 +67,7 @@
               "from": "list_price"
             },
             "currency": {
-              "const": "USD"
+              "from": "currency_iso_code"
             },
             "is_active": {
               "from": "is_active"

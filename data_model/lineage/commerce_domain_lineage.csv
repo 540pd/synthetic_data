@@ -44,7 +44,7 @@ product,1,one row per source row,pack_count,integer,pack_count,salesforce_produc
 product,1,one row per source row,net_quantity,number,net_quantity,salesforce_product,net_quantity,to_number,Net_Quantity__c,double,60,60,60,Net quantity
 product,1,one row per source row,net_unit,string,net_unit,salesforce_product,net_unit,trim,Net_Unit__c,picklist,g,g,g,Unit of net quantity
 product,1,one row per source row,list_price,number,list_price,salesforce_product,list_price,to_number,List_Price__c,double,1.49,1.49,1.49,List price
-product,1,one row per source row,currency,string,fixed value 'USD',,,,,,,,USD,Currency of list_price
+product,1,one row per source row,currency,string,currency_iso_code,salesforce_product,currency_iso_code,trim,CurrencyIsoCode,picklist,USD,USD,USD,Currency of list_price
 product,1,one row per source row,is_active,boolean,is_active,salesforce_product,is_active,to_bool,IsActive,boolean,true,true,true,Currently sold
 product_claim,1,nutrition claims,product_id,string,pattern salesforce:Product2:{product_id},salesforce_product,product_id,trim,Id,id,01t800000000004,01t800000000004,salesforce:Product2:01t800000000004,Product
 product_claim,1,nutrition claims,claim_type,string,fixed value 'nutrition',,,,,,,,nutrition,Kind of claim

@@ -361,6 +361,18 @@
                 "to_datetime_utc"
               ]
             },
+            "loyalty_program": {
+              "from": "Loyalty_Program__c",
+              "transform": [
+                "trim"
+              ]
+            },
+            "loyalty_points_balance": {
+              "from": "Loyalty_Points_Balance__c",
+              "transform": [
+                "to_number"
+              ]
+            },
             "marketing_opt_in": {
               "from": "Marketing_Opt_In__c",
               "transform": [
@@ -375,6 +387,12 @@
             },
             "preferred_channel": {
               "from": "Preferred_Channel__c",
+              "transform": [
+                "trim"
+              ]
+            },
+            "preferred_language": {
+              "from": "Preferred_Language__c",
               "transform": [
                 "trim"
               ]

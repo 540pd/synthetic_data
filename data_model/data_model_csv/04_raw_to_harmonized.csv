@@ -34,6 +34,8 @@ contact,Life_Stage__c,picklist,contact,life_stage,string,Direct,Life_Stage__c ->
 contact,Life_Stage_Updated_Date__c,date,contact,life_stage_updated_date,date,Type cast,Life_Stage_Updated_Date__c -> to_date,T10,quasi,When Life_Stage__c last changed (life-transition signals)
 contact,Loyalty_Enrolled_Date__c,date,contact,loyalty_enrolled_date,date,Type cast,Loyalty_Enrolled_Date__c -> to_date,T10,none,Loyalty enrolment date
 contact,Loyalty_Member__c,boolean,contact,loyalty_member,boolean,Type cast,Loyalty_Member__c -> to_bool,T09,none,Enrolled in the loyalty programme
+contact,Loyalty_Points_Balance__c,double,contact,loyalty_points_balance,number,Type cast,Loyalty_Points_Balance__c -> to_number,T12,none,Current points balance in the programme
+contact,Loyalty_Program__c,picklist,contact,loyalty_program,string,Direct,Loyalty_Program__c -> trim,T01,none,Loyalty programme the Contact is enrolled in (empty when never enrolled)
 contact,Loyalty_Status__c,picklist,contact,loyalty_status,string,Standardized,Loyalty_Status__c -> trim -> lower,"T01, T02",none,Loyalty membership status
 contact,Loyalty_Status_Updated_Date__c,datetime,contact,loyalty_status_updated_date,datetime,Type cast,Loyalty_Status_Updated_Date__c -> to_datetime_utc,T11,none,When Loyalty_Status__c or Loyalty_Tier__c last changed
 contact,Loyalty_Tier__c,picklist,contact,loyalty_tier,string,Standardized,Loyalty_Tier__c -> trim -> lower,"T01, T02",none,Loyalty tier
@@ -69,6 +71,7 @@ contact,Phone,phone,contact,phone_raw,string,Standardized copy,Phone,D08,direct,
 contact,Preferences_Updated_Date__c,datetime,contact,preferences_updated_date,datetime,Type cast,Preferences_Updated_Date__c -> to_datetime_utc,T11,none,When Declared_Preferences__c last changed (preserves time for change detection)
 contact,Preferred_Category__c,multipicklist,contact,preferred_category,string,Direct,Preferred_Category__c -> trim,T01,none,Categories the consumer said they are interested in
 contact,Preferred_Channel__c,picklist,contact,preferred_channel,string,Direct,Preferred_Channel__c -> trim,T01,none,Preferred marketing channel
+contact,Preferred_Language__c,picklist,contact,preferred_language,string,Direct,Preferred_Language__c -> trim,T01,none,Language the person prefers to be contacted in (locale code)
 contact,Salutation,picklist,contact,salutation,string,Standardized,Salutation -> trim -> lower -> strip(.),"T01, T02, T04",none,Salutation without punctuation
 contact,Suffix,string,contact,suffix,string,Direct,Suffix -> trim,T01,direct,Name suffix
 contact,SystemModstamp,datetime,contact,system_modstamp,datetime,Type cast,SystemModstamp -> to_datetime_utc,T11,none,System modification timestamp
@@ -245,6 +248,7 @@ salesforce_product,Category__c,picklist,salesforce_product,category,string,"Stan
 salesforce_product,Category__c,picklist,salesforce_product,category_raw,string,Renamed,Category__c -> trim,"D01, T01",none,Category
 salesforce_product,CreatedById,reference,salesforce_product,created_by_id,string,Direct,CreatedById -> trim,T01,none,Created by user
 salesforce_product,CreatedDate,datetime,salesforce_product,created_date,datetime,Type cast,CreatedDate -> to_datetime_utc,T11,none,Created timestamp
+salesforce_product,CurrencyIsoCode,picklist,salesforce_product,currency_iso_code,string,Direct,CurrencyIsoCode -> trim,T01,none,Currency of the product record (multi-currency orgs); list prices are in this currency
 salesforce_product,DisplayUrl,url,salesforce_product,display_url,string,Direct,DisplayUrl -> trim,T01,none,Product page URL
 salesforce_product,Family,picklist,salesforce_product,family,string,Direct,Family -> trim,T01,none,Product family (org-defined values)
 salesforce_product,Indulgence_Tier__c,picklist,salesforce_product,indulgence_tier,string,Value mapped,Indulgence_Tier__c -> trim -> map(indulgence_tier),"T01, T08",none,Indulgence tier

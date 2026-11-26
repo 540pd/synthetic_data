@@ -65,6 +65,9 @@
             },
             "is_deleted": {
               "from": "is_deleted"
+            },
+            "preferred_language": {
+              "from": "preferred_language"
             }
           }
         }
@@ -675,42 +678,30 @@
       "entity": "loyalty_membership",
       "emit": [
         {
-          "label": "cpg_demo rewards membership (current state on Contact)",
+          "label": "loyalty membership (Contact.Loyalty_Program__c delivered)",
           "when": {
-            "any": [
-              {
-                "equals": {
-                  "field": "loyalty_member",
-                  "value": "true"
-                }
-              },
-              {
-                "not_null": "loyalty_status"
-              }
-            ]
+            "not_null": "loyalty_program"
           },
           "columns": {
             "membership_id": {
-              "template": "salesforce:Contact:{contact_id}:cpg_demo_rewards"
+              "template": "salesforce:Contact:{contact_id}:{loyalty_program}"
             },
             "individual_id": {
               "template": "salesforce:Contact:{contact_id}"
             },
             "program_code": {
-              "const": "cpg_demo_rewards"
+              "from": "loyalty_program"
             },
             "program_scope": {
-              "const": "corporate"
-            },
-            "member_status": {
-              "coalesce": [
+              "from": "loyalty_program",
+              "transform": [
                 {
-                  "from": "loyalty_status"
-                },
-                {
-                  "const": "active"
+                  "map": "loyalty_program_scope"
                 }
               ]
+            },
+            "member_status": {
+              "from": "loyalty_status"
             },
             "tier": {
               "from": "loyalty_tier"
@@ -741,6 +732,20 @@
                 {
                   "from": "last_modified_date"
                 }
+              ]
+            },
+            "brand_code": {
+              "from": "loyalty_program",
+              "transform": [
+                {
+                  "map": "loyalty_program_brand"
+                }
+              ]
+            },
+            "points_balance": {
+              "from": "loyalty_points_balance",
+              "transform": [
+                "to_int"
               ]
             }
           }

@@ -39,6 +39,8 @@ indulgence_tier,indulgent,indulgent,salesforce_product.indulgence_tier
 indulgence_tier,classic,classic,salesforce_product.indulgence_tier
 indulgence_tier,better_for_you,better_for_you,salesforce_product.indulgence_tier
 indulgence_tier,not_applicable,not_applicable,salesforce_product.indulgence_tier
+loyalty_program_brand,cpg_demo_rewards,,loyalty_membership.brand_code
+loyalty_program_scope,cpg_demo_rewards,corporate,loyalty_membership.program_scope
 loyalty_tier_rank,none,0,loyalty_membership.tier_rank
 loyalty_tier_rank,bronze,1,loyalty_membership.tier_rank
 loyalty_tier_rank,silver,2,loyalty_membership.tier_rank

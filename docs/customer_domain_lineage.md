@@ -46,6 +46,7 @@ A person as one source system knows them: name and stable demographics.
 | 1 | source_created_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z |
 | 1 | source_updated_at | last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z |
 | 1 | is_deleted | is_deleted | is_deleted (to_bool) | IsDeleted (boolean) | false → false → false |
+| 1 | preferred_language | preferred_language | preferred_language (trim) | Preferred_Language__c (picklist) | en_US → en_US → en_US |
 
 **Set from the identity stage** (scripts/build_identity.py runs before the curated domain).
 
@@ -53,8 +54,6 @@ A person as one source system knows them: name and stable demographics.
 | --- | --- | --- | --- |
 | customer_id | string | looked up in customer_identity_map, first rule that resolves: salesforce.contact_id = source_record_id | cus_0ed89ba5ac0452e6969c2ba36aaa3465 |
 | identity_match_rule | string | customer_identity_map.match_rule of the identifier that resolved the row | anchor |
-
-**Defined but not filled** (this client's extract does not deliver them): preferred_language.
 
 ## identity_link
 
@@ -355,8 +354,8 @@ Self-declared attributes that vary by client (preferences, category interest, ho
 | 2 | attribute_name | fixed value 'preferred_category' | — | — | preferred_category |
 | 2 | attribute_value | each value of the exploded list -> trim | preferred_category (trim) | Preferred_Category__c (multipicklist) | cookies;chocolate → cookies;chocolate → cookies |
 | 2 | value_type | fixed value 'string' | — | — | string |
-| 2 | valid_from | first present of: preferences_updated_date or last_modified_date | preferences_updated_date (to_datetime_utc) | Preferences_Updated_Date__c (datetime) | ∅ → ∅ → 2024-07-07T12:52:00Z |
-| 2 | valid_from | first present of: preferences_updated_date or last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z |
+| 2 | valid_from | first present of: preferences_updated_date or last_modified_date | preferences_updated_date (to_datetime_utc) | Preferences_Updated_Date__c (datetime) | 2024-04-06T13:03:49Z → 2024-04-06T13:03:49Z → 2024-04-06T13:03:49Z |
+| 2 | valid_from | first present of: preferences_updated_date or last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z → 2024-04-06T13:03:49Z |
 | 2 | source_field | fixed value 'Preferred_Category__c' | — | — | Preferred_Category__c |
 | 3 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
 | 3 | attribute_group | fixed value 'household' | — | — | household |
@@ -440,23 +439,26 @@ A person's membership of a loyalty programme and its state over time (enrolled, 
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | cpg_demo rewards membership (current state on Contact) | curated | contact | loyalty_member = true OR loyalty_status is present |  | 140 |
+| 1 | loyalty membership (Contact.Loyalty_Program__c delivered) | curated | contact | loyalty_program is present |  | 140 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
 | # | Curated column | Curated rule | Harmonized column (rule) | Raw field (type) | Example raw → harmonized → curated |
 | --- | --- | --- | --- | --- | --- |
-| 1 | membership_id | pattern salesforce:Contact:{contact_id}:cpg_demo_rewards | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004:cpg_demo_rewards |
+| 1 | membership_id | pattern salesforce:Contact:{contact_id}:{loyalty_program} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004:cpg_demo_rewards |
+| 1 | membership_id | pattern salesforce:Contact:{contact_id}:{loyalty_program} | loyalty_program (trim) | Loyalty_Program__c (picklist) | cpg_demo_rewards → cpg_demo_rewards → salesforce:Contact:00380000P09U004:cpg_demo_rewards |
 | 1 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
-| 1 | program_code | fixed value 'cpg_demo_rewards' | — | — | cpg_demo_rewards |
-| 1 | program_scope | fixed value 'corporate' | — | — | corporate |
-| 1 | member_status | first present of: loyalty_status or fixed value 'active' | loyalty_status (trim, lower) | Loyalty_Status__c (picklist) | active → active → active |
+| 1 | program_code | loyalty_program | loyalty_program (trim) | Loyalty_Program__c (picklist) | cpg_demo_rewards → cpg_demo_rewards → cpg_demo_rewards |
+| 1 | program_scope | loyalty_program -> map loyalty_program_scope | loyalty_program (trim) | Loyalty_Program__c (picklist) | cpg_demo_rewards → cpg_demo_rewards → corporate |
+| 1 | member_status | loyalty_status | loyalty_status (trim, lower) | Loyalty_Status__c (picklist) | active → active → active |
 | 1 | tier | loyalty_tier | loyalty_tier (trim, lower) | Loyalty_Tier__c (picklist) | silver → silver → silver |
 | 1 | tier_rank | loyalty_tier -> map loyalty_tier_rank, to_int | loyalty_tier (trim, lower) | Loyalty_Tier__c (picklist) | silver → silver → 2 |
 | 1 | enrolled_at | loyalty_enrolled_date | loyalty_enrolled_date (to_date) | Loyalty_Enrolled_Date__c (date) | 2024-07-07 → 2024-07-07 → 2024-07-07 |
 | 1 | valid_from | first present of: loyalty_status_updated_date or loyalty_enrolled_date -> to_datetime_utc or last_modified_date | loyalty_status_updated_date (to_datetime_utc) | Loyalty_Status_Updated_Date__c (datetime) | 2024-07-07T10:00:00Z → 2024-07-07T10:00:00Z → 2024-07-07T10:00:00Z |
 | 1 | valid_from | first present of: loyalty_status_updated_date or loyalty_enrolled_date -> to_datetime_utc or last_modified_date | loyalty_enrolled_date (to_date) | Loyalty_Enrolled_Date__c (date) | 2024-07-07 → 2024-07-07 → 2024-07-07T10:00:00Z |
 | 1 | valid_from | first present of: loyalty_status_updated_date or loyalty_enrolled_date -> to_datetime_utc or last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z → 2024-07-07T10:00:00Z |
+| 1 | brand_code | loyalty_program -> map loyalty_program_brand | loyalty_program (trim) | Loyalty_Program__c (picklist) | cpg_demo_rewards → cpg_demo_rewards → ∅ |
+| 1 | points_balance | loyalty_points_balance -> to_int | loyalty_points_balance (to_number) | Loyalty_Points_Balance__c (double) | 2148 → 2148 → 2148 |
 
 **Set from the identity stage** (scripts/build_identity.py runs before the curated domain).
 
@@ -464,8 +466,6 @@ A person's membership of a loyalty programme and its state over time (enrolled, 
 | --- | --- | --- | --- |
 | customer_id | string | looked up in customer_identity_map, first rule that resolves: salesforce.contact_id = source_record_id | cus_0ed89ba5ac0452e6969c2ba36aaa3465 |
 | identity_match_rule | string | customer_identity_map.match_rule of the identifier that resolved the row | anchor |
-
-**Defined but not filled** (this client's extract does not deliver them): brand_code, points_balance.
 
 ## customer_identity_map
 

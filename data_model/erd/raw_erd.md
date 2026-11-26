@@ -11,7 +11,7 @@ erDiagram
     }
     contact {
         string Id PK
-        string column_count "66 columns"
+        string column_count "69 columns"
     }
     salesforce_order {
         string Id PK
@@ -23,7 +23,7 @@ erDiagram
     }
     salesforce_product {
         string Id PK
-        string column_count "27 columns"
+        string column_count "28 columns"
     }
     salesforce_user {
         string Id PK

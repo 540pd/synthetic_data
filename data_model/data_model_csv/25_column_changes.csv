@@ -57,9 +57,12 @@ Raw -> Harmonized,Raw,contact,Life_Stage_Updated_Date__c,Name standardized (snak
 Raw -> Harmonized,Raw,contact,Loyalty_Member__c,Name standardized (snake_case) + type cast,contact,loyalty_member,Loyalty_Member__c -> to_bool
 Raw -> Harmonized,Raw,contact,Loyalty_Enrolled_Date__c,Name standardized (snake_case) + type cast,contact,loyalty_enrolled_date,Loyalty_Enrolled_Date__c -> to_date
 Raw -> Harmonized,Raw,contact,Loyalty_Status_Updated_Date__c,Name standardized (snake_case) + type cast,contact,loyalty_status_updated_date,Loyalty_Status_Updated_Date__c -> to_datetime_utc
+Raw -> Harmonized,Raw,contact,Loyalty_Program__c,Name standardized (snake_case),contact,loyalty_program,Loyalty_Program__c -> trim
+Raw -> Harmonized,Raw,contact,Loyalty_Points_Balance__c,Name standardized (snake_case) + type cast,contact,loyalty_points_balance,Loyalty_Points_Balance__c -> to_number
 Raw -> Harmonized,Raw,contact,Marketing_Opt_In__c,Name standardized (snake_case) + type cast,contact,marketing_opt_in,Marketing_Opt_In__c -> to_bool
 Raw -> Harmonized,Raw,contact,Marketing_Opt_In_Date__c,Name standardized (snake_case) + type cast,contact,marketing_opt_in_date,Marketing_Opt_In_Date__c -> to_datetime_utc
 Raw -> Harmonized,Raw,contact,Preferred_Channel__c,Name standardized (snake_case),contact,preferred_channel,Preferred_Channel__c -> trim
+Raw -> Harmonized,Raw,contact,Preferred_Language__c,Name standardized (snake_case),contact,preferred_language,Preferred_Language__c -> trim
 Raw -> Harmonized,Raw,contact,Salutation,Name standardized (snake_case) + standardized,contact,salutation,Salutation -> trim -> lower -> strip(.)
 Raw -> Harmonized,Raw,contact,Gender,"Added (standardized copy) + value mapped, standardized",contact,gender_identity,Gender -> trim -> map(gender_identity)
 Raw -> Harmonized,Raw,contact,LeadSource,"Added (standardized copy) + value mapped, standardized",contact,acquisition_channel,LeadSource -> trim -> map(acquisition_channel)
@@ -133,6 +136,7 @@ Raw -> Harmonized,Raw,salesforce_product,Product_Line__c,Name standardized (snak
 Raw -> Harmonized,Raw,salesforce_product,Net_Quantity__c,Name standardized (snake_case) + type cast,salesforce_product,net_quantity,Net_Quantity__c -> to_number
 Raw -> Harmonized,Raw,salesforce_product,Net_Unit__c,Name standardized (snake_case),salesforce_product,net_unit,Net_Unit__c -> trim
 Raw -> Harmonized,Raw,salesforce_product,List_Price__c,Name standardized (snake_case) + type cast,salesforce_product,list_price,List_Price__c -> to_number
+Raw -> Harmonized,Raw,salesforce_product,CurrencyIsoCode,Name standardized (snake_case),salesforce_product,currency_iso_code,CurrencyIsoCode -> trim
 Raw -> Harmonized,Raw,salesforce_product,Nutrition_Claims__c,Name standardized (snake_case),salesforce_product,nutrition_claims,Nutrition_Claims__c -> trim
 Raw -> Harmonized,Raw,salesforce_product,Sourcing_Claims__c,Name standardized (snake_case),salesforce_product,sourcing_claims,Sourcing_Claims__c -> trim
 Raw -> Harmonized,Raw,salesforce_product,Category__c,"Added (standardized copy) + value mapped, standardized",salesforce_product,category,Category__c -> trim -> map(product_category)
@@ -470,8 +474,11 @@ Harmonized -> Curated,Harmonized,contact,preferred_category,Used to derive,profi
 Harmonized -> Curated,Harmonized,contact,household_type,Renamed,profile_attribute,attribute_value,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,life_stage,Renamed,profile_attribute,attribute_value,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,life_stage_updated_date,Used to derive,profile_attribute,valid_from,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,contact,loyalty_member,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed) (read by the plausibility check)
 Harmonized -> Curated,Harmonized,contact,loyalty_enrolled_date,Renamed,loyalty_membership,enrolled_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,loyalty_status_updated_date,Used to derive,loyalty_membership,valid_from,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,contact,loyalty_program,Renamed,loyalty_membership,program_code,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,loyalty_points_balance,Used to derive,loyalty_membership,points_balance,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,contact,marketing_opt_in,Used to derive,consent,status,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,contact,marketing_opt_in_date,Renamed,consent,captured_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,preferred_channel,Renamed,profile_attribute,attribute_value,Copied as is under the source-agnostic business name
@@ -479,7 +486,7 @@ Harmonized -> Curated,Harmonized,contact,mailing_state_code,Renamed,contact_poin
 Harmonized -> Curated,Harmonized,contact,mailing_country_code,Renamed,contact_point,country_code,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,household_size,Used to derive,profile_attribute,attribute_value,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,contact,loyalty_tier,Renamed,loyalty_membership,tier,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,contact,loyalty_status,Used to derive,loyalty_membership,member_status,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,contact,loyalty_status,Renamed,loyalty_membership,member_status,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,mobile_phone_raw,Renamed,contact_point,phone_raw,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,mobile_phone_raw,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,home_phone_raw,Renamed,contact_point,phone_raw,Copied as is under the source-agnostic business name
@@ -541,6 +548,7 @@ Harmonized -> Curated,Harmonized,salesforce_product,last_modified_by_id,Dropped,
 Harmonized -> Curated,Harmonized,salesforce_product,system_modstamp,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
 Harmonized -> Curated,Harmonized,salesforce_product,product_key,Renamed,product,product_group_key,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_product,category_raw,Dropped,,,Superseded: curated uses the standardized column category; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,salesforce_product,currency_iso_code,Renamed,product,currency,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_product,nutrition_claims,Used to derive,product_claim,claim,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,salesforce_product,sourcing_claims,Used to derive,product_claim,claim,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,salesforce_order,as_of_date,Dropped,,,"Load metadata: curated adds its own lineage columns (source_*, as_of_date) (read by the plausibility check)"

@@ -41,7 +41,7 @@ A sellable item at pack level (SKU) with the attributes Hidden Signals reads: in
 | 1 | net_quantity | net_quantity | net_quantity (to_number) | Net_Quantity__c (double) | 60 → 60 → 60 |
 | 1 | net_unit | net_unit | net_unit (trim) | Net_Unit__c (picklist) | g → g → g |
 | 1 | list_price | list_price | list_price (to_number) | List_Price__c (double) | 1.49 → 1.49 → 1.49 |
-| 1 | currency | fixed value 'USD' | — | — | USD |
+| 1 | currency | currency_iso_code | currency_iso_code (trim) | CurrencyIsoCode (picklist) | USD → USD → USD |
 | 1 | is_active | is_active | is_active (to_bool) | IsActive (boolean) | true → true → true |
 
 ## product_claim

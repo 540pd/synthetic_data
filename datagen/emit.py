@@ -75,6 +75,8 @@ def contacts(cfg: Config, users: list[User]) -> list[dict]:
         rng = np.random.default_rng([prof.number, u.no, 7])
         dp = prof.profile_attributes.declared_preferences
         pref_at = _rel_month_day(cfg, dp.updated, rng) if dp else None
+        if pref_at is None and prof.profile_attributes.preferred_category:      # categories set at sign-up: the date is still delivered
+            pref_at = p["created"] + timedelta(days=int(np.random.default_rng([prof.number, u.no, 9]).integers(1, 21)))
         ls = prof.profile_attributes.life_stage_change         # the Contact is a snapshot: it shows the values after a transition
         hh_type, hh_size, stage = ls.household if ls else (p["household_type"], p["household_size"], p["life_stage"])
         stage_at = _rel_month_day(cfg, ls.updated, rng) if ls else p["created"]
@@ -83,6 +85,9 @@ def contacts(cfg: Config, users: list[User]) -> list[dict]:
         loy_at = datetime.combine(p["loyalty_enrolled"], datetime.min.time()) + timedelta(hours=10) if loy else None
         last_order = max((o.at for o in u.orders), default=None)
         last_mod = max(x for x in (p["created"], pref_at, opt_at, loy_at, stage_at) if x) + timedelta(minutes=int(rng.integers(5, 600)))
+        rng_x = np.random.default_rng([prof.number, u.no, 8])                 # own stream: new fields do not shift existing values
+        points = _loyalty_points(rng_x, p["loyalty_tier"], loy.status if loy else None) if loy else ""
+        lang = _preferred_language(rng_x, p["country_code"])
         rows.append({
             "Id": p["contact_id"], "AccountId": cfg.bucket_account, "OwnerId": cfg.internal_users["integration"],
             "IndividualId": p["individual_id"], "Name": p["full_name"], "Salutation": p["salutation"], "FirstName": p["first_name"],
@@ -102,10 +107,28 @@ def contacts(cfg: Config, users: list[User]) -> list[dict]:
             "Life_Stage_Updated_Date__c": stage_at.date().isoformat(),
             "Loyalty_Member__c": "true" if loy else "false", "Loyalty_Tier__c": p["loyalty_tier"], "Loyalty_Status__c": loy.status if loy else "",
             "Loyalty_Enrolled_Date__c": p["loyalty_enrolled"].isoformat() if loy else "", "Loyalty_Status_Updated_Date__c": iso(loy_at),
+            "Loyalty_Program__c": cfg.loyalty_program if loy else "", "Loyalty_Points_Balance__c": points,
             "Marketing_Opt_In__c": "true" if prof.identity.marketing_opt_in else "false", "Marketing_Opt_In_Date__c": iso(opt_at),
-            "Preferred_Channel__c": prof.identity.preferred_channel,
+            "Preferred_Channel__c": prof.identity.preferred_channel, "Preferred_Language__c": lang,
         })
     return rows
+
+
+POINTS_BY_TIER = {"none": (0, 200), "bronze": (200, 1500), "silver": (1500, 5000), "gold": (5000, 15000)}
+
+
+def _loyalty_points(rng, tier: str, status: str | None) -> str:
+    """Points balance that fits the tier; a lapsed member keeps a small, expiring balance."""
+    lo, hi = POINTS_BY_TIER.get(tier or "none", (0, 200))
+    pts = int(rng.integers(lo, hi))
+    return str(pts // 10 if status == "lapsed" else pts)
+
+
+def _preferred_language(rng, country: str) -> str:
+    """US: mostly English, some Spanish; CA: mostly English, some French."""
+    if country == "CA":
+        return "fr_CA" if rng.random() < 0.2 else "en_CA"
+    return "es_US" if rng.random() < 0.12 else "en_US"
 
 
 # ---------------------------------------------------------------- Salesforce User
@@ -184,6 +207,7 @@ def products(cfg: Config) -> list[dict]:
                      "Sub_Brand__c": s["sub_brand"], "Category__c": s["category"], "Product_Line__c": s["product_line"],
                      "Indulgence_Tier__c": s["indulgence_tier"], "Pack_Size__c": s["pack_size"], "Pack_Count__c": s["pack_count"],
                      "Net_Quantity__c": s["net_quantity"], "Net_Unit__c": s["net_unit"], "List_Price__c": s["list_price_usd"],
+                     "CurrencyIsoCode": "USD",                                # list prices are US dollars
                      "Nutrition_Claims__c": s["nutrition_claims"], "Sourcing_Claims__c": s["sourcing_claims"]})
     return rows
 

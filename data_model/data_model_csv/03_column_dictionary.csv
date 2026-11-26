@@ -138,8 +138,9 @@ Raw,commercial / commerce,salesforce_product,22,Pack_Count__c,string,double,N,N,
 Raw,commercial / commerce,salesforce_product,23,Net_Quantity__c,string,double,N,N,,none,product,,^-?\d+(\.\d+)?$,Net quantity,,Built,Used downstream,harmonize.py
 Raw,commercial / commerce,salesforce_product,24,Net_Unit__c,string,picklist,N,N,,none,product,g;ml,,Unit of net quantity,,Built,Used downstream,harmonize.py
 Raw,commercial / commerce,salesforce_product,25,List_Price__c,string,double,N,N,,none,product,,^-?\d+(\.\d+)?$,List price in USD (also in the standard price book),,Built,Used downstream,harmonize.py
-Raw,commercial / commerce,salesforce_product,26,Nutrition_Claims__c,string,multipicklist,N,N,,none,product,wholegrain;source_of_fibre;reduced_sugar;low_sugar;high_protein,,On-pack nutrition claims (product fact; never the HS answer),,Built,Used downstream,harmonize.py
-Raw,commercial / commerce,salesforce_product,27,Sourcing_Claims__c,string,multipicklist,N,N,,none,product,responsibly_sourced_cocoa;rainforest_alliance;recyclable_packaging,,On-pack sourcing / sustainability claims,,Built,Used downstream,harmonize.py
+Raw,commercial / commerce,salesforce_product,26,CurrencyIsoCode,string,picklist,N,N,,none,amount,USD;CAD;GBP;EUR,,Currency of the product record (multi-currency orgs); list prices are in this currency,,Built,Used downstream,harmonize.py
+Raw,commercial / commerce,salesforce_product,27,Nutrition_Claims__c,string,multipicklist,N,N,,none,product,wholegrain;source_of_fibre;reduced_sugar;low_sugar;high_protein,,On-pack nutrition claims (product fact; never the HS answer),,Built,Used downstream,harmonize.py
+Raw,commercial / commerce,salesforce_product,28,Sourcing_Claims__c,string,multipicklist,N,N,,none,product,responsibly_sourced_cocoa;rainforest_alliance;recyclable_packaging,,On-pack sourcing / sustainability claims,,Built,Used downstream,harmonize.py
 Raw,consumer / digital_engagement,clickstream_events,1,event_ts,string,datetime,Y,N,,none,event,,^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$,When the event happened (UTC),,Built,Used downstream,harmonize.py
 Raw,consumer / digital_engagement,clickstream_events,2,ingestion_ts,string,datetime,Y,N,,none,event,,^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$,When the platform received the event,,Built,Used downstream,harmonize.py
 Raw,consumer / digital_engagement,clickstream_events,3,eventId,string,string,Y,Y,,none,event,,,Event id (unique per event; at-least-once delivery may repeat it),,Built,Used downstream,harmonize.py
@@ -282,9 +283,12 @@ Raw,consumer / user_management,contact,60,Loyalty_Tier__c,string,picklist,N,N,,n
 Raw,consumer / user_management,contact,61,Loyalty_Enrolled_Date__c,string,date,N,N,,none,loyalty,,^\d{4}-\d{2}-\d{2}$,Loyalty enrolment date,,Built,Used downstream,harmonize.py
 Raw,consumer / user_management,contact,62,Loyalty_Status__c,string,picklist,N,N,,none,loyalty,active;lapsed;cancelled,,Membership state (distinguishes lapsed from never enrolled),,Built,Used downstream,harmonize.py
 Raw,consumer / user_management,contact,63,Loyalty_Status_Updated_Date__c,string,datetime,N,N,,none,loyalty,,^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$,When Loyalty_Status__c or Loyalty_Tier__c last changed,,Built,Used downstream,harmonize.py
-Raw,consumer / user_management,contact,64,Marketing_Opt_In__c,string,boolean,N,N,,none,consent,true;false,,Explicit marketing consent (opt-in),,Built,Used downstream,harmonize.py
-Raw,consumer / user_management,contact,65,Marketing_Opt_In_Date__c,string,datetime,N,N,,none,consent,,^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$,When marketing consent was last given or withdrawn,,Built,Used downstream,harmonize.py
-Raw,consumer / user_management,contact,66,Preferred_Channel__c,string,picklist,N,N,,none,consent,email;sms;app;none,,Preferred marketing channel,,Built,Used downstream,harmonize.py
+Raw,consumer / user_management,contact,64,Loyalty_Program__c,string,picklist,N,N,,none,loyalty,cpg_demo_rewards,,Loyalty programme the Contact is enrolled in (empty when never enrolled),,Built,Used downstream,harmonize.py
+Raw,consumer / user_management,contact,65,Loyalty_Points_Balance__c,string,double,N,N,,none,loyalty,,^-?\d+(\.\d+)?$,Current points balance in the programme,,Built,Used downstream,harmonize.py
+Raw,consumer / user_management,contact,66,Marketing_Opt_In__c,string,boolean,N,N,,none,consent,true;false,,Explicit marketing consent (opt-in),,Built,Used downstream,harmonize.py
+Raw,consumer / user_management,contact,67,Marketing_Opt_In_Date__c,string,datetime,N,N,,none,consent,,^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$,When marketing consent was last given or withdrawn,,Built,Used downstream,harmonize.py
+Raw,consumer / user_management,contact,68,Preferred_Channel__c,string,picklist,N,N,,none,consent,email;sms;app;none,,Preferred marketing channel,,Built,Used downstream,harmonize.py
+Raw,consumer / user_management,contact,69,Preferred_Language__c,string,picklist,N,N,,none,person,en_US;es_US;en_CA;fr_CA,,Language the person prefers to be contacted in (locale code),,Built,Used downstream,harmonize.py
 Raw,consumer / user_management,salesforce_user,1,UserPreferencesUseUserRoleIdrDebugModePref,string,boolean,N,N,,none,preference_flag,true;false,,Family: per-user UI / notification preference flags (org-dependent set),,Built,Not used downstream,
 Raw,consumer / user_management,salesforce_user,2,UserPreferencesUserDebugModePref,string,boolean,N,N,,none,preference_flag,true;false,,Family: per-user UI / notification preference flags (org-dependent set),,Built,Not used downstream,
 Raw,consumer / user_management,salesforce_user,3,UserPreferencesSuppressTaskSFXReminders,string,boolean,N,N,,none,preference_flag,true;false,,Family: per-user UI / notification preference flags (org-dependent set),,Built,Not used downstream,
@@ -534,12 +538,13 @@ Harmonized,commercial / commerce,salesforce_product,20,product_line,string,,N,N,
 Harmonized,commercial / commerce,salesforce_product,21,net_quantity,number,,N,N,,none,,,,Net quantity,,Built,Used downstream,build_curated_domain.py
 Harmonized,commercial / commerce,salesforce_product,22,net_unit,string,,N,N,,none,,,,Unit of net quantity,,Built,Used downstream,build_curated_domain.py
 Harmonized,commercial / commerce,salesforce_product,23,list_price,number,,N,N,,none,,,,List price in USD (also in the standard price book),,Built,Used downstream,build_curated_domain.py
-Harmonized,commercial / commerce,salesforce_product,24,nutrition_claims,string,,N,N,,none,,,,On-pack nutrition claims (product fact; never the HS answer),,Built,Used downstream,build_curated_domain.py
-Harmonized,commercial / commerce,salesforce_product,25,sourcing_claims,string,,N,N,,none,,,,On-pack sourcing / sustainability claims,,Built,Used downstream,build_curated_domain.py
-Harmonized,commercial / commerce,salesforce_product,26,category,string,,Y,N,,none,,cookies;chocolate;beauty;other,,Category (shared value list),,Built,Used downstream,build_curated_domain.py
-Harmonized,commercial / commerce,salesforce_product,27,indulgence_tier,string,,Y,N,,none,,indulgent;classic;better_for_you;not_applicable,,Indulgence tier,,Built,Used downstream,build_curated_domain.py
-Harmonized,commercial / commerce,salesforce_product,28,pack_size,string,,Y,N,,none,,single;mini;sharing;family;not_applicable,,Pack size,,Built,Used downstream,build_curated_domain.py
-Harmonized,commercial / commerce,salesforce_product,29,pack_count,integer,,N,N,,none,,,,Units in the pack,,Built,Used downstream,build_curated_domain.py
+Harmonized,commercial / commerce,salesforce_product,24,currency_iso_code,string,,N,N,,none,,,,Currency of the product record (multi-currency orgs); list prices are in this currency,,Built,Used downstream,build_curated_domain.py
+Harmonized,commercial / commerce,salesforce_product,25,nutrition_claims,string,,N,N,,none,,,,On-pack nutrition claims (product fact; never the HS answer),,Built,Used downstream,build_curated_domain.py
+Harmonized,commercial / commerce,salesforce_product,26,sourcing_claims,string,,N,N,,none,,,,On-pack sourcing / sustainability claims,,Built,Used downstream,build_curated_domain.py
+Harmonized,commercial / commerce,salesforce_product,27,category,string,,Y,N,,none,,cookies;chocolate;beauty;other,,Category (shared value list),,Built,Used downstream,build_curated_domain.py
+Harmonized,commercial / commerce,salesforce_product,28,indulgence_tier,string,,Y,N,,none,,indulgent;classic;better_for_you;not_applicable,,Indulgence tier,,Built,Used downstream,build_curated_domain.py
+Harmonized,commercial / commerce,salesforce_product,29,pack_size,string,,Y,N,,none,,single;mini;sharing;family;not_applicable,,Pack size,,Built,Used downstream,build_curated_domain.py
+Harmonized,commercial / commerce,salesforce_product,30,pack_count,integer,,N,N,,none,,,,Units in the pack,,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / digital_engagement,clickstream_events,1,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file,,Built,Used downstream,check_plausibility.py
 Harmonized,consumer / digital_engagement,clickstream_events,2,event_ts,datetime,,Y,N,,none,,,,When the event happened (UTC),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,consumer / digital_engagement,clickstream_events,3,ingestion_ts,datetime,,Y,N,,none,,,,When the platform received the event,,Built,Used downstream,build_curated_domain.py
@@ -679,24 +684,27 @@ Harmonized,consumer / user_management,contact,52,preferred_category,string,,N,N,
 Harmonized,consumer / user_management,contact,53,household_type,string,,N,N,,quasi,,,,Self-reported household composition,,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / user_management,contact,54,life_stage,string,,N,N,,quasi,,,,Self-reported life stage,,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / user_management,contact,55,life_stage_updated_date,date,,N,N,,quasi,,,,When Life_Stage__c last changed (life-transition signals),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,56,loyalty_member,boolean,,N,N,,none,,,,Enrolled in the loyalty programme,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,56,loyalty_member,boolean,,N,N,,none,,,,Enrolled in the loyalty programme,,Built,Used downstream,check_plausibility.py
 Harmonized,consumer / user_management,contact,57,loyalty_enrolled_date,date,,N,N,,none,,,,Loyalty enrolment date,,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / user_management,contact,58,loyalty_status_updated_date,datetime,,N,N,,none,,,,When Loyalty_Status__c or Loyalty_Tier__c last changed,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,59,marketing_opt_in,boolean,,N,N,,none,,,,Explicit marketing consent (opt-in),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,60,marketing_opt_in_date,datetime,,N,N,,none,,,,When marketing consent was last given or withdrawn,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,61,preferred_channel,string,,N,N,,none,,,,Preferred marketing channel,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,62,salutation,string,,N,N,,none,,mr;ms;mrs;mx;dr;prof,,Salutation without punctuation,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,63,gender_identity,string,,N,N,,quasi,,female;male;nonbinary;not_listed;undisclosed,,Gender identity (shared value list),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,64,acquisition_channel,string,,N,N,,none,,website_signup;social;promotion;retail_partner;referral;sampling_event;customer_care;other;unknown,,Acquisition channel (shared value list),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,65,mailing_state_code,string,,N,N,,quasi,,,,Mailing state / province code,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,66,mailing_country_code,string,,N,N,,quasi,,,,"Mailing country ISO-2 (code, else mapped from the free-text country)",,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,67,household_size,integer,,N,N,,quasi,,,,Self-reported number of people in household,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,68,loyalty_tier,string,,N,N,,none,,none;bronze;silver;gold,,Loyalty tier,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,69,loyalty_status,string,,N,N,,none,,active;lapsed;cancelled,,Loyalty membership status,,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,70,phone_raw,string,,N,N,,direct,,,,Phone exactly as delivered (the standardised E.164 value is in the matching column),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,71,mobile_phone_raw,string,,N,N,,direct,,,,MobilePhone exactly as delivered (the standardised E.164 value is in the matching column),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,72,home_phone_raw,string,,N,N,,direct,,,,HomePhone exactly as delivered (the standardised E.164 value is in the matching column),,Built,Used downstream,build_curated_domain.py
-Harmonized,consumer / user_management,contact,73,other_phone_raw,string,,N,N,,direct,,,,OtherPhone exactly as delivered (the standardised E.164 value is in the matching column),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,59,loyalty_program,string,,N,N,,none,,,,Loyalty programme the Contact is enrolled in (empty when never enrolled),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
+Harmonized,consumer / user_management,contact,60,loyalty_points_balance,number,,N,N,,none,,,,Current points balance in the programme,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,61,marketing_opt_in,boolean,,N,N,,none,,,,Explicit marketing consent (opt-in),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,62,marketing_opt_in_date,datetime,,N,N,,none,,,,When marketing consent was last given or withdrawn,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,63,preferred_channel,string,,N,N,,none,,,,Preferred marketing channel,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,64,preferred_language,string,,N,N,,none,,,,Language the person prefers to be contacted in (locale code),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,65,salutation,string,,N,N,,none,,mr;ms;mrs;mx;dr;prof,,Salutation without punctuation,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,66,gender_identity,string,,N,N,,quasi,,female;male;nonbinary;not_listed;undisclosed,,Gender identity (shared value list),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,67,acquisition_channel,string,,N,N,,none,,website_signup;social;promotion;retail_partner;referral;sampling_event;customer_care;other;unknown,,Acquisition channel (shared value list),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,68,mailing_state_code,string,,N,N,,quasi,,,,Mailing state / province code,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,69,mailing_country_code,string,,N,N,,quasi,,,,"Mailing country ISO-2 (code, else mapped from the free-text country)",,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,70,household_size,integer,,N,N,,quasi,,,,Self-reported number of people in household,,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,71,loyalty_tier,string,,N,N,,none,,none;bronze;silver;gold,,Loyalty tier,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
+Harmonized,consumer / user_management,contact,72,loyalty_status,string,,N,N,,none,,active;lapsed;cancelled,,Loyalty membership status,,Built,Used downstream,build_curated_domain.py; check_plausibility.py
+Harmonized,consumer / user_management,contact,73,phone_raw,string,,N,N,,direct,,,,Phone exactly as delivered (the standardised E.164 value is in the matching column),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,74,mobile_phone_raw,string,,N,N,,direct,,,,MobilePhone exactly as delivered (the standardised E.164 value is in the matching column),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,75,home_phone_raw,string,,N,N,,direct,,,,HomePhone exactly as delivered (the standardised E.164 value is in the matching column),,Built,Used downstream,build_curated_domain.py
+Harmonized,consumer / user_management,contact,76,other_phone_raw,string,,N,N,,direct,,,,OtherPhone exactly as delivered (the standardised E.164 value is in the matching column),,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / user_management,salesforce_user,1,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file,,Built,Used downstream,check_plausibility.py
 Harmonized,consumer / user_management,salesforce_user,2,last_viewed_date,datetime,,N,N,,none,,,,Last viewed by current user,,Built,Not used downstream,
 Harmonized,consumer / user_management,salesforce_user,3,time_zone_sid_key,string,,Y,N,,none,,,,Time zone (e.g. America/New_York),,Built,Used downstream,build_curated_domain.py

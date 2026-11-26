@@ -15,3 +15,4 @@ CreatedById,reference,true,none,audit,User,,Created by user
 LastModifiedDate,datetime,true,none,audit,,,Last modified timestamp
 LastModifiedById,reference,true,none,audit,User,,Last modified by user
 SystemModstamp,datetime,true,none,audit,,,System modification timestamp
+CurrencyIsoCode,picklist,false,none,amount,,USD;CAD;GBP;EUR,Currency of the product record (multi-currency orgs); list prices are in this currency

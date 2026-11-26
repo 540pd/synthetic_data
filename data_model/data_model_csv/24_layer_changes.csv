@@ -1,13 +1,13 @@
 Hop,Table,Source columns,Kept / used,Name standardized,Renamed,Flattened / pivoted,Values transformed,Added,Dropped / not used,Carried share
-Raw -> Harmonized,contact,66,0,63,3,0,37,7,0,1.0
+Raw -> Harmonized,contact,69,0,66,3,0,38,7,0,1.0
 Raw -> Harmonized,salesforce_user,165,7,27,5,0,16,2,126,0.236
-Raw -> Harmonized,salesforce_product,27,0,24,3,0,11,2,0,1.0
+Raw -> Harmonized,salesforce_product,28,0,25,3,0,11,2,0,1.0
 Raw -> Harmonized,salesforce_order,39,0,38,1,0,14,3,0,1.0
 Raw -> Harmonized,salesforce_order_item,18,0,16,2,0,9,1,0,1.0
 Raw -> Harmonized,clickstream_events,78,2,6,2,62,29,12,6,0.923
-Harmonized -> Curated,contact,73,57,,33,,12,,16,0.781
+Harmonized -> Curated,contact,76,59,,35,,12,,17,0.776
 Harmonized -> Curated,salesforce_user,41,11,,8,,1,,30,0.268
-Harmonized -> Curated,salesforce_product,29,17,,2,,3,,12,0.586
+Harmonized -> Curated,salesforce_product,30,18,,3,,3,,12,0.6
 Harmonized -> Curated,salesforce_order,42,20,,7,,6,,22,0.476
 Harmonized -> Curated,salesforce_order_item,19,10,,1,,5,,9,0.526
 Harmonized -> Curated,clickstream_events,84,51,,28,,10,,33,0.607

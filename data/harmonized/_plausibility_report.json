@@ -204,6 +204,30 @@
       "violations": 0,
       "status": "pass",
       "examples": []
+    },
+    {
+      "rule_id": "PL18",
+      "layer": "harmonized",
+      "tables": "contact",
+      "severity": "error",
+      "rule": "An enrolled Contact (loyalty programme or member flag) has its programme, status and tier",
+      "why": "A membership without a delivered status would need an assumed one",
+      "checked": 140,
+      "violations": 0,
+      "status": "pass",
+      "examples": []
+    },
+    {
+      "rule_id": "PL19",
+      "layer": "harmonized",
+      "tables": "contact",
+      "severity": "warning",
+      "rule": "A profile value (declared preferences / preferred categories / life stage) comes with its updated date",
+      "why": "Without it curated must fall back to the record's last-modified date",
+      "checked": 360,
+      "violations": 0,
+      "status": "pass",
+      "examples": []
     }
   ]
 }

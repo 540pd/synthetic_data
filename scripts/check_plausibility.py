@@ -177,7 +177,25 @@ def pl17():
     return bad, len(subs)
 
 
-CHECKS = {f"PL{i:02d}": f for i, f in enumerate([pl01, pl02, pl03, pl04, pl05, pl06, pl07, pl08, pl09, pl10, pl11, pl12, pl13, pl14, pl15, pl16, pl17], 1)}
+def pl18():
+    enrolled = [c for c in contacts if c.get("loyalty_program") or c.get("loyalty_member") == "true"]
+    bad = [(c["contact_id"], c.get("loyalty_program"), c.get("loyalty_status"), c.get("loyalty_tier")) for c in enrolled
+           if not (c.get("loyalty_program") and c.get("loyalty_status") and c.get("loyalty_tier"))]
+    return bad, len(enrolled)
+
+
+def pl19():
+    bad, n = [], 0
+    for c in contacts:
+        for vals, date_col in ((("declared_preferences", "preferred_category"), "preferences_updated_date"), (("life_stage",), "life_stage_updated_date")):
+            if any(c.get(v) for v in vals):
+                n += 1
+                if not c.get(date_col):
+                    bad.append((c["contact_id"], date_col))
+    return bad, n
+
+
+CHECKS = {f"PL{i:02d}": f for i, f in enumerate([pl01, pl02, pl03, pl04, pl05, pl06, pl07, pl08, pl09, pl10, pl11, pl12, pl13, pl14, pl15, pl16, pl17, pl18, pl19], 1)}
 
 if __name__ == "__main__":
     results, errors = [], 0

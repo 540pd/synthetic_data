@@ -41,6 +41,7 @@
     "net_quantity",
     "net_unit",
     "list_price",
+    "currency_iso_code",
     "nutrition_claims",
     "sourcing_claims",
     "category",
@@ -385,6 +386,27 @@
         "from": "List_Price__c",
         "transform": [
           "to_number"
+        ]
+      }
+    },
+    "currency_iso_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Currency of the product record (multi-currency orgs); list prices are in this currency",
+      "x-harmonized-type": "string",
+      "x-raw-field": "CurrencyIsoCode",
+      "x-raw-allowed-values": [
+        "USD",
+        "CAD",
+        "GBP",
+        "EUR"
+      ],
+      "x-standardization": {
+        "from": "CurrencyIsoCode",
+        "transform": [
+          "trim"
         ]
       }
     },

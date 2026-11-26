@@ -56,6 +56,7 @@
     "Net_Quantity__c",
     "Net_Unit__c",
     "List_Price__c",
+    "CurrencyIsoCode",
     "Nutrition_Claims__c",
     "Sourcing_Claims__c"
   ],
@@ -389,6 +390,24 @@
       "x-origin": "custom",
       "x-pii": "none",
       "x-group": "product"
+    },
+    "CurrencyIsoCode": {
+      "enum": [
+        "USD",
+        "CAD",
+        "GBP",
+        "EUR"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Currency of the product record (multi-currency orgs); list prices are in this currency",
+      "x-sf-api-name": "CurrencyIsoCode",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "amount"
     },
     "Nutrition_Claims__c": {
       "pattern": "^(wholegrain|source_of_fibre|reduced_sugar|low_sugar|high_protein)(;(wholegrain|source_of_fibre|reduced_sugar|low_sugar|high_protein))*$",

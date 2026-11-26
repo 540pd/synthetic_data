@@ -19,6 +19,7 @@ internal_profile: "00e80000001P001"
 pricebook: "01s800000000001"
 promotion_code: FAMILY20
 promotion_rate: 0.20
+loyalty_program: cpg_demo_rewards   # delivered on Contact.Loyalty_Program__c for enrolled members
 
 # Seasonal basket effects (US retail calendar; dates come from datagen/us_calendar.py rules). For snack buyers, an order
 # placed inside the event window gains these items with the given probability. A profile can override a probability

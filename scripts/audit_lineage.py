@@ -32,7 +32,8 @@ LINEAGE = {"source_system": "mapping config (the source system the mapping reads
            "source_record_id": "raw record id (mapping record_id, e.g. Contact.Id, visitId)",
            "as_of_date": "raw file name date (extract date), carried by harmonized as_of_date"}
 STRUCTURAL = {"channel", "usage", "purpose", "attribute_group", "attribute_name", "value_type", "source_field", "id_namespace", "id_type",
-              "claim_type", "touchpoint"}
+              "claim_type", "touchpoint",
+              "is_primary"}   # documented rule: Salesforce's standard Email / Phone / Mailing address are the primary contact points
 VMAPS = json.loads((ROOT / "data_model/mappings/cpg_demo/value_maps.json").read_text())["maps"]
 
 
@@ -152,6 +153,8 @@ def main():
                         cls, why = "structural", "fixed per row rule: " + ", ".join(vals)
                     else:
                         cls, why = "assumed", "fixed value not delivered by raw: " + ", ".join(vals)
+                elif all(re.search(r"-> is_not_null or fixed value false$", r["Curated rule"]) for r in mapped):
+                    cls, why = "derived", "presence of " + ", ".join(sorted({r["Harmonized column"] for r in mapped})) + " (filled -> true, empty -> false)"
                 elif any("or fixed value" in r["Curated rule"] for r in mapped):
                     cls, why = "assumed", "raw value, else a default: " + "; ".join(sorted({r["Curated rule"] for r in mapped}))
                 elif any(r["Curated rule"].startswith("first present of") for r in mapped):

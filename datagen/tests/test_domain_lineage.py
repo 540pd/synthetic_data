@@ -26,8 +26,7 @@ def test_every_customer_table_and_mapped_column_is_traced():
     assert mapped and all(r["Raw field"] for r in mapped), [r["Curated column"] for r in mapped if not r["Raw field"]][:5]
 
 
-ASSUMED_KNOWN = {"contact_point.is_primary", "loyalty_membership.program_code", "loyalty_membership.program_scope",
-                 "loyalty_membership.member_status", "product.currency", "sales_order_line.is_substitution"}
+ASSUMED_KNOWN = set()          # every value comes from raw, a documented structural rule, or a stage derivation
 
 
 def test_every_curated_column_and_row_traces_back_to_raw():

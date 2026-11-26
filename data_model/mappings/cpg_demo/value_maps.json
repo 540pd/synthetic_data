@@ -197,6 +197,12 @@
       "Return Order": "return",
       "Credit Order": "credit",
       "_default": "sale"
+    },
+    "loyalty_program_scope": {
+      "cpg_demo_rewards": "corporate"
+    },
+    "loyalty_program_brand": {
+      "cpg_demo_rewards": null
     }
   }
 }
