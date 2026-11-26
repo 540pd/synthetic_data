@@ -146,5 +146,35 @@
   ],
   "rename": {
     "Id": "order_id"
+  },
+  "column_roles": {
+    "identity": {
+      "why": "Identity: buyer and recipient contacts and the billing / shipping addresses (households, gift recipients)",
+      "columns": [
+        "bill_to_contact_id",
+        "bill_to_contact_id_raw",
+        "ship_to_contact_id",
+        "billing_street",
+        "billing_city",
+        "billing_state",
+        "billing_postal_code",
+        "billing_country",
+        "billing_country_code",
+        "shipping_street",
+        "shipping_city",
+        "shipping_state",
+        "shipping_postal_code",
+        "shipping_country",
+        "shipping_country_code"
+      ]
+    },
+    "reserved": {
+      "why": "Kept for later: order lifecycle and record dates for incremental loads (G16)",
+      "columns": [
+        "activated_date",
+        "created_date",
+        "last_modified_date"
+      ]
+    }
   }
 }

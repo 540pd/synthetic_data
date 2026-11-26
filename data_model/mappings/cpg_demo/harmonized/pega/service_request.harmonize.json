@@ -151,5 +151,19 @@
   },
   "defaults": {
     "e164_country_from": "consumer_country"
+  },
+  "column_roles": {
+    "identity": {
+      "why": "Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone",
+      "columns": [
+        "consumer_email",
+        "consumer_phone",
+        "consumer_phone_raw",
+        "consumer_first_name",
+        "consumer_last_name",
+        "consumer_address",
+        "consumer_country"
+      ]
+    }
   }
 }

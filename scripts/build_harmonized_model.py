@@ -14,6 +14,9 @@ Every delivered raw field becomes a column by default (type-driven cleaning). Th
   rename                     raw field -> column name (default: snake_case of the field / path)
   columns                    explicit columns (mapping expression + type [+ allowed_values]) that replace or
                              add to the defaults, e.g. a value-mapped canonical code next to the raw code
+  column_roles               why a column is kept although curated may not read it: {"identity" | "reserved":
+                             {"why": ..., "columns": [...]}}. "audit" is derived: the raw value kept next to a mapped column.
+                             Written as x-role / x-role-reason; the data model shows them (Column Usage).
 Usage: python scripts/build_harmonized_model.py [--client cpg_demo]
 """
 import argparse, json, re
@@ -75,6 +78,20 @@ def build(spec_path, client):
                       "expr": c["expr"], "raw": c.get("replaces"), "allowed": c.get("allowed_values")}
     order = [k for k in STANDARD] + [k for k in cols if k not in STANDARD]
     pk = spec["primary_key"]
+    roles = {}
+    for name, c in explicit.items():                      # audit: the raw value next to its value-mapped column
+        for e in (c["expr"].get("coalesce") or [c["expr"]]):
+            if any(isinstance(s_, dict) and "map" in s_ for s_ in e.get("transform", [])):
+                raw_col = rename.get(e["from"]) or column_name(e["from"])
+                if raw_col in cols and raw_col not in explicit:
+                    roles[raw_col] = ("audit", f"Raw value kept next to the value-mapped {name}: audits the value map (PL20)")
+    for role, grp in spec.get("column_roles", {}).items():
+        if role not in ("identity", "reserved"):
+            raise SystemExit(f"{spec['dataset']}: unknown column role {role!r} (identity | reserved)")
+        for col in grp["columns"]:
+            if col not in cols:
+                raise SystemExit(f"{spec['dataset']}: column_roles.{role} names {col!r}, which is not a harmonized column")
+            roles[col] = (role, grp["why"])
 
     props = {}
     for k in order:
@@ -93,6 +110,8 @@ def build(spec_path, client):
             s["x-raw-allowed-values"] = [v for v in c["raw_allowed"] if v is not None]
         if c["expr"] is not None:
             s["x-standardization"] = c["expr"]
+        if k in roles:
+            s["x-role"], s["x-role-reason"] = roles[k]
         props[k] = s
     raw_path = contract["x-file-pattern"]
     sub = Path(spec["source_contract"]).parent.relative_to("data_model/data_schema/raw")

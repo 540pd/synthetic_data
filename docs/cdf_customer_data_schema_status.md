@@ -178,7 +178,7 @@ The Column Dictionary gains two columns: Downstream use and Read by. The golden 
 | Value Maps | Source value → canonical value for every client value map |
 | Standards | Naming, keys, time, types, values, lineage, PII, consent, layering and change conventions |
 | Glossary | Business terms and where each lives in the model |
-| Decisions | Decision log and open decisions (OD01-OD16) |
+| Decisions | Decision log and open decisions (OD01-OD19) |
 | Change Log | Workbook versions |
 
 Building the workbook surfaced two schema issues, now listed under Open decisions: the unused raw `eventCategory` field, and stale source paths in the signal schemas.
@@ -328,3 +328,4 @@ Until step 5, do not run `harmonize.py`: it expects the old contact layout, and 
 | Credible alternative | Replaces part of the need-state rule: an alternative reading counts only when it has core web evidence of its own. Order changes are often shared between use cases (a smaller pack is evidence for HS01 and HS02); what the customer reads tells them apart. Clean positives now read high confidence; medium remains where content supports the alternative |
 | Anonymous browsers and test hygiene | Specs can declare identity.known: false (no Contact, User or orders); such browsers resolve to anonymous customers and are never activatable. Raw tests rebuild subsets of the sample, so the test session now restores the full sample when it ends; the wave-2 commit had stored a partial sample, corrected in the next commit |
 | Final regression | Every generated layer rebuilds from the specs alone and reproduces byte for byte. The parked sources (Pega, Sprinklr, Google Trends) stay as frozen harmonized inputs; the curated Trends tables are rebuilt by a pipeline stage (build\_curated\_synthetic.py). Known limitation: the Trends series ends June 2026, so the market evidence (HS01\_MARKET\_BALANCE\_RISING) reads 'no market data' for the October window until that source is brought back in scope |
+| Harmonized columns curated does not read (OD19) | Harmonized stays the full, clean copy of each source: a column is not dropped because curated does not read it today or because it is empty in synthetic data. Each kept column says why (harmonize spec column_roles, schema x-role): identity (names, addresses, ids and merge links), audit (the raw value next to a value-mapped column) or reserved (record dates for incremental loads, recency, bounces). Harmonize reports a fill rate per column and lists columns under 5% filled; a column is dropped only when the client's real extract confirms the source never delivers it (2026-11-26) |

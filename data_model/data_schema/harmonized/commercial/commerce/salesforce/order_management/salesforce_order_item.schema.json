@@ -195,7 +195,9 @@
         "transform": [
           "to_datetime_utc"
         ]
-      }
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: record dates for incremental loads (G16)"
     },
     "last_modified_date": {
       "type": "string",
@@ -208,7 +210,9 @@
         "transform": [
           "to_datetime_utc"
         ]
-      }
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: record dates for incremental loads (G16)"
     },
     "discount_amount": {
       "type": [

@@ -8,6 +8,22 @@
       "file": "data/curated/customer/customer_identity_map.csv",
       "by_source": {
         "None:None": 2725
+      },
+      "sparse_columns": [],
+      "fill_rate": {
+        "id_namespace": 1.0,
+        "id_value": 1.0,
+        "id_type": 1.0,
+        "customer_id": 0.986,
+        "resolution_status": 1.0,
+        "is_anchor": 1.0,
+        "match_rule": 1.0,
+        "match_confidence": 0.986,
+        "resolution_path": 0.995,
+        "observed_in": 1.0,
+        "observation_count": 1.0,
+        "first_seen_at": 1.0,
+        "as_of_date": 1.0
       }
     },
     "customer_registry": {
@@ -16,6 +32,18 @@
       "file": "data/curated/customer/customer_registry.csv",
       "by_source": {
         "None:None": 200
+      },
+      "sparse_columns": [],
+      "fill_rate": {
+        "customer_id": 1.0,
+        "customer_type": 1.0,
+        "anchor_namespace": 1.0,
+        "anchor_value": 1.0,
+        "identifier_count": 1.0,
+        "has_web_login": 1.0,
+        "browser_count": 1.0,
+        "first_seen_at": 1.0,
+        "as_of_date": 1.0
       }
     },
     "identity_link": {
@@ -28,6 +56,23 @@
         "salesforce:Order": 1033,
         "salesforce:User": 388,
         "web_analytics:event": 1544
+      },
+      "sparse_columns": [],
+      "fill_rate": {
+        "id_namespace": 1.0,
+        "id_value": 1.0,
+        "id_value_raw": 1.0,
+        "id_type": 1.0,
+        "source_system": 1.0,
+        "source_object": 1.0,
+        "source_record_id": 1.0,
+        "as_of_date": 1.0,
+        "customer_id": 0.99,
+        "is_anchor": 1.0,
+        "match_rule": 1.0,
+        "match_confidence": 0.99,
+        "linked_via": 0.89,
+        "first_seen_at": 1.0
       }
     }
   },

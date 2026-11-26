@@ -443,10 +443,10 @@ Raw -> Harmonized,Raw,clickstream_events,consents.purposes[].id,Dropped,,,Not ca
 Harmonized -> Curated,Harmonized,contact,as_of_date,Dropped,,,"Load metadata: curated adds its own lineage columns (source_*, as_of_date) (read by the plausibility check)"
 Harmonized -> Curated,Harmonized,contact,contact_id,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,contact_id,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,contact,individual_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
-Harmonized -> Curated,Harmonized,contact,master_record_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,contact,individual_id,Dropped,,,"Kept in harmonized (identity): Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
+Harmonized -> Curated,Harmonized,contact,master_record_id,Dropped,,,"Kept in harmonized (identity): Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
 Harmonized -> Curated,Harmonized,contact,suffix,Renamed,individual,name_suffix,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,contact,gender,Dropped,,,Superseded: curated uses the standardized column gender_identity; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,contact,gender,Dropped,,,Kept in harmonized (audit): Raw value kept next to the value-mapped gender_identity: audits the value map (PL20)
 Harmonized -> Curated,Harmonized,contact,lead_source,Renamed,individual,acquisition_channel_raw,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,description,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
 Harmonized -> Curated,Harmonized,contact,email,Renamed,contact_point,email_address,Copied as is under the source-agnostic business name
@@ -464,7 +464,7 @@ Harmonized -> Curated,Harmonized,contact,email_bounced_reason,Renamed,contact_po
 Harmonized -> Curated,Harmonized,contact,email_bounced_date,Renamed,contact_point,bounced_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,mailing_street,Renamed,contact_point,address_line,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,mailing_city,Renamed,contact_point,city,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,contact,mailing_state,Dropped,,,Superseded: curated uses mailing_state_code
+Harmonized -> Curated,Harmonized,contact,mailing_state,Dropped,,,"Kept in harmonized (identity): Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
 Harmonized -> Curated,Harmonized,contact,mailing_postal_code,Renamed,contact_point,postal_code,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,mailing_latitude,Renamed,contact_point,latitude,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,mailing_longitude,Renamed,contact_point,longitude,Copied as is under the source-agnostic business name
@@ -478,7 +478,7 @@ Harmonized -> Curated,Harmonized,contact,other_longitude,Renamed,contact_point,l
 Harmonized -> Curated,Harmonized,contact,created_date,Renamed,identity_link,first_seen_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,created_date,Renamed,individual,source_created_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,last_modified_date,Renamed,individual,source_updated_at,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,contact,last_activity_date,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,contact,last_activity_date,Dropped,,,"Kept in harmonized (reserved): Kept for later: record dates for incremental loads (G16), activity recency and email bounces for contactability"
 Harmonized -> Curated,Harmonized,contact,declared_preferences,Used to derive,profile_attribute,attribute_value,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,contact,preferences_updated_date,Used to derive,profile_attribute,valid_from,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,contact,preferred_category,Used to derive,profile_attribute,attribute_value,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
@@ -508,10 +508,10 @@ Harmonized -> Curated,Harmonized,contact,other_phone_raw,Renamed,contact_point,p
 Harmonized -> Curated,Harmonized,salesforce_user,as_of_date,Dropped,,,"Load metadata: curated adds its own lineage columns (source_*, as_of_date) (read by the plausibility check)"
 Harmonized -> Curated,Harmonized,salesforce_user,time_zone_sid_key,Renamed,login,time_zone,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_user,number_of_failed_logins,Renamed,login,failed_login_count,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,salesforce_user,individual_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
+Harmonized -> Curated,Harmonized,salesforce_user,individual_id,Dropped,,,Kept in harmonized (identity): Identity: links the login to its Contact and Individual
 Harmonized -> Curated,Harmonized,salesforce_user,created_date,Renamed,identity_link,first_seen_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_user,created_date,Renamed,login,registered_at,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,salesforce_user,last_modified_date,Dropped,,,"User person / settings field: a User is a login, not a person; the Contact is the person record"
+Harmonized -> Curated,Harmonized,salesforce_user,last_modified_date,Dropped,,,Kept in harmonized (reserved): Kept for later: record dates for incremental loads (G16)
 Harmonized -> Curated,Harmonized,salesforce_user,locale_sid_key,Renamed,login,locale,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_user,user_type,Renamed,login,account_type_raw,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_user,user_id,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
@@ -526,10 +526,10 @@ Harmonized -> Curated,Harmonized,salesforce_product,name,Renamed,product,product
 Harmonized -> Curated,Harmonized,salesforce_product,product_code,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,salesforce_product,family,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed) (read by the plausibility check)
 Harmonized -> Curated,Harmonized,salesforce_product,is_deleted,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
-Harmonized -> Curated,Harmonized,salesforce_product,created_date,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed) (read by the plausibility check)
-Harmonized -> Curated,Harmonized,salesforce_product,last_modified_date,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_product,created_date,Dropped,,,Kept in harmonized (reserved): Kept for later: record dates for incremental loads (G16) (read by the plausibility check)
+Harmonized -> Curated,Harmonized,salesforce_product,last_modified_date,Dropped,,,Kept in harmonized (reserved): Kept for later: record dates for incremental loads (G16)
 Harmonized -> Curated,Harmonized,salesforce_product,product_key,Renamed,product,product_group_key,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,salesforce_product,category_raw,Dropped,,,Superseded: curated uses the standardized column category; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,salesforce_product,category_raw,Dropped,,,Kept in harmonized (audit): Raw value kept next to the value-mapped category: audits the value map (PL20)
 Harmonized -> Curated,Harmonized,salesforce_product,currency_iso_code,Renamed,product,currency,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_product,nutrition_claims,Used to derive,product_claim,claim,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,salesforce_product,sourcing_claims,Used to derive,product_claim,claim,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
@@ -544,23 +544,23 @@ Harmonized -> Curated,Harmonized,salesforce_order,type,Used to derive,sales_orde
 Harmonized -> Curated,Harmonized,salesforce_order,status,Renamed,sales_order,order_status_raw,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_order,effective_date,Used to derive,sales_order,ordered_at,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,salesforce_order,ordered_date,Renamed,identity_link,first_seen_at,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,salesforce_order,activated_date,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,activated_date,Dropped,,,Kept in harmonized (reserved): Kept for later: order lifecycle and record dates for incremental loads (G16)
 Harmonized -> Curated,Harmonized,salesforce_order,currency_iso_code,Used to derive,sales_order,currency,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
-Harmonized -> Curated,Harmonized,salesforce_order,billing_street,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
-Harmonized -> Curated,Harmonized,salesforce_order,billing_city,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
-Harmonized -> Curated,Harmonized,salesforce_order,billing_state,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
-Harmonized -> Curated,Harmonized,salesforce_order,billing_postal_code,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
-Harmonized -> Curated,Harmonized,salesforce_order,billing_country,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
-Harmonized -> Curated,Harmonized,salesforce_order,shipping_street,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
-Harmonized -> Curated,Harmonized,salesforce_order,shipping_city,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,billing_street,Dropped,,,"Kept in harmonized (identity): Identity: buyer and recipient contacts and the billing / shipping addresses (households, gift recipients)"
+Harmonized -> Curated,Harmonized,salesforce_order,billing_city,Dropped,,,"Kept in harmonized (identity): Identity: buyer and recipient contacts and the billing / shipping addresses (households, gift recipients)"
+Harmonized -> Curated,Harmonized,salesforce_order,billing_state,Dropped,,,"Kept in harmonized (identity): Identity: buyer and recipient contacts and the billing / shipping addresses (households, gift recipients)"
+Harmonized -> Curated,Harmonized,salesforce_order,billing_postal_code,Dropped,,,"Kept in harmonized (identity): Identity: buyer and recipient contacts and the billing / shipping addresses (households, gift recipients)"
+Harmonized -> Curated,Harmonized,salesforce_order,billing_country,Dropped,,,"Kept in harmonized (identity): Identity: buyer and recipient contacts and the billing / shipping addresses (households, gift recipients)"
+Harmonized -> Curated,Harmonized,salesforce_order,shipping_street,Dropped,,,"Kept in harmonized (identity): Identity: buyer and recipient contacts and the billing / shipping addresses (households, gift recipients)"
+Harmonized -> Curated,Harmonized,salesforce_order,shipping_city,Dropped,,,"Kept in harmonized (identity): Identity: buyer and recipient contacts and the billing / shipping addresses (households, gift recipients)"
 Harmonized -> Curated,Harmonized,salesforce_order,shipping_state,Used to derive,sales_order,ship_to_region,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,salesforce_order,shipping_postal_code,Renamed,sales_order,ship_to_postal_code,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,salesforce_order,shipping_country,Dropped,,,Superseded: curated uses shipping_country_code
-Harmonized -> Curated,Harmonized,salesforce_order,created_date,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed) (read by the plausibility check)
-Harmonized -> Curated,Harmonized,salesforce_order,last_modified_date,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,shipping_country,Dropped,,,"Kept in harmonized (identity): Identity: buyer and recipient contacts and the billing / shipping addresses (households, gift recipients)"
+Harmonized -> Curated,Harmonized,salesforce_order,created_date,Dropped,,,Kept in harmonized (reserved): Kept for later: order lifecycle and record dates for incremental loads (G16) (read by the plausibility check)
+Harmonized -> Curated,Harmonized,salesforce_order,last_modified_date,Dropped,,,Kept in harmonized (reserved): Kept for later: order lifecycle and record dates for incremental loads (G16)
 Harmonized -> Curated,Harmonized,salesforce_order,bill_to_contact_id,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,salesforce_order,ship_to_contact_id,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
-Harmonized -> Curated,Harmonized,salesforce_order,billing_country_code,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order,ship_to_contact_id,Dropped,,,"Kept in harmonized (identity): Identity: buyer and recipient contacts and the billing / shipping addresses (households, gift recipients)"
+Harmonized -> Curated,Harmonized,salesforce_order,billing_country_code,Dropped,,,"Kept in harmonized (identity): Identity: buyer and recipient contacts and the billing / shipping addresses (households, gift recipients)"
 Harmonized -> Curated,Harmonized,salesforce_order,shipping_country_code,Renamed,sales_order,ship_to_country_code,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_order,bill_to_contact_id_raw,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_order_item,as_of_date,Dropped,,,"Load metadata: curated adds its own lineage columns (source_*, as_of_date) (read by the plausibility check)"
@@ -571,8 +571,8 @@ Harmonized -> Curated,Harmonized,salesforce_order_item,product_id,Used to derive
 Harmonized -> Curated,Harmonized,salesforce_order_item,original_order_item_id,Used to derive,sales_order_line,original_order_line_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,salesforce_order_item,total_price,Renamed,sales_order_line,line_amount,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_order_item,is_deleted,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
-Harmonized -> Curated,Harmonized,salesforce_order_item,created_date,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed) (read by the plausibility check)
-Harmonized -> Curated,Harmonized,salesforce_order_item,last_modified_date,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_order_item,created_date,Dropped,,,Kept in harmonized (reserved): Kept for later: record dates for incremental loads (G16) (read by the plausibility check)
+Harmonized -> Curated,Harmonized,salesforce_order_item,last_modified_date,Dropped,,,Kept in harmonized (reserved): Kept for later: record dates for incremental loads (G16)
 Harmonized -> Curated,Harmonized,salesforce_order_item,substituted_for,Used to derive,sales_order_line,is_substitution; ordered_product_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,clickstream_events,as_of_date,Dropped,,,"Load metadata: curated adds its own lineage columns (source_*, as_of_date) (read by the plausibility check)"
 Harmonized -> Curated,Harmonized,clickstream_events,event_ts,Renamed,digital_event,event_at,Copied as is under the source-agnostic business name
@@ -591,7 +591,7 @@ Harmonized -> Curated,Harmonized,clickstream_events,visit_id,Used to derive,cons
 Harmonized -> Curated,Harmonized,clickstream_events,session_start_time,Renamed,consent,captured_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,clickstream_events,session_start_time,Renamed,digital_session,session_start_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,clickstream_events,session_source,Renamed,digital_session,traffic_source,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,clickstream_events,session_medium,Dropped,,,Superseded: curated uses the standardized column traffic_medium; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,clickstream_events,session_medium,Dropped,,,Kept in harmonized (audit): Raw value kept next to the value-mapped traffic_medium: audits the value map (PL20)
 Harmonized -> Curated,Harmonized,clickstream_events,session_campaign,Renamed,digital_session,campaign,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,clickstream_events,session_content,Renamed,digital_session,campaign_content,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,clickstream_events,session_first_page,Renamed,digital_session,landing_page_path,Copied as is under the source-agnostic business name
@@ -608,11 +608,11 @@ Harmonized -> Curated,Harmonized,clickstream_events,device_os,Renamed,digital_se
 Harmonized -> Curated,Harmonized,clickstream_events,device_os_version,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,clickstream_events,device_screen_height,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,clickstream_events,device_screen_width,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
-Harmonized -> Curated,Harmonized,clickstream_events,geo_country,Dropped,,,Superseded: curated uses the standardized column geo_country_code; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,clickstream_events,geo_country,Dropped,,,Kept in harmonized (audit): Raw value kept next to the value-mapped geo_country_code: audits the value map (PL20)
 Harmonized -> Curated,Harmonized,clickstream_events,geo_region,Used to derive,digital_session,geo_region,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,clickstream_events,consents_status,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,clickstream_events,login_user_id,Used to derive,digital_event; digital_session; identity_link,login_ref; login_ref; linked_via,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
-Harmonized -> Curated,Harmonized,clickstream_events,event_page_type,Dropped,,,Superseded: curated uses the standardized column page_type; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,clickstream_events,event_page_type,Dropped,,,Kept in harmonized (audit): Raw value kept next to the value-mapped page_type: audits the value map (PL20)
 Harmonized -> Curated,Harmonized,clickstream_events,event_page_section,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,clickstream_events,event_search_term,Renamed,digital_event,search_term,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,clickstream_events,event_results_count,Renamed,digital_event,search_results_count,Copied as is under the source-agnostic business name
@@ -621,7 +621,7 @@ Harmonized -> Curated,Harmonized,clickstream_events,event_percent_scrolled,Renam
 Harmonized -> Curated,Harmonized,clickstream_events,event_content_id,Renamed,digital_event,content_id,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,clickstream_events,event_product_id,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,clickstream_events,event_product_name,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
-Harmonized -> Curated,Harmonized,clickstream_events,event_product_category,Dropped,,,Superseded: curated uses the standardized column product_category; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,clickstream_events,event_product_category,Dropped,,,Kept in harmonized (audit): Raw value kept next to the value-mapped product_category: audits the value map (PL20)
 Harmonized -> Curated,Harmonized,clickstream_events,event_product_family,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,clickstream_events,event_order_product_key,Renamed,digital_event,product_key,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,clickstream_events,event_price,Renamed,digital_event,unit_price,Copied as is under the source-agnostic business name
@@ -642,9 +642,9 @@ Harmonized -> Curated,Harmonized,clickstream_events,page_brand,Dropped,,,Not map
 Harmonized -> Curated,Harmonized,clickstream_events,page_market,Used to derive,digital_session,market,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,clickstream_events,page_category,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,clickstream_events,page_sub_brand,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
-Harmonized -> Curated,Harmonized,clickstream_events,page_content_group,Dropped,,,Superseded: curated uses the standardized column content_group; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,clickstream_events,page_content_group,Dropped,,,Kept in harmonized (audit): Raw value kept next to the value-mapped content_group: audits the value map (PL20)
 Harmonized -> Curated,Harmonized,clickstream_events,page_content_topic,Renamed,digital_event,content_topic_raw,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,clickstream_events,page_occasion,Dropped,,,Superseded: curated uses the standardized column occasion; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,clickstream_events,page_occasion,Dropped,,,Kept in harmonized (audit): Raw value kept next to the value-mapped occasion: audits the value map (PL20)
 Harmonized -> Curated,Harmonized,clickstream_events,page_content_level,Renamed,digital_event,content_level,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,clickstream_events,consent_analytics,Used to derive,consent,status,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,clickstream_events,consent_personalization,Used to derive,consent,status,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
@@ -654,29 +654,29 @@ Harmonized -> Curated,Harmonized,pega_service_request,service_request_id,Used to
 Harmonized -> Curated,Harmonized,pega_service_request,parent_service_request_id,Used to derive,service_case,parent_case_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,pega_service_request,service_request_created_on,Renamed,identity_link,first_seen_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,pega_service_request,service_request_created_on,Renamed,service_case,opened_at,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,pega_service_request,service_request_status,Dropped,,,Superseded: curated uses the standardized column status; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,pega_service_request,service_request_status,Dropped,,,Kept in harmonized (audit): Raw value kept next to the value-mapped status: audits the value map (PL20)
 Harmonized -> Curated,Harmonized,pega_service_request,service_request_resolved_on,Renamed,service_case,resolved_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,pega_service_request,service_request_reopen_count,Renamed,service_case,reopen_count,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,pega_service_request,service_request_first_resolved_on,Renamed,service_case,first_resolved_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,pega_service_request,service_request_last_reopened_on,Renamed,service_case,last_reopened_at,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,pega_service_request,contact_origin_l1_desc,Dropped,,,Superseded: curated uses the standardized column channel; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,pega_service_request,contact_origin_l1_desc,Dropped,,,Kept in harmonized (audit): Raw value kept next to the value-mapped channel: audits the value map (PL20)
 Harmonized -> Curated,Harmonized,pega_service_request,contact_origin_l2_desc,Renamed,service_case,channel_detail,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,pega_service_request,reason_code_level_0,Dropped,,,Superseded: curated uses the standardized column case_type; the source value stays in harmonized for audit
-Harmonized -> Curated,Harmonized,pega_service_request,reason_code_category,Dropped,,,Superseded: curated uses the standardized column reason_category; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,pega_service_request,reason_code_level_0,Dropped,,,Kept in harmonized (audit): Raw value kept next to the value-mapped case_type: audits the value map (PL20)
+Harmonized -> Curated,Harmonized,pega_service_request,reason_code_category,Dropped,,,Kept in harmonized (audit): Raw value kept next to the value-mapped reason_category: audits the value map (PL20)
 Harmonized -> Curated,Harmonized,pega_service_request,reason_code,Renamed,service_case,reason_raw,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,pega_service_request,resolution_type,Dropped,,,Superseded: curated uses the standardized column resolution; the source value stays in harmonized for audit
+Harmonized -> Curated,Harmonized,pega_service_request,resolution_type,Dropped,,,Kept in harmonized (audit): Raw value kept next to the value-mapped resolution: audits the value map (PL20)
 Harmonized -> Curated,Harmonized,pega_service_request,product_description,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,pega_service_request,product_kic_num,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,pega_service_request,sector,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,pega_service_request,shop_point_description,Renamed,service_case,purchase_point,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,pega_service_request,order_reference,Renamed,service_case,order_number_ref,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,pega_service_request,consumer_first_name,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
-Harmonized -> Curated,Harmonized,pega_service_request,consumer_last_name,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,pega_service_request,consumer_first_name,Dropped,,,"Kept in harmonized (identity): Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone"
+Harmonized -> Curated,Harmonized,pega_service_request,consumer_last_name,Dropped,,,"Kept in harmonized (identity): Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone"
 Harmonized -> Curated,Harmonized,pega_service_request,consumer_email,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,pega_service_request,consumer_email,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,pega_service_request,consumer_phone,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,pega_service_request,consumer_address,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
-Harmonized -> Curated,Harmonized,pega_service_request,consumer_country,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,pega_service_request,consumer_address,Dropped,,,"Kept in harmonized (identity): Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone"
+Harmonized -> Curated,Harmonized,pega_service_request,consumer_country,Dropped,,,"Kept in harmonized (identity): Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone"
 Harmonized -> Curated,Harmonized,pega_service_request,consumer_phone_raw,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
 Curated -> Signals / Golden,Curated,consent,consent_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,consent,individual_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden

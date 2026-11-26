@@ -31,7 +31,7 @@ DM = ROOT / "data_model"
 SCH = DM / "data_schema"
 MAP = DM / "mappings" / "cpg_demo"
 OUT = DM / "CDF_Data_Model_Detailed.xlsx"
-VERSION = "3.3"
+VERSION = "3.4"
 AS_OF = date.today().isoformat()
 DOC_URL = "https://claude.ai/artifact/N278hi3tNujqAwHQEfM8Ak"
 CLIENT = "cpg_demo"
@@ -552,6 +552,7 @@ OPEN_DECISIONS = [
     ("OD16", "Columns not carried to curated", "Decided 2026-11-26: Salesforce housekeeping columns (created / modified by, system modstamp, owner, account, pricebook ids, last viewed / referenced, geocode accuracy, display URL, unit of measure, status code, User UI settings, page environment / hostname / load time) and the User's joined person block (email, name, phone, address: it can belong to another person) are excluded at harmonize (55 columns). Every remaining column no stage reads is labelled 'Kept for tracing' (lineage, ids, references, raw copies) or 'Analysis only' (sheets Column Usage and Column Dictionary).", "Decided"),
     ("OD17", "Identity before curated; customer_id on curated tables", "Decided 2026-11-26: identity resolution runs as its own stage right after harmonize (build_identity.py, identity mappings on harmonized tables); every curated customer-level table carries customer_id and identity_match_rule. Replaces 'behaviour rows hold identity references, never customer_id'. Ids are recomputed every run; restate affected rows once loads are incremental (G16).", "Decided"),
     ("OD18", "Pega consumer care in scope", "Decided 2026-11-26: Pega service requests are a source (contract pega_service_request). Cases are generated from each customer's behaviour (customer-care credits and returns have their case) and segment (P15 taste complaint about the favourite, P09 family pack too big, P13 comparison questions, control P20 delivery failures). Identity through email and phone; consumers not in the CRM stay unresolved. Curated engagement.service_case, signal customer_service_monthly, evidence HS05_CARE_FAVOURITE_QUALITY, HS02_CARE_LARGE_PACK_FIT, HS09_CARE_COMPARISON_QUESTIONS and counter HS05_COUNTER_SERVICE_FAILURE (service failures on the favourite).", "Decided"),
+    ("OD19", "Harmonized columns curated does not read", "Decided 2026-11-26: harmonized stays the full, clean copy of each source; columns are not dropped because curated does not read them today or because they are empty in synthetic data. Each kept column says why (harmonize spec column_roles -> schema x-role): identity (names, addresses, ids and merge links identity may need), audit (the raw value next to a value-mapped column, derived) or reserved (record dates for incremental loads G16, recency, bounces). Harmonize reports a fill-rate profile and lists columns under 5% filled; a column is dropped (exclude) only when the client's real extract confirms the source never delivers it. Sheet Column Usage: Role, Why kept, Filled.", "Decided"),
 ]
 
 # ============================================================================ v2: conceptual and business views
@@ -862,6 +863,9 @@ for t_ in RAW_IN_SCOPE:
         tgts = sorted(used_h.get((t_, c_), ()))
         if not tgts:
             why = drop_reason(t_, c_)
+            pr_ = (schemas.get(("harmonized", t_), (None, {}))[1].get("properties") or {}).get(c_, {})
+            if pr_.get("x-role"):                              # kept on purpose: the harmonize spec says why
+                why = f"Kept in harmonized ({pr_['x-role']}): {pr_['x-role-reason']}"
             if c_ in plaus_cols:
                 why += " (read by the plausibility check)"
             hop2[t_]["Dropped"] += 1
@@ -1008,12 +1012,33 @@ def unused_status(c_):
     return "Kept for tracing" if tracing else "Analysis only"
 
 
+ROLE_STATUS = {"identity": "Kept for identity", "audit": "Kept for audit (raw value)", "reserved": "Kept for later"}
+fill_of = {}          # (layer, table) -> {column: share of rows with a value}, from the built data files
+for (lay, t_), (_, s_) in schemas.items():
+    f_ = ROOT / s_.get("x-file", "") if s_.get("x-file") else None
+    if lay in ("harmonized", "curated") and f_ and f_.is_file():
+        with f_.open(encoding="utf-8") as fh:
+            rows_ = list(csv.DictReader(fh))
+        if rows_:
+            fill_of[(lay.capitalize(), t_)] = {c: sum(bool(r[c]) for r in rows_) / len(rows_) for c in rows_[0]}
+
+
+def role_of(L, t_, c_):
+    s_ = schemas.get((L.lower(), t_))
+    pr = (s_[1].get("properties") or s_[1].get("items", {}).get("properties") or {}).get(c_, {}) if s_ else {}
+    return pr.get("x-role", ""), pr.get("x-role-reason", "")
+
+
 col_usage = []
 for (L, t_, c_), (rd_, dn, ru) in sorted(usage.items(), key=lambda kv: (["Raw", "Harmonized", "Curated", "Golden", "Seed"].index(kv[0][0]) if kv[0][0] in ("Raw", "Harmonized", "Curated", "Golden", "Seed") else 9, kv[0][1], kv[0][2])):
     if L == "Seed":
         continue
-    status_ = "Terminal (consumed by Athena / activation)" if L == "Golden" else ("Used downstream" if (rd_ or dn or ru) else unused_status(c_))
-    col_usage.append([L, t_, c_, status_, "; ".join(rd_), "; ".join(dn[:12]) + (f" (+{len(dn) - 12} more)" if len(dn) > 12 else ""), "; ".join(ru[:12]) + (f" (+{len(ru) - 12} more)" if len(ru) > 12 else ""),
+    role, why = role_of(L, t_, c_)
+    status_ = "Terminal (consumed by Athena / activation)" if L == "Golden" else ("Used downstream" if (rd_ or dn or ru)
+                                                                               else ROLE_STATUS.get(role) or unused_status(c_))
+    fl = fill_of.get((L, t_), {}).get(c_)
+    fl = round(fl, 3) if fl is not None else None
+    col_usage.append([L, t_, c_, status_, role, why, fl, "sparse" if fl is not None and fl < 0.05 else "", "; ".join(rd_), "; ".join(dn[:12]) + (f" (+{len(dn) - 12} more)" if len(dn) > 12 else ""), "; ".join(ru[:12]) + (f" (+{len(ru) - 12} more)" if len(ru) > 12 else ""),
                       len(dn) + len(ru)])
 
 # ---- end-to-end lineage: one row per raw column, traced forward
@@ -1342,9 +1367,13 @@ table(ws, ["Hop", "Source layer", "Source table", "Source column", "Change", "Ta
       changes, [28, 12, 24, 36, 34, 24, 30, 70], wrap={7}, freeze_cols=4)
 
 ws = sheet("Column Usage", "Column usage", "For every column: which stage reads it, the downstream columns built from it and the rules (indicators, evidence, checks) that use it.", "548235")
-table(ws, ["Layer", "Table", "Column", "Status", "Read by", "Downstream columns", "Used in rules", "Downstream uses"], col_usage,
-      [12, 30, 34, 26, 40, 60, 60, 10], layer_col=0, wrap={4, 5, 6}, freeze_cols=3,
-      notes={"Read by": "Curated and golden readers come from a static read of the build scripts; raw and harmonized from the mappings."})
+last = table(ws, ["Layer", "Table", "Column", "Status", "Role", "Why kept", "Filled", "Fill flag", "Read by", "Downstream columns", "Used in rules", "Downstream uses"],
+             col_usage, [12, 30, 34, 26, 11, 60, 9, 9, 40, 60, 60, 10], layer_col=0, wrap={5, 8, 9, 10}, freeze_cols=3,
+             notes={"Read by": "Curated and golden readers come from a static read of the build scripts; raw and harmonized from the mappings.",
+                    "Role": "Harmonized only, from the harmonize spec (column_roles): identity / reserved declared, audit derived (raw value next to a value-mapped column).",
+                    "Filled": "Share of rows with a value in the current build (harmonized and curated). Sparse: under 5%; judge on the client's real loads, not on synthetic data."})
+for i in range(5, last + 1):
+    ws.cell(row=i, column=7).number_format = "0%"
 
 ws = sheet("Table Usage", "Table usage", "For every table: what writes it, what reads it (script and Glue job), its neighbours, how many of its columns are used downstream, and its Athena view.", "2F5597")
 last = table(ws, ["Layer", "Area / domain", "Table", "Written by", "Glue job", "Read by", "Read by Glue jobs", "Upstream", "Downstream", "Columns",
@@ -1403,7 +1432,8 @@ table(ws, ["Version", "Date", "Change", "Repo commit"],
        ["3.0", "2026-11-26", "Pega consumer care (OD18): raw contract pega_service_request, harmonized table, identity through email / phone, curated engagement.service_case with customer_id, signal customer_service_monthly, four care indicators, evidence for HS05 / HS02 / HS09 and an HS05 counter, customer_360 care columns, plausibility and realism rules R19 / R20, control profile P20.", "source/pega @ efe0a2e"],
        ["3.1", "2026-11-26", "Pega feed checks and identity realism: plausibility rules PL21-PL26 (case dates, status vs resolution, order and product references, case before the care refund); consumers present themselves like real callers (no email on many calls, another email, capitals, no phone on digital contacts); Contact primary phone as an identifier; email and phone linked both ways on a case (a different email resolves through the phone, via_linked_record); the export's duplicate request rows declared as a known defect and quarantined; service failures counted once per order from the case or its refund.", "source/pega @ 7080e3f"],
        ["3.2", "2026-11-26", "Pega lifecycle, use cases and activation guard: Pega standard statuses (Pending-Investigation for quality complaints, Pending-Customer, Resolved-Withdrawn with No Action), Replacement for bloom, follow-up requests with parent_service_request_id (curated service_case.parent_case_id, rule PL27); care evidence HS04_CARE_SOURCING_QUESTIONS (P04) and HS10_CARE_SUITABILITY_QUESTIONS (P14), compliments (P16, golden only); customer_service_monthly sourcing / suitability questions, compliments, follow-ups; customer_360 has_open_complaint, care_follow_ups_window, care_compliments_window; customer_audience.suppression_reason (open care complaint holds activation); richer verbatims; identity_tolerance for care evidence lost to unresolved cases.", "main @ 9f8f2e8"],
-       [VERSION, AS_OF, "Reopened Pega cases in the full load: raw service_request_reopen_count, service_request_first_resolved_on, service_request_last_reopened_on (Pega keeps them on the case); curated service_case.reopen_count / first_resolved_at / last_reopened_at; rules PL28-PL29; signal customer_service_monthly.reopened_cases; a reopened service failure counts once more (the fix failed); customer_360.care_reopened_cases_window; P20 refunds that never arrive. Daily change-only deliveries (G16) stay for the incremental layer.", f"{BRANCH} @ {COMMIT}"]],
+       ["3.3", "2026-11-26", "Reopened Pega cases in the full load: raw service_request_reopen_count, service_request_first_resolved_on, service_request_last_reopened_on (Pega keeps them on the case); curated service_case.reopen_count / first_resolved_at / last_reopened_at; rules PL28-PL29; signal customer_service_monthly.reopened_cases; a reopened service failure counts once more (the fix failed); customer_360.care_reopened_cases_window; P20 refunds that never arrive. Daily change-only deliveries (G16) stay for the incremental layer.", "main @ 1d722a7"],
+       [VERSION, AS_OF, "Why harmonized columns are kept (OD19): harmonize specs declare column_roles (identity, reserved; audit derived from the value maps), written to the harmonized schemas as x-role / x-role-reason; Column Usage gains Role, Why kept, Filled and a sparse flag (under 5%); Column Changes gives the role reason; harmonize run report (and the raw-to-harmonized notebook) report a fill-rate profile and sparse_columns.", f"{BRANCH} @ {COMMIT}"]],
       [10, 12, 110, 30], wrap={2})
 
 # ---------------------------------------------------------------- README content

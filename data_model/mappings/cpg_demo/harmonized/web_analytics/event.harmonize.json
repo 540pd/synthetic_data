@@ -249,5 +249,16 @@
     "userProperties{userid}": "login_user_id",
     "event_ts": "event_ts",
     "ingestion_ts": "ingestion_ts"
+  },
+  "column_roles": {
+    "identity": {
+      "why": "Identity: the web user, browser, device and login ids that stitch sessions to a customer",
+      "columns": [
+        "web_user_id",
+        "ga_client_id",
+        "device_id",
+        "login_user_id"
+      ]
+    }
   }
 }

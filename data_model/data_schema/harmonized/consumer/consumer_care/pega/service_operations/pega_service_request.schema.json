@@ -135,7 +135,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "audit",
+      "x-role-reason": "Raw value kept next to the value-mapped status: audits the value map (PL20)"
     },
     "service_request_resolved_on": {
       "type": [
@@ -214,7 +216,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "audit",
+      "x-role-reason": "Raw value kept next to the value-mapped channel: audits the value map (PL20)"
     },
     "contact_origin_l2_desc": {
       "type": [
@@ -246,7 +250,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "audit",
+      "x-role-reason": "Raw value kept next to the value-mapped case_type: audits the value map (PL20)"
     },
     "reason_code_category": {
       "type": "string",
@@ -270,7 +276,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "audit",
+      "x-role-reason": "Raw value kept next to the value-mapped reason_category: audits the value map (PL20)"
     },
     "reason_code": {
       "type": "string",
@@ -282,7 +290,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "audit",
+      "x-role-reason": "Raw value kept next to the value-mapped reason: audits the value map (PL20)"
     },
     "resolution_type": {
       "type": [
@@ -305,7 +315,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "audit",
+      "x-role-reason": "Raw value kept next to the value-mapped resolution: audits the value map (PL20)"
     },
     "verbatim": {
       "type": [
@@ -490,7 +502,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone"
     },
     "consumer_last_name": {
       "type": [
@@ -505,7 +519,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone"
     },
     "consumer_email": {
       "type": [
@@ -521,7 +537,9 @@
           "trim",
           "lower"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone"
     },
     "consumer_phone": {
       "type": [
@@ -536,7 +554,9 @@
         "transform": [
           "e164"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone"
     },
     "consumer_address": {
       "type": [
@@ -551,7 +571,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone"
     },
     "consumer_country": {
       "type": [
@@ -566,7 +588,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone"
     },
     "channel": {
       "type": [
@@ -742,7 +766,9 @@
       "x-harmonized-type": "string",
       "x-standardization": {
         "from": "consumer_phone"
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone"
     }
   }
 }

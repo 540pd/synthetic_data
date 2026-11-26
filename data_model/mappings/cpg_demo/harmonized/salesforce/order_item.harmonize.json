@@ -15,5 +15,14 @@
     "LastModifiedById",
     "PricebookEntryId",
     "SystemModstamp"
-  ]
+  ],
+  "column_roles": {
+    "reserved": {
+      "why": "Kept for later: record dates for incremental loads (G16)",
+      "columns": [
+        "created_date",
+        "last_modified_date"
+      ]
+    }
+  }
 }

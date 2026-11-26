@@ -49,6 +49,8 @@ Harmonized is the trusted copy of each source: clean, typed and validated, with 
 5. **The input to curated.** Curated mappings split or combine harmonized tables into domain entities such as individual, sales_order, digital_session and identity_link.
 6. **Lineage and replay.** Every row keeps its source record id and as_of_date, so any curated or golden value traces back to a raw record.
 
+**Columns curated does not read (decision OD19, 2026-11-26).** Harmonized keeps them, and each says why: 57 are kept for identity (names, addresses, ids and merge links identity may need), 19 for audit (the raw value next to a value-mapped column) and 14 for later (record dates for incremental loads, recency, bounces). The harmonize spec declares the roles (column_roles); the Column Usage sheet of the data model shows Role, Why kept and Filled. Harmonize also reports a fill rate per column and lists the columns under 5% filled. In synthetic data that list shows what the generator does not fill, so a column is dropped only when the client's real extract confirms the source never delivers it.
+
 ## Where it lives
 
 | What | Where |

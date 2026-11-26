@@ -131,7 +131,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "master_record_id": {
       "type": [
@@ -146,7 +148,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "full_name": {
       "type": "string",
@@ -158,7 +162,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "first_name": {
       "type": [
@@ -173,7 +179,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "middle_name": {
       "type": [
@@ -188,7 +196,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "last_name": {
       "type": "string",
@@ -200,7 +210,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "suffix": {
       "type": [
@@ -215,7 +227,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "gender": {
       "type": [
@@ -237,7 +251,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "audit",
+      "x-role-reason": "Raw value kept next to the value-mapped gender_identity: audits the value map (PL20)"
     },
     "birth_date": {
       "type": [
@@ -253,7 +269,9 @@
         "transform": [
           "to_date"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "lead_source": {
       "type": [
@@ -278,7 +296,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "audit",
+      "x-role-reason": "Raw value kept next to the value-mapped acquisition_channel: audits the value map (PL20)"
     },
     "description": {
       "type": [
@@ -309,7 +329,9 @@
           "trim",
           "lower"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "phone": {
       "type": [
@@ -324,7 +346,9 @@
         "transform": [
           "e164"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "mobile_phone": {
       "type": [
@@ -339,7 +363,9 @@
         "transform": [
           "e164"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "home_phone": {
       "type": [
@@ -354,7 +380,9 @@
         "transform": [
           "e164"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "other_phone": {
       "type": [
@@ -369,7 +397,9 @@
         "transform": [
           "e164"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "has_opted_out_of_email": {
       "type": [
@@ -414,7 +444,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: record dates for incremental loads (G16), activity recency and email bounces for contactability"
     },
     "email_bounced_date": {
       "type": [
@@ -430,7 +462,9 @@
         "transform": [
           "to_datetime_utc"
         ]
-      }
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: record dates for incremental loads (G16), activity recency and email bounces for contactability"
     },
     "mailing_street": {
       "type": [
@@ -445,7 +479,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "mailing_city": {
       "type": [
@@ -460,7 +496,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "mailing_state": {
       "type": [
@@ -475,7 +513,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "mailing_postal_code": {
       "type": [
@@ -490,7 +530,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "mailing_country": {
       "type": [
@@ -505,7 +547,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "mailing_latitude": {
       "type": [
@@ -550,7 +594,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "other_city": {
       "type": [
@@ -565,7 +611,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "other_state": {
       "type": [
@@ -580,7 +628,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "other_postal_code": {
       "type": [
@@ -595,7 +645,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "other_country": {
       "type": [
@@ -610,7 +662,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "other_latitude": {
       "type": [
@@ -665,7 +719,9 @@
         "transform": [
           "to_datetime_utc"
         ]
-      }
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: record dates for incremental loads (G16), activity recency and email bounces for contactability"
     },
     "last_modified_date": {
       "type": "string",
@@ -678,7 +734,9 @@
         "transform": [
           "to_datetime_utc"
         ]
-      }
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: record dates for incremental loads (G16), activity recency and email bounces for contactability"
     },
     "last_activity_date": {
       "type": [
@@ -694,7 +752,9 @@
         "transform": [
           "to_date"
         ]
-      }
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: record dates for incremental loads (G16), activity recency and email bounces for contactability"
     },
     "declared_preferences": {
       "type": [
@@ -1199,7 +1259,9 @@
       "x-harmonized-type": "string",
       "x-standardization": {
         "from": "Phone"
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "mobile_phone_raw": {
       "type": [
@@ -1210,7 +1272,9 @@
       "x-harmonized-type": "string",
       "x-standardization": {
         "from": "MobilePhone"
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "home_phone_raw": {
       "type": [
@@ -1221,7 +1285,9 @@
       "x-harmonized-type": "string",
       "x-standardization": {
         "from": "HomePhone"
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     },
     "other_phone_raw": {
       "type": [
@@ -1232,7 +1298,9 @@
       "x-harmonized-type": "string",
       "x-standardization": {
         "from": "OtherPhone"
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet"
     }
   }
 }

@@ -192,7 +192,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "audit",
+      "x-role-reason": "Raw value kept next to the value-mapped event_type: audits the value map (PL20)"
     },
     "event_category": {
       "type": "string",
@@ -238,7 +240,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the web user, browser, device and login ids that stitch sessions to a customer"
     },
     "ga_client_id": {
       "type": "string",
@@ -251,7 +255,9 @@
           "to_string",
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the web user, browser, device and login ids that stitch sessions to a customer"
     },
     "device_id": {
       "type": [
@@ -266,7 +272,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the web user, browser, device and login ids that stitch sessions to a customer"
     },
     "visit_id": {
       "type": "string",
@@ -343,7 +351,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "audit",
+      "x-role-reason": "Raw value kept next to the value-mapped traffic_medium: audits the value map (PL20)"
     },
     "session_campaign": {
       "type": [
@@ -618,7 +628,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "audit",
+      "x-role-reason": "Raw value kept next to the value-mapped geo_country_code: audits the value map (PL20)"
     },
     "geo_region": {
       "type": [
@@ -680,7 +692,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: the web user, browser, device and login ids that stitch sessions to a customer"
     },
     "event_page_type": {
       "type": [
@@ -707,7 +721,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "audit",
+      "x-role-reason": "Raw value kept next to the value-mapped page_type: audits the value map (PL20)"
     },
     "event_page_section": {
       "type": [
@@ -847,7 +863,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "audit",
+      "x-role-reason": "Raw value kept next to the value-mapped product_category: audits the value map (PL20)"
     },
     "event_product_family": {
       "type": [
@@ -1169,7 +1187,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "audit",
+      "x-role-reason": "Raw value kept next to the value-mapped content_group: audits the value map (PL20)"
     },
     "page_content_topic": {
       "type": [
@@ -1199,7 +1219,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "audit",
+      "x-role-reason": "Raw value kept next to the value-mapped content_topic: audits the value map (PL20)"
     },
     "page_occasion": {
       "type": [
@@ -1222,7 +1244,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "audit",
+      "x-role-reason": "Raw value kept next to the value-mapped occasion: audits the value map (PL20)"
     },
     "page_content_level": {
       "type": [

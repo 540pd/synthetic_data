@@ -218,5 +218,49 @@
     "Name": "full_name",
     "Birthdate": "birth_date",
     "Gender": "gender"
+  },
+  "column_roles": {
+    "identity": {
+      "why": "Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",
+      "columns": [
+        "individual_id",
+        "master_record_id",
+        "full_name",
+        "first_name",
+        "middle_name",
+        "last_name",
+        "suffix",
+        "birth_date",
+        "email",
+        "phone",
+        "mobile_phone",
+        "home_phone",
+        "other_phone",
+        "phone_raw",
+        "mobile_phone_raw",
+        "home_phone_raw",
+        "other_phone_raw",
+        "mailing_street",
+        "mailing_city",
+        "mailing_state",
+        "mailing_postal_code",
+        "mailing_country",
+        "other_street",
+        "other_city",
+        "other_state",
+        "other_postal_code",
+        "other_country"
+      ]
+    },
+    "reserved": {
+      "why": "Kept for later: record dates for incremental loads (G16), activity recency and email bounces for contactability",
+      "columns": [
+        "created_date",
+        "last_modified_date",
+        "last_activity_date",
+        "email_bounced_reason",
+        "email_bounced_date"
+      ]
+    }
   }
 }

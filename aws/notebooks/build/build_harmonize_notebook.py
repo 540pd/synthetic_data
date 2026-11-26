@@ -354,6 +354,16 @@ def sort_key(row, pk):
     return tuple("" if row.get(k) is None else str(row.get(k)) for k in pk)
 
 
+SPARSE = 0.05
+
+
+def fill_profile(rows, cols):
+    """Share of rows with a value per column, and the columns filled in fewer than SPARSE of the rows."""
+    n = len(rows) or 1
+    fill = {c: round(sum(r.get(c) not in (None, "") for r, _ in rows) / n, 3) for c in cols}
+    return fill, [c for c in cols if fill[c] < SPARSE]
+
+
 def split_valid(rows, schema):
     """Sort by primary key; rows breaking the schema or repeating a key go to quarantine with reasons."""
     pk = schema["primary_key"]
@@ -441,9 +451,12 @@ for entity, table in TABLES.items():
     if bad:
         qkey = f"{HARM_ROOT}_quarantine/{entity}_{d8}.csv"
         s3.put_object(Bucket=BUCKET, Key=qkey, Body=to_csv(bad, cols, with_reason=True))
+    fill, sparse = fill_profile(good, cols)
     summary[entity] = {"raw_file": raw_key, "harmonized_file": key, "records": len(recs), "rows": len(good),
-                       "quarantined": len(bad)}
+                       "quarantined": len(bad), "sparse_columns": sparse, "fill_rate": fill}
     print(f"  {entity:22} {len(recs):5} records -> rows={len(good):5} quarantined={len(bad):3}  s3://{BUCKET}/{key}")
+    if sparse:
+        print(f"    sparse (<{SPARSE:.0%} filled): {', '.join(sparse)}")
 
 for k in raw_keys:
     if not any(file_date(t["raw_file_pattern"], k.rsplit("/", 1)[-1]) for t in TABLES.values()):

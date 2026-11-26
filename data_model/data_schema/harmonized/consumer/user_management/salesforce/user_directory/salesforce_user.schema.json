@@ -94,7 +94,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: links the login to its Contact and Individual"
     },
     "is_active": {
       "type": "boolean",
@@ -119,7 +121,9 @@
         "transform": [
           "to_datetime_utc"
         ]
-      }
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: record dates for incremental loads (G16)"
     },
     "last_modified_date": {
       "type": "string",
@@ -132,7 +136,9 @@
         "transform": [
           "to_datetime_utc"
         ]
-      }
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: record dates for incremental loads (G16)"
     },
     "locale_sid_key": {
       "type": "string",
@@ -165,7 +171,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "audit",
+      "x-role-reason": "Raw value kept next to the value-mapped account_type: audits the value map (PL20)"
     },
     "user_id": {
       "type": "string",
@@ -177,7 +185,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: links the login to its Contact and Individual"
     },
     "last_login_date": {
       "type": [
@@ -208,7 +218,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: links the login to its Contact and Individual"
     },
     "username": {
       "type": "string",
@@ -221,7 +233,9 @@
           "trim",
           "lower"
         ]
-      }
+      },
+      "x-role": "identity",
+      "x-role-reason": "Identity: links the login to its Contact and Individual"
     },
     "account_type": {
       "type": "string",

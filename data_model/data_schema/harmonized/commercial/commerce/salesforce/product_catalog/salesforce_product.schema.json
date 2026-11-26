@@ -178,7 +178,9 @@
         "transform": [
           "to_datetime_utc"
         ]
-      }
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: record dates for incremental loads (G16)"
     },
     "last_modified_date": {
       "type": "string",
@@ -191,7 +193,9 @@
         "transform": [
           "to_datetime_utc"
         ]
-      }
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: record dates for incremental loads (G16)"
     },
     "product_key": {
       "type": "string",
@@ -244,7 +248,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "audit",
+      "x-role-reason": "Raw value kept next to the value-mapped category: audits the value map (PL20)"
     },
     "product_line": {
       "type": [
