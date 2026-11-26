@@ -1,5 +1,5 @@
 {
-  "client_id": "cpg_demo",
+  "client": "cpg_demo",
   "description": "Client value maps: source values -> canonical values. Keys are matched after the transforms that precede `map` in a column expression. `_default` applies to any non-null value with no key; null stays null.",
   "maps": {
     "gender_identity": {

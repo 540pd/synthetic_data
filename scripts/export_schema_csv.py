@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCHEMAS = ROOT / "data_model" / "data_schema"
 OUT = SCHEMAS / "schema_dictionary.csv"
 
-COLS = ["layer", "schema_kind", "client_id", "source_system", "source_object", "dataset", "contract_version",
+COLS = ["layer", "schema_kind", "client", "source_system", "source_object", "dataset", "contract_version",
         "column_position", "column_name", "sf_api_name", "sf_type", "json_type", "required", "primary_key",
         "origin", "pii", "group", "references", "allowed_values", "pattern", "derivation", "description", "schema_file"]
 
@@ -35,7 +35,7 @@ def rows_for(path):
         t = p.get("type")
         values = p.get("enum") or p.get("x-picklist-values") or []
         out.append({
-            "layer": s.get("x-layer"), "schema_kind": kind, "client_id": s.get("x-client-id", ""),
+            "layer": s.get("x-layer"), "schema_kind": kind, "client": s.get("x-client", ""),
             "source_system": s.get("x-source-system", ""), "source_object": s.get("x-source-object", ""),
             "dataset": s["title"], "contract_version": s.get("x-contract-version", ""),
             "column_position": i, "column_name": col, "sf_api_name": p.get("x-sf-api-name", ""),

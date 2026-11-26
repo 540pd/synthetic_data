@@ -72,7 +72,7 @@ def main():
     summary = write_valid_and_quarantine(produced, schemas, lambda e: ROOT / schemas[e]["x-file"], OUT / "_quarantine")
     for ent, s in summary.items():
         print(f"{ent:24} rows={s['rows']:5} quarantined={s['quarantined']:3}  -> {s['file']}")
-    (OUT / "_run_report.json").write_text(json.dumps({"client_id": a.client, "stage": "harmonized", "tables": summary,
+    (OUT / "_run_report.json").write_text(json.dumps({"client": a.client, "stage": "harmonized", "tables": summary,
                                                        "load_notes": dict(report)}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     if report:
         print("\nload notes:", dict(report))

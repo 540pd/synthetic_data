@@ -38,7 +38,7 @@ are the enforced ones. `*_raw` columns keep delivered values the standardisation
   describe something other than the raw record (e.g. a session built from events).
 - `target.canonical_domain`: lets one mapping feed several domains (clickstream → engagement + customer);
   `canonical_model_version` is then a map `{domain: version}`.
-- Lineage (`client_id, source_system, source_object, source_record_id`) is filled automatically.
+- Lineage (`source_system, source_object, source_record_id`, plus `as_of_date`) is filled automatically.
 - `identity_link` mappings emit identifier observations only; `customer_id, is_anchor, match_rule,
   match_confidence` are set by identity resolution.
 

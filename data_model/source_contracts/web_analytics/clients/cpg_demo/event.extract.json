@@ -1,5 +1,5 @@
 {
-  "client_id": "cpg_demo",
+  "client": "cpg_demo",
   "source_system": "web_analytics",
   "source_object": "event",
   "dataset": "clickstream_events",

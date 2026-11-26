@@ -1,5 +1,5 @@
 {
-  "client_id": "cpg_demo",
+  "client": "cpg_demo",
   "source_system": "salesforce",
   "source_object": "User",
   "dataset": "salesforce_user",

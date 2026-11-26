@@ -131,7 +131,7 @@ def main():
         status[r["resolution_status"]] += 1
     print(f"\nidentity: {len(imap)} identifiers -> {dict(status)}; customers: "
           f"{sum(r['customer_type'] == 'known' for r in registry)} known, {sum(r['customer_type'] == 'anonymous' for r in registry)} anonymous")
-    (OUT / "_run_report.json").write_text(json.dumps({"client_id": a.client, "stage": "curated_domain", "tables": summary,
+    (OUT / "_run_report.json").write_text(json.dumps({"client": a.client, "stage": "curated_domain", "tables": summary,
                                                        "identity_status": dict(status), "load_notes": dict(report)},
                                                       indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 

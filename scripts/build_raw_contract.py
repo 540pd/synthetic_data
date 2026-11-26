@@ -212,7 +212,7 @@ def compose(system, obj, client):
         "description": f"Raw source contract: {system} {ext['source_object']} as delivered for client {client}.",
         "x-schema-kind": "source_contract",
         "x-layer": "raw",
-        "x-client-id": client,
+        "x-client": client,
         "x-source-system": system,
         "x-source-object": ext["source_object"],
         "x-contract-version": ext["contract_version"],

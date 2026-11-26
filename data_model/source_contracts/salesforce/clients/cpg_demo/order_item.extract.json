@@ -1,5 +1,5 @@
 {
-  "client_id": "cpg_demo",
+  "client": "cpg_demo",
   "source_system": "salesforce",
   "source_object": "OrderItem",
   "dataset": "salesforce_order_item",

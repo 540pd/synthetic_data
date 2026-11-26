@@ -231,7 +231,7 @@ for t in sorted(produced):
 
 report_key = f"{GOLDEN_ROOT}_reports/golden_run_report_{d8}.json"
 s3.put_object(Bucket=BUCKET, Key=report_key, Body=json.dumps(
-    {"client_id": CLIENT, "load_date": LOAD_DATE, "as_of_date": AS_OF, "stage": "golden", "tables": summary},
+    {"client": CLIENT, "load_date": LOAD_DATE, "as_of_date": AS_OF, "stage": "golden", "tables": summary},
     indent=2).encode())
 print(f"report s3://{BUCKET}/{report_key}")
 '''

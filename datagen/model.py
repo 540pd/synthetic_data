@@ -33,7 +33,7 @@ def _range(v):
 
 # ---------------------------------------------------------------- global config
 class Config(Strict):
-    client_id: str
+    client: str
     extract_date: date
     data_through: date
     phases: dict[str, tuple[str, str]]

@@ -43,7 +43,7 @@ for mp in sorted(MAPDIR.rglob("*.mapping.json")):
         "raw_file_pattern": contract["x-file-pattern"],
         "raw_repairs": contract.get("x-repairs", []),
         "mapping": {
-            "client_id": m["client_id"], "source_system": m["source_system"], "source_object": m["source_object"],
+            "client": m["client"], "source_system": m["source_system"], "source_object": m["source_object"],
             "record_id": m["record_id"], "defaults": m.get("defaults", {}),
             "emit": tgt["emit"],
         },

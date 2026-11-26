@@ -72,7 +72,7 @@ for mp in sorted(MAPDIR.rglob("*.mapping.json")):
         targets.append({"entity": ent, "emit": t["emit"]})
     entry = {"source_table": source_table,
              "source_types": {c: p.get("x-harmonized-type") for c, p in hs["properties"].items()},
-             "client_id": m["client_id"], "source_system": m["source_system"], "source_object": m["source_object"],
+             "client": m["client"], "source_system": m["source_system"], "source_object": m["source_object"],
              "record_id": m["record_id"], "defaults": m.get("defaults", {}), "targets": targets}
     name = mp.relative_to(MAPDIR).as_posix().replace(".mapping.json", "")
     head = (f"# ---------------------------------------------------------------- mapping: {name}\n"
@@ -273,7 +273,7 @@ print(f"\nidentity: {len(imap)} identifiers -> {dict(status)}; customers: "
 report.update(issues)
 report_key = f"{CURATED_ROOT}_reports/curated_domain_run_report_{d8}.json"
 s3.put_object(Bucket=BUCKET, Key=report_key, Body=json.dumps(
-    {"client_id": CLIENT, "load_date": LOAD_DATE, "stage": "curated_domain", "tables": summary,
+    {"client": CLIENT, "load_date": LOAD_DATE, "stage": "curated_domain", "tables": summary,
      "identity_status": dict(status), "load_notes": dict(report)}, indent=2).encode())
 print(f"report s3://{BUCKET}/{report_key}")
 '''

@@ -30,7 +30,7 @@
     "grain": "Harmonized canonical rows are per SOURCE record (no merging). Identity resolution happens in this curated customer domain: identity_link -> customer_identity_map -> customer_registry assign every identifier to a customer_id. Golden only consumes the resolved customer_id; customer_360 picks the trusted value per attribute (survivorship), it does not resolve identity. Built from harmonized source tables; each row keeps the lineage of the source record it came from.",
     "lineage": "Every entity carries source_system, source_object, source_record_id so each value traces back to the raw record it came from.",
     "ids": "Entity ids are source-scoped and deterministic: '<source_system>:<source_object>:<source_record_id>' (+ ':<suffix>' when one record yields several rows).",
-    "customer_id": "Neutral, deterministic surrogate minted by identity resolution and carried only in identity_link: customer_id = 'cus_' + UUIDv5(CUSTOMER_ID_NAMESPACE, '<client_id>|<anchor id_namespace>|<anchor id_value>') as 32 lower-case hex. Same input -> same id on every run. Anchor for client cpg_demo: salesforce.contact_id (one customer per Contact).",
+    "customer_id": "Neutral, deterministic surrogate minted by identity resolution and carried only in identity_link: customer_id = 'cus_' + UUIDv5(CUSTOMER_ID_NAMESPACE, '<client>|<anchor id_namespace>|<anchor id_value>') as 32 lower-case hex. Same input -> same id on every run. Anchor for client cpg_demo: salesforce.contact_id (one customer per Contact).",
     "datetime": "ISO 8601 UTC, YYYY-MM-DDThh:mm:ssZ",
     "date": "YYYY-MM-DD",
     "codes": "Country ISO 3166-1 alpha-2, state ISO 3166-2 subdivision part, phone E.164, email lower-cased and trimmed",

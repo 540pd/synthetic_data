@@ -4,7 +4,7 @@
   "description": "Harmonized (cleaned, standardised) salesforce Product2: one row per source record.",
   "x-schema-kind": "harmonized",
   "x-layer": "harmonized",
-  "x-client-id": "cpg_demo",
+  "x-client": "cpg_demo",
   "x-source-system": "salesforce",
   "x-source-object": "Product2",
   "x-source-contract": "data_model/data_schema/raw/commercial/commerce/salesforce/product_catalog/salesforce_product.schema.json",

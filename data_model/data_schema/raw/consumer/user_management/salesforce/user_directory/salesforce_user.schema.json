@@ -4,7 +4,7 @@
   "description": "Raw source contract: salesforce User as delivered for client cpg_demo.",
   "x-schema-kind": "source_contract",
   "x-layer": "raw",
-  "x-client-id": "cpg_demo",
+  "x-client": "cpg_demo",
   "x-source-system": "salesforce",
   "x-source-object": "User",
   "x-contract-version": "1.1.0",

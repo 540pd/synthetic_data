@@ -4,7 +4,7 @@
   "description": "Harmonized (cleaned, standardised) salesforce OrderItem: one row per source record.",
   "x-schema-kind": "harmonized",
   "x-layer": "harmonized",
-  "x-client-id": "cpg_demo",
+  "x-client": "cpg_demo",
   "x-source-system": "salesforce",
   "x-source-object": "OrderItem",
   "x-source-contract": "data_model/data_schema/raw/commercial/commerce/salesforce/order_management/salesforce_order_item.schema.json",

@@ -4,7 +4,7 @@
   "description": "Raw source contract: salesforce Contact as delivered for client cpg_demo.",
   "x-schema-kind": "source_contract",
   "x-layer": "raw",
-  "x-client-id": "cpg_demo",
+  "x-client": "cpg_demo",
   "x-source-system": "salesforce",
   "x-source-object": "Contact",
   "x-contract-version": "1.3.0",

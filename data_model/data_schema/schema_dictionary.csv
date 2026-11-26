@@ -1,4 +1,4 @@
-﻿layer,schema_kind,client_id,source_system,source_object,dataset,contract_version,column_position,column_name,sf_api_name,sf_type,json_type,required,primary_key,origin,pii,group,references,allowed_values,pattern,derivation,description,schema_file
+﻿layer,schema_kind,client,source_system,source_object,dataset,contract_version,column_position,column_name,sf_api_name,sf_type,json_type,required,primary_key,origin,pii,group,references,allowed_values,pattern,derivation,description,schema_file
 curated,domain,,,,product,,1,product_id,,string,string,True,True,,none,,,,,,<source_system>:<source_object>:<product id>,data_model/data_schema/curated/commerce/product.schema.json
 curated,domain,,,,product,,2,source_system,,string,string,True,False,,none,,,,,,Source system,data_model/data_schema/curated/commerce/product.schema.json
 curated,domain,,,,product,,3,source_object,,string,string,True,False,,none,,,,,,Source object,data_model/data_schema/curated/commerce/product.schema.json
@@ -1249,51 +1249,51 @@ raw,source_contract,cpg_demo,salesforce,User,salesforce_user,1.1.0,162,name,Name
 raw,source_contract,cpg_demo,salesforce,User,salesforce_user,1.1.0,163,city,City,string,string|null,False,False,standard_aliased,quasi,address,,,,,City,data_model/data_schema/raw/consumer/user_management/salesforce/user_directory/salesforce_user.schema.json
 raw,source_contract,cpg_demo,salesforce,User,salesforce_user,1.1.0,164,country,Country,string,string|null,False,False,standard_aliased,quasi,address,,,,,Country,data_model/data_schema/raw/consumer/user_management/salesforce/user_directory/salesforce_user.schema.json
 raw,source_contract,cpg_demo,salesforce,User,salesforce_user,1.1.0,165,contactid,ContactId,reference,string|null,False,False,standard_aliased,none,key,Contact,,^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$,,Contact this user represents (Experience Cloud / portal users) - the consumer link,data_model/data_schema/raw/consumer/user_management/salesforce/user_directory/salesforce_user.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,1,contact_id,,,string,True,True,,none,,,,^003[A-Za-z0-9]{12}$,,Salesforce Contact.Id the person is delivered under,data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,2,login_user_id,,,string,True,False,,none,,,,^005[A-Za-z0-9]{12}$,,Salesforce User.Id of the person's web login,data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,3,salutation,,,string,True,False,,,,,Dr.;Mr.;Ms.;Mx.,,,Salutation,data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,4,first_name,,,string,True,False,,direct,,,,,,Given name,data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,5,middle_name,,,string|null,False,False,,direct,,,,,,Middle initial,data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,6,last_name,,,string,True,False,,direct,,,,,,Family name,data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,7,suffix,,,string|null,False,False,,,,,Jr.;III,,,Name suffix,data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,8,full_name,,,string,True,False,,direct,,,,,,Salutation + first + middle + last (+ suffix),data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,9,gender,,,string,True,False,,,,,Female;Male;Nonbinary,,,Gender as the source exports it,data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,10,email,,,string,True,False,,direct,,,,,,Email address (example.com),data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,11,phone,,,string,True,False,,direct,,,,^\d{3}-\d{3}-\d{4}$,,"Landline, NNN-NNN-NNNN",data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,12,mobile_phone,,,string,True,False,,direct,,,,^\d{3}-\d{3}-\d{4}$,,"Mobile, NNN-NNN-NNNN",data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,13,mailing_street,,,string,True,False,,direct,,,,,,Street address,data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,14,mailing_city,,,string,True,False,,,,,,,,City,data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,15,mailing_state,,,string,True,False,,,,,,^[A-Z]{2}$,,State / province code,data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,16,mailing_postal_code,,,string,True,False,,quasi,,,,,,Postal code,data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,17,mailing_country,,,string,True,False,,,,,USA;Canada,,,Country as the source exports it,data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,18,mailing_latitude,,,string,True,False,,quasi,,,,^-?\d+\.\d+$,,"Latitude, decimal degrees",data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,19,mailing_longitude,,,string,True,False,,quasi,,,,^-?\d+\.\d+$,,"Longitude, decimal degrees",data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_people,,20,web_user_id,,,string|null,False,False,,,,,,^WEB-\d{5}$,,Web platform user id (userId) when the person has a web account,data_model/data_schema/seed/cpg_demo_people.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_products,,1,product_key,,,string,True,True,,,,,,^Brand_[A-Za-z]+-[A-Za-z]+_SB_[A-Za-z0-9]+$,,Product key '<brand>-<sub_brand>',data_model/data_schema/seed/cpg_demo_products.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_products,,2,brand,,,string,True,False,,,,,Brand_Chocolate;Brand_Cookies;Brand_Serum;Brand_Sunscreen,,,Brand,data_model/data_schema/seed/cpg_demo_products.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_products,,3,sub_brand,,,string,True,False,,,,,Chocolate_SB_Classic;Chocolate_SB_Indulge;Cookies_SB_Indulge;Cookies_SB_Wellness;Serum_SB_AgeCare;Serum_SB_Hydra01;Sunscreen_SB_Daily;Sunscreen_SB_Protection,,,Sub-brand,data_model/data_schema/seed/cpg_demo_products.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_products,,4,category,,,string,True,False,,,,,Beauty;Chocolate;Cookies,,,Category,data_model/data_schema/seed/cpg_demo_products.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_products,,5,product_line,,,string,True,False,,,,,Chocolate;Cookies;Serum;Sunscreen,,,Product line,data_model/data_schema/seed/cpg_demo_products.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_products,,6,product_name,,,string,True,False,,,,,,,,Display name,data_model/data_schema/seed/cpg_demo_products.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_products,,7,indulgence_tier,,,string,True,False,,,,,indulgent;classic;better_for_you;not_applicable,,,Indulgence tier (HS01 reads it),data_model/data_schema/seed/cpg_demo_products.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_products,,8,price_usd,,,string,True,False,,,,,,^\d+\.\d{2}$,,Reference web price in USD,data_model/data_schema/seed/cpg_demo_products.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_products,,9,page_path,,,string,True,False,,,,,,^/products/[a-z0-9_]+$,,Product page path on the web shop,data_model/data_schema/seed/cpg_demo_products.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_skus,,1,product2_id,,,string,True,True,,,,,,^01t[A-Za-z0-9]{12}$,,Salesforce Product2.Id the SKU is delivered under,data_model/data_schema/seed/cpg_demo_skus.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_skus,,2,sku,,,string,True,False,,,,,,^[A-Z]{3}-[A-Z]{3}-[A-Z]{3}-\d{3}$,,Stock keeping unit '<CAT>-<TIER>-<PACK>-<NNN>',data_model/data_schema/seed/cpg_demo_skus.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_skus,,3,product_key,,,string,True,False,,,,,,^Brand_[A-Za-z]+-[A-Za-z]+_SB_[A-Za-z0-9]+$,,Product key; joins cpg_demo_products.product_key,data_model/data_schema/seed/cpg_demo_skus.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_skus,,4,brand,,,string,True,False,,,,,Brand_Chocolate;Brand_Cookies;Brand_Serum;Brand_Sunscreen,,,Brand,data_model/data_schema/seed/cpg_demo_skus.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_skus,,5,sub_brand,,,string,True,False,,,,,Chocolate_SB_Classic;Chocolate_SB_Indulge;Cookies_SB_Indulge;Cookies_SB_Wellness;Serum_SB_AgeCare;Serum_SB_Hydra01;Sunscreen_SB_Daily;Sunscreen_SB_Protection,,,Sub-brand,data_model/data_schema/seed/cpg_demo_skus.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_skus,,6,category,,,string,True,False,,,,,Beauty;Chocolate;Cookies,,,Category,data_model/data_schema/seed/cpg_demo_skus.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_skus,,7,product_line,,,string,True,False,,,,,Chocolate;Cookies;Serum;Sunscreen,,,Product line,data_model/data_schema/seed/cpg_demo_skus.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_skus,,8,product_name,,,string,True,False,,,,,,,,Display name including pack and net quantity,data_model/data_schema/seed/cpg_demo_skus.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_skus,,9,indulgence_tier,,,string,True,False,,,,,indulgent;classic;better_for_you;not_applicable,,,Indulgence tier (HS01 reads it),data_model/data_schema/seed/cpg_demo_skus.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_skus,,10,pack_size,,,string,True,False,,,,,mini;single;sharing;family,,,Pack size (HS01 reads it),data_model/data_schema/seed/cpg_demo_skus.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_skus,,11,pack_count,,,string,True,False,,,,,,^\d+$,,Units in the pack,data_model/data_schema/seed/cpg_demo_skus.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_skus,,12,net_quantity,,,string,True,False,,,,,,^\d+(\.\d+)?$,,Net quantity per pack,data_model/data_schema/seed/cpg_demo_skus.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_skus,,13,net_unit,,,string,True,False,,,,,g;ml,,,Unit of net_quantity,data_model/data_schema/seed/cpg_demo_skus.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_skus,,14,list_price_usd,,,string,True,False,,,,,,^\d+\.\d{2}$,,List price in USD,data_model/data_schema/seed/cpg_demo_skus.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_skus,,15,nutrition_claims,,,string|null,False,False,,,,,,,,"On-pack nutrition claims, ';'-separated",data_model/data_schema/seed/cpg_demo_skus.schema.json
-seed,seed_master,cpg_demo,,,cpg_demo_skus,,16,sourcing_claims,,,string|null,False,False,,,,,,,,"On-pack sourcing claims, ';'-separated",data_model/data_schema/seed/cpg_demo_skus.schema.json
+seed,seed_master,,,,cpg_demo_people,,1,contact_id,,,string,True,True,,none,,,,^003[A-Za-z0-9]{12}$,,Salesforce Contact.Id the person is delivered under,data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_people,,2,login_user_id,,,string,True,False,,none,,,,^005[A-Za-z0-9]{12}$,,Salesforce User.Id of the person's web login,data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_people,,3,salutation,,,string,True,False,,,,,Dr.;Mr.;Ms.;Mx.,,,Salutation,data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_people,,4,first_name,,,string,True,False,,direct,,,,,,Given name,data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_people,,5,middle_name,,,string|null,False,False,,direct,,,,,,Middle initial,data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_people,,6,last_name,,,string,True,False,,direct,,,,,,Family name,data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_people,,7,suffix,,,string|null,False,False,,,,,Jr.;III,,,Name suffix,data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_people,,8,full_name,,,string,True,False,,direct,,,,,,Salutation + first + middle + last (+ suffix),data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_people,,9,gender,,,string,True,False,,,,,Female;Male;Nonbinary,,,Gender as the source exports it,data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_people,,10,email,,,string,True,False,,direct,,,,,,Email address (example.com),data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_people,,11,phone,,,string,True,False,,direct,,,,^\d{3}-\d{3}-\d{4}$,,"Landline, NNN-NNN-NNNN",data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_people,,12,mobile_phone,,,string,True,False,,direct,,,,^\d{3}-\d{3}-\d{4}$,,"Mobile, NNN-NNN-NNNN",data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_people,,13,mailing_street,,,string,True,False,,direct,,,,,,Street address,data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_people,,14,mailing_city,,,string,True,False,,,,,,,,City,data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_people,,15,mailing_state,,,string,True,False,,,,,,^[A-Z]{2}$,,State / province code,data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_people,,16,mailing_postal_code,,,string,True,False,,quasi,,,,,,Postal code,data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_people,,17,mailing_country,,,string,True,False,,,,,USA;Canada,,,Country as the source exports it,data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_people,,18,mailing_latitude,,,string,True,False,,quasi,,,,^-?\d+\.\d+$,,"Latitude, decimal degrees",data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_people,,19,mailing_longitude,,,string,True,False,,quasi,,,,^-?\d+\.\d+$,,"Longitude, decimal degrees",data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_people,,20,web_user_id,,,string|null,False,False,,,,,,^WEB-\d{5}$,,Web platform user id (userId) when the person has a web account,data_model/data_schema/seed/cpg_demo_people.schema.json
+seed,seed_master,,,,cpg_demo_products,,1,product_key,,,string,True,True,,,,,,^Brand_[A-Za-z]+-[A-Za-z]+_SB_[A-Za-z0-9]+$,,Product key '<brand>-<sub_brand>',data_model/data_schema/seed/cpg_demo_products.schema.json
+seed,seed_master,,,,cpg_demo_products,,2,brand,,,string,True,False,,,,,Brand_Chocolate;Brand_Cookies;Brand_Serum;Brand_Sunscreen,,,Brand,data_model/data_schema/seed/cpg_demo_products.schema.json
+seed,seed_master,,,,cpg_demo_products,,3,sub_brand,,,string,True,False,,,,,Chocolate_SB_Classic;Chocolate_SB_Indulge;Cookies_SB_Indulge;Cookies_SB_Wellness;Serum_SB_AgeCare;Serum_SB_Hydra01;Sunscreen_SB_Daily;Sunscreen_SB_Protection,,,Sub-brand,data_model/data_schema/seed/cpg_demo_products.schema.json
+seed,seed_master,,,,cpg_demo_products,,4,category,,,string,True,False,,,,,Beauty;Chocolate;Cookies,,,Category,data_model/data_schema/seed/cpg_demo_products.schema.json
+seed,seed_master,,,,cpg_demo_products,,5,product_line,,,string,True,False,,,,,Chocolate;Cookies;Serum;Sunscreen,,,Product line,data_model/data_schema/seed/cpg_demo_products.schema.json
+seed,seed_master,,,,cpg_demo_products,,6,product_name,,,string,True,False,,,,,,,,Display name,data_model/data_schema/seed/cpg_demo_products.schema.json
+seed,seed_master,,,,cpg_demo_products,,7,indulgence_tier,,,string,True,False,,,,,indulgent;classic;better_for_you;not_applicable,,,Indulgence tier (HS01 reads it),data_model/data_schema/seed/cpg_demo_products.schema.json
+seed,seed_master,,,,cpg_demo_products,,8,price_usd,,,string,True,False,,,,,,^\d+\.\d{2}$,,Reference web price in USD,data_model/data_schema/seed/cpg_demo_products.schema.json
+seed,seed_master,,,,cpg_demo_products,,9,page_path,,,string,True,False,,,,,,^/products/[a-z0-9_]+$,,Product page path on the web shop,data_model/data_schema/seed/cpg_demo_products.schema.json
+seed,seed_master,,,,cpg_demo_skus,,1,product2_id,,,string,True,True,,,,,,^01t[A-Za-z0-9]{12}$,,Salesforce Product2.Id the SKU is delivered under,data_model/data_schema/seed/cpg_demo_skus.schema.json
+seed,seed_master,,,,cpg_demo_skus,,2,sku,,,string,True,False,,,,,,^[A-Z]{3}-[A-Z]{3}-[A-Z]{3}-\d{3}$,,Stock keeping unit '<CAT>-<TIER>-<PACK>-<NNN>',data_model/data_schema/seed/cpg_demo_skus.schema.json
+seed,seed_master,,,,cpg_demo_skus,,3,product_key,,,string,True,False,,,,,,^Brand_[A-Za-z]+-[A-Za-z]+_SB_[A-Za-z0-9]+$,,Product key; joins cpg_demo_products.product_key,data_model/data_schema/seed/cpg_demo_skus.schema.json
+seed,seed_master,,,,cpg_demo_skus,,4,brand,,,string,True,False,,,,,Brand_Chocolate;Brand_Cookies;Brand_Serum;Brand_Sunscreen,,,Brand,data_model/data_schema/seed/cpg_demo_skus.schema.json
+seed,seed_master,,,,cpg_demo_skus,,5,sub_brand,,,string,True,False,,,,,Chocolate_SB_Classic;Chocolate_SB_Indulge;Cookies_SB_Indulge;Cookies_SB_Wellness;Serum_SB_AgeCare;Serum_SB_Hydra01;Sunscreen_SB_Daily;Sunscreen_SB_Protection,,,Sub-brand,data_model/data_schema/seed/cpg_demo_skus.schema.json
+seed,seed_master,,,,cpg_demo_skus,,6,category,,,string,True,False,,,,,Beauty;Chocolate;Cookies,,,Category,data_model/data_schema/seed/cpg_demo_skus.schema.json
+seed,seed_master,,,,cpg_demo_skus,,7,product_line,,,string,True,False,,,,,Chocolate;Cookies;Serum;Sunscreen,,,Product line,data_model/data_schema/seed/cpg_demo_skus.schema.json
+seed,seed_master,,,,cpg_demo_skus,,8,product_name,,,string,True,False,,,,,,,,Display name including pack and net quantity,data_model/data_schema/seed/cpg_demo_skus.schema.json
+seed,seed_master,,,,cpg_demo_skus,,9,indulgence_tier,,,string,True,False,,,,,indulgent;classic;better_for_you;not_applicable,,,Indulgence tier (HS01 reads it),data_model/data_schema/seed/cpg_demo_skus.schema.json
+seed,seed_master,,,,cpg_demo_skus,,10,pack_size,,,string,True,False,,,,,mini;single;sharing;family,,,Pack size (HS01 reads it),data_model/data_schema/seed/cpg_demo_skus.schema.json
+seed,seed_master,,,,cpg_demo_skus,,11,pack_count,,,string,True,False,,,,,,^\d+$,,Units in the pack,data_model/data_schema/seed/cpg_demo_skus.schema.json
+seed,seed_master,,,,cpg_demo_skus,,12,net_quantity,,,string,True,False,,,,,,^\d+(\.\d+)?$,,Net quantity per pack,data_model/data_schema/seed/cpg_demo_skus.schema.json
+seed,seed_master,,,,cpg_demo_skus,,13,net_unit,,,string,True,False,,,,,g;ml,,,Unit of net_quantity,data_model/data_schema/seed/cpg_demo_skus.schema.json
+seed,seed_master,,,,cpg_demo_skus,,14,list_price_usd,,,string,True,False,,,,,,^\d+\.\d{2}$,,List price in USD,data_model/data_schema/seed/cpg_demo_skus.schema.json
+seed,seed_master,,,,cpg_demo_skus,,15,nutrition_claims,,,string|null,False,False,,,,,,,,"On-pack nutrition claims, ';'-separated",data_model/data_schema/seed/cpg_demo_skus.schema.json
+seed,seed_master,,,,cpg_demo_skus,,16,sourcing_claims,,,string|null,False,False,,,,,,,,"On-pack sourcing claims, ';'-separated",data_model/data_schema/seed/cpg_demo_skus.schema.json
 seed,seed_manifest,,,,seed_manifest,,1,source_system,,,string,True,True,,,,,salesforce;pega;web_analytics;salesforce_order;sprinklr;google_trends,,,Source system of the seeded record,data_model/data_schema/seed/seed_manifest.schema.json
 seed,seed_manifest,,,,seed_manifest,,2,source_object,,,string,True,True,,,,,,,,Object / entity within the source system,data_model/data_schema/seed/seed_manifest.schema.json
 seed,seed_manifest,,,,seed_manifest,,3,source_id,,,string,True,True,,,,,,,,Record id as delivered in raw (e.g. Contact.Id),data_model/data_schema/seed/seed_manifest.schema.json

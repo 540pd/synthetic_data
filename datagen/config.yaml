@@ -1,5 +1,5 @@
 # Global settings for every profile spec. Profile specs use relative months (M-6 .. M0); these settings pin them to dates.
-client_id: cpg_demo
+client: cpg_demo
 extract_date: 2026-11-24        # file date of the daily full extract (today)
 data_through: 2026-11-23        # last day of data in the extract (yesterday)
 # Relative months, counted back from the month of data_through (M0 = 2026-11, partial up to data_through).

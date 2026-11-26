@@ -1,5 +1,5 @@
 {
-  "client_id": "cpg_demo",
+  "client": "cpg_demo",
   "source_system": "salesforce",
   "source_object": "Contact",
   "dataset": "contact",
@@ -14,7 +14,7 @@
     "e164_country": "US"
   },
   "notes": [
-    "Lineage columns (client_id, source_system, source_object, source_record_id) are filled automatically for every emitted row.",
+    "Lineage columns (source_system, source_object, source_record_id) are filled automatically for every emitted row.",
     "B2B fields and fax consent are not in this client's extract (contract 1.2.0).",
     "HasOptedOutOfEmail / DoNotCall = false maps to consent status 'unknown' (absence of an opt-out is not an opt-in); explicit opt-in comes only from Marketing_Opt_In__c."
   ],
