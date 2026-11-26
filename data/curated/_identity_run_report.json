@@ -1,0 +1,39 @@
+{
+  "client": "cpg_demo",
+  "stage": "identity",
+  "tables": {
+    "customer_identity_map": {
+      "rows": 2340,
+      "quarantined": 0,
+      "file": "data/curated/customer/customer_identity_map.csv",
+      "by_source": {
+        "None:None": 2340
+      }
+    },
+    "customer_registry": {
+      "rows": 190,
+      "quarantined": 0,
+      "file": "data/curated/customer/customer_registry.csv",
+      "by_source": {
+        "None:None": 190
+      }
+    },
+    "identity_link": {
+      "rows": 3293,
+      "quarantined": 0,
+      "file": "data/curated/customer/identity_link.csv",
+      "by_source": {
+        "salesforce:Contact": 540,
+        "salesforce:Order": 953,
+        "salesforce:User": 368,
+        "web_analytics:event": 1432
+      }
+    }
+  },
+  "identity_status": {
+    "resolved": 2322,
+    "unresolved": 8,
+    "anonymous_anchor": 10
+  },
+  "load_notes": {}
+}

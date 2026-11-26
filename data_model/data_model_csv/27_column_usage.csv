@@ -685,6 +685,8 @@ Curated,consent,as_of_date,Used downstream,build_golden.py,,,0
 Curated,consent,captured_at,Used downstream,build_golden.py,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms; customer_360.consent_updated_at,,5
 Curated,consent,channel,Used downstream,build_golden.py,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms,,4
 Curated,consent,consent_id,Not used downstream,,,,0
+Curated,consent,customer_id,Used downstream,build_golden.py,,,0
+Curated,consent,identity_match_rule,Not used downstream,,,,0
 Curated,consent,individual_id,Not used downstream,,,,0
 Curated,consent,purpose,Used downstream,build_golden.py,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms,,4
 Curated,consent,source_field,Not used downstream,,,,0
@@ -692,7 +694,7 @@ Curated,consent,source_object,Not used downstream,,,,0
 Curated,consent,source_record_id,Used downstream,build_golden.py,,,0
 Curated,consent,source_system,Not used downstream,,,,0
 Curated,consent,status,Used downstream,build_golden.py,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms,,4
-Curated,consent,subject_ref,Used downstream,build_golden.py,customer_360.can_advertise; customer_360.can_personalize,,2
+Curated,consent,subject_ref,Used downstream,,customer_360.can_advertise; customer_360.can_personalize,,2
 Curated,contact_point,address_line,Not used downstream,,,,0
 Curated,contact_point,as_of_date,Used downstream,build_curated_signals.py; build_golden.py,,,0
 Curated,contact_point,bounce_reason,Not used downstream,,,,0
@@ -701,7 +703,9 @@ Curated,contact_point,channel,Used downstream,build_curated_signals.py; build_go
 Curated,contact_point,city,Not used downstream,,,,0
 Curated,contact_point,contact_point_id,Not used downstream,,,,0
 Curated,contact_point,country_code,Used downstream,build_curated_signals.py; build_golden.py,,,0
+Curated,contact_point,customer_id,Used downstream,build_curated_signals.py; build_golden.py,,,0
 Curated,contact_point,email_address,Used downstream,build_golden.py,customer_360.primary_email,,1
+Curated,contact_point,identity_match_rule,Not used downstream,,,,0
 Curated,contact_point,individual_id,Used downstream,build_curated_signals.py,,,0
 Curated,contact_point,is_bounced,Used downstream,build_golden.py,customer_360.can_email; customer_360.email_is_bounced,,2
 Curated,contact_point,is_primary,Used downstream,build_golden.py,customer_360.primary_email; customer_360.primary_phone,,2
@@ -724,19 +728,19 @@ Curated,customer_content_theme_monthly,sessions_mixing_themes,Not used downstrea
 Curated,customer_content_theme_monthly,sessions_with_theme,Not used downstream,,,,0
 Curated,customer_content_theme_monthly,share_of_content_views,Not used downstream,,,,0
 Curated,customer_content_theme_monthly,signal_theme,Used downstream,,customer_360.top_content_theme,evidence HS10_WEB_CONTENT_SHIFT; indicator content_mix_shift,3
-Curated,customer_identity_map,as_of_date,Used downstream,build_curated_signals.py; build_golden.py; identity resolution (build_curated_domain.py),,,0
-Curated,customer_identity_map,customer_id,Used downstream,build_curated_signals.py; build_golden.py; identity resolution (build_curated_domain.py),,,0
-Curated,customer_identity_map,first_seen_at,Used downstream,build_golden.py; identity resolution (build_curated_domain.py),,,0
-Curated,customer_identity_map,id_namespace,Used downstream,build_curated_signals.py; build_golden.py; identity resolution (build_curated_domain.py),,,0
-Curated,customer_identity_map,id_type,Used downstream,identity resolution (build_curated_domain.py),,,0
-Curated,customer_identity_map,id_value,Used downstream,build_curated_signals.py; build_golden.py; identity resolution (build_curated_domain.py),,,0
-Curated,customer_identity_map,is_anchor,Used downstream,build_curated_signals.py; identity resolution (build_curated_domain.py),,,0
+Curated,customer_identity_map,as_of_date,Used downstream,build_curated_signals.py,,,0
+Curated,customer_identity_map,customer_id,Used downstream,build_curated_signals.py; identity resolution (build_identity.py),,,0
+Curated,customer_identity_map,first_seen_at,Not used downstream,,,,0
+Curated,customer_identity_map,id_namespace,Used downstream,build_curated_signals.py; identity resolution (build_identity.py),,,0
+Curated,customer_identity_map,id_type,Not used downstream,,,,0
+Curated,customer_identity_map,id_value,Used downstream,build_curated_signals.py; identity resolution (build_identity.py),,,0
+Curated,customer_identity_map,is_anchor,Used downstream,build_curated_signals.py,,,0
 Curated,customer_identity_map,match_confidence,Not used downstream,,,,0
-Curated,customer_identity_map,match_rule,Not used downstream,,,,0
+Curated,customer_identity_map,match_rule,Used downstream,identity resolution (build_identity.py),,,0
 Curated,customer_identity_map,observation_count,Not used downstream,,,,0
 Curated,customer_identity_map,observed_in,Not used downstream,,,,0
 Curated,customer_identity_map,resolution_path,Not used downstream,,,,0
-Curated,customer_identity_map,resolution_status,Used downstream,identity resolution (build_curated_domain.py),,,0
+Curated,customer_identity_map,resolution_status,Not used downstream,,,,0
 Curated,customer_purchase_mix_monthly,as_of_date,Used downstream,build_golden.py,,,0
 Curated,customer_purchase_mix_monthly,category,Used downstream,,customer_360.top_category,evidence HS10_ORD_BASKET_SHIFT; indicator basket_mix_shift,3
 Curated,customer_purchase_mix_monthly,customer_id,Used downstream,build_golden.py,,,0
@@ -775,11 +779,11 @@ Curated,customer_purchase_monthly,units,Not used downstream,,,,0
 Curated,customer_purchase_monthly,web_orders,Not used downstream,,,,0
 Curated,customer_registry,anchor_namespace,Used downstream,build_golden.py,customer_360.anchor_namespace,,1
 Curated,customer_registry,anchor_value,Used downstream,build_golden.py,customer_360.anchor_value,,1
-Curated,customer_registry,as_of_date,Used downstream,build_golden.py; identity resolution (build_curated_domain.py),,,0
+Curated,customer_registry,as_of_date,Used downstream,build_golden.py,,,0
 Curated,customer_registry,browser_count,Used downstream,build_golden.py,customer_360.browser_count,,1
-Curated,customer_registry,customer_id,Used downstream,build_golden.py; identity resolution (build_curated_domain.py),customer_360.customer_id,,1
+Curated,customer_registry,customer_id,Used downstream,build_golden.py; identity resolution (build_identity.py),customer_360.customer_id,,1
 Curated,customer_registry,customer_type,Used downstream,build_golden.py,customer_360.customer_type,,1
-Curated,customer_registry,first_seen_at,Used downstream,build_golden.py; identity resolution (build_curated_domain.py),customer_360.first_seen_at,,1
+Curated,customer_registry,first_seen_at,Used downstream,build_golden.py,customer_360.first_seen_at,,1
 Curated,customer_registry,has_web_login,Used downstream,build_golden.py,customer_360.has_web_login,,1
 Curated,customer_registry,identifier_count,Used downstream,build_golden.py,customer_360.identifier_count,,1
 Curated,customer_signal_change,as_of_date,Used downstream,build_golden.py,customer_features.as_of_date,,1
@@ -820,7 +824,7 @@ Curated,customer_web_activity_monthly,self_care_weeks,Used downstream,,,evidence
 Curated,customer_web_activity_monthly,sessions,Used downstream,build_golden.py,customer_360.visits_window,evidence HS01_WEB_UNSETTLED_RETURNS; evidence HS03_IDENTITY_PROGRESSION; indicator anonymous_session_share; indicator web_conversion_share; indicator web_sessions,6
 Curated,customer_web_activity_monthly,tier_comparison_sessions,Used downstream,,,evidence HS09_WEB_ALTERNATING_VIEWS; evidence HS09_WEB_QUESTIONS; indicator tier_comparison_sessions,3
 Curated,digital_event,as_of_date,Used downstream,build_curated_signals.py,,,0
-Curated,digital_event,browser_ref,Used downstream,build_curated_signals.py,,,0
+Curated,digital_event,browser_ref,Not used downstream,,,,0
 Curated,digital_event,content_group,Used downstream,build_curated_signals.py,,,0
 Curated,digital_event,content_id,Not used downstream,,,,0
 Curated,digital_event,content_level,Used downstream,build_curated_signals.py,customer_web_activity_monthly.beginner_content_views,,1
@@ -828,11 +832,13 @@ Curated,digital_event,content_topic,Used downstream,build_curated_signals.py,cus
 Curated,digital_event,content_topic_raw,Not used downstream,,,,0
 Curated,digital_event,coupon_code,Not used downstream,,,,0
 Curated,digital_event,currency,Not used downstream,,,,0
+Curated,digital_event,customer_id,Used downstream,build_curated_signals.py,,,0
 Curated,digital_event,discount_amount,Not used downstream,,,,0
 Curated,digital_event,engagement_time_ms,Used downstream,build_curated_signals.py,customer_content_theme_monthly.engaged_seconds; customer_web_activity_monthly.content_engaged_seconds,,2
 Curated,digital_event,event_at,Used downstream,,customer_360.last_seen_at; customer_content_theme_monthly.month,,2
 Curated,digital_event,event_id,Not used downstream,,,,0
 Curated,digital_event,event_type,Used downstream,build_curated_signals.py,customer_web_activity_monthly.beginner_content_views; customer_web_activity_monthly.cart_adds; customer_web_activity_monthly.content_views; customer_web_activity_monthly.occasion_content_views; customer_web_activity_monthly.product_views; customer_web_activity_monthly.purchase_sessions; customer_web_activity_monthly.searches,,7
+Curated,digital_event,identity_match_rule,Not used downstream,,,,0
 Curated,digital_event,login_ref,Used downstream,build_curated_signals.py,customer_web_activity_monthly.anonymous_sessions,,1
 Curated,digital_event,occasion,Not used downstream,,,,0
 Curated,digital_event,order_value,Not used downstream,,,,0
@@ -854,17 +860,19 @@ Curated,digital_event,transaction_ref,Not used downstream,,,,0
 Curated,digital_event,unit_price,Not used downstream,,,,0
 Curated,digital_session,as_of_date,Used downstream,build_curated_signals.py; build_golden.py,,,0
 Curated,digital_session,browser,Not used downstream,,,,0
-Curated,digital_session,browser_ref,Used downstream,build_curated_signals.py; build_golden.py,,,0
+Curated,digital_session,browser_ref,Not used downstream,,,,0
 Curated,digital_session,campaign,Not used downstream,,,,0
 Curated,digital_session,campaign_content,Not used downstream,,,,0
+Curated,digital_session,customer_id,Used downstream,build_curated_signals.py; build_golden.py,,,0
 Curated,digital_session,device_ref,Not used downstream,,,,0
 Curated,digital_session,device_type,Not used downstream,,,,0
 Curated,digital_session,geo_city,Not used downstream,,,,0
 Curated,digital_session,geo_country_code,Used downstream,build_golden.py,customer_360.country_code,,1
 Curated,digital_session,geo_region,Not used downstream,,,,0
+Curated,digital_session,identity_match_rule,Not used downstream,,,,0
 Curated,digital_session,is_first_session,Used downstream,build_curated_signals.py,customer_web_activity_monthly.returning_sessions,,1
 Curated,digital_session,landing_page_path,Not used downstream,,,,0
-Curated,digital_session,login_ref,Used downstream,build_curated_signals.py; build_golden.py,customer_web_activity_monthly.anonymous_sessions,,1
+Curated,digital_session,login_ref,Used downstream,build_curated_signals.py,customer_web_activity_monthly.anonymous_sessions,,1
 Curated,digital_session,market,Not used downstream,,,,0
 Curated,digital_session,os,Not used downstream,,,,0
 Curated,digital_session,session_id,Used downstream,build_curated_signals.py,customer_content_theme_monthly.sessions_with_theme; customer_web_activity_monthly.sessions,,2
@@ -889,27 +897,29 @@ Curated,hs_customer_evidence,observed_value,Not used downstream,,,,0
 Curated,hs_customer_evidence,provenance,Not used downstream,,,,0
 Curated,hs_customer_evidence,supports,Used downstream,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+24 more),,36
 Curated,hs_customer_evidence,use_case,Used downstream,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+24 more),,36
-Curated,identity_link,as_of_date,Used downstream,identity resolution (build_curated_domain.py),,,0
-Curated,identity_link,customer_id,Used downstream,identity resolution (build_curated_domain.py),,,0
-Curated,identity_link,first_seen_at,Used downstream,identity resolution (build_curated_domain.py),,,0
-Curated,identity_link,id_namespace,Used downstream,identity resolution (build_curated_domain.py),customer_360.primary_email,,1
-Curated,identity_link,id_type,Used downstream,identity resolution (build_curated_domain.py),,,0
-Curated,identity_link,id_value,Used downstream,identity resolution (build_curated_domain.py),customer_360.primary_email,,1
-Curated,identity_link,id_value_raw,Used downstream,identity resolution (build_curated_domain.py),,,0
-Curated,identity_link,is_anchor,Used downstream,identity resolution (build_curated_domain.py),,,0
-Curated,identity_link,linked_via,Used downstream,identity resolution (build_curated_domain.py),,,0
-Curated,identity_link,match_confidence,Used downstream,identity resolution (build_curated_domain.py),,,0
-Curated,identity_link,match_rule,Used downstream,identity resolution (build_curated_domain.py),,,0
-Curated,identity_link,source_object,Used downstream,identity resolution (build_curated_domain.py),,,0
-Curated,identity_link,source_record_id,Used downstream,identity resolution (build_curated_domain.py),,,0
-Curated,identity_link,source_system,Used downstream,identity resolution (build_curated_domain.py),,,0
+Curated,identity_link,as_of_date,Used downstream,identity resolution (build_identity.py),,,0
+Curated,identity_link,customer_id,Used downstream,identity resolution (build_identity.py),,,0
+Curated,identity_link,first_seen_at,Used downstream,identity resolution (build_identity.py),,,0
+Curated,identity_link,id_namespace,Used downstream,identity resolution (build_identity.py),customer_360.primary_email,,1
+Curated,identity_link,id_type,Used downstream,identity resolution (build_identity.py),,,0
+Curated,identity_link,id_value,Used downstream,identity resolution (build_identity.py),customer_360.primary_email,,1
+Curated,identity_link,id_value_raw,Used downstream,identity resolution (build_identity.py),,,0
+Curated,identity_link,is_anchor,Used downstream,identity resolution (build_identity.py),,,0
+Curated,identity_link,linked_via,Used downstream,identity resolution (build_identity.py),,,0
+Curated,identity_link,match_confidence,Used downstream,identity resolution (build_identity.py),,,0
+Curated,identity_link,match_rule,Used downstream,identity resolution (build_identity.py),,,0
+Curated,identity_link,source_object,Used downstream,identity resolution (build_identity.py),,,0
+Curated,identity_link,source_record_id,Used downstream,identity resolution (build_identity.py),,,0
+Curated,identity_link,source_system,Used downstream,identity resolution (build_identity.py),,,0
 Curated,individual,acquisition_channel,Used downstream,build_golden.py,customer_360.acquisition_channel,,1
 Curated,individual,acquisition_channel_raw,Not used downstream,,,,0
 Curated,individual,as_of_date,Used downstream,build_golden.py,,,0
 Curated,individual,birth_date,Used downstream,build_golden.py,customer_360.age_band; customer_360.birth_year,,2
+Curated,individual,customer_id,Used downstream,build_golden.py,,,0
 Curated,individual,first_name,Used downstream,build_golden.py,customer_360.first_name,,1
 Curated,individual,full_name,Used downstream,build_golden.py,customer_360.full_name,,1
 Curated,individual,gender_identity,Used downstream,build_golden.py,customer_360.gender_identity,,1
+Curated,individual,identity_match_rule,Not used downstream,,,,0
 Curated,individual,individual_id,Not used downstream,,,,0
 Curated,individual,is_deleted,Not used downstream,,,,0
 Curated,individual,last_name,Used downstream,build_golden.py,customer_360.last_name,,1
@@ -925,7 +935,9 @@ Curated,individual,source_updated_at,Not used downstream,,,,0
 Curated,login,account_type,Not used downstream,,,,0
 Curated,login,account_type_raw,Not used downstream,,,,0
 Curated,login,as_of_date,Used downstream,build_golden.py,,,0
+Curated,login,customer_id,Used downstream,build_golden.py,,,0
 Curated,login,failed_login_count,Not used downstream,,,,0
+Curated,login,identity_match_rule,Not used downstream,,,,0
 Curated,login,is_active,Not used downstream,,,,0
 Curated,login,last_login_at,Not used downstream,,,,0
 Curated,login,linked_record_ref,Not used downstream,,,,0
@@ -939,7 +951,9 @@ Curated,login,time_zone,Not used downstream,,,,0
 Curated,login,username,Not used downstream,,,,0
 Curated,loyalty_membership,as_of_date,Used downstream,build_golden.py,,,0
 Curated,loyalty_membership,brand_code,Not used downstream,,,,0
+Curated,loyalty_membership,customer_id,Used downstream,build_golden.py,,,0
 Curated,loyalty_membership,enrolled_at,Used downstream,build_golden.py,customer_360.loyalty_enrolled_at,,1
+Curated,loyalty_membership,identity_match_rule,Not used downstream,,,,0
 Curated,loyalty_membership,individual_id,Not used downstream,,,,0
 Curated,loyalty_membership,member_status,Used downstream,build_golden.py,customer_360.is_loyalty_member; customer_360.loyalty_status,,2
 Curated,loyalty_membership,membership_id,Not used downstream,,,,0
@@ -983,6 +997,8 @@ Curated,profile_attribute,as_of_date,Used downstream,build_curated_signals.py,,,
 Curated,profile_attribute,attribute_group,Not used downstream,,,,0
 Curated,profile_attribute,attribute_name,Used downstream,build_curated_signals.py,,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,3
 Curated,profile_attribute,attribute_value,Used downstream,build_curated_signals.py,,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,3
+Curated,profile_attribute,customer_id,Used downstream,build_curated_signals.py,,,0
+Curated,profile_attribute,identity_match_rule,Not used downstream,,,,0
 Curated,profile_attribute,individual_id,Used downstream,build_curated_signals.py,,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,3
 Curated,profile_attribute,source_field,Not used downstream,,,,0
 Curated,profile_attribute,source_object,Not used downstream,,,,0
@@ -991,9 +1007,11 @@ Curated,profile_attribute,source_system,Not used downstream,,,,0
 Curated,profile_attribute,valid_from,Used downstream,build_curated_signals.py,,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,3
 Curated,profile_attribute,value_type,Used downstream,build_curated_signals.py,,,0
 Curated,sales_order,as_of_date,Used downstream,build_curated_signals.py; build_golden.py,,,0
-Curated,sales_order,buyer_ref,Used downstream,build_curated_signals.py; build_golden.py,,,0
-Curated,sales_order,channel_order_ref,Used downstream,build_curated_signals.py; build_golden.py,,,0
+Curated,sales_order,buyer_ref,Not used downstream,,,,0
+Curated,sales_order,channel_order_ref,Not used downstream,,,,0
 Curated,sales_order,currency,Not used downstream,,,,0
+Curated,sales_order,customer_id,Used downstream,build_curated_signals.py; build_golden.py,,,0
+Curated,sales_order,identity_match_rule,Not used downstream,,,,0
 Curated,sales_order,is_deleted,Not used downstream,,,,0
 Curated,sales_order,order_id,Used downstream,build_curated_signals.py,,,0
 Curated,sales_order,order_number,Not used downstream,,,,0
@@ -1013,7 +1031,9 @@ Curated,sales_order,source_record_id,Used downstream,build_golden.py,,,0
 Curated,sales_order,source_system,Not used downstream,,,,0
 Curated,sales_order,total_amount,Used downstream,build_curated_signals.py,customer_purchase_monthly.refund_amount; customer_purchase_monthly.spend,,2
 Curated,sales_order_line,as_of_date,Used downstream,build_curated_signals.py,,,0
+Curated,sales_order_line,customer_id,Used downstream,build_curated_signals.py,,,0
 Curated,sales_order_line,discount_amount,Not used downstream,,,,0
+Curated,sales_order_line,identity_match_rule,Not used downstream,,,,0
 Curated,sales_order_line,is_substitution,Used downstream,build_curated_signals.py,customer_purchase_monthly.substituted_lines,,1
 Curated,sales_order_line,line_amount,Used downstream,build_curated_signals.py,customer_purchase_mix_monthly.spend,,1
 Curated,sales_order_line,list_price,Not used downstream,,,,0

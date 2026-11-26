@@ -1,0 +1,98 @@
+{
+  "client": "cpg_demo",
+  "source_system": "salesforce",
+  "source_object": "Contact",
+  "dataset": "contact",
+  "stage": "identity",
+  "source_schema": "data_model/data_schema/harmonized/consumer/user_management/salesforce/user_directory/contact.schema.json",
+  "canonical_domain": "customer",
+  "canonical_model_version": "0.8.0",
+  "mapping_version": "0.4.0",
+  "record_id": "contact_id",
+  "value_maps": "data_model/mappings/cpg_demo/value_maps.json",
+  "defaults": {
+    "e164_country": "US"
+  },
+  "notes": [
+    "Identity stage: identifiers this source holds for a person, read from the harmonized table. Runs right after harmonize (scripts/build_identity.py), before the curated domain, so every curated table can carry customer_id."
+  ],
+  "targets": [
+    {
+      "entity": "identity_link",
+      "emit": [
+        {
+          "label": "contact id (anchor namespace)",
+          "columns": {
+            "id_namespace": {
+              "const": "salesforce.contact_id"
+            },
+            "id_value": {
+              "from": "contact_id"
+            },
+            "id_value_raw": {
+              "from": "contact_id"
+            },
+            "id_type": {
+              "const": "person_key"
+            },
+            "first_seen_at": {
+              "from": "created_date"
+            }
+          }
+        },
+        {
+          "label": "email",
+          "when": {
+            "not_null": "email"
+          },
+          "columns": {
+            "id_namespace": {
+              "const": "email"
+            },
+            "id_value": {
+              "from": "email"
+            },
+            "id_value_raw": {
+              "from": "email"
+            },
+            "id_type": {
+              "const": "contact_point"
+            },
+            "linked_via": {
+              "template": "salesforce.contact_id:{contact_id}"
+            },
+            "first_seen_at": {
+              "from": "created_date"
+            }
+          }
+        },
+        {
+          "label": "mobile phone",
+          "when": {
+            "not_null": "mobile_phone"
+          },
+          "columns": {
+            "id_namespace": {
+              "const": "phone"
+            },
+            "id_value": {
+              "from": "mobile_phone"
+            },
+            "id_value_raw": {
+              "from": "mobile_phone_raw"
+            },
+            "id_type": {
+              "const": "contact_point"
+            },
+            "linked_via": {
+              "template": "salesforce.contact_id:{contact_id}"
+            },
+            "first_seen_at": {
+              "from": "created_date"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

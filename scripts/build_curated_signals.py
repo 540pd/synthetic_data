@@ -48,9 +48,7 @@ num = lambda v: float(v) if v not in ("", None) else 0.0
 catalog = {r["content_topic"]: (r["signal_theme"] or "none") for r in
            csv.DictReader((ROOT / "data_model/domain_model/engagement/content_topic_catalog.csv").open(encoding="utf-8"))}
 
-# ---------------------------------------------------------------- attribution through the identity map
-imap = {(r["id_namespace"], r["id_value"]): r["customer_id"] for r in rd("customer/customer_identity_map.csv") if r["customer_id"]}
-ref = lambda r: imap.get(tuple(r.split(":", 1))) if r else None
+# ---------------------------------------------------------------- attribution: curated rows carry customer_id (identity stage)
 
 
 def nl_search(term):
@@ -68,7 +66,7 @@ web = defaultdict(lambda: defaultdict(float))
 theme = defaultdict(lambda: defaultdict(float))
 theme_sessions = defaultdict(set)
 for sid, s in sessions.items():
-    cust = ref(s["browser_ref"]) or ref(s["login_ref"])
+    cust = s["customer_id"]                              # stamped by the curated domain from the identity stage
     if not cust:
         continue
     k = (cust, s["session_start_at"][:7])
@@ -140,7 +138,7 @@ seen_sku, seen_sub = defaultdict(set), defaultdict(set)      # per customer, in 
 for o in sorted(rd("commerce/sales_order.csv"), key=lambda o: o["ordered_at"]):
     if o["order_status"] == "cancelled":
         continue
-    cust = ref(o["buyer_ref"]) or (imap.get(("web.transaction_id", o["channel_order_ref"])) if o["channel_order_ref"] else None)
+    cust = o["customer_id"]
     if not cust:
         continue
     k = (cust, o["ordered_at"][:7])

@@ -1,0 +1,75 @@
+{
+  "client": "cpg_demo",
+  "source_system": "salesforce",
+  "source_object": "User",
+  "dataset": "salesforce_user",
+  "stage": "identity",
+  "source_schema": "data_model/data_schema/harmonized/consumer/user_management/salesforce/user_directory/salesforce_user.schema.json",
+  "canonical_domain": "customer",
+  "canonical_model_version": "0.8.0",
+  "mapping_version": "0.2.0",
+  "record_id": "user_id",
+  "value_maps": "data_model/mappings/cpg_demo/value_maps.json",
+  "defaults": {
+    "e164_country": "US"
+  },
+  "notes": [
+    "Identity stage: identifiers this source holds for a person, read from the harmonized table. Runs right after harmonize (scripts/build_identity.py), before the curated domain, so every curated table can carry customer_id."
+  ],
+  "targets": [
+    {
+      "entity": "identity_link",
+      "emit": [
+        {
+          "label": "user id",
+          "columns": {
+            "id_namespace": {
+              "const": "salesforce.user_id"
+            },
+            "id_value": {
+              "from": "user_id"
+            },
+            "id_value_raw": {
+              "from": "user_id"
+            },
+            "id_type": {
+              "const": "login_key"
+            },
+            "linked_via": {
+              "template": "salesforce.contact_id:{contact_id}"
+            },
+            "first_seen_at": {
+              "from": "created_date"
+            }
+          }
+        },
+        {
+          "label": "username",
+          "when": {
+            "not_null": "username"
+          },
+          "columns": {
+            "id_namespace": {
+              "const": "salesforce.username"
+            },
+            "id_value": {
+              "from": "username"
+            },
+            "id_value_raw": {
+              "from": "username"
+            },
+            "id_type": {
+              "const": "login_key"
+            },
+            "linked_via": {
+              "template": "salesforce.contact_id:{contact_id}"
+            },
+            "first_seen_at": {
+              "from": "created_date"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -11,24 +11,24 @@ Harmonized -> Curated,salesforce_product,29,17,,2,,3,,12,0.586
 Harmonized -> Curated,salesforce_order,42,20,,7,,6,,22,0.476
 Harmonized -> Curated,salesforce_order_item,19,10,,1,,5,,9,0.526
 Harmonized -> Curated,clickstream_events,84,51,,28,,10,,33,0.607
-Curated -> Signals / Golden,consent,12,7,,,,,,5,0.583
-Curated -> Signals / Golden,contact_point,22,12,,,,,,10,0.545
+Curated -> Signals / Golden,consent,14,8,,,,,,6,0.571
+Curated -> Signals / Golden,contact_point,24,13,,,,,,11,0.542
 Curated -> Signals / Golden,customer_content_theme_monthly,9,5,,,,,,4,0.556
-Curated -> Signals / Golden,customer_identity_map,13,8,,,,,,5,0.615
+Curated -> Signals / Golden,customer_identity_map,13,6,,,,,,7,0.462
 Curated -> Signals / Golden,customer_purchase_mix_monthly,9,9,,,,,,0,1.0
 Curated -> Signals / Golden,customer_purchase_monthly,27,21,,,,,,6,0.778
 Curated -> Signals / Golden,customer_registry,9,9,,,,,,0,1.0
 Curated -> Signals / Golden,customer_signal_change,14,8,,,,,,6,0.571
 Curated -> Signals / Golden,customer_web_activity_monthly,23,15,,,,,,8,0.652
-Curated -> Signals / Golden,digital_event,33,13,,,,,,20,0.394
-Curated -> Signals / Golden,digital_session,25,8,,,,,,17,0.32
+Curated -> Signals / Golden,digital_event,35,13,,,,,,22,0.371
+Curated -> Signals / Golden,digital_session,27,8,,,,,,19,0.296
 Curated -> Signals / Golden,hs_customer_evidence,12,8,,,,,,4,0.667
 Curated -> Signals / Golden,identity_link,14,14,,,,,,0,1.0
-Curated -> Signals / Golden,individual,19,11,,,,,,8,0.579
-Curated -> Signals / Golden,login,15,3,,,,,,12,0.2
-Curated -> Signals / Golden,loyalty_membership,15,6,,,,,,9,0.4
+Curated -> Signals / Golden,individual,21,12,,,,,,9,0.571
+Curated -> Signals / Golden,login,17,4,,,,,,13,0.235
+Curated -> Signals / Golden,loyalty_membership,17,7,,,,,,10,0.412
 Curated -> Signals / Golden,product,20,8,,,,,,12,0.4
 Curated -> Signals / Golden,product_claim,7,3,,,,,,4,0.429
-Curated -> Signals / Golden,profile_attribute,11,6,,,,,,5,0.545
-Curated -> Signals / Golden,sales_order,22,12,,,,,,10,0.545
-Curated -> Signals / Golden,sales_order_line,15,7,,,,,,8,0.467
+Curated -> Signals / Golden,profile_attribute,13,7,,,,,,6,0.538
+Curated -> Signals / Golden,sales_order,24,11,,,,,,13,0.458
+Curated -> Signals / Golden,sales_order_line,17,8,,,,,,9,0.471

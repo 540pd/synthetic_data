@@ -120,6 +120,26 @@ def show(v):
     return s if len(s) <= 60 else s[:57] + "..."
 
 
+def resolution_text(rule):
+    if "ref" in rule:
+        return f"identity reference {rule['ref']}"
+    if "id" in rule:
+        return f"{rule['id'][0]} = {rule['id'][1]}"
+    return f"the {rule['parent'][0]} row of {rule['parent'][1]}"
+
+
+def stamped_example(ent, col):
+    """The example customer's value of a stamped column in the built curated table (first matching row)."""
+    for dom in ("customer", "commerce", "engagement"):
+        p = ROOT / "data/curated" / dom / f"{ent}.csv"
+        if p.exists():
+            with p.open(encoding="utf-8") as f:
+                for r in csv.DictReader(f):
+                    if "00380000P09U004" in " ".join(r.values()) or "00580000P09U004" in " ".join(r.values()):
+                        return r.get(col, "")
+    return ""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--domain", default="customer")
@@ -133,7 +153,8 @@ def main():
     vmaps = json.loads((ROOT / "data_model/mappings" / a.client / "value_maps.json").read_text())["maps"]
 
     col_rows, emit_rows, sources, rule_no = [], [], {e: [] for e in ents}, Counter()
-    for mp in sorted((ROOT / "data_model/mappings" / a.client / "curated").rglob("*.mapping.json")):
+    stage_maps = [mp for st in ("identity", "curated") for mp in sorted((ROOT / "data_model/mappings" / a.client / st).rglob("*.mapping.json"))]
+    for mp in stage_maps:                     # identity stage first (identity_link), then the curated domain mappings
         m = json.loads(mp.read_text(encoding="utf-8"))
         targets = [t for t in m["targets"] if t["entity"] in ents]
         if not targets:
@@ -179,7 +200,7 @@ def main():
                 raw_rec = raw_by_id.get(str(sample.get(h_id))) if (sample is not None and h_id) else None
                 dist = e.get("distinct_on")
                 dist = (dist if isinstance(dist, str) else dist.get("key")) if dist else ""
-                emit_rows.append({"Table": ent, "Rule #": ei, "Row rule": label, "Harmonized source": htable,
+                emit_rows.append({"Table": ent, "Rule #": ei, "Row rule": label, "Stage": m.get("stage", ""), "Harmonized source": htable,
                                   "Condition": cond_text(e.get("when")), "Explode": f"split {ex_from} on '{ex.get('separator', ';')}'" if ex else "",
                                   "De-duplicate on": dist, "Rows produced": n})
                 for col, expr in e["columns"].items():
@@ -215,10 +236,14 @@ def main():
         elif col not in ents[ent].get("resolution_columns", []):
             gaps.setdefault(ent, []).append(col)
         else:
-            col_rows.append({"Table": ent, "Rule #": "", "Row rule": "set by identity resolution", "Curated column": col,
-                             "Curated type": d["type"], "Curated rule": d.get("derivation") or d.get("description", ""),
+            how = d.get("derivation") or d.get("description", "")
+            if col == "customer_id" and ents[ent].get("customer_resolution"):
+                how = "looked up in customer_identity_map, first rule that resolves: " + "; then ".join(resolution_text(x) for x in ents[ent]["customer_resolution"])
+            ex = stamped_example(ent, col)
+            col_rows.append({"Table": ent, "Rule #": "", "Row rule": "set from the identity stage", "Curated column": col,
+                             "Curated type": d["type"], "Curated rule": how,
                              "Harmonized table": "", "Harmonized column": "", "Harmonized rule": "", "Raw field": "", "Raw type": "",
-                             "Example raw": "", "Example harmonized": "", "Example curated": "", "Meaning": d.get("description", "")})
+                             "Example raw": "", "Example harmonized": "", "Example curated": ex, "Meaning": d.get("description", "")})
 
     out = ROOT / "data_model/lineage"
     out.mkdir(parents=True, exist_ok=True)
@@ -253,8 +278,8 @@ def main():
         er = [r for r in emit_rows if r["Table"] == ent]
         if er:
             md += ["", "**Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.", "",
-                   "| # | Rule | From | Condition | Explode / de-duplicate | Rows |", "| --- | --- | --- | --- | --- | --- |"]
-            md += [f"| {r['Rule #']} | {r['Row rule']} | {r['Harmonized source']} | {r['Condition']} | {r['Explode'] or r['De-duplicate on'] or ''} | {r['Rows produced']:,} |" for r in er]
+                   "| # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |", "| --- | --- | --- | --- | --- | --- | --- |"]
+            md += [f"| {r['Rule #']} | {r['Row rule']} | {r['Stage']} | {r['Harmonized source']} | {r['Condition']} | {r['Explode'] or r['De-duplicate on'] or ''} | {r['Rows produced']:,} |" for r in er]
         elif ent in DERIVED:
             md += ["", f"**Built by:** {DERIVED[ent]}."]
         cr = [r for r in col_rows if r["Table"] == ent]
@@ -272,9 +297,13 @@ def main():
                 md.append(f"| {r['Rule #']} | {r['Curated column']} | {r['Curated rule']} | {h} | {rf} | {exm} |".replace("\n", " "))
         dr = [r for r in cr if r["Rule #"] == ""]
         if dr:
-            md += ["", "**Derived columns.**" if ent in DERIVED else "**Set by identity resolution.**", "",
-                   "| Column | Type | Derivation |", "| --- | --- | --- |"]
-            md += [f"| {r['Curated column']} | {r['Curated type']} | {r['Curated rule']} |" for r in dr]
+            if ent in DERIVED:
+                md += ["", "**Derived columns.**", "", "| Column | Type | Derivation |", "| --- | --- | --- |"]
+                md += [f"| {r['Curated column']} | {r['Curated type']} | {r['Curated rule']} |" for r in dr]
+            else:
+                md += ["", "**Set from the identity stage** (scripts/build_identity.py runs before the curated domain).", "",
+                       "| Column | Type | Rule | Example |", "| --- | --- | --- | --- |"]
+                md += [f"| {r['Curated column']} | {r['Curated type']} | {r['Curated rule']} | {r['Example curated']} |" for r in dr]
         if gaps.get(ent):
             md += ["", f"**Defined but not filled** (this client's extract does not deliver them): {', '.join(gaps[ent])}."]
     (ROOT / "docs" / f"{dom}_domain_lineage.md").write_text("\n".join(md) + "\n", encoding="utf-8")

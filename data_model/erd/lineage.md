@@ -161,16 +161,16 @@ flowchart LR
 | Curated | consent | build_curated_domain.py | cdf-curated_domain | build_golden.py |
 | Curated | contact_point | build_curated_domain.py | cdf-curated_domain | build_curated_signals.py; build_golden.py |
 | Curated | customer_content_theme_monthly | build_curated_signals.py | cdf-curated_signals | build_golden.py |
-| Curated | customer_identity_map | build_curated_domain.py | cdf-curated_domain | build_curated_signals.py; build_golden.py; identity resolution (build_curated_domain.py) |
+| Curated | customer_identity_map | build_identity.py | cdf-identity | build_curated_signals.py; identity resolution (build_identity.py) |
 | Curated | customer_purchase_mix_monthly | build_curated_signals.py | cdf-curated_signals | build_golden.py |
 | Curated | customer_purchase_monthly | build_curated_signals.py | cdf-curated_signals | build_golden.py |
-| Curated | customer_registry | build_curated_domain.py | cdf-curated_domain | build_golden.py; identity resolution (build_curated_domain.py) |
+| Curated | customer_registry | build_identity.py | cdf-identity | build_golden.py; identity resolution (build_identity.py) |
 | Curated | customer_signal_change | build_curated_signals.py | cdf-curated_signals | build_golden.py |
 | Curated | customer_web_activity_monthly | build_curated_signals.py | cdf-curated_signals | build_golden.py |
 | Curated | digital_event | build_curated_domain.py | cdf-curated_domain | build_curated_signals.py |
 | Curated | digital_session | build_curated_domain.py | cdf-curated_domain | build_curated_signals.py; build_golden.py |
 | Curated | hs_customer_evidence | build_curated_signals.py | cdf-curated_signals | build_golden.py |
-| Curated | identity_link | build_curated_domain.py | cdf-curated_domain | identity resolution (build_curated_domain.py) |
+| Curated | identity_link | build_identity.py | cdf-identity | identity resolution (build_identity.py) |
 | Curated | individual | build_curated_domain.py | cdf-curated_domain | build_golden.py |
 | Curated | login | build_curated_domain.py | cdf-curated_domain | build_golden.py |
 | Curated | loyalty_membership | build_curated_domain.py | cdf-curated_domain | build_golden.py |

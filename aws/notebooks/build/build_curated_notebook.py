@@ -57,7 +57,8 @@ def trim_schema(s, domain):
 
 # ---------------------------------------------------------------- mappings (in the engine's order) + schemas
 mapping_cells, schemas, value_maps_rel = [], {}, None
-for mp in sorted(MAPDIR.rglob("*.mapping.json")):
+IDMAPDIR = MAPDIR.parent / "identity"                              # identity stage mappings run first
+for mp in sorted(IDMAPDIR.rglob("*.mapping.json")) + sorted(MAPDIR.rglob("*.mapping.json")):
     m = load(mp.relative_to(ROOT))
     value_maps_rel = m["value_maps"]
     hs = load(m["source_schema"])                                  # harmonized source table
@@ -74,13 +75,15 @@ for mp in sorted(MAPDIR.rglob("*.mapping.json")):
              "source_types": {c: p.get("x-harmonized-type") for c, p in hs["properties"].items()},
              "client": m["client"], "source_system": m["source_system"], "source_object": m["source_object"],
              "record_id": m["record_id"], "defaults": m.get("defaults", {}), "targets": targets}
-    name = mp.relative_to(MAPDIR).as_posix().replace(".mapping.json", "")
+    name = mp.relative_to(MAPDIR.parent).as_posix().replace(".mapping.json", "")   # identity/... or curated/...
     head = (f"# ---------------------------------------------------------------- mapping: {name}\n"
             f"# harmonized {source_table} ({m['source_system']} {m['source_object']}) -> "
             f"{', '.join(t['entity'] for t in targets)}\n"
             f"# targets[].emit[]: one block of rules per kind of output row. 'when' = which rows, 'explode' = one row per\n"
             f"#   list item, 'distinct_on' = one row per key; columns: 'from' / 'template' / 'coalesce' / 'const' / 'var'\n")
     mapping_cells.append(code(head + f'MAPPINGS["{name}"] = ' + lit(entry) + "\n"))
+CUSTOMER_RESOLUTION = {e: s["customer_resolution"] for d in ("customer", "engagement", "commerce")
+                       for e, s in load(f"data_model/domain_model/{d}/entities.json")["entities"].items() if "customer_resolution" in s}
 for ent in ("customer_identity_map", "customer_registry"):         # written by identity resolution
     schemas[ent] = trim_schema(load(f"data_model/data_schema/curated/customer/{ent}.schema.json"), "customer")
 
@@ -94,14 +97,17 @@ value_maps = load(value_maps_rel)["maps"]
 
 # ---------------------------------------------------------------- engine, copied from the repo scripts
 ENGINE = ("# ---------------------------------------------------------------- engine\n"
-          "# Copied verbatim from scripts/mapping_engine.py, scripts/harmonize.py and scripts/build_curated_domain.py\n"
+          "# Copied verbatim from scripts/mapping_engine.py, scripts/harmonize.py, scripts/build_identity.py and scripts/build_curated_domain.py\n"
           "import csv, io, json, re, uuid\n"
           "from collections import Counter, defaultdict\n"
           "from datetime import datetime, timezone\n\n"
           + extract("mapping_engine.py", ["DT_IN", "PLACEHOLDER", "issues", "get", "parse_dt", "transform", "scalar_text",
                                           "evaluate", "holds", "chosen", "CAST", "type_ok", "row_errors", "csv_value"])
           + "\n\n\n" + extract("harmonize.py", ["sort_key"])
-          + "\n\n\n" + extract("build_curated_domain.py", ["NAMESPACE", "HOP", "FLOOR", "customer_id", "resolve"])
+          + "\n\n\n" + extract("build_identity.py", ["NAMESPACE", "HOP", "FLOOR", "customer_id", "resolve"])
+          + "\n\n\n" + extract("build_curated_domain.py", ["stamp"])
+          + "\n\n\n# customer_resolution rules of each curated entity (data_model/domain_model/*/entities.json)\n"
+          + "CUSTOMER_RESOLUTION = " + lit(CUSTOMER_RESOLUTION) + "\n\n\ndef entity_rules():\n    return CUSTOMER_RESOLUTION\n"
           + "\n\nprint('engine ready')\n")
 
 ENGINE_NB = r'''
@@ -246,6 +252,11 @@ for r in produced["identity_link"]:
     cid, _, is_anchor, rule, conf, _ = result[(r["id_namespace"], r["id_value"])]
     r.update({"customer_id": cid, "is_anchor": is_anchor, "match_rule": rule, "match_confidence": conf})
 produced["customer_identity_map"], produced["customer_registry"] = imap, registry
+
+# 2b. stamp customer_id and identity_match_rule on every customer-level curated table
+resolved = {(r["id_namespace"], r["id_value"]): (r["customer_id"], r["match_rule"]) for r in imap if r["customer_id"]}
+stamped = stamp(produced, SCHEMAS, resolved)
+print("customer_id stamped: " + ", ".join(f"{e} {n}/{t}" for e, (n, t) in sorted(stamped.items())))
 
 # 3. validate and write each entity
 d8 = LOAD_DATE.replace("-", "")

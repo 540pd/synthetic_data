@@ -770,226 +770,246 @@ Curated,commerce,sales_order,2,source_system,string,,Y,N,,none,,,,Source system,
 Curated,commerce,sales_order,3,source_object,string,,Y,N,,none,,,,Source object,,Built,Not used downstream,
 Curated,commerce,sales_order,4,source_record_id,string,,Y,N,,none,,,,Order id as delivered,,Built,Used downstream,build_golden.py
 Curated,commerce,sales_order,5,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file the row came from,,Built,Used downstream,build_curated_signals.py; build_golden.py
-Curated,commerce,sales_order,6,order_number,string,,N,N,,none,,,,Order number,,Built,Not used downstream,
-Curated,commerce,sales_order,7,buyer_ref,string,,N,N,,none,,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of the buyer (null = guest),,Built,Used downstream,build_curated_signals.py; build_golden.py
-Curated,commerce,sales_order,8,ordered_at,datetime,,Y,N,,none,,,,When the order was placed,,Built,Used downstream,build_curated_signals.py; build_golden.py
-Curated,commerce,sales_order,9,sales_channel,string,,Y,N,,none,,web;app;customer_care;retail;marketplace;other,,Channel the order was placed through,,Built,Used downstream,
-Curated,commerce,sales_order,10,order_status,string,,Y,N,,none,,placed;fulfilled;cancelled;returned,,Order status (canonical),,Built,Used downstream,build_curated_signals.py; build_golden.py
-Curated,commerce,sales_order,11,order_status_raw,string,,N,N,,none,,,,Status as delivered,,Built,Not used downstream,
-Curated,commerce,sales_order,12,order_type,string,,Y,N,,none,,sale;return;credit,,"sale = a purchase; return = goods sent back and refunded; credit = refund or credit without a return (damaged, melted, missing). Returns and credits are reduction orders with negative amounts",,Built,Used downstream,build_curated_signals.py; build_golden.py
-Curated,commerce,sales_order,13,original_order_id,string,,N,N,sales_order.order_id,none,,,,The order a return or credit reduces (null for sales),,Built,Not used downstream,
-Curated,commerce,sales_order,14,return_reason,string,,N,N,,none,,damaged_in_transit;melted;missing_item;quality_issue;wrong_item;did_not_suit;skin_reaction;changed_mind;out_of_stock,,Why the return or credit was raised (out_of_stock = a line that could not be shipped and was refunded),,Built,Used downstream,build_curated_signals.py
-Curated,commerce,sales_order,15,channel_order_ref,string,,N,N,,none,,,,Order reference in the selling channel (web: transaction id = digital_event.transaction_ref),,Built,Used downstream,build_curated_signals.py; build_golden.py
-Curated,commerce,sales_order,16,total_amount,number,,N,N,,none,,,,Order total,,Built,Used downstream,build_curated_signals.py
-Curated,commerce,sales_order,17,currency,string,,N,N,,none,,,^[A-Z]{3}$,ISO 4217 currency,,Built,Not used downstream,
-Curated,commerce,sales_order,18,promotion_code,string,,N,N,,none,,,,Promotion code applied,,Built,Used downstream,build_curated_signals.py
-Curated,commerce,sales_order,19,ship_to_country_code,string,,N,N,,quasi,,,^[A-Z]{2}$,Shipping country (ISO-2),,Built,Not used downstream,
-Curated,commerce,sales_order,20,ship_to_region,string,,N,N,,quasi,,,,Shipping region / state code,,Built,Not used downstream,
-Curated,commerce,sales_order,21,ship_to_postal_code,string,,N,N,,quasi,,,,Shipping postal code,,Built,Not used downstream,
-Curated,commerce,sales_order,22,is_deleted,boolean,,Y,N,,none,,,,Soft-deleted in the source,,Built,Not used downstream,
+Curated,commerce,sales_order,6,customer_id,string,,N,N,customer_registry.customer_id,none,,,,"Resolved customer (null = unresolved, e.g. internal staff); recomputed every run",identity stage: first customer_resolution rule whose identifier resolves in customer_identity_map,Built,Used downstream,build_curated_signals.py; build_golden.py
+Curated,commerce,sales_order,7,identity_match_rule,string,,N,N,,none,,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record,,How the row was tied to the customer,customer_identity_map.match_rule of the identifier that resolved the row,Built,Not used downstream,
+Curated,commerce,sales_order,8,order_number,string,,N,N,,none,,,,Order number,,Built,Not used downstream,
+Curated,commerce,sales_order,9,buyer_ref,string,,N,N,,none,,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of the buyer (null = guest),,Built,Not used downstream,
+Curated,commerce,sales_order,10,ordered_at,datetime,,Y,N,,none,,,,When the order was placed,,Built,Used downstream,build_curated_signals.py; build_golden.py
+Curated,commerce,sales_order,11,sales_channel,string,,Y,N,,none,,web;app;customer_care;retail;marketplace;other,,Channel the order was placed through,,Built,Used downstream,
+Curated,commerce,sales_order,12,order_status,string,,Y,N,,none,,placed;fulfilled;cancelled;returned,,Order status (canonical),,Built,Used downstream,build_curated_signals.py; build_golden.py
+Curated,commerce,sales_order,13,order_status_raw,string,,N,N,,none,,,,Status as delivered,,Built,Not used downstream,
+Curated,commerce,sales_order,14,order_type,string,,Y,N,,none,,sale;return;credit,,"sale = a purchase; return = goods sent back and refunded; credit = refund or credit without a return (damaged, melted, missing). Returns and credits are reduction orders with negative amounts",,Built,Used downstream,build_curated_signals.py; build_golden.py
+Curated,commerce,sales_order,15,original_order_id,string,,N,N,sales_order.order_id,none,,,,The order a return or credit reduces (null for sales),,Built,Not used downstream,
+Curated,commerce,sales_order,16,return_reason,string,,N,N,,none,,damaged_in_transit;melted;missing_item;quality_issue;wrong_item;did_not_suit;skin_reaction;changed_mind;out_of_stock,,Why the return or credit was raised (out_of_stock = a line that could not be shipped and was refunded),,Built,Used downstream,build_curated_signals.py
+Curated,commerce,sales_order,17,channel_order_ref,string,,N,N,,none,,,,Order reference in the selling channel (web: transaction id = digital_event.transaction_ref),,Built,Not used downstream,
+Curated,commerce,sales_order,18,total_amount,number,,N,N,,none,,,,Order total,,Built,Used downstream,build_curated_signals.py
+Curated,commerce,sales_order,19,currency,string,,N,N,,none,,,^[A-Z]{3}$,ISO 4217 currency,,Built,Not used downstream,
+Curated,commerce,sales_order,20,promotion_code,string,,N,N,,none,,,,Promotion code applied,,Built,Used downstream,build_curated_signals.py
+Curated,commerce,sales_order,21,ship_to_country_code,string,,N,N,,quasi,,,^[A-Z]{2}$,Shipping country (ISO-2),,Built,Not used downstream,
+Curated,commerce,sales_order,22,ship_to_region,string,,N,N,,quasi,,,,Shipping region / state code,,Built,Not used downstream,
+Curated,commerce,sales_order,23,ship_to_postal_code,string,,N,N,,quasi,,,,Shipping postal code,,Built,Not used downstream,
+Curated,commerce,sales_order,24,is_deleted,boolean,,Y,N,,none,,,,Soft-deleted in the source,,Built,Not used downstream,
 Curated,commerce,sales_order_line,1,order_line_id,string,,Y,Y,,none,,,,<source_system>:<source_object>:<line id>,,Built,Not used downstream,
 Curated,commerce,sales_order_line,2,source_system,string,,Y,N,,none,,,,Source system,,Built,Not used downstream,
 Curated,commerce,sales_order_line,3,source_object,string,,Y,N,,none,,,,Source object,,Built,Not used downstream,
 Curated,commerce,sales_order_line,4,source_record_id,string,,Y,N,,none,,,,Line id as delivered,,Built,Not used downstream,
 Curated,commerce,sales_order_line,5,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file the row came from,,Built,Used downstream,build_curated_signals.py
-Curated,commerce,sales_order_line,6,order_id,string,,Y,N,sales_order.order_id,none,,,,Order,,Built,Used downstream,build_curated_signals.py
-Curated,commerce,sales_order_line,7,product_id,string,,Y,N,product.product_id,none,,,,Product shipped,,Built,Used downstream,build_curated_signals.py
-Curated,commerce,sales_order_line,8,ordered_product_id,string,,Y,N,product.product_id,none,,,,"Product the customer ordered: product_id, or what a substitute replaced. Preference signals use this",,Built,Used downstream,build_curated_signals.py
-Curated,commerce,sales_order_line,9,is_substitution,boolean,,Y,N,,none,,,,The warehouse shipped a substitute for an out-of-stock product,,Built,Used downstream,build_curated_signals.py
-Curated,commerce,sales_order_line,10,quantity,number,,Y,N,,none,,,,Quantity,,Built,Used downstream,build_curated_signals.py
-Curated,commerce,sales_order_line,11,unit_price,number,,N,N,,none,,,,Unit selling price,,Built,Not used downstream,
-Curated,commerce,sales_order_line,12,list_price,number,,N,N,,none,,,,List price,,Built,Not used downstream,
-Curated,commerce,sales_order_line,13,line_amount,number,,N,N,,none,,,,Line total as delivered,,Built,Used downstream,build_curated_signals.py
-Curated,commerce,sales_order_line,14,discount_amount,number,,N,N,,none,,,,Discount on the line,,Built,Not used downstream,
-Curated,commerce,sales_order_line,15,original_order_line_id,string,,N,N,sales_order_line.order_line_id,none,,,,The line a return or credit line reduces (negative quantity); null for sales,,Built,Not used downstream,
+Curated,commerce,sales_order_line,6,customer_id,string,,N,N,customer_registry.customer_id,none,,,,"Resolved customer (null = unresolved, e.g. internal staff); recomputed every run",identity stage: first customer_resolution rule whose identifier resolves in customer_identity_map,Built,Used downstream,build_curated_signals.py
+Curated,commerce,sales_order_line,7,identity_match_rule,string,,N,N,,none,,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record,,How the row was tied to the customer,customer_identity_map.match_rule of the identifier that resolved the row,Built,Not used downstream,
+Curated,commerce,sales_order_line,8,order_id,string,,Y,N,sales_order.order_id,none,,,,Order,,Built,Used downstream,build_curated_signals.py
+Curated,commerce,sales_order_line,9,product_id,string,,Y,N,product.product_id,none,,,,Product shipped,,Built,Used downstream,build_curated_signals.py
+Curated,commerce,sales_order_line,10,ordered_product_id,string,,Y,N,product.product_id,none,,,,"Product the customer ordered: product_id, or what a substitute replaced. Preference signals use this",,Built,Used downstream,build_curated_signals.py
+Curated,commerce,sales_order_line,11,is_substitution,boolean,,Y,N,,none,,,,The warehouse shipped a substitute for an out-of-stock product,,Built,Used downstream,build_curated_signals.py
+Curated,commerce,sales_order_line,12,quantity,number,,Y,N,,none,,,,Quantity,,Built,Used downstream,build_curated_signals.py
+Curated,commerce,sales_order_line,13,unit_price,number,,N,N,,none,,,,Unit selling price,,Built,Not used downstream,
+Curated,commerce,sales_order_line,14,list_price,number,,N,N,,none,,,,List price,,Built,Not used downstream,
+Curated,commerce,sales_order_line,15,line_amount,number,,N,N,,none,,,,Line total as delivered,,Built,Used downstream,build_curated_signals.py
+Curated,commerce,sales_order_line,16,discount_amount,number,,N,N,,none,,,,Discount on the line,,Built,Not used downstream,
+Curated,commerce,sales_order_line,17,original_order_line_id,string,,N,N,sales_order_line.order_line_id,none,,,,The line a return or credit line reduces (negative quantity); null for sales,,Built,Not used downstream,
 Curated,customer,consent,1,consent_id,string,,Y,Y,,none,,,,<source_system>:<source_object>:<source_record_id>:<channel>_<purpose>,,Built,Not used downstream,
 Curated,customer,consent,2,individual_id,string,,N,N,individual.individual_id,none,,,,Individual the consent belongs to,,Built,Not used downstream,
-Curated,customer,consent,3,subject_ref,string,,Y,N,,quasi,,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of who the consent belongs to (salesforce.contact_id:<id> or web.ga_client_id:<id>),,Built,Used downstream,build_golden.py
+Curated,customer,consent,3,subject_ref,string,,Y,N,,quasi,,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of who the consent belongs to (salesforce.contact_id:<id> or web.ga_client_id:<id>),,Built,Used downstream,
 Curated,customer,consent,4,source_system,string,,Y,N,,none,,,,Source system,,Built,Not used downstream,
 Curated,customer,consent,5,source_object,string,,Y,N,,none,,,,Source object,,Built,Not used downstream,
 Curated,customer,consent,6,source_record_id,string,,Y,N,,none,,,,Record id as delivered,,Built,Used downstream,build_golden.py
 Curated,customer,consent,7,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file the row came from,,Built,Used downstream,build_golden.py
-Curated,customer,consent,8,channel,string,,Y,N,,none,,email;phone;sms;fax;postal;app;web;all,,Channel the consent covers,,Built,Used downstream,build_golden.py
-Curated,customer,consent,9,purpose,string,,Y,N,,none,,marketing;service;profiling;analytics;personalization;advertising,,Purpose the consent covers,,Built,Used downstream,build_golden.py
-Curated,customer,consent,10,status,string,,Y,N,,none,,opt_in;opt_out;unknown,,Consent state,,Built,Used downstream,build_golden.py
-Curated,customer,consent,11,captured_at,datetime,,N,N,,none,,,,When this state was given / withdrawn (null when the source keeps no timestamp),,Built,Used downstream,build_golden.py
-Curated,customer,consent,12,source_field,string,,Y,N,,none,,,,Raw field the state came from (e.g. HasOptedOutOfEmail),,Built,Not used downstream,
+Curated,customer,consent,8,customer_id,string,,N,N,customer_registry.customer_id,none,,,,"Resolved customer (null = unresolved, e.g. internal staff); recomputed every run",identity stage: first customer_resolution rule whose identifier resolves in customer_identity_map,Built,Used downstream,build_golden.py
+Curated,customer,consent,9,identity_match_rule,string,,N,N,,none,,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record,,How the row was tied to the customer,customer_identity_map.match_rule of the identifier that resolved the row,Built,Not used downstream,
+Curated,customer,consent,10,channel,string,,Y,N,,none,,email;phone;sms;fax;postal;app;web;all,,Channel the consent covers,,Built,Used downstream,build_golden.py
+Curated,customer,consent,11,purpose,string,,Y,N,,none,,marketing;service;profiling;analytics;personalization;advertising,,Purpose the consent covers,,Built,Used downstream,build_golden.py
+Curated,customer,consent,12,status,string,,Y,N,,none,,opt_in;opt_out;unknown,,Consent state,,Built,Used downstream,build_golden.py
+Curated,customer,consent,13,captured_at,datetime,,N,N,,none,,,,When this state was given / withdrawn (null when the source keeps no timestamp),,Built,Used downstream,build_golden.py
+Curated,customer,consent,14,source_field,string,,Y,N,,none,,,,Raw field the state came from (e.g. HasOptedOutOfEmail),,Built,Not used downstream,
 Curated,customer,contact_point,1,contact_point_id,string,,Y,Y,,none,,,,<source_system>:<source_object>:<source_record_id>:<channel>_<usage>,,Built,Not used downstream,
 Curated,customer,contact_point,2,individual_id,string,,N,N,individual.individual_id,none,,,,Owning individual when the source record is a person record,,Built,Used downstream,build_curated_signals.py
 Curated,customer,contact_point,3,source_system,string,,Y,N,,none,,,,Source system,,Built,Not used downstream,
 Curated,customer,contact_point,4,source_object,string,,Y,N,,none,,,,Source object,,Built,Not used downstream,
 Curated,customer,contact_point,5,source_record_id,string,,Y,N,,none,,,,Record id as delivered,,Built,Used downstream,build_golden.py
 Curated,customer,contact_point,6,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file the row came from,,Built,Used downstream,build_curated_signals.py; build_golden.py
-Curated,customer,contact_point,7,channel,string,,Y,N,,none,,email;phone;postal_address,,Kind of contact point,,Built,Used downstream,build_curated_signals.py; build_golden.py
-Curated,customer,contact_point,8,usage,string,,Y,N,,none,,primary;mobile;home;other;mailing;billing;shipping,,What the contact point is used for,,Built,Used downstream,build_curated_signals.py; build_golden.py
-Curated,customer,contact_point,9,email_address,string,,N,N,,direct,,,^[^@\s]+@[^@\s]+\.[^@\s]+$,Lower-cased trimmed email (channel = email),,Built,Used downstream,build_golden.py
-Curated,customer,contact_point,10,phone_number,string,,N,N,,direct,,,"^\+[1-9][0-9]{6,14}$",E.164 phone (channel = phone),,Built,Used downstream,build_golden.py
-Curated,customer,contact_point,11,phone_raw,string,,N,N,,direct,,,,Phone as delivered,,Built,Not used downstream,
-Curated,customer,contact_point,12,address_line,string,,N,N,,direct,,,,Street lines (channel = postal_address),,Built,Not used downstream,
-Curated,customer,contact_point,13,city,string,,N,N,,quasi,,,,City,,Built,Not used downstream,
-Curated,customer,contact_point,14,state_code,string,,N,N,,quasi,,,"^[A-Z0-9]{1,3}$",State / province subdivision code (e.g. CA),,Built,Used downstream,build_golden.py
-Curated,customer,contact_point,15,postal_code,string,,N,N,,quasi,,,,Postal code (leading zeros kept),,Built,Used downstream,build_golden.py
-Curated,customer,contact_point,16,country_code,string,,N,N,,quasi,,,^[A-Z]{2}$,ISO 3166-1 alpha-2,,Built,Used downstream,build_curated_signals.py; build_golden.py
-Curated,customer,contact_point,17,latitude,number,,N,N,,quasi,,,,Latitude,,Built,Not used downstream,
-Curated,customer,contact_point,18,longitude,number,,N,N,,quasi,,,,Longitude,,Built,Not used downstream,
-Curated,customer,contact_point,19,is_primary,boolean,,N,N,,none,,,,Primary contact point of its channel for this record,,Built,Used downstream,build_golden.py
-Curated,customer,contact_point,20,is_bounced,boolean,,N,N,,none,,,,Delivery has failed (email bounce),,Built,Used downstream,build_golden.py
-Curated,customer,contact_point,21,bounced_at,datetime,,N,N,,none,,,,When delivery failed,,Built,Not used downstream,
-Curated,customer,contact_point,22,bounce_reason,string,,N,N,,none,,,,Bounce reason as delivered,,Built,Not used downstream,
-Curated,customer,customer_identity_map,1,id_namespace,string,,Y,Y,,none,,,,Kind of identifier,identity_link.id_namespace,Built,Used downstream,build_curated_signals.py; build_golden.py; identity resolution (build_curated_domain.py)
-Curated,customer,customer_identity_map,2,id_value,string,,Y,Y,,direct,,,,Normalised identifier,identity_link.id_value,Built,Used downstream,build_curated_signals.py; build_golden.py; identity resolution (build_curated_domain.py)
-Curated,customer,customer_identity_map,3,id_type,string,,Y,N,,none,,person_key;login_key;contact_point;transaction_ref;cookie;device;social_handle,,Role of the identifier,identity_link.id_type (first observation),Built,Used downstream,identity resolution (build_curated_domain.py)
-Curated,customer,customer_identity_map,4,customer_id,string,,N,N,,none,,,^cus_[0-9a-f]{32}$,Resolved customer ('cus_' + 32 hex),resolution_rules 1-5; null when unresolved or blocked,Built,Used downstream,build_curated_signals.py; build_golden.py; identity resolution (build_curated_domain.py)
-Curated,customer,customer_identity_map,5,resolution_status,string,,Y,N,,none,,resolved;anonymous_anchor;unresolved;blocked_by_policy,,Outcome of resolution,resolution_rules,Built,Used downstream,identity resolution (build_curated_domain.py)
-Curated,customer,customer_identity_map,6,is_anchor,boolean,,Y,N,,none,,,,Identifier defines the customer,true when this identifier defines its customer (rule 1 or 5),Built,Used downstream,build_curated_signals.py; identity resolution (build_curated_domain.py)
-Curated,customer,customer_identity_map,7,match_rule,string,,Y,N,,none,,anchor;exact_key;exact_email;exact_phone;via_linked_record;unresolved;blocked_by_policy,,How it was linked,rule that resolved the identifier,Built,Not used downstream,
+Curated,customer,contact_point,7,customer_id,string,,N,N,customer_registry.customer_id,none,,,,"Resolved customer (null = unresolved, e.g. internal staff); recomputed every run",identity stage: first customer_resolution rule whose identifier resolves in customer_identity_map,Built,Used downstream,build_curated_signals.py; build_golden.py
+Curated,customer,contact_point,8,identity_match_rule,string,,N,N,,none,,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record,,How the row was tied to the customer,customer_identity_map.match_rule of the identifier that resolved the row,Built,Not used downstream,
+Curated,customer,contact_point,9,channel,string,,Y,N,,none,,email;phone;postal_address,,Kind of contact point,,Built,Used downstream,build_curated_signals.py; build_golden.py
+Curated,customer,contact_point,10,usage,string,,Y,N,,none,,primary;mobile;home;other;mailing;billing;shipping,,What the contact point is used for,,Built,Used downstream,build_curated_signals.py; build_golden.py
+Curated,customer,contact_point,11,email_address,string,,N,N,,direct,,,^[^@\s]+@[^@\s]+\.[^@\s]+$,Lower-cased trimmed email (channel = email),,Built,Used downstream,build_golden.py
+Curated,customer,contact_point,12,phone_number,string,,N,N,,direct,,,"^\+[1-9][0-9]{6,14}$",E.164 phone (channel = phone),,Built,Used downstream,build_golden.py
+Curated,customer,contact_point,13,phone_raw,string,,N,N,,direct,,,,Phone as delivered,,Built,Not used downstream,
+Curated,customer,contact_point,14,address_line,string,,N,N,,direct,,,,Street lines (channel = postal_address),,Built,Not used downstream,
+Curated,customer,contact_point,15,city,string,,N,N,,quasi,,,,City,,Built,Not used downstream,
+Curated,customer,contact_point,16,state_code,string,,N,N,,quasi,,,"^[A-Z0-9]{1,3}$",State / province subdivision code (e.g. CA),,Built,Used downstream,build_golden.py
+Curated,customer,contact_point,17,postal_code,string,,N,N,,quasi,,,,Postal code (leading zeros kept),,Built,Used downstream,build_golden.py
+Curated,customer,contact_point,18,country_code,string,,N,N,,quasi,,,^[A-Z]{2}$,ISO 3166-1 alpha-2,,Built,Used downstream,build_curated_signals.py; build_golden.py
+Curated,customer,contact_point,19,latitude,number,,N,N,,quasi,,,,Latitude,,Built,Not used downstream,
+Curated,customer,contact_point,20,longitude,number,,N,N,,quasi,,,,Longitude,,Built,Not used downstream,
+Curated,customer,contact_point,21,is_primary,boolean,,N,N,,none,,,,Primary contact point of its channel for this record,,Built,Used downstream,build_golden.py
+Curated,customer,contact_point,22,is_bounced,boolean,,N,N,,none,,,,Delivery has failed (email bounce),,Built,Used downstream,build_golden.py
+Curated,customer,contact_point,23,bounced_at,datetime,,N,N,,none,,,,When delivery failed,,Built,Not used downstream,
+Curated,customer,contact_point,24,bounce_reason,string,,N,N,,none,,,,Bounce reason as delivered,,Built,Not used downstream,
+Curated,customer,customer_identity_map,1,id_namespace,string,,Y,Y,,none,,,,Kind of identifier,identity_link.id_namespace,Built,Used downstream,build_curated_signals.py; identity resolution (build_identity.py)
+Curated,customer,customer_identity_map,2,id_value,string,,Y,Y,,direct,,,,Normalised identifier,identity_link.id_value,Built,Used downstream,build_curated_signals.py; identity resolution (build_identity.py)
+Curated,customer,customer_identity_map,3,id_type,string,,Y,N,,none,,person_key;login_key;contact_point;transaction_ref;cookie;device;social_handle,,Role of the identifier,identity_link.id_type (first observation),Built,Not used downstream,
+Curated,customer,customer_identity_map,4,customer_id,string,,N,N,,none,,,^cus_[0-9a-f]{32}$,Resolved customer ('cus_' + 32 hex),resolution_rules 1-5; null when unresolved or blocked,Built,Used downstream,build_curated_signals.py; identity resolution (build_identity.py)
+Curated,customer,customer_identity_map,5,resolution_status,string,,Y,N,,none,,resolved;anonymous_anchor;unresolved;blocked_by_policy,,Outcome of resolution,resolution_rules,Built,Not used downstream,
+Curated,customer,customer_identity_map,6,is_anchor,boolean,,Y,N,,none,,,,Identifier defines the customer,true when this identifier defines its customer (rule 1 or 5),Built,Used downstream,build_curated_signals.py
+Curated,customer,customer_identity_map,7,match_rule,string,,Y,N,,none,,anchor;exact_key;exact_email;exact_phone;via_linked_record;unresolved;blocked_by_policy,,How it was linked,rule that resolved the identifier,Built,Used downstream,identity resolution (build_identity.py)
 Curated,customer,customer_identity_map,8,match_confidence,number,,N,N,,none,,,,Confidence of the link,1.0 for anchor / exact rules; 0.95 per linked_via hop (floor 0.8); null when unresolved,Built,Not used downstream,
 Curated,customer,customer_identity_map,9,resolution_path,string,,N,N,,none,,,,Provenance of the link,identifiers followed from this one to the anchor joined with ' > ',Built,Not used downstream,
 Curated,customer,customer_identity_map,10,observed_in,string,,Y,N,,none,,,,Sources that saw the identifier,distinct source_system:source_object of the identity_link observations joined with ';',Built,Not used downstream,
 Curated,customer,customer_identity_map,11,observation_count,integer,,Y,N,,none,,,,Number of observations,count(identity_link observations),Built,Not used downstream,
-Curated,customer,customer_identity_map,12,first_seen_at,datetime,,N,N,,none,,,,First observation,min(identity_link.first_seen_at),Built,Used downstream,build_golden.py; identity resolution (build_curated_domain.py)
-Curated,customer,customer_identity_map,13,as_of_date,date,,Y,N,,none,,,,Snapshot date,max(identity_link.as_of_date),Built,Used downstream,build_curated_signals.py; build_golden.py; identity resolution (build_curated_domain.py)
-Curated,customer,customer_registry,1,customer_id,string,,Y,Y,,none,,,^cus_[0-9a-f]{32}$,Customer,distinct customer_identity_map.customer_id,Built,Used downstream,build_golden.py; identity resolution (build_curated_domain.py)
+Curated,customer,customer_identity_map,12,first_seen_at,datetime,,N,N,,none,,,,First observation,min(identity_link.first_seen_at),Built,Not used downstream,
+Curated,customer,customer_identity_map,13,as_of_date,date,,Y,N,,none,,,,Snapshot date,max(identity_link.as_of_date),Built,Used downstream,build_curated_signals.py
+Curated,customer,customer_registry,1,customer_id,string,,Y,Y,,none,,,^cus_[0-9a-f]{32}$,Customer,distinct customer_identity_map.customer_id,Built,Used downstream,build_golden.py; identity resolution (build_identity.py)
 Curated,customer,customer_registry,2,customer_type,string,,Y,N,,none,,known;anonymous,,Known person or anonymous browser,known when anchored on salesforce.contact_id; anonymous when anchored on a browser,Built,Used downstream,build_golden.py
 Curated,customer,customer_registry,3,anchor_namespace,string,,Y,N,,none,,,,Anchor kind,id_namespace of the anchor identifier,Built,Used downstream,build_golden.py
 Curated,customer,customer_registry,4,anchor_value,string,,Y,N,,direct,,,,Anchor value,id_value of the anchor identifier,Built,Used downstream,build_golden.py
 Curated,customer,customer_registry,5,identifier_count,integer,,Y,N,,none,,,,Identifiers resolved to the customer,count(customer_identity_map rows of the customer),Built,Used downstream,build_golden.py
 Curated,customer,customer_registry,6,has_web_login,boolean,,Y,N,,none,,,,Has an online account,any identifier with id_namespace salesforce.user_id,Built,Used downstream,build_golden.py
 Curated,customer,customer_registry,7,browser_count,integer,,Y,N,,none,,,,Browsers linked,count(identifiers with id_namespace web.ga_client_id),Built,Used downstream,build_golden.py
-Curated,customer,customer_registry,8,first_seen_at,datetime,,N,N,,none,,,,First observation of any identifier,min(first_seen_at),Built,Used downstream,build_golden.py; identity resolution (build_curated_domain.py)
-Curated,customer,customer_registry,9,as_of_date,date,,Y,N,,none,,,,Snapshot date,max(as_of_date),Built,Used downstream,build_golden.py; identity resolution (build_curated_domain.py)
-Curated,customer,identity_link,1,id_namespace,string,,Y,Y,,none,,salesforce.contact_id;salesforce.user_id;salesforce.username;order.contact_ref;pega.email;web.user_id;web.ga_client_id;web.device_id;web.visitor_id;social.author_id;email;phone;web.transaction_id,,Which kind of identifier (system.identifier),,Built,Used downstream,identity resolution (build_curated_domain.py)
-Curated,customer,identity_link,2,id_value,string,,Y,Y,,direct,,,,Identifier normalised for matching (ids fixed / emails lower-cased / phones E.164),,Built,Used downstream,identity resolution (build_curated_domain.py)
-Curated,customer,identity_link,3,id_value_raw,string,,N,N,,direct,,,,Identifier exactly as delivered,,Built,Used downstream,identity resolution (build_curated_domain.py)
-Curated,customer,identity_link,4,id_type,string,,Y,N,,none,,person_key;login_key;contact_point;transaction_ref;cookie;device;social_handle,,Role of the identifier,,Built,Used downstream,identity resolution (build_curated_domain.py)
-Curated,customer,identity_link,5,source_system,string,,Y,Y,,none,,,,Source the identifier was seen in,,Built,Used downstream,identity resolution (build_curated_domain.py)
-Curated,customer,identity_link,6,source_object,string,,Y,Y,,none,,,,Source object it was seen in,,Built,Used downstream,identity resolution (build_curated_domain.py)
-Curated,customer,identity_link,7,source_record_id,string,,Y,N,,none,,,,Record it was seen in,,Built,Used downstream,identity resolution (build_curated_domain.py)
-Curated,customer,identity_link,8,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file the row came from,,Built,Used downstream,identity resolution (build_curated_domain.py)
-Curated,customer,identity_link,9,customer_id,string,,N,N,,none,,,^cus_[0-9a-f]{32}$,Resolved customer: 'cus_' + UUIDv5 of the anchor identifier (see conventions); null = unresolved or blocked_by_policy (kept to measure linkage),,Built,Used downstream,identity resolution (build_curated_domain.py)
-Curated,customer,identity_link,10,is_anchor,boolean,,Y,N,,none,,,,True for the identifier that defines the customer (anchor_precedence: cpg_demo Contact.Id; else GA client id for anonymous visitors),,Built,Used downstream,identity resolution (build_curated_domain.py)
-Curated,customer,identity_link,11,match_rule,string,,Y,N,,none,,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record;unresolved;blocked_by_policy,,How the identifier was linked to the customer,,Built,Used downstream,identity resolution (build_curated_domain.py)
-Curated,customer,identity_link,12,match_confidence,number,,N,N,,none,,,,0 to 1; 1 for anchor and exact keys,,Built,Used downstream,identity resolution (build_curated_domain.py)
-Curated,customer,identity_link,13,linked_via,string,,N,N,,none,,,,Set by the source mapping: identifier of the record the source links this one to (e.g. salesforce.contact_id:003...); resolution uses it for match_rule = via_linked_record,,Built,Used downstream,identity resolution (build_curated_domain.py)
-Curated,customer,identity_link,14,first_seen_at,datetime,,N,N,,none,,,,First time this identifier was observed,,Built,Used downstream,identity resolution (build_curated_domain.py)
+Curated,customer,customer_registry,8,first_seen_at,datetime,,N,N,,none,,,,First observation of any identifier,min(first_seen_at),Built,Used downstream,build_golden.py
+Curated,customer,customer_registry,9,as_of_date,date,,Y,N,,none,,,,Snapshot date,max(as_of_date),Built,Used downstream,build_golden.py
+Curated,customer,identity_link,1,id_namespace,string,,Y,Y,,none,,salesforce.contact_id;salesforce.user_id;salesforce.username;order.contact_ref;pega.email;web.user_id;web.ga_client_id;web.device_id;web.visitor_id;social.author_id;email;phone;web.transaction_id,,Which kind of identifier (system.identifier),,Built,Used downstream,identity resolution (build_identity.py)
+Curated,customer,identity_link,2,id_value,string,,Y,Y,,direct,,,,Identifier normalised for matching (ids fixed / emails lower-cased / phones E.164),,Built,Used downstream,identity resolution (build_identity.py)
+Curated,customer,identity_link,3,id_value_raw,string,,N,N,,direct,,,,Identifier exactly as delivered,,Built,Used downstream,identity resolution (build_identity.py)
+Curated,customer,identity_link,4,id_type,string,,Y,N,,none,,person_key;login_key;contact_point;transaction_ref;cookie;device;social_handle,,Role of the identifier,,Built,Used downstream,identity resolution (build_identity.py)
+Curated,customer,identity_link,5,source_system,string,,Y,Y,,none,,,,Source the identifier was seen in,,Built,Used downstream,identity resolution (build_identity.py)
+Curated,customer,identity_link,6,source_object,string,,Y,Y,,none,,,,Source object it was seen in,,Built,Used downstream,identity resolution (build_identity.py)
+Curated,customer,identity_link,7,source_record_id,string,,Y,N,,none,,,,Record it was seen in,,Built,Used downstream,identity resolution (build_identity.py)
+Curated,customer,identity_link,8,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file the row came from,,Built,Used downstream,identity resolution (build_identity.py)
+Curated,customer,identity_link,9,customer_id,string,,N,N,,none,,,^cus_[0-9a-f]{32}$,Resolved customer: 'cus_' + UUIDv5 of the anchor identifier (see conventions); null = unresolved or blocked_by_policy (kept to measure linkage),,Built,Used downstream,identity resolution (build_identity.py)
+Curated,customer,identity_link,10,is_anchor,boolean,,Y,N,,none,,,,True for the identifier that defines the customer (anchor_precedence: cpg_demo Contact.Id; else GA client id for anonymous visitors),,Built,Used downstream,identity resolution (build_identity.py)
+Curated,customer,identity_link,11,match_rule,string,,Y,N,,none,,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record;unresolved;blocked_by_policy,,How the identifier was linked to the customer,,Built,Used downstream,identity resolution (build_identity.py)
+Curated,customer,identity_link,12,match_confidence,number,,N,N,,none,,,,0 to 1; 1 for anchor and exact keys,,Built,Used downstream,identity resolution (build_identity.py)
+Curated,customer,identity_link,13,linked_via,string,,N,N,,none,,,,Set by the source mapping: identifier of the record the source links this one to (e.g. salesforce.contact_id:003...); resolution uses it for match_rule = via_linked_record,,Built,Used downstream,identity resolution (build_identity.py)
+Curated,customer,identity_link,14,first_seen_at,datetime,,N,N,,none,,,,First time this identifier was observed,,Built,Used downstream,identity resolution (build_identity.py)
 Curated,customer,individual,1,individual_id,string,,Y,Y,,none,,,,Source-scoped id: <source_system>:<source_object>:<source_record_id>,,Built,Not used downstream,
 Curated,customer,individual,2,source_system,string,,Y,N,,none,,,,Source system (e.g. salesforce),,Built,Used downstream,
 Curated,customer,individual,3,source_object,string,,Y,N,,none,,,,Source object (e.g. Contact),,Built,Not used downstream,
 Curated,customer,individual,4,source_record_id,string,,Y,N,,none,,,,Record id as delivered in raw,,Built,Used downstream,build_golden.py
 Curated,customer,individual,5,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file the row came from,,Built,Used downstream,build_golden.py
-Curated,customer,individual,6,salutation,string,,N,N,,none,,mr;ms;mrs;mx;dr;prof,,Salutation without punctuation,,Built,Used downstream,build_golden.py
-Curated,customer,individual,7,first_name,string,,N,N,,direct,,,,First name,,Built,Used downstream,build_golden.py
-Curated,customer,individual,8,middle_name,string,,N,N,,direct,,,,Middle name or initial,,Built,Not used downstream,
-Curated,customer,individual,9,last_name,string,,N,N,,direct,,,,Last name,,Built,Used downstream,build_golden.py
-Curated,customer,individual,10,name_suffix,string,,N,N,,direct,,,,Suffix (Jr. / III),,Built,Not used downstream,
-Curated,customer,individual,11,full_name,string,,N,N,,direct,,,,Full name as delivered by the source,,Built,Used downstream,build_golden.py
-Curated,customer,individual,12,birth_date,date,,N,N,,quasi,,,,Date of birth,,Built,Used downstream,build_golden.py
-Curated,customer,individual,13,gender_identity,string,,N,N,,quasi,,female;male;nonbinary;not_listed;undisclosed,,Gender identity,,Built,Used downstream,build_golden.py
-Curated,customer,individual,14,preferred_language,string,,N,N,,none,,,^[a-z]{2}(_[A-Z]{2})?$,Language / locale code (e.g. en or en_US),,Built,Used downstream,build_golden.py
-Curated,customer,individual,15,acquisition_channel,string,,N,N,,none,,website_signup;social;promotion;retail_partner;referral;sampling_event;customer_care;other;unknown,,How the person was first acquired (canonical),,Built,Used downstream,build_golden.py
-Curated,customer,individual,16,acquisition_channel_raw,string,,N,N,,none,,,,Acquisition value exactly as delivered (keeps source detail),,Built,Not used downstream,
-Curated,customer,individual,17,source_created_at,datetime,,N,N,,none,,,,When the source record was created,,Built,Not used downstream,
-Curated,customer,individual,18,source_updated_at,datetime,,N,N,,none,,,,When the source record was last modified,,Built,Not used downstream,
-Curated,customer,individual,19,is_deleted,boolean,,Y,N,,none,,,,Soft-deleted in the source,,Built,Not used downstream,
+Curated,customer,individual,6,customer_id,string,,N,N,customer_registry.customer_id,none,,,,"Resolved customer (null = unresolved, e.g. internal staff); recomputed every run",identity stage: first customer_resolution rule whose identifier resolves in customer_identity_map,Built,Used downstream,build_golden.py
+Curated,customer,individual,7,identity_match_rule,string,,N,N,,none,,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record,,How the row was tied to the customer,customer_identity_map.match_rule of the identifier that resolved the row,Built,Not used downstream,
+Curated,customer,individual,8,salutation,string,,N,N,,none,,mr;ms;mrs;mx;dr;prof,,Salutation without punctuation,,Built,Used downstream,build_golden.py
+Curated,customer,individual,9,first_name,string,,N,N,,direct,,,,First name,,Built,Used downstream,build_golden.py
+Curated,customer,individual,10,middle_name,string,,N,N,,direct,,,,Middle name or initial,,Built,Not used downstream,
+Curated,customer,individual,11,last_name,string,,N,N,,direct,,,,Last name,,Built,Used downstream,build_golden.py
+Curated,customer,individual,12,name_suffix,string,,N,N,,direct,,,,Suffix (Jr. / III),,Built,Not used downstream,
+Curated,customer,individual,13,full_name,string,,N,N,,direct,,,,Full name as delivered by the source,,Built,Used downstream,build_golden.py
+Curated,customer,individual,14,birth_date,date,,N,N,,quasi,,,,Date of birth,,Built,Used downstream,build_golden.py
+Curated,customer,individual,15,gender_identity,string,,N,N,,quasi,,female;male;nonbinary;not_listed;undisclosed,,Gender identity,,Built,Used downstream,build_golden.py
+Curated,customer,individual,16,preferred_language,string,,N,N,,none,,,^[a-z]{2}(_[A-Z]{2})?$,Language / locale code (e.g. en or en_US),,Built,Used downstream,build_golden.py
+Curated,customer,individual,17,acquisition_channel,string,,N,N,,none,,website_signup;social;promotion;retail_partner;referral;sampling_event;customer_care;other;unknown,,How the person was first acquired (canonical),,Built,Used downstream,build_golden.py
+Curated,customer,individual,18,acquisition_channel_raw,string,,N,N,,none,,,,Acquisition value exactly as delivered (keeps source detail),,Built,Not used downstream,
+Curated,customer,individual,19,source_created_at,datetime,,N,N,,none,,,,When the source record was created,,Built,Not used downstream,
+Curated,customer,individual,20,source_updated_at,datetime,,N,N,,none,,,,When the source record was last modified,,Built,Not used downstream,
+Curated,customer,individual,21,is_deleted,boolean,,Y,N,,none,,,,Soft-deleted in the source,,Built,Not used downstream,
 Curated,customer,login,1,login_id,string,,Y,Y,,none,,,,<source_system>:<source_object>:<source_record_id>,,Built,Not used downstream,
 Curated,customer,login,2,source_system,string,,Y,N,,none,,,,Source system,,Built,Not used downstream,
 Curated,customer,login,3,source_object,string,,Y,N,,none,,,,Source object,,Built,Not used downstream,
 Curated,customer,login,4,source_record_id,string,,Y,N,,none,,,,Record id as delivered (e.g. User.Id),,Built,Used downstream,build_golden.py
 Curated,customer,login,5,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file the row came from,,Built,Used downstream,build_golden.py
-Curated,customer,login,6,linked_record_ref,string,,N,N,,none,,,,Person record the source links the login to (salesforce.contact_id:<ContactId>),,Built,Not used downstream,
-Curated,customer,login,7,username,string,,N,N,,direct,,,,Login name,,Built,Not used downstream,
-Curated,customer,login,8,account_type,string,,Y,N,,none,,consumer;internal;partner;guest,,Kind of account (canonical; from UserType),,Built,Not used downstream,
-Curated,customer,login,9,account_type_raw,string,,N,N,,none,,,,Account type as delivered,,Built,Not used downstream,
-Curated,customer,login,10,is_active,boolean,,Y,N,,none,,,,Login is active,,Built,Not used downstream,
-Curated,customer,login,11,registered_at,datetime,,N,N,,none,,,,When the account was created,,Built,Not used downstream,
-Curated,customer,login,12,last_login_at,datetime,,N,N,,none,,,,Last successful login,,Built,Not used downstream,
-Curated,customer,login,13,failed_login_count,integer,,N,N,,none,,,,Failed logins since last success,,Built,Not used downstream,
-Curated,customer,login,14,locale,string,,N,N,,none,,,,Locale (e.g. en_US),,Built,Used downstream,build_golden.py
-Curated,customer,login,15,time_zone,string,,N,N,,none,,,,IANA time zone (e.g. America/New_York),,Built,Not used downstream,
+Curated,customer,login,6,customer_id,string,,N,N,customer_registry.customer_id,none,,,,"Resolved customer (null = unresolved, e.g. internal staff); recomputed every run",identity stage: first customer_resolution rule whose identifier resolves in customer_identity_map,Built,Used downstream,build_golden.py
+Curated,customer,login,7,identity_match_rule,string,,N,N,,none,,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record,,How the row was tied to the customer,customer_identity_map.match_rule of the identifier that resolved the row,Built,Not used downstream,
+Curated,customer,login,8,linked_record_ref,string,,N,N,,none,,,,Person record the source links the login to (salesforce.contact_id:<ContactId>),,Built,Not used downstream,
+Curated,customer,login,9,username,string,,N,N,,direct,,,,Login name,,Built,Not used downstream,
+Curated,customer,login,10,account_type,string,,Y,N,,none,,consumer;internal;partner;guest,,Kind of account (canonical; from UserType),,Built,Not used downstream,
+Curated,customer,login,11,account_type_raw,string,,N,N,,none,,,,Account type as delivered,,Built,Not used downstream,
+Curated,customer,login,12,is_active,boolean,,Y,N,,none,,,,Login is active,,Built,Not used downstream,
+Curated,customer,login,13,registered_at,datetime,,N,N,,none,,,,When the account was created,,Built,Not used downstream,
+Curated,customer,login,14,last_login_at,datetime,,N,N,,none,,,,Last successful login,,Built,Not used downstream,
+Curated,customer,login,15,failed_login_count,integer,,N,N,,none,,,,Failed logins since last success,,Built,Not used downstream,
+Curated,customer,login,16,locale,string,,N,N,,none,,,,Locale (e.g. en_US),,Built,Used downstream,build_golden.py
+Curated,customer,login,17,time_zone,string,,N,N,,none,,,,IANA time zone (e.g. America/New_York),,Built,Not used downstream,
 Curated,customer,loyalty_membership,1,membership_id,string,,Y,Y,,none,,,,<source_system>:<source_object>:<source_record_id>:<program_code>,,Built,Not used downstream,
 Curated,customer,loyalty_membership,2,individual_id,string,,Y,N,individual.individual_id,none,,,,Member,,Built,Not used downstream,
 Curated,customer,loyalty_membership,3,source_system,string,,Y,N,,none,,,,Source system,,Built,Not used downstream,
 Curated,customer,loyalty_membership,4,source_object,string,,Y,N,,none,,,,Source object,,Built,Not used downstream,
 Curated,customer,loyalty_membership,5,source_record_id,string,,Y,N,,none,,,,Record id as delivered,,Built,Used downstream,build_golden.py
 Curated,customer,loyalty_membership,6,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file the row came from,,Built,Used downstream,build_golden.py
-Curated,customer,loyalty_membership,7,program_code,string,,Y,N,,none,,,^[a-z0-9_]+$,Programme identifier (e.g. cpg_demo_rewards),,Built,Not used downstream,
-Curated,customer,loyalty_membership,8,program_scope,string,,Y,N,,none,,corporate;brand,,Whether the programme spans the company or one brand,,Built,Not used downstream,
-Curated,customer,loyalty_membership,9,brand_code,string,,N,N,,none,,,,Brand for brand-level programmes,,Built,Not used downstream,
-Curated,customer,loyalty_membership,10,member_status,string,,Y,N,,none,,active;lapsed;cancelled,,Membership state from this valid_from,,Built,Used downstream,build_golden.py
-Curated,customer,loyalty_membership,11,tier,string,,N,N,,none,,,,Tier name as the programme calls it (programme-specific; e.g. gold),,Built,Used downstream,build_golden.py
-Curated,customer,loyalty_membership,12,tier_rank,integer,,N,N,,none,,,,Tier position within the programme: 0 = entry level; comparable across programmes and clients,,Built,Used downstream,build_golden.py
-Curated,customer,loyalty_membership,13,enrolled_at,date,,N,N,,none,,,,First enrolment date,,Built,Used downstream,build_golden.py
-Curated,customer,loyalty_membership,14,valid_from,datetime,,Y,Y,,none,,,,When this status / tier took effect,,Built,Not used downstream,
-Curated,customer,loyalty_membership,15,points_balance,number,,N,N,,none,,,,Points balance at valid_from (null when the source does not send it),,Built,Not used downstream,
+Curated,customer,loyalty_membership,7,customer_id,string,,N,N,customer_registry.customer_id,none,,,,"Resolved customer (null = unresolved, e.g. internal staff); recomputed every run",identity stage: first customer_resolution rule whose identifier resolves in customer_identity_map,Built,Used downstream,build_golden.py
+Curated,customer,loyalty_membership,8,identity_match_rule,string,,N,N,,none,,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record,,How the row was tied to the customer,customer_identity_map.match_rule of the identifier that resolved the row,Built,Not used downstream,
+Curated,customer,loyalty_membership,9,program_code,string,,Y,N,,none,,,^[a-z0-9_]+$,Programme identifier (e.g. cpg_demo_rewards),,Built,Not used downstream,
+Curated,customer,loyalty_membership,10,program_scope,string,,Y,N,,none,,corporate;brand,,Whether the programme spans the company or one brand,,Built,Not used downstream,
+Curated,customer,loyalty_membership,11,brand_code,string,,N,N,,none,,,,Brand for brand-level programmes,,Built,Not used downstream,
+Curated,customer,loyalty_membership,12,member_status,string,,Y,N,,none,,active;lapsed;cancelled,,Membership state from this valid_from,,Built,Used downstream,build_golden.py
+Curated,customer,loyalty_membership,13,tier,string,,N,N,,none,,,,Tier name as the programme calls it (programme-specific; e.g. gold),,Built,Used downstream,build_golden.py
+Curated,customer,loyalty_membership,14,tier_rank,integer,,N,N,,none,,,,Tier position within the programme: 0 = entry level; comparable across programmes and clients,,Built,Used downstream,build_golden.py
+Curated,customer,loyalty_membership,15,enrolled_at,date,,N,N,,none,,,,First enrolment date,,Built,Used downstream,build_golden.py
+Curated,customer,loyalty_membership,16,valid_from,datetime,,Y,Y,,none,,,,When this status / tier took effect,,Built,Not used downstream,
+Curated,customer,loyalty_membership,17,points_balance,number,,N,N,,none,,,,Points balance at valid_from (null when the source does not send it),,Built,Not used downstream,
 Curated,customer,profile_attribute,1,individual_id,string,,Y,Y,individual.individual_id,none,,,,Individual the attribute describes,,Built,Used downstream,build_curated_signals.py
 Curated,customer,profile_attribute,2,source_system,string,,Y,N,,none,,,,Source system,,Built,Not used downstream,
 Curated,customer,profile_attribute,3,source_object,string,,Y,N,,none,,,,Source object,,Built,Not used downstream,
 Curated,customer,profile_attribute,4,source_record_id,string,,Y,N,,none,,,,Record id as delivered,,Built,Not used downstream,
 Curated,customer,profile_attribute,5,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file the row came from,,Built,Used downstream,build_curated_signals.py
-Curated,customer,profile_attribute,6,attribute_group,string,,Y,N,,none,,preference;category_interest;household;life_stage;channel_preference,,Group from profile_attribute_catalog.csv,,Built,Not used downstream,
-Curated,customer,profile_attribute,7,attribute_name,string,,Y,Y,,none,,,,Attribute from profile_attribute_catalog.csv,,Built,Used downstream,build_curated_signals.py
-Curated,customer,profile_attribute,8,attribute_value,string,,Y,Y,,none,,,,One value (multi-select fields give one row per value),,Built,Used downstream,build_curated_signals.py
-Curated,customer,profile_attribute,9,value_type,string,,Y,N,,none,,string;number;boolean;date,,How to read attribute_value,,Built,Used downstream,build_curated_signals.py
-Curated,customer,profile_attribute,10,valid_from,datetime,,Y,Y,,none,,,,When the value took effect (source *_Updated_Date field; else source_updated_at),,Built,Used downstream,build_curated_signals.py
-Curated,customer,profile_attribute,11,source_field,string,,Y,N,,none,,,,Raw field the value came from,,Built,Not used downstream,
+Curated,customer,profile_attribute,6,customer_id,string,,N,N,customer_registry.customer_id,none,,,,"Resolved customer (null = unresolved, e.g. internal staff); recomputed every run",identity stage: first customer_resolution rule whose identifier resolves in customer_identity_map,Built,Used downstream,build_curated_signals.py
+Curated,customer,profile_attribute,7,identity_match_rule,string,,N,N,,none,,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record,,How the row was tied to the customer,customer_identity_map.match_rule of the identifier that resolved the row,Built,Not used downstream,
+Curated,customer,profile_attribute,8,attribute_group,string,,Y,N,,none,,preference;category_interest;household;life_stage;channel_preference,,Group from profile_attribute_catalog.csv,,Built,Not used downstream,
+Curated,customer,profile_attribute,9,attribute_name,string,,Y,Y,,none,,,,Attribute from profile_attribute_catalog.csv,,Built,Used downstream,build_curated_signals.py
+Curated,customer,profile_attribute,10,attribute_value,string,,Y,Y,,none,,,,One value (multi-select fields give one row per value),,Built,Used downstream,build_curated_signals.py
+Curated,customer,profile_attribute,11,value_type,string,,Y,N,,none,,string;number;boolean;date,,How to read attribute_value,,Built,Used downstream,build_curated_signals.py
+Curated,customer,profile_attribute,12,valid_from,datetime,,Y,Y,,none,,,,When the value took effect (source *_Updated_Date field; else source_updated_at),,Built,Used downstream,build_curated_signals.py
+Curated,customer,profile_attribute,13,source_field,string,,Y,N,,none,,,,Raw field the value came from,,Built,Not used downstream,
 Curated,engagement,digital_event,1,event_id,string,,Y,Y,,none,,,,<source_system>:<source_object>:<event id>,,Built,Not used downstream,
 Curated,engagement,digital_event,2,source_system,string,,Y,N,,none,,,,Source system,,Built,Not used downstream,
 Curated,engagement,digital_event,3,source_object,string,,Y,N,,none,,,,Source object (e.g. event),,Built,Not used downstream,
 Curated,engagement,digital_event,4,source_record_id,string,,Y,N,,none,,,,Event id as delivered,,Built,Not used downstream,
 Curated,engagement,digital_event,5,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file the row came from,,Built,Used downstream,build_curated_signals.py
-Curated,engagement,digital_event,6,session_id,string,,Y,N,digital_session.session_id,none,,,,Visit the event belongs to,,Built,Used downstream,build_curated_signals.py
-Curated,engagement,digital_event,7,browser_ref,string,,Y,N,,quasi,,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of the browser / app install,,Built,Used downstream,build_curated_signals.py
-Curated,engagement,digital_event,8,login_ref,string,,N,N,,none,,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of the logged-in account at the time of the event,,Built,Used downstream,build_curated_signals.py
-Curated,engagement,digital_event,9,event_at,datetime,,Y,N,,none,,,,When it happened,,Built,Used downstream,
-Curated,engagement,digital_event,10,received_at,datetime,,N,N,,none,,,,When the platform received it,,Built,Not used downstream,
-Curated,engagement,digital_event,11,event_type,string,,Y,N,,none,,page_view;scroll;search;select_content;view_item;view_item_list;add_to_cart;remove_from_cart;begin_checkout;purchase;refund;login;sign_up;share;view_promotion;select_promotion,,What happened (canonical; GA4 recommended names),,Built,Used downstream,build_curated_signals.py
-Curated,engagement,digital_event,12,page_path,string,,N,N,,none,,,,URL path,,Built,Not used downstream,
-Curated,engagement,digital_event,13,page_type,string,,N,N,,none,,home;listing;product_detail;article;recipe;nutrition;search_results;cart;checkout;account;other,,Page template,,Built,Not used downstream,
-Curated,engagement,digital_event,14,content_group,string,,N,N,,none,,shop;product;inspiration;nutrition;recipes;occasions;sustainability;account;other,,Site section,,Built,Used downstream,build_curated_signals.py
-Curated,engagement,digital_event,15,content_topic,string,,N,N,,none,,indulgence;balance;nutrition;portion;restriction;occasion_ideas;recipes;gifting;sourcing;sustainability;self_care;product_info,,Editorial topic (canonical; see content_topic_catalog.csv),,Built,Used downstream,build_curated_signals.py
-Curated,engagement,digital_event,16,content_topic_raw,string,,N,N,,none,,,,Topic as the client tags it (keeps source detail),,Built,Not used downstream,
-Curated,engagement,digital_event,17,occasion,string,,N,N,,none,,coffee_break;after_dinner;tv_evening;sharing;gifting;lunchbox;other,,Consumption occasion the content is about,,Built,Not used downstream,
-Curated,engagement,digital_event,18,content_level,string,,N,N,,none,,beginner;how_to;advanced,,Depth of the content for someone building a routine (beginner / how_to / advanced),,Built,Used downstream,build_curated_signals.py
-Curated,engagement,digital_event,19,content_id,string,,N,N,,none,,,,Article / recipe / content item id,,Built,Not used downstream,
-Curated,engagement,digital_event,20,search_term,string,,N,N,,none,,,,Site search text as typed,,Built,Used downstream,build_curated_signals.py
-Curated,engagement,digital_event,21,search_results_count,integer,,N,N,,none,,,,Number of search results,,Built,Not used downstream,
-Curated,engagement,digital_event,22,product_key,string,,N,N,,none,,,,Product key (brand-sub_brand) as used by order management,,Built,Used downstream,build_curated_signals.py
-Curated,engagement,digital_event,23,product_sku,string,,N,N,,none,,,,Pack-level SKU chosen (cart / purchase lines) = product.sku in commerce,,Built,Not used downstream,
-Curated,engagement,digital_event,24,coupon_code,string,,N,N,,none,,,,Promotion code applied,,Built,Not used downstream,
-Curated,engagement,digital_event,25,discount_amount,number,,N,N,,none,,,,Discount on the line,,Built,Not used downstream,
-Curated,engagement,digital_event,26,product_category,string,,N,N,,none,,cookies;chocolate;beauty;other,,Product category,,Built,Not used downstream,
-Curated,engagement,digital_event,27,quantity,integer,,N,N,,none,,,,Quantity (cart / purchase),,Built,Used downstream,build_curated_signals.py
-Curated,engagement,digital_event,28,unit_price,number,,N,N,,none,,,,Unit price,,Built,Not used downstream,
-Curated,engagement,digital_event,29,currency,string,,N,N,,none,,,^[A-Z]{3}$,ISO 4217 currency,,Built,Not used downstream,
-Curated,engagement,digital_event,30,transaction_ref,string,,N,N,,none,,,,Web order reference (purchase),,Built,Not used downstream,
-Curated,engagement,digital_event,31,order_value,number,,N,N,,none,,,,Order value (purchase),,Built,Not used downstream,
-Curated,engagement,digital_event,32,engagement_time_ms,integer,,N,N,,none,,,,Foreground time on the page before this event,,Built,Used downstream,build_curated_signals.py
-Curated,engagement,digital_event,33,scroll_depth_pct,integer,,N,N,,none,,,,Scroll depth reached (scroll events),,Built,Not used downstream,
+Curated,engagement,digital_event,6,customer_id,string,,N,N,customer_registry.customer_id,none,,,,"Resolved customer (null = unresolved, e.g. internal staff); recomputed every run",identity stage: first customer_resolution rule whose identifier resolves in customer_identity_map,Built,Used downstream,build_curated_signals.py
+Curated,engagement,digital_event,7,identity_match_rule,string,,N,N,,none,,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record,,How the row was tied to the customer,customer_identity_map.match_rule of the identifier that resolved the row,Built,Not used downstream,
+Curated,engagement,digital_event,8,session_id,string,,Y,N,digital_session.session_id,none,,,,Visit the event belongs to,,Built,Used downstream,build_curated_signals.py
+Curated,engagement,digital_event,9,browser_ref,string,,Y,N,,quasi,,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of the browser / app install,,Built,Not used downstream,
+Curated,engagement,digital_event,10,login_ref,string,,N,N,,none,,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of the logged-in account at the time of the event,,Built,Used downstream,build_curated_signals.py
+Curated,engagement,digital_event,11,event_at,datetime,,Y,N,,none,,,,When it happened,,Built,Used downstream,
+Curated,engagement,digital_event,12,received_at,datetime,,N,N,,none,,,,When the platform received it,,Built,Not used downstream,
+Curated,engagement,digital_event,13,event_type,string,,Y,N,,none,,page_view;scroll;search;select_content;view_item;view_item_list;add_to_cart;remove_from_cart;begin_checkout;purchase;refund;login;sign_up;share;view_promotion;select_promotion,,What happened (canonical; GA4 recommended names),,Built,Used downstream,build_curated_signals.py
+Curated,engagement,digital_event,14,page_path,string,,N,N,,none,,,,URL path,,Built,Not used downstream,
+Curated,engagement,digital_event,15,page_type,string,,N,N,,none,,home;listing;product_detail;article;recipe;nutrition;search_results;cart;checkout;account;other,,Page template,,Built,Not used downstream,
+Curated,engagement,digital_event,16,content_group,string,,N,N,,none,,shop;product;inspiration;nutrition;recipes;occasions;sustainability;account;other,,Site section,,Built,Used downstream,build_curated_signals.py
+Curated,engagement,digital_event,17,content_topic,string,,N,N,,none,,indulgence;balance;nutrition;portion;restriction;occasion_ideas;recipes;gifting;sourcing;sustainability;self_care;product_info,,Editorial topic (canonical; see content_topic_catalog.csv),,Built,Used downstream,build_curated_signals.py
+Curated,engagement,digital_event,18,content_topic_raw,string,,N,N,,none,,,,Topic as the client tags it (keeps source detail),,Built,Not used downstream,
+Curated,engagement,digital_event,19,occasion,string,,N,N,,none,,coffee_break;after_dinner;tv_evening;sharing;gifting;lunchbox;other,,Consumption occasion the content is about,,Built,Not used downstream,
+Curated,engagement,digital_event,20,content_level,string,,N,N,,none,,beginner;how_to;advanced,,Depth of the content for someone building a routine (beginner / how_to / advanced),,Built,Used downstream,build_curated_signals.py
+Curated,engagement,digital_event,21,content_id,string,,N,N,,none,,,,Article / recipe / content item id,,Built,Not used downstream,
+Curated,engagement,digital_event,22,search_term,string,,N,N,,none,,,,Site search text as typed,,Built,Used downstream,build_curated_signals.py
+Curated,engagement,digital_event,23,search_results_count,integer,,N,N,,none,,,,Number of search results,,Built,Not used downstream,
+Curated,engagement,digital_event,24,product_key,string,,N,N,,none,,,,Product key (brand-sub_brand) as used by order management,,Built,Used downstream,build_curated_signals.py
+Curated,engagement,digital_event,25,product_sku,string,,N,N,,none,,,,Pack-level SKU chosen (cart / purchase lines) = product.sku in commerce,,Built,Not used downstream,
+Curated,engagement,digital_event,26,coupon_code,string,,N,N,,none,,,,Promotion code applied,,Built,Not used downstream,
+Curated,engagement,digital_event,27,discount_amount,number,,N,N,,none,,,,Discount on the line,,Built,Not used downstream,
+Curated,engagement,digital_event,28,product_category,string,,N,N,,none,,cookies;chocolate;beauty;other,,Product category,,Built,Not used downstream,
+Curated,engagement,digital_event,29,quantity,integer,,N,N,,none,,,,Quantity (cart / purchase),,Built,Used downstream,build_curated_signals.py
+Curated,engagement,digital_event,30,unit_price,number,,N,N,,none,,,,Unit price,,Built,Not used downstream,
+Curated,engagement,digital_event,31,currency,string,,N,N,,none,,,^[A-Z]{3}$,ISO 4217 currency,,Built,Not used downstream,
+Curated,engagement,digital_event,32,transaction_ref,string,,N,N,,none,,,,Web order reference (purchase),,Built,Not used downstream,
+Curated,engagement,digital_event,33,order_value,number,,N,N,,none,,,,Order value (purchase),,Built,Not used downstream,
+Curated,engagement,digital_event,34,engagement_time_ms,integer,,N,N,,none,,,,Foreground time on the page before this event,,Built,Used downstream,build_curated_signals.py
+Curated,engagement,digital_event,35,scroll_depth_pct,integer,,N,N,,none,,,,Scroll depth reached (scroll events),,Built,Not used downstream,
 Curated,engagement,digital_session,1,session_id,string,,Y,Y,,none,,,,<source_system>:<source_object>:<visit id>,,Built,Used downstream,build_curated_signals.py
 Curated,engagement,digital_session,2,source_system,string,,Y,N,,none,,,,Source system (e.g. web_analytics),,Built,Not used downstream,
 Curated,engagement,digital_session,3,source_object,string,,Y,N,,none,,,,Source object (e.g. visit),,Built,Not used downstream,
 Curated,engagement,digital_session,4,source_record_id,string,,Y,N,,none,,,,Visit id as delivered,,Built,Used downstream,build_golden.py
 Curated,engagement,digital_session,5,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file the row came from,,Built,Used downstream,build_curated_signals.py; build_golden.py
-Curated,engagement,digital_session,6,touchpoint,string,,Y,N,,none,,web;app,,Digital touchpoint,,Built,Not used downstream,
-Curated,engagement,digital_session,7,browser_ref,string,,Y,N,,quasi,,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of the browser / app install (e.g. web.ga_client_id:<id>),,Built,Used downstream,build_curated_signals.py; build_golden.py
-Curated,engagement,digital_session,8,device_ref,string,,N,N,,quasi,,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of the device / platform profile (e.g. web.device_id:<id>),,Built,Not used downstream,
-Curated,engagement,digital_session,9,login_ref,string,,N,N,,none,,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of the logged-in account at the start of the visit (e.g. salesforce.user_id:<id>); later logins show on digital_event.login_ref,,Built,Used downstream,build_curated_signals.py; build_golden.py
-Curated,engagement,digital_session,10,session_start_at,datetime,,Y,N,,none,,,,When the visit started,,Built,Used downstream,build_curated_signals.py; build_golden.py
-Curated,engagement,digital_session,11,session_number,integer,,N,N,,none,,,,Nth visit of this browser as counted by the source,,Built,Not used downstream,
-Curated,engagement,digital_session,12,is_first_session,boolean,,N,N,,none,,,,First visit of this browser,,Built,Used downstream,build_curated_signals.py
-Curated,engagement,digital_session,13,traffic_medium,string,,N,N,,none,,organic;paid_search;social;email;referral;display;affiliate;direct;unknown,,How the visitor arrived (canonical),,Built,Not used downstream,
-Curated,engagement,digital_session,14,traffic_source,string,,N,N,,none,,,,Source as delivered (e.g. google / newsletter / instagram),,Built,Not used downstream,
-Curated,engagement,digital_session,15,campaign,string,,N,N,,none,,,,Campaign name,,Built,Not used downstream,
-Curated,engagement,digital_session,16,campaign_content,string,,N,N,,none,,,,Campaign content / creative id,,Built,Not used downstream,
-Curated,engagement,digital_session,17,social_post_ref,string,,N,N,,none,,,^[a-z_]+\.[a-z_]+:.+$,Social post the visit came from (e.g. sprinklr.post_id:<id>) - context link only,,Built,Not used downstream,
-Curated,engagement,digital_session,18,landing_page_path,string,,N,N,,none,,,,First page of the visit,,Built,Not used downstream,
-Curated,engagement,digital_session,19,device_type,string,,N,N,,none,,mobile;desktop;tablet;other,,Device type,,Built,Not used downstream,
-Curated,engagement,digital_session,20,os,string,,N,N,,none,,,,Operating system,,Built,Not used downstream,
-Curated,engagement,digital_session,21,browser,string,,N,N,,none,,,,Browser,,Built,Not used downstream,
-Curated,engagement,digital_session,22,geo_country_code,string,,N,N,,quasi,,,^[A-Z]{2}$,IP country (ISO 3166-1 alpha-2),,Built,Used downstream,build_golden.py
-Curated,engagement,digital_session,23,geo_region,string,,N,N,,quasi,,,,IP region / state code,,Built,Not used downstream,
-Curated,engagement,digital_session,24,geo_city,string,,N,N,,quasi,,,,IP city,,Built,Not used downstream,
-Curated,engagement,digital_session,25,market,string,,N,N,,none,,,^[A-Z]{2}$,Site market the visit happened on (ISO-2),,Built,Not used downstream,
+Curated,engagement,digital_session,6,customer_id,string,,N,N,customer_registry.customer_id,none,,,,"Resolved customer (null = unresolved, e.g. internal staff); recomputed every run",identity stage: first customer_resolution rule whose identifier resolves in customer_identity_map,Built,Used downstream,build_curated_signals.py; build_golden.py
+Curated,engagement,digital_session,7,identity_match_rule,string,,N,N,,none,,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record,,How the row was tied to the customer,customer_identity_map.match_rule of the identifier that resolved the row,Built,Not used downstream,
+Curated,engagement,digital_session,8,touchpoint,string,,Y,N,,none,,web;app,,Digital touchpoint,,Built,Not used downstream,
+Curated,engagement,digital_session,9,browser_ref,string,,Y,N,,quasi,,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of the browser / app install (e.g. web.ga_client_id:<id>),,Built,Not used downstream,
+Curated,engagement,digital_session,10,device_ref,string,,N,N,,quasi,,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of the device / platform profile (e.g. web.device_id:<id>),,Built,Not used downstream,
+Curated,engagement,digital_session,11,login_ref,string,,N,N,,none,,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of the logged-in account at the start of the visit (e.g. salesforce.user_id:<id>); later logins show on digital_event.login_ref,,Built,Used downstream,build_curated_signals.py
+Curated,engagement,digital_session,12,session_start_at,datetime,,Y,N,,none,,,,When the visit started,,Built,Used downstream,build_curated_signals.py; build_golden.py
+Curated,engagement,digital_session,13,session_number,integer,,N,N,,none,,,,Nth visit of this browser as counted by the source,,Built,Not used downstream,
+Curated,engagement,digital_session,14,is_first_session,boolean,,N,N,,none,,,,First visit of this browser,,Built,Used downstream,build_curated_signals.py
+Curated,engagement,digital_session,15,traffic_medium,string,,N,N,,none,,organic;paid_search;social;email;referral;display;affiliate;direct;unknown,,How the visitor arrived (canonical),,Built,Not used downstream,
+Curated,engagement,digital_session,16,traffic_source,string,,N,N,,none,,,,Source as delivered (e.g. google / newsletter / instagram),,Built,Not used downstream,
+Curated,engagement,digital_session,17,campaign,string,,N,N,,none,,,,Campaign name,,Built,Not used downstream,
+Curated,engagement,digital_session,18,campaign_content,string,,N,N,,none,,,,Campaign content / creative id,,Built,Not used downstream,
+Curated,engagement,digital_session,19,social_post_ref,string,,N,N,,none,,,^[a-z_]+\.[a-z_]+:.+$,Social post the visit came from (e.g. sprinklr.post_id:<id>) - context link only,,Built,Not used downstream,
+Curated,engagement,digital_session,20,landing_page_path,string,,N,N,,none,,,,First page of the visit,,Built,Not used downstream,
+Curated,engagement,digital_session,21,device_type,string,,N,N,,none,,mobile;desktop;tablet;other,,Device type,,Built,Not used downstream,
+Curated,engagement,digital_session,22,os,string,,N,N,,none,,,,Operating system,,Built,Not used downstream,
+Curated,engagement,digital_session,23,browser,string,,N,N,,none,,,,Browser,,Built,Not used downstream,
+Curated,engagement,digital_session,24,geo_country_code,string,,N,N,,quasi,,,^[A-Z]{2}$,IP country (ISO 3166-1 alpha-2),,Built,Used downstream,build_golden.py
+Curated,engagement,digital_session,25,geo_region,string,,N,N,,quasi,,,,IP region / state code,,Built,Not used downstream,
+Curated,engagement,digital_session,26,geo_city,string,,N,N,,quasi,,,,IP city,,Built,Not used downstream,
+Curated,engagement,digital_session,27,market,string,,N,N,,none,,,^[A-Z]{2}$,Site market the visit happened on (ISO-2),,Built,Not used downstream,
 Curated,signals,customer_content_theme_monthly,1,customer_id,string,,Y,Y,,,,,,Customer,customer of the session,Built,Used downstream,build_golden.py
 Curated,signals,customer_content_theme_monthly,2,month,string,,Y,Y,,,,,,Calendar month,format(event_at; 'YYYY-MM'),Built,Used downstream,build_golden.py
 Curated,signals,customer_content_theme_monthly,3,signal_theme,string,,Y,Y,,,,treat_occasion;balance;wellness;restriction;self_care;none;values,,Signal theme,content_topic_catalog.signal_theme of digital_event.content_topic ('none' when the topic has no theme),Built,Used downstream,

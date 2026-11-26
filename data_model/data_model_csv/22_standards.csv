@@ -3,7 +3,7 @@ Naming,Tables and columns in snake_case; harmonized keeps source meaning with sn
 Naming,Signal tables are customer_<subject>_<grain>; golden tables are customer_<purpose>.,"customer_purchase_monthly, customer_need_state"
 Naming,Use-case columns are hsNN_<measure>; evidence codes are HSNN_<SOURCE>_<MEANING>; counters are HSNN_COUNTER_<MEANING>.,"hs04_status, HS04_ORD_CLAIM_SHIFT"
 Keys,Curated entity ids are deterministic templates '<source_system>:<source_object>:<record id>[:suffix]'.,salesforce:Contact:00380000P01U001
-Keys,"customer_id is minted only by identity resolution; behaviour rows hold identity references, never customer_id.",digital_session.browser_ref = 'web.ga_client_id:<id>'
+Keys,"customer_id is minted only by identity resolution (identity stage); every curated customer-level row carries it, next to its identity references.",digital_session.browser_ref = 'web.ga_client_id:<id>'
 Keys,Every table declares a primary key; golden and signal keys include as_of_date or month.,"customer_360 (customer_id, as_of_date)"
 Time,All timestamps are ISO 8601 UTC with Z; dates are YYYY-MM-DD; months are YYYY-MM; local time is used only by the generator.,2026-10-14T23:05:00Z
 Types,"Logical types: string, integer, number, boolean, date, datetime; booleans are true/false; money is a number in the order currency.",total_amount 12.47

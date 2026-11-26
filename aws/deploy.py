@@ -19,7 +19,7 @@ import athena_ddl  # noqa: E402
 import build_bundle  # noqa: E402
 import cdf_glue_job as job  # noqa: E402
 
-CAPACITY = {"curated_domain": 1.0, "curated_signals": 1.0, "golden": 1.0}   # DPU; other stages 0.0625 (1 GB)
+CAPACITY = {"identity": 1.0, "curated_domain": 1.0, "curated_signals": 1.0, "golden": 1.0}   # DPU; other stages 0.0625 (1 GB)
 
 
 def job_definition(stage, bucket, prefix, role):

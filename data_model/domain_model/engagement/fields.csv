@@ -4,6 +4,8 @@ digital_session,source_system,string,true,false,,none,,,,Source system (e.g. web
 digital_session,source_object,string,true,false,,none,,,,Source object (e.g. visit)
 digital_session,source_record_id,string,true,false,,none,,,,Visit id as delivered
 digital_session,as_of_date,date,true,false,,none,,,,Extract (snapshot) date of the raw file the row came from
+digital_session,customer_id,string,false,false,customer_registry.customer_id,none,,,identity stage: first customer_resolution rule whose identifier resolves in customer_identity_map,"Resolved customer (null = unresolved, e.g. internal staff); recomputed every run"
+digital_session,identity_match_rule,string,false,false,,none,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record,,customer_identity_map.match_rule of the identifier that resolved the row,How the row was tied to the customer
 digital_session,touchpoint,string,true,false,,none,web;app,,,Digital touchpoint
 digital_session,browser_ref,string,true,false,,quasi,,^[a-z_]+\.[a-z_]+:.+$,,Identity ref of the browser / app install (e.g. web.ga_client_id:<id>)
 digital_session,device_ref,string,false,false,,quasi,,^[a-z_]+\.[a-z_]+:.+$,,Identity ref of the device / platform profile (e.g. web.device_id:<id>)
@@ -29,6 +31,8 @@ digital_event,source_system,string,true,false,,none,,,,Source system
 digital_event,source_object,string,true,false,,none,,,,Source object (e.g. event)
 digital_event,source_record_id,string,true,false,,none,,,,Event id as delivered
 digital_event,as_of_date,date,true,false,,none,,,,Extract (snapshot) date of the raw file the row came from
+digital_event,customer_id,string,false,false,customer_registry.customer_id,none,,,identity stage: first customer_resolution rule whose identifier resolves in customer_identity_map,"Resolved customer (null = unresolved, e.g. internal staff); recomputed every run"
+digital_event,identity_match_rule,string,false,false,,none,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record,,customer_identity_map.match_rule of the identifier that resolved the row,How the row was tied to the customer
 digital_event,session_id,string,true,false,digital_session.session_id,none,,,,Visit the event belongs to
 digital_event,browser_ref,string,true,false,,quasi,,^[a-z_]+\.[a-z_]+:.+$,,Identity ref of the browser / app install
 digital_event,login_ref,string,false,false,,none,,^[a-z_]+\.[a-z_]+:.+$,,Identity ref of the logged-in account at the time of the event

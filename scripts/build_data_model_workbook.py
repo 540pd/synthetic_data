@@ -31,7 +31,7 @@ DM = ROOT / "data_model"
 SCH = DM / "data_schema"
 MAP = DM / "mappings" / "cpg_demo"
 OUT = DM / "CDF_Data_Model_Detailed.xlsx"
-VERSION = "2.5"
+VERSION = "2.6"
 AS_OF = date.today().isoformat()
 DOC_URL = "https://claude.ai/artifact/N278hi3tNujqAwHQEfM8Ak"
 CLIENT = "cpg_demo"
@@ -280,7 +280,7 @@ DOMAIN_OF = {}
 for p in schema_files("curated"):
     DOMAIN_OF[js(p)["title"]] = Path(p).relative_to(SCH / "curated").parts[0]
 h2c, mapped_cols, cur_up = [], defaultdict(set), defaultdict(set)
-for f in sorted(MAP.glob("curated/*/*.mapping.json")):
+for f in sorted(MAP.glob("identity/*/*.mapping.json")) + sorted(MAP.glob("curated/*/*.mapping.json")):   # identity stage, then curated domain
     m = js(f)
     src_table = m["dataset"]
     for tgt in m["targets"]:
@@ -361,7 +361,7 @@ for (layer, t), (p, s) in sorted(schemas.items(), key=lambda kv: (str(kv[1][0]))
     grain = ents.get(t, {}).get("grain") or s.get("x-grain", "")
     upstream = "; ".join(f"{l}: {x}" for l, x in sorted(cur_up.get(t, [])))
     catalog.append(["Curated", dom, t, "Built", "", "", desc, grain, ", ".join(s.get("x-primary-key", [])), "CSV", "per build", upstream, rel(p),
-                    "build_curated_signals.py" if kind == "signal" else "build_curated_domain.py"])
+                    "build_curated_signals.py" if kind == "signal" else "build_identity.py" if t in ("identity_link", "customer_identity_map", "customer_registry") else "build_curated_domain.py"])
 GOLDEN_UP = {"customer_360": "Curated: customer_registry; individual; contact_point; consent; loyalty_membership; login; sales_order; digital_session; digital_event; customer_purchase_monthly; customer_purchase_mix_monthly; customer_web_activity_monthly; customer_content_theme_monthly; customer_signal_change; hs_customer_evidence",
              "customer_audience": "Golden: customer_360; customer_need_state; Curated: hs_customer_evidence", "customer_features": "Curated: customer_signal_change; indicator catalogue",
              "customer_need_state": "Golden: customer_360; Curated: hs_customer_evidence; use case catalogue"}
@@ -452,9 +452,9 @@ RELS = [  # layer, from table, from column(s), to table, to column(s), cardinali
     ("Curated", "digital_event", "content_topic", "content_topic_catalog", "content_topic", "many : 0..1", "Reference", "Gives the signal theme used by customer_content_theme_monthly."),
 ]
 
-# ============================================================================ identity namespaces (from the curated identity_link mapping)
+# ============================================================================ identity namespaces (from the identity-stage identity_link mappings)
 ns = {}
-for f in sorted(MAP.glob("curated/*/*.mapping.json")):
+for f in sorted(MAP.glob("identity/*/*.mapping.json")):
     m = js(f)
     for tgt in m["targets"]:
         if tgt["entity"] != "identity_link":
@@ -550,6 +550,7 @@ OPEN_DECISIONS = [
     ("OD14", "Market evidence", "Bring Google Trends back in scope (series ends June 2026, so HS01 market evidence reads 'no market data')?", "Open"),
     ("OD15", "Validation volume", "Scale positive profiles toward the brief's 15-25 per scenario when use cases enter validation?", "Open"),
     ("OD16", "Columns not carried to curated", "Review the harmonized columns no curated entity uses (sheet Column Changes, reason 'Not mapped'): is_deleted on product and order item (soft deletes would flow into analysis), billing and shipping street / city, page URL / referrer / title, product family on events. Map, or confirm they stay harmonized-only.", "Open"),
+    ("OD17", "Identity before curated; customer_id on curated tables", "Decided 2026-11-26: identity resolution runs as its own stage right after harmonize (build_identity.py, identity mappings on harmonized tables); every curated customer-level table carries customer_id and identity_match_rule. Replaces 'behaviour rows hold identity references, never customer_id'. Ids are recomputed every run; restate affected rows once loads are incremental (G16).", "Decided"),
 ]
 
 # ============================================================================ v2: conceptual and business views
@@ -749,7 +750,7 @@ STANDARDS = [  # area, standard, example
     ("Naming", "Signal tables are customer_<subject>_<grain>; golden tables are customer_<purpose>.", "customer_purchase_monthly, customer_need_state"),
     ("Naming", "Use-case columns are hsNN_<measure>; evidence codes are HSNN_<SOURCE>_<MEANING>; counters are HSNN_COUNTER_<MEANING>.", "hs04_status, HS04_ORD_CLAIM_SHIFT"),
     ("Keys", "Curated entity ids are deterministic templates '<source_system>:<source_object>:<record id>[:suffix]'.", "salesforce:Contact:00380000P01U001"),
-    ("Keys", "customer_id is minted only by identity resolution; behaviour rows hold identity references, never customer_id.", "digital_session.browser_ref = 'web.ga_client_id:<id>'"),
+    ("Keys", "customer_id is minted only by identity resolution (identity stage); every curated customer-level row carries it, next to its identity references.", "digital_session.browser_ref = 'web.ga_client_id:<id>'"),
     ("Keys", "Every table declares a primary key; golden and signal keys include as_of_date or month.", "customer_360 (customer_id, as_of_date)"),
     ("Time", "All timestamps are ISO 8601 UTC with Z; dates are YYYY-MM-DD; months are YYYY-MM; local time is used only by the generator.", "2026-10-14T23:05:00Z"),
     ("Types", "Logical types: string, integer, number, boolean, date, datetime; booleans are true/false; money is a number in the order currency.", "total_amount 12.47"),
@@ -939,7 +940,7 @@ for (L, t_), cols in cols_of.items():
             if t_ in gold_tabs and c_ in gold_cols:
                 readers.append("build_golden.py")
             if t_ == "identity_link" or (t_ in ("customer_identity_map", "customer_registry") and c_ in dom_cols):
-                readers.append("identity resolution (build_curated_domain.py)")
+                readers.append("identity resolution (build_identity.py)")
             down |= golden_src.get((t_, c_), set())
             down |= sig_from.get((t_, c_), set())
             if t_ == "profile_attribute" and c_ in ("attribute_name", "attribute_value", "valid_from", "individual_id"):
@@ -980,7 +981,7 @@ for t_ in sorted(hop3):
 
 # ---- table usage
 WRITER = {"Raw": "source extract (datagen in test)", "Harmonized": "harmonize.py", "Golden": "build_golden.py"}
-GLUE = {"harmonize.py": "cdf-harmonize", "build_curated_domain.py": "cdf-curated_domain", "build_curated_signals.py": "cdf-curated_signals",
+GLUE = {"harmonize.py": "cdf-harmonize", "build_identity.py": "cdf-identity", "build_curated_domain.py": "cdf-curated_domain", "build_curated_signals.py": "cdf-curated_signals",
         "build_golden.py": "cdf-golden", "check_plausibility.py": "cdf-plausibility", "build_curated_synthetic.py": "cdf-curated_market"}
 ATHENA_DB = {"Harmonized": "cdf_harmonized", "Curated": "cdf_curated", "Golden": "cdf_golden"}
 table_usage = []
@@ -988,7 +989,7 @@ for row in catalog:
     L, area, t_, status = row[0], row[1], row[2], row[3]
     if status == "Parked" or L == "Seed":
         continue
-    writer = WRITER.get(L) or ("build_curated_signals.py" if area == "signals" else "build_curated_domain.py")
+    writer = WRITER.get(L) or ("build_curated_signals.py" if area == "signals" else "build_identity.py" if t_ in ("identity_link", "customer_identity_map", "customer_registry") else "build_curated_domain.py")
     readers = sorted({r_ for c_ in cols_of[(L, t_)] for r_ in usage.get((L, t_, c_), ([], [], []))[0]})
     n_cols = len(cols_of[(L, t_)])
     n_used = sum(1 for c_ in cols_of[(L, t_)] if any(usage.get((L, t_, c_), ([], [], []))))
@@ -1124,10 +1125,10 @@ LAYERS = [
     ["Harmonized", "One clean table per source object.", "Rename to snake_case, type casting, identifier normalization, value mapping, flattening, declarative repairs, dedup of exact duplicates, load metadata.",
      "Derived measures, joins across sources, business rules, merging people.", "one row per source record (latest extract)", "Source key renamed (e.g. contact_id) + as_of_date",
      "data/harmonized/<area>/<system>/<object>/", "data_model/data_schema/harmonized/", "harmonize.py (contract-driven engine)"],
-    ["Curated - domain", "Source-agnostic business entities in three domains: customer, commerce, engagement; identity resolution in the customer domain.",
-     "Entity ids, lineage columns, canonical values, identity references, identity resolution.", "Aggregations and scores; storing customer_id on behaviour rows.",
+    ["Curated - domain", "Source-agnostic business entities in three domains: customer, commerce, engagement. Identity resolution runs first, as its own stage (build_identity.py) right after harmonize.",
+     "Entity ids, lineage columns, canonical values, identity references, customer_id stamped from the identity stage.", "Aggregations and scores.",
      "one row per source record (no merging)", "<system>:<object>:<record id> + lineage columns", "data/curated/<domain>/", "data_model/data_schema/curated/<domain>/",
-     "build_curated_domain.py"],
+     "build_identity.py, then build_curated_domain.py"],
     ["Curated - signals", "Per-customer monthly facts, 3-vs-3-month indicator changes and Hidden Signals evidence.", "Aggregations per customer and month; catalogue-driven indicators and evidence rules.",
      "Reading raw or harmonized.", "per customer x month (x theme / mix) or per indicator / evidence", "customer_id + month / indicator / evidence code",
      "data/curated/signals/", "data_model/data_schema/curated/signals/", "build_curated_signals.py"],
@@ -1365,7 +1366,8 @@ table(ws, ["Version", "Date", "Change", "Repo commit"],
        ["2.2", "2026-11-25", "Returns, refunds and cancellations: Salesforce reduction orders (IsReductionOrder, OriginalOrderId, OriginalOrderItemId, Type Return Order / Credit Order, custom Return_Reason__c) and cancelled orders; GA4 refund event; curated sales_order.order_type / original_order_id / return_reason and sales_order_line.original_order_line_id; signals net of returns with return_orders, returned_units, preference_returned_units, refund_amount; HS03 counter HS03_COUNTER_TRIAL_RETURNED; golden returns_window and refund_amount_window; plausibility PL14-PL16.", "schema/customer-model @ 25c0b3f"],
        ["2.3", "2026-11-25", "Realism gap G01 and realism per profile: OrderItem.Substituted_For__c and Return_Reason__c out_of_stock (supply episodes: substitute or refund at fulfilment); curated sales_order_line.ordered_product_id / is_substitution; signals measure the product ordered, out-of-stock refunds net spend only, new out_of_stock_units and substituted_lines; family_pack_orders threshold 2; plausibility PL17, realism R18; control profile P19; every profile shows the realism cases its segment rates make likely.", "realism/gaps @ 878d112"],
        ["2.4", "2026-11-26", "One client per environment: client_id removed from every harmonized, curated domain and golden table and from the identity keys (identity_link, customer_identity_map). The client is the S3 folder and the --client run setting; it still salts customer_id as a constant, so customer ids are unchanged.", "main @ 3672125"],
-       [VERSION, AS_OF, "Customer domain lineage: new sheets Customer Lineage (every customer-domain column: curated rule, harmonized column and rule, raw field and type, worked example) and Customer Row Rules (condition, explode / de-duplicate, rows produced per emit), generated by scripts/build_domain_lineage.py.", f"{BRANCH} @ {COMMIT}"]],
+       ["2.5", "2026-11-26", "Customer domain lineage: new sheets Customer Lineage (every customer-domain column: curated rule, harmonized column and rule, raw field and type, worked example) and Customer Row Rules (condition, explode / de-duplicate, rows produced per emit), generated by scripts/build_domain_lineage.py.", "main @ 7d599e4"],
+       [VERSION, AS_OF, "Identity stage before curated (OD17): build_identity.py resolves identity from the harmonized tables (identity mappings), and the curated domain stamps customer_id and identity_match_rule on individual, contact_point, consent, profile_attribute, login, loyalty_membership, sales_order, sales_order_line, digital_session and digital_event. Signals and golden read customer_id directly; their output is unchanged.", f"{BRANCH} @ {COMMIT}"]],
       [10, 12, 110, 30], wrap={2})
 
 # ---------------------------------------------------------------- README content

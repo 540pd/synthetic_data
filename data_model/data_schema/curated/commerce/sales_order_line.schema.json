@@ -17,6 +17,10 @@
   ],
   "x-foreign-keys": [
     {
+      "column": "customer_id",
+      "references": "customer_registry.customer_id"
+    },
+    {
       "column": "order_id",
       "references": "sales_order.order_id"
     },
@@ -37,11 +41,15 @@
   "x-fed-by": [
     "salesforce OrderItem"
   ],
+  "x-resolution-columns": [
+    "customer_id",
+    "identity_match_rule"
+  ],
   "x-conventions": {
     "grain": "One row per source order / order line / product. Nothing is aggregated. Built from harmonized source tables; each row keeps the lineage of the source record it came from.",
     "lineage": "Every entity carries source_system, source_object, source_record_id.",
     "ids": "Entity ids are source-scoped and deterministic: '<source_system>:<source_object>:<source_record_id>'.",
-    "identity_refs": "The buyer is an identity reference (e.g. salesforce.contact_id:<id>); customer_id is resolved through customer_identity_map (identity resolution in the curated customer domain). Guest orders carry no buyer ref and are linked through channel_order_ref = the web transaction id.",
+    "identity_refs": "The buyer is an identity reference (e.g. salesforce.contact_id:<id>); customer_id is resolved through customer_identity_map (identity resolution in the curated customer domain). Guest orders carry no buyer ref and are linked through channel_order_ref = the web transaction id. The resolved customer_id is stamped next to them (identity stage before the curated domain).",
     "taxonomies": "sales_channel, order_status, category, indulgence_tier and pack_size use canonical values owned by this model.",
     "derived": "No derived measures (purchase frequency, pack mix shares, basket composition flags, spend trends). Those belong in curated.",
     "money": "Amounts in the order currency as delivered; currency is ISO 4217.",
@@ -53,6 +61,8 @@
     "source_object",
     "source_record_id",
     "as_of_date",
+    "customer_id",
+    "identity_match_rule",
     "order_id",
     "product_id",
     "ordered_product_id",
@@ -109,6 +119,36 @@
       "description": "Extract (snapshot) date of the raw file the row came from",
       "x-canonical-type": "date",
       "x-pii": "none"
+    },
+    "customer_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Resolved customer (null = unresolved, e.g. internal staff); recomputed every run",
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-derivation": "identity stage: first customer_resolution rule whose identifier resolves in customer_identity_map",
+      "x-references": "customer_registry.customer_id"
+    },
+    "identity_match_rule": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "anchor",
+        "exact_key",
+        "normalized_key",
+        "exact_email",
+        "exact_phone",
+        "via_linked_record",
+        null
+      ],
+      "description": "How the row was tied to the customer",
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-derivation": "customer_identity_map.match_rule of the identifier that resolved the row"
     },
     "order_id": {
       "type": "string",

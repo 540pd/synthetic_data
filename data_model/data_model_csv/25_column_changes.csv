@@ -677,10 +677,12 @@ Curated -> Signals / Golden,Curated,consent,consent_id,Not used downstream,,,Kep
 Curated -> Signals / Golden,Curated,consent,individual_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,consent,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,consent,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,consent,identity_match_rule,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,consent,source_field,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,contact_point,contact_point_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,contact_point,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,contact_point,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,contact_point,identity_match_rule,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,contact_point,phone_raw,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,contact_point,address_line,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,contact_point,city,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
@@ -692,11 +694,13 @@ Curated -> Signals / Golden,Curated,customer_content_theme_monthly,engaged_secon
 Curated -> Signals / Golden,Curated,customer_content_theme_monthly,sessions_with_theme,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_content_theme_monthly,sessions_mixing_themes,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_content_theme_monthly,share_of_content_views,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_identity_map,match_rule,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_identity_map,id_type,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_identity_map,resolution_status,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_identity_map,match_confidence,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_identity_map,resolution_path,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_identity_map,observed_in,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_identity_map,observation_count,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,customer_identity_map,first_seen_at,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_purchase_monthly,units,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_purchase_monthly,web_orders,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_purchase_monthly,app_orders,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
@@ -721,6 +725,8 @@ Curated -> Signals / Golden,Curated,digital_event,event_id,Not used downstream,,
 Curated -> Signals / Golden,Curated,digital_event,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,digital_event,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,digital_event,source_record_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,digital_event,identity_match_rule,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,browser_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_event,received_at,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_event,page_path,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_event,page_type,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
@@ -739,7 +745,9 @@ Curated -> Signals / Golden,Curated,digital_event,order_value,Not used downstrea
 Curated -> Signals / Golden,Curated,digital_event,scroll_depth_pct,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_session,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,digital_session,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,digital_session,identity_match_rule,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_session,touchpoint,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_session,browser_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_session,device_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_session,session_number,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_session,traffic_medium,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
@@ -760,6 +768,7 @@ Curated -> Signals / Golden,Curated,hs_customer_evidence,observed_value,Not used
 Curated -> Signals / Golden,Curated,hs_customer_evidence,provenance,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,individual,individual_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,individual,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,individual,identity_match_rule,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,individual,middle_name,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,individual,name_suffix,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,individual,acquisition_channel_raw,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
@@ -769,6 +778,7 @@ Curated -> Signals / Golden,Curated,individual,is_deleted,Not used downstream,,,
 Curated -> Signals / Golden,Curated,login,login_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,login,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,login,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,login,identity_match_rule,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,login,linked_record_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,login,username,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,login,account_type,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
@@ -782,6 +792,7 @@ Curated -> Signals / Golden,Curated,loyalty_membership,membership_id,Not used do
 Curated -> Signals / Golden,Curated,loyalty_membership,individual_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,loyalty_membership,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,loyalty_membership,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,loyalty_membership,identity_match_rule,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,loyalty_membership,program_code,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,loyalty_membership,program_scope,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,loyalty_membership,brand_code,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
@@ -806,13 +817,17 @@ Curated -> Signals / Golden,Curated,product_claim,claim,Not used downstream,,,Ke
 Curated -> Signals / Golden,Curated,profile_attribute,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,profile_attribute,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,profile_attribute,source_record_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,profile_attribute,identity_match_rule,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,profile_attribute,attribute_group,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,profile_attribute,source_field,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,sales_order,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,sales_order,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,sales_order,identity_match_rule,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,sales_order,order_number,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,sales_order,buyer_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,sales_order,order_status_raw,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,sales_order,original_order_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,sales_order,channel_order_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,sales_order,currency,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,sales_order,ship_to_country_code,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,sales_order,ship_to_region,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
@@ -822,6 +837,7 @@ Curated -> Signals / Golden,Curated,sales_order_line,order_line_id,Not used down
 Curated -> Signals / Golden,Curated,sales_order_line,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,sales_order_line,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,sales_order_line,source_record_id,Not used downstream,,,Lineage column: kept for traceability and audit
+Curated -> Signals / Golden,Curated,sales_order_line,identity_match_rule,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,sales_order_line,unit_price,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,sales_order_line,list_price,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,sales_order_line,discount_amount,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden

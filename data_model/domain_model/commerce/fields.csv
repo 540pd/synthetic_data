@@ -31,6 +31,8 @@ sales_order,source_system,string,true,false,,none,,,,Source system
 sales_order,source_object,string,true,false,,none,,,,Source object
 sales_order,source_record_id,string,true,false,,none,,,,Order id as delivered
 sales_order,as_of_date,date,true,false,,none,,,,Extract (snapshot) date of the raw file the row came from
+sales_order,customer_id,string,false,false,customer_registry.customer_id,none,,,identity stage: first customer_resolution rule whose identifier resolves in customer_identity_map,"Resolved customer (null = unresolved, e.g. internal staff); recomputed every run"
+sales_order,identity_match_rule,string,false,false,,none,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record,,customer_identity_map.match_rule of the identifier that resolved the row,How the row was tied to the customer
 sales_order,order_number,string,false,false,,none,,,,Order number
 sales_order,buyer_ref,string,false,false,,none,,^[a-z_]+\.[a-z_]+:.+$,,Identity ref of the buyer (null = guest)
 sales_order,ordered_at,datetime,true,false,,none,,,,When the order was placed
@@ -53,6 +55,8 @@ sales_order_line,source_system,string,true,false,,none,,,,Source system
 sales_order_line,source_object,string,true,false,,none,,,,Source object
 sales_order_line,source_record_id,string,true,false,,none,,,,Line id as delivered
 sales_order_line,as_of_date,date,true,false,,none,,,,Extract (snapshot) date of the raw file the row came from
+sales_order_line,customer_id,string,false,false,customer_registry.customer_id,none,,,identity stage: first customer_resolution rule whose identifier resolves in customer_identity_map,"Resolved customer (null = unresolved, e.g. internal staff); recomputed every run"
+sales_order_line,identity_match_rule,string,false,false,,none,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record,,customer_identity_map.match_rule of the identifier that resolved the row,How the row was tied to the customer
 sales_order_line,order_id,string,true,false,sales_order.order_id,none,,,,Order
 sales_order_line,product_id,string,true,false,product.product_id,none,,,,Product shipped
 sales_order_line,ordered_product_id,string,true,false,product.product_id,none,,,,"Product the customer ordered: product_id, or what a substitute replaced. Preference signals use this"

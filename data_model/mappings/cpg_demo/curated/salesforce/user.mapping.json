@@ -60,60 +60,6 @@
           }
         }
       ]
-    },
-    {
-      "entity": "identity_link",
-      "emit": [
-        {
-          "label": "user id",
-          "columns": {
-            "id_namespace": {
-              "const": "salesforce.user_id"
-            },
-            "id_value": {
-              "from": "user_id"
-            },
-            "id_value_raw": {
-              "from": "user_id"
-            },
-            "id_type": {
-              "const": "login_key"
-            },
-            "linked_via": {
-              "template": "salesforce.contact_id:{contact_id}"
-            },
-            "first_seen_at": {
-              "from": "created_date"
-            }
-          }
-        },
-        {
-          "label": "username",
-          "when": {
-            "not_null": "username"
-          },
-          "columns": {
-            "id_namespace": {
-              "const": "salesforce.username"
-            },
-            "id_value": {
-              "from": "username"
-            },
-            "id_value_raw": {
-              "from": "username"
-            },
-            "id_type": {
-              "const": "login_key"
-            },
-            "linked_via": {
-              "template": "salesforce.contact_id:{contact_id}"
-            },
-            "first_seen_at": {
-              "from": "created_date"
-            }
-          }
-        }
-      ]
     }
   ]
 }

@@ -17,7 +17,7 @@ from datagen.catalog import REPO
 from datagen.model import load_profiles
 
 PROFILES = load_profiles()
-STAGES = ["scripts/harmonize.py", "scripts/check_plausibility.py", "scripts/build_curated_domain.py", "scripts/build_curated_synthetic.py",
+STAGES = ["scripts/harmonize.py", "scripts/check_plausibility.py", "scripts/build_identity.py", "scripts/build_curated_domain.py", "scripts/build_curated_synthetic.py",
           "scripts/build_curated_signals.py",
           "scripts/build_golden_schema.py", "scripts/build_golden.py"]
 rd = lambda p: list(csv.DictReader((REPO / p).open(encoding="utf-8")))
@@ -95,3 +95,37 @@ def test_golden_output(pipeline, prof, no):
         negate, options = want.startswith("!"), want.lstrip("!").split("|")   # "a|b" = one of; "!a" = anything but a
         got = pipeline["need"][cust][col[len("need_state."):]] if col.startswith("need_state.") else row[col]
         assert (got in options) != negate, f"{col}={got!r}, want {want!r}"
+
+
+# ---------------------------------------------------------------- identity stage: customer_id on curated tables
+CUSTOMER_LEVEL = {"customer": ["individual", "contact_point", "consent", "profile_attribute", "login", "loyalty_membership"],
+                  "commerce": ["sales_order", "sales_order_line"], "engagement": ["digital_session", "digital_event"]}
+
+
+def test_identity_runs_before_the_curated_domain(pipeline):
+    assert STAGES.index("scripts/build_identity.py") < STAGES.index("scripts/build_curated_domain.py")
+
+
+def test_every_customer_level_row_carries_its_customer_id(pipeline):
+    imap = {(r["id_namespace"], r["id_value"]): r["customer_id"] for r in rd("data/curated/customer/customer_identity_map.csv")}
+    customers = {r["customer_id"] for r in rd("data/curated/customer/customer_registry.csv")}
+    for dom, ents in CUSTOMER_LEVEL.items():
+        for ent in ents:
+            rows = rd(f"data/curated/{dom}/{ent}.csv")
+            missing = [r for r in rows if not r["customer_id"]]
+            if ent == "login":           # internal staff logins have no customer
+                assert all(r["account_type"] == "internal" for r in missing) and len(missing) == 4, ent
+            else:
+                assert not missing, (ent, len(missing))
+            assert {r["customer_id"] for r in rows if r["customer_id"]} <= customers, ent
+            assert all(r["identity_match_rule"] for r in rows if r["customer_id"]), ent
+    # the stamp agrees with the identity map, and children carry their parent's customer
+    orders = {o["order_id"]: o for o in rd("data/curated/commerce/sales_order.csv")}
+    for o in orders.values():
+        if o["buyer_ref"]:
+            assert o["customer_id"] == imap[tuple(o["buyer_ref"].split(":", 1))], o["order_id"]
+    assert all(l["customer_id"] == orders[l["order_id"]]["customer_id"] for l in rd("data/curated/commerce/sales_order_line.csv"))
+    sessions = {s["session_id"]: s for s in rd("data/curated/engagement/digital_session.csv")}
+    for s in sessions.values():
+        assert s["customer_id"] == imap[tuple(s["browser_ref"].split(":", 1))], s["session_id"]
+    assert all(e["customer_id"] == sessions[e["session_id"]]["customer_id"] for e in rd("data/curated/engagement/digital_event.csv"))

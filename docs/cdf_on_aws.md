@@ -13,10 +13,11 @@ The Glue jobs do not reimplement the pipeline. Each job downloads the code bundl
 | 1. Land | Source extracts arrive unchanged under `raw/` | S3 |
 | 2. Harmonize | One clean table per source object; failing rows quarantined | Glue job `cdf-harmonize` |
 | 3. Check | Plausibility rules; an error rule stops the run | Glue job `cdf-plausibility` |
-| 4. Curate | Customer, commerce and engagement tables plus identity resolution; parked market tables | Glue jobs `cdf-curated_domain`, `cdf-curated_market` |
-| 5. Signals | Monthly facts, indicator changes, Hidden Signal evidence | Glue job `cdf-curated_signals` |
-| 6. Golden | customer\_360, need state, audiences, features | Glue job `cdf-golden` |
-| 7. Query | Typed views over every table | Athena |
+| 4. Resolve identity | One customer_id per person across Contact, User, orders and web ids, from the harmonized tables | Glue job `cdf-identity` |
+| 5. Curate | Customer, commerce and engagement tables, each carrying customer_id; parked market tables | Glue jobs `cdf-curated_domain`, `cdf-curated_market` |
+| 6. Signals | Monthly facts, indicator changes, Hidden Signal evidence | Glue job `cdf-curated_signals` |
+| 7. Golden | customer\_360, need state, audiences, features | Glue job `cdf-golden` |
+| 8. Query | Typed views over every table | Athena |
 
 **Verified:** the full pipeline run through the Glue job code against a local stand-in for the bucket reproduces all 37 tables of the reference build byte for byte; this runs in the test suite (`datagen/tests/test_aws.py`).
 
@@ -57,7 +58,8 @@ One Glue **Python shell** job per stage (Python 3.9, standard library + boto3 on
 | --- | --- | --- | --- | --- |
 | `cdf-harmonize` | harmonize.py | raw (files dated load\_date) | harmonized | 0.0625 |
 | `cdf-plausibility` | check\_plausibility.py | harmonized | harmonized report; fails on error rules | 0.0625 |
-| `cdf-curated_domain` | build\_curated\_domain.py | harmonized | curated customer, commerce, engagement, identity | 1 |
+| `cdf-identity` | build\_identity.py | harmonized | curated identity\_link, customer\_identity\_map, customer\_registry | 1 |
+| `cdf-curated_domain` | build\_curated\_domain.py | harmonized + curated identity map | curated customer, commerce, engagement (with customer\_id) | 1 |
 | `cdf-curated_market` | build\_curated\_synthetic.py | harmonized (frozen Trends) | curated search interest | 0.0625 |
 | `cdf-curated_signals` | build\_curated\_signals.py | curated | curated signal tables | 1 |
 | `cdf-golden` | build\_golden.py | curated + previous golden | golden tables | 1 |

@@ -40,11 +40,8 @@ def months_back(as_of, n0, n1):
 
 WINDOW = months_back(AS_OF, 1, 3)        # same rule as the signal model
 
-# ---------------------------------------------------------------- identity: everything reaches a customer through the map
-imap = {(r["id_namespace"], r["id_value"]): r["customer_id"] for r in rd("customer/customer_identity_map.csv") if r["customer_id"]}
-ref = lambda r: imap.get(tuple(r.split(":", 1))) if r else None
+# ---------------------------------------------------------------- identity: curated rows carry customer_id (identity stage)
 registry = {r["customer_id"]: r for r in rd("customer/customer_registry.csv")}
-of_contact = lambda cid: imap.get(("salesforce.contact_id", cid))
 
 
 def by_customer(rows, key):
@@ -56,14 +53,14 @@ def by_customer(rows, key):
     return out
 
 
-individuals = by_customer(rd("customer/individual.csv"), lambda r: of_contact(r["source_record_id"]))
-points = by_customer(rd("customer/contact_point.csv"), lambda r: of_contact(r["source_record_id"]))
-consents = by_customer(rd("customer/consent.csv"), lambda r: ref(r["subject_ref"]) or of_contact(r["source_record_id"]))
-loyalty = by_customer(rd("customer/loyalty_membership.csv"), lambda r: of_contact(r["source_record_id"]))
-logins = by_customer(rd("customer/login.csv"), lambda r: imap.get(("salesforce.user_id", r["source_record_id"])))
+individuals = by_customer(rd("customer/individual.csv"), lambda r: r["customer_id"])
+points = by_customer(rd("customer/contact_point.csv"), lambda r: r["customer_id"])
+consents = by_customer(rd("customer/consent.csv"), lambda r: r["customer_id"])
+loyalty = by_customer(rd("customer/loyalty_membership.csv"), lambda r: r["customer_id"])
+logins = by_customer(rd("customer/login.csv"), lambda r: r["customer_id"])
 orders = by_customer([o for o in rd("commerce/sales_order.csv") if o["order_status"] != "cancelled" and o.get("order_type", "sale") == "sale"],
-                     lambda o: ref(o["buyer_ref"]) or (imap.get(("web.transaction_id", o["channel_order_ref"])) if o["channel_order_ref"] else None))
-sessions = by_customer(rd("engagement/digital_session.csv"), lambda s: ref(s["browser_ref"]) or ref(s["login_ref"]))
+                     lambda r: r["customer_id"])
+sessions = by_customer(rd("engagement/digital_session.csv"), lambda r: r["customer_id"])
 buy = by_customer(rd("signals/customer_purchase_monthly.csv"), lambda r: r["customer_id"])
 mix = by_customer(rd("signals/customer_purchase_mix_monthly.csv"), lambda r: r["customer_id"])
 web = by_customer(rd("signals/customer_web_activity_monthly.csv"), lambda r: r["customer_id"])

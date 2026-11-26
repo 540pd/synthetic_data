@@ -15,17 +15,26 @@
   "x-primary-key": [
     "individual_id"
   ],
-  "x-foreign-keys": [],
+  "x-foreign-keys": [
+    {
+      "column": "customer_id",
+      "references": "customer_registry.customer_id"
+    }
+  ],
   "x-data-cloud-equivalent": "Individual",
   "x-fed-by": [
     "salesforce Contact",
     "pega consumer fields (later)"
   ],
+  "x-resolution-columns": [
+    "customer_id",
+    "identity_match_rule"
+  ],
   "x-conventions": {
-    "grain": "Harmonized canonical rows are per SOURCE record (no merging). Identity resolution happens in this curated customer domain: identity_link -> customer_identity_map -> customer_registry assign every identifier to a customer_id. Golden only consumes the resolved customer_id; customer_360 picks the trusted value per attribute (survivorship), it does not resolve identity. Built from harmonized source tables; each row keeps the lineage of the source record it came from.",
+    "grain": "Harmonized canonical rows are per SOURCE record (no merging). Identity resolution runs first, as its own stage right after harmonize: identity_link -> customer_identity_map -> customer_registry assign every identifier to a customer_id, which every curated customer-level table then carries. Golden only consumes the resolved customer_id; customer_360 picks the trusted value per attribute (survivorship), it does not resolve identity. Built from harmonized source tables; each row keeps the lineage of the source record it came from.",
     "lineage": "Every entity carries source_system, source_object, source_record_id so each value traces back to the raw record it came from.",
     "ids": "Entity ids are source-scoped and deterministic: '<source_system>:<source_object>:<source_record_id>' (+ ':<suffix>' when one record yields several rows).",
-    "customer_id": "Neutral, deterministic surrogate minted by identity resolution and carried only in identity_link: customer_id = 'cus_' + UUIDv5(CUSTOMER_ID_NAMESPACE, '<client>|<anchor id_namespace>|<anchor id_value>') as 32 lower-case hex. Same input -> same id on every run. Anchor for client cpg_demo: salesforce.contact_id (one customer per Contact).",
+    "customer_id": "Neutral, deterministic surrogate minted by identity resolution (identity stage, scripts/build_identity.py, right after harmonize): customer_id = 'cus_' + UUIDv5(CUSTOMER_ID_NAMESPACE, '<client>|<anchor id_namespace>|<anchor id_value>') as 32 lower-case hex. Same input -> same id on every run. Anchor for client cpg_demo: salesforce.contact_id (one customer per Contact). Held by customer_identity_map and stamped on every customer-level entity (customer_id + identity_match_rule) from its customer_resolution rules; recomputed every run (restate affected rows once loads are incremental).",
     "datetime": "ISO 8601 UTC, YYYY-MM-DDThh:mm:ssZ",
     "date": "YYYY-MM-DD",
     "codes": "Country ISO 3166-1 alpha-2, state ISO 3166-2 subdivision part, phone E.164, email lower-cased and trimmed",
@@ -45,6 +54,8 @@
     "source_object",
     "source_record_id",
     "as_of_date",
+    "customer_id",
+    "identity_match_rule",
     "salutation",
     "first_name",
     "middle_name",
@@ -101,6 +112,36 @@
       "description": "Extract (snapshot) date of the raw file the row came from",
       "x-canonical-type": "date",
       "x-pii": "none"
+    },
+    "customer_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Resolved customer (null = unresolved, e.g. internal staff); recomputed every run",
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-derivation": "identity stage: first customer_resolution rule whose identifier resolves in customer_identity_map",
+      "x-references": "customer_registry.customer_id"
+    },
+    "identity_match_rule": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "anchor",
+        "exact_key",
+        "normalized_key",
+        "exact_email",
+        "exact_phone",
+        "via_linked_record",
+        null
+      ],
+      "description": "How the row was tied to the customer",
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-derivation": "customer_identity_map.match_rule of the identifier that resolved the row"
     },
     "salutation": {
       "type": [
