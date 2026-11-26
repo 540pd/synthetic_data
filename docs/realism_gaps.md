@@ -66,3 +66,20 @@ The proposal is to split identity_link into input and output, and to stamp the r
 - Signals and golden then read customer_id directly, which removes about a dozen identity-map lookups. Their output must stay byte-identical.
 
 **When it is picked up.** Record the decision, which reverses "behaviour tables hold identity references, never customer_id". Then change the schemas, mappings, the curated domain build, signals and golden, the workbook, diagrams and Glue notebooks, and prove signals and golden unchanged. Natural timing: with G03 cookie churn and G04 duplicate contacts, which stress the same resolution.
+
+## Proposed model change: client_id (discussed 2026-11-26)
+
+CDF runs in one client environment, so a client_id on every row adds nothing. It is being removed on a separate branch, simple/no-client-id; realism/gaps keeps it until the decision is final.
+
+**Today.** Every harmonized, curated domain and golden table has client_id = cpg_demo, and it is part of the identity keys (identity_link, customer_identity_map). Curated signals has none.
+
+**Why it can go.** It exists for several clients on one platform: tenant separation, ids that might collide across clients, and filtering rows by client. Here there is one client per environment, and the client name is the S3 folder (s3://<bucket>/cpg_demo/raw, harmonized, curated, golden), so everything under it belongs to that client.
+
+**What stays.**
+
+- The client name as one run setting (--client, or read from the S3 prefix), which picks the client's contracts, mappings and value maps.
+- The per-client configuration folders: source_contracts/.../clients/cpg_demo/ and mappings/cpg_demo/.
+- The client name as a constant inside the customer_id formula, so existing customer ids do not change.
+- Lineage: source_system, source_object, source_record_id and as_of_date on every row.
+
+**Watch.** If two client environments ever share one AWS account, name the Athena databases per client. Files that leave S3, such as audience exports, carry the client in the file name or manifest, not on every row.
