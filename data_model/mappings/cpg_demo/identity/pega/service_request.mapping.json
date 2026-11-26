@@ -1,0 +1,83 @@
+{
+  "client": "cpg_demo",
+  "source_system": "pega",
+  "source_object": "service_request",
+  "dataset": "pega_service_request",
+  "source_schema": "data_model/data_schema/harmonized/consumer/consumer_care/pega/service_operations/pega_service_request.schema.json",
+  "canonical_model_version": "0.8.0",
+  "mapping_version": "0.1.0",
+  "record_id": "service_request_id",
+  "value_maps": "data_model/mappings/cpg_demo/value_maps.json",
+  "defaults": {},
+  "stage": "identity",
+  "canonical_domain": "customer",
+  "notes": [
+    "A care case carries no CRM id: the consumer is found through the email (exact match to the Contact) and the phone (linked through the case's email). Consumers not in the CRM stay unresolved."
+  ],
+  "targets": [
+    {
+      "entity": "identity_link",
+      "canonical_domain": "customer",
+      "emit": [
+        {
+          "label": "consumer email",
+          "when": {
+            "not_null": "consumer_email"
+          },
+          "distinct_on": "consumer_email",
+          "columns": {
+            "id_namespace": {
+              "const": "email"
+            },
+            "id_value": {
+              "from": "consumer_email"
+            },
+            "id_value_raw": {
+              "from": "consumer_email"
+            },
+            "id_type": {
+              "const": "contact_point"
+            },
+            "first_seen_at": {
+              "from": "service_request_created_on"
+            }
+          }
+        },
+        {
+          "label": "consumer phone (linked through the case's email)",
+          "when": {
+            "all": [
+              {
+                "not_null": "consumer_phone"
+              },
+              {
+                "not_null": "consumer_email"
+              }
+            ]
+          },
+          "distinct_on": "consumer_phone",
+          "columns": {
+            "id_namespace": {
+              "const": "phone"
+            },
+            "id_value": {
+              "from": "consumer_phone"
+            },
+            "id_value_raw": {
+              "from": "consumer_phone_raw"
+            },
+            "id_type": {
+              "const": "contact_point"
+            },
+            "linked_via": {
+              "template": "email:{consumer_email}"
+            },
+            "first_seen_at": {
+              "from": "service_request_created_on"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

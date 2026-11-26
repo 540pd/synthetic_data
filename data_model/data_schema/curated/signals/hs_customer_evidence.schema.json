@@ -504,6 +504,50 @@
       "brief_requirement": "Trial purchases sent back because they did not suit: exploration that is not becoming a routine",
       "rule": "window(preference_returned_units) >= 2",
       "indicators": "preference_returned_units"
+    },
+    {
+      "use_case": "HS05",
+      "evidence_code": "HS05_CARE_FAVOURITE_QUALITY",
+      "evidence_source": "care",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "A quality disappointment with the favourite, told to care: a reason the favourite is being reconsidered",
+      "rule": "baseline(care_favourite_quality_complaints) + window(care_favourite_quality_complaints) >= 1",
+      "indicators": "care_favourite_quality_complaints"
+    },
+    {
+      "use_case": "HS02",
+      "evidence_code": "HS02_CARE_LARGE_PACK_FIT",
+      "evidence_source": "care",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "Complaints that the large pack no longer fits (too much, goes stale): the ritual's format no longer works",
+      "rule": "baseline(care_large_pack_complaints) + window(care_large_pack_complaints) >= 1",
+      "indicators": "care_large_pack_complaints"
+    },
+    {
+      "use_case": "HS09",
+      "evidence_code": "HS09_CARE_COMPARISON_QUESTIONS",
+      "evidence_source": "care",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "Repeated questions to care comparing products, ingredients or value: weighing a trade-off before committing",
+      "rule": "window(care_product_questions) >= 2",
+      "indicators": "care_product_questions"
+    },
+    {
+      "use_case": "HS05",
+      "evidence_code": "HS05_COUNTER_SERVICE_FAILURE",
+      "evidence_source": "care",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "Repeated service failures with the favourite in the window (damaged, missing, melted, stale): buying it less is explained by the service, not by reconsidering it",
+      "rule": "window(care_favourite_service_failures) >= 2",
+      "indicators": "care_favourite_service_failures"
     }
   ],
   "x-conventions": {
@@ -566,7 +610,8 @@
         "web",
         "orders",
         "profile",
-        "market"
+        "market",
+        "care"
       ],
       "description": "Source platform of the evidence",
       "x-derivation": "hs_evidence_catalog.evidence_source",

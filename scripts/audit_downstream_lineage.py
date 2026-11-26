@@ -221,9 +221,36 @@ def recompute():
         for c in ("sessions", "purchase_sessions", "searches", "product_views", "cart_adds"):
             if not close(r[c], e[c]):
                 mism.append(f"customer_web_activity_monthly {k} {c}: stored {r[c]} recomputed {e[c]}")
+    # consumer care: cases by kind and reason from curated service_case
+    cexp = defaultdict(Counter)
+    for c in rd(CUR / "engagement/service_case.csv"):
+        if not c["customer_id"]:
+            continue
+        e = cexp[(c["customer_id"], c["opened_at"][:7])]
+        e["cases"] += 1
+        e["open_cases"] += c["status"] != "resolved"
+        if c["case_type"] == "complaint":
+            e["complaints"] += 1
+            e[f"{c['reason_category']}_complaints"] += 1
+            e["service_failures"] += c["reason_category"] == "delivery" or c["reason"] in ("melted", "stale")
+        elif c["case_type"] == "enquiry" and c["reason_category"] in ("product_information", "price"):
+            e["product_questions"] += 1
+    cm = {(r["customer_id"], r["month"]): r for r in rd(CUR / "signals/customer_service_monthly.csv")}
+    for k, e in cexp.items():
+        checked["customer_service_monthly rows"] += 1
+        r = cm.get(k)
+        if r is None:
+            mism.append(f"customer_service_monthly missing {k}")
+            continue
+        for c in ("cases", "open_cases", "complaints", "delivery_complaints", "quality_complaints", "packaging_complaints", "service_failures", "product_questions"):
+            if not close(r[c], e[c]):
+                mism.append(f"customer_service_monthly {k} {c}: stored {r[c]} recomputed {e[c]}")
+    if set(cm) - set(cexp):
+        mism.append(f"customer_service_monthly rows with no cases behind them: {sorted(set(cm) - set(cexp))[:3]}")
     # indicators: every sum-based formula from the monthly tables
     base, win = periods()
-    monthly = {t: defaultdict(list) for t in ("customer_web_activity_monthly", "customer_content_theme_monthly", "customer_purchase_monthly")}
+    monthly = {t: defaultdict(list) for t in ("customer_web_activity_monthly", "customer_content_theme_monthly", "customer_purchase_monthly",
+                                              "customer_service_monthly")}
     for t in monthly:
         for r in rd(CUR / f"signals/{t}.csv"):
             monthly[t][r["customer_id"]].append(r)
@@ -310,7 +337,7 @@ def recompute():
                     mism.append(f"customer_features {f['customer_id']} {key}: {f[key]!r} vs signal_change {want!r}")
     # every customer id resolves
     for t in ("customer_web_activity_monthly", "customer_content_theme_monthly", "customer_purchase_monthly", "customer_purchase_mix_monthly",
-              "customer_signal_change", "hs_customer_evidence"):
+              "customer_service_monthly", "customer_signal_change", "hs_customer_evidence"):
         bad = {r["customer_id"] for r in rd(CUR / f"signals/{t}.csv")} - set(reg)
         checked["customer ids resolved"] += 1
         if bad:

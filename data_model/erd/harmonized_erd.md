@@ -15,6 +15,10 @@ erDiagram
         string contact_id PK
         string column_count "69 columns"
     }
+    pega_service_request {
+        string service_request_id PK
+        string column_count "35 columns"
+    }
     salesforce_order {
         string order_id PK
         string bill_to_contact_id FK

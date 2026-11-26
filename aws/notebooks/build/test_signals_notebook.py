@@ -1,5 +1,5 @@
 """Run the signals notebook against a fake S3 holding the curated domain tables (no Google Trends table);
-compare the 6 signal tables with the repo's data/curated/signals reference build."""
+compare the 7 signal tables with the repo's data/curated/signals reference build."""
 import io, json, shutil, sys, tempfile, types
 from pathlib import Path
 

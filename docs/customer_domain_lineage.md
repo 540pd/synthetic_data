@@ -6,27 +6,27 @@ Every curated row also carries `source_system`, `source_object`, `source_record_
 
 | Table | Rows × cols | Grain | Built from |
 | --- | --- | --- | --- |
-| [individual](#individual) | 180 × 21 | one row per person record per source | contact |
-| [identity_link](#identity-link) | 3,293 × 14 | one row per identifier value per namespace per source object that observed it (the same identifier seen by two sources = two observations; resolution merges them) | contact, salesforce_order, salesforce_user, clickstream_events |
-| [contact_point](#contact-point) | 720 × 24 | one row per contact point per source record | contact |
-| [consent](#consent) | 1,254 × 15 | one row per subject x channel x purpose x state (Contact: latest state as delivered; web: one row per change of state, captured_at = first visit with that state, last_seen_at = last visit that confirmed it) | contact, clickstream_events |
-| [profile_attribute](#profile-attribute) | 1,140 × 13 | one row per individual x attribute x value x valid_from (multi-select values exploded) | contact |
-| [login](#login) | 184 × 17 | one row per login account per source | salesforce_user |
-| [loyalty_membership](#loyalty-membership) | 140 × 17 | one row per individual x programme x state as delivered (history kept by valid_from; valid_to is derived in curated) | contact |
-| [customer_identity_map](#customer-identity-map) | 2,340 × 13 | one row per identifier (id_namespace x id_value) | identity resolution |
-| [customer_registry](#customer-registry) | 190 × 9 | one row per customer_id | identity resolution |
+| [individual](#individual) | 190 × 21 | one row per person record per source | contact |
+| [identity_link](#identity-link) | 3,741 × 14 | one row per identifier value per namespace per source object that observed it (the same identifier seen by two sources = two observations; resolution merges them) | pega_service_request, contact, salesforce_order, salesforce_user, clickstream_events |
+| [contact_point](#contact-point) | 760 × 24 | one row per contact point per source record | contact |
+| [consent](#consent) | 1,332 × 15 | one row per subject x channel x purpose x state (Contact: latest state as delivered; web: one row per change of state, captured_at = first visit with that state, last_seen_at = last visit that confirmed it) | contact, clickstream_events |
+| [profile_attribute](#profile-attribute) | 1,210 × 13 | one row per individual x attribute x value x valid_from (multi-select values exploded) | contact |
+| [login](#login) | 194 × 17 | one row per login account per source | salesforce_user |
+| [loyalty_membership](#loyalty-membership) | 150 × 17 | one row per individual x programme x state as delivered (history kept by valid_from; valid_to is derived in curated) | contact |
+| [customer_identity_map](#customer-identity-map) | 2,617 × 13 | one row per identifier (id_namespace x id_value) | identity resolution |
+| [customer_registry](#customer-registry) | 200 × 9 | one row per customer_id | identity resolution |
 
 ## individual
 
 A person as one source system knows them: name and stable demographics.
 
-**Grain:** one row per person record per source. **Key:** individual_id. **Size:** 180 rows × 21 columns.
+**Grain:** one row per person record per source. **Key:** individual_id. **Size:** 190 rows × 21 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | one row per source row | curated | contact | every row |  | 180 |
+| 1 | one row per source row | curated | contact | every row |  | 190 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -59,92 +59,105 @@ A person as one source system knows them: name and stable demographics.
 
 Every identifier any source holds for a person, normalised, one row per sighting: the identity stage's working data (input to resolution), kept for audit and debugging but not published as a curated table or in Athena. customer_identity_map is the published identity table (it records which sources saw each identifier and how often).
 
-**Grain:** one row per identifier value per namespace per source object that observed it (the same identifier seen by two sources = two observations; resolution merges them). **Key:** id_namespace, id_value, source_system, source_object. **Size:** 3,293 rows × 14 columns.
+**Grain:** one row per identifier value per namespace per source object that observed it (the same identifier seen by two sources = two observations; resolution merges them). **Key:** id_namespace, id_value, source_system, source_object. **Size:** 3,741 rows × 14 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | contact id (anchor namespace) | identity | contact | every row |  | 180 |
-| 2 | email | identity | contact | email is present |  | 180 |
-| 3 | mobile phone | identity | contact | mobile_phone is present |  | 180 |
-| 4 | buyer contact id (18-char ids normalised) | identity | salesforce_order | bill_to_contact_id is present | bill_to_contact_id | 177 |
-| 5 | web transaction id (links guest web orders through the browser) | identity | salesforce_order | sales_channel = web AND order_reference_number is present |  | 776 |
-| 6 | user id | identity | salesforce_user | every row |  | 184 |
-| 7 | username | identity | salesforce_user | username is present |  | 184 |
-| 8 | browser (GA client id); prefers a logged-in event so the login link is captured | identity | clickstream_events | every row | ga_client_id | 238 |
-| 9 | platform user id | identity | clickstream_events | web_user_id is present | web_user_id | 180 |
-| 10 | device / platform profile | identity | clickstream_events | device_id is present | device_id | 238 |
-| 11 | web transaction id (purchase) | identity | clickstream_events | event_name = purchase | event_transaction_id | 776 |
+| 1 | consumer email | identity | pega_service_request | consumer_email is present | consumer_email | 103 |
+| 2 | consumer phone (linked through the case's email) | identity | pega_service_request | consumer_phone is present AND consumer_email is present | consumer_phone | 103 |
+| 3 | contact id (anchor namespace) | identity | contact | every row |  | 190 |
+| 4 | email | identity | contact | email is present |  | 190 |
+| 5 | mobile phone | identity | contact | mobile_phone is present |  | 190 |
+| 6 | buyer contact id (18-char ids normalised) | identity | salesforce_order | bill_to_contact_id is present | bill_to_contact_id | 187 |
+| 7 | web transaction id (links guest web orders through the browser) | identity | salesforce_order | sales_channel = web AND order_reference_number is present |  | 846 |
+| 8 | user id | identity | salesforce_user | every row |  | 194 |
+| 9 | username | identity | salesforce_user | username is present |  | 194 |
+| 10 | browser (GA client id); prefers a logged-in event so the login link is captured | identity | clickstream_events | every row | ga_client_id | 254 |
+| 11 | platform user id | identity | clickstream_events | web_user_id is present | web_user_id | 190 |
+| 12 | device / platform profile | identity | clickstream_events | device_id is present | device_id | 254 |
+| 13 | web transaction id (purchase) | identity | clickstream_events | event_name = purchase | event_transaction_id | 846 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
 | # | Curated column | Curated rule | Harmonized column (rule) | Raw field (type) | Example raw → harmonized → curated |
 | --- | --- | --- | --- | --- | --- |
-| 1 | id_namespace | fixed value 'salesforce.contact_id' | — | — | salesforce.contact_id |
-| 1 | id_value | contact_id | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → 00380000P09U004 |
-| 1 | id_value_raw | contact_id | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → 00380000P09U004 |
-| 1 | id_type | fixed value 'person_key' | — | — | person_key |
-| 1 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z |
-| 2 | id_namespace | fixed value 'email' | — | — | email |
-| 2 | id_value | email | email (trim, lower) | Email (email) | veronica.harrison.p0904@example.com → veronica.harrison.p0904@example.com → veronica.harrison.p0904@example.com |
-| 2 | id_value_raw | email | email (trim, lower) | Email (email) | veronica.harrison.p0904@example.com → veronica.harrison.p0904@example.com → veronica.harrison.p0904@example.com |
+| 1 | id_namespace | fixed value 'email' | — | — | email |
+| 1 | id_value | consumer_email | consumer_email (trim, lower) | consumer_email (email) | timothy.barrera.p0105@example.com → timothy.barrera.p0105@example.com → timothy.barrera.p0105@example.com |
+| 1 | id_value_raw | consumer_email | consumer_email (trim, lower) | consumer_email (email) | timothy.barrera.p0105@example.com → timothy.barrera.p0105@example.com → timothy.barrera.p0105@example.com |
+| 1 | id_type | fixed value 'contact_point' | — | — | contact_point |
+| 1 | first_seen_at | service_request_created_on | service_request_created_on (to_datetime_utc) | service_request_created_on (datetime) | 2026-11-02 03:10:16 → 2026-11-02T03:10:16Z → 2026-11-02T03:10:16Z |
+| 2 | id_namespace | fixed value 'phone' | — | — | phone |
+| 2 | id_value | consumer_phone | consumer_phone (e164) | consumer_phone (phone) | 512-555-0105 → +15125550105 → +15125550105 |
+| 2 | id_value_raw | consumer_phone_raw | consumer_phone_raw (copied) | consumer_phone (phone) | 512-555-0105 → 512-555-0105 → 512-555-0105 |
 | 2 | id_type | fixed value 'contact_point' | — | — | contact_point |
-| 2 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
-| 2 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z |
-| 3 | id_namespace | fixed value 'phone' | — | — | phone |
-| 3 | id_value | mobile_phone | mobile_phone (e164) | MobilePhone (phone) | 212-555-5904 → +12125555904 → +12125555904 |
-| 3 | id_value_raw | mobile_phone_raw | mobile_phone_raw (copied) | MobilePhone (phone) | 212-555-5904 → 212-555-5904 → 212-555-5904 |
-| 3 | id_type | fixed value 'contact_point' | — | — | contact_point |
-| 3 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
+| 2 | linked_via | pattern email:{consumer_email} | consumer_email (trim, lower) | consumer_email (email) | timothy.barrera.p0105@example.com → timothy.barrera.p0105@example.com → email:timothy.barrera.p0105@example.com |
+| 2 | first_seen_at | service_request_created_on | service_request_created_on (to_datetime_utc) | service_request_created_on (datetime) | 2026-11-02 03:10:16 → 2026-11-02T03:10:16Z → 2026-11-02T03:10:16Z |
+| 3 | id_namespace | fixed value 'salesforce.contact_id' | — | — | salesforce.contact_id |
+| 3 | id_value | contact_id | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → 00380000P09U004 |
+| 3 | id_value_raw | contact_id | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → 00380000P09U004 |
+| 3 | id_type | fixed value 'person_key' | — | — | person_key |
 | 3 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z |
-| 4 | id_namespace | fixed value 'salesforce.contact_id' | — | — | salesforce.contact_id |
-| 4 | id_value | bill_to_contact_id | bill_to_contact_id (trim, left 15) | BillToContactId (reference) | 00380000P09U004 → 00380000P09U004 → 00380000P09U004 |
-| 4 | id_value_raw | bill_to_contact_id_raw | bill_to_contact_id_raw (copied) | BillToContactId (reference) | 00380000P09U004 → 00380000P09U004 → 00380000P09U004 |
-| 4 | id_type | fixed value 'person_key' | — | — | person_key |
-| 4 | first_seen_at | ordered_date | ordered_date (to_datetime_utc) | OrderedDate (datetime) | 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z |
-| 5 | id_namespace | fixed value 'web.transaction_id' | — | — | web.transaction_id |
-| 5 | id_value | order_reference_number | order_reference_number (trim) | OrderReferenceNumber (string) | WEBORD-0900003 → WEBORD-0900003 → WEBORD-0900003 |
-| 5 | id_value_raw | order_reference_number | order_reference_number (trim) | OrderReferenceNumber (string) | WEBORD-0900003 → WEBORD-0900003 → WEBORD-0900003 |
-| 5 | id_type | fixed value 'transaction_ref' | — | — | transaction_ref |
-| 5 | linked_via | bill_to_contact_id -> prefix salesforce.contact_id: | bill_to_contact_id (trim, left 15) | BillToContactId (reference) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
-| 5 | first_seen_at | ordered_date | ordered_date (to_datetime_utc) | OrderedDate (datetime) | 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z |
-| 6 | id_namespace | fixed value 'salesforce.user_id' | — | — | salesforce.user_id |
-| 6 | id_value | user_id | user_id (trim) | Id (id) | 00580000P09U004 → 00580000P09U004 → 00580000P09U004 |
-| 6 | id_value_raw | user_id | user_id (trim) | Id (id) | 00580000P09U004 → 00580000P09U004 → 00580000P09U004 |
-| 6 | id_type | fixed value 'login_key' | — | — | login_key |
-| 6 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | contactid (reference) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
-| 6 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | 2024-04-13 18:00:49.000000 UTC → 2024-04-13T18:00:49Z → 2024-04-13T18:00:49Z |
-| 7 | id_namespace | fixed value 'salesforce.username' | — | — | salesforce.username |
-| 7 | id_value | username | username (trim, lower) | Username (string) | veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo |
-| 7 | id_value_raw | username | username (trim, lower) | Username (string) | veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo |
-| 7 | id_type | fixed value 'login_key' | — | — | login_key |
-| 7 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | contactid (reference) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
-| 7 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | 2024-04-13 18:00:49.000000 UTC → 2024-04-13T18:00:49Z → 2024-04-13T18:00:49Z |
-| 8 | id_namespace | fixed value 'web.ga_client_id' | — | — | web.ga_client_id |
-| 8 | id_value | ga_client_id | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | 163093966.1754448912 → 163093966.1754448912 → 163093966.1754448912 |
-| 8 | id_value_raw | ga_client_id | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | 163093966.1754448912 → 163093966.1754448912 → 163093966.1754448912 |
-| 8 | id_type | fixed value 'cookie' | — | — | cookie |
-| 8 | linked_via | pattern salesforce.user_id:{login_user_id} | login_user_id (trim) | userProperties{userid} (nested) | 00580000P09U004 → 00580000P09U004 → salesforce.user_id:00580000P09U004 |
-| 8 | first_seen_at | event_ts | event_ts (to_datetime_utc) | event_ts (datetime) | 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z |
-| 9 | id_namespace | fixed value 'web.user_id' | — | — | web.user_id |
-| 9 | id_value | web_user_id | web_user_id (trim) | userId (string) | WEB-09004 → WEB-09004 → WEB-09004 |
-| 9 | id_value_raw | web_user_id | web_user_id (trim) | userId (string) | WEB-09004 → WEB-09004 → WEB-09004 |
-| 9 | id_type | fixed value 'person_key' | — | — | person_key |
-| 9 | linked_via | pattern salesforce.user_id:{login_user_id} | login_user_id (trim) | userProperties{userid} (nested) | 00580000P09U004 → 00580000P09U004 → salesforce.user_id:00580000P09U004 |
-| 9 | first_seen_at | event_ts | event_ts (to_datetime_utc) | event_ts (datetime) | 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z |
-| 10 | id_namespace | fixed value 'web.device_id' | — | — | web.device_id |
-| 10 | id_value | device_id | device_id (trim) | rdUserId (string) | RD-10196 → RD-10196 → RD-10196 |
-| 10 | id_value_raw | device_id | device_id (trim) | rdUserId (string) | RD-10196 → RD-10196 → RD-10196 |
-| 10 | id_type | fixed value 'device' | — | — | device |
-| 10 | linked_via | pattern web.ga_client_id:{ga_client_id} | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | 163093966.1754448912 → 163093966.1754448912 → web.ga_client_id:163093966.1754448912 |
+| 4 | id_namespace | fixed value 'email' | — | — | email |
+| 4 | id_value | email | email (trim, lower) | Email (email) | veronica.harrison.p0904@example.com → veronica.harrison.p0904@example.com → veronica.harrison.p0904@example.com |
+| 4 | id_value_raw | email | email (trim, lower) | Email (email) | veronica.harrison.p0904@example.com → veronica.harrison.p0904@example.com → veronica.harrison.p0904@example.com |
+| 4 | id_type | fixed value 'contact_point' | — | — | contact_point |
+| 4 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
+| 4 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z |
+| 5 | id_namespace | fixed value 'phone' | — | — | phone |
+| 5 | id_value | mobile_phone | mobile_phone (e164) | MobilePhone (phone) | 212-555-5904 → +12125555904 → +12125555904 |
+| 5 | id_value_raw | mobile_phone_raw | mobile_phone_raw (copied) | MobilePhone (phone) | 212-555-5904 → 212-555-5904 → 212-555-5904 |
+| 5 | id_type | fixed value 'contact_point' | — | — | contact_point |
+| 5 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
+| 5 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z |
+| 6 | id_namespace | fixed value 'salesforce.contact_id' | — | — | salesforce.contact_id |
+| 6 | id_value | bill_to_contact_id | bill_to_contact_id (trim, left 15) | BillToContactId (reference) | 00380000P09U004 → 00380000P09U004 → 00380000P09U004 |
+| 6 | id_value_raw | bill_to_contact_id_raw | bill_to_contact_id_raw (copied) | BillToContactId (reference) | 00380000P09U004 → 00380000P09U004 → 00380000P09U004 |
+| 6 | id_type | fixed value 'person_key' | — | — | person_key |
+| 6 | first_seen_at | ordered_date | ordered_date (to_datetime_utc) | OrderedDate (datetime) | 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z |
+| 7 | id_namespace | fixed value 'web.transaction_id' | — | — | web.transaction_id |
+| 7 | id_value | order_reference_number | order_reference_number (trim) | OrderReferenceNumber (string) | WEBORD-0900003 → WEBORD-0900003 → WEBORD-0900003 |
+| 7 | id_value_raw | order_reference_number | order_reference_number (trim) | OrderReferenceNumber (string) | WEBORD-0900003 → WEBORD-0900003 → WEBORD-0900003 |
+| 7 | id_type | fixed value 'transaction_ref' | — | — | transaction_ref |
+| 7 | linked_via | bill_to_contact_id -> prefix salesforce.contact_id: | bill_to_contact_id (trim, left 15) | BillToContactId (reference) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
+| 7 | first_seen_at | ordered_date | ordered_date (to_datetime_utc) | OrderedDate (datetime) | 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z |
+| 8 | id_namespace | fixed value 'salesforce.user_id' | — | — | salesforce.user_id |
+| 8 | id_value | user_id | user_id (trim) | Id (id) | 00580000P09U004 → 00580000P09U004 → 00580000P09U004 |
+| 8 | id_value_raw | user_id | user_id (trim) | Id (id) | 00580000P09U004 → 00580000P09U004 → 00580000P09U004 |
+| 8 | id_type | fixed value 'login_key' | — | — | login_key |
+| 8 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | contactid (reference) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
+| 8 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | 2024-04-13 18:00:49.000000 UTC → 2024-04-13T18:00:49Z → 2024-04-13T18:00:49Z |
+| 9 | id_namespace | fixed value 'salesforce.username' | — | — | salesforce.username |
+| 9 | id_value | username | username (trim, lower) | Username (string) | veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo |
+| 9 | id_value_raw | username | username (trim, lower) | Username (string) | veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo |
+| 9 | id_type | fixed value 'login_key' | — | — | login_key |
+| 9 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | contactid (reference) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
+| 9 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | 2024-04-13 18:00:49.000000 UTC → 2024-04-13T18:00:49Z → 2024-04-13T18:00:49Z |
+| 10 | id_namespace | fixed value 'web.ga_client_id' | — | — | web.ga_client_id |
+| 10 | id_value | ga_client_id | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | 163093966.1754448912 → 163093966.1754448912 → 163093966.1754448912 |
+| 10 | id_value_raw | ga_client_id | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | 163093966.1754448912 → 163093966.1754448912 → 163093966.1754448912 |
+| 10 | id_type | fixed value 'cookie' | — | — | cookie |
+| 10 | linked_via | pattern salesforce.user_id:{login_user_id} | login_user_id (trim) | userProperties{userid} (nested) | 00580000P09U004 → 00580000P09U004 → salesforce.user_id:00580000P09U004 |
 | 10 | first_seen_at | event_ts | event_ts (to_datetime_utc) | event_ts (datetime) | 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z |
-| 11 | id_namespace | fixed value 'web.transaction_id' | — | — | web.transaction_id |
-| 11 | id_value | event_transaction_id | event_transaction_id (trim) | eventProperties{transaction_id} (nested) | WEBORD-0900003 → WEBORD-0900003 → WEBORD-0900003 |
-| 11 | id_value_raw | event_transaction_id | event_transaction_id (trim) | eventProperties{transaction_id} (nested) | WEBORD-0900003 → WEBORD-0900003 → WEBORD-0900003 |
-| 11 | id_type | fixed value 'transaction_ref' | — | — | transaction_ref |
-| 11 | linked_via | pattern web.ga_client_id:{ga_client_id} | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | 163093966.1754448912 → 163093966.1754448912 → web.ga_client_id:163093966.1754448912 |
-| 11 | first_seen_at | event_ts | event_ts (to_datetime_utc) | event_ts (datetime) | 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z |
+| 11 | id_namespace | fixed value 'web.user_id' | — | — | web.user_id |
+| 11 | id_value | web_user_id | web_user_id (trim) | userId (string) | WEB-09004 → WEB-09004 → WEB-09004 |
+| 11 | id_value_raw | web_user_id | web_user_id (trim) | userId (string) | WEB-09004 → WEB-09004 → WEB-09004 |
+| 11 | id_type | fixed value 'person_key' | — | — | person_key |
+| 11 | linked_via | pattern salesforce.user_id:{login_user_id} | login_user_id (trim) | userProperties{userid} (nested) | 00580000P09U004 → 00580000P09U004 → salesforce.user_id:00580000P09U004 |
+| 11 | first_seen_at | event_ts | event_ts (to_datetime_utc) | event_ts (datetime) | 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z |
+| 12 | id_namespace | fixed value 'web.device_id' | — | — | web.device_id |
+| 12 | id_value | device_id | device_id (trim) | rdUserId (string) | RD-10196 → RD-10196 → RD-10196 |
+| 12 | id_value_raw | device_id | device_id (trim) | rdUserId (string) | RD-10196 → RD-10196 → RD-10196 |
+| 12 | id_type | fixed value 'device' | — | — | device |
+| 12 | linked_via | pattern web.ga_client_id:{ga_client_id} | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | 163093966.1754448912 → 163093966.1754448912 → web.ga_client_id:163093966.1754448912 |
+| 12 | first_seen_at | event_ts | event_ts (to_datetime_utc) | event_ts (datetime) | 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z |
+| 13 | id_namespace | fixed value 'web.transaction_id' | — | — | web.transaction_id |
+| 13 | id_value | event_transaction_id | event_transaction_id (trim) | eventProperties{transaction_id} (nested) | WEBORD-0900003 → WEBORD-0900003 → WEBORD-0900003 |
+| 13 | id_value_raw | event_transaction_id | event_transaction_id (trim) | eventProperties{transaction_id} (nested) | WEBORD-0900003 → WEBORD-0900003 → WEBORD-0900003 |
+| 13 | id_type | fixed value 'transaction_ref' | — | — | transaction_ref |
+| 13 | linked_via | pattern web.ga_client_id:{ga_client_id} | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | 163093966.1754448912 → 163093966.1754448912 → web.ga_client_id:163093966.1754448912 |
+| 13 | first_seen_at | event_ts | event_ts (to_datetime_utc) | event_ts (datetime) | 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z |
 
 **Set from the identity stage** (scripts/build_identity.py runs before the curated domain).
 
@@ -159,18 +172,18 @@ Every identifier any source holds for a person, normalised, one row per sighting
 
 A way to reach a person: an email, a phone number or a postal address.
 
-**Grain:** one row per contact point per source record. **Key:** contact_point_id. **Size:** 720 rows × 24 columns.
+**Grain:** one row per contact point per source record. **Key:** contact_point_id. **Size:** 760 rows × 24 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | primary email | curated | contact | email is present |  | 180 |
-| 2 | phone | curated | contact | phone is present |  | 180 |
-| 3 | mobile | curated | contact | mobile_phone is present |  | 180 |
+| 1 | primary email | curated | contact | email is present |  | 190 |
+| 2 | phone | curated | contact | phone is present |  | 190 |
+| 3 | mobile | curated | contact | mobile_phone is present |  | 190 |
 | 4 | home phone | curated | contact | home_phone is present |  | 0 |
 | 5 | other phone | curated | contact | other_phone is present |  | 0 |
-| 6 | mailing address | curated | contact | any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is present |  | 180 |
+| 6 | mailing address | curated | contact | any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is present |  | 190 |
 | 7 | other address | curated | contact | any of other_street, other_city, other_postal_code, other_country is present |  | 0 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
@@ -250,18 +263,18 @@ A way to reach a person: an email, a phone number or a postal address.
 
 A permission state for a channel and purpose, with when it was captured. The subject is a person record or, for web consent, a browser.
 
-**Grain:** one row per subject x channel x purpose x state (Contact: latest state as delivered; web: one row per change of state, captured_at = first visit with that state, last_seen_at = last visit that confirmed it). **Key:** consent_id. **Size:** 1,254 rows × 15 columns.
+**Grain:** one row per subject x channel x purpose x state (Contact: latest state as delivered; web: one row per change of state, captured_at = first visit with that state, last_seen_at = last visit that confirmed it). **Key:** consent_id. **Size:** 1,332 rows × 15 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | email marketing (opt-out flag) | curated | contact | has_opted_out_of_email is present |  | 180 |
-| 2 | phone marketing (do not call) | curated | contact | do_not_call is present |  | 180 |
-| 3 | marketing opt-in (all channels) | curated | contact | marketing_opt_in is present |  | 180 |
-| 4 | web consent (state changes only): analytics | curated | clickstream_events | consent_analytics is present | visit_id | 2,179 |
-| 5 | web consent (state changes only): personalization | curated | clickstream_events | consent_personalization is present | visit_id | 2,179 |
-| 6 | web consent (state changes only): advertising | curated | clickstream_events | consent_advertising is present | visit_id | 2,179 |
+| 1 | email marketing (opt-out flag) | curated | contact | has_opted_out_of_email is present |  | 190 |
+| 2 | phone marketing (do not call) | curated | contact | do_not_call is present |  | 190 |
+| 3 | marketing opt-in (all channels) | curated | contact | marketing_opt_in is present |  | 190 |
+| 4 | web consent (state changes only): analytics | curated | clickstream_events | consent_analytics is present | visit_id | 2,337 |
+| 5 | web consent (state changes only): personalization | curated | clickstream_events | consent_personalization is present | visit_id | 2,337 |
+| 6 | web consent (state changes only): advertising | curated | clickstream_events | consent_advertising is present | visit_id | 2,337 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -324,18 +337,18 @@ A permission state for a channel and purpose, with when it was captured. The sub
 
 Self-declared attributes that vary by client (preferences, category interest, household, life stage, channel preference), time-stamped so changes can be detected. Names and values come from profile_attribute_catalog.csv. Programme facts such as loyalty live in their own entities.
 
-**Grain:** one row per individual x attribute x value x valid_from (multi-select values exploded). **Key:** individual_id, attribute_name, attribute_value, valid_from. **Size:** 1,140 rows × 13 columns.
+**Grain:** one row per individual x attribute x value x valid_from (multi-select values exploded). **Key:** individual_id, attribute_name, attribute_value, valid_from. **Size:** 1,210 rows × 13 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | declared preferences (multi-select) | curated | contact | declared_preferences is present | split declared_preferences on ';' | 170 |
-| 2 | preferred categories (multi-select) | curated | contact | preferred_category is present | split preferred_category on ';' | 250 |
-| 3 | household type | curated | contact | household_type is present |  | 180 |
-| 4 | household size | curated | contact | household_size is present |  | 180 |
-| 5 | life stage | curated | contact | life_stage is present |  | 180 |
-| 6 | preferred channel | curated | contact | preferred_channel is present |  | 180 |
+| 1 | declared preferences (multi-select) | curated | contact | declared_preferences is present | split declared_preferences on ';' | 190 |
+| 2 | preferred categories (multi-select) | curated | contact | preferred_category is present | split preferred_category on ';' | 260 |
+| 3 | household type | curated | contact | household_type is present |  | 190 |
+| 4 | household size | curated | contact | household_size is present |  | 190 |
+| 5 | life stage | curated | contact | life_stage is present |  | 190 |
+| 6 | preferred channel | curated | contact | preferred_channel is present |  | 190 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -401,13 +414,13 @@ Self-declared attributes that vary by client (preferences, category interest, ho
 
 An online account a person uses to sign in (web, app, portal).
 
-**Grain:** one row per login account per source. **Key:** login_id. **Size:** 184 rows × 17 columns.
+**Grain:** one row per login account per source. **Key:** login_id. **Size:** 194 rows × 17 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | one row per source row | curated | salesforce_user | every row |  | 184 |
+| 1 | one row per source row | curated | salesforce_user | every row |  | 194 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -436,13 +449,13 @@ An online account a person uses to sign in (web, app, portal).
 
 A person's membership of a loyalty programme and its state over time (enrolled, tier changes, lapse, rejoin). A system-of-record fact, kept apart from self-declared profile attributes.
 
-**Grain:** one row per individual x programme x state as delivered (history kept by valid_from; valid_to is derived in curated). **Key:** membership_id, valid_from. **Size:** 140 rows × 17 columns.
+**Grain:** one row per individual x programme x state as delivered (history kept by valid_from; valid_to is derived in curated). **Key:** membership_id, valid_from. **Size:** 150 rows × 17 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | loyalty membership (Contact.Loyalty_Program__c delivered) | curated | contact | loyalty_program is present |  | 140 |
+| 1 | loyalty membership (Contact.Loyalty_Program__c delivered) | curated | contact | loyalty_program is present |  | 150 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -474,7 +487,7 @@ A person's membership of a loyalty programme and its state over time (enrolled, 
 
 Every identifier any source holds, merged across observing sources and resolved to a customer.
 
-**Grain:** one row per identifier (id_namespace x id_value). **Key:** id_namespace, id_value. **Size:** 2,340 rows × 13 columns.
+**Grain:** one row per identifier (id_namespace x id_value). **Key:** id_namespace, id_value. **Size:** 2,617 rows × 13 columns.
 
 **Built by:** identity resolution over identity_link + individual (scripts/build_curated_domain.py).
 
@@ -499,7 +512,7 @@ Every identifier any source holds, merged across observing sources and resolved 
 
 One row per resolved customer: what anchors it and whether it is known or anonymous.
 
-**Grain:** one row per customer_id. **Key:** customer_id. **Size:** 190 rows × 9 columns.
+**Grain:** one row per customer_id. **Key:** customer_id. **Size:** 200 rows × 9 columns.
 
 **Built by:** one row per resolved customer of customer_identity_map (scripts/build_curated_domain.py).
 

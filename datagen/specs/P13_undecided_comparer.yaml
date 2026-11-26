@@ -52,7 +52,13 @@ phases:
 # Segment realism: comparers put items in the cart and take them out again while they weigh options.
 returns: {remove_from_cart_rate: 0.35}
 
+# Consumer care (Pega): comparing options with care - which is healthier, what is in it
+care:
+  - {phase: window, reason: question_compare, cases: [1, 2]}
+  - {phase: window, reason: question_ingredients}
+
 constraints:
+  window.care_product_information_cases: ">= 2"         # HS09_CARE_COMPARISON_QUESTIONS
   baseline.orders: ">= 3"
   window.orders: "<= 1"                                  # HS09_ORD_HESITATION (orders declining)
   window.abandoned_cart_adds: ">= 4"                     # HS09_WEB_CART_NO_BUY (>= 3, with margin)
@@ -67,7 +73,7 @@ boundary:
     window.abandoned_cart_adds: "== 3"
 
 expect:
-  must_trigger: [HS09_WEB_CART_NO_BUY, HS09_WEB_ALTERNATING_VIEWS, HS09_WEB_QUESTIONS, HS09_ORD_HESITATION]
+  must_trigger: [HS09_CARE_COMPARISON_QUESTIONS, HS09_WEB_CART_NO_BUY, HS09_WEB_ALTERNATING_VIEWS, HS09_WEB_QUESTIONS, HS09_ORD_HESITATION]
   must_not: [HS09_COUNTER_TREATS_CONTINUE, HS01_ORD_CONTINUED_TREATS]
   golden: {hs09_status: supported, audience: hs09_undecided_comparers, need_state.primary_use_case: HS09,
            need_state.confidence: high, hs01_status: "!supported", hs02_status: "!supported",

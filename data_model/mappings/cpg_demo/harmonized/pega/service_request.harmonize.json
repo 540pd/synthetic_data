@@ -1,0 +1,146 @@
+{
+  "dataset": "pega_service_request",
+  "source_contract": "data_model/data_schema/raw/consumer/consumer_care/pega/service_operations/pega_service_request.schema.json",
+  "record_id": "service_request_id",
+  "primary_key": [
+    "service_request_id"
+  ],
+  "columns": {
+    "channel": {
+      "expr": {
+        "from": "contact_origin_l1_desc",
+        "transform": [
+          "trim",
+          {
+            "map": "case_channel"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Contact channel (shared value list)",
+      "allowed_values": [
+        "chat",
+        "email",
+        "phone",
+        "social",
+        "web_form"
+      ]
+    },
+    "case_type": {
+      "expr": {
+        "from": "reason_code_level_0",
+        "transform": [
+          "trim",
+          {
+            "map": "case_type"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Kind of contact: complaint / enquiry / compliment",
+      "allowed_values": [
+        "complaint",
+        "compliment",
+        "enquiry"
+      ]
+    },
+    "reason_category": {
+      "expr": {
+        "from": "reason_code_category",
+        "transform": [
+          "trim",
+          {
+            "map": "case_reason_category"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Reason category (shared value list)",
+      "allowed_values": [
+        "delivery",
+        "packaging",
+        "price",
+        "product_information",
+        "quality",
+        "returns"
+      ]
+    },
+    "reason": {
+      "expr": {
+        "from": "reason_code",
+        "transform": [
+          "trim",
+          {
+            "map": "case_reason"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Reason (shared value list; the Pega reason tree leaf)",
+      "allowed_values": [
+        "bloom",
+        "damaged_in_transit",
+        "ingredients_nutrition",
+        "item_missing",
+        "melted",
+        "not_resealable",
+        "pack_too_large",
+        "price_value",
+        "product_comparison",
+        "return_request",
+        "stale",
+        "taste_changed",
+        "wrong_item"
+      ]
+    },
+    "status": {
+      "expr": {
+        "from": "service_request_status",
+        "transform": [
+          "trim",
+          {
+            "map": "case_status"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Case status: open / pending / resolved",
+      "allowed_values": [
+        "open",
+        "pending",
+        "resolved"
+      ]
+    },
+    "resolution": {
+      "expr": {
+        "from": "resolution_type",
+        "transform": [
+          "trim",
+          {
+            "map": "case_resolution"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "How the case was resolved",
+      "allowed_values": [
+        "coupon",
+        "information",
+        "none",
+        "refund",
+        "replacement",
+        "return_label"
+      ]
+    },
+    "consumer_phone_raw": {
+      "expr": {
+        "from": "consumer_phone"
+      },
+      "type": "string",
+      "description": "consumer_phone exactly as delivered (the E.164 value is in consumer_phone)"
+    }
+  },
+  "defaults": {
+    "e164_country_from": "consumer_country"
+  }
+}

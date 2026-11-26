@@ -31,7 +31,7 @@ DM = ROOT / "data_model"
 SCH = DM / "data_schema"
 MAP = DM / "mappings" / "cpg_demo"
 OUT = DM / "CDF_Data_Model_Detailed.xlsx"
-VERSION = "2.9"
+VERSION = "3.0"
 AS_OF = date.today().isoformat()
 DOC_URL = "https://claude.ai/artifact/N278hi3tNujqAwHQEfM8Ak"
 CLIENT = "cpg_demo"
@@ -54,9 +54,9 @@ RAW_IN_SCOPE = {  # raw/harmonized table -> (source system label, source object,
     "salesforce_order": ("Salesforce", "Order", "Consumer orders: buyer (BillToContactId), channel, status, amounts, promotion, web transaction reference."),
     "salesforce_order_item": ("Salesforce", "OrderItem", "Order lines: product, quantity, unit and list price, discount."),
     "clickstream_events": ("Web analytics", "event", "Web events with nested session, page, device, geo and consent blocks and key-value property lists."),
+    "pega_service_request": ("Pega", "service_request", "Consumer-care service requests: channel, reason tree, resolution, product, order reference and the consumer's contact details."),
 }
 RAW_PARKED = {
-    "pega_data": ("Pega", "service request", "Customer care service requests and complaints."),
     "google_trends": ("Google Trends", "search trend", "Search interest by keyword and market."),
     "social_interactions": ("Sprinklr", "social message", "Social listening posts and interactions."),
 }
@@ -515,7 +515,7 @@ DECISION_LOG = [
     ("User", "A login, not a person: feeds login + identity_link only."),
     ("Legacy values", "Old B2B lead sources mapped to canonical channels; unmatched = unknown; gender value Undisclosed kept."),
     ("Sample defects", "Kept only on background records so they never mask HS01 signal tests."),
-    ("Scope", "Work continues on User, Contact, Product, Order and clickstream only; Pega, Sprinklr and Google Trends are parked."),
+    ("Scope", "Sources in scope: Salesforce User, Contact, Product2, Order and OrderItem, web clickstream and Pega service requests (consumer care, since 2026-11-26); Sprinklr and Google Trends are parked."),
     ("Sequence", "Model first: contracts, signal and golden catalogues change before specs and data."),
     ("Golden scope", "Golden holds customer_360, customer_audience, customer_features and customer_need_state."),
     ("Identity location", "Option A: resolution stays in curated; golden consumes it."),
@@ -551,6 +551,7 @@ OPEN_DECISIONS = [
     ("OD15", "Validation volume", "Scale positive profiles toward the brief's 15-25 per scenario when use cases enter validation?", "Open"),
     ("OD16", "Columns not carried to curated", "Decided 2026-11-26: Salesforce housekeeping columns (created / modified by, system modstamp, owner, account, pricebook ids, last viewed / referenced, geocode accuracy, display URL, unit of measure, status code, User UI settings, page environment / hostname / load time) and the User's joined person block (email, name, phone, address: it can belong to another person) are excluded at harmonize (55 columns). Every remaining column no stage reads is labelled 'Kept for tracing' (lineage, ids, references, raw copies) or 'Analysis only' (sheets Column Usage and Column Dictionary).", "Decided"),
     ("OD17", "Identity before curated; customer_id on curated tables", "Decided 2026-11-26: identity resolution runs as its own stage right after harmonize (build_identity.py, identity mappings on harmonized tables); every curated customer-level table carries customer_id and identity_match_rule. Replaces 'behaviour rows hold identity references, never customer_id'. Ids are recomputed every run; restate affected rows once loads are incremental (G16).", "Decided"),
+    ("OD18", "Pega consumer care in scope", "Decided 2026-11-26: Pega service requests are a source (contract pega_service_request). Cases are generated from each customer's behaviour (customer-care credits and returns have their case) and segment (P15 taste complaint about the favourite, P09 family pack too big, P13 comparison questions, control P20 delivery failures). Identity through email and phone; consumers not in the CRM stay unresolved. Curated engagement.service_case, signal customer_service_monthly, evidence HS05_CARE_FAVOURITE_QUALITY, HS02_CARE_LARGE_PACK_FIT, HS09_CARE_COMPARISON_QUESTIONS and counter HS05_COUNTER_SERVICE_FAILURE (service failures on the favourite).", "Decided"),
 ]
 
 # ============================================================================ v2: conceptual and business views
@@ -1398,7 +1399,8 @@ table(ws, ["Version", "Date", "Change", "Repo commit"],
        ["2.6", "2026-11-26", "Identity stage before curated (OD17): build_identity.py resolves identity from the harmonized tables (identity mappings), and the curated domain stamps customer_id and identity_match_rule on individual, contact_point, consent, profile_attribute, login, loyalty_membership, sales_order, sales_order_line, digital_session and digital_event. Signals and golden read customer_id directly; their output is unchanged.", "main @ 8b2fb33"],
        ["2.7", "2026-11-26", "No assumed values and leaner harmonized: raw delivers Product2.CurrencyIsoCode and Contact loyalty programme / points, preferred language, household and channel update dates; value-map defaults removed (PL20 stops on unknown values); phones converted with the row's own country; 55 Salesforce housekeeping and User joined-person columns excluded at harmonize (OD16 decided); unused columns labelled Kept for tracing / Analysis only; lineage audit for every curated column and row.", "main @ 17511bc"],
        ["2.8", "2026-11-26", "Lineage for every curated domain table: sheets Curated Lineage and Curated Row Rules (customer, commerce, engagement; replace Customer Lineage / Customer Row Rules) and Lineage Audit (every column classified, rows traced to raw). CSV mirror 29-31.", "main @ d400768"],
-       [VERSION, AS_OF, "Signals and golden lineage: every signal column has explicit source_columns; sheet Downstream Lineage traces all 316 signal and golden columns to curated and raw, and their stored values are recomputed independently from curated. Indicator minimum denominators are explicit in indicator_catalog.min_denominator.", f"{BRANCH} @ {COMMIT}"]],
+       ["2.9", "2026-11-26", "Signals and golden lineage: every signal column has explicit source_columns; sheet Downstream Lineage traces all 316 signal and golden columns to curated and raw, and their stored values are recomputed independently from curated. Indicator minimum denominators are explicit in indicator_catalog.min_denominator.", "main @ 69a0e79"],
+       [VERSION, AS_OF, "Pega consumer care (OD18): raw contract pega_service_request, harmonized table, identity through email / phone, curated engagement.service_case with customer_id, signal customer_service_monthly, four care indicators, evidence for HS05 / HS02 / HS09 and an HS05 counter, customer_360 care columns, plausibility and realism rules R19 / R20, control profile P20.", f"{BRANCH} @ {COMMIT}"]],
       [10, 12, 110, 30], wrap={2})
 
 # ---------------------------------------------------------------- README content
@@ -1409,7 +1411,7 @@ meta = [("Client", CLIENT), ("Version", VERSION), ("As of", AS_OF), ("Repository
         ("Generated by", "scripts/build_data_model_workbook.py (do not edit by hand; edit the model files and regenerate)"),
         ("Status doc", DOC_URL),
         ("In scope", "Salesforce Contact, User, Product2, Order, OrderItem; web clickstream"),
-        ("Parked", "Pega (pega_data), Google Trends (google_trends), Sprinklr (social_interactions)")]
+        ("Parked", "Google Trends (google_trends), Sprinklr (social_interactions)")]
 r = 4
 for k, v in meta:
     ws.cell(row=r, column=1, value=k).font = Font(name=F, size=10, bold=True)

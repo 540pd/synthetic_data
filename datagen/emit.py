@@ -9,7 +9,9 @@ from pathlib import Path
 
 import numpy as np
 
-from . import catalog
+from faker import Faker
+
+from . import catalog, us_calendar
 from .model import Config
 from .simulate import User
 
@@ -24,6 +26,7 @@ SOURCES = {  # dataset -> (raw folder, file name builder)
     "salesforce_order": ("commercial/commerce/salesforce/order_management", lambda d: f"salesforce_order_{d:%Y%m%d}_1.csv"),
     "salesforce_order_item": ("commercial/commerce/salesforce/order_management", lambda d: f"salesforce_order_item_{d:%Y%m%d}_1.csv"),
     "clickstream_events": ("consumer/digital_engagement/web_analytics/web_behavior", lambda d: f"clickstream_events_{d:%Y%m%d}_1.ndjson"),
+    "pega_service_request": ("consumer/consumer_care/pega/service_operations", lambda d: f"pega_data_{d:%y%m%d}_1.csv"),
 }
 iso = lambda dt: dt.strftime("%Y-%m-%dT%H:%M:%SZ") if dt else ""
 sfdt = lambda dt: dt.strftime("%Y-%m-%d %H:%M:%S.000000 UTC") if dt else None
@@ -419,13 +422,68 @@ def seed_manifest(cfg: Config, users: list[User]) -> list[dict]:
     return rows
 
 
+# ---------------------------------------------------------------- Pega service requests (consumer care)
+SECTOR = {"Chocolate": "Confectionery", "Cookies": "Biscuits", "Beauty": "Personal Care"}
+pega_dt = lambda dt: dt.strftime("%Y-%m-%d %H:%M:%S") if dt else ""
+
+
+def _pega_row(cfg: Config, case, sr_id: str, person: dict, order_no: str, shop: str) -> dict:
+    spec = cfg.care["reasons"][case.reason]
+    s = case.sku
+    product = s["product_name"] if s else "product"
+    return {"service_request_id": sr_id, "service_request_created_on": pega_dt(case.at),
+            "service_request_status": "Resolved-Completed" if case.resolved_at else "Open",
+            "service_request_resolved_on": pega_dt(case.resolved_at), "contact_origin_l1_desc": case.channel,
+            "contact_origin_l2_desc": case.channel_detail, "reason_code_level_0": spec["level0"], "reason_code_category": spec["category"],
+            "reason_code": spec["code"], "resolution_type": spec["resolution"] if case.resolved_at else "",
+            "verbatim": spec["verbatim"][case.verbatim_no].format(product=product),
+            "product_brand": s["brand"] if s else "", "product_sub_brand": s["sub_brand"] if s else "",
+            "product_description": f"{s['brand']}-{s['sub_brand']}" if s else "", "product_sku": s["sku"] if s else "",
+            "product_kic_num": f"KIC-{800101 + list(catalog.SKUS).index(s['sku'])}" if s else "",
+            "sector": SECTOR.get(s["category"], "") if s else "", "plant_location": case.plant, "lot_number": case.lot,
+            "shop_point_description": shop, "order_reference": order_no,
+            "consumer_first_name": person["first_name"], "consumer_last_name": person["last_name"], "consumer_email": person["email"],
+            "consumer_phone": person["phone"], "consumer_address": f"{person['city']} {person['state']}", "consumer_country": person["country_code"]}
+
+
+def service_requests(cfg: Config, users: list[User]) -> list[dict]:
+    """One row per care case; known customers in profile order, then consumers who are not in the CRM."""
+    rows = []
+    for prof_no in sorted({u.profile.number for u in users}):
+        k = 0
+        for u in sorted((u for u in users if u.profile.number == prof_no and u.profile.identity.known), key=lambda u: u.no):
+            for c in u.cases:
+                k += 1
+                order_no = f"{prof_no:02d}{c.order.seq:06d}" if c.order is not None else ""
+                rows.append(_pega_row(cfg, c, f"SR-{prof_no:02d}{k:04d}", u.person, order_no, f"Online Store ({cfg.host})"))
+    rng = np.random.default_rng([99, 43])                      # consumers not in the CRM (bought in retail)
+    fake = Faker("en_US")
+    fake.seed_instance(4399)
+    from .care import _case
+    last = datetime.combine(cfg.data_through, datetime.max.time())
+    complaints = [r for r, s in cfg.care["reasons"].items() if r not in ("return_request",)]
+    m0, m1 = cfg.months("baseline")[0][0], cfg.data_through
+    for k in range(1, cfg.care["unknown_cases"] + 1):
+        place = catalog.PLACES["US"][int(rng.integers(len(catalog.PLACES["US"])))]
+        first, last_name = fake.first_name(), fake.last_name()
+        person = {"first_name": first, "last_name": last_name, "email": f"{first}.{last_name}{int(rng.integers(10, 99))}@example.org".lower(),
+                  "phone": f"{int(rng.integers(201, 990))}-555-{int(rng.integers(1000, 9999))}",
+                  "city": place[0], "state": place[1], "country_code": "US"}
+        sku = list(catalog.SKUS.values())[int(rng.integers(len(catalog.SKUS)))]
+        at = us_calendar.pick_datetime(rng, "session", m0, m1, place[5])
+        c = _case(cfg, rng, min(at, last), complaints[int(rng.integers(len(complaints)))], "unknown", sku, None, last)
+        rows.append(_pega_row(cfg, c, f"SR-99{k:04d}", person, "", ["Supermarket", "Convenience Store", "Pharmacy"][int(rng.integers(3))]))
+    return sorted(rows, key=lambda r: (r["service_request_created_on"], r["service_request_id"]))
+
+
 def write_all(cfg: Config, users: list[User]) -> dict:
     finalize_orders(cfg, users)
     events = clickstream(cfg, users)                   # sets web order times from their purchase events
     order_rows, item_rows = orders(cfg, users)
     written = {}
     for dataset, rows in (("contact", contacts(cfg, users)), ("salesforce_product", products(cfg)),
-                          ("salesforce_order", order_rows), ("salesforce_order_item", item_rows)):
+                          ("salesforce_order", order_rows), ("salesforce_order_item", item_rows),
+                          ("pega_service_request", service_requests(cfg, users))):
         path = out_path(cfg, dataset)
         _csv(path, columns(dataset), rows)
         written[dataset] = (path, len(rows))

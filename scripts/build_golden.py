@@ -62,6 +62,8 @@ orders = by_customer([o for o in rd("commerce/sales_order.csv") if o["order_stat
                      lambda r: r["customer_id"])
 sessions = by_customer(rd("engagement/digital_session.csv"), lambda r: r["customer_id"])
 buy = by_customer(rd("signals/customer_purchase_monthly.csv"), lambda r: r["customer_id"])
+care = by_customer(rd("signals/customer_service_monthly.csv"), lambda r: r["customer_id"])
+cases = by_customer(rd("engagement/service_case.csv"), lambda r: r["customer_id"])
 mix = by_customer(rd("signals/customer_purchase_mix_monthly.csv"), lambda r: r["customer_id"])
 web = by_customer(rd("signals/customer_web_activity_monthly.csv"), lambda r: r["customer_id"])
 themes = by_customer(rd("signals/customer_content_theme_monthly.csv"), lambda r: r["customer_id"])
@@ -177,6 +179,10 @@ for cust, reg in sorted(registry.items()):
         "spend_window": round(sum(num(r["spend"]) for r in b if r["month"] in WINDOW), 2),
         "returns_window": int(sum(num(r["return_orders"]) for r in b if r["month"] in WINDOW)),
         "refund_amount_window": round(sum(num(r["refund_amount"]) for r in b if r["month"] in WINDOW), 2),
+        "care_cases_window": int(sum(num(r["cases"]) for r in care.get(cust, []) if r["month"] in WINDOW)),
+        "care_complaints_window": int(sum(num(r["complaints"]) for r in care.get(cust, []) if r["month"] in WINDOW)),
+        "open_care_cases": sum(c["status"] != "resolved" for c in cases.get(cust, [])),
+        "last_care_contact_at": max((c["opened_at"] for c in cases.get(cust, [])), default=None),
         "top_category": top(mix.get(cust, []), "category", "spend", WINDOW),
         "indulgent_small_pack_share": num(sig.get("indulgent_small_pack_share", {}).get("window_value")),
         "last_visit_at": max((s["session_start_at"] for s in ss), default=None),

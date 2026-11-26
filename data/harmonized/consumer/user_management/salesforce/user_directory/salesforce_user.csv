@@ -183,3 +183,13 @@ as_of_date,time_zone_sid_key,number_of_failed_logins,individual_id,is_active,cre
 2026-11-24,America/New_York,0,,true,2023-09-14T09:00:29Z,2026-11-09T19:27:36Z,en_US,CspLitePortal,00580000P19U008,2026-11-09T19:27:36Z,00380000P19U008,lisa.mason.p1908@example.com.cpgdemo,consumer
 2026-11-24,America/Chicago,0,,true,2025-05-18T08:11:24Z,2026-11-16T02:20:14Z,en_US,PowerCustomerSuccess,00580000P19U009,2026-11-16T02:20:14Z,00380000P19U009,molly.lewis.p1909@example.com.cpgdemo,consumer
 2026-11-24,America/New_York,0,,true,2024-04-24T11:23:04Z,2026-10-28T13:44:22Z,en_US,PowerCustomerSuccess,00580000P19U010,2026-10-28T13:44:22Z,00380000P19U010,alicia.johnson.p1910@example.com.cpgdemo,consumer
+2026-11-24,America/Chicago,0,,true,2022-05-21T18:24:59Z,2026-11-19T02:56:56Z,en_US,PowerCustomerSuccess,00580000P20U001,2026-11-19T02:56:56Z,00380000P20U001,erica.kim.p2001@example.com.cpgdemo,consumer
+2026-11-24,America/New_York,0,,true,2024-01-04T22:55:14Z,2026-11-11T19:14:48Z,en_US,PowerCustomerSuccess,00580000P20U002,2026-11-11T19:14:48Z,00380000P20U002,larry.donaldson.p2002@example.com.cpgdemo,consumer
+2026-11-24,America/Chicago,0,,true,2023-03-11T20:41:40Z,2026-11-21T23:18:18Z,en_US,PowerCustomerSuccess,00580000P20U003,2026-11-21T23:18:18Z,00380000P20U003,nicole.rodriguez.p2003@example.com.cpgdemo,consumer
+2026-11-24,America/New_York,0,,true,2023-10-18T16:34:57Z,2026-11-10T00:26:09Z,en_US,PowerCustomerSuccess,00580000P20U004,2026-11-10T00:26:09Z,00380000P20U004,sierra.johnson.p2004@example.com.cpgdemo,consumer
+2026-11-24,America/Los_Angeles,0,,true,2024-04-03T18:22:51Z,2026-11-07T21:11:33Z,en_US,PowerCustomerSuccess,00580000P20U005,2026-11-07T21:11:33Z,00380000P20U005,julia.meyer.p2005@example.com.cpgdemo,consumer
+2026-11-24,America/Chicago,0,,true,2024-07-24T16:56:48Z,2026-11-07T22:03:52Z,en_US,PowerCustomerSuccess,00580000P20U006,2026-11-07T22:03:52Z,00380000P20U006,nicole.watts.p2006@example.com.cpgdemo,consumer
+2026-11-24,America/New_York,0,,true,2023-11-07T13:37:42Z,2026-11-21T06:00:48Z,en_US,PowerCustomerSuccess,00580000P20U007,2026-11-21T06:00:48Z,00380000P20U007,wendy.briggs.p2007@example.com.cpgdemo,consumer
+2026-11-24,America/Chicago,0,,true,2021-07-19T21:29:34Z,2026-11-05T22:52:38Z,en_US,PowerCustomerSuccess,00580000P20U008,2026-11-05T22:52:38Z,00380000P20U008,kathryn.hanson.p2008@example.com.cpgdemo,consumer
+2026-11-24,America/Los_Angeles,0,,true,2022-11-21T22:26:05Z,2026-11-18T22:15:03Z,en_US,PowerCustomerSuccess,00580000P20U009,2026-11-18T22:15:03Z,00380000P20U009,johnny.myers.p2009@example.com.cpgdemo,consumer
+2026-11-24,America/New_York,0,,true,2022-12-12T14:28:56Z,2026-11-23T21:58:38Z,en_US,PowerCustomerSuccess,00580000P20U010,2026-11-23T21:58:38Z,00380000P20U010,melvin.edwards.p2010@example.com.cpgdemo,consumer

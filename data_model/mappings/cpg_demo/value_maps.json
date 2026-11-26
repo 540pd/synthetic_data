@@ -191,6 +191,54 @@
     },
     "loyalty_program_brand": {
       "cpg_demo_rewards": null
+    },
+    "case_channel": {
+      "Phone": "phone",
+      "Email": "email",
+      "Chat": "chat",
+      "Web": "web_form",
+      "Social Media": "social"
+    },
+    "case_type": {
+      "Complaint": "complaint",
+      "Enquiry": "enquiry",
+      "Compliment": "compliment"
+    },
+    "case_reason_category": {
+      "Delivery": "delivery",
+      "Quality": "quality",
+      "Packaging": "packaging",
+      "Product Information": "product_information",
+      "Price": "price",
+      "Returns": "returns"
+    },
+    "case_reason": {
+      "Damaged in Transit": "damaged_in_transit",
+      "Item Missing": "item_missing",
+      "Wrong Item Received": "wrong_item",
+      "Melted on Arrival": "melted",
+      "Stale / Not Fresh": "stale",
+      "Taste Changed": "taste_changed",
+      "Colour Change / White Layer": "bloom",
+      "Pack Size Too Large": "pack_too_large",
+      "Not Resealable": "not_resealable",
+      "Ingredients / Nutrition": "ingredients_nutrition",
+      "Product Comparison": "product_comparison",
+      "Price / Value": "price_value",
+      "Return Request": "return_request"
+    },
+    "case_status": {
+      "Open": "open",
+      "Pending-Customer": "pending",
+      "Resolved-Completed": "resolved"
+    },
+    "case_resolution": {
+      "Refund": "refund",
+      "Replacement": "replacement",
+      "Coupon": "coupon",
+      "Return Label": "return_label",
+      "Information Provided": "information",
+      "No Action": "none"
     }
   }
 }

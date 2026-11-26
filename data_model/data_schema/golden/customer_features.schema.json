@@ -145,7 +145,19 @@
     "returned_units_direction",
     "preference_returned_units_baseline",
     "preference_returned_units_window",
-    "preference_returned_units_direction"
+    "preference_returned_units_direction",
+    "care_favourite_quality_complaints_baseline",
+    "care_favourite_quality_complaints_window",
+    "care_favourite_quality_complaints_direction",
+    "care_large_pack_complaints_baseline",
+    "care_large_pack_complaints_window",
+    "care_large_pack_complaints_direction",
+    "care_product_questions_baseline",
+    "care_product_questions_window",
+    "care_product_questions_direction",
+    "care_favourite_service_failures_baseline",
+    "care_favourite_service_failures_window",
+    "care_favourite_service_failures_direction"
   ],
   "type": "object",
   "additionalProperties": false,
@@ -1776,6 +1788,178 @@
       ],
       "description": "Units returned because the product did not fit the person: direction (new, rising, stable, declining, stopped)",
       "x-derivation": "from customer_signal_change (preference_returned_units).direction: Units returned because the product did not fit the person: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_favourite_quality_complaints_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Quality complaints about the favourite category: baseline value",
+      "x-derivation": "from customer_signal_change (care_favourite_quality_complaints).baseline_value: Quality complaints about the favourite category: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_favourite_quality_complaints_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Quality complaints about the favourite category: window value",
+      "x-derivation": "from customer_signal_change (care_favourite_quality_complaints).window_value: Quality complaints about the favourite category: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_favourite_quality_complaints_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Quality complaints about the favourite category: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (care_favourite_quality_complaints).direction: Quality complaints about the favourite category: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_large_pack_complaints_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Packaging complaints about large packs: baseline value",
+      "x-derivation": "from customer_signal_change (care_large_pack_complaints).baseline_value: Packaging complaints about large packs: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_large_pack_complaints_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Packaging complaints about large packs: window value",
+      "x-derivation": "from customer_signal_change (care_large_pack_complaints).window_value: Packaging complaints about large packs: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_large_pack_complaints_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Packaging complaints about large packs: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (care_large_pack_complaints).direction: Packaging complaints about large packs: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_product_questions_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Product and price questions to care: baseline value",
+      "x-derivation": "from customer_signal_change (care_product_questions).baseline_value: Product and price questions to care: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_product_questions_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Product and price questions to care: window value",
+      "x-derivation": "from customer_signal_change (care_product_questions).window_value: Product and price questions to care: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_product_questions_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Product and price questions to care: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (care_product_questions).direction: Product and price questions to care: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_favourite_service_failures_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Service failures reported to care (delivery: baseline value",
+      "x-derivation": "from customer_signal_change (care_favourite_service_failures).baseline_value: Service failures reported to care (delivery: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_favourite_service_failures_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Service failures reported to care (delivery: window value",
+      "x-derivation": "from customer_signal_change (care_favourite_service_failures).window_value: Service failures reported to care (delivery: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_favourite_service_failures_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Service failures reported to care (delivery: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (care_favourite_service_failures).direction: Service failures reported to care (delivery: direction (new, rising, stable, declining, stopped).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

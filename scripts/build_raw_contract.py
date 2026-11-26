@@ -33,7 +33,7 @@ RAW_SCHEMA = ROOT / "data_model" / "data_schema" / "raw"
 SAMPLE = ROOT / "data" / "sample"
 
 OBJECTS = [("salesforce", "contact"), ("salesforce", "user"), ("salesforce", "order"), ("salesforce", "order_item"),
-           ("salesforce", "product2"), ("web_analytics", "event")]
+           ("salesforce", "product2"), ("web_analytics", "event"), ("pega", "service_request")]
 CONTAINERS = {"object", "kv_array", "object_array"}
 
 ID_RE = r"^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$"
@@ -41,6 +41,7 @@ DATETIME_RE = {
     "YYYY-MM-DDThh:mm:ssZ": r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$",
     "YYYY-MM-DD hh:mm:ss.ffffff UTC": r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}(\.\d+)? UTC$",
     "YYYY-MM-DD hh:mm:ss+00:00": r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}(\.\d+)?[+-]\d{2}:\d{2}$",
+    "YYYY-MM-DD hh:mm:ss": r"^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$",
 }
 SIMPLE_RE = {
     "date": r"^\d{4}-\d{2}-\d{2}$",

@@ -27,6 +27,11 @@ erDiagram
         string customer_id PK
         string column_count "9 columns"
     }
+    customer_service_monthly {
+        string customer_id PK,FK
+        string month PK
+        string column_count "14 columns"
+    }
     customer_signal_change {
         string customer_id PK,FK
         string indicator_code PK,FK
@@ -52,6 +57,7 @@ erDiagram
     customer_content_theme_monthly }o--|| customer_registry : "customer_id"
     customer_purchase_mix_monthly }o--|| customer_registry : "customer_id"
     customer_purchase_monthly }o--|| customer_registry : "customer_id"
+    customer_service_monthly }o--|| customer_registry : "customer_id"
     customer_signal_change }o--|| customer_registry : "customer_id"
     customer_web_activity_monthly }o--|| customer_registry : "customer_id"
     hs_customer_evidence }o--|| customer_registry : "customer_id"

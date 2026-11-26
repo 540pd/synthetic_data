@@ -61,3 +61,30 @@ digital_event,transaction_ref,string,false,false,,none,,,,Web order reference (p
 digital_event,order_value,number,false,false,,none,,,,Order value (purchase)
 digital_event,engagement_time_ms,integer,false,false,,none,,,,Foreground time on the page before this event
 digital_event,scroll_depth_pct,integer,false,false,,none,,,,Scroll depth reached (scroll events)
+service_case,case_id,string,true,true,,none,,,,<source_system>:<source_object>:<service request id>
+service_case,source_system,string,true,false,,none,,,,Source system
+service_case,source_object,string,true,false,,none,,,,Source object
+service_case,source_record_id,string,true,false,,none,,,,Service request id as delivered
+service_case,as_of_date,date,true,false,,none,,,,Extract (snapshot) date of the raw file the row came from
+service_case,customer_id,string,false,false,customer_registry.customer_id,none,,,identity stage: first customer_resolution rule whose identifier resolves in customer_identity_map,Resolved customer (null = a consumer not in the CRM); recomputed every run
+service_case,identity_match_rule,string,false,false,,none,anchor;exact_key;normalized_key;exact_email;exact_phone;via_linked_record,,customer_identity_map.match_rule of the identifier that resolved the row,How the case was tied to the customer
+service_case,contact_email_ref,string,false,false,,direct,,,,Identity reference email:<consumer email>
+service_case,contact_phone_ref,string,false,false,,direct,,,,Identity reference phone:<E.164 phone>
+service_case,opened_at,datetime,true,false,,none,,,,When the consumer contacted care
+service_case,resolved_at,datetime,false,false,,none,,,,When the case was resolved (null while open)
+service_case,status,string,true,false,,none,open;pending;resolved,,,Case status at extract time
+service_case,channel,string,true,false,,none,phone;email;chat;web_form;social,,,Contact channel
+service_case,channel_detail,string,false,false,,none,,,,Channel detail as delivered (e.g. Live Chat)
+service_case,case_type,string,true,false,,none,complaint;enquiry;compliment,,,Kind of contact
+service_case,reason_category,string,true,false,,none,delivery;quality;packaging;product_information;price;returns,,,Reason category
+service_case,reason,string,true,false,,none,damaged_in_transit;item_missing;wrong_item;melted;stale;taste_changed;bloom;pack_too_large;not_resealable;ingredients_nutrition;product_comparison;price_value;return_request,,,Reason (canonical)
+service_case,reason_raw,string,false,false,,none,,,,Reason code as delivered
+service_case,resolution,string,false,false,,none,refund;replacement;coupon;return_label;information;none,,,How the case was resolved
+service_case,verbatim,string,false,false,,quasi,,,,The consumer's own words
+service_case,product_sku,string,false,false,product.sku,none,,,,Product the case is about (joins product.sku)
+service_case,product_brand,string,false,false,,none,,,,Brand as delivered
+service_case,product_sub_brand,string,false,false,,none,,,,Sub-brand as delivered
+service_case,lot_number,string,false,false,,none,,,,Production lot (quality and packaging cases)
+service_case,plant_location,string,false,false,,none,,,,Manufacturing plant
+service_case,purchase_point,string,false,false,,none,,,,Where the product was bought
+service_case,order_number_ref,string,false,false,sales_order.order_number,none,,,,Salesforce order number when the case is about an online order

@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customer_service_monthly",
+  "description": "Per customer per month: consumer-care contacts (Pega) by kind and reason, including quality complaints about the customer's favourite category and packaging complaints about large packs.",
+  "x-schema-kind": "signal",
+  "x-layer": "curated",
+  "x-domain": "signals",
+  "x-model-version": "0.1.0",
+  "x-file": "data/curated/signals/customer_service_monthly.csv",
+  "x-grain": "one row per customer_id x month with at least one service case",
+  "x-primary-key": [
+    "customer_id",
+    "month"
+  ],
+  "x-source-tables": [
+    "curated.engagement.service_case",
+    "curated.commerce.product",
+    "curated.signals.customer_purchase_mix_monthly"
+  ],
+  "x-parameters": {
+    "as_of_date": "2026-11-23",
+    "window": "the 3 complete calendar months before the month of as_of_date (as_of 2026-11-23 -> 2026-08 .. 2026-10)",
+    "baseline": "the 3 calendar months before the window (2026-05 .. 2026-07)",
+    "month": "calendar month of the event / order timestamp in UTC, 'YYYY-MM'",
+    "customer_id_namespace": "6f1d3c2a-8b4e-5a7f-9c0d-2e4b6a8c0f13 (same as the customer model)",
+    "natural_language_search": "search_term with 4 or more words, or starting with is / how / can / what / why / should / does / which",
+    "content_event": "digital_event with content_group in (inspiration, nutrition, recipes, occasions, sustainability)",
+    "valid_order": "sales_order with order_status <> 'cancelled'",
+    "seasonal_baseline": "For indicators with seasonal_adjust = true, rising / declining / stable are judged on excess_change = change - median change of all comparable customers over the same months; new / stopped / no_activity are judged on raw activity.",
+    "share_minimum": "A share indicator needs a denominator of at least 3 (orders, units or sessions) in a period; otherwise it is insufficient_data."
+  },
+  "x-conventions": {
+    "files": "data/curated/signals/<table>.csv",
+    "inputs": "Signal tables read only curated domain tables (customer, engagement, commerce) and other signal tables - never raw or harmonized.",
+    "customer_key": "Every per-customer table is keyed by customer_id from customer_identity_map; behaviour reaches a customer through its identity refs (login_ref / browser_ref / buyer_ref).",
+    "ground_truth": "The seed manifest is never an input; it is only used afterwards to test that evidence separates seeded roles.",
+    "inference": "Curated stops at evidence. Labels (Understanding Need, Brand Act, confidence, alternative readings) belong to the Hidden Signals inference layer."
+  },
+  "x-column-order": [
+    "customer_id",
+    "month",
+    "cases",
+    "complaints",
+    "delivery_complaints",
+    "quality_complaints",
+    "packaging_complaints",
+    "service_failures",
+    "favourite_service_failures",
+    "product_questions",
+    "favourite_quality_complaints",
+    "large_pack_packaging_complaints",
+    "open_cases",
+    "as_of_date"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "customer_id",
+    "month",
+    "cases",
+    "complaints",
+    "delivery_complaints",
+    "quality_complaints",
+    "packaging_complaints",
+    "service_failures",
+    "favourite_service_failures",
+    "product_questions",
+    "favourite_quality_complaints",
+    "large_pack_packaging_complaints",
+    "open_cases",
+    "as_of_date"
+  ],
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "description": "Customer",
+      "x-derivation": "customer of the case (stamped from the identity stage)",
+      "x-curated-type": "string"
+    },
+    "month": {
+      "type": "string",
+      "description": "Month of the contact",
+      "x-derivation": "format(opened_at; 'YYYY-MM')",
+      "x-curated-type": "string"
+    },
+    "cases": {
+      "type": "integer",
+      "description": "Care contacts",
+      "x-derivation": "count(service_case)",
+      "x-curated-type": "integer"
+    },
+    "complaints": {
+      "type": "integer",
+      "description": "Complaints",
+      "x-derivation": "count(case_type = complaint)",
+      "x-curated-type": "integer"
+    },
+    "delivery_complaints": {
+      "type": "integer",
+      "description": "Delivery failures reported (damaged, missing, wrong item)",
+      "x-derivation": "count(complaint where reason_category = delivery)",
+      "x-curated-type": "integer"
+    },
+    "quality_complaints": {
+      "type": "integer",
+      "description": "Quality complaints",
+      "x-derivation": "count(complaint where reason_category = quality)",
+      "x-curated-type": "integer"
+    },
+    "packaging_complaints": {
+      "type": "integer",
+      "description": "Packaging complaints",
+      "x-derivation": "count(complaint where reason_category = packaging)",
+      "x-curated-type": "integer"
+    },
+    "service_failures": {
+      "type": "integer",
+      "description": "Service failures reported to care",
+      "x-derivation": "count(complaint where reason_category = delivery or reason in (melted; stale)): the order arrived damaged, incomplete, wrong, melted or stale",
+      "x-curated-type": "integer"
+    },
+    "favourite_service_failures": {
+      "type": "integer",
+      "description": "Service failures on the favourite category",
+      "x-derivation": "service failures whose product.category is the customer's favourite (the baseline category holding >= 60% of baseline units)",
+      "x-curated-type": "integer"
+    },
+    "product_questions": {
+      "type": "integer",
+      "description": "Product and price questions",
+      "x-derivation": "count(enquiry where reason_category in (product_information; price))",
+      "x-curated-type": "integer"
+    },
+    "favourite_quality_complaints": {
+      "type": "integer",
+      "description": "Quality complaints about the favourite category",
+      "x-derivation": "count(complaint with reason in (taste_changed; bloom) whose product.category is the customer's favourite: the baseline category holding >= 60% of baseline units). Melted or stale products are service failures, not product quality",
+      "x-curated-type": "integer"
+    },
+    "large_pack_packaging_complaints": {
+      "type": "integer",
+      "description": "Packaging complaints about large packs",
+      "x-derivation": "count(packaging complaint whose product.pack_size in (family; sharing))",
+      "x-curated-type": "integer"
+    },
+    "open_cases": {
+      "type": "integer",
+      "description": "Cases not yet resolved",
+      "x-derivation": "count(status <> resolved)",
+      "x-curated-type": "integer"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Extract date",
+      "x-derivation": "max(as_of_date)",
+      "x-curated-type": "date"
+    }
+  }
+}

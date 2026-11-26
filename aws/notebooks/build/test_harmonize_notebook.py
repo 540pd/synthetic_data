@@ -12,7 +12,7 @@ layout = {   # user's S3 layout (from their listing) + the product file they sti
     "commercial/commerce/salesforce/order_management/salesforce_order_20261124_1.csv": "commercial/commerce/salesforce/order_management/salesforce_order_20261124_1.csv",
     "commercial/commerce/salesforce/product_catalog/salesforce_product_20261124_1.csv": "commercial/commerce/salesforce/product_catalog/salesforce_product_20261124_1.csv",
     "intelligence/social_intelligence/sprinklr/social_listening/social_interactions_20261118_2.csv": "intelligence/social_intelligence/sprinklr/social_listening/social_interactions_20261118_1.csv",
-    "consumer/consumer_care/pega/service_operations/pega_data_261119_2.csv": "consumer/consumer_care/pega/service_operations/pega_data_261119_1.csv",
+    "consumer/consumer_care/pega/service_operations/pega_data_261124_1.csv": "consumer/consumer_care/pega/service_operations/pega_data_261124_1.csv",
     "consumer/digital_engagement/web_analytics/web_behavior/clickstream_events_20261124_1.ndjson": "consumer/digital_engagement/web_analytics/web_behavior/clickstream_events_20261124_1.ndjson",
     "consumer/user_management/salesforce/contact_directory/contact_261124_1.csv": "consumer/user_management/salesforce/user_directory/contact_261124_1.csv",
     "consumer/user_management/salesforce/user_directory/salesforce_user_261124_1.json": "consumer/user_management/salesforce/user_directory/salesforce_user_261124_1.json",
@@ -63,6 +63,7 @@ pairs = {
     "consumer/digital_engagement/web_analytics/web_behavior/clickstream_events_20261124_1.csv": "consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.csv",
     "consumer/user_management/salesforce/contact_directory/contact_261124_1.csv": "consumer/user_management/salesforce/user_directory/contact.csv",
     "consumer/user_management/salesforce/user_directory/salesforce_user_261124_1.csv": "consumer/user_management/salesforce/user_directory/salesforce_user.csv",
+    "consumer/consumer_care/pega/service_operations/pega_data_261124_1.csv": "consumer/consumer_care/pega/service_operations/pega_service_request.csv",
 }
 ok = True
 for got, want in pairs.items():

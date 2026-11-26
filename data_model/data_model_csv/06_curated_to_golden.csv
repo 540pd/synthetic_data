@@ -42,6 +42,10 @@ customer_360,orders_window,integer,N,none,commerce,customer_purchase_monthly.ord
 customer_360,spend_window,number,N,none,commerce,customer_purchase_monthly.spend,sum over the window; net of returns and credits.,Built
 customer_360,returns_window,integer,N,none,commerce,customer_purchase_monthly.return_orders,sum over the window.,Built
 customer_360,refund_amount_window,number,N,none,commerce,customer_purchase_monthly.refund_amount,sum over the window (order currency).,Built
+customer_360,care_cases_window,integer,N,none,commerce,customer_service_monthly.cases,sum over the window.,Built
+customer_360,care_complaints_window,integer,N,none,commerce,customer_service_monthly.complaints,sum over the window.,Built
+customer_360,open_care_cases,integer,N,none,commerce,service_case.status,count of the customer's cases not resolved.,Built
+customer_360,last_care_contact_at,datetime,N,none,commerce,service_case.opened_at,max(opened_at) of the customer's cases.,Built
 customer_360,top_category,string,N,none,commerce,customer_purchase_mix_monthly.category,Category with the most spend in the window.,Built
 customer_360,indulgent_small_pack_share,number,N,none,commerce,customer_signal_change (indulgent_small_pack_share).window_value,Window value of the indicator.,Built
 customer_360,last_visit_at,datetime,N,none,engagement,digital_session.session_start_at,max over the customer's sessions.,Built
@@ -208,6 +212,18 @@ customer_features,returned_units_direction,string,N,none,indicator,customer_sign
 customer_features,preference_returned_units_baseline,number,N,none,indicator,customer_signal_change (preference_returned_units).baseline_value,Units returned because the product did not fit the person: baseline value.,Built
 customer_features,preference_returned_units_window,number,N,none,indicator,customer_signal_change (preference_returned_units).window_value,Units returned because the product did not fit the person: window value.,Built
 customer_features,preference_returned_units_direction,string,N,none,indicator,customer_signal_change (preference_returned_units).direction,"Units returned because the product did not fit the person: direction (new, rising, stable, declining, stopped).",Built
+customer_features,care_favourite_quality_complaints_baseline,number,N,none,indicator,customer_signal_change (care_favourite_quality_complaints).baseline_value,Quality complaints about the favourite category: baseline value.,Built
+customer_features,care_favourite_quality_complaints_window,number,N,none,indicator,customer_signal_change (care_favourite_quality_complaints).window_value,Quality complaints about the favourite category: window value.,Built
+customer_features,care_favourite_quality_complaints_direction,string,N,none,indicator,customer_signal_change (care_favourite_quality_complaints).direction,"Quality complaints about the favourite category: direction (new, rising, stable, declining, stopped).",Built
+customer_features,care_large_pack_complaints_baseline,number,N,none,indicator,customer_signal_change (care_large_pack_complaints).baseline_value,Packaging complaints about large packs: baseline value.,Built
+customer_features,care_large_pack_complaints_window,number,N,none,indicator,customer_signal_change (care_large_pack_complaints).window_value,Packaging complaints about large packs: window value.,Built
+customer_features,care_large_pack_complaints_direction,string,N,none,indicator,customer_signal_change (care_large_pack_complaints).direction,"Packaging complaints about large packs: direction (new, rising, stable, declining, stopped).",Built
+customer_features,care_product_questions_baseline,number,N,none,indicator,customer_signal_change (care_product_questions).baseline_value,Product and price questions to care: baseline value.,Built
+customer_features,care_product_questions_window,number,N,none,indicator,customer_signal_change (care_product_questions).window_value,Product and price questions to care: window value.,Built
+customer_features,care_product_questions_direction,string,N,none,indicator,customer_signal_change (care_product_questions).direction,"Product and price questions to care: direction (new, rising, stable, declining, stopped).",Built
+customer_features,care_favourite_service_failures_baseline,number,N,none,indicator,customer_signal_change (care_favourite_service_failures).baseline_value,Service failures reported to care (delivery: baseline value.,Built
+customer_features,care_favourite_service_failures_window,number,N,none,indicator,customer_signal_change (care_favourite_service_failures).window_value,Service failures reported to care (delivery: window value.,Built
+customer_features,care_favourite_service_failures_direction,string,N,none,indicator,customer_signal_change (care_favourite_service_failures).direction,"Service failures reported to care (delivery: direction (new, rising, stable, declining, stopped).",Built
 customer_need_state,customer_id,string,Y,none,need_state,customer_360.customer_id,Customer.,Built
 customer_need_state,as_of_date,date,Y,none,need_state,customer_360.as_of_date,Snapshot date.,Built
 customer_need_state,primary_use_case,string,N,none,need_state,customer_360 hsNN_status; hs_customer_evidence,"Best candidate: supported before partial, then score, then core count.",Built

@@ -475,6 +475,54 @@
       "seasonal_adjust": "false",
       "description": "Units returned because the product did not fit the person",
       "used_by": "HS03"
+    },
+    {
+      "indicator_code": "care_favourite_quality_complaints",
+      "source_domain": "service",
+      "source_table": "customer_service_monthly",
+      "value_type": "count",
+      "formula": "sum(favourite_quality_complaints)",
+      "threshold": "1",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Quality complaints about the favourite category",
+      "used_by": "HS05"
+    },
+    {
+      "indicator_code": "care_large_pack_complaints",
+      "source_domain": "service",
+      "source_table": "customer_service_monthly",
+      "value_type": "count",
+      "formula": "sum(large_pack_packaging_complaints)",
+      "threshold": "1",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Packaging complaints about large packs",
+      "used_by": "HS02"
+    },
+    {
+      "indicator_code": "care_product_questions",
+      "source_domain": "service",
+      "source_table": "customer_service_monthly",
+      "value_type": "count",
+      "formula": "sum(product_questions)",
+      "threshold": "1",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Product and price questions to care",
+      "used_by": "HS09"
+    },
+    {
+      "indicator_code": "care_favourite_service_failures",
+      "source_domain": "service",
+      "source_table": "customer_service_monthly",
+      "value_type": "count",
+      "formula": "sum(favourite_service_failures)",
+      "threshold": "1",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Service failures on the favourite category reported to care",
+      "used_by": "HS05"
     }
   ],
   "x-conventions": {
@@ -530,7 +578,8 @@
       "type": "string",
       "enum": [
         "engagement",
-        "commerce"
+        "commerce",
+        "service"
       ],
       "description": "Where the indicator comes from",
       "x-derivation": "indicator_catalog.source_domain",

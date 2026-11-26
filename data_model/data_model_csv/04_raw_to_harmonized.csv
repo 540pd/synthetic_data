@@ -425,3 +425,38 @@ clickstream_events,customerId,string,,,,Not carried,Excluded by harmonize spec,D
 clickstream_events,page.environment,picklist,,,,Not carried,Excluded by harmonize spec,D02,none,Site environment
 clickstream_events,page.pageHostname,string,,,,Not carried,Excluded by harmonize spec,D02,none,Hostname
 clickstream_events,page.pageLoadTime,double,,,,Not carried,Excluded by harmonize spec,D02,none,Load time in seconds
+pega_service_request,,,pega_service_request,as_of_date,date,Load metadata,added by the harmonize engine,D07,none,Extract (snapshot) date of the raw file
+pega_service_request,reason_code_level_0,picklist,pega_service_request,case_type,string,"Standardized copy, Value mapped",reason_code_level_0 -> trim -> map(case_type),"D08, T01, T08",none,Kind of contact: complaint / enquiry / compliment
+pega_service_request,contact_origin_l1_desc,picklist,pega_service_request,channel,string,"Standardized copy, Value mapped",contact_origin_l1_desc -> trim -> map(case_channel),"D08, T01, T08",none,Contact channel (shared value list)
+pega_service_request,consumer_address,string,pega_service_request,consumer_address,string,Direct,consumer_address -> trim,T01,direct,City and state code as captured (e.g. Austin TX)
+pega_service_request,consumer_country,string,pega_service_request,consumer_country,string,Direct,consumer_country -> trim,T01,quasi,Consumer country (ISO 3166-1 alpha-2)
+pega_service_request,consumer_email,email,pega_service_request,consumer_email,string,Standardized,consumer_email -> trim -> lower,"T01, T02",direct,Consumer email (identity: matches the CRM Contact)
+pega_service_request,consumer_first_name,string,pega_service_request,consumer_first_name,string,Direct,consumer_first_name -> trim,T01,direct,Consumer first name as given to care
+pega_service_request,consumer_last_name,string,pega_service_request,consumer_last_name,string,Direct,consumer_last_name -> trim,T01,direct,Consumer last name
+pega_service_request,consumer_phone,phone,pega_service_request,consumer_phone,string,Standardized,consumer_phone -> e164,T15,direct,Consumer phone in national format
+pega_service_request,consumer_phone,phone,pega_service_request,consumer_phone_raw,string,Standardized copy,consumer_phone,D08,direct,consumer_phone exactly as delivered (the E.164 value is in consumer_phone)
+pega_service_request,contact_origin_l1_desc,picklist,pega_service_request,contact_origin_l1_desc,string,Direct,contact_origin_l1_desc -> trim,T01,none,Contact channel
+pega_service_request,contact_origin_l2_desc,string,pega_service_request,contact_origin_l2_desc,string,Direct,contact_origin_l2_desc -> trim,T01,none,Contact channel detail (e.g. Inbound Call / Live Chat)
+pega_service_request,lot_number,string,pega_service_request,lot_number,string,Direct,lot_number -> trim,T01,none,Production lot (quality and packaging cases)
+pega_service_request,order_reference,string,pega_service_request,order_reference,string,Direct,order_reference -> trim,T01,none,Salesforce order number when the case is about an online order
+pega_service_request,plant_location,string,pega_service_request,plant_location,string,Direct,plant_location -> trim,T01,none,Manufacturing plant (quality and packaging cases)
+pega_service_request,product_brand,string,pega_service_request,product_brand,string,Direct,product_brand -> trim,T01,none,Brand of the product the case is about
+pega_service_request,product_description,string,pega_service_request,product_description,string,Direct,product_description -> trim,T01,none,Brand-sub-brand description
+pega_service_request,product_kic_num,string,pega_service_request,product_kic_num,string,Direct,product_kic_num -> trim,T01,none,Internal product code (KIC)
+pega_service_request,product_sku,string,pega_service_request,product_sku,string,Direct,product_sku -> trim,T01,none,SKU of the product (Pega product lookup)
+pega_service_request,product_sub_brand,string,pega_service_request,product_sub_brand,string,Direct,product_sub_brand -> trim,T01,none,Sub-brand of the product
+pega_service_request,reason_code,string,pega_service_request,reason,string,"Standardized copy, Value mapped",reason_code -> trim -> map(case_reason),"D08, T01, T08",none,Reason (shared value list; the Pega reason tree leaf)
+pega_service_request,reason_code_category,picklist,pega_service_request,reason_category,string,"Standardized copy, Value mapped",reason_code_category -> trim -> map(case_reason_category),"D08, T01, T08",none,Reason category (shared value list)
+pega_service_request,reason_code,string,pega_service_request,reason_code,string,Direct,reason_code -> trim,T01,none,Detailed reason (Pega reason tree leaf)
+pega_service_request,reason_code_category,picklist,pega_service_request,reason_code_category,string,Direct,reason_code_category -> trim,T01,none,Reason category
+pega_service_request,reason_code_level_0,picklist,pega_service_request,reason_code_level_0,string,Direct,reason_code_level_0 -> trim,T01,none,Kind of contact
+pega_service_request,resolution_type,picklist,pega_service_request,resolution,string,"Standardized copy, Value mapped",resolution_type -> trim -> map(case_resolution),"D08, T01, T08",none,How the case was resolved
+pega_service_request,resolution_type,picklist,pega_service_request,resolution_type,string,Direct,resolution_type -> trim,T01,none,How the case was resolved
+pega_service_request,sector,picklist,pega_service_request,sector,string,Direct,sector -> trim,T01,none,Business sector of the product
+pega_service_request,service_request_created_on,datetime,pega_service_request,service_request_created_on,datetime,Type cast,service_request_created_on -> to_datetime_utc,T11,none,When the consumer contacted care (UTC)
+pega_service_request,service_request_id,string,pega_service_request,service_request_id,string,Direct,service_request_id -> trim,T01,none,Pega service request (case) id
+pega_service_request,service_request_resolved_on,datetime,pega_service_request,service_request_resolved_on,datetime,Type cast,service_request_resolved_on -> to_datetime_utc,T11,none,When the case was resolved (empty while open)
+pega_service_request,service_request_status,picklist,pega_service_request,service_request_status,string,Direct,service_request_status -> trim,T01,none,Case status at extract time
+pega_service_request,shop_point_description,string,pega_service_request,shop_point_description,string,Direct,shop_point_description -> trim,T01,none,Where the product was bought
+pega_service_request,service_request_status,picklist,pega_service_request,status,string,"Standardized copy, Value mapped",service_request_status -> trim -> map(case_status),"D08, T01, T08",none,Case status: open / pending / resolved
+pega_service_request,verbatim,textarea,pega_service_request,verbatim,string,Direct,verbatim -> trim,T01,quasi,The consumer's own words

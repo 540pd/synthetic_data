@@ -129,3 +129,11 @@ def test_every_customer_level_row_carries_its_customer_id(pipeline):
     for s in sessions.values():
         assert s["customer_id"] == imap[tuple(s["browser_ref"].split(":", 1))], s["session_id"]
     assert all(e["customer_id"] == sessions[e["session_id"]]["customer_id"] for e in rd("data/curated/engagement/digital_event.csv"))
+
+
+def test_care_cases_reach_their_customer_except_consumers_not_in_the_crm(pipeline):
+    crm = {r["email_address"] for r in rd("data/curated/customer/contact_point.csv") if r["email_address"]}
+    cases = rd("data/curated/engagement/service_case.csv")
+    unresolved = [c for c in cases if not c["customer_id"]]
+    assert unresolved and all(c["contact_email_ref"].split(":", 1)[1] not in crm for c in unresolved)
+    assert all(c["contact_email_ref"].split(":", 1)[1] in crm for c in cases if c["customer_id"])

@@ -16,6 +16,42 @@ acquisition_channel,Event,sampling_event,contact.acquisition_channel
 acquisition_channel,Employee Referral,referral,contact.acquisition_channel
 acquisition_channel,External Referral,referral,contact.acquisition_channel
 acquisition_channel,Public Relations,other,contact.acquisition_channel
+case_channel,Phone,phone,pega_service_request.channel
+case_channel,Email,email,pega_service_request.channel
+case_channel,Chat,chat,pega_service_request.channel
+case_channel,Web,web_form,pega_service_request.channel
+case_channel,Social Media,social,pega_service_request.channel
+case_reason,Damaged in Transit,damaged_in_transit,pega_service_request.reason
+case_reason,Item Missing,item_missing,pega_service_request.reason
+case_reason,Wrong Item Received,wrong_item,pega_service_request.reason
+case_reason,Melted on Arrival,melted,pega_service_request.reason
+case_reason,Stale / Not Fresh,stale,pega_service_request.reason
+case_reason,Taste Changed,taste_changed,pega_service_request.reason
+case_reason,Colour Change / White Layer,bloom,pega_service_request.reason
+case_reason,Pack Size Too Large,pack_too_large,pega_service_request.reason
+case_reason,Not Resealable,not_resealable,pega_service_request.reason
+case_reason,Ingredients / Nutrition,ingredients_nutrition,pega_service_request.reason
+case_reason,Product Comparison,product_comparison,pega_service_request.reason
+case_reason,Price / Value,price_value,pega_service_request.reason
+case_reason,Return Request,return_request,pega_service_request.reason
+case_reason_category,Delivery,delivery,pega_service_request.reason_category
+case_reason_category,Quality,quality,pega_service_request.reason_category
+case_reason_category,Packaging,packaging,pega_service_request.reason_category
+case_reason_category,Product Information,product_information,pega_service_request.reason_category
+case_reason_category,Price,price,pega_service_request.reason_category
+case_reason_category,Returns,returns,pega_service_request.reason_category
+case_resolution,Refund,refund,pega_service_request.resolution
+case_resolution,Replacement,replacement,pega_service_request.resolution
+case_resolution,Coupon,coupon,pega_service_request.resolution
+case_resolution,Return Label,return_label,pega_service_request.resolution
+case_resolution,Information Provided,information,pega_service_request.resolution
+case_resolution,No Action,none,pega_service_request.resolution
+case_status,Open,open,pega_service_request.status
+case_status,Pending-Customer,pending,pega_service_request.status
+case_status,Resolved-Completed,resolved,pega_service_request.status
+case_type,Complaint,complaint,pega_service_request.case_type
+case_type,Enquiry,enquiry,pega_service_request.case_type
+case_type,Compliment,compliment,pega_service_request.case_type
 consented_flag_to_status,true,opt_in,consent.status
 consented_flag_to_status,false,opt_out,consent.status
 country_name_to_iso2,USA,US,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code"

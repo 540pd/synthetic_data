@@ -6,20 +6,21 @@ Every curated row also carries `source_system`, `source_object`, `source_record_
 
 | Table | Rows × cols | Grain | Built from |
 | --- | --- | --- | --- |
-| [digital_session](#digital-session) | 2,179 × 27 | one row per visit per source (built from the session block repeated on each raw event; one row per distinct visit id) | clickstream_events |
-| [digital_event](#digital-event) | 8,861 × 35 | one row per event (duplicate deliveries of an event id collapsed) | clickstream_events |
+| [digital_session](#digital-session) | 2,337 × 27 | one row per visit per source (built from the session block repeated on each raw event; one row per distinct visit id) | clickstream_events |
+| [digital_event](#digital-event) | 9,620 × 35 | one row per event (duplicate deliveries of an event id collapsed) | clickstream_events |
+| [service_case](#service-case) | 162 × 27 | one row per service request per source | pega_service_request |
 
 ## digital_session
 
 One visit to a web site or app: when it started, how the visitor arrived, on what device, from where.
 
-**Grain:** one row per visit per source (built from the session block repeated on each raw event; one row per distinct visit id). **Key:** session_id. **Size:** 2,179 rows × 27 columns.
+**Grain:** one row per visit per source (built from the session block repeated on each raw event; one row per distinct visit id). **Key:** session_id. **Size:** 2,337 rows × 27 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | one row per visit | curated | clickstream_events | every row | visit_id | 2,179 |
+| 1 | one row per visit | curated | clickstream_events | every row | visit_id | 2,337 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -58,13 +59,13 @@ One visit to a web site or app: when it started, how the visitor arrived, on wha
 
 One thing a visitor did: viewed a page or product, read and scrolled content, searched, added to cart, purchased.
 
-**Grain:** one row per event (duplicate deliveries of an event id collapsed). **Key:** event_id. **Size:** 8,861 rows × 35 columns.
+**Grain:** one row per event (duplicate deliveries of an event id collapsed). **Key:** event_id. **Size:** 9,620 rows × 35 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | one row per event (duplicates collapsed) | curated | clickstream_events | every row | event_id | 8,861 |
+| 1 | one row per event (duplicates collapsed) | curated | clickstream_events | every row | event_id | 9,620 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -106,3 +107,48 @@ One thing a visitor did: viewed a page or product, read and scrolled content, se
 | --- | --- | --- | --- |
 | customer_id | string | looked up in customer_identity_map, first rule that resolves: the digital_session row of session_id; then identity reference browser_ref; then identity reference login_ref | cus_0ed89ba5ac0452e6969c2ba36aaa3465 |
 | identity_match_rule | string | customer_identity_map.match_rule of the identifier that resolved the row | via_linked_record |
+
+## service_case
+
+A consumer's contact with consumer care (a Pega service request): complaint, enquiry or compliment, about a product and often an online order, with its reason and resolution.
+
+**Grain:** one row per service request per source. **Key:** case_id. **Size:** 162 rows × 27 columns.
+
+**Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
+
+| # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | one row per service request | curated | pega_service_request | every row |  | 162 |
+
+**Columns.** Raw field → harmonized column → curated column, with one worked example.
+
+| # | Curated column | Curated rule | Harmonized column (rule) | Raw field (type) | Example raw → harmonized → curated |
+| --- | --- | --- | --- | --- | --- |
+| 1 | case_id | pattern pega:service_request:{service_request_id} | service_request_id (trim) | service_request_id (string) | SR-010001 → SR-010001 → pega:service_request:SR-010001 |
+| 1 | contact_email_ref | pattern email:{consumer_email} | consumer_email (trim, lower) | consumer_email (email) | timothy.barrera.p0105@example.com → timothy.barrera.p0105@example.com → email:timothy.barrera.p0105@example.com |
+| 1 | contact_phone_ref | pattern phone:{consumer_phone} | consumer_phone (e164) | consumer_phone (phone) | 512-555-0105 → +15125550105 → phone:+15125550105 |
+| 1 | opened_at | service_request_created_on | service_request_created_on (to_datetime_utc) | service_request_created_on (datetime) | 2026-11-02 03:10:16 → 2026-11-02T03:10:16Z → 2026-11-02T03:10:16Z |
+| 1 | resolved_at | service_request_resolved_on | service_request_resolved_on (to_datetime_utc) | service_request_resolved_on (datetime) | 2026-11-02 05:10:16 → 2026-11-02T05:10:16Z → 2026-11-02T05:10:16Z |
+| 1 | status | status | status (trim, map case_status) | service_request_status (picklist) | Resolved-Completed → resolved → resolved |
+| 1 | channel | channel | channel (trim, map case_channel) | contact_origin_l1_desc (picklist) | Chat → chat → chat |
+| 1 | channel_detail | contact_origin_l2_desc | contact_origin_l2_desc (trim) | contact_origin_l2_desc (string) | Live Chat → Live Chat → Live Chat |
+| 1 | case_type | case_type | case_type (trim, map case_type) | reason_code_level_0 (picklist) | Complaint → complaint → complaint |
+| 1 | reason_category | reason_category | reason_category (trim, map case_reason_category) | reason_code_category (picklist) | Delivery → delivery → delivery |
+| 1 | reason | reason | reason (trim, map case_reason) | reason_code (string) | Item Missing → item_missing → item_missing |
+| 1 | reason_raw | reason_code | reason_code (trim) | reason_code (string) | Item Missing → Item Missing → Item Missing |
+| 1 | resolution | resolution | resolution (trim, map case_resolution) | resolution_type (picklist) | Refund → refund → refund |
+| 1 | verbatim | verbatim | verbatim (trim) | verbatim (textarea) | My order arrived without the Chocolate SB Indulge Minis B... → My order arrived without the Chocolate SB Indulge Minis B... → My order arrived without the Chocolate SB Indulge Minis B... |
+| 1 | product_sku | product_sku | product_sku (trim) | product_sku (string) | CHO-IND-MIN-150 → CHO-IND-MIN-150 → CHO-IND-MIN-150 |
+| 1 | product_brand | product_brand | product_brand (trim) | product_brand (string) | Brand_Chocolate → Brand_Chocolate → Brand_Chocolate |
+| 1 | product_sub_brand | product_sub_brand | product_sub_brand (trim) | product_sub_brand (string) | Chocolate_SB_Indulge → Chocolate_SB_Indulge → Chocolate_SB_Indulge |
+| 1 | lot_number | lot_number | lot_number (trim) | lot_number (string) | ∅ → ∅ → ∅ |
+| 1 | plant_location | plant_location | plant_location (trim) | plant_location (string) | ∅ → ∅ → ∅ |
+| 1 | purchase_point | shop_point_description | shop_point_description (trim) | shop_point_description (string) | Online Store (www.cpg-demo.example) → Online Store (www.cpg-demo.example) → Online Store (www.cpg-demo.example) |
+| 1 | order_number_ref | order_reference | order_reference (trim) | order_reference (string) | 01000119 → 01000119 → 01000119 |
+
+**Set from the identity stage** (scripts/build_identity.py runs before the curated domain).
+
+| Column | Type | Rule | Example |
+| --- | --- | --- | --- |
+| customer_id | string | looked up in customer_identity_map, first rule that resolves: identity reference contact_email_ref; then identity reference contact_phone_ref |  |
+| identity_match_rule | string | customer_identity_map.match_rule of the identifier that resolved the row |  |

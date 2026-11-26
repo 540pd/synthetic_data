@@ -1,0 +1,154 @@
+"""Consumer care (Pega service requests) generated from each customer's own behaviour.
+
+Three kinds of case, all tied to the customer's orders and segment:
+  * credit cases    - every credit raised by customer care (damaged, missing, wrong item, melted, stale) has its case:
+                      the customer contacts care, the agent logs the case and refunds (same product, same order)
+  * return requests - a beauty return handled by customer care starts as a return request
+  * segment cases   - the profile spec's care patterns (e.g. a quality complaint about the favourite before it fades,
+                      packaging complaints about the family pack, product questions while comparing); with_credit
+                      delivery failures also create their refund (a Salesforce credit order)
+  * enquiries       - a small background chance of a product question in any month
+Cases from consumers who are not in the CRM are added at write time (emit), so identity resolution meets unknowns.
+"""
+from __future__ import annotations
+
+from collections import Counter
+from dataclasses import dataclass
+from datetime import date, datetime, timedelta
+
+from . import catalog, us_calendar
+from .model import Config, Profile
+
+CREDIT_REASON = {"delivery_damaged": "damaged_in_transit", "delivery_missing": "missing_item", "delivery_wrong_item": "wrong_item",
+                 "quality_melted": "melted", "quality_stale": "quality_issue"}
+
+
+@dataclass
+class Case:
+    at: datetime
+    reason: str                        # key of config.care.reasons
+    kind: str                          # credit | return | segment | enquiry
+    channel: str
+    channel_detail: str
+    sku: dict | None
+    order: object | None = None        # simulate.Order the case is about (its number is known at write time)
+    resolved_at: datetime | None = None
+    verbatim_no: int = 0
+    lot: str = ""
+    plant: str = ""
+    seq: int = 0
+
+
+def _channel(cfg: Config, rng):
+    chans = cfg.care["channels"]
+    keys = list(chans)
+    w = [chans[k][0] for k in keys]
+    k = keys[int(rng.choice(len(keys), p=[x / sum(w) for x in w]))]
+    return k, chans[k][1]
+
+
+def _lot(rng, at: datetime) -> tuple[str, str]:
+    made = at - timedelta(days=int(rng.integers(20, 120)))
+    return f"L{made:%y}{made.timetuple().tm_yday:03d}{'XYZ'[int(rng.integers(3))]}", f"Plant-{['PA', 'OH', 'GA', 'TX'][int(rng.integers(4))]}-{int(rng.integers(1, 9)):02d}"
+
+
+def _case(cfg: Config, rng, at: datetime, reason: str, kind: str, sku, order=None, last=None) -> Case:
+    ch, detail = _channel(cfg, rng)
+    spec = cfg.care["reasons"][reason]
+    lo, hi = cfg.care["resolved_within_hours"]
+    resolved = at + timedelta(hours=int(rng.integers(lo, hi + 1)))
+    if last is not None and (last - at).days < cfg.care["open_if_after"]:
+        resolved = None                                        # raised in the last days: still open
+    lot, plant = _lot(rng, at) if spec.get("lot") and sku else ("", "")
+    return Case(at, reason, kind, ch, detail, sku, order, resolved, int(rng.integers(len(spec["verbatim"]))), lot, plant)
+
+
+def _bought(orders, months: list[tuple[date, date]] | None = None):
+    """SKUs bought (with units) in the given months, from sales that were not cancelled."""
+    units = Counter()
+    for o in orders:
+        if o.status == "cancelled" or (months and not any(m0 <= o.at.date() <= m1 for m0, m1 in months)):
+            continue
+        for sku, qty, _ in o.items:
+            units[sku["sku"]] += qty
+    return units
+
+
+def _product(kind: str, orders, cfg: Config):
+    base = _bought(orders, cfg.months("baseline")) or _bought(orders)
+    if not base:
+        return None
+    if kind == "favourite":                                    # the most bought SKU of the most bought category
+        cat = Counter()
+        for s, n in base.items():
+            cat[catalog.SKUS[s]["category"]] += n
+        top = cat.most_common(1)[0][0]
+        return catalog.SKUS[max((s for s in base if catalog.SKUS[s]["category"] == top), key=lambda s: (base[s], s))]
+    if kind == "family_pack":
+        fam = [s for s in base if catalog.SKUS[s]["pack_size"] == "family"]
+        return catalog.SKUS[max(fam, key=lambda s: (base[s], s))] if fam else None
+    return catalog.SKUS[max(base, key=lambda s: (base[s], s))]
+
+
+def cases(cfg: Config, prof: Profile, no: int, orders: list, returns: list, rng, tz: str, make_return) -> list[Case]:
+    """All care cases of one customer. make_return(order, at, reason, sku) builds a credit for with_credit cases."""
+    C = cfg.care
+    last = datetime.combine(cfg.data_through, datetime.max.time())
+    out = []
+    # 1. credits and customer-care returns: the contact comes first, then the refund / return label
+    for r in returns:
+        if r.channel != "customer_care" or r.reason == "out_of_stock":
+            continue
+        reason = C["credit_case"].get(r.reason) if r.kind == "credit" else "return_request"
+        if not reason:
+            continue
+        at = r.at - timedelta(minutes=int(rng.integers(5, 120)))
+        out.append(_case(cfg, rng, at, reason, "credit" if r.kind == "credit" else "return", r.lines[0][1], r.original, last))
+    # 2. the segment's patterns
+    for pat in prof.care:
+        months = cfg.months(pat.phase)
+        months = months[-1:] if pat.last_month else months
+        sku = _product(pat.product, orders, cfg)
+        if sku is None:
+            continue
+        for _ in range(int(rng.integers(pat.cases[0], pat.cases[1] + 1))):
+            m0, m1 = months[int(rng.integers(len(months)))]
+            at = us_calendar.pick_datetime(rng, "session", m0, m1, tz)
+            if at > last:
+                continue
+            order = None
+            if pat.with_credit:                                 # a delivery failure on an order of that month, on a line not yet refunded
+                credited = Counter((id(r.original), li) for r in returns for li, _, q, _ in r.lines for _ in range(q))
+                def open_lines(o):
+                    return [(i, s) for i, (s, q, _) in enumerate(o.items, 1) if q - credited[(id(o), i)] >= 1]
+                cand = [o for o in orders if o.status != "cancelled" and m0 <= o.at.date() <= m1 and o.at < at and open_lines(o)]
+                same = [o for o in cand if any(s["sku"] == sku["sku"] for _, s in open_lines(o))]
+                if not (same or cand):
+                    continue
+                order = (same or cand)[-1]
+                sku = next((s for _, s in open_lines(order) if s["sku"] == sku["sku"]), open_lines(order)[0][1])
+                returns.append(make_return(order, at + timedelta(minutes=int(rng.integers(10, 90))), CREDIT_REASON[pat.reason], sku))
+            out.append(_case(cfg, rng, at, pat.reason, "segment", sku, order, last))
+    # 3. background product questions
+    bought = _bought(orders)
+    if bought:
+        for ph in ("baseline", "window", "current"):
+            for m0, m1 in cfg.months(ph):
+                if rng.random() < C["enquiry_rate"]:
+                    at = us_calendar.pick_datetime(rng, "session", m0, m1, tz)
+                    if at <= last:
+                        sku = catalog.SKUS[sorted(bought)[int(rng.integers(len(bought)))]]
+                        out.append(_case(cfg, rng, at, ["question_ingredients", "question_compare", "question_price"][int(rng.integers(3))],
+                                         "enquiry", sku, None, last))
+    return sorted(out, key=lambda c: c.at)
+
+
+def care_metrics(cfg: Config, cases_: list[Case], phase_of) -> dict:
+    """Per phase counts, as curated signals compute them (customer_service_monthly)."""
+    out = Counter()
+    for c in cases_:
+        ph = phase_of(c.at.date())
+        spec = cfg.care["reasons"][c.reason]
+        out[f"{ph}.care_cases"] += 1
+        out[f"{ph}.care_{spec['category'].lower().replace(' ', '_')}_cases"] += 1
+    return dict(out)

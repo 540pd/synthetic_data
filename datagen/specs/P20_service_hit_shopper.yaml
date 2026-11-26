@@ -1,0 +1,68 @@
+# P20 Service-Hit Shopper - control for consumer care (Pega)
+# Looks like P15 on orders and web: a chocolate favourite bought less while the content continues. But the window
+# brings repeated delivery failures, each reported to care and refunded. Buying less is explained by the service, not
+# by reconsidering the favourite: the counter evidence must stop HS05.
+profile_id: P20
+name: Service-Hit Shopper
+use_case: none
+role: control
+
+users:
+  count: 10
+  personas: [indulgence_seeker, indulgence_seeker, indulgence_seeker, indulgence_seeker, indulgence_seeker,
+             brand_advocate, brand_advocate, brand_advocate, brand_advocate, brand_advocate]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2021-03-01, 2024-06-30]
+  loyalty: {tiers: [gold], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [couple, 2, established_family]
+    - [empty_nester, 2, pre_retirement]
+  declared_preferences: {values: [premium, treats], updated: M-18}
+  preferred_category: [chocolate]
+
+phases:
+  baseline:                              # May-Jul: chocolate three times a month; treat and gifting content
+    orders_per_month: [3, 3]
+    channel_mix: {app: 0.5, web: 0.5}
+    basket:
+      - {skus: [CHO-IND-SHR-200, CHO-CLA-SHR-300], qty: [1, 1]}
+    explore_sessions_per_month: [1, 1]
+    explore_topics: {indulgence_treats: 0.6, gifting_ideas: 0.4}
+    pages_per_explore: [1, 2]
+  window: &fading                        # Aug-Oct: the same chocolate, half as often; the content continues, a little balance
+    orders_per_month: [1, 2]
+    channel_mix: {app: 0.5, web: 0.5}
+    basket:
+      - {skus: [CHO-IND-SHR-200, CHO-CLA-SHR-300], qty: [1, 1]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {indulgence_treats: 0.5, gifting_ideas: 0.3, mindful_balance: 0.2}
+    pages_per_explore: [2, 3]
+  current: *fading
+
+# Consumer care (Pega): two or three orders arrive damaged or incomplete in the window; each is reported and refunded
+care:
+  - {phase: window, reason: delivery_damaged, product: favourite, with_credit: true}
+  - {phase: window, reason: delivery_missing, product: favourite, cases: [1, 2], with_credit: true}
+
+constraints:
+  baseline.category_orders.chocolate: ">= 8"
+  window.category_orders.chocolate: "<= 5"               # looks like HS05_ORD_FAVOURITE_DECLINING ...
+  window.orders: ">= 2"
+  window.theme_views.treat_occasion: ">= 3"              # ... and HS05_WEB_ATTACHMENT_KEPT ...
+  window.care_delivery_cases: ">= 2"                     # ... but repeated service failures: HS05_COUNTER_SERVICE_FAILURE
+  baseline.care_quality_cases: "== 0"                    # no product disappointment
+  window.restriction_views: "== 0"
+
+expect:
+  must_trigger: [HS05_COUNTER_SERVICE_FAILURE]
+  must_not: [HS05_CARE_FAVOURITE_QUALITY]
+  golden: {hs05_status: "!supported", hs02_status: "!supported", audience: "!hs05_fading_favourites", need_state.primary_use_case: "!HS05"}

@@ -64,6 +64,29 @@
         "customer_id",
         "identity_match_rule"
       ]
+    },
+    "service_case": {
+      "description": "A consumer's contact with consumer care (a Pega service request): complaint, enquiry or compliment, about a product and often an online order, with its reason and resolution.",
+      "grain": "one row per service request per source",
+      "primary_key": [
+        "case_id"
+      ],
+      "data_cloud_equivalent": "Case",
+      "fed_by_cpg_demo": [
+        "pega service_request"
+      ],
+      "customer_resolution": [
+        {
+          "ref": "contact_email_ref"
+        },
+        {
+          "ref": "contact_phone_ref"
+        }
+      ],
+      "resolution_columns": [
+        "customer_id",
+        "identity_match_rule"
+      ]
     }
   }
 }

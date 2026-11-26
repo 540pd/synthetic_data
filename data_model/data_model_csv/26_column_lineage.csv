@@ -244,7 +244,7 @@ salesforce_user,phone,Dropped,,,,,raw only (dropped),direct
 salesforce_user,state,Dropped,,,,,raw only (dropped),quasi
 salesforce_product,Brand__c,Name standardized (snake_case),salesforce_product.brand,product.brand,,,curated,none
 salesforce_product,Category__c,Renamed,salesforce_product.category_raw,,,,harmonized,none
-salesforce_product,Category__c,Added (standardized copy),salesforce_product.category,product.category,customer_purchase_mix_monthly.category; customer_purchase_monthly.favourite_category_orders; evidence HS05_COUNTER_CATEGORY_EXIT; evidence HS05_ORD_FAVOURITE_DECLINING; evidence HS05_WEB_ATTACHMENT_KEPT; evidence HS10_ORD_BASKET_SHIFT ...,customer_360.hs05_counter_evidence; customer_360.hs05_sources_converging; customer_360.hs05_status; customer_360.hs05_supporting_evidence_count; customer_360.hs10_counter_evidence; customer_360.hs10_sources_converging ...,golden,none
+salesforce_product,Category__c,Added (standardized copy),salesforce_product.category,product.category,customer_purchase_mix_monthly.category; customer_purchase_monthly.favourite_category_orders; customer_service_monthly.favourite_quality_complaints; customer_service_monthly.favourite_service_failures; evidence HS05_CARE_FAVOURITE_QUALITY; evidence HS05_COUNTER_CATEGORY_EXIT ...,customer_360.hs05_counter_evidence; customer_360.hs05_sources_converging; customer_360.hs05_status; customer_360.hs05_supporting_evidence_count; customer_360.hs10_counter_evidence; customer_360.hs10_sources_converging ...,golden,none
 salesforce_product,CreatedById,Dropped,,,,,raw only (dropped),none
 salesforce_product,CreatedDate,Name standardized (snake_case),salesforce_product.created_date,,,,harmonized,none
 salesforce_product,CurrencyIsoCode,Name standardized (snake_case),salesforce_product.currency_iso_code,product.currency,,,curated,none
@@ -262,7 +262,7 @@ salesforce_product,Net_Quantity__c,Name standardized (snake_case),salesforce_pro
 salesforce_product,Net_Unit__c,Name standardized (snake_case),salesforce_product.net_unit,product.net_unit,,,curated,none
 salesforce_product,Nutrition_Claims__c,Name standardized (snake_case),salesforce_product.nutrition_claims,product_claim.claim,,,curated,none
 salesforce_product,Pack_Count__c,Name standardized (snake_case),salesforce_product.pack_count,product.pack_count,,,curated,none
-salesforce_product,Pack_Size__c,Name standardized (snake_case),salesforce_product.pack_size,product.pack_size,customer_purchase_mix_monthly.pack_size; customer_purchase_monthly.family_pack_orders; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_small_pack_units; customer_purchase_monthly.small_format_snack_orders; evidence HS01_ORD_PACK_MIX ...,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging ...,golden,none
+salesforce_product,Pack_Size__c,Name standardized (snake_case),salesforce_product.pack_size,product.pack_size,customer_purchase_mix_monthly.pack_size; customer_purchase_monthly.family_pack_orders; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_small_pack_units; customer_purchase_monthly.small_format_snack_orders; customer_service_monthly.large_pack_packaging_complaints ...,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging ...,golden,none
 salesforce_product,ProductCode,Name standardized (snake_case),salesforce_product.product_code,,,,harmonized,none
 salesforce_product,Product_Key__c,Name standardized (snake_case),salesforce_product.product_key,product.product_group_key,,,curated,none
 salesforce_product,Product_Line__c,Name standardized (snake_case),salesforce_product.product_line,product.product_line,,,curated,none
@@ -419,3 +419,37 @@ clickstream_events,session.startTime,Flattened,clickstream_events.session_start_
 clickstream_events,userId,Renamed,clickstream_events.web_user_id,identity_link.id_value; identity_link.id_value_raw,,customer_360.primary_email,golden,none
 clickstream_events,userProperties{userid},Flattened,clickstream_events.login_user_id,digital_event.login_ref; digital_session.login_ref; identity_link.linked_via,customer_web_activity_monthly.anonymous_sessions; evidence HS03_IDENTITY_PROGRESSION; indicator anonymous_session_share,customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count; customer_features.anonymous_session_share_baseline; customer_features.anonymous_session_share_direction ...,golden,none
 clickstream_events,visitId,Name standardized (snake_case),clickstream_events.visit_id,consent.consent_id; digital_event.session_id; digital_session.session_id,customer_content_theme_monthly.sessions_with_theme; customer_web_activity_monthly.sessions; evidence HS01_WEB_UNSETTLED_RETURNS; evidence HS03_IDENTITY_PROGRESSION; indicator anonymous_session_share; indicator web_conversion_share ...,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging ...,golden,none
+pega_service_request,consumer_address,Kept,pega_service_request.consumer_address,,,,harmonized,direct
+pega_service_request,consumer_country,Kept,pega_service_request.consumer_country,,,,harmonized,quasi
+pega_service_request,consumer_email,Kept,pega_service_request.consumer_email,identity_link.id_value; identity_link.id_value_raw; identity_link.linked_via; service_case.contact_email_ref,,customer_360.primary_email,golden,direct
+pega_service_request,consumer_first_name,Kept,pega_service_request.consumer_first_name,,,,harmonized,direct
+pega_service_request,consumer_last_name,Kept,pega_service_request.consumer_last_name,,,,harmonized,direct
+pega_service_request,consumer_phone,Kept,pega_service_request.consumer_phone,identity_link.id_value; service_case.contact_phone_ref,,customer_360.primary_email,golden,direct
+pega_service_request,consumer_phone,Added (standardized copy),pega_service_request.consumer_phone_raw,identity_link.id_value_raw,,,curated,direct
+pega_service_request,contact_origin_l1_desc,Kept,pega_service_request.contact_origin_l1_desc,,,,harmonized,none
+pega_service_request,contact_origin_l1_desc,Added (standardized copy),pega_service_request.channel,service_case.channel,,,curated,none
+pega_service_request,contact_origin_l2_desc,Kept,pega_service_request.contact_origin_l2_desc,service_case.channel_detail,,,curated,none
+pega_service_request,lot_number,Kept,pega_service_request.lot_number,service_case.lot_number,,,curated,none
+pega_service_request,order_reference,Kept,pega_service_request.order_reference,service_case.order_number_ref,,,curated,none
+pega_service_request,plant_location,Kept,pega_service_request.plant_location,service_case.plant_location,,,curated,none
+pega_service_request,product_brand,Kept,pega_service_request.product_brand,service_case.product_brand,,,curated,none
+pega_service_request,product_description,Kept,pega_service_request.product_description,,,,harmonized,none
+pega_service_request,product_kic_num,Kept,pega_service_request.product_kic_num,,,,harmonized,none
+pega_service_request,product_sku,Kept,pega_service_request.product_sku,service_case.product_sku,,,curated,none
+pega_service_request,product_sub_brand,Kept,pega_service_request.product_sub_brand,service_case.product_sub_brand,,,curated,none
+pega_service_request,reason_code,Kept,pega_service_request.reason_code,service_case.reason_raw,,,curated,none
+pega_service_request,reason_code,Added (standardized copy),pega_service_request.reason,service_case.reason,customer_service_monthly.favourite_quality_complaints; customer_service_monthly.service_failures; evidence HS05_CARE_FAVOURITE_QUALITY; indicator care_favourite_quality_complaints,customer_360.hs05_counter_evidence; customer_360.hs05_sources_converging; customer_360.hs05_status; customer_360.hs05_supporting_evidence_count; customer_features.care_favourite_quality_complaints_baseline; customer_features.care_favourite_quality_complaints_direction ...,golden,none
+pega_service_request,reason_code_category,Kept,pega_service_request.reason_code_category,,,,harmonized,none
+pega_service_request,reason_code_category,Added (standardized copy),pega_service_request.reason_category,service_case.reason_category,customer_service_monthly.delivery_complaints; customer_service_monthly.packaging_complaints; customer_service_monthly.product_questions; customer_service_monthly.quality_complaints; customer_service_monthly.service_failures; evidence HS09_CARE_COMPARISON_QUESTIONS ...,customer_360.hs09_counter_evidence; customer_360.hs09_sources_converging; customer_360.hs09_status; customer_360.hs09_supporting_evidence_count; customer_features.care_product_questions_baseline; customer_features.care_product_questions_direction ...,golden,none
+pega_service_request,reason_code_level_0,Kept,pega_service_request.reason_code_level_0,,,,harmonized,none
+pega_service_request,reason_code_level_0,Added (standardized copy),pega_service_request.case_type,service_case.case_type,customer_service_monthly.complaints,customer_360.care_complaints_window,golden,none
+pega_service_request,resolution_type,Kept,pega_service_request.resolution_type,,,,harmonized,none
+pega_service_request,resolution_type,Added (standardized copy),pega_service_request.resolution,service_case.resolution,,,curated,none
+pega_service_request,sector,Kept,pega_service_request.sector,,,,harmonized,none
+pega_service_request,service_request_created_on,Kept,pega_service_request.service_request_created_on,identity_link.first_seen_at; service_case.opened_at,customer_service_monthly.month,customer_360.last_care_contact_at,golden,none
+pega_service_request,service_request_id,Kept,pega_service_request.service_request_id,service_case.case_id,,,curated,none
+pega_service_request,service_request_resolved_on,Kept,pega_service_request.service_request_resolved_on,service_case.resolved_at,,,curated,none
+pega_service_request,service_request_status,Kept,pega_service_request.service_request_status,,,,harmonized,none
+pega_service_request,service_request_status,Added (standardized copy),pega_service_request.status,service_case.status,customer_service_monthly.open_cases,customer_360.open_care_cases,golden,none
+pega_service_request,shop_point_description,Kept,pega_service_request.shop_point_description,service_case.purchase_point,,,curated,none
+pega_service_request,verbatim,Kept,pega_service_request.verbatim,service_case.verbatim,,,curated,quasi

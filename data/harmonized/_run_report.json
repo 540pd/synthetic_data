@@ -3,35 +3,43 @@
   "stage": "harmonized",
   "tables": {
     "clickstream_events": {
-      "rows": 8861,
+      "rows": 9620,
       "quarantined": 0,
       "file": "data/harmonized/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.csv",
       "by_source": {
-        "web_analytics:event": 8861
+        "web_analytics:event": 9620
       }
     },
     "contact": {
-      "rows": 180,
+      "rows": 190,
       "quarantined": 0,
       "file": "data/harmonized/consumer/user_management/salesforce/user_directory/contact.csv",
       "by_source": {
-        "salesforce:Contact": 180
+        "salesforce:Contact": 190
+      }
+    },
+    "pega_service_request": {
+      "rows": 162,
+      "quarantined": 0,
+      "file": "data/harmonized/consumer/consumer_care/pega/service_operations/pega_service_request.csv",
+      "by_source": {
+        "pega:service_request": 162
       }
     },
     "salesforce_order": {
-      "rows": 1847,
+      "rows": 2025,
       "quarantined": 0,
       "file": "data/harmonized/commercial/commerce/salesforce/order_management/salesforce_order.csv",
       "by_source": {
-        "salesforce:Order": 1847
+        "salesforce:Order": 2025
       }
     },
     "salesforce_order_item": {
-      "rows": 2483,
+      "rows": 2679,
       "quarantined": 0,
       "file": "data/harmonized/commercial/commerce/salesforce/order_management/salesforce_order_item.csv",
       "by_source": {
-        "salesforce:OrderItem": 2483
+        "salesforce:OrderItem": 2679
       }
     },
     "salesforce_product": {
@@ -43,11 +51,11 @@
       }
     },
     "salesforce_user": {
-      "rows": 184,
+      "rows": 194,
       "quarantined": 0,
       "file": "data/harmonized/consumer/user_management/salesforce/user_directory/salesforce_user.csv",
       "by_source": {
-        "salesforce:User": 184
+        "salesforce:User": 194
       }
     }
   },

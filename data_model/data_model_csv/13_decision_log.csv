@@ -12,7 +12,7 @@ Consent,"Opt-out flag false = unknown, not opt-in; only Marketing_Opt_In__c yiel
 User,"A login, not a person: feeds login + identity_link only."
 Legacy values,Old B2B lead sources mapped to canonical channels; unmatched = unknown; gender value Undisclosed kept.
 Sample defects,Kept only on background records so they never mask HS01 signal tests.
-Scope,"Work continues on User, Contact, Product, Order and clickstream only; Pega, Sprinklr and Google Trends are parked."
+Scope,"Sources in scope: Salesforce User, Contact, Product2, Order and OrderItem, web clickstream and Pega service requests (consumer care, since 2026-11-26); Sprinklr and Google Trends are parked."
 Sequence,"Model first: contracts, signal and golden catalogues change before specs and data."
 Golden scope,"Golden holds customer_360, customer_audience, customer_features and customer_need_state."
 Identity location,Option A: resolution stays in curated; golden consumes it.

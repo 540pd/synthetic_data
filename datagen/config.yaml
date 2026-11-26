@@ -65,3 +65,52 @@ stockouts:
     - {sku: CHO-IND-SHR-200, from: 2026-07-06, to: 2026-07-26, substitute: CHO-CLA-SHR-300, qty_factor: 1}   # summer supply gap
     - {sku: CKI-IND-FAM-600, from: 2026-08-10, to: 2026-09-20, substitute: CKI-IND-SHR-300, qty_factor: 2}   # 2 sharing packs for 1 family pack
     - {sku: SER-HYD-SGL-030, from: 2026-10-05, to: 2026-10-18}                                              # no substitute: refunded
+
+# Consumer care (Pega service requests). Cases come from the customer's own behaviour: a credit raised by customer
+# care has its case (the agent logs the contact, then refunds); a customer-care return has a return request; profile
+# specs add segment patterns (care: in the spec); everyone has a small chance of a product question in any month.
+# Codes follow the client's Pega export (reason_code_level_0 / reason_code_category / reason_code).
+care:
+  enquiry_rate: 0.008                 # per known customer per month: a background product question
+  unknown_cases: 12                   # cases from consumers who are not in the CRM: no Contact, identity stays unresolved
+  channels:                           # contact_origin_l1_desc: share, contact_origin_l2_desc
+    Phone: [0.30, Inbound Call]
+    Email: [0.28, Email Inbox]
+    Chat: [0.25, Live Chat]
+    Web: [0.10, Web Form]
+    Social Media: [0.07, Facebook Messenger]
+  resolved_within_hours: [2, 96]
+  open_if_after: 3                    # cases raised in the last 3 days before the extract may still be open
+  credit_case:                        # Salesforce credit reason -> Pega reason
+    damaged_in_transit: delivery_damaged
+    missing_item: delivery_missing
+    wrong_item: delivery_wrong_item
+    melted: quality_melted
+    quality_issue: quality_stale
+  reasons:
+    delivery_damaged: {level0: Complaint, category: Delivery, code: Damaged in Transit, resolution: Refund,
+                       verbatim: ["My order arrived with the {product} crushed and the box torn.", "The {product} in my delivery was damaged when it arrived."]}
+    delivery_missing: {level0: Complaint, category: Delivery, code: Item Missing, resolution: Refund,
+                       verbatim: ["My order arrived without the {product}.", "The {product} was missing from my delivery."]}
+    delivery_wrong_item: {level0: Complaint, category: Delivery, code: Wrong Item Received, resolution: Refund,
+                          verbatim: ["I ordered the {product} but received something else."]}
+    quality_melted: {level0: Complaint, category: Quality, code: Melted on Arrival, resolution: Refund, lot: true,
+                     verbatim: ["The {product} had melted by the time it arrived.", "My {product} arrived soft and misshapen from the heat."]}
+    quality_stale: {level0: Complaint, category: Quality, code: Stale / Not Fresh, resolution: Refund, lot: true,
+                    verbatim: ["The {product} tasted stale even though it was well within date."]}
+    quality_taste_change: {level0: Complaint, category: Quality, code: Taste Changed, resolution: Coupon, lot: true,
+                           verbatim: ["The {product} does not taste the way it used to. Has the recipe changed?", "I have bought the {product} for years and the taste is not the same any more."]}
+    quality_bloom: {level0: Complaint, category: Quality, code: Colour Change / White Layer, resolution: Coupon, lot: true,
+                    verbatim: ["The {product} has developed a whitish layer on its surface and does not have the smooth texture I normally expect."]}
+    packaging_too_large: {level0: Complaint, category: Packaging, code: Pack Size Too Large, resolution: Information Provided, lot: true,
+                          verbatim: ["The {product} is too big for us now; half of it goes stale before we finish it.", "Is there a smaller version of the {product}? The family pack is too much for two of us."]}
+    packaging_not_resealable: {level0: Complaint, category: Packaging, code: Not Resealable, resolution: Information Provided, lot: true,
+                               verbatim: ["Once opened the {product} cannot be closed again and goes soft."]}
+    question_ingredients: {level0: Enquiry, category: Product Information, code: Ingredients / Nutrition, resolution: Information Provided,
+                           verbatim: ["How much sugar is in the {product} compared with the lighter range?", "Can you tell me what is in the {product}?"]}
+    question_compare: {level0: Enquiry, category: Product Information, code: Product Comparison, resolution: Information Provided,
+                       verbatim: ["What is the difference between the {product} and the better-for-you version?", "Which is the healthier choice, the {product} or the wellness range?"]}
+    question_price: {level0: Enquiry, category: Price, code: Price / Value, resolution: Information Provided,
+                     verbatim: ["Why does the {product} cost more than the alternative? Is it worth it?"]}
+    return_request: {level0: Enquiry, category: Returns, code: Return Request, resolution: Return Label,
+                     verbatim: ["I would like to return the {product}; it did not suit me."]}

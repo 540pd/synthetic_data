@@ -1,0 +1,372 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "service_case",
+  "description": "A consumer's contact with consumer care (a Pega service request): complaint, enquiry or compliment, about a product and often an online order, with its reason and resolution.",
+  "x-schema-kind": "domain",
+  "x-layer": "curated",
+  "x-file": "data/curated/engagement/service_case.csv",
+  "x-domain": "engagement",
+  "x-model-version": "0.4.0",
+  "x-composed-from": [
+    "data_model/domain_model/engagement/entities.json",
+    "data_model/domain_model/engagement/fields.csv"
+  ],
+  "x-grain": "one row per service request per source",
+  "x-primary-key": [
+    "case_id"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "customer_id",
+      "references": "customer_registry.customer_id"
+    },
+    {
+      "column": "product_sku",
+      "references": "product.sku"
+    },
+    {
+      "column": "order_number_ref",
+      "references": "sales_order.order_number"
+    }
+  ],
+  "x-data-cloud-equivalent": "Case",
+  "x-fed-by": [
+    "pega service_request"
+  ],
+  "x-resolution-columns": [
+    "customer_id",
+    "identity_match_rule"
+  ],
+  "x-conventions": {
+    "grain": "One row per source session / event. Exact duplicate deliveries of the same event (same event id) are collapsed; nothing else is aggregated. Built from harmonized source tables; each row keeps the lineage of the source record it came from.",
+    "lineage": "Every entity carries source_system, source_object, source_record_id.",
+    "ids": "Entity ids are source-scoped and deterministic: '<source_system>:<source_object>:<source_record_id>'.",
+    "identity_refs": "Who did it is recorded as identity references '<id_namespace>:<id_value>' using the identity_link namespaces of the customer domain (e.g. web.ga_client_id:123.456, salesforce.user_id:005...). customer_id is never stored here: it is resolved through customer_identity_map (identity resolution in the curated customer domain), so anonymous behaviour attaches to a customer retroactively once the browser is identified. The resolved customer_id is stamped next to them (identity stage before the curated domain).",
+    "taxonomies": "content_group, content_topic, occasion, page_type, traffic_medium and event_type use canonical values owned by this model; each client's mapping translates its own page taxonomy. content_topic values and their cross-source signal themes live in content_topic_catalog.csv.",
+    "derived": "No derived measures (session duration, event counts, bounce, engaged-session flags, topic mixes, return-visit counts). Those belong in curated.",
+    "datetime": "ISO 8601 UTC, YYYY-MM-DDThh:mm:ssZ",
+    "snapshots": "Every row carries as_of_date = extract date of the raw file it came from (lineage, filled automatically). Harmonized files hold the latest extract per source; when daily extracts accumulate, history is kept by adding as_of_date to the key."
+  },
+  "x-column-order": [
+    "case_id",
+    "source_system",
+    "source_object",
+    "source_record_id",
+    "as_of_date",
+    "customer_id",
+    "identity_match_rule",
+    "contact_email_ref",
+    "contact_phone_ref",
+    "opened_at",
+    "resolved_at",
+    "status",
+    "channel",
+    "channel_detail",
+    "case_type",
+    "reason_category",
+    "reason",
+    "reason_raw",
+    "resolution",
+    "verbatim",
+    "product_sku",
+    "product_brand",
+    "product_sub_brand",
+    "lot_number",
+    "plant_location",
+    "purchase_point",
+    "order_number_ref"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "source_system",
+    "source_object",
+    "source_record_id",
+    "as_of_date",
+    "opened_at",
+    "status",
+    "channel",
+    "case_type",
+    "reason_category",
+    "reason"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "description": "<source_system>:<source_object>:<service request id>",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_system": {
+      "type": "string",
+      "description": "Source system",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_object": {
+      "type": "string",
+      "description": "Source object",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "source_record_id": {
+      "type": "string",
+      "description": "Service request id as delivered",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Extract (snapshot) date of the raw file the row came from",
+      "x-canonical-type": "date",
+      "x-pii": "none"
+    },
+    "customer_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Resolved customer (null = a consumer not in the CRM); recomputed every run",
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-derivation": "identity stage: first customer_resolution rule whose identifier resolves in customer_identity_map",
+      "x-references": "customer_registry.customer_id"
+    },
+    "identity_match_rule": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "anchor",
+        "exact_key",
+        "normalized_key",
+        "exact_email",
+        "exact_phone",
+        "via_linked_record",
+        null
+      ],
+      "description": "How the case was tied to the customer",
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-derivation": "customer_identity_map.match_rule of the identifier that resolved the row"
+    },
+    "contact_email_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Identity reference email:<consumer email>",
+      "x-canonical-type": "string",
+      "x-pii": "direct"
+    },
+    "contact_phone_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Identity reference phone:<E.164 phone>",
+      "x-canonical-type": "string",
+      "x-pii": "direct"
+    },
+    "opened_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the consumer contacted care",
+      "x-canonical-type": "datetime",
+      "x-pii": "none"
+    },
+    "resolved_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When the case was resolved (null while open)",
+      "x-canonical-type": "datetime",
+      "x-pii": "none"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "pending",
+        "resolved"
+      ],
+      "description": "Case status at extract time",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "phone",
+        "email",
+        "chat",
+        "web_form",
+        "social"
+      ],
+      "description": "Contact channel",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "channel_detail": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Channel detail as delivered (e.g. Live Chat)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "case_type": {
+      "type": "string",
+      "enum": [
+        "complaint",
+        "enquiry",
+        "compliment"
+      ],
+      "description": "Kind of contact",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "reason_category": {
+      "type": "string",
+      "enum": [
+        "delivery",
+        "quality",
+        "packaging",
+        "product_information",
+        "price",
+        "returns"
+      ],
+      "description": "Reason category",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "damaged_in_transit",
+        "item_missing",
+        "wrong_item",
+        "melted",
+        "stale",
+        "taste_changed",
+        "bloom",
+        "pack_too_large",
+        "not_resealable",
+        "ingredients_nutrition",
+        "product_comparison",
+        "price_value",
+        "return_request"
+      ],
+      "description": "Reason (canonical)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "reason_raw": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Reason code as delivered",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "resolution": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "refund",
+        "replacement",
+        "coupon",
+        "return_label",
+        "information",
+        "none",
+        null
+      ],
+      "description": "How the case was resolved",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "verbatim": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The consumer's own words",
+      "x-canonical-type": "string",
+      "x-pii": "quasi"
+    },
+    "product_sku": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product the case is about (joins product.sku)",
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-references": "product.sku"
+    },
+    "product_brand": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Brand as delivered",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "product_sub_brand": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sub-brand as delivered",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "lot_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Production lot (quality and packaging cases)",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "plant_location": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Manufacturing plant",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "purchase_point": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Where the product was bought",
+      "x-canonical-type": "string",
+      "x-pii": "none"
+    },
+    "order_number_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Salesforce order number when the case is about an online order",
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-references": "sales_order.order_number"
+    }
+  }
+}

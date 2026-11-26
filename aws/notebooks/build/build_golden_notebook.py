@@ -139,8 +139,18 @@ for t in TABLES:
     head = (f"# ---------------------------------------------------------------- schema: golden.{t}\n"
             f"# Every output row is validated against this (failures go to _quarantine with a reason)\n")
     prefix = "SCHEMAS = {}\n" if t == TABLES[0] else ""
-    schema_cells.append(code(head + prefix + f'SCHEMAS["{t}"] = '
-                             + lit(trim_schema(load(f"data_model/data_schema/golden/{t}.schema.json"))) + "\n"))
+    sch = trim_schema(load(f"data_model/data_schema/golden/{t}.schema.json"))
+    text = head + prefix + f'SCHEMAS["{t}"] = ' + lit(sch) + "\n"
+    if len(text) <= LIMIT:
+        schema_cells.append(code(text))
+        continue
+    props, cols = sch["properties"], list(sch["properties"])            # too big for one Glue cell: properties in parts
+    parts = [cols[i:i + 40] for i in range(0, len(cols), 40)]
+    first = {**sch, "properties": {c: props[c] for c in parts[0]}}
+    schema_cells.append(code(head + prefix + f'SCHEMAS["{t}"] = ' + lit(first) + "\n"))
+    for k, part in enumerate(parts[1:], 2):
+        schema_cells.append(code(f"# schema: golden.{t} (part {k} of {len(parts)}: more columns)\n"
+                                 f'SCHEMAS["{t}"]["properties"].update(' + lit({c: props[c] for c in part}) + ")\n"))
 
 HELPERS = ("# ---------------------------------------------------------------- helpers: S3 read / validate / write\n"
            "# row_errors, type_ok, csv_value, sort_key: copied verbatim from scripts/mapping_engine.py and scripts/harmonize.py\n"

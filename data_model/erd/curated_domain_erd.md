@@ -91,6 +91,10 @@ erDiagram
         string product_id FK
         string column_count "17 columns"
     }
+    service_case {
+        string case_id PK
+        string column_count "27 columns"
+    }
     content_topic_catalog {
         string reference "catalogue in data_model"
     }

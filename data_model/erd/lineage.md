@@ -30,6 +30,7 @@ flowchart LR
     subgraph Raw["Raw"]
         r_clickstream_events["clickstream_events"]
         r_contact["contact"]
+        r_pega_service_request["pega_service_request"]
         r_salesforce_order["salesforce_order"]
         r_salesforce_order_item["salesforce_order_item"]
         r_salesforce_product["salesforce_product"]
@@ -38,6 +39,7 @@ flowchart LR
     subgraph Harmonized["Harmonized"]
         h_clickstream_events["clickstream_events"]
         h_contact["contact"]
+        h_pega_service_request["pega_service_request"]
         h_salesforce_order["salesforce_order"]
         h_salesforce_order_item["salesforce_order_item"]
         h_salesforce_product["salesforce_product"]
@@ -59,11 +61,13 @@ flowchart LR
         c_profile_attribute["profile_attribute"]
         c_sales_order["sales_order"]
         c_sales_order_line["sales_order_line"]
+        c_service_case["service_case"]
     end
     subgraph Curated_signals["Curated signals"]
         c_customer_content_theme_monthly["customer_content_theme_monthly"]
         c_customer_purchase_mix_monthly["customer_purchase_mix_monthly"]
         c_customer_purchase_monthly["customer_purchase_monthly"]
+        c_customer_service_monthly["customer_service_monthly"]
         c_customer_signal_change["customer_signal_change"]
         c_customer_web_activity_monthly["customer_web_activity_monthly"]
         c_hs_customer_evidence["hs_customer_evidence"]
@@ -83,6 +87,7 @@ flowchart LR
     c_customer_identity_map --> c_customer_purchase_monthly
     c_customer_identity_map --> c_customer_registry
     c_customer_identity_map --> c_customer_web_activity_monthly
+    c_customer_purchase_mix_monthly --> c_customer_service_monthly
     c_customer_purchase_mix_monthly --> c_customer_signal_change
     c_customer_purchase_mix_monthly --> g_customer_360
     c_customer_purchase_monthly --> c_customer_signal_change
@@ -107,6 +112,7 @@ flowchart LR
     c_loyalty_membership --> g_customer_360
     c_product --> c_customer_purchase_mix_monthly
     c_product --> c_customer_purchase_monthly
+    c_product --> c_customer_service_monthly
     c_product_claim --> c_customer_purchase_monthly
     c_profile_attribute --> c_hs_customer_evidence
     c_sales_order --> c_customer_purchase_mix_monthly
@@ -114,6 +120,7 @@ flowchart LR
     c_sales_order --> g_customer_360
     c_sales_order_line --> c_customer_purchase_mix_monthly
     c_sales_order_line --> c_customer_purchase_monthly
+    c_service_case --> c_customer_service_monthly
     g_customer_360 --> g_customer_audience
     g_customer_360 --> g_customer_need_state
     g_customer_need_state --> g_customer_audience
@@ -127,6 +134,8 @@ flowchart LR
     h_contact --> c_individual
     h_contact --> c_loyalty_membership
     h_contact --> c_profile_attribute
+    h_pega_service_request --> c_identity_link
+    h_pega_service_request --> c_service_case
     h_salesforce_order --> c_identity_link
     h_salesforce_order --> c_sales_order
     h_salesforce_order_item --> c_sales_order_line
@@ -136,6 +145,7 @@ flowchart LR
     h_salesforce_user --> c_login
     r_clickstream_events --> h_clickstream_events
     r_contact --> h_contact
+    r_pega_service_request --> h_pega_service_request
     r_salesforce_order --> h_salesforce_order
     r_salesforce_order_item --> h_salesforce_order_item
     r_salesforce_product --> h_salesforce_product
@@ -148,12 +158,14 @@ flowchart LR
 | --- | --- | --- | --- | --- |
 | Raw | clickstream_events | source extract (datagen in test) | (source) | harmonize.py |
 | Raw | contact | source extract (datagen in test) | (source) | harmonize.py |
+| Raw | pega_service_request | source extract (datagen in test) | (source) | harmonize.py |
 | Raw | salesforce_order | source extract (datagen in test) | (source) | harmonize.py |
 | Raw | salesforce_order_item | source extract (datagen in test) | (source) | harmonize.py |
 | Raw | salesforce_product | source extract (datagen in test) | (source) | harmonize.py |
 | Raw | salesforce_user | source extract (datagen in test) | (source) | harmonize.py |
 | Harmonized | clickstream_events | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |
 | Harmonized | contact | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |
+| Harmonized | pega_service_request | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |
 | Harmonized | salesforce_order | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |
 | Harmonized | salesforce_order_item | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |
 | Harmonized | salesforce_product | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |
@@ -165,6 +177,7 @@ flowchart LR
 | Curated | customer_purchase_mix_monthly | build_curated_signals.py | cdf-curated_signals | build_golden.py |
 | Curated | customer_purchase_monthly | build_curated_signals.py | cdf-curated_signals | build_golden.py |
 | Curated | customer_registry | build_identity.py | cdf-identity | build_golden.py; identity resolution (build_identity.py) |
+| Curated | customer_service_monthly | build_curated_signals.py | cdf-curated_signals | build_golden.py |
 | Curated | customer_signal_change | build_curated_signals.py | cdf-curated_signals | build_golden.py |
 | Curated | customer_web_activity_monthly | build_curated_signals.py | cdf-curated_signals | build_golden.py |
 | Curated | digital_event | build_curated_domain.py | cdf-curated_domain | build_curated_signals.py |
@@ -179,6 +192,7 @@ flowchart LR
 | Curated | profile_attribute | build_curated_domain.py | cdf-curated_domain | build_curated_signals.py |
 | Curated | sales_order | build_curated_domain.py | cdf-curated_domain | build_curated_signals.py; build_golden.py |
 | Curated | sales_order_line | build_curated_domain.py | cdf-curated_domain | build_curated_signals.py |
+| Curated | service_case | build_curated_domain.py | cdf-curated_domain | build_curated_signals.py; build_golden.py |
 | Golden | customer_360 | build_golden.py | cdf-golden | Athena (cdf_golden.v_customer_360) |
 | Golden | customer_audience | build_golden.py | cdf-golden | Athena (cdf_golden.v_customer_audience) |
 | Golden | customer_features | build_golden.py | cdf-golden | Athena (cdf_golden.v_customer_features) |

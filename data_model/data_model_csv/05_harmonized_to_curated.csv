@@ -245,6 +245,17 @@ contact,email,customer,identity_link,id_value_raw,string,Direct,email,email | wh
 contact,mobile_phone_raw,customer,identity_link,id_value_raw,string,Direct,mobile_phone_raw,mobile phone | when mobile_phone is not null,C04
 contact,contact_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.contact_id:{contact_id}',email | when email is not null,"C01, C04"
 contact,contact_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.contact_id:{contact_id}',mobile phone | when mobile_phone is not null,"C01, C04"
+pega_service_request,service_request_created_on,customer,identity_link,first_seen_at,datetime,Direct,service_request_created_on,consumer email | when consumer_email is not null | distinct on consumer_email,"C04, C06"
+pega_service_request,service_request_created_on,customer,identity_link,first_seen_at,datetime,Direct,service_request_created_on,consumer phone (linked through the case's email) | when consumer_phone is not null AND consumer_email is not null | distinct on consumer_phone,"C04, C06"
+pega_service_request,,customer,identity_link,id_namespace,string,Constant,"constant ""email""",consumer email | when consumer_email is not null | distinct on consumer_email,"C02, C04, C06"
+pega_service_request,,customer,identity_link,id_namespace,string,Constant,"constant ""phone""",consumer phone (linked through the case's email) | when consumer_phone is not null AND consumer_email is not null | distinct on consumer_phone,"C02, C04, C06"
+pega_service_request,,customer,identity_link,id_type,string,Constant,"constant ""contact_point""",consumer email | when consumer_email is not null | distinct on consumer_email,"C02, C04, C06"
+pega_service_request,,customer,identity_link,id_type,string,Constant,"constant ""contact_point""",consumer phone (linked through the case's email) | when consumer_phone is not null AND consumer_email is not null | distinct on consumer_phone,"C02, C04, C06"
+pega_service_request,consumer_email,customer,identity_link,id_value,string,Direct,consumer_email,consumer email | when consumer_email is not null | distinct on consumer_email,"C04, C06"
+pega_service_request,consumer_phone,customer,identity_link,id_value,string,Direct,consumer_phone,consumer phone (linked through the case's email) | when consumer_phone is not null AND consumer_email is not null | distinct on consumer_phone,"C04, C06"
+pega_service_request,consumer_email,customer,identity_link,id_value_raw,string,Direct,consumer_email,consumer email | when consumer_email is not null | distinct on consumer_email,"C04, C06"
+pega_service_request,consumer_phone_raw,customer,identity_link,id_value_raw,string,Direct,consumer_phone_raw,consumer phone (linked through the case's email) | when consumer_phone is not null AND consumer_email is not null | distinct on consumer_phone,"C04, C06"
+pega_service_request,consumer_email,customer,identity_link,linked_via,string,Generated id,template 'email:{consumer_email}',consumer phone (linked through the case's email) | when consumer_phone is not null AND consumer_email is not null | distinct on consumer_phone,"C01, C04, C06"
 salesforce_order,ordered_date,customer,identity_link,first_seen_at,datetime,Direct,ordered_date,buyer contact id (18-char ids normalised) | when bill_to_contact_id is not null | distinct on bill_to_contact_id,"C04, C06"
 salesforce_order,ordered_date,customer,identity_link,first_seen_at,datetime,Direct,ordered_date,web transaction id (links guest web orders through the browser) | when sales_channel = 'web' AND order_reference_number is not null,C04
 salesforce_order,,customer,identity_link,id_namespace,string,Constant,"constant ""salesforce.contact_id""",buyer contact id (18-char ids normalised) | when bill_to_contact_id is not null | distinct on bill_to_contact_id,"C02, C04, C06"
@@ -421,3 +432,28 @@ clickstream_events,event_social_post_id,engagement,digital_session,social_post_r
 clickstream_events,,engagement,digital_session,touchpoint,string,Constant,"constant ""web""",one row per visit | distinct on visit_id,"C02, C06"
 clickstream_events,traffic_medium,engagement,digital_session,traffic_medium,string,Direct,traffic_medium,one row per visit | distinct on visit_id,C06
 clickstream_events,session_source,engagement,digital_session,traffic_source,string,Direct,session_source,one row per visit | distinct on visit_id,C06
+(every source),,engagement,service_case,as_of_date,date,Lineage,added by the curated engine,,C07
+(every source),,engagement,service_case,source_object,string,Lineage,added by the curated engine,,C07
+(every source),,engagement,service_case,source_record_id,string,Lineage,added by the curated engine,,C07
+(every source),,engagement,service_case,source_system,string,Lineage,added by the curated engine,,C07
+pega_service_request,service_request_id,engagement,service_case,case_id,string,Generated id,template 'pega:service_request:{service_request_id}',one row per service request,C01
+pega_service_request,case_type,engagement,service_case,case_type,string,Direct,case_type,one row per service request,
+pega_service_request,channel,engagement,service_case,channel,string,Direct,channel,one row per service request,
+pega_service_request,contact_origin_l2_desc,engagement,service_case,channel_detail,string,Direct,contact_origin_l2_desc,one row per service request,
+pega_service_request,consumer_email,engagement,service_case,contact_email_ref,string,Generated id,template 'email:{consumer_email}',one row per service request,C01
+pega_service_request,consumer_phone,engagement,service_case,contact_phone_ref,string,Generated id,template 'phone:{consumer_phone}',one row per service request,C01
+pega_service_request,lot_number,engagement,service_case,lot_number,string,Direct,lot_number,one row per service request,
+pega_service_request,service_request_created_on,engagement,service_case,opened_at,datetime,Direct,service_request_created_on,one row per service request,
+pega_service_request,order_reference,engagement,service_case,order_number_ref,string,Direct,order_reference,one row per service request,
+pega_service_request,plant_location,engagement,service_case,plant_location,string,Direct,plant_location,one row per service request,
+pega_service_request,product_brand,engagement,service_case,product_brand,string,Direct,product_brand,one row per service request,
+pega_service_request,product_sku,engagement,service_case,product_sku,string,Direct,product_sku,one row per service request,
+pega_service_request,product_sub_brand,engagement,service_case,product_sub_brand,string,Direct,product_sub_brand,one row per service request,
+pega_service_request,shop_point_description,engagement,service_case,purchase_point,string,Direct,shop_point_description,one row per service request,
+pega_service_request,reason,engagement,service_case,reason,string,Direct,reason,one row per service request,
+pega_service_request,reason_category,engagement,service_case,reason_category,string,Direct,reason_category,one row per service request,
+pega_service_request,reason_code,engagement,service_case,reason_raw,string,Direct,reason_code,one row per service request,
+pega_service_request,resolution,engagement,service_case,resolution,string,Direct,resolution,one row per service request,
+pega_service_request,service_request_resolved_on,engagement,service_case,resolved_at,datetime,Direct,service_request_resolved_on,one row per service request,
+pega_service_request,status,engagement,service_case,status,string,Direct,status,one row per service request,
+pega_service_request,verbatim,engagement,service_case,verbatim,string,Direct,verbatim,one row per service request,

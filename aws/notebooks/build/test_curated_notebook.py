@@ -14,6 +14,7 @@ layout = {   # S3 key under test/harmonized/ (as the harmonized notebook writes 
     "consumer/digital_engagement/web_analytics/web_behavior/clickstream_events_20261124_1.csv": "consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.csv",
     "consumer/user_management/salesforce/contact_directory/contact_261124_1.csv": "consumer/user_management/salesforce/user_directory/contact.csv",
     "consumer/user_management/salesforce/user_directory/salesforce_user_261124_1.csv": "consumer/user_management/salesforce/user_directory/salesforce_user.csv",
+    "consumer/consumer_care/pega/service_operations/pega_data_261124_1.csv": "consumer/consumer_care/pega/service_operations/pega_service_request.csv",
 }
 for dst, src in layout.items():
     p = fake / "test" / "harmonized" / dst

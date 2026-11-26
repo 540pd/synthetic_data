@@ -50,7 +50,12 @@ phases:
     pages_per_explore: [2, 3]
   current: *fading
 
+# Consumer care (Pega): a taste complaint about the favourite just before buying it less - a reason it is being reconsidered
+care:
+  - {phase: baseline, last_month: true, reason: quality_taste_change, product: favourite}
+
 constraints:
+  baseline.care_quality_cases: ">= 1"                   # HS05_CARE_FAVOURITE_QUALITY
   baseline.category_orders.chocolate: ">= 8"
   window.category_orders.chocolate: "<= 5"               # HS05_ORD_FAVOURITE_DECLINING ...
   window.orders: ">= 2"                                  # ... but not stopped
@@ -61,7 +66,7 @@ constraints:
   window.restriction_views: "== 0"
 
 expect:
-  must_trigger: [HS05_ORD_FAVOURITE_DECLINING, HS05_WEB_ATTACHMENT_KEPT, HS01_WEB_THEME_MIX]
+  must_trigger: [HS05_CARE_FAVOURITE_QUALITY, HS05_ORD_FAVOURITE_DECLINING, HS05_WEB_ATTACHMENT_KEPT, HS01_WEB_THEME_MIX]
   must_not: [HS05_COUNTER_CATEGORY_EXIT, HS01_COUNTER_CATEGORY_EXIT]
   golden: {hs05_status: supported, audience: hs05_fading_favourites, need_state.primary_use_case: HS05,
            need_state.confidence: medium, need_state.alternative_use_case: HS01, hs01_status: partial, hs09_status: "!supported", hs10_status: "!supported"}

@@ -71,7 +71,8 @@ for mp in sorted(IDMAPDIR.rglob("*.mapping.json")) + sorted(MAPDIR.rglob("*.mapp
             sp = t["schema"] if "schema" in t else f"data_model/data_schema/curated/{dom}/{ent}.schema.json"
             schemas[ent] = trim_schema(load(sp), dom)
         targets.append({"entity": ent, "emit": t["emit"]})
-    entry = {"source_table": source_table,
+    raw_file = load(hs["x-source-contract"])["x-file-pattern"].split("<")[0].rstrip("_")   # harmonized files keep the raw file's name
+    entry = {"source_table": source_table, "source_file": raw_file,
              "source_types": {c: p.get("x-harmonized-type") for c, p in hs["properties"].items()},
              "client": m["client"], "source_system": m["source_system"], "source_object": m["source_object"],
              "record_id": m["record_id"], "defaults": m.get("defaults", {}), "targets": targets}
@@ -245,7 +246,7 @@ def curated_key(ent):
 produced, report = defaultdict(list), Counter()
 issues.clear()
 for name, m in MAPPINGS.items():
-    key = harmonized_file(m["source_table"])
+    key = harmonized_file(m["source_file"])
     if not key:
         raise SystemExit(f"no harmonized {m['source_table']} dated {LOAD_DATE} under s3://{BUCKET}/{HARM_ROOT}")
     recs, as_of = read_harmonized(s3.get_object(Bucket=BUCKET, Key=key)["Body"].read(), m["source_types"])

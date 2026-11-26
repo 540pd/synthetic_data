@@ -221,37 +221,49 @@ CREATE OR REPLACE VIEW cdf_harmonized.v_salesforce_product AS SELECT
   load_date
 FROM cdf_harmonized.salesforce_product;
 
--- harmonized.pega_data: Harmonized (flattened, cleaned) pega_data (Pega customer service). Grain: one row per service request x consumer.
-CREATE EXTERNAL TABLE IF NOT EXISTS cdf_harmonized.pega_data (
+-- harmonized.pega_service_request: Harmonized (cleaned, standardised) pega service_request: one row per source record.
+CREATE EXTERNAL TABLE IF NOT EXISTS cdf_harmonized.pega_service_request (
+  `as_of_date` string,
   `service_request_id` string,
-  `customer_id` string,
-  `created_date` string,
-  `contact_channel` string,
-  `contact_channel_detail` string,
-  `product_key` string,
-  `brand` string,
-  `sub_brand` string,
-  `sector` string,
+  `service_request_created_on` string,
+  `service_request_status` string,
+  `service_request_resolved_on` string,
+  `contact_origin_l1_desc` string,
+  `contact_origin_l2_desc` string,
+  `reason_code_level_0` string,
+  `reason_code_category` string,
+  `reason_code` string,
+  `resolution_type` string,
+  `verbatim` string,
+  `product_brand` string,
+  `product_sub_brand` string,
+  `product_description` string,
+  `product_sku` string,
   `product_kic_num` string,
+  `sector` string,
   `plant_location` string,
   `lot_number` string,
-  `shop_point` string,
-  `reason_type` string,
-  `reason_category` string,
-  `reason_code` string,
-  `verbatim` string,
+  `shop_point_description` string,
+  `order_reference` string,
   `consumer_first_name` string,
   `consumer_last_name` string,
   `consumer_email` string,
   `consumer_phone` string,
-  `consumer_city` string,
-  `consumer_state` string
+  `consumer_address` string,
+  `consumer_country` string,
+  `channel` string,
+  `case_type` string,
+  `reason_category` string,
+  `reason` string,
+  `status` string,
+  `resolution` string,
+  `consumer_phone_raw` string
 )
 PARTITIONED BY (`load_date` string)
 ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
 WITH SERDEPROPERTIES ('separatorChar' = ',', 'quoteChar' = '"', 'escapeChar' = '\\')
 STORED AS TEXTFILE
-LOCATION 's3://<bucket>/cdf/harmonized/pega_data/'
+LOCATION 's3://<bucket>/cdf/harmonized/pega_service_request/'
 TBLPROPERTIES (
   'skip.header.line.count' = '1',
   'projection.enabled' = 'true',
@@ -260,34 +272,46 @@ TBLPROPERTIES (
   'projection.load_date.range' = '2026-01-01,NOW',
   'projection.load_date.interval' = '1',
   'projection.load_date.interval.unit' = 'DAYS',
-  'storage.location.template' = 's3://<bucket>/cdf/harmonized/pega_data/load_date=${load_date}/'
+  'storage.location.template' = 's3://<bucket>/cdf/harmonized/pega_service_request/load_date=${load_date}/'
 );
-CREATE OR REPLACE VIEW cdf_harmonized.v_pega_data AS SELECT
+CREATE OR REPLACE VIEW cdf_harmonized.v_pega_service_request AS SELECT
+  TRY_CAST(NULLIF("as_of_date", '') AS DATE) AS "as_of_date",
   NULLIF("service_request_id", '') AS "service_request_id",
-  NULLIF("customer_id", '') AS "customer_id",
-  TRY_CAST(NULLIF("created_date", '') AS DATE) AS "created_date",
-  NULLIF("contact_channel", '') AS "contact_channel",
-  NULLIF("contact_channel_detail", '') AS "contact_channel_detail",
-  NULLIF("product_key", '') AS "product_key",
-  NULLIF("brand", '') AS "brand",
-  NULLIF("sub_brand", '') AS "sub_brand",
-  NULLIF("sector", '') AS "sector",
+  TRY(from_iso8601_timestamp(NULLIF("service_request_created_on", ''))) AS "service_request_created_on",
+  NULLIF("service_request_status", '') AS "service_request_status",
+  TRY(from_iso8601_timestamp(NULLIF("service_request_resolved_on", ''))) AS "service_request_resolved_on",
+  NULLIF("contact_origin_l1_desc", '') AS "contact_origin_l1_desc",
+  NULLIF("contact_origin_l2_desc", '') AS "contact_origin_l2_desc",
+  NULLIF("reason_code_level_0", '') AS "reason_code_level_0",
+  NULLIF("reason_code_category", '') AS "reason_code_category",
+  NULLIF("reason_code", '') AS "reason_code",
+  NULLIF("resolution_type", '') AS "resolution_type",
+  NULLIF("verbatim", '') AS "verbatim",
+  NULLIF("product_brand", '') AS "product_brand",
+  NULLIF("product_sub_brand", '') AS "product_sub_brand",
+  NULLIF("product_description", '') AS "product_description",
+  NULLIF("product_sku", '') AS "product_sku",
   NULLIF("product_kic_num", '') AS "product_kic_num",
+  NULLIF("sector", '') AS "sector",
   NULLIF("plant_location", '') AS "plant_location",
   NULLIF("lot_number", '') AS "lot_number",
-  NULLIF("shop_point", '') AS "shop_point",
-  NULLIF("reason_type", '') AS "reason_type",
-  NULLIF("reason_category", '') AS "reason_category",
-  NULLIF("reason_code", '') AS "reason_code",
-  NULLIF("verbatim", '') AS "verbatim",
+  NULLIF("shop_point_description", '') AS "shop_point_description",
+  NULLIF("order_reference", '') AS "order_reference",
   NULLIF("consumer_first_name", '') AS "consumer_first_name",
   NULLIF("consumer_last_name", '') AS "consumer_last_name",
   NULLIF("consumer_email", '') AS "consumer_email",
   NULLIF("consumer_phone", '') AS "consumer_phone",
-  NULLIF("consumer_city", '') AS "consumer_city",
-  NULLIF("consumer_state", '') AS "consumer_state",
+  NULLIF("consumer_address", '') AS "consumer_address",
+  NULLIF("consumer_country", '') AS "consumer_country",
+  NULLIF("channel", '') AS "channel",
+  NULLIF("case_type", '') AS "case_type",
+  NULLIF("reason_category", '') AS "reason_category",
+  NULLIF("reason", '') AS "reason",
+  NULLIF("status", '') AS "status",
+  NULLIF("resolution", '') AS "resolution",
+  NULLIF("consumer_phone_raw", '') AS "consumer_phone_raw",
   load_date
-FROM cdf_harmonized.pega_data;
+FROM cdf_harmonized.pega_service_request;
 
 -- harmonized.clickstream_events: Harmonized (cleaned, standardised) web_analytics event: one row per source record.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_harmonized.clickstream_events (
@@ -1681,6 +1705,82 @@ CREATE OR REPLACE VIEW cdf_curated.v_digital_session AS SELECT
   load_date
 FROM cdf_curated.digital_session;
 
+-- curated.service_case: A consumer's contact with consumer care (a Pega service request): complaint, enquiry or compliment, about a product and often an online order, with its reason and resolution.
+CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.service_case (
+  `case_id` string,
+  `source_system` string,
+  `source_object` string,
+  `source_record_id` string,
+  `as_of_date` string,
+  `customer_id` string,
+  `identity_match_rule` string,
+  `contact_email_ref` string,
+  `contact_phone_ref` string,
+  `opened_at` string,
+  `resolved_at` string,
+  `status` string,
+  `channel` string,
+  `channel_detail` string,
+  `case_type` string,
+  `reason_category` string,
+  `reason` string,
+  `reason_raw` string,
+  `resolution` string,
+  `verbatim` string,
+  `product_sku` string,
+  `product_brand` string,
+  `product_sub_brand` string,
+  `lot_number` string,
+  `plant_location` string,
+  `purchase_point` string,
+  `order_number_ref` string
+)
+PARTITIONED BY (`load_date` string)
+ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
+WITH SERDEPROPERTIES ('separatorChar' = ',', 'quoteChar' = '"', 'escapeChar' = '\\')
+STORED AS TEXTFILE
+LOCATION 's3://<bucket>/cdf/curated/service_case/'
+TBLPROPERTIES (
+  'skip.header.line.count' = '1',
+  'projection.enabled' = 'true',
+  'projection.load_date.type' = 'date',
+  'projection.load_date.format' = 'yyyy-MM-dd',
+  'projection.load_date.range' = '2026-01-01,NOW',
+  'projection.load_date.interval' = '1',
+  'projection.load_date.interval.unit' = 'DAYS',
+  'storage.location.template' = 's3://<bucket>/cdf/curated/service_case/load_date=${load_date}/'
+);
+CREATE OR REPLACE VIEW cdf_curated.v_service_case AS SELECT
+  NULLIF("case_id", '') AS "case_id",
+  NULLIF("source_system", '') AS "source_system",
+  NULLIF("source_object", '') AS "source_object",
+  NULLIF("source_record_id", '') AS "source_record_id",
+  TRY_CAST(NULLIF("as_of_date", '') AS DATE) AS "as_of_date",
+  NULLIF("customer_id", '') AS "customer_id",
+  NULLIF("identity_match_rule", '') AS "identity_match_rule",
+  NULLIF("contact_email_ref", '') AS "contact_email_ref",
+  NULLIF("contact_phone_ref", '') AS "contact_phone_ref",
+  TRY(from_iso8601_timestamp(NULLIF("opened_at", ''))) AS "opened_at",
+  TRY(from_iso8601_timestamp(NULLIF("resolved_at", ''))) AS "resolved_at",
+  NULLIF("status", '') AS "status",
+  NULLIF("channel", '') AS "channel",
+  NULLIF("channel_detail", '') AS "channel_detail",
+  NULLIF("case_type", '') AS "case_type",
+  NULLIF("reason_category", '') AS "reason_category",
+  NULLIF("reason", '') AS "reason",
+  NULLIF("reason_raw", '') AS "reason_raw",
+  NULLIF("resolution", '') AS "resolution",
+  NULLIF("verbatim", '') AS "verbatim",
+  NULLIF("product_sku", '') AS "product_sku",
+  NULLIF("product_brand", '') AS "product_brand",
+  NULLIF("product_sub_brand", '') AS "product_sub_brand",
+  NULLIF("lot_number", '') AS "lot_number",
+  NULLIF("plant_location", '') AS "plant_location",
+  NULLIF("purchase_point", '') AS "purchase_point",
+  NULLIF("order_number_ref", '') AS "order_number_ref",
+  load_date
+FROM cdf_curated.service_case;
+
 -- curated.search_interest_monthly: Monthly search-interest trend per keyword and market, enriched with theme and product category. Market-level context for Hidden Signals.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.search_interest_monthly (
   `keyword` string,
@@ -1939,6 +2039,56 @@ CREATE OR REPLACE VIEW cdf_curated.v_customer_purchase_monthly AS SELECT
   load_date
 FROM cdf_curated.customer_purchase_monthly;
 
+-- curated.customer_service_monthly: Per customer per month: consumer-care contacts (Pega) by kind and reason, including quality complaints about the customer's favourite category and packaging complaints about large packs.
+CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.customer_service_monthly (
+  `customer_id` string,
+  `month` string,
+  `cases` string,
+  `complaints` string,
+  `delivery_complaints` string,
+  `quality_complaints` string,
+  `packaging_complaints` string,
+  `service_failures` string,
+  `favourite_service_failures` string,
+  `product_questions` string,
+  `favourite_quality_complaints` string,
+  `large_pack_packaging_complaints` string,
+  `open_cases` string,
+  `as_of_date` string
+)
+PARTITIONED BY (`load_date` string)
+ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
+WITH SERDEPROPERTIES ('separatorChar' = ',', 'quoteChar' = '"', 'escapeChar' = '\\')
+STORED AS TEXTFILE
+LOCATION 's3://<bucket>/cdf/curated/customer_service_monthly/'
+TBLPROPERTIES (
+  'skip.header.line.count' = '1',
+  'projection.enabled' = 'true',
+  'projection.load_date.type' = 'date',
+  'projection.load_date.format' = 'yyyy-MM-dd',
+  'projection.load_date.range' = '2026-01-01,NOW',
+  'projection.load_date.interval' = '1',
+  'projection.load_date.interval.unit' = 'DAYS',
+  'storage.location.template' = 's3://<bucket>/cdf/curated/customer_service_monthly/load_date=${load_date}/'
+);
+CREATE OR REPLACE VIEW cdf_curated.v_customer_service_monthly AS SELECT
+  NULLIF("customer_id", '') AS "customer_id",
+  NULLIF("month", '') AS "month",
+  TRY_CAST(NULLIF("cases", '') AS BIGINT) AS "cases",
+  TRY_CAST(NULLIF("complaints", '') AS BIGINT) AS "complaints",
+  TRY_CAST(NULLIF("delivery_complaints", '') AS BIGINT) AS "delivery_complaints",
+  TRY_CAST(NULLIF("quality_complaints", '') AS BIGINT) AS "quality_complaints",
+  TRY_CAST(NULLIF("packaging_complaints", '') AS BIGINT) AS "packaging_complaints",
+  TRY_CAST(NULLIF("service_failures", '') AS BIGINT) AS "service_failures",
+  TRY_CAST(NULLIF("favourite_service_failures", '') AS BIGINT) AS "favourite_service_failures",
+  TRY_CAST(NULLIF("product_questions", '') AS BIGINT) AS "product_questions",
+  TRY_CAST(NULLIF("favourite_quality_complaints", '') AS BIGINT) AS "favourite_quality_complaints",
+  TRY_CAST(NULLIF("large_pack_packaging_complaints", '') AS BIGINT) AS "large_pack_packaging_complaints",
+  TRY_CAST(NULLIF("open_cases", '') AS BIGINT) AS "open_cases",
+  TRY_CAST(NULLIF("as_of_date", '') AS DATE) AS "as_of_date",
+  load_date
+FROM cdf_curated.customer_service_monthly;
+
 -- curated.customer_signal_change: Per customer per indicator: baseline vs window value, change and direction (3 vs 3 months). Indicators are defined in indicator_catalog.csv.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.customer_signal_change (
   `customer_id` string,
@@ -2148,6 +2298,10 @@ CREATE EXTERNAL TABLE IF NOT EXISTS cdf_golden.customer_360 (
   `spend_window` string,
   `returns_window` string,
   `refund_amount_window` string,
+  `care_cases_window` string,
+  `care_complaints_window` string,
+  `open_care_cases` string,
+  `last_care_contact_at` string,
   `top_category` string,
   `indulgent_small_pack_share` string,
   `last_visit_at` string,
@@ -2248,6 +2402,10 @@ CREATE OR REPLACE VIEW cdf_golden.v_customer_360 AS SELECT
   TRY_CAST(NULLIF("spend_window", '') AS DOUBLE) AS "spend_window",
   TRY_CAST(NULLIF("returns_window", '') AS BIGINT) AS "returns_window",
   TRY_CAST(NULLIF("refund_amount_window", '') AS DOUBLE) AS "refund_amount_window",
+  TRY_CAST(NULLIF("care_cases_window", '') AS BIGINT) AS "care_cases_window",
+  TRY_CAST(NULLIF("care_complaints_window", '') AS BIGINT) AS "care_complaints_window",
+  TRY_CAST(NULLIF("open_care_cases", '') AS BIGINT) AS "open_care_cases",
+  TRY(from_iso8601_timestamp(NULLIF("last_care_contact_at", ''))) AS "last_care_contact_at",
   NULLIF("top_category", '') AS "top_category",
   TRY_CAST(NULLIF("indulgent_small_pack_share", '') AS DOUBLE) AS "indulgent_small_pack_share",
   TRY(from_iso8601_timestamp(NULLIF("last_visit_at", ''))) AS "last_visit_at",
@@ -2451,7 +2609,19 @@ CREATE EXTERNAL TABLE IF NOT EXISTS cdf_golden.customer_features (
   `returned_units_direction` string,
   `preference_returned_units_baseline` string,
   `preference_returned_units_window` string,
-  `preference_returned_units_direction` string
+  `preference_returned_units_direction` string,
+  `care_favourite_quality_complaints_baseline` string,
+  `care_favourite_quality_complaints_window` string,
+  `care_favourite_quality_complaints_direction` string,
+  `care_large_pack_complaints_baseline` string,
+  `care_large_pack_complaints_window` string,
+  `care_large_pack_complaints_direction` string,
+  `care_product_questions_baseline` string,
+  `care_product_questions_window` string,
+  `care_product_questions_direction` string,
+  `care_favourite_service_failures_baseline` string,
+  `care_favourite_service_failures_window` string,
+  `care_favourite_service_failures_direction` string
 )
 PARTITIONED BY (`load_date` string)
 ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
@@ -2584,6 +2754,18 @@ CREATE OR REPLACE VIEW cdf_golden.v_customer_features AS SELECT
   TRY_CAST(NULLIF("preference_returned_units_baseline", '') AS DOUBLE) AS "preference_returned_units_baseline",
   TRY_CAST(NULLIF("preference_returned_units_window", '') AS DOUBLE) AS "preference_returned_units_window",
   NULLIF("preference_returned_units_direction", '') AS "preference_returned_units_direction",
+  TRY_CAST(NULLIF("care_favourite_quality_complaints_baseline", '') AS DOUBLE) AS "care_favourite_quality_complaints_baseline",
+  TRY_CAST(NULLIF("care_favourite_quality_complaints_window", '') AS DOUBLE) AS "care_favourite_quality_complaints_window",
+  NULLIF("care_favourite_quality_complaints_direction", '') AS "care_favourite_quality_complaints_direction",
+  TRY_CAST(NULLIF("care_large_pack_complaints_baseline", '') AS DOUBLE) AS "care_large_pack_complaints_baseline",
+  TRY_CAST(NULLIF("care_large_pack_complaints_window", '') AS DOUBLE) AS "care_large_pack_complaints_window",
+  NULLIF("care_large_pack_complaints_direction", '') AS "care_large_pack_complaints_direction",
+  TRY_CAST(NULLIF("care_product_questions_baseline", '') AS DOUBLE) AS "care_product_questions_baseline",
+  TRY_CAST(NULLIF("care_product_questions_window", '') AS DOUBLE) AS "care_product_questions_window",
+  NULLIF("care_product_questions_direction", '') AS "care_product_questions_direction",
+  TRY_CAST(NULLIF("care_favourite_service_failures_baseline", '') AS DOUBLE) AS "care_favourite_service_failures_baseline",
+  TRY_CAST(NULLIF("care_favourite_service_failures_window", '') AS DOUBLE) AS "care_favourite_service_failures_window",
+  NULLIF("care_favourite_service_failures_direction", '') AS "care_favourite_service_failures_direction",
   load_date
 FROM cdf_golden.customer_features;
 

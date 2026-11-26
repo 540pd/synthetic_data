@@ -1,0 +1,28 @@
+api_name,sf_type,required,pii,group,references,picklist_values,description
+service_request_id,string,true,none,key,,,Pega service request (case) id
+service_request_created_on,datetime,true,none,case,,,When the consumer contacted care (UTC)
+service_request_status,picklist,true,none,case,,Open;Pending-Customer;Resolved-Completed,Case status at extract time
+service_request_resolved_on,datetime,false,none,case,,,When the case was resolved (empty while open)
+contact_origin_l1_desc,picklist,true,none,channel,,Phone;Email;Chat;Web;Social Media,Contact channel
+contact_origin_l2_desc,string,false,none,channel,,,Contact channel detail (e.g. Inbound Call / Live Chat)
+reason_code_level_0,picklist,true,none,reason,,Complaint;Enquiry;Compliment,Kind of contact
+reason_code_category,picklist,true,none,reason,,Delivery;Quality;Packaging;Product Information;Price;Returns,Reason category
+reason_code,string,true,none,reason,,,Detailed reason (Pega reason tree leaf)
+resolution_type,picklist,false,none,case,,Refund;Replacement;Coupon;Return Label;Information Provided;No Action,How the case was resolved
+verbatim,textarea,false,quasi,case,,,The consumer's own words
+product_brand,string,false,none,product,,,Brand of the product the case is about
+product_sub_brand,string,false,none,product,,,Sub-brand of the product
+product_description,string,false,none,product,,,Brand-sub-brand description
+product_sku,string,false,none,product,,,SKU of the product (Pega product lookup)
+product_kic_num,string,false,none,product,,,Internal product code (KIC)
+sector,picklist,false,none,product,,Confectionery;Biscuits;Personal Care,Business sector of the product
+plant_location,string,false,none,quality,,,Manufacturing plant (quality and packaging cases)
+lot_number,string,false,none,quality,,,Production lot (quality and packaging cases)
+shop_point_description,string,false,none,purchase,,,Where the product was bought
+order_reference,string,false,none,purchase,,,Salesforce order number when the case is about an online order
+consumer_first_name,string,false,direct,consumer,,,Consumer first name as given to care
+consumer_last_name,string,false,direct,consumer,,,Consumer last name
+consumer_email,email,false,direct,consumer,,,Consumer email (identity: matches the CRM Contact)
+consumer_phone,phone,false,direct,consumer,,,Consumer phone in national format
+consumer_address,string,false,direct,consumer,,,City and state code as captured (e.g. Austin TX)
+consumer_country,string,false,quasi,consumer,,,Consumer country (ISO 3166-1 alpha-2)

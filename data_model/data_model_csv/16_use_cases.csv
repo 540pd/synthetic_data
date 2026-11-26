@@ -1,11 +1,11 @@
 Use case,Name,Signal type,Understanding Need,Brand Act,Core evidence,Supporting evidence,Counter evidence,Required evidence,Audience,Seeded profiles
 HS01,Indulgence is being renegotiated,Unresolved tension,UN06 Values Alignment,AU02 Permission Granting,3,5,2,,hs01_balance_treaters,P01 (positive); P02 (negative control); P03 (ambiguous); P15 (ambiguous)
-HS02,A familiar ritual no longer fits,Routine or occasion shift,UN08 Renewal & Reignition,AU13 Ritual Refresh,2,2,1,,hs02_ritual_adapters,P09 (positive); P10 (negative control)
+HS02,A familiar ritual no longer fits,Routine or occasion shift,UN08 Renewal & Reignition,AU13 Ritual Refresh,2,3,1,,hs02_ritual_adapters,P09 (positive); P10 (negative control)
 HS03,A new routine is taking hold,Emerging identity or aspiration,UN01 Identity Confirmation,AU01 Identity Affirmation,2,2,2,,hs03_routine_builders,P11 (positive); P12 (negative control)
 HS04,Values are entering everyday choice,Changing priority,UN06 Values Alignment,AU07 Values Activation,2,2,2,,hs04_values_led,P03 (ambiguous); P04 (positive); P05 (negative control)
-HS05,An old favourite is being reconsidered,Changing category relationship,UN09 Ambivalence Resolution,AU15 Maturity Reframe,2,0,1,,hs05_fading_favourites,P15 (ambiguous)
+HS05,An old favourite is being reconsidered,Changing category relationship,UN09 Ambivalence Resolution,AU15 Maturity Reframe,2,1,2,,hs05_fading_favourites,P15 (ambiguous)
 HS06,A niche behaviour is becoming normal,Social or cultural normalization,UN10 Belonging & Norm Validation,AU09 Empathy & Mirroring,0,0,0,,,
 HS07,Tradition is adapting,Routine or occasion shift,UN07 Legacy & Continuity,AU08 Legacy Elevation,0,0,0,,,
 HS08,An aspiration is hard to sustain,Emerging identity or aspiration,UN08 Renewal & Reignition,AU06 Recommitment / Restart,2,1,1,,hs08_restarters,P06 (positive); P07 (negative control); P08 (ambiguous)
-HS09,A trade-off is preventing commitment,Unresolved tension,UN09 Ambivalence Resolution,AU04 Sufficiency Assurance,2,2,1,,hs09_undecided_comparers,P13 (positive)
+HS09,A trade-off is preventing commitment,Unresolved tension,UN09 Ambivalence Resolution,AU04 Sufficiency Assurance,2,3,1,,hs09_undecided_comparers,P13 (positive)
 HS10,A life transition changes category expectations,Changing priority,UN03 Timing & Readiness,AU15 Maturity Reframe,3,0,1,HS10_PROFILE_LIFE_STAGE_CHANGE,hs10_life_stage_shifters,P14 (positive)

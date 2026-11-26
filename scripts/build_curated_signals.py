@@ -11,7 +11,7 @@ Output validated against data_model/data_schema/curated/signals/*.schema.json; d
 Usage: python scripts/build_curated_signals.py      (run after scripts/build_curated_domain.py)
 """
 import csv, json, re, statistics
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
@@ -215,9 +215,39 @@ mix_rows = [{"customer_id": c, "month": m, "category": cat, "indulgence_tier": t
              "units": v["units"], "spend": round(v["spend"], 2), "as_of_date": v["_as_of"]}
             for k, v in sorted(mix.items()) for (c, m, cat, tier, pack) in [k]]
 
+# ---------------------------------------------------------------- consumer care: service cases (Pega)
+PRODUCT_QUALITY_REASONS = {"taste_changed", "bloom"}     # the product itself disappointed
+SERVICE_FAILURE_REASONS = {"melted", "stale"}            # quality reasons caused by the order's journey (heat, age)
+by_sku = {p["sku"]: p for p in products.values()}
+care = defaultdict(Counter)
+for c in rd("engagement/service_case.csv"):
+    if not c["customer_id"]:
+        continue                                       # consumers not in the CRM: no customer
+    k = (c["customer_id"], c["opened_at"][:7])
+    s = care[k]
+    p = by_sku.get(c["product_sku"]) or {}
+    s["cases"] += 1
+    s["open_cases"] += c["status"] != "resolved"
+    if c["case_type"] == "complaint":
+        s["complaints"] += 1
+        s[f"{c['reason_category']}_complaints"] += 1
+        # a failure of the order (delivery, or arriving melted / stale) vs a complaint about the product itself
+        failure = c["reason_category"] == "delivery" or c["reason"] in SERVICE_FAILURE_REASONS
+        s["service_failures"] += failure
+        s["favourite_service_failures"] += failure and p.get("category") is not None and p.get("category") == favourite.get(c["customer_id"])
+        s["favourite_quality_complaints"] += (c["reason"] in PRODUCT_QUALITY_REASONS and p.get("category") is not None
+                                              and p.get("category") == favourite.get(c["customer_id"]))
+        s["large_pack_packaging_complaints"] += c["reason_category"] == "packaging" and p.get("pack_size") in ("family", "sharing")
+    elif c["case_type"] == "enquiry" and c["reason_category"] in ("product_information", "price"):
+        s["product_questions"] += 1
+    care_as_of = c["as_of_date"]
+service_rows = [{"customer_id": cid, "month": m, **{x: int(s[x]) for x in ("cases", "complaints", "delivery_complaints", "quality_complaints",
+                 "packaging_complaints", "service_failures", "favourite_service_failures", "product_questions", "favourite_quality_complaints", "large_pack_packaging_complaints", "open_cases")},
+                 "as_of_date": care_as_of} for (cid, m), s in sorted(care.items())]
+
 # ---------------------------------------------------------------- indicators: 3 vs 3 months
 TABLES = {"customer_web_activity_monthly": web_rows, "customer_content_theme_monthly": theme_rows, "customer_purchase_monthly": buy_rows,
-          "customer_purchase_mix_monthly": mix_rows}
+          "customer_purchase_mix_monthly": mix_rows, "customer_service_monthly": service_rows}
 indicators = list(csv.DictReader((SM / "indicator_catalog.csv").open(encoding="utf-8")))
 
 
@@ -355,9 +385,9 @@ for cust in active:
     cid = contact_of.get(cust)
     for e in evidence:
         src = e["evidence_source"]
-        if src in ("web", "orders"):
+        if src in ("web", "orders", "care"):
             supports, vals = eval_rule(e["rule"], cust)
-            if cust not in has_source[src]:
+            if src != "care" and cust not in has_source[src]:   # no web / order data -> unknown; no care case is a real "no"
                 supports = None
             observed = "; ".join(f"{k}={v}" for k, v in vals.items())
             prov = f"curated.signals.customer_signal_change[{e['indicators'].replace(';', ', ')}]"
@@ -388,7 +418,7 @@ for cust in active:
 
 # ---------------------------------------------------------------- write + validate
 produced = {"customer_web_activity_monthly": web_rows, "customer_content_theme_monthly": theme_rows,
-            "customer_purchase_monthly": buy_rows, "customer_purchase_mix_monthly": mix_rows,
+            "customer_purchase_monthly": buy_rows, "customer_purchase_mix_monthly": mix_rows, "customer_service_monthly": service_rows,
             "customer_signal_change": change_rows, "hs_customer_evidence": ev_rows}
 schemas = {t: json.loads((ROOT / "data_model/data_schema/curated/signals" / f"{t}.schema.json").read_text()) for t in produced}
 summary = write_valid_and_quarantine(produced, schemas, lambda t: CUR / "signals" / f"{t}.csv", CUR / "signals" / "_quarantine")

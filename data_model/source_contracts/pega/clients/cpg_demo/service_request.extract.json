@@ -1,0 +1,61 @@
+{
+  "client": "cpg_demo",
+  "source_system": "pega",
+  "source_object": "service_request",
+  "dataset": "pega_service_request",
+  "contract_version": "1.0.0",
+  "raw_path": "consumer/consumer_care/pega/service_operations",
+  "file_pattern": "pega_data_<yymmdd>_<n>.csv",
+  "delivery": {
+    "format": "csv",
+    "encoding": "UTF-8",
+    "delimiter": ",",
+    "header": true,
+    "null": "empty string",
+    "datetime": "YYYY-MM-DD hh:mm:ss",
+    "cadence": "daily full extract of service requests"
+  },
+  "field_formats": {
+    "service_request_created_on": "YYYY-MM-DD hh:mm:ss",
+    "service_request_resolved_on": "YYYY-MM-DD hh:mm:ss"
+  },
+  "primary_key": [
+    "service_request_id"
+  ],
+  "field_aliases": {},
+  "picklist_overrides": {},
+  "identity_fields": {
+    "consumer_email": "email - matches the CRM Contact's email (exact, lower-cased)",
+    "consumer_phone": "phone - matches the Contact's phone once converted to E.164 with consumer_country"
+  },
+  "consumer_link": "Cases carry no CRM id: the person is found through consumer_email / consumer_phone; consumers not in the CRM stay unresolved. order_reference links an online order (Salesforce OrderNumber).",
+  "column_order": [
+    "service_request_id",
+    "service_request_created_on",
+    "service_request_status",
+    "service_request_resolved_on",
+    "contact_origin_l1_desc",
+    "contact_origin_l2_desc",
+    "reason_code_level_0",
+    "reason_code_category",
+    "reason_code",
+    "resolution_type",
+    "verbatim",
+    "product_brand",
+    "product_sub_brand",
+    "product_description",
+    "product_sku",
+    "product_kic_num",
+    "sector",
+    "plant_location",
+    "lot_number",
+    "shop_point_description",
+    "order_reference",
+    "consumer_first_name",
+    "consumer_last_name",
+    "consumer_email",
+    "consumer_phone",
+    "consumer_address",
+    "consumer_country"
+  ]
+}

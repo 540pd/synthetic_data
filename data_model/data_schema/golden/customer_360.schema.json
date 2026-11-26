@@ -87,6 +87,10 @@
     "spend_window",
     "returns_window",
     "refund_amount_window",
+    "care_cases_window",
+    "care_complaints_window",
+    "open_care_cases",
+    "last_care_contact_at",
     "top_category",
     "indulgent_small_pack_share",
     "last_visit_at",
@@ -626,6 +630,51 @@
       "description": "Amount refunded or credited in the window",
       "x-derivation": "from customer_purchase_monthly.refund_amount: sum over the window (order currency).",
       "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "commerce"
+    },
+    "care_cases_window": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Consumer-care contacts in the window",
+      "x-derivation": "from customer_service_monthly.cases: sum over the window.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "commerce"
+    },
+    "care_complaints_window": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Complaints to consumer care in the window",
+      "x-derivation": "from customer_service_monthly.complaints: sum over the window.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "commerce"
+    },
+    "open_care_cases": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Care cases still open",
+      "x-derivation": "from service_case.status: count of the customer's cases not resolved.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "commerce"
+    },
+    "last_care_contact_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "Most recent contact with consumer care",
+      "x-derivation": "from service_case.opened_at: max(opened_at) of the customer's cases.",
+      "x-golden-type": "datetime",
       "x-pii": "none",
       "x-group": "commerce"
     },

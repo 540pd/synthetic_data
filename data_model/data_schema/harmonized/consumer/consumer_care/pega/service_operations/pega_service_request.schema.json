@@ -1,0 +1,669 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pega_service_request",
+  "description": "Harmonized (cleaned, standardised) pega service_request: one row per source record.",
+  "x-schema-kind": "harmonized",
+  "x-layer": "harmonized",
+  "x-client": "cpg_demo",
+  "x-source-system": "pega",
+  "x-source-object": "service_request",
+  "x-source-contract": "data_model/data_schema/raw/consumer/consumer_care/pega/service_operations/pega_service_request.schema.json",
+  "x-composed-from": [
+    "data_model/mappings/cpg_demo/harmonized/pega/service_request.harmonize.json",
+    "data_model/data_schema/raw/consumer/consumer_care/pega/service_operations/pega_service_request.schema.json"
+  ],
+  "x-file": "data/harmonized/consumer/consumer_care/pega/service_operations/pega_service_request.csv",
+  "x-grain": "one row per source record",
+  "x-primary-key": [
+    "service_request_id"
+  ],
+  "x-column-order": [
+    "as_of_date",
+    "service_request_id",
+    "service_request_created_on",
+    "service_request_status",
+    "service_request_resolved_on",
+    "contact_origin_l1_desc",
+    "contact_origin_l2_desc",
+    "reason_code_level_0",
+    "reason_code_category",
+    "reason_code",
+    "resolution_type",
+    "verbatim",
+    "product_brand",
+    "product_sub_brand",
+    "product_description",
+    "product_sku",
+    "product_kic_num",
+    "sector",
+    "plant_location",
+    "lot_number",
+    "shop_point_description",
+    "order_reference",
+    "consumer_first_name",
+    "consumer_last_name",
+    "consumer_email",
+    "consumer_phone",
+    "consumer_address",
+    "consumer_country",
+    "channel",
+    "case_type",
+    "reason_category",
+    "reason",
+    "status",
+    "resolution",
+    "consumer_phone_raw"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "as_of_date",
+    "service_request_id",
+    "service_request_created_on",
+    "service_request_status",
+    "contact_origin_l1_desc",
+    "reason_code_level_0",
+    "reason_code_category",
+    "reason_code"
+  ],
+  "properties": {
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Extract (snapshot) date of the raw file",
+      "x-harmonized-type": "date"
+    },
+    "service_request_id": {
+      "type": "string",
+      "description": "Pega service request (case) id",
+      "x-harmonized-type": "string",
+      "x-raw-field": "service_request_id",
+      "x-standardization": {
+        "from": "service_request_id",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "service_request_created_on": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the consumer contacted care (UTC)",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "service_request_created_on",
+      "x-standardization": {
+        "from": "service_request_created_on",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "service_request_status": {
+      "type": "string",
+      "description": "Case status at extract time",
+      "x-harmonized-type": "string",
+      "x-raw-field": "service_request_status",
+      "x-raw-allowed-values": [
+        "Open",
+        "Pending-Customer",
+        "Resolved-Completed"
+      ],
+      "x-standardization": {
+        "from": "service_request_status",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "service_request_resolved_on": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When the case was resolved (empty while open)",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "service_request_resolved_on",
+      "x-standardization": {
+        "from": "service_request_resolved_on",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
+    "contact_origin_l1_desc": {
+      "type": "string",
+      "description": "Contact channel",
+      "x-harmonized-type": "string",
+      "x-raw-field": "contact_origin_l1_desc",
+      "x-raw-allowed-values": [
+        "Phone",
+        "Email",
+        "Chat",
+        "Web",
+        "Social Media"
+      ],
+      "x-standardization": {
+        "from": "contact_origin_l1_desc",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "contact_origin_l2_desc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Contact channel detail (e.g. Inbound Call / Live Chat)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "contact_origin_l2_desc",
+      "x-standardization": {
+        "from": "contact_origin_l2_desc",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "reason_code_level_0": {
+      "type": "string",
+      "description": "Kind of contact",
+      "x-harmonized-type": "string",
+      "x-raw-field": "reason_code_level_0",
+      "x-raw-allowed-values": [
+        "Complaint",
+        "Enquiry",
+        "Compliment"
+      ],
+      "x-standardization": {
+        "from": "reason_code_level_0",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "reason_code_category": {
+      "type": "string",
+      "description": "Reason category",
+      "x-harmonized-type": "string",
+      "x-raw-field": "reason_code_category",
+      "x-raw-allowed-values": [
+        "Delivery",
+        "Quality",
+        "Packaging",
+        "Product Information",
+        "Price",
+        "Returns"
+      ],
+      "x-standardization": {
+        "from": "reason_code_category",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "reason_code": {
+      "type": "string",
+      "description": "Detailed reason (Pega reason tree leaf)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "reason_code",
+      "x-standardization": {
+        "from": "reason_code",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "resolution_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "How the case was resolved",
+      "x-harmonized-type": "string",
+      "x-raw-field": "resolution_type",
+      "x-raw-allowed-values": [
+        "Refund",
+        "Replacement",
+        "Coupon",
+        "Return Label",
+        "Information Provided",
+        "No Action"
+      ],
+      "x-standardization": {
+        "from": "resolution_type",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "verbatim": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The consumer's own words",
+      "x-harmonized-type": "string",
+      "x-raw-field": "verbatim",
+      "x-standardization": {
+        "from": "verbatim",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "product_brand": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Brand of the product the case is about",
+      "x-harmonized-type": "string",
+      "x-raw-field": "product_brand",
+      "x-standardization": {
+        "from": "product_brand",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "product_sub_brand": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sub-brand of the product",
+      "x-harmonized-type": "string",
+      "x-raw-field": "product_sub_brand",
+      "x-standardization": {
+        "from": "product_sub_brand",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "product_description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Brand-sub-brand description",
+      "x-harmonized-type": "string",
+      "x-raw-field": "product_description",
+      "x-standardization": {
+        "from": "product_description",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "product_sku": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "SKU of the product (Pega product lookup)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "product_sku",
+      "x-standardization": {
+        "from": "product_sku",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "product_kic_num": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Internal product code (KIC)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "product_kic_num",
+      "x-standardization": {
+        "from": "product_kic_num",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "sector": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Business sector of the product",
+      "x-harmonized-type": "string",
+      "x-raw-field": "sector",
+      "x-raw-allowed-values": [
+        "Confectionery",
+        "Biscuits",
+        "Personal Care"
+      ],
+      "x-standardization": {
+        "from": "sector",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "plant_location": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Manufacturing plant (quality and packaging cases)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "plant_location",
+      "x-standardization": {
+        "from": "plant_location",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "lot_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Production lot (quality and packaging cases)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "lot_number",
+      "x-standardization": {
+        "from": "lot_number",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "shop_point_description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Where the product was bought",
+      "x-harmonized-type": "string",
+      "x-raw-field": "shop_point_description",
+      "x-standardization": {
+        "from": "shop_point_description",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "order_reference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Salesforce order number when the case is about an online order",
+      "x-harmonized-type": "string",
+      "x-raw-field": "order_reference",
+      "x-standardization": {
+        "from": "order_reference",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "consumer_first_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consumer first name as given to care",
+      "x-harmonized-type": "string",
+      "x-raw-field": "consumer_first_name",
+      "x-standardization": {
+        "from": "consumer_first_name",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "consumer_last_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consumer last name",
+      "x-harmonized-type": "string",
+      "x-raw-field": "consumer_last_name",
+      "x-standardization": {
+        "from": "consumer_last_name",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "consumer_email": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consumer email (identity: matches the CRM Contact)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "consumer_email",
+      "x-standardization": {
+        "from": "consumer_email",
+        "transform": [
+          "trim",
+          "lower"
+        ]
+      }
+    },
+    "consumer_phone": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consumer phone in national format",
+      "x-harmonized-type": "string",
+      "x-raw-field": "consumer_phone",
+      "x-standardization": {
+        "from": "consumer_phone",
+        "transform": [
+          "e164"
+        ]
+      }
+    },
+    "consumer_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "City and state code as captured (e.g. Austin TX)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "consumer_address",
+      "x-standardization": {
+        "from": "consumer_address",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "consumer_country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consumer country (ISO 3166-1 alpha-2)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "consumer_country",
+      "x-standardization": {
+        "from": "consumer_country",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "channel": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "chat",
+        "email",
+        "phone",
+        "social",
+        "web_form",
+        null
+      ],
+      "description": "Contact channel (shared value list)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "contact_origin_l1_desc",
+        "transform": [
+          "trim",
+          {
+            "map": "case_channel"
+          }
+        ]
+      }
+    },
+    "case_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "complaint",
+        "compliment",
+        "enquiry",
+        null
+      ],
+      "description": "Kind of contact: complaint / enquiry / compliment",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "reason_code_level_0",
+        "transform": [
+          "trim",
+          {
+            "map": "case_type"
+          }
+        ]
+      }
+    },
+    "reason_category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "delivery",
+        "packaging",
+        "price",
+        "product_information",
+        "quality",
+        "returns",
+        null
+      ],
+      "description": "Reason category (shared value list)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "reason_code_category",
+        "transform": [
+          "trim",
+          {
+            "map": "case_reason_category"
+          }
+        ]
+      }
+    },
+    "reason": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "bloom",
+        "damaged_in_transit",
+        "ingredients_nutrition",
+        "item_missing",
+        "melted",
+        "not_resealable",
+        "pack_too_large",
+        "price_value",
+        "product_comparison",
+        "return_request",
+        "stale",
+        "taste_changed",
+        "wrong_item",
+        null
+      ],
+      "description": "Reason (shared value list; the Pega reason tree leaf)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "reason_code",
+        "transform": [
+          "trim",
+          {
+            "map": "case_reason"
+          }
+        ]
+      }
+    },
+    "status": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "open",
+        "pending",
+        "resolved",
+        null
+      ],
+      "description": "Case status: open / pending / resolved",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "service_request_status",
+        "transform": [
+          "trim",
+          {
+            "map": "case_status"
+          }
+        ]
+      }
+    },
+    "resolution": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "coupon",
+        "information",
+        "none",
+        "refund",
+        "replacement",
+        "return_label",
+        null
+      ],
+      "description": "How the case was resolved",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "resolution_type",
+        "transform": [
+          "trim",
+          {
+            "map": "case_resolution"
+          }
+        ]
+      }
+    },
+    "consumer_phone_raw": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "consumer_phone exactly as delivered (the E.164 value is in consumer_phone)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "consumer_phone"
+      }
+    }
+  }
+}

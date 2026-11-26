@@ -1,0 +1,422 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pega_service_request",
+  "description": "Raw source contract: pega service_request as delivered for client cpg_demo.",
+  "x-schema-kind": "source_contract",
+  "x-layer": "raw",
+  "x-client": "cpg_demo",
+  "x-source-system": "pega",
+  "x-source-object": "service_request",
+  "x-contract-version": "1.0.0",
+  "x-composed-from": [
+    "data_model/source_contracts/pega/standard/service_request.fields.csv",
+    "data_model/source_contracts/pega/clients/cpg_demo/service_request.extract.json"
+  ],
+  "x-file-pattern": "pega_data_<yymmdd>_<n>.csv",
+  "x-delivery": {
+    "format": "csv",
+    "encoding": "UTF-8",
+    "delimiter": ",",
+    "header": true,
+    "null": "empty string",
+    "datetime": "YYYY-MM-DD hh:mm:ss",
+    "cadence": "daily full extract of service requests"
+  },
+  "x-primary-key": [
+    "service_request_id"
+  ],
+  "x-consumer-link": "Cases carry no CRM id: the person is found through consumer_email / consumer_phone; consumers not in the CRM stay unresolved. order_reference links an online order (Salesforce OrderNumber).",
+  "x-identity-fields": {
+    "consumer_email": "email - matches the CRM Contact's email (exact, lower-cased)",
+    "consumer_phone": "phone - matches the Contact's phone once converted to E.164 with consumer_country"
+  },
+  "x-column-order": [
+    "service_request_id",
+    "service_request_created_on",
+    "service_request_status",
+    "service_request_resolved_on",
+    "contact_origin_l1_desc",
+    "contact_origin_l2_desc",
+    "reason_code_level_0",
+    "reason_code_category",
+    "reason_code",
+    "resolution_type",
+    "verbatim",
+    "product_brand",
+    "product_sub_brand",
+    "product_description",
+    "product_sku",
+    "product_kic_num",
+    "sector",
+    "plant_location",
+    "lot_number",
+    "shop_point_description",
+    "order_reference",
+    "consumer_first_name",
+    "consumer_last_name",
+    "consumer_email",
+    "consumer_phone",
+    "consumer_address",
+    "consumer_country"
+  ],
+  "x-standard-fields-not-delivered": [],
+  "x-known-delivery-issues": [],
+  "type": "object",
+  "required": [
+    "service_request_id",
+    "service_request_created_on",
+    "service_request_status",
+    "contact_origin_l1_desc",
+    "reason_code_level_0",
+    "reason_code_category",
+    "reason_code"
+  ],
+  "properties": {
+    "service_request_id": {
+      "type": "string",
+      "description": "Pega service request (case) id",
+      "x-sf-api-name": "service_request_id",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key"
+    },
+    "service_request_created_on": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$",
+      "type": "string",
+      "description": "When the consumer contacted care (UTC)",
+      "x-sf-api-name": "service_request_created_on",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "case"
+    },
+    "service_request_status": {
+      "enum": [
+        "Open",
+        "Pending-Customer",
+        "Resolved-Completed"
+      ],
+      "type": "string",
+      "description": "Case status at extract time",
+      "x-sf-api-name": "service_request_status",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "case"
+    },
+    "service_request_resolved_on": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "When the case was resolved (empty while open)",
+      "x-sf-api-name": "service_request_resolved_on",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "case"
+    },
+    "contact_origin_l1_desc": {
+      "enum": [
+        "Phone",
+        "Email",
+        "Chat",
+        "Web",
+        "Social Media"
+      ],
+      "type": "string",
+      "description": "Contact channel",
+      "x-sf-api-name": "contact_origin_l1_desc",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "channel"
+    },
+    "contact_origin_l2_desc": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Contact channel detail (e.g. Inbound Call / Live Chat)",
+      "x-sf-api-name": "contact_origin_l2_desc",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "channel"
+    },
+    "reason_code_level_0": {
+      "enum": [
+        "Complaint",
+        "Enquiry",
+        "Compliment"
+      ],
+      "type": "string",
+      "description": "Kind of contact",
+      "x-sf-api-name": "reason_code_level_0",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "reason"
+    },
+    "reason_code_category": {
+      "enum": [
+        "Delivery",
+        "Quality",
+        "Packaging",
+        "Product Information",
+        "Price",
+        "Returns"
+      ],
+      "type": "string",
+      "description": "Reason category",
+      "x-sf-api-name": "reason_code_category",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "reason"
+    },
+    "reason_code": {
+      "type": "string",
+      "description": "Detailed reason (Pega reason tree leaf)",
+      "x-sf-api-name": "reason_code",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "reason"
+    },
+    "resolution_type": {
+      "enum": [
+        "Refund",
+        "Replacement",
+        "Coupon",
+        "Return Label",
+        "Information Provided",
+        "No Action"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "How the case was resolved",
+      "x-sf-api-name": "resolution_type",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "case"
+    },
+    "verbatim": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The consumer's own words",
+      "x-sf-api-name": "verbatim",
+      "x-sf-type": "textarea",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "case"
+    },
+    "product_brand": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Brand of the product the case is about",
+      "x-sf-api-name": "product_brand",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "product_sub_brand": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sub-brand of the product",
+      "x-sf-api-name": "product_sub_brand",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "product_description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Brand-sub-brand description",
+      "x-sf-api-name": "product_description",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "product_sku": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "SKU of the product (Pega product lookup)",
+      "x-sf-api-name": "product_sku",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "product_kic_num": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Internal product code (KIC)",
+      "x-sf-api-name": "product_kic_num",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "sector": {
+      "enum": [
+        "Confectionery",
+        "Biscuits",
+        "Personal Care"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Business sector of the product",
+      "x-sf-api-name": "sector",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "product"
+    },
+    "plant_location": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Manufacturing plant (quality and packaging cases)",
+      "x-sf-api-name": "plant_location",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "quality"
+    },
+    "lot_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Production lot (quality and packaging cases)",
+      "x-sf-api-name": "lot_number",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "quality"
+    },
+    "shop_point_description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Where the product was bought",
+      "x-sf-api-name": "shop_point_description",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "purchase"
+    },
+    "order_reference": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Salesforce order number when the case is about an online order",
+      "x-sf-api-name": "order_reference",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "purchase"
+    },
+    "consumer_first_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consumer first name as given to care",
+      "x-sf-api-name": "consumer_first_name",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "consumer"
+    },
+    "consumer_last_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consumer last name",
+      "x-sf-api-name": "consumer_last_name",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "consumer"
+    },
+    "consumer_email": {
+      "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consumer email (identity: matches the CRM Contact)",
+      "x-sf-api-name": "consumer_email",
+      "x-sf-type": "email",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "consumer"
+    },
+    "consumer_phone": {
+      "pattern": "^[+0-9 ().\\-x]{7,25}$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consumer phone in national format",
+      "x-sf-api-name": "consumer_phone",
+      "x-sf-type": "phone",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "consumer"
+    },
+    "consumer_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "City and state code as captured (e.g. Austin TX)",
+      "x-sf-api-name": "consumer_address",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "consumer"
+    },
+    "consumer_country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Consumer country (ISO 3166-1 alpha-2)",
+      "x-sf-api-name": "consumer_country",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "consumer"
+    }
+  },
+  "additionalProperties": false
+}

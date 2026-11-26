@@ -1,0 +1,94 @@
+{
+  "client": "cpg_demo",
+  "source_system": "pega",
+  "source_object": "service_request",
+  "dataset": "pega_service_request",
+  "source_schema": "data_model/data_schema/harmonized/consumer/consumer_care/pega/service_operations/pega_service_request.schema.json",
+  "canonical_model_version": "0.4.0",
+  "mapping_version": "0.1.0",
+  "record_id": "service_request_id",
+  "value_maps": "data_model/mappings/cpg_demo/value_maps.json",
+  "defaults": {},
+  "stage": "curated",
+  "canonical_domain": "engagement",
+  "notes": [
+    "One service_case per Pega service request; the consumer's identity is resolved by the identity stage (email, then phone).",
+    "product_sku joins curated product (product.sku); order_number_ref joins sales_order.order_number."
+  ],
+  "targets": [
+    {
+      "entity": "service_case",
+      "canonical_domain": "engagement",
+      "emit": [
+        {
+          "label": "one row per service request",
+          "columns": {
+            "case_id": {
+              "template": "pega:service_request:{service_request_id}"
+            },
+            "contact_email_ref": {
+              "template": "email:{consumer_email}"
+            },
+            "contact_phone_ref": {
+              "template": "phone:{consumer_phone}"
+            },
+            "opened_at": {
+              "from": "service_request_created_on"
+            },
+            "resolved_at": {
+              "from": "service_request_resolved_on"
+            },
+            "status": {
+              "from": "status"
+            },
+            "channel": {
+              "from": "channel"
+            },
+            "channel_detail": {
+              "from": "contact_origin_l2_desc"
+            },
+            "case_type": {
+              "from": "case_type"
+            },
+            "reason_category": {
+              "from": "reason_category"
+            },
+            "reason": {
+              "from": "reason"
+            },
+            "reason_raw": {
+              "from": "reason_code"
+            },
+            "resolution": {
+              "from": "resolution"
+            },
+            "verbatim": {
+              "from": "verbatim"
+            },
+            "product_sku": {
+              "from": "product_sku"
+            },
+            "product_brand": {
+              "from": "product_brand"
+            },
+            "product_sub_brand": {
+              "from": "product_sub_brand"
+            },
+            "lot_number": {
+              "from": "lot_number"
+            },
+            "plant_location": {
+              "from": "plant_location"
+            },
+            "purchase_point": {
+              "from": "shop_point_description"
+            },
+            "order_number_ref": {
+              "from": "order_reference"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

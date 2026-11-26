@@ -8,13 +8,14 @@ attempts, only behaviour, so outputs are reproducible: same specs -> same files.
 from __future__ import annotations
 
 import operator
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta
 
 import numpy as np
 from faker import Faker
 
-from . import catalog, us_calendar
+from . import care, catalog, us_calendar
 from .model import Config, Phase, Profile
 
 QUESTION_WORDS = {"is", "how", "can", "what", "why", "should", "does", "which"}
@@ -84,6 +85,7 @@ class Return:
     lines: list[tuple[int, dict, int, float]]      # (original line index from 1, sku row, quantity returned, amount refunded)
     phase: str = ""
     seq: int = 0
+    origin: str = "rate"                           # rate (benchmark rates) | care (a segment's planned delivery failure)
 
     @property
     def amount(self):
@@ -103,6 +105,7 @@ class User:
     metrics: dict = field(default_factory=dict)
     returns: list = field(default_factory=list)
     realism_salt: int = 0
+    cases: list = field(default_factory=list)       # consumer care (Pega service requests)
 
     @property
     def is_boundary(self):
@@ -330,6 +333,15 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict, salt: int
             s.steps.insert(min(2, len(s.steps)), Step("search", "/search", {"term": str(rng.choice(catalog.SEARCH[phase.search_terms]))}))
         sessions += phase_sessions
     returns = _returns(cfg, prof, orders, rng_r, tz)
+    rng_c = np.random.default_rng([prof.number, no, attempt, 43, salt])  # consumer care: own stream
+
+    def credit(order, at, reason, sku):                       # the refund of a delivery failure logged in care
+        done = Counter(li for r in returns if r.original is order for li, _, q, _ in r.lines for _ in range(q))
+        i = next(k for k, (s, q, _) in enumerate(order.items, 1) if s["sku"] == sku["sku"] and q - done[k] >= 1)
+        s, qty, disc = order.items[i - 1]
+        return Return(order, at, "credit", reason, "customer_care", [(i, s, 1, round(float(s["list_price_usd"]) - disc / qty, 2))], origin="care")
+
+    cases = care.cases(cfg, prof, no, orders, returns, rng_c, tz, credit)
     for r in returns:
         if r.channel == "web" and r.kind == "return":                  # return started in the account area: a refund event
             start = r.at - timedelta(minutes=int(rng_r.integers(2, 9)))
@@ -351,6 +363,7 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict, salt: int
         r.phase = cfg.phase_of(r.at.date()) or "current"
     u = User(prof, no, who["persona"], who, devices, sessions, orders, attempt)
     u.returns = sorted(returns, key=lambda r: r.at)
+    u.cases = cases
     return u
 
 
@@ -522,6 +535,7 @@ def metrics(cfg: Config, u: User) -> dict:
         seq[k] and any(seq[:nb]) and (last := max((i for i in range(k) if seq[i]), default=None)) is not None and k - last - 1 >= 2
         for k in range(nb, len(seq))))
     out["sequence.orders_by_month"] = seq
+    out.update(care.care_metrics(cfg, u.cases, lambda d: cfg.phase_of(d) or "current"))
     dp = u.profile.profile_attributes.declared_preferences
     out["profile.declared_balance_in_window"] = bool(
         dp and {"balanced_lifestyle", "treats"} <= set(dp.values) and dp.updated in [f"M{k}" for k in range(*_phase_bounds(cfg, "window"))])
@@ -539,7 +553,7 @@ OPS = {">=": operator.ge, "<=": operator.le, "==": operator.eq, ">": operator.gt
 def failures(constraints: dict, m: dict) -> list[str]:
     bad = []
     for key, rule in constraints.items():
-        v = m.get(key, 0 if (key.endswith(("views", "new_sub_brands", "repeat_sku_lines", "returned_units")) or ".theme_views." in key) else None)
+        v = m.get(key, 0 if (key.endswith(("views", "new_sub_brands", "repeat_sku_lines", "returned_units", "_cases")) or ".theme_views." in key) else None)
         rule = str(rule).strip()
         if rule in ("true", "false"):
             ok = v is (rule == "true")
@@ -584,7 +598,7 @@ def coverage(cfg: Config, prof: Profile, users: list) -> dict:
     buys = sum(s.kind == "buy" for u in users for s in u.sessions)
     return {
         "cancellation": (sum(o.status == "cancelled" for o in online), len(online) * R.get("cancel_rate", 0)),
-        "snack_credit": (sum(r.kind == "credit" and r.reason != "out_of_stock" for r in rets),
+        "snack_credit": (sum(r.kind == "credit" and r.reason != "out_of_stock" and r.origin == "rate" for r in rets),
                          sum(min(1.0, R.get("snack_credit_rate", 0) * heat(o)) for o in snack)),
         "beauty_return": (sum(r.kind == "return" for r in rets), exp_ret),
         "web_return": (sum(r.kind == "return" and r.channel == "web" for r in rets),

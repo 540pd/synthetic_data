@@ -82,6 +82,7 @@ sections = [SEP + s if i else s for i, s in enumerate(src.split(SEP))]
 TITLES = {"attribution": "Attribution: customer_id for each browser / login / buyer reference",
           "web": "Web: sessions + events -> customer_web_activity_monthly, customer_content_theme_monthly",
           "commerce": "Commerce: orders + lines + products -> customer_purchase_monthly, customer_purchase_mix_monthly",
+          "consumer": "Consumer care: service cases -> customer_service_monthly",
           "indicators": "Indicators: 3 vs 3 months -> customer_signal_change",
           "Hidden": "Hidden Signals evidence -> hs_customer_evidence"}
 logic_cells = []
@@ -92,7 +93,7 @@ for s in sections:
 
 schemas = {t: trim_schema(load(f"data_model/data_schema/curated/signals/{t}.schema.json")) for t in
            ("customer_web_activity_monthly", "customer_content_theme_monthly", "customer_purchase_monthly",
-            "customer_purchase_mix_monthly", "customer_signal_change", "hs_customer_evidence")}
+            "customer_purchase_mix_monthly", "customer_service_monthly", "customer_signal_change", "hs_customer_evidence")}
 params = load("data_model/signal_model/tables.json")["parameters"]
 
 SESSION = """
@@ -193,7 +194,7 @@ print(len(CURATED_KEYS), "curated files found under", f"s3://{BUCKET}/{CURATED_R
 WRITE = r'''
 # ---------------------------------------------------------------- write + validate -> S3
 produced = {"customer_web_activity_monthly": web_rows, "customer_content_theme_monthly": theme_rows,
-            "customer_purchase_monthly": buy_rows, "customer_purchase_mix_monthly": mix_rows,
+            "customer_purchase_monthly": buy_rows, "customer_purchase_mix_monthly": mix_rows, "customer_service_monthly": service_rows,
             "customer_signal_change": change_rows, "hs_customer_evidence": ev_rows}
 d8 = LOAD_DATE.replace("-", "")
 summary, written = {}, {}

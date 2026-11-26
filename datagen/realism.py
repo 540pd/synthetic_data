@@ -145,6 +145,15 @@ def measure(cfg) -> dict:
     oos_snack = sum(1 for o in reduction if o["Return_Reason__c"] == "out_of_stock"
                     for li in lines[o["Id"]] if products[li["Product2Id"]]["Family"] in ("Cookies", "Chocolate"))
     m["stockout_substitution_share"] = (subs, subs + oos_snack)
+    # consumer care (Pega): contacts per sales order; every customer-care credit has its case
+    pega = sorted((Path(__file__).resolve().parents[1] / "data/sample/consumer/consumer_care/pega/service_operations").glob("pega_data_*.csv"))
+    sr = list(csv.DictReader(pega[-1].open(encoding="utf-8"))) if pega else []
+    emails = {c["Email"].lower() for c in contacts.values() if c.get("Email")}
+    m["care_contacts_per_order"] = (sum(x["consumer_email"].lower() in emails for x in sr), len(kept))     # CRM customers only
+    care_credits = [o for o in reduction if o["Type"] == "Credit Order" and o["Sales_Channel__c"] == "customer_care" and o["Return_Reason__c"] != "out_of_stock"]
+    by_no = {o["Id"]: o["OrderNumber"] for o in all_orders}
+    with_case = {x["order_reference"] for x in sr if x["reason_code_level_0"] == "Complaint"}
+    m["care_credits_with_case"] = (sum(by_no[o["OriginalOrderId"]] in with_case for o in care_credits), len(care_credits))
     return m
 
 
