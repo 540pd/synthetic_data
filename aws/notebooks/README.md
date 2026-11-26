@@ -8,13 +8,14 @@ Settings (cell 2 of each): `BUCKET = "cpg-cdf"`, `PREFIX = "test"`, role `Glue-E
 
 | # | Notebook | Reads | Writes |
 |---|---|---|---|
-| 1 | `cdf_raw_to_harmonized.ipynb` | `test/raw/...` | `test/harmonized/<same path as raw>.csv` |
-| 2 | `cdf_harmonized_to_curated.ipynb` | `test/harmonized/` | `test/curated/<domain>/<entity>.csv` |
-| 3 | `cdf_curated_signals.ipynb` | `test/curated/<domain>/` | `test/curated/signals/<table>.csv` |
-| 4 | `cdf_curated_to_golden.ipynb` | `test/curated/` | `test/golden/<table>.csv` |
+| 1 | `archive/cdf_test_raw2harmonized.ipynb` (Glue job export `cdf_test_raw2harmonized.json`) | `test/raw/...` | `test/harmonized/<same path as raw>.csv` |
+| 2 | `cdf_test_harmonized2curated.ipynb` | `test/harmonized/` | identity first (`test/curated/_identity/`, customer_identity_map, customer_registry), then `test/curated/<domain>/<entity>.csv`, each carrying customer_id |
+| 3 | `cdf_test_curated2signals.ipynb` | `test/curated/<domain>/` | `test/curated/signals/<table>.csv` |
+| 4 | `cdf_test_curated2golden.ipynb` | `test/curated/` | `test/golden/<table>.csv` |
+| – | `archive/cdf_test_harmonized2curated.ipynb` | `test/harmonized/` | the same as 2, with dated file names (`<entity>_<yyyymmdd>.csv`) |
 
 Each layer also writes `_quarantine/` (rows failing schema validation, with `_reason`) and
-`_reports/<layer>_run_report_<date>.json`. Pega, Sprinklr and Google Trends are parked.
+`_reports/<layer>_run_report_<date>.json`. Pega service requests are in all four (since 2026-11-26); Sprinklr and Google Trends are parked.
 
 ## Rebuilding
 
@@ -22,11 +23,13 @@ The notebooks are generated from the repo's scripts, mappings and models. Do not
 change the source and rebuild:
 
 ```
-python aws/notebooks/build/build_harmonize_notebook.py . aws/notebooks/cdf_raw_to_harmonized.ipynb
-python aws/notebooks/build/build_curated_notebook.py   . aws/notebooks/cdf_harmonized_to_curated.ipynb
-python aws/notebooks/build/build_signals_notebook.py   . aws/notebooks/cdf_curated_signals.ipynb
-python aws/notebooks/build/build_golden_notebook.py    . aws/notebooks/cdf_curated_to_golden.ipynb
+python aws/notebooks/build/build_harmonize_notebook.py . aws/notebooks/archive/cdf_test_raw2harmonized.ipynb
+python aws/notebooks/build/build_curated_notebook.py   . aws/notebooks/cdf_test_harmonized2curated.ipynb
+python aws/notebooks/build/build_signals_notebook.py   . aws/notebooks/cdf_test_curated2signals.ipynb
+python aws/notebooks/build/build_golden_notebook.py    . aws/notebooks/cdf_test_curated2golden.ipynb
 ```
+
+The archived dated curated notebook is the curated notebook with `<entity>_<yyyymmdd>.csv` output keys.
 
 Builders fail if any cell exceeds 60,000 characters (Glue rejects cells over 68,000).
 

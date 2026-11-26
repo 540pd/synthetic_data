@@ -27,11 +27,11 @@ The pipeline currently runs as AWS Glue notebooks directly on S3, from aws/noteb
 
 | # | Notebook | Reads | Writes |
 | --- | --- | --- | --- |
-| 1 | cdf_raw_to_harmonized.ipynb | raw | harmonized |
-| 2 | cdf_harmonized_to_curated.ipynb | harmonized | identity first (customer_identity_map, customer_registry; identity_link under curated/_identity/), then the curated domain tables, each carrying customer_id |
-| 3 | cdf_curated_signals.ipynb | curated | curated signals |
-| 4 | cdf_curated_to_golden.ipynb | curated | golden |
-| – | cdf_test_harmonized2curated.ipynb | harmonized | the same as 2, with dated file names (<entity>_<yyyymmdd>.csv) |
+| 1 | archive/cdf_test_raw2harmonized.ipynb | raw | harmonized |
+| 2 | cdf_test_harmonized2curated.ipynb | harmonized | identity first (customer_identity_map, customer_registry; identity_link under curated/_identity/), then the curated domain tables, each carrying customer_id |
+| 3 | cdf_test_curated2signals.ipynb | curated | curated signals |
+| 4 | cdf_test_curated2golden.ipynb | curated | golden |
+| – | archive/cdf_test_harmonized2curated.ipynb | harmonized | the same as 2, with dated file names (<entity>_<yyyymmdd>.csv) |
 
 Since 2026-11-26 identity resolution runs before the curated domain (in the pipeline as the identity stage, in notebook 2 as its first step), and web consent keeps only changes of state. Pega is in all of them since 2026-11-26: notebook 1 harmonizes pega_data_<yymmdd>_1.csv (the export's duplicate request rows go to quarantine), notebook 2 resolves cases by email and phone and writes engagement/service_case, notebook 3 writes customer_service_monthly and the care evidence, and notebook 4 adds the care columns to customer_360 and the activation guard (suppression_reason) to customer_audience. After any change to the model or pipeline, the notebooks are regenerated with aws/notebooks/build/ and checked against the reference build.
 

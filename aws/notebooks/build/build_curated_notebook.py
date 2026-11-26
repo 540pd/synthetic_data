@@ -199,7 +199,6 @@ SETTINGS = """
 BUCKET    = "cpg-cdf"
 PREFIX    = "test"
 LOAD_DATE = "2026-11-24"
-CLIENT    = "cpg_demo"
 
 HARM_ROOT    = f"{PREFIX}/harmonized/"
 CURATED_ROOT = f"{PREFIX}/curated/"
@@ -254,7 +253,8 @@ for name, m in MAPPINGS.items():
     print(f"  {name:28} {len(recs):5} records from {key.rsplit('/', 1)[-1]} -> {made}")
 
 # 2. identity resolution: one customer_id per person across Contact, User, orders and web ids
-imap, registry, result = resolve(CLIENT, produced["identity_link"], produced["individual"])
+#    "cpg_demo" is only the fixed seed inside customer_id (uuid5); changing it would change every customer_id
+imap, registry, result = resolve("cpg_demo", produced["identity_link"], produced["individual"])
 for r in produced["identity_link"]:
     cid, _, is_anchor, rule, conf, _ = result[(r["id_namespace"], r["id_value"])]
     r.update({"customer_id": cid, "is_anchor": is_anchor, "match_rule": rule, "match_confidence": conf})
@@ -291,7 +291,7 @@ print(f"\nidentity: {len(imap)} identifiers -> {dict(status)}; customers: "
 report.update(issues)
 report_key = f"{CURATED_ROOT}_reports/curated_domain_run_report_{d8}.json"
 s3.put_object(Bucket=BUCKET, Key=report_key, Body=json.dumps(
-    {"client": CLIENT, "load_date": LOAD_DATE, "stage": "curated_domain", "tables": summary,
+    {"load_date": LOAD_DATE, "stage": "curated_domain", "tables": summary,
      "identity_status": dict(status), "load_notes": dict(report)}, indent=2).encode())
 print(f"report s3://{BUCKET}/{report_key}")
 unmapped = {k: v for k, v in report.items() if k.startswith("value not in map")}
