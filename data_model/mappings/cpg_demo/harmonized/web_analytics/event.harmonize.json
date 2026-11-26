@@ -259,6 +259,12 @@
         "device_id",
         "login_user_id"
       ]
+    },
+    "reserved": {
+      "why": "Kept for later: the page module an event happened in (e.g. featured_products), tracked by the client; for placement analysis and a possible HS09 / HS04 refinement",
+      "columns": [
+        "event_page_section"
+      ]
     }
   }
 }

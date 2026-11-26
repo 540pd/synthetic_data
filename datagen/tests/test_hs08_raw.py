@@ -29,7 +29,7 @@ def raw():
         uid = next((x["value"] for x in e["userProperties"] if x["key"] == "userid"), None)
         if e["eventName"] == "page_view" and "content_level" in pp:
             levels[(login.get(uid), cfg.phase_of(date.fromisoformat(e["event_ts"][:10])))][pp["content_level"]] += 1
-    return {c["Id"] for c in read("contact")}, orders, levels, problems
+    return {c["Id"] for c in [c for c in read("contact") if c["IsDeleted"] == "false"]}, orders, levels, problems
 
 
 def by_month(orders):

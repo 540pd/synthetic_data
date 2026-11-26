@@ -117,7 +117,54 @@ def contacts(cfg: Config, users: list[User]) -> list[dict]:
             "Marketing_Opt_In__c": "true" if prof.identity.marketing_opt_in else "false", "Marketing_Opt_In_Date__c": iso(opt_at),
             "Preferred_Channel__c": prof.identity.preferred_channel, "Preferred_Channel_Updated_Date__c": iso(signup), "Preferred_Language__c": lang,
         })
-    return rows
+        rows[-1].update(_crm_realism(cfg, u, last_mod))
+    return rows + _merged_duplicates(cfg, users, rows)
+
+
+def _crm_realism(cfg: Config, u, last_mod) -> dict:
+    """Bounces, extra phones and a second address on some Contacts (own stream per Contact: no other value moves)."""
+    C, p = cfg.crm, u.person
+    r = np.random.default_rng([u.profile.number, u.no, 73])
+    out = {}
+    area = p["phone"].split("-")[0]
+    if r.random() < C["email_bounced"]:
+        at = last_mod - timedelta(days=int(r.integers(5, 300)))
+        out.update({"EmailBouncedReason": C["bounce_reasons"][int(r.integers(len(C["bounce_reasons"])))], "EmailBouncedDate": iso(at)})
+    if r.random() < C["home_phone"]:
+        out["HomePhone"] = f"{area}-555-{int(r.integers(2000, 2999))}"
+    if r.random() < C["other_phone"]:
+        out["OtherPhone"] = f"{area}-555-{int(r.integers(3000, 3999))}"
+    if r.random() < C["other_address"]:
+        out.update({"OtherStreet": f"{int(r.integers(100, 9999))} {C['other_streets'][int(r.integers(len(C['other_streets'])))]}",
+                    "OtherCity": p["city"], "OtherState": p["state"], "OtherPostalCode": p["postal_code"], "OtherCountry": p["country"],
+                    "OtherLatitude": f"{float(p['latitude']) + r.uniform(-0.05, 0.05):.4f}",
+                    "OtherLongitude": f"{float(p['longitude']) + r.uniform(-0.05, 0.05):.4f}", "OtherGeocodeAccuracy": "Address"})
+    return out
+
+
+def _merged_duplicates(cfg: Config, users: list[User], rows: list[dict]) -> list[dict]:
+    """Older duplicate Contacts merged into a customer (Salesforce merge): the loser is deleted and names its survivor.
+    Same person, an older email from a retail sign-up (no phone); no profile, loyalty or consent fields of its own."""
+    n = cfg.crm.get("merged_duplicates", 0)
+    if not n or not rows:
+        return []
+    pick = np.random.default_rng([99, 73])
+    out = []
+    for k, i in enumerate(sorted(pick.choice(len(rows), min(n, len(rows)), replace=False)), 1):
+        s = rows[int(i)]
+        created = datetime.strptime(s["CreatedDate"], "%Y-%m-%dT%H:%M:%SZ")
+        merged = created + timedelta(days=int(pick.integers(1, 60)))
+        out.append({c: "" for c in s} | {
+            "Id": f"00380000MRG{k:04d}", "AccountId": s["AccountId"], "OwnerId": s["OwnerId"], "IndividualId": f"0PK80000MRG{k:04d}",
+            "MasterRecordId": s["Id"], "Name": s["Name"], "Salutation": s["Salutation"], "FirstName": s["FirstName"], "LastName": s["LastName"],
+            "Gender": s["Gender"], "Birthdate": s["Birthdate"], "LeadSource": "Retail Partner",
+            "Email": f"{s['FirstName']}.{s['LastName']}{int(pick.integers(10, 99))}@example.net".lower(),
+            "HasOptedOutOfEmail": "true", "DoNotCall": "false", "MailingCity": s["MailingCity"], "MailingState": s["MailingState"],
+            "MailingPostalCode": s["MailingPostalCode"], "MailingCountry": s["MailingCountry"], "MailingStateCode": s["MailingStateCode"],
+            "MailingCountryCode": s["MailingCountryCode"], "IsDeleted": "true",
+            "CreatedDate": iso(created - timedelta(days=int(pick.integers(200, 600)))), "CreatedById": s["CreatedById"],
+            "LastModifiedDate": iso(merged), "LastModifiedById": s["LastModifiedById"], "SystemModstamp": iso(merged)})
+    return out
 
 
 POINTS_BY_TIER = {"none": (0, 200), "bronze": (200, 1500), "silver": (1500, 5000), "gold": (5000, 15000)}

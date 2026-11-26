@@ -39,7 +39,7 @@ def raw():
         uid = next((x["value"] for x in e["userProperties"] if x["key"] == "userid"), None)
         if e["eventName"] == "page_view" and pp.get("content_group") in CONTENT_GROUPS and pp.get("content_topic") in VALUES_TOPICS:
             views[(login.get(uid), phase(e["event_ts"]))] += 1
-    return cfg, {c["Id"]: c for c in read("contact")}, buy, views, problems
+    return cfg, {c["Id"]: c for c in [c for c in read("contact") if c["IsDeleted"] == "false"]}, buy, views, problems
 
 
 ids = lambda contacts, p: sorted(c for c in contacts if c.startswith(f"00380000P{p[1:]}U"))
@@ -89,7 +89,7 @@ def test_juggler_shows_both_readings():
             if p["Indulgence_Tier__c"] == "indulgent":
                 agg[k]["small" if p["Pack_Size__c"] in ("mini", "single") else "large"] += q
             agg[k]["claim"] += q if p["Sourcing_Claims__c"] else 0
-    for c in (r["Id"] for r in read("contact")):
+    for c in (r["Id"] for r in [c for c in read("contact") if c["IsDeleted"] == "false"]):
         b, w = agg[(c, "baseline")], agg[(c, "window")]
         assert b["small"] == 0 and w["small"] > w["large"], c
         assert b["claim"] == 0 and w["claim"] >= 3, c

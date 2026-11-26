@@ -24,7 +24,7 @@ REASON = {"damaged_in_transit": "Damaged in Transit", "missing_item": "Item Miss
 def raw():
     cfg, _, users, written, problems = build(["P04", "P09", "P13", "P14", "P15", "P16", "P20"], quiet=True)
     read = lambda ds: list(csv.DictReader(written[ds][0].open(encoding="utf-8")))
-    contacts = {c["Id"]: c for c in read("contact")}
+    contacts = {c["Id"]: c for c in [c for c in read("contact") if c["IsDeleted"] == "false"]}
     digits = lambda s: "".join(ch for ch in s or "" if ch.isdigit())[-10:]
     by_email = {c["Email"].strip().lower(): c["Id"] for c in contacts.values() if c["Email"]}
     by_phone = {digits(c[k]): c["Id"] for c in contacts.values() for k in ("Phone", "MobilePhone") if digits(c[k])}

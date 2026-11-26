@@ -694,7 +694,7 @@ Harmonized,consumer / digital_engagement,clickstream_events,81,consent_advertisi
 Harmonized,consumer / user_management,contact,1,as_of_date,date,,Y,N,,none,,,,Extract (snapshot) date of the raw file,,Built,Used downstream,check_plausibility.py
 Harmonized,consumer / user_management,contact,2,contact_id,string,,Y,Y,,none,,,,Record Id (15/18-char Salesforce Id; key prefix 003),,Built,Used downstream,build_curated_domain.py; check_plausibility.py
 Harmonized,consumer / user_management,contact,3,individual_id,string,,N,N,,none,,,,Individual (data privacy / consent) record,,Built,Kept for tracing,
-Harmonized,consumer / user_management,contact,4,master_record_id,string,,N,N,,none,,,,Surviving record Id when this contact was merged away,,Built,Kept for tracing,
+Harmonized,consumer / user_management,contact,4,master_record_id,string,,N,N,,none,,,,Surviving record Id when this contact was merged away,,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / user_management,contact,5,full_name,string,,Y,N,,direct,,,,Read-only compound full name,,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / user_management,contact,6,first_name,string,,N,N,,direct,,,,First name,,Built,Used downstream,build_curated_domain.py
 Harmonized,consumer / user_management,contact,7,middle_name,string,,N,N,,direct,,,,Middle name,,Built,Used downstream,build_curated_domain.py
@@ -831,7 +831,7 @@ Curated,commerce,sales_order,20,promotion_code,string,,N,N,,none,,,,Promotion co
 Curated,commerce,sales_order,21,ship_to_country_code,string,,N,N,,quasi,,,^[A-Z]{2}$,Shipping country (ISO-2),,Built,Analysis only,
 Curated,commerce,sales_order,22,ship_to_region,string,,N,N,,quasi,,,,Shipping region / state code,,Built,Analysis only,
 Curated,commerce,sales_order,23,ship_to_postal_code,string,,N,N,,quasi,,,,Shipping postal code,,Built,Analysis only,
-Curated,commerce,sales_order,24,is_deleted,boolean,,Y,N,,none,,,,Soft-deleted in the source,,Built,Analysis only,
+Curated,commerce,sales_order,24,is_deleted,boolean,,Y,N,,none,,,,Soft-deleted in the source,,Built,Used downstream,build_golden.py
 Curated,commerce,sales_order_line,1,order_line_id,string,,Y,Y,,none,,,,<source_system>:<source_object>:<line id>,,Built,Kept for tracing,
 Curated,commerce,sales_order_line,2,source_system,string,,Y,N,,none,,,,Source system,,Built,Kept for tracing,
 Curated,commerce,sales_order_line,3,source_object,string,,Y,N,,none,,,,Source object,,Built,Kept for tracing,
@@ -850,7 +850,7 @@ Curated,commerce,sales_order_line,15,line_amount,number,,N,N,,none,,,,Line total
 Curated,commerce,sales_order_line,16,discount_amount,number,,N,N,,none,,,,Discount on the line,,Built,Analysis only,
 Curated,commerce,sales_order_line,17,original_order_line_id,string,,N,N,sales_order_line.order_line_id,none,,,,The line a return or credit line reduces (negative quantity); null for sales,,Built,Kept for tracing,
 Curated,customer,consent,1,consent_id,string,,Y,Y,,none,,,,<source_system>:<source_object>:<source_record_id>:<channel>_<purpose>,,Built,Kept for tracing,
-Curated,customer,consent,2,individual_id,string,,N,N,individual.individual_id,none,,,,Individual the consent belongs to,,Built,Kept for tracing,
+Curated,customer,consent,2,individual_id,string,,N,N,individual.individual_id,none,,,,Individual the consent belongs to,,Built,Used downstream,build_golden.py
 Curated,customer,consent,3,subject_ref,string,,Y,N,,quasi,,,^[a-z_]+\.[a-z_]+:.+$,Identity ref of who the consent belongs to (salesforce.contact_id:<id> or web.ga_client_id:<id>),,Built,Used downstream,
 Curated,customer,consent,4,source_system,string,,Y,N,,none,,,,Source system,,Built,Kept for tracing,
 Curated,customer,consent,5,source_object,string,,Y,N,,none,,,,Source object,,Built,Kept for tracing,
@@ -865,7 +865,7 @@ Curated,customer,consent,13,captured_at,datetime,,N,N,,none,,,,When this state w
 Curated,customer,consent,14,last_seen_at,datetime,,N,N,,none,,,,Last time this consent state was observed; captured_at is when it was first observed,web: the last visit that re-sent the same state (keep_state_changes); Contact: empty,Built,Used downstream,build_golden.py
 Curated,customer,consent,15,source_field,string,,Y,N,,none,,,,Raw field the state came from (e.g. HasOptedOutOfEmail),,Built,Analysis only,
 Curated,customer,contact_point,1,contact_point_id,string,,Y,Y,,none,,,,<source_system>:<source_object>:<source_record_id>:<channel>_<usage>,,Built,Kept for tracing,
-Curated,customer,contact_point,2,individual_id,string,,N,N,individual.individual_id,none,,,,Owning individual when the source record is a person record,,Built,Used downstream,build_curated_signals.py
+Curated,customer,contact_point,2,individual_id,string,,N,N,individual.individual_id,none,,,,Owning individual when the source record is a person record,,Built,Used downstream,build_curated_signals.py; build_golden.py
 Curated,customer,contact_point,3,source_system,string,,Y,N,,none,,,,Source system,,Built,Kept for tracing,
 Curated,customer,contact_point,4,source_object,string,,Y,N,,none,,,,Source object,,Built,Kept for tracing,
 Curated,customer,contact_point,5,source_record_id,string,,Y,N,,none,,,,Record id as delivered,,Built,Used downstream,build_golden.py
@@ -924,7 +924,7 @@ Curated,customer,identity_link,11,match_rule,string,,Y,N,,none,,anchor;exact_key
 Curated,customer,identity_link,12,match_confidence,number,,N,N,,none,,,,0 to 1; 1 for anchor and exact keys,,Built,Used downstream,identity resolution (build_identity.py)
 Curated,customer,identity_link,13,linked_via,string,,N,N,,none,,,,Set by the source mapping: identifier of the record the source links this one to (e.g. salesforce.contact_id:003...); resolution uses it for match_rule = via_linked_record,,Built,Used downstream,identity resolution (build_identity.py)
 Curated,customer,identity_link,14,first_seen_at,datetime,,N,N,,none,,,,First time this identifier was observed,,Built,Used downstream,identity resolution (build_identity.py)
-Curated,customer,individual,1,individual_id,string,,Y,Y,,none,,,,Source-scoped id: <source_system>:<source_object>:<source_record_id>,,Built,Kept for tracing,
+Curated,customer,individual,1,individual_id,string,,Y,Y,,none,,,,Source-scoped id: <source_system>:<source_object>:<source_record_id>,,Built,Used downstream,build_golden.py
 Curated,customer,individual,2,source_system,string,,Y,N,,none,,,,Source system (e.g. salesforce),,Built,Used downstream,
 Curated,customer,individual,3,source_object,string,,Y,N,,none,,,,Source object (e.g. Contact),,Built,Kept for tracing,
 Curated,customer,individual,4,source_record_id,string,,Y,N,,none,,,,Record id as delivered in raw,,Built,Used downstream,build_golden.py
@@ -944,7 +944,7 @@ Curated,customer,individual,17,acquisition_channel,string,,N,N,,none,,website_si
 Curated,customer,individual,18,acquisition_channel_raw,string,,N,N,,none,,,,Acquisition value exactly as delivered (keeps source detail),,Built,Kept for tracing,
 Curated,customer,individual,19,source_created_at,datetime,,N,N,,none,,,,When the source record was created,,Built,Analysis only,
 Curated,customer,individual,20,source_updated_at,datetime,,N,N,,none,,,,When the source record was last modified,,Built,Analysis only,
-Curated,customer,individual,21,is_deleted,boolean,,Y,N,,none,,,,Soft-deleted in the source,,Built,Analysis only,
+Curated,customer,individual,21,is_deleted,boolean,,Y,N,,none,,,,Soft-deleted in the source,,Built,Used downstream,build_golden.py
 Curated,customer,login,1,login_id,string,,Y,Y,,none,,,,<source_system>:<source_object>:<source_record_id>,,Built,Kept for tracing,
 Curated,customer,login,2,source_system,string,,Y,N,,none,,,,Source system,,Built,Kept for tracing,
 Curated,customer,login,3,source_object,string,,Y,N,,none,,,,Source object,,Built,Kept for tracing,
@@ -963,7 +963,7 @@ Curated,customer,login,15,failed_login_count,integer,,N,N,,none,,,,Failed logins
 Curated,customer,login,16,locale,string,,N,N,,none,,,,Locale (e.g. en_US),,Built,Used downstream,build_golden.py
 Curated,customer,login,17,time_zone,string,,N,N,,none,,,,IANA time zone (e.g. America/New_York),,Built,Analysis only,
 Curated,customer,loyalty_membership,1,membership_id,string,,Y,Y,,none,,,,<source_system>:<source_object>:<source_record_id>:<program_code>,,Built,Kept for tracing,
-Curated,customer,loyalty_membership,2,individual_id,string,,Y,N,individual.individual_id,none,,,,Member,,Built,Kept for tracing,
+Curated,customer,loyalty_membership,2,individual_id,string,,Y,N,individual.individual_id,none,,,,Member,,Built,Used downstream,build_golden.py
 Curated,customer,loyalty_membership,3,source_system,string,,Y,N,,none,,,,Source system,,Built,Kept for tracing,
 Curated,customer,loyalty_membership,4,source_object,string,,Y,N,,none,,,,Source object,,Built,Kept for tracing,
 Curated,customer,loyalty_membership,5,source_record_id,string,,Y,N,,none,,,,Record id as delivered,,Built,Used downstream,build_golden.py

@@ -226,29 +226,42 @@ clickstream_events,login_user_id,customer,identity_link,linked_via,string,Genera
 clickstream_events,login_user_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.user_id:{login_user_id}',platform user id | when web_user_id is not null | distinct on web_user_id,"C01, C04, C06"
 clickstream_events,ga_client_id,customer,identity_link,linked_via,string,Generated id,template 'web.ga_client_id:{ga_client_id}',device / platform profile | when device_id is not null | distinct on device_id,"C01, C04, C06"
 clickstream_events,ga_client_id,customer,identity_link,linked_via,string,Generated id,template 'web.ga_client_id:{ga_client_id}',web transaction id (purchase) | when event_name = 'purchase' | distinct on event_transaction_id,"C01, C04, C06"
-contact,created_date,customer,identity_link,first_seen_at,datetime,Direct,created_date,contact id (anchor namespace),
+contact,created_date,customer,identity_link,first_seen_at,datetime,Direct,created_date,contact id (anchor namespace; a merged-away duplicate links to its master record),
 contact,created_date,customer,identity_link,first_seen_at,datetime,Direct,created_date,email | when email is not null,C04
 contact,created_date,customer,identity_link,first_seen_at,datetime,Direct,created_date,phone | when phone is not null,C04
 contact,created_date,customer,identity_link,first_seen_at,datetime,Direct,created_date,mobile phone | when mobile_phone is not null,C04
-contact,,customer,identity_link,id_namespace,string,Constant,"constant ""salesforce.contact_id""",contact id (anchor namespace),C02
+contact,created_date,customer,identity_link,first_seen_at,datetime,Direct,created_date,home phone | when home_phone is not null,C04
+contact,created_date,customer,identity_link,first_seen_at,datetime,Direct,created_date,other phone | when other_phone is not null,C04
+contact,,customer,identity_link,id_namespace,string,Constant,"constant ""salesforce.contact_id""",contact id (anchor namespace; a merged-away duplicate links to its master record),C02
 contact,,customer,identity_link,id_namespace,string,Constant,"constant ""email""",email | when email is not null,"C02, C04"
 contact,,customer,identity_link,id_namespace,string,Constant,"constant ""phone""",phone | when phone is not null,"C02, C04"
 contact,,customer,identity_link,id_namespace,string,Constant,"constant ""phone""",mobile phone | when mobile_phone is not null,"C02, C04"
-contact,,customer,identity_link,id_type,string,Constant,"constant ""person_key""",contact id (anchor namespace),C02
+contact,,customer,identity_link,id_namespace,string,Constant,"constant ""phone""",home phone | when home_phone is not null,"C02, C04"
+contact,,customer,identity_link,id_namespace,string,Constant,"constant ""phone""",other phone | when other_phone is not null,"C02, C04"
+contact,,customer,identity_link,id_type,string,Constant,"constant ""person_key""",contact id (anchor namespace; a merged-away duplicate links to its master record),C02
 contact,,customer,identity_link,id_type,string,Constant,"constant ""contact_point""",email | when email is not null,"C02, C04"
 contact,,customer,identity_link,id_type,string,Constant,"constant ""contact_point""",phone | when phone is not null,"C02, C04"
 contact,,customer,identity_link,id_type,string,Constant,"constant ""contact_point""",mobile phone | when mobile_phone is not null,"C02, C04"
-contact,contact_id,customer,identity_link,id_value,string,Direct,contact_id,contact id (anchor namespace),
+contact,,customer,identity_link,id_type,string,Constant,"constant ""contact_point""",home phone | when home_phone is not null,"C02, C04"
+contact,,customer,identity_link,id_type,string,Constant,"constant ""contact_point""",other phone | when other_phone is not null,"C02, C04"
+contact,contact_id,customer,identity_link,id_value,string,Direct,contact_id,contact id (anchor namespace; a merged-away duplicate links to its master record),
 contact,email,customer,identity_link,id_value,string,Direct,email,email | when email is not null,C04
 contact,phone,customer,identity_link,id_value,string,Direct,phone,phone | when phone is not null,C04
 contact,mobile_phone,customer,identity_link,id_value,string,Direct,mobile_phone,mobile phone | when mobile_phone is not null,C04
-contact,contact_id,customer,identity_link,id_value_raw,string,Direct,contact_id,contact id (anchor namespace),
+contact,home_phone,customer,identity_link,id_value,string,Direct,home_phone,home phone | when home_phone is not null,C04
+contact,other_phone,customer,identity_link,id_value,string,Direct,other_phone,other phone | when other_phone is not null,C04
+contact,contact_id,customer,identity_link,id_value_raw,string,Direct,contact_id,contact id (anchor namespace; a merged-away duplicate links to its master record),
 contact,email,customer,identity_link,id_value_raw,string,Direct,email,email | when email is not null,C04
 contact,phone_raw,customer,identity_link,id_value_raw,string,Direct,phone_raw,phone | when phone is not null,C04
 contact,mobile_phone_raw,customer,identity_link,id_value_raw,string,Direct,mobile_phone_raw,mobile phone | when mobile_phone is not null,C04
+contact,home_phone_raw,customer,identity_link,id_value_raw,string,Direct,home_phone_raw,home phone | when home_phone is not null,C04
+contact,other_phone_raw,customer,identity_link,id_value_raw,string,Direct,other_phone_raw,other phone | when other_phone is not null,C04
+contact,master_record_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.contact_id:{master_record_id}',contact id (anchor namespace; a merged-away duplicate links to its master record),C01
 contact,contact_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.contact_id:{contact_id}',email | when email is not null,"C01, C04"
 contact,contact_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.contact_id:{contact_id}',phone | when phone is not null,"C01, C04"
 contact,contact_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.contact_id:{contact_id}',mobile phone | when mobile_phone is not null,"C01, C04"
+contact,contact_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.contact_id:{contact_id}',home phone | when home_phone is not null,"C01, C04"
+contact,contact_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.contact_id:{contact_id}',other phone | when other_phone is not null,"C01, C04"
 pega_service_request,service_request_created_on,customer,identity_link,first_seen_at,datetime,Direct,service_request_created_on,consumer email (linked through the case's phone) | when consumer_email is not null | distinct on consumer_email,"C04, C06"
 pega_service_request,service_request_created_on,customer,identity_link,first_seen_at,datetime,Direct,service_request_created_on,consumer phone (linked through the case's email) | when consumer_phone is not null | distinct on consumer_phone,"C04, C06"
 pega_service_request,,customer,identity_link,id_namespace,string,Constant,"constant ""email""",consumer email (linked through the case's phone) | when consumer_email is not null | distinct on consumer_email,"C02, C04, C06"

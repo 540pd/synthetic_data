@@ -3,7 +3,7 @@ Seed,cpg_demo_people,Built,190,data/seed/cpg_demo_people.csv
 Seed,cpg_demo_products,Built,8,data/seed/cpg_demo_products.csv
 Seed,cpg_demo_skus,Built,16,data/seed/cpg_demo_skus.csv
 Seed,seed_manifest,Built,200,data/seed/seed_manifest.csv
-Raw,contact,Built,190,data/sample/consumer/user_management/salesforce/user_directory/contact_261124_1.csv
+Raw,contact,Built,193,data/sample/consumer/user_management/salesforce/user_directory/contact_261124_1.csv
 Raw,salesforce_user,Built,194,data/sample/consumer/user_management/salesforce/user_directory/salesforce_user_261124_1.json
 Raw,salesforce_product,Built,16,data/sample/commercial/commerce/salesforce/product_catalog/salesforce_product_20261124_1.csv
 Raw,salesforce_order,Built,2025,data/sample/commercial/commerce/salesforce/order_management/salesforce_order_20261124_1.csv
@@ -12,7 +12,7 @@ Raw,clickstream_events,Built,9617,data/sample/consumer/digital_engagement/web_an
 Raw,pega_service_request,Built,,
 Raw,google_trends,Built,1600,data/sample/intelligence/market_intelligence/google_trends/search_trends/google_trends_20261124_1.csv
 Raw,social_interactions,Parked,,
-Harmonized,contact,Built,190,data/harmonized/consumer/user_management/salesforce/user_directory/contact.csv
+Harmonized,contact,Built,193,data/harmonized/consumer/user_management/salesforce/user_directory/contact.csv
 Harmonized,salesforce_user,Built,194,data/harmonized/consumer/user_management/salesforce/user_directory/salesforce_user.csv
 Harmonized,salesforce_product,Built,16,data/harmonized/commercial/commerce/salesforce/product_catalog/salesforce_product.csv
 Harmonized,salesforce_order,Built,2025,data/harmonized/commercial/commerce/salesforce/order_management/salesforce_order.csv
@@ -24,12 +24,12 @@ Curated,product,Built,16,data/curated/commerce/product.csv
 Curated,product_claim,Built,11,data/curated/commerce/product_claim.csv
 Curated,sales_order,Built,2025,data/curated/commerce/sales_order.csv
 Curated,sales_order_line,Built,2677,data/curated/commerce/sales_order_line.csv
-Curated,consent,Built,1332,data/curated/customer/consent.csv
-Curated,contact_point,Built,760,data/curated/customer/contact_point.csv
-Curated,customer_identity_map,Built,2725,data/curated/customer/customer_identity_map.csv
+Curated,consent,Built,1338,data/curated/customer/consent.csv
+Curated,contact_point,Built,822,data/curated/customer/contact_point.csv
+Curated,customer_identity_map,Built,2766,data/curated/customer/customer_identity_map.csv
 Curated,customer_registry,Built,200,data/curated/customer/customer_registry.csv
-Curated,identity_link,Built,3957,data/curated/_identity/identity_link.csv
-Curated,individual,Built,190,data/curated/customer/individual.csv
+Curated,identity_link,Built,3998,data/curated/_identity/identity_link.csv
+Curated,individual,Built,193,data/curated/customer/individual.csv
 Curated,login,Built,194,data/curated/customer/login.csv
 Curated,loyalty_membership,Built,150,data/curated/customer/loyalty_membership.csv
 Curated,profile_attribute,Built,1210,data/curated/customer/profile_attribute.csv

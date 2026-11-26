@@ -20,7 +20,7 @@ def raw():
     lines = defaultdict(list)
     for li in read("salesforce_order_item"):
         lines[li["OrderId"]].append(products[li["Substituted_For__c"] or li["Product2Id"]])
-    contacts = {c["Id"]: c for c in read("contact")}
+    contacts = {c["Id"]: c for c in [c for c in read("contact") if c["IsDeleted"] == "false"]}
     tz = {p[1]: p[5] for p in catalog.PLACES["US"]}          # state -> time zone
     phase = lambda s: cfg.phase_of(date.fromisoformat(s[:10]))
     buy = defaultdict(lambda: defaultdict(int))

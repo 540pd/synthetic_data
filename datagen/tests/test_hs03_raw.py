@@ -18,7 +18,7 @@ P11 = next(p for p in load_profiles() if p.profile_id == "P11")
 def raw():
     cfg, _, _, written, problems = build(["P11", "P12"], quiet=True)
     read = lambda ds: list(csv.DictReader(written[ds][0].open(encoding="utf-8")))
-    contacts = {c["Id"]: c for c in read("contact")}
+    contacts = {c["Id"]: c for c in [c for c in read("contact") if c["IsDeleted"] == "false"]}
     products = {p["Id"]: p for p in read("salesforce_product")}
     orders = defaultdict(list)
     lines = defaultdict(list)

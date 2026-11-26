@@ -13,8 +13,8 @@ contact,FirstName,Name standardized (snake_case),contact.first_name,individual.f
 contact,Gender,Name standardized (snake_case),contact.gender,,,,harmonized,quasi
 contact,Gender,Added (standardized copy),contact.gender_identity,individual.gender_identity,,customer_360.gender_identity,golden,quasi
 contact,HasOptedOutOfEmail,Name standardized (snake_case),contact.has_opted_out_of_email,consent.status,,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms,golden,none
-contact,HomePhone,Name standardized (snake_case),contact.home_phone,contact_point.phone_number,,customer_360.primary_phone,golden,direct
-contact,HomePhone,Added (standardized copy),contact.home_phone_raw,contact_point.phone_raw,,,curated,direct
+contact,HomePhone,Name standardized (snake_case),contact.home_phone,contact_point.phone_number; identity_link.id_value,,customer_360.primary_email; customer_360.primary_phone,golden,direct
+contact,HomePhone,Added (standardized copy),contact.home_phone_raw,contact_point.phone_raw; identity_link.id_value_raw,,,curated,direct
 contact,Household_Size__c,Name standardized (snake_case),contact.household_size,profile_attribute.attribute_value,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs04_counter_evidence; customer_360.hs04_sources_converging ...,golden,quasi
 contact,Household_Type__c,Name standardized (snake_case),contact.household_type,profile_attribute.attribute_value,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs04_counter_evidence; customer_360.hs04_sources_converging ...,golden,quasi
 contact,Household_Updated_Date__c,Name standardized (snake_case),contact.household_updated_date,profile_attribute.valid_from,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs04_counter_evidence; customer_360.hs04_sources_converging ...,golden,quasi
@@ -50,7 +50,7 @@ contact,MailingStateCode,Name standardized (snake_case),contact.mailing_state_co
 contact,MailingStreet,Name standardized (snake_case),contact.mailing_street,contact_point.address_line,,,curated,direct
 contact,Marketing_Opt_In_Date__c,Name standardized (snake_case),contact.marketing_opt_in_date,consent.captured_at,,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms; customer_360.consent_updated_at,golden,none
 contact,Marketing_Opt_In__c,Name standardized (snake_case),contact.marketing_opt_in,consent.status,,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms,golden,none
-contact,MasterRecordId,Name standardized (snake_case),contact.master_record_id,,,,harmonized,none
+contact,MasterRecordId,Name standardized (snake_case),contact.master_record_id,identity_link.linked_via,,,curated,none
 contact,MiddleName,Name standardized (snake_case),contact.middle_name,individual.middle_name,,,curated,direct
 contact,MobilePhone,Name standardized (snake_case),contact.mobile_phone,contact_point.phone_number; identity_link.id_value,,customer_360.primary_email; customer_360.primary_phone,golden,direct
 contact,MobilePhone,Added (standardized copy),contact.mobile_phone_raw,contact_point.phone_raw; identity_link.id_value_raw,,,curated,direct
@@ -60,8 +60,8 @@ contact,OtherCountry,Name standardized (snake_case),contact.other_country,contac
 contact,OtherGeocodeAccuracy,Dropped,,,,,raw only (dropped),none
 contact,OtherLatitude,Dropped,,,,,raw only (dropped),quasi
 contact,OtherLongitude,Dropped,,,,,raw only (dropped),quasi
-contact,OtherPhone,Name standardized (snake_case),contact.other_phone,contact_point.phone_number,,customer_360.primary_phone,golden,direct
-contact,OtherPhone,Added (standardized copy),contact.other_phone_raw,contact_point.phone_raw,,,curated,direct
+contact,OtherPhone,Name standardized (snake_case),contact.other_phone,contact_point.phone_number; identity_link.id_value,,customer_360.primary_email; customer_360.primary_phone,golden,direct
+contact,OtherPhone,Added (standardized copy),contact.other_phone_raw,contact_point.phone_raw; identity_link.id_value_raw,,,curated,direct
 contact,OtherPostalCode,Name standardized (snake_case),contact.other_postal_code,contact_point.postal_code,,customer_360.postal_code,golden,quasi
 contact,OtherState,Name standardized (snake_case),contact.other_state,contact_point.state_code,,customer_360.state_code,golden,quasi
 contact,OtherStreet,Name standardized (snake_case),contact.other_street,contact_point.address_line,,,curated,direct

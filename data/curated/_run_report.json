@@ -3,17 +3,17 @@
   "stage": "curated_domain",
   "tables": {
     "consent": {
-      "rows": 1332,
+      "rows": 1338,
       "quarantined": 0,
       "file": "data/curated/customer/consent.csv",
       "by_source": {
-        "salesforce:Contact": 570,
+        "salesforce:Contact": 576,
         "web_analytics:visit": 762
       },
       "sparse_columns": [],
       "fill_rate": {
         "consent_id": 1.0,
-        "individual_id": 0.428,
+        "individual_id": 0.43,
         "subject_ref": 1.0,
         "source_system": 1.0,
         "source_object": 1.0,
@@ -24,17 +24,17 @@
         "channel": 1.0,
         "purpose": 1.0,
         "status": 1.0,
-        "captured_at": 0.715,
-        "last_seen_at": 0.572,
+        "captured_at": 0.712,
+        "last_seen_at": 0.57,
         "source_field": 1.0
       }
     },
     "contact_point": {
-      "rows": 760,
+      "rows": 822,
       "quarantined": 0,
       "file": "data/curated/customer/contact_point.csv",
       "by_source": {
-        "salesforce:Contact": 760
+        "salesforce:Contact": 822
       },
       "sparse_columns": [
         "is_bounced",
@@ -52,20 +52,20 @@
         "identity_match_rule": 1.0,
         "channel": 1.0,
         "usage": 1.0,
-        "email_address": 0.25,
-        "phone_number": 0.5,
-        "phone_raw": 0.5,
-        "address_line": 0.25,
-        "city": 0.25,
-        "state_code": 0.25,
-        "postal_code": 0.25,
-        "country_code": 0.25,
-        "latitude": 0.25,
-        "longitude": 0.25,
+        "email_address": 0.235,
+        "phone_number": 0.505,
+        "phone_raw": 0.505,
+        "address_line": 0.257,
+        "city": 0.26,
+        "state_code": 0.26,
+        "postal_code": 0.26,
+        "country_code": 0.26,
+        "latitude": 0.231,
+        "longitude": 0.231,
         "is_primary": 1.0,
-        "is_bounced": 0.0,
-        "bounced_at": 0.0,
-        "bounce_reason": 0.0
+        "is_bounced": 0.01,
+        "bounced_at": 0.01,
+        "bounce_reason": 0.01
       }
     },
     "digital_event": {
@@ -160,11 +160,11 @@
       }
     },
     "individual": {
-      "rows": 190,
+      "rows": 193,
       "quarantined": 0,
       "file": "data/curated/customer/individual.csv",
       "by_source": {
-        "salesforce:Contact": 190
+        "salesforce:Contact": 193
       },
       "sparse_columns": [
         "middle_name",
@@ -186,7 +186,7 @@
         "full_name": 1.0,
         "birth_date": 1.0,
         "gender_identity": 1.0,
-        "preferred_language": 1.0,
+        "preferred_language": 0.984,
         "acquisition_channel": 1.0,
         "acquisition_channel_raw": 1.0,
         "source_created_at": 1.0,
@@ -435,16 +435,16 @@
   },
   "customer_id_stamped": {
     "individual": {
-      "resolved": 190,
-      "rows": 190
+      "resolved": 193,
+      "rows": 193
     },
     "contact_point": {
-      "resolved": 760,
-      "rows": 760
+      "resolved": 822,
+      "rows": 822
     },
     "consent": {
-      "resolved": 1332,
-      "rows": 1332
+      "resolved": 1338,
+      "rows": 1338
     },
     "profile_attribute": {
       "resolved": 1210,

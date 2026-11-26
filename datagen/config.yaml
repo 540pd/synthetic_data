@@ -191,3 +191,14 @@ trends:
     green tea: Coffee & Tea
     oat milk: Food & Drink
     breakfast cereal: Food & Drink
+
+# ---------------------------------------------------------------- CRM realism on the Contact (own random stream: nothing else moves)
+crm:
+  email_bounced: 0.03                 # the email bounced: EmailBouncedReason / EmailBouncedDate set; email is not a usable channel
+  bounce_reasons: ["550 5.1.1 The email account that you tried to reach does not exist", "552 5.2.2 The recipient's mailbox is full",
+                   "550 5.7.1 Message rejected by the recipient's server"]
+  home_phone: 0.10                    # a landline as well as the mobile
+  other_phone: 0.05                   # a work number
+  other_address: 0.05                 # a second address (work, a second home)
+  other_streets: [Commerce Way, Market Street, Corporate Blvd, Industrial Park Dr, Main Street, Tech Center Dr]
+  merged_duplicates: 3                # older duplicate Contacts merged into the customer: IsDeleted = true, MasterRecordId = survivor (gap G04)

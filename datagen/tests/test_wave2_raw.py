@@ -36,7 +36,7 @@ def raw():
         ep = {v["key"]: v["value"] for v in e["eventProperties"]}
         pp = {v["key"]: v["value"] for v in e["pageProperties"]}
         visits[(login.get(uid), phase(e["event_ts"]))].append((e["visitId"], e["eventName"], ep, pp))
-    return {c["Id"]: c for c in read("contact")}, orders, baskets, visits, problems
+    return {c["Id"]: c for c in [c for c in read("contact") if c["IsDeleted"] == "false"]}, orders, baskets, visits, problems
 
 
 ids = lambda contacts, p: sorted(c for c in contacts if c.startswith(f"00380000P{p[1:]}U"))

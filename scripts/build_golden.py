@@ -53,9 +53,12 @@ def by_customer(rows, key):
     return out
 
 
-individuals = by_customer(rd("customer/individual.csv"), lambda r: r["customer_id"])
-points = by_customer(rd("customer/contact_point.csv"), lambda r: r["customer_id"])
-consents = by_customer(rd("customer/consent.csv"), lambda r: r["customer_id"])
+# a Contact merged into another (Salesforce merge: deleted, MasterRecordId) belongs to the survivor's customer, but its own
+# name, contact points and consents are history: the golden record is built from the surviving records only
+merged_away = {i["individual_id"] for i in rd("customer/individual.csv") if i["is_deleted"] == "true"}
+individuals = by_customer([i for i in rd("customer/individual.csv") if i["individual_id"] not in merged_away], lambda r: r["customer_id"])
+points = by_customer([p for p in rd("customer/contact_point.csv") if p["individual_id"] not in merged_away], lambda r: r["customer_id"])
+consents = by_customer([c for c in rd("customer/consent.csv") if c["individual_id"] not in merged_away], lambda r: r["customer_id"])
 loyalty = by_customer(rd("customer/loyalty_membership.csv"), lambda r: r["customer_id"])
 logins = by_customer(rd("customer/login.csv"), lambda r: r["customer_id"])
 orders = by_customer([o for o in rd("commerce/sales_order.csv") if o["order_status"] != "cancelled" and o.get("order_type", "sale") == "sale"],

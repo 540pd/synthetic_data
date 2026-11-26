@@ -738,7 +738,9 @@
         "transform": [
           "trim"
         ]
-      }
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: the page module an event happened in (e.g. featured_products), tracked by the client; for placement analysis and a possible HS09 / HS04 refinement"
     },
     "event_search_term": {
       "type": [

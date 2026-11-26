@@ -19,7 +19,7 @@
       "entity": "identity_link",
       "emit": [
         {
-          "label": "contact id (anchor namespace)",
+          "label": "contact id (anchor namespace; a merged-away duplicate links to its master record)",
           "columns": {
             "id_namespace": {
               "const": "salesforce.contact_id"
@@ -35,6 +35,9 @@
             },
             "first_seen_at": {
               "from": "created_date"
+            },
+            "linked_via": {
+              "template": "salesforce.contact_id:{master_record_id}"
             }
           }
         },
@@ -104,6 +107,58 @@
             },
             "id_value_raw": {
               "from": "mobile_phone_raw"
+            },
+            "id_type": {
+              "const": "contact_point"
+            },
+            "linked_via": {
+              "template": "salesforce.contact_id:{contact_id}"
+            },
+            "first_seen_at": {
+              "from": "created_date"
+            }
+          }
+        },
+        {
+          "label": "home phone",
+          "when": {
+            "not_null": "home_phone"
+          },
+          "columns": {
+            "id_namespace": {
+              "const": "phone"
+            },
+            "id_value": {
+              "from": "home_phone"
+            },
+            "id_value_raw": {
+              "from": "home_phone_raw"
+            },
+            "id_type": {
+              "const": "contact_point"
+            },
+            "linked_via": {
+              "template": "salesforce.contact_id:{contact_id}"
+            },
+            "first_seen_at": {
+              "from": "created_date"
+            }
+          }
+        },
+        {
+          "label": "other phone",
+          "when": {
+            "not_null": "other_phone"
+          },
+          "columns": {
+            "id_namespace": {
+              "const": "phone"
+            },
+            "id_value": {
+              "from": "other_phone"
+            },
+            "id_value_raw": {
+              "from": "other_phone_raw"
             },
             "id_type": {
               "const": "contact_point"

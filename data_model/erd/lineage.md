@@ -169,7 +169,7 @@ flowchart LR
 | Raw | salesforce_user | source extract (datagen in test) | (source) | harmonize.py |
 | Harmonized | clickstream_events | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |
 | Harmonized | contact | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |
-| Harmonized | google_trends | harmonize.py | cdf-harmonize | check_plausibility.py |
+| Harmonized | google_trends | harmonize.py | cdf-harmonize | build_curated_market.py; check_plausibility.py |
 | Harmonized | pega_service_request | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |
 | Harmonized | salesforce_order | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |
 | Harmonized | salesforce_order_item | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |

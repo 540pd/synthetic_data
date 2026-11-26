@@ -34,7 +34,7 @@ def raw():
         uid = next((x["value"] for x in e["userProperties"] if x["key"] == "userid"), None)
         if e["eventName"] == "page_view" and pp.get("content_group") in CONTENT_GROUPS:
             topics[(login.get(uid), phase(e["event_ts"]))][pp["content_topic"]] += 1
-    return cfg, read("contact"), treats, topics, problems
+    return cfg, [c for c in read("contact") if c["IsDeleted"] == "false"], treats, topics, problems
 
 
 def test_contracts(raw):

@@ -19,7 +19,7 @@ PROMO_EVENTS = ["memorial_day", "july_4", "labor_day", "halloween", "thanksgivin
 def raw():
     cfg, _, users, written, problems = build(["P16", "P17"], quiet=True)
     read = lambda ds: list(csv.DictReader(written[ds][0].open(encoding="utf-8")))
-    contacts = {c["Id"]: c for c in read("contact")}
+    contacts = {c["Id"]: c for c in [c for c in read("contact") if c["IsDeleted"] == "false"]}
     products = {p["Id"]: p for p in read("salesforce_product")}
     lines = defaultdict(list)
     for li in read("salesforce_order_item"):
