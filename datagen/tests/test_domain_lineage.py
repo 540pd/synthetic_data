@@ -8,6 +8,8 @@ OUTS = ["data_model/lineage/customer_domain_lineage.csv", "data_model/lineage/cu
 
 
 def test_customer_lineage_is_current():
+    from datagen.build import build
+    build(None, quiet=True)          # raw examples need the full sample (raw tests leave subsets in data/sample)
     before = {p: (REPO / p).read_bytes() for p in OUTS}
     run = subprocess.run([sys.executable, "scripts/build_domain_lineage.py"], cwd=REPO, capture_output=True, text=True)
     assert run.returncode == 0, run.stderr

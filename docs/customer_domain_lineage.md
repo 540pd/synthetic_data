@@ -32,20 +32,20 @@ A person as one source system knows them: name and stable demographics.
 
 | # | Curated column | Curated rule | Harmonized column (rule) | Raw field (type) | Example raw → harmonized → curated |
 | --- | --- | --- | --- | --- | --- |
-| 1 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
-| 1 | salutation | salutation | salutation (trim, lower, strip .) | Salutation (picklist) | ∅ → mx → mx |
-| 1 | first_name | first_name | first_name (trim) | FirstName (string) | ∅ → Veronica → Veronica |
+| 1 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
+| 1 | salutation | salutation | salutation (trim, lower, strip .) | Salutation (picklist) | Mx. → mx → mx |
+| 1 | first_name | first_name | first_name (trim) | FirstName (string) | Veronica → Veronica → Veronica |
 | 1 | middle_name | middle_name | middle_name (trim) | MiddleName (string) | ∅ → ∅ → ∅ |
-| 1 | last_name | last_name | last_name (trim) | LastName (string) | ∅ → Harrison → Harrison |
+| 1 | last_name | last_name | last_name (trim) | LastName (string) | Harrison → Harrison → Harrison |
 | 1 | name_suffix | suffix | suffix (trim) | Suffix (string) | ∅ → ∅ → ∅ |
-| 1 | full_name | full_name | full_name (trim) | Name (string) | ∅ → Mx. Veronica Harrison → Mx. Veronica Harrison |
-| 1 | birth_date | birth_date | birth_date (to_date) | Birthdate (date) | ∅ → 1986-12-14 → 1986-12-14 |
-| 1 | gender_identity | gender_identity | gender_identity (trim, map gender_identity) | Gender (picklist) | ∅ → nonbinary → nonbinary |
-| 1 | acquisition_channel | acquisition_channel | acquisition_channel (trim, map acquisition_channel) | LeadSource (picklist) | ∅ → retail_partner → retail_partner |
-| 1 | acquisition_channel_raw | lead_source | lead_source (trim) | LeadSource (picklist) | ∅ → Retail Partner → Retail Partner |
-| 1 | source_created_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | ∅ → 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z |
-| 1 | source_updated_at | last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | ∅ → 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z |
-| 1 | is_deleted | is_deleted | is_deleted (to_bool) | IsDeleted (boolean) | ∅ → false → false |
+| 1 | full_name | full_name | full_name (trim) | Name (string) | Mx. Veronica Harrison → Mx. Veronica Harrison → Mx. Veronica Harrison |
+| 1 | birth_date | birth_date | birth_date (to_date) | Birthdate (date) | 1986-12-14 → 1986-12-14 → 1986-12-14 |
+| 1 | gender_identity | gender_identity | gender_identity (trim, map gender_identity) | Gender (picklist) | Nonbinary → nonbinary → nonbinary |
+| 1 | acquisition_channel | acquisition_channel | acquisition_channel (trim, map acquisition_channel) | LeadSource (picklist) | Retail Partner → retail_partner → retail_partner |
+| 1 | acquisition_channel_raw | lead_source | lead_source (trim) | LeadSource (picklist) | Retail Partner → Retail Partner → Retail Partner |
+| 1 | source_created_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z |
+| 1 | source_updated_at | last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z |
+| 1 | is_deleted | is_deleted | is_deleted (to_bool) | IsDeleted (boolean) | false → false → false |
 
 **Defined but not filled** (this client's extract does not deliver them): preferred_language.
 
@@ -76,69 +76,69 @@ Every identifier any source holds for a person, normalised, and the customer it 
 | # | Curated column | Curated rule | Harmonized column (rule) | Raw field (type) | Example raw → harmonized → curated |
 | --- | --- | --- | --- | --- | --- |
 | 1 | id_namespace | fixed value 'salesforce.contact_id' | — | — | salesforce.contact_id |
-| 1 | id_value | contact_id | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → 00380000P09U004 |
-| 1 | id_value_raw | contact_id | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → 00380000P09U004 |
+| 1 | id_value | contact_id | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → 00380000P09U004 |
+| 1 | id_value_raw | contact_id | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → 00380000P09U004 |
 | 1 | id_type | fixed value 'person_key' | — | — | person_key |
-| 1 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | ∅ → 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z |
+| 1 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z |
 | 2 | id_namespace | fixed value 'email' | — | — | email |
-| 2 | id_value | email | email (trim, lower) | Email (email) | ∅ → veronica.harrison.p0904@example.com → veronica.harrison.p0904@example.com |
-| 2 | id_value_raw | email | email (trim, lower) | Email (email) | ∅ → veronica.harrison.p0904@example.com → veronica.harrison.p0904@example.com |
+| 2 | id_value | email | email (trim, lower) | Email (email) | veronica.harrison.p0904@example.com → veronica.harrison.p0904@example.com → veronica.harrison.p0904@example.com |
+| 2 | id_value_raw | email | email (trim, lower) | Email (email) | veronica.harrison.p0904@example.com → veronica.harrison.p0904@example.com → veronica.harrison.p0904@example.com |
 | 2 | id_type | fixed value 'contact_point' | — | — | contact_point |
-| 2 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
-| 2 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | ∅ → 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z |
+| 2 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
+| 2 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z |
 | 3 | id_namespace | fixed value 'phone' | — | — | phone |
-| 3 | id_value | mobile_phone | mobile_phone (e164) | MobilePhone (phone) | ∅ → +12125555904 → +12125555904 |
-| 3 | id_value_raw | mobile_phone_raw | mobile_phone_raw (copied) | MobilePhone (phone) | ∅ → 212-555-5904 → 212-555-5904 |
+| 3 | id_value | mobile_phone | mobile_phone (e164) | MobilePhone (phone) | 212-555-5904 → +12125555904 → +12125555904 |
+| 3 | id_value_raw | mobile_phone_raw | mobile_phone_raw (copied) | MobilePhone (phone) | 212-555-5904 → 212-555-5904 → 212-555-5904 |
 | 3 | id_type | fixed value 'contact_point' | — | — | contact_point |
-| 3 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
-| 3 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | ∅ → 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z |
+| 3 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
+| 3 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate (datetime) | 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z → 2024-04-02T13:03:49Z |
 | 4 | id_namespace | fixed value 'salesforce.contact_id' | — | — | salesforce.contact_id |
-| 4 | id_value | bill_to_contact_id | bill_to_contact_id (trim, left 15) | BillToContactId (reference) | ∅ → 00380000P09U004 → 00380000P09U004 |
-| 4 | id_value_raw | bill_to_contact_id_raw | bill_to_contact_id_raw (copied) | BillToContactId (reference) | ∅ → 00380000P09U004 → 00380000P09U004 |
+| 4 | id_value | bill_to_contact_id | bill_to_contact_id (trim, left 15) | BillToContactId (reference) | 00380000P09U004 → 00380000P09U004 → 00380000P09U004 |
+| 4 | id_value_raw | bill_to_contact_id_raw | bill_to_contact_id_raw (copied) | BillToContactId (reference) | 00380000P09U004 → 00380000P09U004 → 00380000P09U004 |
 | 4 | id_type | fixed value 'person_key' | — | — | person_key |
-| 4 | first_seen_at | ordered_date | ordered_date (to_datetime_utc) | OrderedDate (datetime) | ∅ → 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z |
+| 4 | first_seen_at | ordered_date | ordered_date (to_datetime_utc) | OrderedDate (datetime) | 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z |
 | 5 | id_namespace | fixed value 'web.transaction_id' | — | — | web.transaction_id |
-| 5 | id_value | order_reference_number | order_reference_number (trim) | OrderReferenceNumber (string) | ∅ → WEBORD-0900003 → WEBORD-0900003 |
-| 5 | id_value_raw | order_reference_number | order_reference_number (trim) | OrderReferenceNumber (string) | ∅ → WEBORD-0900003 → WEBORD-0900003 |
+| 5 | id_value | order_reference_number | order_reference_number (trim) | OrderReferenceNumber (string) | WEBORD-0900003 → WEBORD-0900003 → WEBORD-0900003 |
+| 5 | id_value_raw | order_reference_number | order_reference_number (trim) | OrderReferenceNumber (string) | WEBORD-0900003 → WEBORD-0900003 → WEBORD-0900003 |
 | 5 | id_type | fixed value 'transaction_ref' | — | — | transaction_ref |
-| 5 | linked_via | bill_to_contact_id -> prefix salesforce.contact_id: | bill_to_contact_id (trim, left 15) | BillToContactId (reference) | ∅ → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
-| 5 | first_seen_at | ordered_date | ordered_date (to_datetime_utc) | OrderedDate (datetime) | ∅ → 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z |
+| 5 | linked_via | bill_to_contact_id -> prefix salesforce.contact_id: | bill_to_contact_id (trim, left 15) | BillToContactId (reference) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
+| 5 | first_seen_at | ordered_date | ordered_date (to_datetime_utc) | OrderedDate (datetime) | 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z |
 | 6 | id_namespace | fixed value 'salesforce.user_id' | — | — | salesforce.user_id |
-| 6 | id_value | user_id | user_id (trim) | Id () | ∅ → 00580000P09U004 → 00580000P09U004 |
-| 6 | id_value_raw | user_id | user_id (trim) | Id () | ∅ → 00580000P09U004 → 00580000P09U004 |
+| 6 | id_value | user_id | user_id (trim) | Id () | 00580000P09U004 → 00580000P09U004 → 00580000P09U004 |
+| 6 | id_value_raw | user_id | user_id (trim) | Id () | 00580000P09U004 → 00580000P09U004 → 00580000P09U004 |
 | 6 | id_type | fixed value 'login_key' | — | — | login_key |
-| 6 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | contactid () | ∅ → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
-| 6 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate () | ∅ → 2024-04-13T18:00:49Z → 2024-04-13T18:00:49Z |
+| 6 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | contactid () | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
+| 6 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate () | 2024-04-13 18:00:49.000000 UTC → 2024-04-13T18:00:49Z → 2024-04-13T18:00:49Z |
 | 7 | id_namespace | fixed value 'salesforce.username' | — | — | salesforce.username |
-| 7 | id_value | username | username (trim, lower) | Username () | ∅ → veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo |
-| 7 | id_value_raw | username | username (trim, lower) | Username () | ∅ → veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo |
+| 7 | id_value | username | username (trim, lower) | Username () | veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo |
+| 7 | id_value_raw | username | username (trim, lower) | Username () | veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo |
 | 7 | id_type | fixed value 'login_key' | — | — | login_key |
-| 7 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | contactid () | ∅ → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
-| 7 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate () | ∅ → 2024-04-13T18:00:49Z → 2024-04-13T18:00:49Z |
+| 7 | linked_via | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | contactid () | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
+| 7 | first_seen_at | created_date | created_date (to_datetime_utc) | CreatedDate () | 2024-04-13 18:00:49.000000 UTC → 2024-04-13T18:00:49Z → 2024-04-13T18:00:49Z |
 | 8 | id_namespace | fixed value 'web.ga_client_id' | — | — | web.ga_client_id |
-| 8 | id_value | ga_client_id | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | ∅ → 163093966.1754448912 → 163093966.1754448912 |
-| 8 | id_value_raw | ga_client_id | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | ∅ → 163093966.1754448912 → 163093966.1754448912 |
+| 8 | id_value | ga_client_id | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | 163093966.1754448912 → 163093966.1754448912 → 163093966.1754448912 |
+| 8 | id_value_raw | ga_client_id | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | 163093966.1754448912 → 163093966.1754448912 → 163093966.1754448912 |
 | 8 | id_type | fixed value 'cookie' | — | — | cookie |
-| 8 | linked_via | pattern salesforce.user_id:{login_user_id} | login_user_id (trim) | userProperties{userid} (nested) | ∅ → 00580000P09U004 → salesforce.user_id:00580000P09U004 |
-| 8 | first_seen_at | event_ts | event_ts (to_datetime_utc) | event_ts (datetime) | ∅ → 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z |
+| 8 | linked_via | pattern salesforce.user_id:{login_user_id} | login_user_id (trim) | userProperties{userid} (nested) | 00580000P09U004 → 00580000P09U004 → salesforce.user_id:00580000P09U004 |
+| 8 | first_seen_at | event_ts | event_ts (to_datetime_utc) | event_ts (datetime) | 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z |
 | 9 | id_namespace | fixed value 'web.user_id' | — | — | web.user_id |
-| 9 | id_value | web_user_id | web_user_id (trim) | userId (string) | ∅ → WEB-09004 → WEB-09004 |
-| 9 | id_value_raw | web_user_id | web_user_id (trim) | userId (string) | ∅ → WEB-09004 → WEB-09004 |
+| 9 | id_value | web_user_id | web_user_id (trim) | userId (string) | WEB-09004 → WEB-09004 → WEB-09004 |
+| 9 | id_value_raw | web_user_id | web_user_id (trim) | userId (string) | WEB-09004 → WEB-09004 → WEB-09004 |
 | 9 | id_type | fixed value 'person_key' | — | — | person_key |
-| 9 | linked_via | pattern salesforce.user_id:{login_user_id} | login_user_id (trim) | userProperties{userid} (nested) | ∅ → 00580000P09U004 → salesforce.user_id:00580000P09U004 |
-| 9 | first_seen_at | event_ts | event_ts (to_datetime_utc) | event_ts (datetime) | ∅ → 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z |
+| 9 | linked_via | pattern salesforce.user_id:{login_user_id} | login_user_id (trim) | userProperties{userid} (nested) | 00580000P09U004 → 00580000P09U004 → salesforce.user_id:00580000P09U004 |
+| 9 | first_seen_at | event_ts | event_ts (to_datetime_utc) | event_ts (datetime) | 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z |
 | 10 | id_namespace | fixed value 'web.device_id' | — | — | web.device_id |
-| 10 | id_value | device_id | device_id (trim) | rdUserId (string) | ∅ → RD-10196 → RD-10196 |
-| 10 | id_value_raw | device_id | device_id (trim) | rdUserId (string) | ∅ → RD-10196 → RD-10196 |
+| 10 | id_value | device_id | device_id (trim) | rdUserId (string) | RD-10196 → RD-10196 → RD-10196 |
+| 10 | id_value_raw | device_id | device_id (trim) | rdUserId (string) | RD-10196 → RD-10196 → RD-10196 |
 | 10 | id_type | fixed value 'device' | — | — | device |
-| 10 | linked_via | pattern web.ga_client_id:{ga_client_id} | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | ∅ → 163093966.1754448912 → web.ga_client_id:163093966.1754448912 |
-| 10 | first_seen_at | event_ts | event_ts (to_datetime_utc) | event_ts (datetime) | ∅ → 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z |
+| 10 | linked_via | pattern web.ga_client_id:{ga_client_id} | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | 163093966.1754448912 → 163093966.1754448912 → web.ga_client_id:163093966.1754448912 |
+| 10 | first_seen_at | event_ts | event_ts (to_datetime_utc) | event_ts (datetime) | 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z |
 | 11 | id_namespace | fixed value 'web.transaction_id' | — | — | web.transaction_id |
-| 11 | id_value | event_transaction_id | event_transaction_id (trim) | eventProperties{transaction_id} (nested) | ∅ → WEBORD-0900003 → WEBORD-0900003 |
-| 11 | id_value_raw | event_transaction_id | event_transaction_id (trim) | eventProperties{transaction_id} (nested) | ∅ → WEBORD-0900003 → WEBORD-0900003 |
+| 11 | id_value | event_transaction_id | event_transaction_id (trim) | eventProperties{transaction_id} (nested) | WEBORD-0900003 → WEBORD-0900003 → WEBORD-0900003 |
+| 11 | id_value_raw | event_transaction_id | event_transaction_id (trim) | eventProperties{transaction_id} (nested) | WEBORD-0900003 → WEBORD-0900003 → WEBORD-0900003 |
 | 11 | id_type | fixed value 'transaction_ref' | — | — | transaction_ref |
-| 11 | linked_via | pattern web.ga_client_id:{ga_client_id} | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | ∅ → 163093966.1754448912 → web.ga_client_id:163093966.1754448912 |
-| 11 | first_seen_at | event_ts | event_ts (to_datetime_utc) | event_ts (datetime) | ∅ → 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z |
+| 11 | linked_via | pattern web.ga_client_id:{ga_client_id} | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | 163093966.1754448912 → 163093966.1754448912 → web.ga_client_id:163093966.1754448912 |
+| 11 | first_seen_at | event_ts | event_ts (to_datetime_utc) | event_ts (datetime) | 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z → 2026-05-07T22:40:52Z |
 
 **Set by identity resolution.**
 
@@ -171,28 +171,28 @@ A way to reach a person: an email, a phone number or a postal address.
 
 | # | Curated column | Curated rule | Harmonized column (rule) | Raw field (type) | Example raw → harmonized → curated |
 | --- | --- | --- | --- | --- | --- |
-| 1 | contact_point_id | pattern salesforce:Contact:{contact_id}:email_primary | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004:email_primary |
-| 1 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
+| 1 | contact_point_id | pattern salesforce:Contact:{contact_id}:email_primary | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004:email_primary |
+| 1 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
 | 1 | channel | fixed value 'email' | — | — | email |
 | 1 | usage | fixed value 'primary' | — | — | primary |
-| 1 | email_address | email | email (trim, lower) | Email (email) | ∅ → veronica.harrison.p0904@example.com → veronica.harrison.p0904@example.com |
+| 1 | email_address | email | email (trim, lower) | Email (email) | veronica.harrison.p0904@example.com → veronica.harrison.p0904@example.com → veronica.harrison.p0904@example.com |
 | 1 | is_primary | fixed value true | — | — | true |
 | 1 | is_bounced | email_bounced_date -> is_not_null | email_bounced_date (to_datetime_utc) | EmailBouncedDate (datetime) | ∅ → ∅ → ∅ |
 | 1 | bounced_at | email_bounced_date | email_bounced_date (to_datetime_utc) | EmailBouncedDate (datetime) | ∅ → ∅ → ∅ |
 | 1 | bounce_reason | email_bounced_reason | email_bounced_reason (trim) | EmailBouncedReason (string) | ∅ → ∅ → ∅ |
-| 2 | contact_point_id | pattern salesforce:Contact:{contact_id}:phone_primary | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004:phone_primary |
-| 2 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
+| 2 | contact_point_id | pattern salesforce:Contact:{contact_id}:phone_primary | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004:phone_primary |
+| 2 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
 | 2 | channel | fixed value 'phone' | — | — | phone |
 | 2 | usage | fixed value 'primary' | — | — | primary |
-| 2 | phone_number | phone | phone (e164) | Phone (phone) | ∅ → +12125550904 → +12125550904 |
-| 2 | phone_raw | phone_raw | phone_raw (copied) | Phone (phone) | ∅ → 212-555-0904 → 212-555-0904 |
+| 2 | phone_number | phone | phone (e164) | Phone (phone) | 212-555-0904 → +12125550904 → +12125550904 |
+| 2 | phone_raw | phone_raw | phone_raw (copied) | Phone (phone) | 212-555-0904 → 212-555-0904 → 212-555-0904 |
 | 2 | is_primary | fixed value true | — | — | true |
-| 3 | contact_point_id | pattern salesforce:Contact:{contact_id}:phone_mobile | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004:phone_mobile |
-| 3 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
+| 3 | contact_point_id | pattern salesforce:Contact:{contact_id}:phone_mobile | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004:phone_mobile |
+| 3 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
 | 3 | channel | fixed value 'phone' | — | — | phone |
 | 3 | usage | fixed value 'mobile' | — | — | mobile |
-| 3 | phone_number | mobile_phone | mobile_phone (e164) | MobilePhone (phone) | ∅ → +12125555904 → +12125555904 |
-| 3 | phone_raw | mobile_phone_raw | mobile_phone_raw (copied) | MobilePhone (phone) | ∅ → 212-555-5904 → 212-555-5904 |
+| 3 | phone_number | mobile_phone | mobile_phone (e164) | MobilePhone (phone) | 212-555-5904 → +12125555904 → +12125555904 |
+| 3 | phone_raw | mobile_phone_raw | mobile_phone_raw (copied) | MobilePhone (phone) | 212-555-5904 → 212-555-5904 → 212-555-5904 |
 | 3 | is_primary | fixed value false | — | — | false |
 | 4 | contact_point_id | pattern salesforce:Contact:{contact_id}:phone_home | contact_id (trim) | Id (id) | ∅ → ∅ → ∅ |
 | 4 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → ∅ → ∅ |
@@ -208,17 +208,17 @@ A way to reach a person: an email, a phone number or a postal address.
 | 5 | phone_number | other_phone | other_phone (e164) | OtherPhone (phone) | ∅ → ∅ → ∅ |
 | 5 | phone_raw | other_phone_raw | other_phone_raw (copied) | OtherPhone (phone) | ∅ → ∅ → ∅ |
 | 5 | is_primary | fixed value false | — | — |  |
-| 6 | contact_point_id | pattern salesforce:Contact:{contact_id}:postal_address_mailing | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004:postal_address_mailing |
-| 6 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
+| 6 | contact_point_id | pattern salesforce:Contact:{contact_id}:postal_address_mailing | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004:postal_address_mailing |
+| 6 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
 | 6 | channel | fixed value 'postal_address' | — | — | postal_address |
 | 6 | usage | fixed value 'mailing' | — | — | mailing |
-| 6 | address_line | mailing_street | mailing_street (trim) | MailingStreet (textarea) | ∅ → 7100 Dave Junction → 7100 Dave Junction |
-| 6 | city | mailing_city | mailing_city (trim) | MailingCity (string) | ∅ → New York → New York |
-| 6 | state_code | mailing_state_code | mailing_state_code (copied) | MailingStateCode (picklist) | ∅ → NY → NY |
-| 6 | postal_code | mailing_postal_code | mailing_postal_code (trim) | MailingPostalCode (string) | ∅ → 10118 → 10118 |
-| 6 | country_code | mailing_country_code | mailing_country_code (copied) | MailingCountryCode (picklist) | ∅ → US → US |
-| 6 | latitude | mailing_latitude | mailing_latitude (to_number) | MailingLatitude (double) | ∅ → 40.7509 → 40.7509 |
-| 6 | longitude | mailing_longitude | mailing_longitude (to_number) | MailingLongitude (double) | ∅ → -73.9627 → -73.9627 |
+| 6 | address_line | mailing_street | mailing_street (trim) | MailingStreet (textarea) | 7100 Dave Junction → 7100 Dave Junction → 7100 Dave Junction |
+| 6 | city | mailing_city | mailing_city (trim) | MailingCity (string) | New York → New York → New York |
+| 6 | state_code | mailing_state_code | mailing_state_code (copied) | MailingStateCode (picklist) | NY → NY → NY |
+| 6 | postal_code | mailing_postal_code | mailing_postal_code (trim) | MailingPostalCode (string) | 10118 → 10118 → 10118 |
+| 6 | country_code | mailing_country_code | mailing_country_code (copied) | MailingCountryCode (picklist) | US → US → US |
+| 6 | latitude | mailing_latitude | mailing_latitude (to_number) | MailingLatitude (double) | 40.7509 → 40.7509 → 40.7509 |
+| 6 | longitude | mailing_longitude | mailing_longitude (to_number) | MailingLongitude (double) | -73.9627 → -73.9627 → -73.9627 |
 | 6 | is_primary | fixed value true | — | — | true |
 | 7 | contact_point_id | pattern salesforce:Contact:{contact_id}:postal_address_other | contact_id (trim) | Id (id) | ∅ → ∅ → ∅ |
 | 7 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → ∅ → ∅ |
@@ -254,48 +254,48 @@ A permission state for a channel and purpose, with when it was captured. The sub
 
 | # | Curated column | Curated rule | Harmonized column (rule) | Raw field (type) | Example raw → harmonized → curated |
 | --- | --- | --- | --- | --- | --- |
-| 1 | consent_id | pattern salesforce:Contact:{contact_id}:email_marketing | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004:email_marketing |
-| 1 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
+| 1 | consent_id | pattern salesforce:Contact:{contact_id}:email_marketing | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004:email_marketing |
+| 1 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
 | 1 | channel | fixed value 'email' | — | — | email |
 | 1 | purpose | fixed value 'marketing' | — | — | marketing |
-| 1 | status | has_opted_out_of_email -> map opt_out_flag_to_status | has_opted_out_of_email (to_bool) | HasOptedOutOfEmail (boolean) | ∅ → false → unknown |
+| 1 | status | has_opted_out_of_email -> map opt_out_flag_to_status | has_opted_out_of_email (to_bool) | HasOptedOutOfEmail (boolean) | false → false → unknown |
 | 1 | source_field | fixed value 'HasOptedOutOfEmail' | — | — | HasOptedOutOfEmail |
-| 1 | subject_ref | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
-| 2 | consent_id | pattern salesforce:Contact:{contact_id}:phone_marketing | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004:phone_marketing |
-| 2 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
+| 1 | subject_ref | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
+| 2 | consent_id | pattern salesforce:Contact:{contact_id}:phone_marketing | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004:phone_marketing |
+| 2 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
 | 2 | channel | fixed value 'phone' | — | — | phone |
 | 2 | purpose | fixed value 'marketing' | — | — | marketing |
-| 2 | status | do_not_call -> map opt_out_flag_to_status | do_not_call (to_bool) | DoNotCall (boolean) | ∅ → false → unknown |
+| 2 | status | do_not_call -> map opt_out_flag_to_status | do_not_call (to_bool) | DoNotCall (boolean) | false → false → unknown |
 | 2 | source_field | fixed value 'DoNotCall' | — | — | DoNotCall |
-| 2 | subject_ref | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
-| 3 | consent_id | pattern salesforce:Contact:{contact_id}:all_marketing | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004:all_marketing |
-| 3 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
+| 2 | subject_ref | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
+| 3 | consent_id | pattern salesforce:Contact:{contact_id}:all_marketing | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004:all_marketing |
+| 3 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
 | 3 | channel | fixed value 'all' | — | — | all |
 | 3 | purpose | fixed value 'marketing' | — | — | marketing |
-| 3 | status | marketing_opt_in -> map opt_in_flag_to_status | marketing_opt_in (to_bool) | Marketing_Opt_In__c (boolean) | ∅ → true → opt_in |
-| 3 | captured_at | marketing_opt_in_date | marketing_opt_in_date (to_datetime_utc) | Marketing_Opt_In_Date__c (datetime) | ∅ → 2024-04-05T13:03:49Z → 2024-04-05T13:03:49Z |
+| 3 | status | marketing_opt_in -> map opt_in_flag_to_status | marketing_opt_in (to_bool) | Marketing_Opt_In__c (boolean) | true → true → opt_in |
+| 3 | captured_at | marketing_opt_in_date | marketing_opt_in_date (to_datetime_utc) | Marketing_Opt_In_Date__c (datetime) | 2024-04-05T13:03:49Z → 2024-04-05T13:03:49Z → 2024-04-05T13:03:49Z |
 | 3 | source_field | fixed value 'Marketing_Opt_In__c' | — | — | Marketing_Opt_In__c |
-| 3 | subject_ref | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
-| 4 | consent_id | pattern web_analytics:visit:{visit_id}:web_analytics | visit_id (trim) | visitId (string) | ∅ → VIS-09040001 → web_analytics:visit:VIS-09040001:web_analytics |
-| 4 | subject_ref | pattern web.ga_client_id:{ga_client_id} | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | ∅ → 163093966.1754448912 → web.ga_client_id:163093966.1754448912 |
+| 3 | subject_ref | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
+| 4 | consent_id | pattern web_analytics:visit:{visit_id}:web_analytics | visit_id (trim) | visitId (string) | VIS-09040001 → VIS-09040001 → web_analytics:visit:VIS-09040001:web_analytics |
+| 4 | subject_ref | pattern web.ga_client_id:{ga_client_id} | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | 163093966.1754448912 → 163093966.1754448912 → web.ga_client_id:163093966.1754448912 |
 | 4 | channel | fixed value 'web' | — | — | web |
 | 4 | purpose | fixed value 'analytics' | — | — | analytics |
-| 4 | status | consent_analytics -> to_string, map consented_flag_to_status | consent_analytics (to_bool) | consents.purposes[name=analytics].isConsented (nested) | ∅ → true → opt_in |
-| 4 | captured_at | session_start_time | session_start_time (to_datetime_utc) | session.startTime (nested) | ∅ → 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z |
+| 4 | status | consent_analytics -> to_string, map consented_flag_to_status | consent_analytics (to_bool) | consents.purposes[name=analytics].isConsented (nested) | true → true → opt_in |
+| 4 | captured_at | session_start_time | session_start_time (to_datetime_utc) | session.startTime (nested) | 2026-05-03 22:25:32+00:00 → 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z |
 | 4 | source_field | fixed value 'consents.purposes' | — | — | consents.purposes |
-| 5 | consent_id | pattern web_analytics:visit:{visit_id}:web_personalization | visit_id (trim) | visitId (string) | ∅ → VIS-09040001 → web_analytics:visit:VIS-09040001:web_personalization |
-| 5 | subject_ref | pattern web.ga_client_id:{ga_client_id} | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | ∅ → 163093966.1754448912 → web.ga_client_id:163093966.1754448912 |
+| 5 | consent_id | pattern web_analytics:visit:{visit_id}:web_personalization | visit_id (trim) | visitId (string) | VIS-09040001 → VIS-09040001 → web_analytics:visit:VIS-09040001:web_personalization |
+| 5 | subject_ref | pattern web.ga_client_id:{ga_client_id} | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | 163093966.1754448912 → 163093966.1754448912 → web.ga_client_id:163093966.1754448912 |
 | 5 | channel | fixed value 'web' | — | — | web |
 | 5 | purpose | fixed value 'personalization' | — | — | personalization |
-| 5 | status | consent_personalization -> to_string, map consented_flag_to_status | consent_personalization (to_bool) | consents.purposes[name=personalization].isConsented (nested) | ∅ → true → opt_in |
-| 5 | captured_at | session_start_time | session_start_time (to_datetime_utc) | session.startTime (nested) | ∅ → 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z |
+| 5 | status | consent_personalization -> to_string, map consented_flag_to_status | consent_personalization (to_bool) | consents.purposes[name=personalization].isConsented (nested) | true → true → opt_in |
+| 5 | captured_at | session_start_time | session_start_time (to_datetime_utc) | session.startTime (nested) | 2026-05-03 22:25:32+00:00 → 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z |
 | 5 | source_field | fixed value 'consents.purposes' | — | — | consents.purposes |
-| 6 | consent_id | pattern web_analytics:visit:{visit_id}:web_advertising | visit_id (trim) | visitId (string) | ∅ → VIS-09040001 → web_analytics:visit:VIS-09040001:web_advertising |
-| 6 | subject_ref | pattern web.ga_client_id:{ga_client_id} | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | ∅ → 163093966.1754448912 → web.ga_client_id:163093966.1754448912 |
+| 6 | consent_id | pattern web_analytics:visit:{visit_id}:web_advertising | visit_id (trim) | visitId (string) | VIS-09040001 → VIS-09040001 → web_analytics:visit:VIS-09040001:web_advertising |
+| 6 | subject_ref | pattern web.ga_client_id:{ga_client_id} | ga_client_id (to_string, trim) | gaClientId (ga_client_id) | 163093966.1754448912 → 163093966.1754448912 → web.ga_client_id:163093966.1754448912 |
 | 6 | channel | fixed value 'web' | — | — | web |
 | 6 | purpose | fixed value 'advertising' | — | — | advertising |
-| 6 | status | consent_advertising -> to_string, map consented_flag_to_status | consent_advertising (to_bool) | consents.purposes[name=advertising].isConsented (nested) | ∅ → false → opt_out |
-| 6 | captured_at | session_start_time | session_start_time (to_datetime_utc) | session.startTime (nested) | ∅ → 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z |
+| 6 | status | consent_advertising -> to_string, map consented_flag_to_status | consent_advertising (to_bool) | consents.purposes[name=advertising].isConsented (nested) | false → false → opt_out |
+| 6 | captured_at | session_start_time | session_start_time (to_datetime_utc) | session.startTime (nested) | 2026-05-03 22:25:32+00:00 → 2026-05-03T22:25:32Z → 2026-05-03T22:25:32Z |
 | 6 | source_field | fixed value 'consents.purposes' | — | — | consents.purposes |
 
 ## profile_attribute
@@ -319,50 +319,50 @@ Self-declared attributes that vary by client (preferences, category interest, ho
 
 | # | Curated column | Curated rule | Harmonized column (rule) | Raw field (type) | Example raw → harmonized → curated |
 | --- | --- | --- | --- | --- | --- |
-| 1 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P01U001 → salesforce:Contact:00380000P01U001 |
+| 1 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P01U001 → 00380000P01U001 → salesforce:Contact:00380000P01U001 |
 | 1 | attribute_group | fixed value 'preference' | — | — | preference |
 | 1 | attribute_name | fixed value 'declared_preference' | — | — | declared_preference |
-| 1 | attribute_value | each value of the exploded list -> trim | declared_preferences (trim) | Declared_Preferences__c (multipicklist) | ∅ → balanced_lifestyle;treats → balanced_lifestyle |
+| 1 | attribute_value | each value of the exploded list -> trim | declared_preferences (trim) | Declared_Preferences__c (multipicklist) | balanced_lifestyle;treats → balanced_lifestyle;treats → balanced_lifestyle |
 | 1 | value_type | fixed value 'string' | — | — | string |
-| 1 | valid_from | first present of: preferences_updated_date or last_modified_date | preferences_updated_date (to_datetime_utc) | Preferences_Updated_Date__c (datetime) | ∅ → 2026-09-16T17:10:00Z → 2026-09-16T17:10:00Z |
-| 1 | valid_from | first present of: preferences_updated_date or last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | ∅ → 2026-09-17T00:42:00Z → 2026-09-16T17:10:00Z |
+| 1 | valid_from | first present of: preferences_updated_date or last_modified_date | preferences_updated_date (to_datetime_utc) | Preferences_Updated_Date__c (datetime) | 2026-09-16T17:10:00Z → 2026-09-16T17:10:00Z → 2026-09-16T17:10:00Z |
+| 1 | valid_from | first present of: preferences_updated_date or last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | 2026-09-17T00:42:00Z → 2026-09-17T00:42:00Z → 2026-09-16T17:10:00Z |
 | 1 | source_field | fixed value 'Declared_Preferences__c' | — | — | Declared_Preferences__c |
-| 2 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
+| 2 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
 | 2 | attribute_group | fixed value 'category_interest' | — | — | category_interest |
 | 2 | attribute_name | fixed value 'preferred_category' | — | — | preferred_category |
-| 2 | attribute_value | each value of the exploded list -> trim | preferred_category (trim) | Preferred_Category__c (multipicklist) | ∅ → cookies;chocolate → cookies |
+| 2 | attribute_value | each value of the exploded list -> trim | preferred_category (trim) | Preferred_Category__c (multipicklist) | cookies;chocolate → cookies;chocolate → cookies |
 | 2 | value_type | fixed value 'string' | — | — | string |
 | 2 | valid_from | first present of: preferences_updated_date or last_modified_date | preferences_updated_date (to_datetime_utc) | Preferences_Updated_Date__c (datetime) | ∅ → ∅ → 2024-07-07T12:52:00Z |
-| 2 | valid_from | first present of: preferences_updated_date or last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | ∅ → 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z |
+| 2 | valid_from | first present of: preferences_updated_date or last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z |
 | 2 | source_field | fixed value 'Preferred_Category__c' | — | — | Preferred_Category__c |
-| 3 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
+| 3 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
 | 3 | attribute_group | fixed value 'household' | — | — | household |
 | 3 | attribute_name | fixed value 'household_type' | — | — | household_type |
-| 3 | attribute_value | household_type | household_type (trim) | Household_Type__c (picklist) | ∅ → family_young_children → family_young_children |
+| 3 | attribute_value | household_type | household_type (trim) | Household_Type__c (picklist) | family_young_children → family_young_children → family_young_children |
 | 3 | value_type | fixed value 'string' | — | — | string |
-| 3 | valid_from | last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | ∅ → 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z |
+| 3 | valid_from | last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z |
 | 3 | source_field | fixed value 'Household_Type__c' | — | — | Household_Type__c |
-| 4 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
+| 4 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
 | 4 | attribute_group | fixed value 'household' | — | — | household |
 | 4 | attribute_name | fixed value 'household_size' | — | — | household_size |
-| 4 | attribute_value | household_size -> to_string | household_size (to_int) | Household_Size__c (double) | ∅ → 4 → 4 |
+| 4 | attribute_value | household_size -> to_string | household_size (to_int) | Household_Size__c (double) | 4 → 4 → 4 |
 | 4 | value_type | fixed value 'number' | — | — | number |
-| 4 | valid_from | last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | ∅ → 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z |
+| 4 | valid_from | last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z |
 | 4 | source_field | fixed value 'Household_Size__c' | — | — | Household_Size__c |
-| 5 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
+| 5 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
 | 5 | attribute_group | fixed value 'life_stage' | — | — | life_stage |
 | 5 | attribute_name | fixed value 'life_stage' | — | — | life_stage |
-| 5 | attribute_value | life_stage | life_stage (trim) | Life_Stage__c (picklist) | ∅ → established_family → established_family |
+| 5 | attribute_value | life_stage | life_stage (trim) | Life_Stage__c (picklist) | established_family → established_family → established_family |
 | 5 | value_type | fixed value 'string' | — | — | string |
-| 5 | valid_from | first present of: life_stage_updated_date -> to_datetime_utc or last_modified_date | life_stage_updated_date (to_date) | Life_Stage_Updated_Date__c (date) | ∅ → 2024-04-02 → 2024-04-02T00:00:00Z |
-| 5 | valid_from | first present of: life_stage_updated_date -> to_datetime_utc or last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | ∅ → 2024-07-07T12:52:00Z → 2024-04-02T00:00:00Z |
+| 5 | valid_from | first present of: life_stage_updated_date -> to_datetime_utc or last_modified_date | life_stage_updated_date (to_date) | Life_Stage_Updated_Date__c (date) | 2024-04-02 → 2024-04-02 → 2024-04-02T00:00:00Z |
+| 5 | valid_from | first present of: life_stage_updated_date -> to_datetime_utc or last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z → 2024-04-02T00:00:00Z |
 | 5 | source_field | fixed value 'Life_Stage__c' | — | — | Life_Stage__c |
-| 6 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
+| 6 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
 | 6 | attribute_group | fixed value 'channel_preference' | — | — | channel_preference |
 | 6 | attribute_name | fixed value 'preferred_channel' | — | — | preferred_channel |
-| 6 | attribute_value | preferred_channel | preferred_channel (trim) | Preferred_Channel__c (picklist) | ∅ → app → app |
+| 6 | attribute_value | preferred_channel | preferred_channel (trim) | Preferred_Channel__c (picklist) | app → app → app |
 | 6 | value_type | fixed value 'string' | — | — | string |
-| 6 | valid_from | last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | ∅ → 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z |
+| 6 | valid_from | last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z |
 | 6 | source_field | fixed value 'Preferred_Channel__c' | — | — | Preferred_Channel__c |
 
 ## login
@@ -381,17 +381,17 @@ An online account a person uses to sign in (web, app, portal).
 
 | # | Curated column | Curated rule | Harmonized column (rule) | Raw field (type) | Example raw → harmonized → curated |
 | --- | --- | --- | --- | --- | --- |
-| 1 | login_id | pattern salesforce:User:{user_id} | user_id (trim) | Id () | ∅ → 00580000P09U004 → salesforce:User:00580000P09U004 |
-| 1 | linked_record_ref | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | contactid () | ∅ → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
-| 1 | username | username | username (trim, lower) | Username () | ∅ → veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo |
-| 1 | account_type | account_type | account_type (trim, map user_type_to_account_type) | UserType () | ∅ → consumer → consumer |
-| 1 | account_type_raw | user_type | user_type (trim) | UserType () | ∅ → CspLitePortal → CspLitePortal |
-| 1 | is_active | is_active | is_active (to_bool) | IsActive () | ∅ → true → true |
-| 1 | registered_at | created_date | created_date (to_datetime_utc) | CreatedDate () | ∅ → 2024-04-13T18:00:49Z → 2024-04-13T18:00:49Z |
-| 1 | last_login_at | last_login_date | last_login_date (to_datetime_utc) | LastLoginDate () | ∅ → 2026-11-19T11:38:45Z → 2026-11-19T11:38:45Z |
-| 1 | failed_login_count | number_of_failed_logins | number_of_failed_logins (to_int) | NumberOfFailedLogins () | ∅ → 0 → 0 |
-| 1 | locale | locale_sid_key | locale_sid_key (trim) | LocaleSidKey () | ∅ → en_US → en_US |
-| 1 | time_zone | time_zone_sid_key | time_zone_sid_key (trim) | TimeZoneSidKey () | ∅ → America/New_York → America/New_York |
+| 1 | login_id | pattern salesforce:User:{user_id} | user_id (trim) | Id () | 00580000P09U004 → 00580000P09U004 → salesforce:User:00580000P09U004 |
+| 1 | linked_record_ref | pattern salesforce.contact_id:{contact_id} | contact_id (trim) | contactid () | 00380000P09U004 → 00380000P09U004 → salesforce.contact_id:00380000P09U004 |
+| 1 | username | username | username (trim, lower) | Username () | veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo → veronica.harrison.p0904@example.com.cpgdemo |
+| 1 | account_type | account_type | account_type (trim, map user_type_to_account_type) | UserType () | CspLitePortal → consumer → consumer |
+| 1 | account_type_raw | user_type | user_type (trim) | UserType () | CspLitePortal → CspLitePortal → CspLitePortal |
+| 1 | is_active | is_active | is_active (to_bool) | IsActive () | true → true → true |
+| 1 | registered_at | created_date | created_date (to_datetime_utc) | CreatedDate () | 2024-04-13 18:00:49.000000 UTC → 2024-04-13T18:00:49Z → 2024-04-13T18:00:49Z |
+| 1 | last_login_at | last_login_date | last_login_date (to_datetime_utc) | LastLoginDate () | 2026-11-19 11:38:45.000000 UTC → 2026-11-19T11:38:45Z → 2026-11-19T11:38:45Z |
+| 1 | failed_login_count | number_of_failed_logins | number_of_failed_logins (to_int) | NumberOfFailedLogins () | 0 → 0 → 0 |
+| 1 | locale | locale_sid_key | locale_sid_key (trim) | LocaleSidKey () | en_US → en_US → en_US |
+| 1 | time_zone | time_zone_sid_key | time_zone_sid_key (trim) | TimeZoneSidKey () | America/New_York → America/New_York → America/New_York |
 
 ## loyalty_membership
 
@@ -409,17 +409,17 @@ A person's membership of a loyalty programme and its state over time (enrolled, 
 
 | # | Curated column | Curated rule | Harmonized column (rule) | Raw field (type) | Example raw → harmonized → curated |
 | --- | --- | --- | --- | --- | --- |
-| 1 | membership_id | pattern salesforce:Contact:{contact_id}:cpg_demo_rewards | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004:cpg_demo_rewards |
-| 1 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | ∅ → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
+| 1 | membership_id | pattern salesforce:Contact:{contact_id}:cpg_demo_rewards | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004:cpg_demo_rewards |
+| 1 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
 | 1 | program_code | fixed value 'cpg_demo_rewards' | — | — | cpg_demo_rewards |
 | 1 | program_scope | fixed value 'corporate' | — | — | corporate |
-| 1 | member_status | first present of: loyalty_status or fixed value 'active' | loyalty_status (trim, lower) | Loyalty_Status__c (picklist) | ∅ → active → active |
-| 1 | tier | loyalty_tier | loyalty_tier (trim, lower) | Loyalty_Tier__c (picklist) | ∅ → silver → silver |
-| 1 | tier_rank | loyalty_tier -> map loyalty_tier_rank, to_int | loyalty_tier (trim, lower) | Loyalty_Tier__c (picklist) | ∅ → silver → 2 |
-| 1 | enrolled_at | loyalty_enrolled_date | loyalty_enrolled_date (to_date) | Loyalty_Enrolled_Date__c (date) | ∅ → 2024-07-07 → 2024-07-07 |
-| 1 | valid_from | first present of: loyalty_status_updated_date or loyalty_enrolled_date -> to_datetime_utc or last_modified_date | loyalty_status_updated_date (to_datetime_utc) | Loyalty_Status_Updated_Date__c (datetime) | ∅ → 2024-07-07T10:00:00Z → 2024-07-07T10:00:00Z |
-| 1 | valid_from | first present of: loyalty_status_updated_date or loyalty_enrolled_date -> to_datetime_utc or last_modified_date | loyalty_enrolled_date (to_date) | Loyalty_Enrolled_Date__c (date) | ∅ → 2024-07-07 → 2024-07-07T10:00:00Z |
-| 1 | valid_from | first present of: loyalty_status_updated_date or loyalty_enrolled_date -> to_datetime_utc or last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | ∅ → 2024-07-07T12:52:00Z → 2024-07-07T10:00:00Z |
+| 1 | member_status | first present of: loyalty_status or fixed value 'active' | loyalty_status (trim, lower) | Loyalty_Status__c (picklist) | active → active → active |
+| 1 | tier | loyalty_tier | loyalty_tier (trim, lower) | Loyalty_Tier__c (picklist) | silver → silver → silver |
+| 1 | tier_rank | loyalty_tier -> map loyalty_tier_rank, to_int | loyalty_tier (trim, lower) | Loyalty_Tier__c (picklist) | silver → silver → 2 |
+| 1 | enrolled_at | loyalty_enrolled_date | loyalty_enrolled_date (to_date) | Loyalty_Enrolled_Date__c (date) | 2024-07-07 → 2024-07-07 → 2024-07-07 |
+| 1 | valid_from | first present of: loyalty_status_updated_date or loyalty_enrolled_date -> to_datetime_utc or last_modified_date | loyalty_status_updated_date (to_datetime_utc) | Loyalty_Status_Updated_Date__c (datetime) | 2024-07-07T10:00:00Z → 2024-07-07T10:00:00Z → 2024-07-07T10:00:00Z |
+| 1 | valid_from | first present of: loyalty_status_updated_date or loyalty_enrolled_date -> to_datetime_utc or last_modified_date | loyalty_enrolled_date (to_date) | Loyalty_Enrolled_Date__c (date) | 2024-07-07 → 2024-07-07 → 2024-07-07T10:00:00Z |
+| 1 | valid_from | first present of: loyalty_status_updated_date or loyalty_enrolled_date -> to_datetime_utc or last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z → 2024-07-07T10:00:00Z |
 
 **Defined but not filled** (this client's extract does not deliver them): brand_code, points_balance.
 
