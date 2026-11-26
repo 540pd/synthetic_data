@@ -1,6 +1,5 @@
 entity,column,type,required,primary_key,references,pii,allowed_values,pattern,derivation,description
 digital_session,session_id,string,true,true,,none,,,,<source_system>:<source_object>:<visit id>
-digital_session,client_id,string,true,false,,none,,^[a-z0-9_]+$,,Client / tenant
 digital_session,source_system,string,true,false,,none,,,,Source system (e.g. web_analytics)
 digital_session,source_object,string,true,false,,none,,,,Source object (e.g. visit)
 digital_session,source_record_id,string,true,false,,none,,,,Visit id as delivered
@@ -26,7 +25,6 @@ digital_session,geo_region,string,false,false,,quasi,,,,IP region / state code
 digital_session,geo_city,string,false,false,,quasi,,,,IP city
 digital_session,market,string,false,false,,none,,^[A-Z]{2}$,,Site market the visit happened on (ISO-2)
 digital_event,event_id,string,true,true,,none,,,,<source_system>:<source_object>:<event id>
-digital_event,client_id,string,true,false,,none,,^[a-z0-9_]+$,,Client / tenant
 digital_event,source_system,string,true,false,,none,,,,Source system
 digital_event,source_object,string,true,false,,none,,,,Source object (e.g. event)
 digital_event,source_record_id,string,true,false,,none,,,,Event id as delivered

@@ -7,7 +7,6 @@ CREATE DATABASE IF NOT EXISTS cdf_golden;
 
 -- harmonized.salesforce_order: Harmonized (cleaned, standardised) salesforce Order: one row per source record.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_harmonized.salesforce_order (
-  `client_id` string,
   `as_of_date` string,
   `order_id` string,
   `order_number` string,
@@ -67,7 +66,6 @@ TBLPROPERTIES (
   'storage.location.template' = 's3://<bucket>/cdf/harmonized/salesforce_order/load_date=${load_date}/'
 );
 CREATE OR REPLACE VIEW cdf_harmonized.v_salesforce_order AS SELECT
-  NULLIF("client_id", '') AS "client_id",
   TRY_CAST(NULLIF("as_of_date", '') AS DATE) AS "as_of_date",
   NULLIF("order_id", '') AS "order_id",
   NULLIF("order_number", '') AS "order_number",
@@ -115,7 +113,6 @@ FROM cdf_harmonized.salesforce_order;
 
 -- harmonized.salesforce_order_item: Harmonized (cleaned, standardised) salesforce OrderItem: one row per source record.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_harmonized.salesforce_order_item (
-  `client_id` string,
   `as_of_date` string,
   `order_item_id` string,
   `order_item_number` string,
@@ -152,7 +149,6 @@ TBLPROPERTIES (
   'storage.location.template' = 's3://<bucket>/cdf/harmonized/salesforce_order_item/load_date=${load_date}/'
 );
 CREATE OR REPLACE VIEW cdf_harmonized.v_salesforce_order_item AS SELECT
-  NULLIF("client_id", '') AS "client_id",
   TRY_CAST(NULLIF("as_of_date", '') AS DATE) AS "as_of_date",
   NULLIF("order_item_id", '') AS "order_item_id",
   NULLIF("order_item_number", '') AS "order_item_number",
@@ -177,7 +173,6 @@ FROM cdf_harmonized.salesforce_order_item;
 
 -- harmonized.salesforce_product: Harmonized (cleaned, standardised) salesforce Product2: one row per source record.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_harmonized.salesforce_product (
-  `client_id` string,
   `as_of_date` string,
   `product_id` string,
   `name` string,
@@ -224,7 +219,6 @@ TBLPROPERTIES (
   'storage.location.template' = 's3://<bucket>/cdf/harmonized/salesforce_product/load_date=${load_date}/'
 );
 CREATE OR REPLACE VIEW cdf_harmonized.v_salesforce_product AS SELECT
-  NULLIF("client_id", '') AS "client_id",
   TRY_CAST(NULLIF("as_of_date", '') AS DATE) AS "as_of_date",
   NULLIF("product_id", '') AS "product_id",
   NULLIF("name", '') AS "name",
@@ -327,7 +321,6 @@ FROM cdf_harmonized.pega_data;
 
 -- harmonized.clickstream_events: Harmonized (cleaned, standardised) web_analytics event: one row per source record.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_harmonized.clickstream_events (
-  `client_id` string,
   `as_of_date` string,
   `event_ts` string,
   `ingestion_ts` string,
@@ -429,7 +422,6 @@ TBLPROPERTIES (
   'storage.location.template' = 's3://<bucket>/cdf/harmonized/clickstream_events/load_date=${load_date}/'
 );
 CREATE OR REPLACE VIEW cdf_harmonized.v_clickstream_events AS SELECT
-  NULLIF("client_id", '') AS "client_id",
   TRY_CAST(NULLIF("as_of_date", '') AS DATE) AS "as_of_date",
   TRY(from_iso8601_timestamp(NULLIF("event_ts", ''))) AS "event_ts",
   TRY(from_iso8601_timestamp(NULLIF("ingestion_ts", ''))) AS "ingestion_ts",
@@ -519,7 +511,6 @@ FROM cdf_harmonized.clickstream_events;
 
 -- harmonized.contact: Harmonized (cleaned, standardised) salesforce Contact: one row per source record.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_harmonized.contact (
-  `client_id` string,
   `as_of_date` string,
   `contact_id` string,
   `account_id` string,
@@ -610,7 +601,6 @@ TBLPROPERTIES (
   'storage.location.template' = 's3://<bucket>/cdf/harmonized/contact/load_date=${load_date}/'
 );
 CREATE OR REPLACE VIEW cdf_harmonized.v_contact AS SELECT
-  NULLIF("client_id", '') AS "client_id",
   TRY_CAST(NULLIF("as_of_date", '') AS DATE) AS "as_of_date",
   NULLIF("contact_id", '') AS "contact_id",
   NULLIF("account_id", '') AS "account_id",
@@ -689,7 +679,6 @@ FROM cdf_harmonized.contact;
 
 -- harmonized.salesforce_user: Harmonized (cleaned, standardised) salesforce User: one row per source record.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_harmonized.salesforce_user (
-  `client_id` string,
   `as_of_date` string,
   `last_viewed_date` string,
   `time_zone_sid_key` string,
@@ -748,7 +737,6 @@ TBLPROPERTIES (
   'storage.location.template' = 's3://<bucket>/cdf/harmonized/salesforce_user/load_date=${load_date}/'
 );
 CREATE OR REPLACE VIEW cdf_harmonized.v_salesforce_user AS SELECT
-  NULLIF("client_id", '') AS "client_id",
   TRY_CAST(NULLIF("as_of_date", '') AS DATE) AS "as_of_date",
   TRY(from_iso8601_timestamp(NULLIF("last_viewed_date", ''))) AS "last_viewed_date",
   NULLIF("time_zone_sid_key", '') AS "time_zone_sid_key",
@@ -968,7 +956,6 @@ FROM cdf_harmonized.social_interactions;
 -- curated.product: A sellable item at pack level (SKU) with the attributes Hidden Signals reads: indulgence tier and pack size.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.product (
   `product_id` string,
-  `client_id` string,
   `source_system` string,
   `source_object` string,
   `source_record_id` string,
@@ -1006,7 +993,6 @@ TBLPROPERTIES (
 );
 CREATE OR REPLACE VIEW cdf_curated.v_product AS SELECT
   NULLIF("product_id", '') AS "product_id",
-  NULLIF("client_id", '') AS "client_id",
   NULLIF("source_system", '') AS "source_system",
   NULLIF("source_object", '') AS "source_object",
   NULLIF("source_record_id", '') AS "source_record_id",
@@ -1032,7 +1018,6 @@ FROM cdf_curated.product;
 -- curated.product_claim: On-pack claims of a product (nutrition, sourcing). Product facts only - never the Hidden Signals answer.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.product_claim (
   `product_id` string,
-  `client_id` string,
   `source_system` string,
   `source_object` string,
   `source_record_id` string,
@@ -1057,7 +1042,6 @@ TBLPROPERTIES (
 );
 CREATE OR REPLACE VIEW cdf_curated.v_product_claim AS SELECT
   NULLIF("product_id", '') AS "product_id",
-  NULLIF("client_id", '') AS "client_id",
   NULLIF("source_system", '') AS "source_system",
   NULLIF("source_object", '') AS "source_object",
   NULLIF("source_record_id", '') AS "source_record_id",
@@ -1070,7 +1054,6 @@ FROM cdf_curated.product_claim;
 -- curated.sales_order: A purchase: who bought, when, through which channel, for how much.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.sales_order (
   `order_id` string,
-  `client_id` string,
   `source_system` string,
   `source_object` string,
   `source_record_id` string,
@@ -1110,7 +1093,6 @@ TBLPROPERTIES (
 );
 CREATE OR REPLACE VIEW cdf_curated.v_sales_order AS SELECT
   NULLIF("order_id", '') AS "order_id",
-  NULLIF("client_id", '') AS "client_id",
   NULLIF("source_system", '') AS "source_system",
   NULLIF("source_object", '') AS "source_object",
   NULLIF("source_record_id", '') AS "source_record_id",
@@ -1138,7 +1120,6 @@ FROM cdf_curated.sales_order;
 -- curated.sales_order_line: One product in an order: quantity, price, discount.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.sales_order_line (
   `order_line_id` string,
-  `client_id` string,
   `source_system` string,
   `source_object` string,
   `source_record_id` string,
@@ -1171,7 +1152,6 @@ TBLPROPERTIES (
 );
 CREATE OR REPLACE VIEW cdf_curated.v_sales_order_line AS SELECT
   NULLIF("order_line_id", '') AS "order_line_id",
-  NULLIF("client_id", '') AS "client_id",
   NULLIF("source_system", '') AS "source_system",
   NULLIF("source_object", '') AS "source_object",
   NULLIF("source_record_id", '') AS "source_record_id",
@@ -1192,7 +1172,6 @@ FROM cdf_curated.sales_order_line;
 -- curated.consent: A permission state for a channel and purpose, with when it was captured. The subject is a person record or, for web consent, a browser.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.consent (
   `consent_id` string,
-  `client_id` string,
   `individual_id` string,
   `subject_ref` string,
   `source_system` string,
@@ -1222,7 +1201,6 @@ TBLPROPERTIES (
 );
 CREATE OR REPLACE VIEW cdf_curated.v_consent AS SELECT
   NULLIF("consent_id", '') AS "consent_id",
-  NULLIF("client_id", '') AS "client_id",
   NULLIF("individual_id", '') AS "individual_id",
   NULLIF("subject_ref", '') AS "subject_ref",
   NULLIF("source_system", '') AS "source_system",
@@ -1240,7 +1218,6 @@ FROM cdf_curated.consent;
 -- curated.contact_point: A way to reach a person: an email, a phone number or a postal address.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.contact_point (
   `contact_point_id` string,
-  `client_id` string,
   `individual_id` string,
   `source_system` string,
   `source_object` string,
@@ -1280,7 +1257,6 @@ TBLPROPERTIES (
 );
 CREATE OR REPLACE VIEW cdf_curated.v_contact_point AS SELECT
   NULLIF("contact_point_id", '') AS "contact_point_id",
-  NULLIF("client_id", '') AS "client_id",
   NULLIF("individual_id", '') AS "individual_id",
   NULLIF("source_system", '') AS "source_system",
   NULLIF("source_object", '') AS "source_object",
@@ -1307,7 +1283,6 @@ FROM cdf_curated.contact_point;
 
 -- curated.customer_identity_map: Every identifier any source holds, merged across observing sources and resolved to a customer.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.customer_identity_map (
-  `client_id` string,
   `id_namespace` string,
   `id_value` string,
   `id_type` string,
@@ -1338,7 +1313,6 @@ TBLPROPERTIES (
   'storage.location.template' = 's3://<bucket>/cdf/curated/customer_identity_map/load_date=${load_date}/'
 );
 CREATE OR REPLACE VIEW cdf_curated.v_customer_identity_map AS SELECT
-  NULLIF("client_id", '') AS "client_id",
   NULLIF("id_namespace", '') AS "id_namespace",
   NULLIF("id_value", '') AS "id_value",
   NULLIF("id_type", '') AS "id_type",
@@ -1397,7 +1371,6 @@ FROM cdf_curated.customer_registry;
 
 -- curated.identity_link: Every identifier any source holds for a person, normalised, and the customer it resolves to. Identity is data: changing the anchor or match rules changes rows, not code.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.identity_link (
-  `client_id` string,
   `id_namespace` string,
   `id_value` string,
   `id_value_raw` string,
@@ -1429,7 +1402,6 @@ TBLPROPERTIES (
   'storage.location.template' = 's3://<bucket>/cdf/curated/identity_link/load_date=${load_date}/'
 );
 CREATE OR REPLACE VIEW cdf_curated.v_identity_link AS SELECT
-  NULLIF("client_id", '') AS "client_id",
   NULLIF("id_namespace", '') AS "id_namespace",
   NULLIF("id_value", '') AS "id_value",
   NULLIF("id_value_raw", '') AS "id_value_raw",
@@ -1450,7 +1422,6 @@ FROM cdf_curated.identity_link;
 -- curated.individual: A person as one source system knows them: name and stable demographics.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.individual (
   `individual_id` string,
-  `client_id` string,
   `source_system` string,
   `source_object` string,
   `source_record_id` string,
@@ -1487,7 +1458,6 @@ TBLPROPERTIES (
 );
 CREATE OR REPLACE VIEW cdf_curated.v_individual AS SELECT
   NULLIF("individual_id", '') AS "individual_id",
-  NULLIF("client_id", '') AS "client_id",
   NULLIF("source_system", '') AS "source_system",
   NULLIF("source_object", '') AS "source_object",
   NULLIF("source_record_id", '') AS "source_record_id",
@@ -1512,7 +1482,6 @@ FROM cdf_curated.individual;
 -- curated.login: An online account a person uses to sign in (web, app, portal).
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.login (
   `login_id` string,
-  `client_id` string,
   `source_system` string,
   `source_object` string,
   `source_record_id` string,
@@ -1545,7 +1514,6 @@ TBLPROPERTIES (
 );
 CREATE OR REPLACE VIEW cdf_curated.v_login AS SELECT
   NULLIF("login_id", '') AS "login_id",
-  NULLIF("client_id", '') AS "client_id",
   NULLIF("source_system", '') AS "source_system",
   NULLIF("source_object", '') AS "source_object",
   NULLIF("source_record_id", '') AS "source_record_id",
@@ -1566,7 +1534,6 @@ FROM cdf_curated.login;
 -- curated.loyalty_membership: A person's membership of a loyalty programme and its state over time (enrolled, tier changes, lapse, rejoin). A system-of-record fact, kept apart from self-declared profile attributes.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.loyalty_membership (
   `membership_id` string,
-  `client_id` string,
   `individual_id` string,
   `source_system` string,
   `source_object` string,
@@ -1599,7 +1566,6 @@ TBLPROPERTIES (
 );
 CREATE OR REPLACE VIEW cdf_curated.v_loyalty_membership AS SELECT
   NULLIF("membership_id", '') AS "membership_id",
-  NULLIF("client_id", '') AS "client_id",
   NULLIF("individual_id", '') AS "individual_id",
   NULLIF("source_system", '') AS "source_system",
   NULLIF("source_object", '') AS "source_object",
@@ -1620,7 +1586,6 @@ FROM cdf_curated.loyalty_membership;
 -- curated.profile_attribute: Self-declared attributes that vary by client (preferences, category interest, household, life stage, channel preference), time-stamped so changes can be detected. Names and values come from profile_at
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.profile_attribute (
   `individual_id` string,
-  `client_id` string,
   `source_system` string,
   `source_object` string,
   `source_record_id` string,
@@ -1649,7 +1614,6 @@ TBLPROPERTIES (
 );
 CREATE OR REPLACE VIEW cdf_curated.v_profile_attribute AS SELECT
   NULLIF("individual_id", '') AS "individual_id",
-  NULLIF("client_id", '') AS "client_id",
   NULLIF("source_system", '') AS "source_system",
   NULLIF("source_object", '') AS "source_object",
   NULLIF("source_record_id", '') AS "source_record_id",
@@ -1666,7 +1630,6 @@ FROM cdf_curated.profile_attribute;
 -- curated.digital_event: One thing a visitor did: viewed a page or product, read and scrolled content, searched, added to cart, purchased.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.digital_event (
   `event_id` string,
-  `client_id` string,
   `source_system` string,
   `source_object` string,
   `source_record_id` string,
@@ -1717,7 +1680,6 @@ TBLPROPERTIES (
 );
 CREATE OR REPLACE VIEW cdf_curated.v_digital_event AS SELECT
   NULLIF("event_id", '') AS "event_id",
-  NULLIF("client_id", '') AS "client_id",
   NULLIF("source_system", '') AS "source_system",
   NULLIF("source_object", '') AS "source_object",
   NULLIF("source_record_id", '') AS "source_record_id",
@@ -1756,7 +1718,6 @@ FROM cdf_curated.digital_event;
 -- curated.digital_session: One visit to a web site or app: when it started, how the visitor arrived, on what device, from where.
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_curated.digital_session (
   `session_id` string,
-  `client_id` string,
   `source_system` string,
   `source_object` string,
   `source_record_id` string,
@@ -1799,7 +1760,6 @@ TBLPROPERTIES (
 );
 CREATE OR REPLACE VIEW cdf_curated.v_digital_session AS SELECT
   NULLIF("session_id", '') AS "session_id",
-  NULLIF("client_id", '') AS "client_id",
   NULLIF("source_system", '') AS "source_system",
   NULLIF("source_object", '') AS "source_object",
   NULLIF("source_record_id", '') AS "source_record_id",
@@ -2253,7 +2213,6 @@ FROM cdf_curated.hs_customer_evidence;
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_golden.customer_360 (
   `customer_id` string,
   `as_of_date` string,
-  `client_id` string,
   `customer_type` string,
   `anchor_namespace` string,
   `anchor_value` string,
@@ -2354,7 +2313,6 @@ TBLPROPERTIES (
 CREATE OR REPLACE VIEW cdf_golden.v_customer_360 AS SELECT
   NULLIF("customer_id", '') AS "customer_id",
   TRY_CAST(NULLIF("as_of_date", '') AS DATE) AS "as_of_date",
-  NULLIF("client_id", '') AS "client_id",
   NULLIF("customer_type", '') AS "customer_type",
   NULLIF("anchor_namespace", '') AS "anchor_namespace",
   NULLIF("anchor_value", '') AS "anchor_value",
@@ -2739,7 +2697,6 @@ FROM cdf_golden.customer_features;
 CREATE EXTERNAL TABLE IF NOT EXISTS cdf_golden.customer_need_state (
   `customer_id` string,
   `as_of_date` string,
-  `client_id` string,
   `primary_use_case` string,
   `primary_status` string,
   `primary_need` string,
@@ -2770,7 +2727,6 @@ TBLPROPERTIES (
 CREATE OR REPLACE VIEW cdf_golden.v_customer_need_state AS SELECT
   NULLIF("customer_id", '') AS "customer_id",
   TRY_CAST(NULLIF("as_of_date", '') AS DATE) AS "as_of_date",
-  NULLIF("client_id", '') AS "client_id",
   NULLIF("primary_use_case", '') AS "primary_use_case",
   NULLIF("primary_status", '') AS "primary_status",
   NULLIF("primary_need", '') AS "primary_need",

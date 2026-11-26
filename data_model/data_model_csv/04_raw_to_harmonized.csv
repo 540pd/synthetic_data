@@ -3,7 +3,6 @@ contact,AccountId,reference,contact,account_id,string,Direct,AccountId -> trim,T
 contact,LeadSource,picklist,contact,acquisition_channel,string,"Standardized copy, Value mapped",LeadSource -> trim -> map(acquisition_channel),"D08, T01, T08",none,Acquisition channel (shared value list)
 contact,,,contact,as_of_date,date,Load metadata,added by the harmonize engine,D07,none,Extract (snapshot) date of the raw file
 contact,Birthdate,date,contact,birth_date,date,"Renamed, Type cast",Birthdate -> to_date,"D01, T10",quasi,Date of birth
-contact,,,contact,client_id,string,Load metadata,added by the harmonize engine,D07,none,Client / tenant
 contact,Id,id,contact,contact_id,string,Renamed,Id -> trim,"D01, T01",none,Record Id (15/18-char Salesforce Id; key prefix 003)
 contact,CreatedById,reference,contact,created_by_id,string,Direct,CreatedById -> trim,T01,none,Created by user
 contact,CreatedDate,datetime,contact,created_date,datetime,Type cast,CreatedDate -> to_datetime_utc,T11,none,Created timestamp
@@ -78,7 +77,6 @@ salesforce_user,UserType,picklist,salesforce_user,account_type,string,"Standardi
 salesforce_user,Alias,string,salesforce_user,alias,string,Direct,Alias -> trim,T01,none,Short display alias
 salesforce_user,,,salesforce_user,as_of_date,date,Load metadata,added by the harmonize engine,D07,none,Extract (snapshot) date of the raw file
 salesforce_user,city,string,salesforce_user,city,string,Direct,city -> trim,T01,quasi,City
-salesforce_user,,,salesforce_user,client_id,string,Load metadata,added by the harmonize engine,D07,none,Client / tenant
 salesforce_user,CommunityNickname,string,salesforce_user,community_nickname,string,Direct,CommunityNickname -> trim,T01,none,Nickname shown in communities
 salesforce_user,contactid,reference,salesforce_user,contact_id,string,Renamed,contactid -> trim,"D01, T01",none,Contact this user represents (Experience Cloud / portal users) - the consumer link
 salesforce_user,country,string,salesforce_user,country,string,Direct,country -> trim,T01,quasi,Country
@@ -245,7 +243,6 @@ salesforce_product,,,salesforce_product,as_of_date,date,Load metadata,added by t
 salesforce_product,Brand__c,string,salesforce_product,brand,string,Direct,Brand__c -> trim,T01,none,Brand
 salesforce_product,Category__c,picklist,salesforce_product,category,string,"Standardized copy, Value mapped",Category__c -> trim -> map(product_category),"D08, T01, T08",none,Category (shared value list)
 salesforce_product,Category__c,picklist,salesforce_product,category_raw,string,Renamed,Category__c -> trim,"D01, T01",none,Category
-salesforce_product,,,salesforce_product,client_id,string,Load metadata,added by the harmonize engine,D07,none,Client / tenant
 salesforce_product,CreatedById,reference,salesforce_product,created_by_id,string,Direct,CreatedById -> trim,T01,none,Created by user
 salesforce_product,CreatedDate,datetime,salesforce_product,created_date,datetime,Type cast,CreatedDate -> to_datetime_utc,T11,none,Created timestamp
 salesforce_product,DisplayUrl,url,salesforce_product,display_url,string,Direct,DisplayUrl -> trim,T01,none,Product page URL
@@ -282,13 +279,12 @@ salesforce_order,BillingCountryCode,picklist,salesforce_order,billing_country_co
 salesforce_order,BillingPostalCode,string,salesforce_order,billing_postal_code,string,Direct,BillingPostalCode -> trim,T01,quasi,Billing postal code
 salesforce_order,BillingState,string,salesforce_order,billing_state,string,Direct,BillingState -> trim,T01,quasi,Billing state
 salesforce_order,BillingStreet,textarea,salesforce_order,billing_street,string,Direct,BillingStreet -> trim,T01,direct,Billing street
-salesforce_order,,,salesforce_order,client_id,string,Load metadata,added by the harmonize engine,D07,none,Client / tenant
 salesforce_order,CreatedById,reference,salesforce_order,created_by_id,string,Direct,CreatedById -> trim,T01,none,Created by user
 salesforce_order,CreatedDate,datetime,salesforce_order,created_date,datetime,Type cast,CreatedDate -> to_datetime_utc,T11,none,Created timestamp
 salesforce_order,CurrencyIsoCode,picklist,salesforce_order,currency_iso_code,string,Direct,CurrencyIsoCode -> trim,T01,none,Currency (multi-currency orgs)
 salesforce_order,EffectiveDate,date,salesforce_order,effective_date,date,Type cast,EffectiveDate -> to_date,T10,none,Order start date
 salesforce_order,IsDeleted,boolean,salesforce_order,is_deleted,boolean,Type cast,IsDeleted -> to_bool,T09,none,In the recycle bin
-salesforce_order,IsReductionOrder,,salesforce_order,is_reduction_order,boolean,Type cast,IsReductionOrder -> to_bool,T09,none,Reduction order flag (B2B)
+salesforce_order,IsReductionOrder,boolean,salesforce_order,is_reduction_order,boolean,Type cast,IsReductionOrder -> to_bool,T09,none,Reduction order flag (B2B)
 salesforce_order,LastModifiedById,reference,salesforce_order,last_modified_by_id,string,Direct,LastModifiedById -> trim,T01,none,Last modified by user
 salesforce_order,LastModifiedDate,datetime,salesforce_order,last_modified_date,datetime,Type cast,LastModifiedDate -> to_datetime_utc,T11,none,Last modified timestamp
 salesforce_order,Id,id,salesforce_order,order_id,string,Renamed,Id -> trim,"D01, T01",none,Record Id (key prefix 801)
@@ -300,7 +296,7 @@ salesforce_order,OriginalOrderId,reference,salesforce_order,original_order_id,st
 salesforce_order,OwnerId,reference,salesforce_order,owner_id,string,Direct,OwnerId -> trim,T01,none,Internal owner
 salesforce_order,Pricebook2Id,reference,salesforce_order,pricebook2_id,string,Direct,Pricebook2Id -> trim,T01,none,Price book
 salesforce_order,Promotion_Code__c,string,salesforce_order,promotion_code,string,Direct,Promotion_Code__c -> trim,T01,none,Promotion code applied to the order
-salesforce_order,Return_Reason__c,,salesforce_order,return_reason,string,Direct,Return_Reason__c -> trim,T01,none,Why a return or credit (reduction) order was raised
+salesforce_order,Return_Reason__c,picklist,salesforce_order,return_reason,string,Direct,Return_Reason__c -> trim,T01,none,Why a return or credit (reduction) order was raised
 salesforce_order,Sales_Channel__c,picklist,salesforce_order,sales_channel,string,Value mapped,Sales_Channel__c -> trim -> map(order_channel),"T01, T08",none,Sales channel (shared value list)
 salesforce_order,ShipToContactId,reference,salesforce_order,ship_to_contact_id,string,Standardized,ShipToContactId -> trim -> left(15),"T01, T05",none,Shipped-to contact id (normalised to 15 chars)
 salesforce_order,ShippingCity,string,salesforce_order,shipping_city,string,Direct,ShippingCity -> trim,T01,quasi,Shipping city
@@ -315,7 +311,6 @@ salesforce_order,SystemModstamp,datetime,salesforce_order,system_modstamp,dateti
 salesforce_order,TotalAmount,double,salesforce_order,total_amount,number,Type cast,TotalAmount -> to_number,T12,none,Sum of order item totals
 salesforce_order,Type,picklist,salesforce_order,type,string,Direct,Type -> trim,T01,none,Order type (org-defined values)
 salesforce_order_item,,,salesforce_order_item,as_of_date,date,Load metadata,added by the harmonize engine,D07,none,Extract (snapshot) date of the raw file
-salesforce_order_item,,,salesforce_order_item,client_id,string,Load metadata,added by the harmonize engine,D07,none,Client / tenant
 salesforce_order_item,CreatedById,reference,salesforce_order_item,created_by_id,string,Direct,CreatedById -> trim,T01,none,Created by user
 salesforce_order_item,CreatedDate,datetime,salesforce_order_item,created_date,datetime,Type cast,CreatedDate -> to_datetime_utc,T11,none,Created timestamp
 salesforce_order_item,Discount_Amount__c,double,salesforce_order_item,discount_amount,number,Type cast,Discount_Amount__c -> to_number,T12,none,Discount applied to this line (promotions)
@@ -330,12 +325,11 @@ salesforce_order_item,OriginalOrderItemId,reference,salesforce_order_item,origin
 salesforce_order_item,PricebookEntryId,reference,salesforce_order_item,pricebook_entry_id,string,Direct,PricebookEntryId -> trim,T01,none,Price book entry
 salesforce_order_item,Product2Id,reference,salesforce_order_item,product_id,string,Renamed,Product2Id -> trim,"D01, T01",none,Product
 salesforce_order_item,Quantity,double,salesforce_order_item,quantity,number,Type cast,Quantity -> to_number,T12,none,Quantity
-salesforce_order_item,Substituted_For__c,,salesforce_order_item,substituted_for,string,Direct,Substituted_For__c -> trim,T01,none,Product the customer ordered when the warehouse shipped a substitute (out of stock at fulfilment); empty otherwise
+salesforce_order_item,Substituted_For__c,reference,salesforce_order_item,substituted_for,string,Direct,Substituted_For__c -> trim,T01,none,Product the customer ordered when the warehouse shipped a substitute (out of stock at fulfilment); empty otherwise
 salesforce_order_item,SystemModstamp,datetime,salesforce_order_item,system_modstamp,datetime,Type cast,SystemModstamp -> to_datetime_utc,T11,none,System modification timestamp
 salesforce_order_item,TotalPrice,double,salesforce_order_item,total_price,number,Type cast,TotalPrice -> to_number,T12,none,Quantity x UnitPrice
 salesforce_order_item,UnitPrice,double,salesforce_order_item,unit_price,number,Type cast,UnitPrice -> to_number,T12,none,Unit selling price
 clickstream_events,,,clickstream_events,as_of_date,date,Load metadata,added by the harmonize engine,D07,none,Extract (snapshot) date of the raw file
-clickstream_events,,,clickstream_events,client_id,string,Load metadata,added by the harmonize engine,D07,none,Client / tenant
 clickstream_events,consents.purposes[name=advertising].isConsented,boolean,clickstream_events,consent_advertising,boolean,"Pivoted, Flattened, Standardized copy, Type cast",consents.purposes[name=advertising].isConsented -> to_bool,"D08, D03, T09",none,Advertising purpose consented
 clickstream_events,consents.purposes[name=analytics].isConsented,boolean,clickstream_events,consent_analytics,boolean,"Pivoted, Flattened, Standardized copy, Type cast",consents.purposes[name=analytics].isConsented -> to_bool,"D08, D03, T09",none,Analytics purpose consented
 clickstream_events,consents.purposes[name=personalization].isConsented,boolean,clickstream_events,consent_personalization,boolean,"Pivoted, Flattened, Standardized copy, Type cast",consents.purposes[name=personalization].isConsented -> to_bool,"D08, D03, T09",none,Personalization purpose consented

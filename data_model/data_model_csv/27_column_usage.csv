@@ -159,6 +159,7 @@ Raw,salesforce_order,CurrencyIsoCode,Used downstream,harmonize.py,salesforce_ord
 Raw,salesforce_order,EffectiveDate,Used downstream,harmonize.py,salesforce_order.effective_date,,1
 Raw,salesforce_order,Id,Used downstream,harmonize.py,salesforce_order.order_id,,1
 Raw,salesforce_order,IsDeleted,Used downstream,harmonize.py,salesforce_order.is_deleted,,1
+Raw,salesforce_order,IsReductionOrder,Used downstream,harmonize.py,salesforce_order.is_reduction_order,,1
 Raw,salesforce_order,LastModifiedById,Used downstream,harmonize.py,salesforce_order.last_modified_by_id,,1
 Raw,salesforce_order,LastModifiedDate,Used downstream,harmonize.py,salesforce_order.last_modified_date,,1
 Raw,salesforce_order,OrderNumber,Used downstream,harmonize.py,salesforce_order.order_number,,1
@@ -168,6 +169,7 @@ Raw,salesforce_order,OriginalOrderId,Used downstream,harmonize.py,salesforce_ord
 Raw,salesforce_order,OwnerId,Used downstream,harmonize.py,salesforce_order.owner_id,,1
 Raw,salesforce_order,Pricebook2Id,Used downstream,harmonize.py,salesforce_order.pricebook2_id,,1
 Raw,salesforce_order,Promotion_Code__c,Used downstream,harmonize.py,salesforce_order.promotion_code,,1
+Raw,salesforce_order,Return_Reason__c,Used downstream,harmonize.py,salesforce_order.return_reason,,1
 Raw,salesforce_order,Sales_Channel__c,Used downstream,harmonize.py,salesforce_order.sales_channel,,1
 Raw,salesforce_order,ShipToContactId,Used downstream,harmonize.py,salesforce_order.ship_to_contact_id,,1
 Raw,salesforce_order,ShippingCity,Used downstream,harmonize.py,salesforce_order.shipping_city,,1
@@ -195,6 +197,7 @@ Raw,salesforce_order_item,OriginalOrderItemId,Used downstream,harmonize.py,sales
 Raw,salesforce_order_item,PricebookEntryId,Used downstream,harmonize.py,salesforce_order_item.pricebook_entry_id,,1
 Raw,salesforce_order_item,Product2Id,Used downstream,harmonize.py,salesforce_order_item.product_id,,1
 Raw,salesforce_order_item,Quantity,Used downstream,harmonize.py,salesforce_order_item.quantity,,1
+Raw,salesforce_order_item,Substituted_For__c,Used downstream,harmonize.py,salesforce_order_item.substituted_for,,1
 Raw,salesforce_order_item,SystemModstamp,Used downstream,harmonize.py,salesforce_order_item.system_modstamp,,1
 Raw,salesforce_order_item,TotalPrice,Used downstream,harmonize.py,salesforce_order_item.total_price,,1
 Raw,salesforce_order_item,UnitPrice,Used downstream,harmonize.py,salesforce_order_item.unit_price,,1
@@ -391,7 +394,6 @@ Raw,salesforce_user,name,Used downstream,harmonize.py,salesforce_user.full_name,
 Raw,salesforce_user,phone,Used downstream,harmonize.py,salesforce_user.phone,,1
 Raw,salesforce_user,state,Used downstream,harmonize.py,salesforce_user.state,,1
 Harmonized,clickstream_events,as_of_date,Used downstream,check_plausibility.py,,plausibility rules,1
-Harmonized,clickstream_events,client_id,Not used downstream,,,,0
 Harmonized,clickstream_events,consent_advertising,Used downstream,build_curated_domain.py,consent.status,curated row condition,2
 Harmonized,clickstream_events,consent_analytics,Used downstream,build_curated_domain.py,consent.status,curated row condition,2
 Harmonized,clickstream_events,consent_personalization,Used downstream,build_curated_domain.py,consent.status,curated row condition,2
@@ -479,7 +481,6 @@ Harmonized,contact,account_id,Not used downstream,,,,0
 Harmonized,contact,acquisition_channel,Used downstream,build_curated_domain.py,individual.acquisition_channel,,1
 Harmonized,contact,as_of_date,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,contact,birth_date,Used downstream,build_curated_domain.py; check_plausibility.py,individual.birth_date,plausibility rules,2
-Harmonized,contact,client_id,Not used downstream,,,,0
 Harmonized,contact,contact_id,Used downstream,build_curated_domain.py; check_plausibility.py,consent.consent_id; consent.individual_id; consent.subject_ref; contact_point.contact_point_id; contact_point.individual_id; identity_link.id_value; identity_link.id_value_raw; identity_link.linked_via; individual.individual_id; loyalty_membership.individual_id; loyalty_membership.membership_id; profile_attribute.individual_id,plausibility rules,13
 Harmonized,contact,created_by_id,Not used downstream,,,,0
 Harmonized,contact,created_date,Used downstream,build_curated_domain.py; check_plausibility.py,identity_link.first_seen_at; individual.source_created_at,plausibility rules,3
@@ -560,12 +561,12 @@ Harmonized,salesforce_order,billing_country_code,Not used downstream,,,,0
 Harmonized,salesforce_order,billing_postal_code,Not used downstream,,,,0
 Harmonized,salesforce_order,billing_state,Not used downstream,,,,0
 Harmonized,salesforce_order,billing_street,Not used downstream,,,,0
-Harmonized,salesforce_order,client_id,Not used downstream,,,,0
 Harmonized,salesforce_order,created_by_id,Not used downstream,,,,0
 Harmonized,salesforce_order,created_date,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,salesforce_order,currency_iso_code,Used downstream,build_curated_domain.py,sales_order.currency,,1
 Harmonized,salesforce_order,effective_date,Used downstream,build_curated_domain.py,sales_order.ordered_at,,1
 Harmonized,salesforce_order,is_deleted,Used downstream,build_curated_domain.py,sales_order.is_deleted,,1
+Harmonized,salesforce_order,is_reduction_order,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,salesforce_order,last_modified_by_id,Not used downstream,,,,0
 Harmonized,salesforce_order,last_modified_date,Not used downstream,,,,0
 Harmonized,salesforce_order,order_id,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order.order_id,plausibility rules,2
@@ -577,6 +578,7 @@ Harmonized,salesforce_order,original_order_id,Used downstream,build_curated_doma
 Harmonized,salesforce_order,owner_id,Not used downstream,,,,0
 Harmonized,salesforce_order,pricebook2_id,Not used downstream,,,,0
 Harmonized,salesforce_order,promotion_code,Used downstream,build_curated_domain.py,sales_order.promotion_code,,1
+Harmonized,salesforce_order,return_reason,Used downstream,build_curated_domain.py,sales_order.return_reason,,1
 Harmonized,salesforce_order,sales_channel,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order.sales_channel,curated row condition; plausibility rules,3
 Harmonized,salesforce_order,ship_to_contact_id,Not used downstream,,,,0
 Harmonized,salesforce_order,shipping_city,Not used downstream,,,,0
@@ -591,7 +593,6 @@ Harmonized,salesforce_order,system_modstamp,Not used downstream,,,,0
 Harmonized,salesforce_order,total_amount,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order.total_amount,plausibility rules,2
 Harmonized,salesforce_order,type,Used downstream,build_curated_domain.py,sales_order.order_type,,1
 Harmonized,salesforce_order_item,as_of_date,Used downstream,check_plausibility.py,,plausibility rules,1
-Harmonized,salesforce_order_item,client_id,Not used downstream,,,,0
 Harmonized,salesforce_order_item,created_by_id,Not used downstream,,,,0
 Harmonized,salesforce_order_item,created_date,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,salesforce_order_item,discount_amount,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.discount_amount,plausibility rules,2
@@ -606,6 +607,7 @@ Harmonized,salesforce_order_item,original_order_item_id,Used downstream,build_cu
 Harmonized,salesforce_order_item,pricebook_entry_id,Not used downstream,,,,0
 Harmonized,salesforce_order_item,product_id,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.ordered_product_id; sales_order_line.product_id,plausibility rules,3
 Harmonized,salesforce_order_item,quantity,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.quantity,plausibility rules,2
+Harmonized,salesforce_order_item,substituted_for,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.is_substitution; sales_order_line.ordered_product_id,plausibility rules,3
 Harmonized,salesforce_order_item,system_modstamp,Not used downstream,,,,0
 Harmonized,salesforce_order_item,total_price,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.line_amount,plausibility rules,2
 Harmonized,salesforce_order_item,unit_price,Used downstream,build_curated_domain.py; check_plausibility.py,sales_order_line.unit_price,plausibility rules,2
@@ -613,7 +615,6 @@ Harmonized,salesforce_product,as_of_date,Used downstream,check_plausibility.py,,
 Harmonized,salesforce_product,brand,Used downstream,build_curated_domain.py,product.brand,,1
 Harmonized,salesforce_product,category,Used downstream,build_curated_domain.py,product.category,,1
 Harmonized,salesforce_product,category_raw,Not used downstream,,,,0
-Harmonized,salesforce_product,client_id,Not used downstream,,,,0
 Harmonized,salesforce_product,created_by_id,Not used downstream,,,,0
 Harmonized,salesforce_product,created_date,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,salesforce_product,display_url,Not used downstream,,,,0
@@ -644,7 +645,6 @@ Harmonized,salesforce_user,account_type,Used downstream,build_curated_domain.py,
 Harmonized,salesforce_user,alias,Not used downstream,,,,0
 Harmonized,salesforce_user,as_of_date,Used downstream,check_plausibility.py,,plausibility rules,1
 Harmonized,salesforce_user,city,Not used downstream,,,,0
-Harmonized,salesforce_user,client_id,Not used downstream,,,,0
 Harmonized,salesforce_user,community_nickname,Not used downstream,,,,0
 Harmonized,salesforce_user,contact_id,Used downstream,build_curated_domain.py; check_plausibility.py,identity_link.linked_via; login.linked_record_ref,plausibility rules,3
 Harmonized,salesforce_user,country,Not used downstream,,,,0
@@ -684,7 +684,6 @@ Harmonized,salesforce_user,username,Used downstream,build_curated_domain.py,iden
 Curated,consent,as_of_date,Used downstream,build_golden.py,,,0
 Curated,consent,captured_at,Used downstream,build_golden.py,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms; customer_360.consent_updated_at,,5
 Curated,consent,channel,Used downstream,build_golden.py,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms,,4
-Curated,consent,client_id,Not used downstream,,,,0
 Curated,consent,consent_id,Not used downstream,,,,0
 Curated,consent,individual_id,Not used downstream,,,,0
 Curated,consent,purpose,Used downstream,build_golden.py,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms,,4
@@ -700,7 +699,6 @@ Curated,contact_point,bounce_reason,Not used downstream,,,,0
 Curated,contact_point,bounced_at,Not used downstream,,,,0
 Curated,contact_point,channel,Used downstream,build_curated_signals.py; build_golden.py,customer_360.primary_email; customer_360.primary_phone,,2
 Curated,contact_point,city,Not used downstream,,,,0
-Curated,contact_point,client_id,Not used downstream,,,,0
 Curated,contact_point,contact_point_id,Not used downstream,,,,0
 Curated,contact_point,country_code,Used downstream,build_curated_signals.py; build_golden.py,,,0
 Curated,contact_point,email_address,Used downstream,build_golden.py,customer_360.primary_email,,1
@@ -727,7 +725,6 @@ Curated,customer_content_theme_monthly,sessions_with_theme,Not used downstream,,
 Curated,customer_content_theme_monthly,share_of_content_views,Not used downstream,,,,0
 Curated,customer_content_theme_monthly,signal_theme,Used downstream,,customer_360.top_content_theme,evidence HS10_WEB_CONTENT_SHIFT; indicator content_mix_shift,3
 Curated,customer_identity_map,as_of_date,Used downstream,build_curated_signals.py; build_golden.py; identity resolution (build_curated_domain.py),,,0
-Curated,customer_identity_map,client_id,Not used downstream,,,,0
 Curated,customer_identity_map,customer_id,Used downstream,build_curated_signals.py; build_golden.py; identity resolution (build_curated_domain.py),,,0
 Curated,customer_identity_map,first_seen_at,Used downstream,build_golden.py; identity resolution (build_curated_domain.py),,,0
 Curated,customer_identity_map,id_namespace,Used downstream,build_curated_signals.py; build_golden.py; identity resolution (build_curated_domain.py),,,0
@@ -763,11 +760,17 @@ Curated,customer_purchase_monthly,indulgent_with_better_for_you_orders,Used down
 Curated,customer_purchase_monthly,month,Used downstream,build_golden.py,,,0
 Curated,customer_purchase_monthly,new_sub_brands,Used downstream,,,evidence HS03_ORD_EXPLORATORY; indicator new_sub_brands,2
 Curated,customer_purchase_monthly,orders,Used downstream,build_golden.py,customer_360.orders_lifetime; customer_360.orders_window,evidence HS02_COUNTER_PROMO_DRIVEN; evidence HS04_COUNTER_CATEGORY_EXIT; evidence HS04_COUNTER_PROMO_SWITCH; evidence HS08_COUNTER_DISCOUNT_RETURN; evidence HS08_ORD_GAP_AND_RETURN; evidence HS08_ORD_SIMPLER_REENTRY; evidence HS09_ORD_HESITATION; evidence HS10_COUNTER_CATEGORY_EXIT; indicator avg_order_value; indicator order_gap_return; indicator orders_total; indicator promotion_order_share,14
+Curated,customer_purchase_monthly,out_of_stock_units,Not used downstream,,,,0
+Curated,customer_purchase_monthly,preference_returned_units,Used downstream,,,evidence HS03_COUNTER_TRIAL_RETURNED; indicator preference_returned_units,2
 Curated,customer_purchase_monthly,promotion_orders,Used downstream,,,evidence HS02_COUNTER_PROMO_DRIVEN; evidence HS04_COUNTER_PROMO_SWITCH; evidence HS08_COUNTER_DISCOUNT_RETURN; indicator promotion_order_share; indicator promotion_orders,5
+Curated,customer_purchase_monthly,refund_amount,Used downstream,build_golden.py,customer_360.refund_amount_window,,1
 Curated,customer_purchase_monthly,repeat_sku_lines,Used downstream,,,evidence HS03_COUNTER_SETTLED_REPEAT; evidence HS03_ORD_EXPLORATORY; indicator repeat_sku_lines,3
+Curated,customer_purchase_monthly,return_orders,Used downstream,build_golden.py,customer_360.returns_window,,1
+Curated,customer_purchase_monthly,returned_units,Used downstream,,,indicator returned_units,1
 Curated,customer_purchase_monthly,small_format_snack_orders,Used downstream,,,evidence HS02_ORD_SMALL_FORMAT_TRIAL; indicator small_format_snack_orders,2
 Curated,customer_purchase_monthly,sourcing_claim_units,Used downstream,,,evidence HS04_COUNTER_PROMO_SWITCH; evidence HS04_ORD_CLAIM_SHIFT; indicator sourcing_claim_units,3
 Curated,customer_purchase_monthly,spend,Used downstream,build_golden.py,customer_360.spend_lifetime; customer_360.spend_window,evidence HS04_ORD_SPEND_HELD; evidence HS08_ORD_SIMPLER_REENTRY; indicator avg_order_value; indicator spend_total,6
+Curated,customer_purchase_monthly,substituted_lines,Not used downstream,,,,0
 Curated,customer_purchase_monthly,units,Not used downstream,,,,0
 Curated,customer_purchase_monthly,web_orders,Not used downstream,,,,0
 Curated,customer_registry,anchor_namespace,Used downstream,build_golden.py,customer_360.anchor_namespace,,1
@@ -818,7 +821,6 @@ Curated,customer_web_activity_monthly,sessions,Used downstream,build_golden.py,c
 Curated,customer_web_activity_monthly,tier_comparison_sessions,Used downstream,,,evidence HS09_WEB_ALTERNATING_VIEWS; evidence HS09_WEB_QUESTIONS; indicator tier_comparison_sessions,3
 Curated,digital_event,as_of_date,Used downstream,build_curated_signals.py,,,0
 Curated,digital_event,browser_ref,Used downstream,build_curated_signals.py,,,0
-Curated,digital_event,client_id,Not used downstream,,,,0
 Curated,digital_event,content_group,Used downstream,build_curated_signals.py,,,0
 Curated,digital_event,content_id,Not used downstream,,,,0
 Curated,digital_event,content_level,Used downstream,build_curated_signals.py,customer_web_activity_monthly.beginner_content_views,,1
@@ -855,7 +857,6 @@ Curated,digital_session,browser,Not used downstream,,,,0
 Curated,digital_session,browser_ref,Used downstream,build_curated_signals.py; build_golden.py,,,0
 Curated,digital_session,campaign,Not used downstream,,,,0
 Curated,digital_session,campaign_content,Not used downstream,,,,0
-Curated,digital_session,client_id,Not used downstream,,,,0
 Curated,digital_session,device_ref,Not used downstream,,,,0
 Curated,digital_session,device_type,Not used downstream,,,,0
 Curated,digital_session,geo_city,Not used downstream,,,,0
@@ -889,7 +890,6 @@ Curated,hs_customer_evidence,provenance,Not used downstream,,,,0
 Curated,hs_customer_evidence,supports,Used downstream,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+24 more),,36
 Curated,hs_customer_evidence,use_case,Used downstream,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+24 more),,36
 Curated,identity_link,as_of_date,Used downstream,identity resolution (build_curated_domain.py),,,0
-Curated,identity_link,client_id,Used downstream,identity resolution (build_curated_domain.py),,,0
 Curated,identity_link,customer_id,Used downstream,identity resolution (build_curated_domain.py),,,0
 Curated,identity_link,first_seen_at,Used downstream,identity resolution (build_curated_domain.py),,,0
 Curated,identity_link,id_namespace,Used downstream,identity resolution (build_curated_domain.py),customer_360.primary_email,,1
@@ -907,7 +907,6 @@ Curated,individual,acquisition_channel,Used downstream,build_golden.py,customer_
 Curated,individual,acquisition_channel_raw,Not used downstream,,,,0
 Curated,individual,as_of_date,Used downstream,build_golden.py,,,0
 Curated,individual,birth_date,Used downstream,build_golden.py,customer_360.age_band; customer_360.birth_year,,2
-Curated,individual,client_id,Not used downstream,,,,0
 Curated,individual,first_name,Used downstream,build_golden.py,customer_360.first_name,,1
 Curated,individual,full_name,Used downstream,build_golden.py,customer_360.full_name,,1
 Curated,individual,gender_identity,Used downstream,build_golden.py,customer_360.gender_identity,,1
@@ -926,7 +925,6 @@ Curated,individual,source_updated_at,Not used downstream,,,,0
 Curated,login,account_type,Not used downstream,,,,0
 Curated,login,account_type_raw,Not used downstream,,,,0
 Curated,login,as_of_date,Used downstream,build_golden.py,,,0
-Curated,login,client_id,Not used downstream,,,,0
 Curated,login,failed_login_count,Not used downstream,,,,0
 Curated,login,is_active,Not used downstream,,,,0
 Curated,login,last_login_at,Not used downstream,,,,0
@@ -941,7 +939,6 @@ Curated,login,time_zone,Not used downstream,,,,0
 Curated,login,username,Not used downstream,,,,0
 Curated,loyalty_membership,as_of_date,Used downstream,build_golden.py,,,0
 Curated,loyalty_membership,brand_code,Not used downstream,,,,0
-Curated,loyalty_membership,client_id,Not used downstream,,,,0
 Curated,loyalty_membership,enrolled_at,Used downstream,build_golden.py,customer_360.loyalty_enrolled_at,,1
 Curated,loyalty_membership,individual_id,Not used downstream,,,,0
 Curated,loyalty_membership,member_status,Used downstream,build_golden.py,customer_360.is_loyalty_member; customer_360.loyalty_status,,2
@@ -958,7 +955,6 @@ Curated,loyalty_membership,valid_from,Not used downstream,,,,0
 Curated,product,as_of_date,Used downstream,build_curated_signals.py,,,0
 Curated,product,brand,Not used downstream,,,,0
 Curated,product,category,Used downstream,build_curated_signals.py,customer_purchase_mix_monthly.category; customer_purchase_monthly.favourite_category_orders,,2
-Curated,product,client_id,Not used downstream,,,,0
 Curated,product,currency,Not used downstream,,,,0
 Curated,product,indulgence_tier,Used downstream,build_curated_signals.py,customer_purchase_mix_monthly.indulgence_tier; customer_purchase_monthly.better_for_you_units; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_orders; customer_purchase_monthly.indulgent_small_pack_units,,5
 Curated,product,is_active,Not used downstream,,,,0
@@ -979,7 +975,6 @@ Curated,product,sub_brand,Used downstream,build_curated_signals.py,,,0
 Curated,product_claim,as_of_date,Used downstream,build_curated_signals.py,,,0
 Curated,product_claim,claim,Not used downstream,,,,0
 Curated,product_claim,claim_type,Used downstream,build_curated_signals.py,customer_purchase_monthly.sourcing_claim_units,,1
-Curated,product_claim,client_id,Not used downstream,,,,0
 Curated,product_claim,product_id,Used downstream,build_curated_signals.py,,,0
 Curated,product_claim,source_object,Not used downstream,,,,0
 Curated,product_claim,source_record_id,Not used downstream,,,,0
@@ -988,7 +983,6 @@ Curated,profile_attribute,as_of_date,Used downstream,build_curated_signals.py,,,
 Curated,profile_attribute,attribute_group,Not used downstream,,,,0
 Curated,profile_attribute,attribute_name,Used downstream,build_curated_signals.py,,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,3
 Curated,profile_attribute,attribute_value,Used downstream,build_curated_signals.py,,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,3
-Curated,profile_attribute,client_id,Not used downstream,,,,0
 Curated,profile_attribute,individual_id,Used downstream,build_curated_signals.py,,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,3
 Curated,profile_attribute,source_field,Not used downstream,,,,0
 Curated,profile_attribute,source_object,Not used downstream,,,,0
@@ -999,15 +993,17 @@ Curated,profile_attribute,value_type,Used downstream,build_curated_signals.py,,,
 Curated,sales_order,as_of_date,Used downstream,build_curated_signals.py; build_golden.py,,,0
 Curated,sales_order,buyer_ref,Used downstream,build_curated_signals.py; build_golden.py,,,0
 Curated,sales_order,channel_order_ref,Used downstream,build_curated_signals.py; build_golden.py,,,0
-Curated,sales_order,client_id,Not used downstream,,,,0
 Curated,sales_order,currency,Not used downstream,,,,0
 Curated,sales_order,is_deleted,Not used downstream,,,,0
 Curated,sales_order,order_id,Used downstream,build_curated_signals.py,,,0
 Curated,sales_order,order_number,Not used downstream,,,,0
 Curated,sales_order,order_status,Used downstream,build_curated_signals.py; build_golden.py,,,0
 Curated,sales_order,order_status_raw,Not used downstream,,,,0
+Curated,sales_order,order_type,Used downstream,build_curated_signals.py; build_golden.py,customer_purchase_monthly.return_orders,,1
 Curated,sales_order,ordered_at,Used downstream,build_curated_signals.py; build_golden.py,customer_360.first_order_at; customer_360.last_order_at; customer_360.last_seen_at; customer_purchase_mix_monthly.month; customer_purchase_monthly.month,,5
+Curated,sales_order,original_order_id,Not used downstream,,,,0
 Curated,sales_order,promotion_code,Used downstream,build_curated_signals.py,customer_purchase_monthly.promotion_orders,,1
+Curated,sales_order,return_reason,Used downstream,build_curated_signals.py,customer_purchase_monthly.out_of_stock_units; customer_purchase_monthly.preference_returned_units,,2
 Curated,sales_order,sales_channel,Used downstream,,customer_purchase_monthly.app_orders; customer_purchase_monthly.customer_care_orders; customer_purchase_monthly.web_orders,,3
 Curated,sales_order,ship_to_country_code,Not used downstream,,,,0
 Curated,sales_order,ship_to_postal_code,Not used downstream,,,,0
@@ -1017,12 +1013,14 @@ Curated,sales_order,source_record_id,Used downstream,build_golden.py,,,0
 Curated,sales_order,source_system,Not used downstream,,,,0
 Curated,sales_order,total_amount,Used downstream,build_curated_signals.py,customer_purchase_monthly.refund_amount; customer_purchase_monthly.spend,,2
 Curated,sales_order_line,as_of_date,Used downstream,build_curated_signals.py,,,0
-Curated,sales_order_line,client_id,Not used downstream,,,,0
 Curated,sales_order_line,discount_amount,Not used downstream,,,,0
+Curated,sales_order_line,is_substitution,Used downstream,build_curated_signals.py,customer_purchase_monthly.substituted_lines,,1
 Curated,sales_order_line,line_amount,Used downstream,build_curated_signals.py,customer_purchase_mix_monthly.spend,,1
 Curated,sales_order_line,list_price,Not used downstream,,,,0
 Curated,sales_order_line,order_id,Used downstream,build_curated_signals.py,,,0
 Curated,sales_order_line,order_line_id,Not used downstream,,,,0
+Curated,sales_order_line,ordered_product_id,Used downstream,build_curated_signals.py,,,0
+Curated,sales_order_line,original_order_line_id,Not used downstream,,,,0
 Curated,sales_order_line,product_id,Used downstream,build_curated_signals.py,,,0
 Curated,sales_order_line,quantity,Used downstream,build_curated_signals.py,customer_purchase_mix_monthly.units; customer_purchase_monthly.better_for_you_units; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_small_pack_units; customer_purchase_monthly.out_of_stock_units; customer_purchase_monthly.preference_returned_units; customer_purchase_monthly.returned_units; customer_purchase_monthly.sourcing_claim_units; customer_purchase_monthly.units,,9
 Curated,sales_order_line,source_object,Not used downstream,,,,0
@@ -1041,7 +1039,6 @@ Golden,customer_360,can_advertise,Terminal (consumed by Athena / activation),Ath
 Golden,customer_360,can_email,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,can_personalize,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,can_sms,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
-Golden,customer_360,client_id,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,consent_updated_at,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,country_code,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,customer_id,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
@@ -1104,6 +1101,8 @@ Golden,customer_360,primary_email,Terminal (consumed by Athena / activation),Ath
 Golden,customer_360,primary_phone,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,profile_source,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,profile_source_record_id,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
+Golden,customer_360,refund_amount_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
+Golden,customer_360,returns_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,salutation,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,spend_lifetime,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,spend_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_360),,,0
@@ -1173,6 +1172,9 @@ Golden,customer_features,order_gap_return_window,Terminal (consumed by Athena / 
 Golden,customer_features,orders_total_baseline,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,orders_total_direction,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,orders_total_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
+Golden,customer_features,preference_returned_units_baseline,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
+Golden,customer_features,preference_returned_units_direction,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
+Golden,customer_features,preference_returned_units_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,promotion_order_share_baseline,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,promotion_order_share_direction,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,promotion_order_share_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
@@ -1182,6 +1184,9 @@ Golden,customer_features,promotion_orders_window,Terminal (consumed by Athena / 
 Golden,customer_features,repeat_sku_lines_baseline,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,repeat_sku_lines_direction,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,repeat_sku_lines_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
+Golden,customer_features,returned_units_baseline,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
+Golden,customer_features,returned_units_direction,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
+Golden,customer_features,returned_units_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,self_care_weeks_baseline,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,self_care_weeks_direction,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,self_care_weeks_window,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_features),,,0
@@ -1235,7 +1240,6 @@ Golden,customer_need_state,alternative_score,Terminal (consumed by Athena / acti
 Golden,customer_need_state,alternative_status,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_need_state),,,0
 Golden,customer_need_state,alternative_use_case,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_need_state),,,0
 Golden,customer_need_state,as_of_date,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_need_state),,,0
-Golden,customer_need_state,client_id,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_need_state),,,0
 Golden,customer_need_state,confidence,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_need_state),,,0
 Golden,customer_need_state,customer_id,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_need_state),,,0
 Golden,customer_need_state,is_ambiguous,Terminal (consumed by Athena / activation),Athena (cdf_golden.v_customer_need_state),,,0

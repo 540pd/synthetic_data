@@ -1,6 +1,5 @@
 entity,column,type,required,primary_key,references,pii,allowed_values,pattern,derivation,description
 product,product_id,string,true,true,,none,,,,<source_system>:<source_object>:<product id>
-product,client_id,string,true,false,,none,,^[a-z0-9_]+$,,Client / tenant
 product,source_system,string,true,false,,none,,,,Source system
 product,source_object,string,true,false,,none,,,,Source object
 product,source_record_id,string,true,false,,none,,,,Product id as delivered
@@ -21,7 +20,6 @@ product,list_price,number,false,false,,none,,,,List price
 product,currency,string,false,false,,none,,^[A-Z]{3}$,,Currency of list_price
 product,is_active,boolean,true,false,,none,,,,Currently sold
 product_claim,product_id,string,true,true,product.product_id,none,,,,Product
-product_claim,client_id,string,true,false,,none,,^[a-z0-9_]+$,,Client / tenant
 product_claim,source_system,string,true,false,,none,,,,Source system
 product_claim,source_object,string,true,false,,none,,,,Source object
 product_claim,source_record_id,string,true,false,,none,,,,Product id as delivered
@@ -29,7 +27,6 @@ product_claim,as_of_date,date,true,false,,none,,,,Extract (snapshot) date of the
 product_claim,claim_type,string,true,true,,none,nutrition;sourcing,,,Kind of claim
 product_claim,claim,string,true,true,,none,,,,Claim as stated (e.g. reduced_sugar / responsibly_sourced_cocoa)
 sales_order,order_id,string,true,true,,none,,,,<source_system>:<source_object>:<order id>
-sales_order,client_id,string,true,false,,none,,^[a-z0-9_]+$,,Client / tenant
 sales_order,source_system,string,true,false,,none,,,,Source system
 sales_order,source_object,string,true,false,,none,,,,Source object
 sales_order,source_record_id,string,true,false,,none,,,,Order id as delivered
@@ -41,7 +38,7 @@ sales_order,sales_channel,string,true,false,,none,web;app;customer_care;retail;m
 sales_order,order_status,string,true,false,,none,placed;fulfilled;cancelled;returned,,,Order status (canonical)
 sales_order,order_status_raw,string,false,false,,none,,,,Status as delivered
 sales_order,order_type,string,true,false,,none,sale;return;credit,,,"sale = a purchase; return = goods sent back and refunded; credit = refund or credit without a return (damaged, melted, missing). Returns and credits are reduction orders with negative amounts"
-sales_order,original_order_id,string,false,false,sales_order.order_id,none,,,,"The order a return or credit reduces (null for sales)"
+sales_order,original_order_id,string,false,false,sales_order.order_id,none,,,,The order a return or credit reduces (null for sales)
 sales_order,return_reason,string,false,false,,none,damaged_in_transit;melted;missing_item;quality_issue;wrong_item;did_not_suit;skin_reaction;changed_mind;out_of_stock,,,Why the return or credit was raised (out_of_stock = a line that could not be shipped and was refunded)
 sales_order,channel_order_ref,string,false,false,,none,,,,Order reference in the selling channel (web: transaction id = digital_event.transaction_ref)
 sales_order,total_amount,number,false,false,,none,,,,Order total
@@ -52,7 +49,6 @@ sales_order,ship_to_region,string,false,false,,quasi,,,,Shipping region / state 
 sales_order,ship_to_postal_code,string,false,false,,quasi,,,,Shipping postal code
 sales_order,is_deleted,boolean,true,false,,none,,,,Soft-deleted in the source
 sales_order_line,order_line_id,string,true,true,,none,,,,<source_system>:<source_object>:<line id>
-sales_order_line,client_id,string,true,false,,none,,^[a-z0-9_]+$,,Client / tenant
 sales_order_line,source_system,string,true,false,,none,,,,Source system
 sales_order_line,source_object,string,true,false,,none,,,,Source object
 sales_order_line,source_record_id,string,true,false,,none,,,,Line id as delivered
@@ -66,4 +62,4 @@ sales_order_line,unit_price,number,false,false,,none,,,,Unit selling price
 sales_order_line,list_price,number,false,false,,none,,,,List price
 sales_order_line,line_amount,number,false,false,,none,,,,Line total as delivered
 sales_order_line,discount_amount,number,false,false,,none,,,,Discount on the line
-sales_order_line,original_order_line_id,string,false,false,sales_order_line.order_line_id,none,,,,"The line a return or credit line reduces (negative quantity); null for sales"
+sales_order_line,original_order_line_id,string,false,false,sales_order_line.order_line_id,none,,,,The line a return or credit line reduces (negative quantity); null for sales

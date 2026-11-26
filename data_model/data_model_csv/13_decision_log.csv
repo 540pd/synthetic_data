@@ -4,7 +4,7 @@ B2B fields,"Dropped from the cpg_demo extract (Contact 7 fields incl. fax consen
 Seed ground truth,"Persona / scenario live in the seed manifest, outside raw; validation only."
 Canonical basis,Own lean model; each entity notes its Salesforce Data Cloud equivalent.
 Grain,One curated row per source record; identity resolution happens in the curated customer domain (identity_link -> customer_identity_map -> customer_registry); golden only consumes customer_id and picks the trusted value per attribute.
-customer_id,"'cus_' + UUIDv5(client_id | anchor namespace | anchor value); first minted id wins, never reused."
+customer_id,"'cus_' + UUIDv5(client | anchor namespace | anchor value); first minted id wins, never reused."
 Anchors,"cpg_demo: Contact.Id, then GA client id for anonymous visitors; social ids recorded but never resolved."
 Loyalty,Own entity loyalty_membership with status / tier history and tier_rank.
 Household,Deferred; self-declared household attributes suffice; Contact.AccountId reserved.

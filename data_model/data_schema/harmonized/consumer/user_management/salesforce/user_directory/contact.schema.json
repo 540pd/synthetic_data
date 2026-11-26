@@ -18,7 +18,6 @@
     "contact_id"
   ],
   "x-column-order": [
-    "client_id",
     "as_of_date",
     "contact_id",
     "account_id",
@@ -96,7 +95,6 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "client_id",
     "as_of_date",
     "contact_id",
     "owner_id",
@@ -110,11 +108,6 @@
     "system_modstamp"
   ],
   "properties": {
-    "client_id": {
-      "type": "string",
-      "description": "Client / tenant",
-      "x-harmonized-type": "string"
-    },
     "as_of_date": {
       "type": "string",
       "format": "date",

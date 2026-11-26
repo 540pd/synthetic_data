@@ -31,7 +31,7 @@ DM = ROOT / "data_model"
 SCH = DM / "data_schema"
 MAP = DM / "mappings" / "cpg_demo"
 OUT = DM / "CDF_Data_Model_Detailed.xlsx"
-VERSION = "2.3"
+VERSION = "2.4"
 AS_OF = date.today().isoformat()
 DOC_URL = "https://claude.ai/artifact/N278hi3tNujqAwHQEfM8Ak"
 CLIENT = "cpg_demo"
@@ -60,7 +60,7 @@ RAW_PARKED = {
     "google_trends": ("Google Trends", "search trend", "Search interest by keyword and market."),
     "social_interactions": ("Sprinklr", "social message", "Social listening posts and interactions."),
 }
-LINEAGE_COLS = ["client_id", "source_system", "source_object", "source_record_id", "as_of_date"]
+LINEAGE_COLS = ["source_system", "source_object", "source_record_id", "as_of_date"]
 
 
 def schema_files(layer):
@@ -125,7 +125,7 @@ T_RULES = [  # id, scope, rule, definition
     ("D04", "Dataset", "distinct_on", "Collapse exact duplicate deliveries of the same record id (clickstream eventId)."),
     ("D05", "Dataset", "repair: realign_short_rows", "Contact rows with one field fewer than the header get an empty OtherPhone inserted so later fields return to their columns."),
     ("D06", "Dataset", "defaults", "Client defaults used by field rules, e.g. e164_country = US."),
-    ("D07", "Dataset", "load metadata", "Every harmonized row carries client_id and as_of_date (extract date of the raw file)."),
+    ("D07", "Dataset", "load metadata", "Every harmonized row carries as_of_date (extract date of the raw file). One client per environment: the client is the S3 folder, not a column."),
     ("D08", "Dataset", "standardized copy", "Where a canonical value differs from the source value, harmonized keeps the source column and adds a standardized one (e.g. page_content_group and content_group)."),
     ("C01", "Curated", "template id", "Deterministic entity ids '<source_system>:<source_object>:<record id>[:suffix]'."),
     ("C02", "Curated", "constant", "A fixed value for the emitted rows, e.g. channel = email."),
@@ -133,7 +133,7 @@ T_RULES = [  # id, scope, rule, definition
     ("C04", "Curated", "condition (when)", "Emit a row only when the condition holds, e.g. email is not null."),
     ("C05", "Curated", "explode", "One row per value of a ';'-separated multi-value field."),
     ("C06", "Curated", "distinct_on", "One row per distinct key, optionally preferring rows where another column is not null."),
-    ("C07", "Curated", "lineage", "Engine adds client_id, source_system, source_object, source_record_id, as_of_date to every row."),
+    ("C07", "Curated", "lineage", "Engine adds source_system, source_object, source_record_id, as_of_date to every row."),
     ("C08", "Curated", "identity resolution", "identity_link rows are merged per identifier into customer_identity_map and resolved to a customer_id; customer_registry keeps one row per customer."),
     ("C09", "Curated", "signal derivation", "Signal tables aggregate curated domain tables per customer and month; indicators and evidence rules come from catalogues (sheet Signal Catalog)."),
     ("G01", "Golden", "survivorship", "Per attribute: source priority (Contact > User lowercase block > web), then most recent, then most complete; the winning source is recorded."),
@@ -476,7 +476,7 @@ RESOLUTION_STEPS = [
     ("2", "Normalize", "Identifier values are normalized (trim, lower-case email, E.164 phone, 15-character Salesforce ids); the raw value is kept in id_value_raw.", "identity_link"),
     ("3", "Anchor", "Each Contact Id anchors one known customer; a GA client id with no link to a Contact anchors one anonymous customer.", "customer_identity_map"),
     ("4", "Link", "Other identifiers resolve to an anchor through the record they were observed on (linked_via) or by exact email / phone match.", "customer_identity_map"),
-    ("5", "Mint", "customer_id = 'cus_' + UUIDv5(namespace, client_id | anchor namespace | anchor value); same input gives the same id on every run.", "customer_identity_map"),
+    ("5", "Mint", "customer_id = 'cus_' + UUIDv5(namespace, client | anchor namespace | anchor value), client a constant of the environment; same input gives the same id on every run.", "customer_identity_map"),
     ("6", "Survive ids", "First minted id wins and is never reused; on a merge the absorbed identifiers re-point to the surviving customer_id.", "customer_identity_map"),
     ("7", "Register", "One row per customer_id with its anchor, type (known / anonymous) and identifier counts.", "customer_registry"),
     ("8", "Consume", "Golden reads customer_id; it picks the trusted value per attribute (survivorship) but never re-resolves identity.", "customer_360"),
@@ -507,7 +507,7 @@ DECISION_LOG = [
     ("Seed ground truth", "Persona / scenario live in the seed manifest, outside raw; validation only."),
     ("Canonical basis", "Own lean model; each entity notes its Salesforce Data Cloud equivalent."),
     ("Grain", "One curated row per source record; identity resolution happens in the curated customer domain (identity_link -> customer_identity_map -> customer_registry); golden only consumes customer_id and picks the trusted value per attribute."),
-    ("customer_id", "'cus_' + UUIDv5(client_id | anchor namespace | anchor value); first minted id wins, never reused."),
+    ("customer_id", "'cus_' + UUIDv5(client | anchor namespace | anchor value); first minted id wins, never reused."),
     ("Anchors", "cpg_demo: Contact.Id, then GA client id for anonymous visitors; social ids recorded but never resolved."),
     ("Loyalty", "Own entity loyalty_membership with status / tier history and tier_rank."),
     ("Household", "Deferred; self-declared household attributes suffice; Contact.AccountId reserved."),
@@ -585,9 +585,9 @@ GLOSSARY = [  # term, definition, where it lives
     ("Anonymous customer", "A customer anchored on a GA client id that no Contact is linked to. Behaviour attaches to the person once the browser logs in.", "customer_registry.customer_type = anonymous"),
     ("Anchor", "The identifier a customer_id is minted from: Contact.Id for known customers, GA client id for anonymous ones.", "customer_identity_map"),
     ("Identity link", "One observation of an identifier (email, phone, login, browser, transaction) on one source record.", "curated.identity_link"),
-    ("customer_id", "'cus_' + UUIDv5(client_id | anchor namespace | anchor value); stable across runs, never reused.", "all customer-level tables"),
+    ("customer_id", "'cus_' + UUIDv5(client | anchor namespace | anchor value); stable across runs, never reused.", "all customer-level tables"),
     ("as_of_date", "The extract date a row describes; every curated and golden row carries it.", "lineage column"),
-    ("Lineage columns", "client_id, source_system, source_object, source_record_id, as_of_date on every curated domain row.", "curated domain"),
+    ("Lineage columns", "source_system, source_object, source_record_id, as_of_date on every curated domain row.", "curated domain"),
     ("Baseline / window / current", "Months M-6..M-4, M-3..M-1 and M0 relative to as_of_date; indicators compare window with baseline.", "signal_model/tables.json"),
     ("Indicator", "A measure computed for baseline and window with a direction: new, rising, stable, declining, stopped, no_activity, insufficient_data.", "indicator_catalog, customer_signal_change"),
     ("Seasonal baseline", "The median change of comparable customers over the same months; seasonally adjusted indicators are judged on the excess change.", "customer_signal_change.expected_change / excess_change"),
@@ -754,7 +754,7 @@ STANDARDS = [  # area, standard, example
     ("Time", "All timestamps are ISO 8601 UTC with Z; dates are YYYY-MM-DD; months are YYYY-MM; local time is used only by the generator.", "2026-10-14T23:05:00Z"),
     ("Types", "Logical types: string, integer, number, boolean, date, datetime; booleans are true/false; money is a number in the order currency.", "total_amount 12.47"),
     ("Values", "Canonical values come from value maps or catalogues; unknown source values map to 'unknown' or 'other', never silently dropped.", "web_content_topic map"),
-    ("Lineage", "Every curated domain row carries client_id, source_system, source_object, source_record_id, as_of_date.", "rule C07"),
+    ("Lineage", "Every curated domain row carries source_system, source_object, source_record_id, as_of_date.", "rule C07"),
     ("PII", "Columns are classed direct, quasi, sensitive or none; direct identifiers sit in clearly named columns so a masked view can hide them.", "email (direct), postal_code (quasi)"),
     ("Consent", "Absence of an opt-out is unknown, not consent; activation needs a true consent flag for the channel.", "can_email"),
     ("Layering", "Each layer reads only the layer below it; golden reads curated only; parked sources stay frozen.", "Layers sheet"),
@@ -844,8 +844,8 @@ def drop_reason(t_, c_):
     for suffix in ("_code", "_iso_code"):
         if used_h.get((t_, c_ + suffix)):
             return f"Superseded: curated uses {c_ + suffix}"
-    if c_ in ("client_id", "as_of_date"):
-        return "Load metadata: curated adds its own lineage columns (client_id, source_*, as_of_date)"
+    if c_ == "as_of_date":
+        return "Load metadata: curated adds its own lineage columns (source_*, as_of_date)"
     if c_ in ADMIN:
         return "Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
     if t_ == "salesforce_user":
@@ -1122,7 +1122,7 @@ LAYERS = [
      "Renaming, fixing or enriching values.", "one row per source record per extract", "Source primary key (e.g. Id, eventId)",
      "data/sample/<area>/<system>/<object>/", "data_model/data_schema/raw/", "build_raw_contract.py; datagen (spec-driven generator)"],
     ["Harmonized", "One clean table per source object.", "Rename to snake_case, type casting, identifier normalization, value mapping, flattening, declarative repairs, dedup of exact duplicates, load metadata.",
-     "Derived measures, joins across sources, business rules, merging people.", "one row per source record (latest extract)", "Source key renamed (e.g. contact_id) + client_id, as_of_date",
+     "Derived measures, joins across sources, business rules, merging people.", "one row per source record (latest extract)", "Source key renamed (e.g. contact_id) + as_of_date",
      "data/harmonized/<area>/<system>/<object>/", "data_model/data_schema/harmonized/", "harmonize.py (contract-driven engine)"],
     ["Curated - domain", "Source-agnostic business entities in three domains: customer, commerce, engagement; identity resolution in the customer domain.",
      "Entity ids, lineage columns, canonical values, identity references, identity resolution.", "Aggregations and scores; storing customer_id on behaviour rows.",
@@ -1352,7 +1352,8 @@ table(ws, ["Version", "Date", "Change", "Repo commit"],
        ["2.0", "2026-11-24", "Golden built (customer_360, customer_need_state, customer_audience, customer_features) for HS01-HS05 and HS08-HS10. New sheets: Subject Areas, Use Cases, Audiences, Evidence Lineage, Data Quality, Volumetrics, Test Coverage, Standards, Glossary. Signal Catalog shows evidence strength and seasonal adjustment; decisions and relationships brought up to date.", "schema/customer-model @ ba615cf"],
        ["2.1", "2026-11-24", "Column changes and usage: Layer Changes, Column Changes (dropped, renamed, standardized, flattened, added, unused at every hop), Column Lineage (raw column to golden), Column Usage, Table Usage (writers, readers, Glue jobs, Athena views); Column Dictionary gains Downstream use and Read by.", "schema/customer-model @ bf34874"],
        ["2.2", "2026-11-25", "Returns, refunds and cancellations: Salesforce reduction orders (IsReductionOrder, OriginalOrderId, OriginalOrderItemId, Type Return Order / Credit Order, custom Return_Reason__c) and cancelled orders; GA4 refund event; curated sales_order.order_type / original_order_id / return_reason and sales_order_line.original_order_line_id; signals net of returns with return_orders, returned_units, preference_returned_units, refund_amount; HS03 counter HS03_COUNTER_TRIAL_RETURNED; golden returns_window and refund_amount_window; plausibility PL14-PL16.", "schema/customer-model @ 25c0b3f"],
-       [VERSION, AS_OF, "Realism gap G01 and realism per profile: OrderItem.Substituted_For__c and Return_Reason__c out_of_stock (supply episodes: substitute or refund at fulfilment); curated sales_order_line.ordered_product_id / is_substitution; signals measure the product ordered, out-of-stock refunds net spend only, new out_of_stock_units and substituted_lines; family_pack_orders threshold 2; plausibility PL17, realism R18; control profile P19; every profile shows the realism cases its segment rates make likely.", f"{BRANCH} @ {COMMIT}"]],
+       ["2.3", "2026-11-25", "Realism gap G01 and realism per profile: OrderItem.Substituted_For__c and Return_Reason__c out_of_stock (supply episodes: substitute or refund at fulfilment); curated sales_order_line.ordered_product_id / is_substitution; signals measure the product ordered, out-of-stock refunds net spend only, new out_of_stock_units and substituted_lines; family_pack_orders threshold 2; plausibility PL17, realism R18; control profile P19; every profile shows the realism cases its segment rates make likely.", "realism/gaps @ 878d112"],
+       [VERSION, AS_OF, "One client per environment: client_id removed from every harmonized, curated domain and golden table and from the identity keys (identity_link, customer_identity_map). The client is the S3 folder and the --client run setting; it still salts customer_id as a constant, so customer ids are unchanged.", f"{BRANCH} @ {COMMIT}"]],
       [10, 12, 110, 30], wrap={2})
 
 # ---------------------------------------------------------------- README content

@@ -7,7 +7,7 @@ erDiagram
     customer_360 {
         string customer_id PK
         date as_of_date PK
-        string column_count "82 columns"
+        string column_count "83 columns"
     }
     customer_audience {
         string audience_id PK,FK
@@ -18,14 +18,14 @@ erDiagram
     customer_features {
         string customer_id PK,FK
         date as_of_date PK,FK
-        string column_count "109 columns"
+        string column_count "115 columns"
     }
     customer_need_state {
         string customer_id PK,FK
         date as_of_date PK,FK
         string alternative_use_case FK
         string primary_use_case FK
-        string column_count "14 columns"
+        string column_count "13 columns"
     }
     audiences_catalogue {
         string reference "catalogue in data_model"

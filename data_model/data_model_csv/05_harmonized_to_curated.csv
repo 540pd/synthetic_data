@@ -1,6 +1,5 @@
 Source table,Source column(s),Curated domain,Curated table,Curated column,Curated type,Mapping type,Rule,Row condition,Rule ids
 (every source),,commerce,product,as_of_date,date,Lineage,added by the curated engine,,C07
-(every source),,commerce,product,client_id,string,Lineage,added by the curated engine,,C07
 (every source),,commerce,product,source_object,string,Lineage,added by the curated engine,,C07
 (every source),,commerce,product,source_record_id,string,Lineage,added by the curated engine,,C07
 (every source),,commerce,product,source_system,string,Lineage,added by the curated engine,,C07
@@ -21,7 +20,6 @@ salesforce_product,name,commerce,product,product_name,string,Direct,name,,
 salesforce_product,sku,commerce,product,sku,string,Direct,sku,,
 salesforce_product,sub_brand,commerce,product,sub_brand,string,Direct,sub_brand,,
 (every source),,commerce,product_claim,as_of_date,date,Lineage,added by the curated engine,,C07
-(every source),,commerce,product_claim,client_id,string,Lineage,added by the curated engine,,C07
 (every source),,commerce,product_claim,source_object,string,Lineage,added by the curated engine,,C07
 (every source),,commerce,product_claim,source_record_id,string,Lineage,added by the curated engine,,C07
 (every source),,commerce,product_claim,source_system,string,Lineage,added by the curated engine,,C07
@@ -32,7 +30,6 @@ salesforce_product,,commerce,product_claim,claim_type,string,Constant,"constant 
 salesforce_product,product_id,commerce,product_claim,product_id,string,Generated id,template 'salesforce:Product2:{product_id}',nutrition claims | when nutrition_claims is not null | one row per value of nutrition_claims split by ';',"C01, C04, C05"
 salesforce_product,product_id,commerce,product_claim,product_id,string,Generated id,template 'salesforce:Product2:{product_id}',sourcing claims | when sourcing_claims is not null | one row per value of sourcing_claims split by ';',"C01, C04, C05"
 (every source),,commerce,sales_order,as_of_date,date,Lineage,added by the curated engine,,C07
-(every source),,commerce,sales_order,client_id,string,Lineage,added by the curated engine,,C07
 (every source),,commerce,sales_order,source_object,string,Lineage,added by the curated engine,,C07
 (every source),,commerce,sales_order,source_record_id,string,Lineage,added by the curated engine,,C07
 (every source),,commerce,sales_order,source_system,string,Lineage,added by the curated engine,,C07
@@ -44,34 +41,32 @@ salesforce_order,order_id,commerce,sales_order,order_id,string,Generated id,temp
 salesforce_order,order_number,commerce,sales_order,order_number,string,Direct,order_number,,
 salesforce_order,order_status,commerce,sales_order,order_status,string,Direct,order_status,,
 salesforce_order,status,commerce,sales_order,order_status_raw,string,Direct,status,,
-salesforce_order,type,commerce,sales_order,order_type,,Derived,type -> map(order_type),,T08
+salesforce_order,type,commerce,sales_order,order_type,string,Derived,type -> map(order_type),,T08
 salesforce_order,"ordered_date, effective_date",commerce,sales_order,ordered_at,datetime,Derived,first non-null of: ordered_date | effective_date -> to_datetime_utc,,"C03, T11"
-salesforce_order,original_order_id,commerce,sales_order,original_order_id,,Generated id,template 'salesforce:Order:{original_order_id}',,C01
+salesforce_order,original_order_id,commerce,sales_order,original_order_id,string,Generated id,template 'salesforce:Order:{original_order_id}',,C01
 salesforce_order,promotion_code,commerce,sales_order,promotion_code,string,Direct,promotion_code,,
-salesforce_order,return_reason,commerce,sales_order,return_reason,,Direct,return_reason,,
+salesforce_order,return_reason,commerce,sales_order,return_reason,string,Direct,return_reason,,
 salesforce_order,sales_channel,commerce,sales_order,sales_channel,string,Direct,sales_channel,,
 salesforce_order,shipping_country_code,commerce,sales_order,ship_to_country_code,string,Direct,shipping_country_code,,
 salesforce_order,shipping_postal_code,commerce,sales_order,ship_to_postal_code,string,Direct,shipping_postal_code,,
 salesforce_order,shipping_state,commerce,sales_order,ship_to_region,string,Derived,shipping_state -> upper,,T03
 salesforce_order,total_amount,commerce,sales_order,total_amount,number,Direct,total_amount,,
 (every source),,commerce,sales_order_line,as_of_date,date,Lineage,added by the curated engine,,C07
-(every source),,commerce,sales_order_line,client_id,string,Lineage,added by the curated engine,,C07
 (every source),,commerce,sales_order_line,source_object,string,Lineage,added by the curated engine,,C07
 (every source),,commerce,sales_order_line,source_record_id,string,Lineage,added by the curated engine,,C07
 (every source),,commerce,sales_order_line,source_system,string,Lineage,added by the curated engine,,C07
 salesforce_order_item,discount_amount,commerce,sales_order_line,discount_amount,number,Direct,discount_amount,,
-salesforce_order_item,substituted_for,commerce,sales_order_line,is_substitution,,Derived,first non-null of: substituted_for -> is_not_null | constant false,,"C03, T16, C02"
+salesforce_order_item,substituted_for,commerce,sales_order_line,is_substitution,boolean,Derived,first non-null of: substituted_for -> is_not_null | constant false,,"C03, T16, C02"
 salesforce_order_item,total_price,commerce,sales_order_line,line_amount,number,Direct,total_price,,
 salesforce_order_item,list_price,commerce,sales_order_line,list_price,number,Direct,list_price,,
 salesforce_order_item,order_id,commerce,sales_order_line,order_id,string,Generated id,template 'salesforce:Order:{order_id}',,C01
 salesforce_order_item,order_item_id,commerce,sales_order_line,order_line_id,string,Generated id,template 'salesforce:OrderItem:{order_item_id}',,C01
-salesforce_order_item,"substituted_for, product_id",commerce,sales_order_line,ordered_product_id,,Derived,first non-null of: template 'salesforce:Product2:{substituted_for}' | template 'salesforce:Product2:{product_id}',,"C03, C01"
-salesforce_order_item,original_order_item_id,commerce,sales_order_line,original_order_line_id,,Generated id,template 'salesforce:OrderItem:{original_order_item_id}',,C01
+salesforce_order_item,"substituted_for, product_id",commerce,sales_order_line,ordered_product_id,string,Derived,first non-null of: template 'salesforce:Product2:{substituted_for}' | template 'salesforce:Product2:{product_id}',,"C03, C01"
+salesforce_order_item,original_order_item_id,commerce,sales_order_line,original_order_line_id,string,Generated id,template 'salesforce:OrderItem:{original_order_item_id}',,C01
 salesforce_order_item,product_id,commerce,sales_order_line,product_id,string,Generated id,template 'salesforce:Product2:{product_id}',,C01
 salesforce_order_item,quantity,commerce,sales_order_line,quantity,number,Direct,quantity,,
 salesforce_order_item,unit_price,commerce,sales_order_line,unit_price,number,Direct,unit_price,,
 (every source),,customer,consent,as_of_date,date,Lineage,added by the curated engine,,C07
-(every source),,customer,consent,client_id,string,Lineage,added by the curated engine,,C07
 (every source),,customer,consent,source_object,string,Lineage,added by the curated engine,,C07
 (every source),,customer,consent,source_record_id,string,Lineage,added by the curated engine,,C07
 (every source),,customer,consent,source_system,string,Lineage,added by the curated engine,,C07
@@ -119,7 +114,6 @@ contact,contact_id,customer,consent,subject_ref,string,Generated id,template 'sa
 contact,contact_id,customer,consent,subject_ref,string,Generated id,template 'salesforce.contact_id:{contact_id}',phone marketing (do not call) | when do_not_call is not null,"C01, C04"
 contact,contact_id,customer,consent,subject_ref,string,Generated id,template 'salesforce.contact_id:{contact_id}',marketing opt-in (all channels) | when marketing_opt_in is not null,"C01, C04"
 (every source),,customer,contact_point,as_of_date,date,Lineage,added by the curated engine,,C07
-(every source),,customer,contact_point,client_id,string,Lineage,added by the curated engine,,C07
 (every source),,customer,contact_point,source_object,string,Lineage,added by the curated engine,,C07
 (every source),,customer,contact_point,source_record_id,string,Lineage,added by the curated engine,,C07
 (every source),,customer,contact_point,source_system,string,Lineage,added by the curated engine,,C07
@@ -185,7 +179,6 @@ contact,,customer,contact_point,usage,string,Constant,"constant ""other""",other
 contact,,customer,contact_point,usage,string,Constant,"constant ""mailing""","mailing address | when any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is not null","C02, C04"
 contact,,customer,contact_point,usage,string,Constant,"constant ""other""","other address | when any of other_street, other_city, other_postal_code, other_country is not null","C02, C04"
 curated.identity_link,,customer,customer_identity_map,as_of_date,date,Identity resolution,Snapshot date,,C08
-curated.identity_link,,customer,customer_identity_map,client_id,string,Identity resolution,Client / tenant,,C08
 curated.identity_link,,customer,customer_identity_map,customer_id,string,Identity resolution,Resolved customer ('cus_' + 32 hex),,C08
 curated.identity_link,,customer,customer_identity_map,first_seen_at,datetime,Identity resolution,First observation,,C08
 curated.identity_link,,customer,customer_identity_map,id_namespace,string,Identity resolution,Kind of identifier,,C08
@@ -208,7 +201,6 @@ curated.customer_identity_map,,customer,customer_registry,first_seen_at,datetime
 curated.customer_identity_map,,customer,customer_registry,has_web_login,boolean,Identity resolution,Has an online account,,C08
 curated.customer_identity_map,,customer,customer_registry,identifier_count,integer,Identity resolution,Identifiers resolved to the customer,,C08
 (every source),,customer,identity_link,as_of_date,date,Lineage,added by the curated engine,,C07
-(every source),,customer,identity_link,client_id,string,Lineage,added by the curated engine,,C07
 (every source),,customer,identity_link,source_object,string,Lineage,added by the curated engine,,C07
 (every source),,customer,identity_link,source_record_id,string,Lineage,added by the curated engine,,C07
 (every source),,customer,identity_link,source_system,string,Lineage,added by the curated engine,,C07
@@ -277,7 +269,6 @@ salesforce_user,username,customer,identity_link,id_value_raw,string,Direct,usern
 salesforce_user,contact_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.contact_id:{contact_id}',user id,C01
 salesforce_user,contact_id,customer,identity_link,linked_via,string,Generated id,template 'salesforce.contact_id:{contact_id}',username | when username is not null,"C01, C04"
 (every source),,customer,individual,as_of_date,date,Lineage,added by the curated engine,,C07
-(every source),,customer,individual,client_id,string,Lineage,added by the curated engine,,C07
 (every source),,customer,individual,source_object,string,Lineage,added by the curated engine,,C07
 (every source),,customer,individual,source_record_id,string,Lineage,added by the curated engine,,C07
 (every source),,customer,individual,source_system,string,Lineage,added by the curated engine,,C07
@@ -296,7 +287,6 @@ contact,salutation,customer,individual,salutation,string,Direct,salutation,,
 contact,created_date,customer,individual,source_created_at,datetime,Direct,created_date,,
 contact,last_modified_date,customer,individual,source_updated_at,datetime,Direct,last_modified_date,,
 (every source),,customer,login,as_of_date,date,Lineage,added by the curated engine,,C07
-(every source),,customer,login,client_id,string,Lineage,added by the curated engine,,C07
 (every source),,customer,login,source_object,string,Lineage,added by the curated engine,,C07
 (every source),,customer,login,source_record_id,string,Lineage,added by the curated engine,,C07
 (every source),,customer,login,source_system,string,Lineage,added by the curated engine,,C07
@@ -312,7 +302,6 @@ salesforce_user,created_date,customer,login,registered_at,datetime,Direct,create
 salesforce_user,time_zone_sid_key,customer,login,time_zone,string,Direct,time_zone_sid_key,,
 salesforce_user,username,customer,login,username,string,Direct,username,,
 (every source),,customer,loyalty_membership,as_of_date,date,Lineage,added by the curated engine,,C07
-(every source),,customer,loyalty_membership,client_id,string,Lineage,added by the curated engine,,C07
 (every source),,customer,loyalty_membership,source_object,string,Lineage,added by the curated engine,,C07
 (every source),,customer,loyalty_membership,source_record_id,string,Lineage,added by the curated engine,,C07
 (every source),,customer,loyalty_membership,source_system,string,Lineage,added by the curated engine,,C07
@@ -326,7 +315,6 @@ contact,loyalty_tier,customer,loyalty_membership,tier,string,Direct,loyalty_tier
 contact,loyalty_tier,customer,loyalty_membership,tier_rank,integer,Derived,loyalty_tier -> map(loyalty_tier_rank) -> to_int,cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,"T08, T13, C04"
 contact,"loyalty_status_updated_date, loyalty_enrolled_date, last_modified_date",customer,loyalty_membership,valid_from,datetime,Derived,first non-null of: loyalty_status_updated_date | loyalty_enrolled_date -> to_datetime_utc | last_modified_date,cpg_demo rewards membership (current state on Contact) | when loyalty_member = 'true' OR loyalty_status is not null,"C03, T11, C04"
 (every source),,customer,profile_attribute,as_of_date,date,Lineage,added by the curated engine,,C07
-(every source),,customer,profile_attribute,client_id,string,Lineage,added by the curated engine,,C07
 (every source),,customer,profile_attribute,source_object,string,Lineage,added by the curated engine,,C07
 (every source),,customer,profile_attribute,source_record_id,string,Lineage,added by the curated engine,,C07
 (every source),,customer,profile_attribute,source_system,string,Lineage,added by the curated engine,,C07
@@ -373,7 +361,6 @@ contact,,customer,profile_attribute,value_type,string,Constant,"constant ""numbe
 contact,,customer,profile_attribute,value_type,string,Constant,"constant ""string""",life stage | when life_stage is not null,"C02, C04"
 contact,,customer,profile_attribute,value_type,string,Constant,"constant ""string""",preferred channel | when preferred_channel is not null,"C02, C04"
 (every source),,engagement,digital_event,as_of_date,date,Lineage,added by the curated engine,,C07
-(every source),,engagement,digital_event,client_id,string,Lineage,added by the curated engine,,C07
 (every source),,engagement,digital_event,source_object,string,Lineage,added by the curated engine,,C07
 (every source),,engagement,digital_event,source_record_id,string,Lineage,added by the curated engine,,C07
 (every source),,engagement,digital_event,source_system,string,Lineage,added by the curated engine,,C07
@@ -407,7 +394,6 @@ clickstream_events,visit_id,engagement,digital_event,session_id,string,Generated
 clickstream_events,event_transaction_id,engagement,digital_event,transaction_ref,string,Direct,event_transaction_id,one row per event (duplicates collapsed) | distinct on event_id,C06
 clickstream_events,event_price,engagement,digital_event,unit_price,number,Direct,event_price,one row per event (duplicates collapsed) | distinct on event_id,C06
 (every source),,engagement,digital_session,as_of_date,date,Lineage,added by the curated engine,,C07
-(every source),,engagement,digital_session,client_id,string,Lineage,added by the curated engine,,C07
 (every source),,engagement,digital_session,source_object,string,Lineage,added by the curated engine,,C07
 (every source),,engagement,digital_session,source_record_id,string,Lineage,added by the curated engine,,C07
 (every source),,engagement,digital_session,source_system,string,Lineage,added by the curated engine,,C07

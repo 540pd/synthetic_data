@@ -87,7 +87,7 @@ def resolve(client, links, individuals):
     imap = []
     for key in sorted(nodes):
         n, (cid, status, is_anchor, rule, conf, trail) = nodes[key], result[key]
-        imap.append({"client_id": client, "id_namespace": key[0], "id_value": key[1], "id_type": n["id_type"], "customer_id": cid,
+        imap.append({"id_namespace": key[0], "id_value": key[1], "id_type": n["id_type"], "customer_id": cid,
                      "resolution_status": status, "is_anchor": is_anchor, "match_rule": rule, "match_confidence": conf,
                      "resolution_path": trail, "observed_in": ";".join(sorted(n["sources"])), "observation_count": n["count"],
                      "first_seen_at": n["first"], "as_of_date": n["as_of"]})

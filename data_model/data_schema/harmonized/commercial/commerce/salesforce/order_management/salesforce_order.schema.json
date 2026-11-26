@@ -18,7 +18,6 @@
     "order_id"
   ],
   "x-column-order": [
-    "client_id",
     "as_of_date",
     "order_id",
     "order_number",
@@ -65,7 +64,6 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "client_id",
     "as_of_date",
     "order_id",
     "order_number",
@@ -82,11 +80,6 @@
     "sales_channel"
   ],
   "properties": {
-    "client_id": {
-      "type": "string",
-      "description": "Client / tenant",
-      "x-harmonized-type": "string"
-    },
     "as_of_date": {
       "type": "string",
       "format": "date",

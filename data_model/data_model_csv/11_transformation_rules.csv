@@ -21,7 +21,7 @@ D03,Dataset,flatten,Nested objects become <block>_<field> columns; key-value lis
 D04,Dataset,distinct_on,Collapse exact duplicate deliveries of the same record id (clickstream eventId).,clickstream_events (eventId),0,0
 D05,Dataset,repair: realign_short_rows,Contact rows with one field fewer than the header get an empty OtherPhone inserted so later fields return to their columns.,contact (missing OtherPhone),0,0
 D06,Dataset,defaults,"Client defaults used by field rules, e.g. e164_country = US.","contact, salesforce_user (e164_country = US)",0,0
-D07,Dataset,load metadata,Every harmonized row carries client_id and as_of_date (extract date of the raw file).,all harmonized tables,12,0
+D07,Dataset,load metadata,"Every harmonized row carries as_of_date (extract date of the raw file). One client per environment: the client is the S3 folder, not a column.",all harmonized tables,6,0
 D08,Dataset,standardized copy,"Where a canonical value differs from the source value, harmonized keeps the source column and adds a standardized one (e.g. page_content_group and content_group).","contact, salesforce_user, salesforce_order, clickstream_events",21,0
 C01,Curated,template id,Deterministic entity ids '<source_system>:<source_object>:<record id>[:suffix]'.,column level (see counts),0,67
 C02,Curated,constant,"A fixed value for the emitted rows, e.g. channel = email.",column level (see counts),0,93
@@ -29,8 +29,8 @@ C03,Curated,coalesce,First non-null of several source columns.,column level (see
 C04,Curated,condition (when),"Emit a row only when the condition holds, e.g. email is not null.",column level (see counts),0,208
 C05,Curated,explode,One row per value of a ';'-separated multi-value field.,column level (see counts),0,20
 C06,Curated,distinct_on,"One row per distinct key, optionally preferring rows where another column is not null.",column level (see counts),0,100
-C07,Curated,lineage,"Engine adds client_id, source_system, source_object, source_record_id, as_of_date to every row.",all curated domain tables,0,65
-C08,Curated,identity resolution,identity_link rows are merged per identifier into customer_identity_map and resolved to a customer_id; customer_registry keeps one row per customer.,"customer_identity_map, customer_registry",0,23
+C07,Curated,lineage,"Engine adds source_system, source_object, source_record_id, as_of_date to every row.",all curated domain tables,0,52
+C08,Curated,identity resolution,identity_link rows are merged per identifier into customer_identity_map and resolved to a customer_id; customer_registry keeps one row per customer.,"customer_identity_map, customer_registry",0,22
 C09,Curated,signal derivation,Signal tables aggregate curated domain tables per customer and month; indicators and evidence rules come from catalogues (sheet Signal Catalog).,all curated signal tables,0,0
 G01,Golden,survivorship,"Per attribute: source priority (Contact > User lowercase block > web), then most recent, then most complete; the winning source is recorded.",customer_360,0,0
 G02,Golden,consent gate,Reachability is usable for activation only when the matching consent flag is true; 'unknown' is not consent.,"customer_360, customer_audience",0,0

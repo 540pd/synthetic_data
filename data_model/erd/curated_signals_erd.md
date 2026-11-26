@@ -21,7 +21,7 @@ erDiagram
     customer_purchase_monthly {
         string customer_id PK,FK
         string month PK
-        string column_count "21 columns"
+        string column_count "27 columns"
     }
     customer_registry {
         string customer_id PK

@@ -18,7 +18,6 @@
     "product_id"
   ],
   "x-column-order": [
-    "client_id",
     "as_of_date",
     "product_id",
     "name",
@@ -52,7 +51,6 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "client_id",
     "as_of_date",
     "product_id",
     "name",
@@ -72,11 +70,6 @@
     "pack_size"
   ],
   "properties": {
-    "client_id": {
-      "type": "string",
-      "description": "Client / tenant",
-      "x-harmonized-type": "string"
-    },
     "as_of_date": {
       "type": "string",
       "format": "date",

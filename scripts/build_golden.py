@@ -154,7 +154,7 @@ for cust, reg in sorted(registry.items()):
     country = (mail or {}).get("country_code") or (max((s["geo_country_code"] for s in ss if s["geo_country_code"]), key=[s["geo_country_code"] for s in ss].count) if ss else None)
     seen = [o["ordered_at"] for o in os_] + [s["session_start_at"] for s in ss]
     row = {
-        "customer_id": cust, "as_of_date": AS_OF, "client_id": CLIENT, "customer_type": reg["customer_type"],
+        "customer_id": cust, "as_of_date": AS_OF, "customer_type": reg["customer_type"],
         "anchor_namespace": reg["anchor_namespace"], "anchor_value": reg["anchor_value"], "identifier_count": int(reg["identifier_count"]),
         "has_web_login": flag(reg["has_web_login"]), "browser_count": int(reg["browser_count"]), "first_seen_at": reg["first_seen_at"] or None,
         "last_seen_at": max(seen) if seen else None,
@@ -222,7 +222,7 @@ for r in c360:
     up = lambda uc: uc.upper() if uc else None
     primary_of[r["customer_id"]] = (up(prim[0]) if prim else None, conf)
     need_state.append({
-        "customer_id": r["customer_id"], "as_of_date": AS_OF, "client_id": CLIENT,
+        "customer_id": r["customer_id"], "as_of_date": AS_OF,
         "primary_use_case": up(prim[0]) if prim else None, "primary_status": prim[1] if prim else None,
         "primary_need": catalog[prim[0]]["understanding_need"] if prim else None,
         "primary_brand_act": catalog[prim[0]]["brand_act"] if prim else None, "primary_score": prim[2] if prim else None,

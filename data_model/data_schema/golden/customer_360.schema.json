@@ -46,7 +46,6 @@
   "x-column-order": [
     "customer_id",
     "as_of_date",
-    "client_id",
     "customer_type",
     "anchor_namespace",
     "anchor_value",
@@ -134,7 +133,6 @@
   "required": [
     "customer_id",
     "as_of_date",
-    "client_id",
     "customer_type",
     "identifier_count",
     "has_web_login",
@@ -164,14 +162,6 @@
       "description": "Snapshot date of the build",
       "x-derivation": "from signal model parameter as_of_date: Snapshot date of the build.",
       "x-golden-type": "date",
-      "x-pii": "none",
-      "x-group": "identity"
-    },
-    "client_id": {
-      "type": "string",
-      "description": "Client / tenant ('cpg_demo')",
-      "x-derivation": "from constant: Client / tenant ('cpg_demo').",
-      "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "identity"
     },

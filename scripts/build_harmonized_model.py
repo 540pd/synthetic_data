@@ -25,7 +25,7 @@ CAST = {"boolean": ["to_bool"], "int": ["to_int"], "double": ["to_number"], "dat
         "email": ["trim", "lower"], "phone": ["e164"], "ga_client_id": ["to_string", "trim"]}
 JSON_TYPE = {"string": "string", "integer": "integer", "number": "number", "boolean": "boolean", "date": "string", "datetime": "string"}
 FORMAT = {"date": "date", "datetime": "date-time"}
-STANDARD = {"client_id": ("string", "Client / tenant"), "as_of_date": ("date", "Extract (snapshot) date of the raw file")}
+STANDARD = {"as_of_date": ("date", "Extract (snapshot) date of the raw file")}   # one client per environment: no client_id column
 
 
 def snake(name):

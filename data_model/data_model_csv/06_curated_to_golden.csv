@@ -1,7 +1,6 @@
 Golden table,Column,Data type,PK,PII,Group,Curated source,Rule,Status
 customer_360,customer_id,string,Y,none,identity,customer_registry.customer_id,Resolved customer id (curated identity resolution).,Built
 customer_360,as_of_date,date,Y,none,identity,signal model parameter as_of_date,Snapshot date of the build.,Built
-customer_360,client_id,string,N,none,identity,constant,Client / tenant ('cpg_demo').,Built
 customer_360,customer_type,string,N,none,identity,customer_registry.customer_type,known | anonymous.,Built
 customer_360,anchor_namespace,string,N,none,identity,customer_registry.anchor_namespace,Namespace of the anchor identifier (salesforce.contact_id or web.ga_client_id).,Built
 customer_360,anchor_value,string,N,quasi,identity,customer_registry.anchor_value,Anchor identifier value (Contact Id for known customers).,Built
@@ -211,7 +210,6 @@ customer_features,preference_returned_units_window,number,N,none,indicator,custo
 customer_features,preference_returned_units_direction,string,N,none,indicator,customer_signal_change (preference_returned_units).direction,"Units returned because the product did not fit the person: direction (new, rising, stable, declining, stopped).",Built
 customer_need_state,customer_id,string,Y,none,need_state,customer_360.customer_id,Customer.,Built
 customer_need_state,as_of_date,date,Y,none,need_state,customer_360.as_of_date,Snapshot date.,Built
-customer_need_state,client_id,string,N,none,need_state,customer_360.client_id,Client / tenant.,Built
 customer_need_state,primary_use_case,string,N,none,need_state,customer_360 hsNN_status; hs_customer_evidence,"Best candidate: supported before partial, then score, then core count.",Built
 customer_need_state,primary_status,string,N,none,need_state,customer_360 hsNN_status,Status of the primary use case.,Built
 customer_need_state,primary_need,string,N,none,need_state,use_case_catalog.understanding_need,Understanding Need of the primary use case.,Built

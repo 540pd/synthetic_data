@@ -15,11 +15,11 @@ erDiagram
     }
     salesforce_order {
         string Id PK
-        string column_count "37 columns"
+        string column_count "39 columns"
     }
     salesforce_order_item {
         string Id PK
-        string column_count "17 columns"
+        string column_count "18 columns"
     }
     salesforce_product {
         string Id PK

@@ -8,7 +8,7 @@ Keys,Every table declares a primary key; golden and signal keys include as_of_da
 Time,All timestamps are ISO 8601 UTC with Z; dates are YYYY-MM-DD; months are YYYY-MM; local time is used only by the generator.,2026-10-14T23:05:00Z
 Types,"Logical types: string, integer, number, boolean, date, datetime; booleans are true/false; money is a number in the order currency.",total_amount 12.47
 Values,"Canonical values come from value maps or catalogues; unknown source values map to 'unknown' or 'other', never silently dropped.",web_content_topic map
-Lineage,"Every curated domain row carries client_id, source_system, source_object, source_record_id, as_of_date.",rule C07
+Lineage,"Every curated domain row carries source_system, source_object, source_record_id, as_of_date.",rule C07
 PII,"Columns are classed direct, quasi, sensitive or none; direct identifiers sit in clearly named columns so a masked view can hide them.","email (direct), postal_code (quasi)"
 Consent,"Absence of an opt-out is unknown, not consent; activation needs a true consent flag for the channel.",can_email
 Layering,Each layer reads only the layer below it; golden reads curated only; parked sources stay frozen.,Layers sheet

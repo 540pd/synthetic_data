@@ -8,19 +8,18 @@ erDiagram
     consent {
         string consent_id PK
         string individual_id FK
-        string column_count "13 columns"
+        string column_count "12 columns"
     }
     contact_point {
         string contact_point_id PK
         string individual_id FK
-        string column_count "23 columns"
+        string column_count "22 columns"
     }
     customer_identity_map {
-        string client_id PK
         string id_namespace PK
         string id_value PK
         string customer_id FK
-        string column_count "14 columns"
+        string column_count "13 columns"
     }
     customer_registry {
         string customer_id PK
@@ -32,66 +31,65 @@ erDiagram
         string content_topic FK
         string login_ref FK
         string session_id FK
-        string column_count "34 columns"
+        string column_count "33 columns"
     }
     digital_session {
         string session_id PK
         string browser_ref FK
         string device_ref FK
         string login_ref FK
-        string column_count "26 columns"
+        string column_count "25 columns"
     }
     identity_link {
-        string client_id PK
         string id_namespace PK,FK
         string id_value PK,FK
         string source_system PK
         string source_object PK
-        string column_count "15 columns"
+        string column_count "14 columns"
     }
     individual {
         string individual_id PK
-        string column_count "20 columns"
+        string column_count "19 columns"
     }
     login {
         string login_id PK
         string linked_record_ref FK
-        string column_count "16 columns"
+        string column_count "15 columns"
     }
     loyalty_membership {
         string membership_id PK
         datetime valid_from PK
         string individual_id FK
-        string column_count "16 columns"
+        string column_count "15 columns"
     }
     product {
         string product_id PK
-        string column_count "21 columns"
+        string column_count "20 columns"
     }
     product_claim {
         string product_id PK,FK
         string claim_type PK
         string claim PK
-        string column_count "8 columns"
+        string column_count "7 columns"
     }
     profile_attribute {
         string individual_id PK,FK
         string attribute_name PK
         string attribute_value PK
         datetime valid_from PK
-        string column_count "12 columns"
+        string column_count "11 columns"
     }
     sales_order {
         string order_id PK
         string buyer_ref FK
         string channel_order_ref FK
-        string column_count "20 columns"
+        string column_count "22 columns"
     }
     sales_order_line {
         string order_line_id PK
         string order_id FK
         string product_id FK
-        string column_count "13 columns"
+        string column_count "15 columns"
     }
     content_topic_catalog {
         string reference "catalogue in data_model"

@@ -1,6 +1,5 @@
 entity,column,type,required,primary_key,references,pii,allowed_values,pattern,derivation,description
 individual,individual_id,string,true,true,,none,,,,Source-scoped id: <source_system>:<source_object>:<source_record_id>
-individual,client_id,string,true,false,,none,,^[a-z0-9_]+$,,Client / tenant
 individual,source_system,string,true,false,,none,,,,Source system (e.g. salesforce)
 individual,source_object,string,true,false,,none,,,,Source object (e.g. Contact)
 individual,source_record_id,string,true,false,,none,,,,Record id as delivered in raw
@@ -19,7 +18,6 @@ individual,acquisition_channel_raw,string,false,false,,none,,,,Acquisition value
 individual,source_created_at,datetime,false,false,,none,,,,When the source record was created
 individual,source_updated_at,datetime,false,false,,none,,,,When the source record was last modified
 individual,is_deleted,boolean,true,false,,none,,,,Soft-deleted in the source
-identity_link,client_id,string,true,true,,none,,^[a-z0-9_]+$,,Client / tenant
 identity_link,id_namespace,string,true,true,,none,salesforce.contact_id;salesforce.user_id;salesforce.username;order.contact_ref;pega.email;web.user_id;web.ga_client_id;web.device_id;web.visitor_id;social.author_id;email;phone;web.transaction_id,,,Which kind of identifier (system.identifier)
 identity_link,id_value,string,true,true,,direct,,,,Identifier normalised for matching (ids fixed / emails lower-cased / phones E.164)
 identity_link,id_value_raw,string,false,false,,direct,,,,Identifier exactly as delivered
@@ -35,7 +33,6 @@ identity_link,match_confidence,number,false,false,,none,,,,0 to 1; 1 for anchor 
 identity_link,linked_via,string,false,false,,none,,,,Set by the source mapping: identifier of the record the source links this one to (e.g. salesforce.contact_id:003...); resolution uses it for match_rule = via_linked_record
 identity_link,first_seen_at,datetime,false,false,,none,,,,First time this identifier was observed
 contact_point,contact_point_id,string,true,true,,none,,,,<source_system>:<source_object>:<source_record_id>:<channel>_<usage>
-contact_point,client_id,string,true,false,,none,,^[a-z0-9_]+$,,Client / tenant
 contact_point,individual_id,string,false,false,individual.individual_id,none,,,,Owning individual when the source record is a person record
 contact_point,source_system,string,true,false,,none,,,,Source system
 contact_point,source_object,string,true,false,,none,,,,Source object
@@ -58,7 +55,6 @@ contact_point,is_bounced,boolean,false,false,,none,,,,Delivery has failed (email
 contact_point,bounced_at,datetime,false,false,,none,,,,When delivery failed
 contact_point,bounce_reason,string,false,false,,none,,,,Bounce reason as delivered
 consent,consent_id,string,true,true,,none,,,,<source_system>:<source_object>:<source_record_id>:<channel>_<purpose>
-consent,client_id,string,true,false,,none,,^[a-z0-9_]+$,,Client / tenant
 consent,individual_id,string,false,false,individual.individual_id,none,,,,Individual the consent belongs to
 consent,subject_ref,string,true,false,,quasi,,^[a-z_]+\.[a-z_]+:.+$,,Identity ref of who the consent belongs to (salesforce.contact_id:<id> or web.ga_client_id:<id>)
 consent,source_system,string,true,false,,none,,,,Source system
@@ -71,7 +67,6 @@ consent,status,string,true,false,,none,opt_in;opt_out;unknown,,,Consent state
 consent,captured_at,datetime,false,false,,none,,,,When this state was given / withdrawn (null when the source keeps no timestamp)
 consent,source_field,string,true,false,,none,,,,Raw field the state came from (e.g. HasOptedOutOfEmail)
 profile_attribute,individual_id,string,true,true,individual.individual_id,none,,,,Individual the attribute describes
-profile_attribute,client_id,string,true,false,,none,,^[a-z0-9_]+$,,Client / tenant
 profile_attribute,source_system,string,true,false,,none,,,,Source system
 profile_attribute,source_object,string,true,false,,none,,,,Source object
 profile_attribute,source_record_id,string,true,false,,none,,,,Record id as delivered
@@ -83,7 +78,6 @@ profile_attribute,value_type,string,true,false,,none,string;number;boolean;date,
 profile_attribute,valid_from,datetime,true,true,,none,,,,When the value took effect (source *_Updated_Date field; else source_updated_at)
 profile_attribute,source_field,string,true,false,,none,,,,Raw field the value came from
 login,login_id,string,true,true,,none,,,,<source_system>:<source_object>:<source_record_id>
-login,client_id,string,true,false,,none,,^[a-z0-9_]+$,,Client / tenant
 login,source_system,string,true,false,,none,,,,Source system
 login,source_object,string,true,false,,none,,,,Source object
 login,source_record_id,string,true,false,,none,,,,Record id as delivered (e.g. User.Id)
@@ -99,7 +93,6 @@ login,failed_login_count,integer,false,false,,none,,,,Failed logins since last s
 login,locale,string,false,false,,none,,,,Locale (e.g. en_US)
 login,time_zone,string,false,false,,none,,,,IANA time zone (e.g. America/New_York)
 loyalty_membership,membership_id,string,true,true,,none,,,,<source_system>:<source_object>:<source_record_id>:<program_code>
-loyalty_membership,client_id,string,true,false,,none,,^[a-z0-9_]+$,,Client / tenant
 loyalty_membership,individual_id,string,true,false,individual.individual_id,none,,,,Member
 loyalty_membership,source_system,string,true,false,,none,,,,Source system
 loyalty_membership,source_object,string,true,false,,none,,,,Source object
@@ -114,7 +107,6 @@ loyalty_membership,tier_rank,integer,false,false,,none,,,,Tier position within t
 loyalty_membership,enrolled_at,date,false,false,,none,,,,First enrolment date
 loyalty_membership,valid_from,datetime,true,true,,none,,,,When this status / tier took effect
 loyalty_membership,points_balance,number,false,false,,none,,,,Points balance at valid_from (null when the source does not send it)
-customer_identity_map,client_id,string,true,true,,none,,,identity_link.client_id,Client / tenant
 customer_identity_map,id_namespace,string,true,true,,none,,,identity_link.id_namespace,Kind of identifier
 customer_identity_map,id_value,string,true,true,,direct,,,identity_link.id_value,Normalised identifier
 customer_identity_map,id_type,string,true,false,,none,person_key;login_key;contact_point;transaction_ref;cookie;device;social_handle,,identity_link.id_type (first observation),Role of the identifier

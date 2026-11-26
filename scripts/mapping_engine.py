@@ -283,7 +283,7 @@ def run(client, stage):
                         continue
                     if not holds(emit.get("when"), rec):
                         continue
-                    lineage = {"client_id": m["client_id"], "source_system": m["source_system"],
+                    lineage = {"source_system": m["source_system"],
                                "source_object": lin.get("source_object", m["source_object"]),
                                "source_record_id": scalar_text(get(rec, lin.get("record_id", m["record_id"]))),
                                "as_of_date": rec.get("as_of_date") or as_of}

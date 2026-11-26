@@ -363,7 +363,7 @@ def clickstream(cfg: Config, users: list[User]) -> list[dict]:
 PEOPLE_COLS = ["contact_id", "login_user_id", "salutation", "first_name", "middle_name", "last_name", "suffix", "full_name", "gender",
                "email", "phone", "mobile_phone", "mailing_street", "mailing_city", "mailing_state", "mailing_postal_code",
                "mailing_country", "mailing_latitude", "mailing_longitude", "web_user_id"]
-MANIFEST_COLS = ["client_id", "source_system", "source_object", "source_id", "use_case", "seed_role", "alternative_use_case",
+MANIFEST_COLS = ["source_system", "source_object", "source_id", "use_case", "seed_role", "alternative_use_case",
                  "seed_persona", "expected_understanding_need", "expected_brand_act", "profile_id", "profile_user", "notes"]
 
 
@@ -384,7 +384,7 @@ def seed_manifest(cfg: Config, users: list[User]) -> list[dict]:
         prof = u.profile
         src = ("salesforce", "Contact", u.person["contact_id"]) if prof.identity.known else \
               ("web_analytics", "Browser", u.devices[0].ga_client_id)      # an anonymous browser is seeded by its GA client id
-        rows.append({"client_id": cfg.client_id, "source_system": src[0], "source_object": src[1], "source_id": src[2],
+        rows.append({"source_system": src[0], "source_object": src[1], "source_id": src[2],
                      "use_case": prof.use_case if prof.role != "control" else "none", "seed_role": role.get(prof.role, prof.role),
                      "alternative_use_case": prof.alternative_use_case or "", "seed_persona": u.persona,
                      "expected_understanding_need": prof.understanding_need or "", "expected_brand_act": prof.brand_act or "",

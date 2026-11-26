@@ -4,9 +4,9 @@ Known customer,A customer anchored on a Salesforce Contact.,customer_registry.cu
 Anonymous customer,A customer anchored on a GA client id that no Contact is linked to. Behaviour attaches to the person once the browser logs in.,customer_registry.customer_type = anonymous
 Anchor,"The identifier a customer_id is minted from: Contact.Id for known customers, GA client id for anonymous ones.",customer_identity_map
 Identity link,"One observation of an identifier (email, phone, login, browser, transaction) on one source record.",curated.identity_link
-customer_id,"'cus_' + UUIDv5(client_id | anchor namespace | anchor value); stable across runs, never reused.",all customer-level tables
+customer_id,"'cus_' + UUIDv5(client | anchor namespace | anchor value); stable across runs, never reused.",all customer-level tables
 as_of_date,The extract date a row describes; every curated and golden row carries it.,lineage column
-Lineage columns,"client_id, source_system, source_object, source_record_id, as_of_date on every curated domain row.",curated domain
+Lineage columns,"source_system, source_object, source_record_id, as_of_date on every curated domain row.",curated domain
 Baseline / window / current,"Months M-6..M-4, M-3..M-1 and M0 relative to as_of_date; indicators compare window with baseline.",signal_model/tables.json
 Indicator,"A measure computed for baseline and window with a direction: new, rising, stable, declining, stopped, no_activity, insufficient_data.","indicator_catalog, customer_signal_change"
 Seasonal baseline,The median change of comparable customers over the same months; seasonally adjusted indicators are judged on the excess change.,customer_signal_change.expected_change / excess_change

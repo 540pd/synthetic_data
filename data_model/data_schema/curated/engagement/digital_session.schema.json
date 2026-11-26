@@ -22,7 +22,7 @@
   ],
   "x-conventions": {
     "grain": "One row per source session / event. Exact duplicate deliveries of the same event (same event id) are collapsed; nothing else is aggregated. Built from harmonized source tables; each row keeps the lineage of the source record it came from.",
-    "lineage": "Every entity carries client_id, source_system, source_object, source_record_id.",
+    "lineage": "Every entity carries source_system, source_object, source_record_id.",
     "ids": "Entity ids are source-scoped and deterministic: '<source_system>:<source_object>:<source_record_id>'.",
     "identity_refs": "Who did it is recorded as identity references '<id_namespace>:<id_value>' using the identity_link namespaces of the customer domain (e.g. web.ga_client_id:123.456, salesforce.user_id:005...). customer_id is never stored here: it is resolved through customer_identity_map (identity resolution in the curated customer domain), so anonymous behaviour attaches to a customer retroactively once the browser is identified.",
     "taxonomies": "content_group, content_topic, occasion, page_type, traffic_medium and event_type use canonical values owned by this model; each client's mapping translates its own page taxonomy. content_topic values and their cross-source signal themes live in content_topic_catalog.csv.",
@@ -32,7 +32,6 @@
   },
   "x-column-order": [
     "session_id",
-    "client_id",
     "source_system",
     "source_object",
     "source_record_id",
@@ -62,7 +61,6 @@
   "additionalProperties": false,
   "required": [
     "session_id",
-    "client_id",
     "source_system",
     "source_object",
     "source_record_id",
@@ -75,13 +73,6 @@
     "session_id": {
       "type": "string",
       "description": "<source_system>:<source_object>:<visit id>",
-      "x-canonical-type": "string",
-      "x-pii": "none"
-    },
-    "client_id": {
-      "type": "string",
-      "pattern": "^[a-z0-9_]+$",
-      "description": "Client / tenant",
       "x-canonical-type": "string",
       "x-pii": "none"
     },

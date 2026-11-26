@@ -8,14 +8,13 @@
   "x-file-format": "csv (UTF-8, header row, comma-delimited, empty string = null)",
   "x-grain": "one row per seeded source record per use case",
   "x-primary-key": [
-    "client_id",
     "source_system",
     "source_object",
     "source_id",
     "use_case"
   ],
   "x-rules": [
-    "seed_persona is a property of the person: it must be identical on every row with the same (client_id, source_system, source_object, source_id).",
+    "seed_persona is a property of the person: it must be identical on every row with the same (source_system, source_object, source_id).",
     "Persona is seeded on the identity record (salesforce Contact). Other sources inherit it through identity resolution; rows for non-Contact objects are only needed for records with no Contact (e.g. anonymous clickstream visitors).",
     "seed_role = 'ambiguous' requires alternative_use_case (the second plausible reading, e.g. HS01 vs HS04).",
     "Records that are not part of any scenario use use_case = 'none' and seed_role = 'none' (background population).",
@@ -25,7 +24,6 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "client_id",
     "source_system",
     "source_object",
     "source_id",
@@ -34,14 +32,6 @@
     "seed_role"
   ],
   "properties": {
-    "client_id": {
-      "type": "string",
-      "pattern": "^[a-z0-9_]+$",
-      "examples": [
-        "cpg_demo"
-      ],
-      "description": "Client / tenant the seed belongs to"
-    },
     "source_system": {
       "type": "string",
       "enum": [

@@ -34,7 +34,6 @@
   "x-column-order": [
     "customer_id",
     "as_of_date",
-    "client_id",
     "primary_use_case",
     "primary_status",
     "primary_need",
@@ -52,7 +51,6 @@
   "required": [
     "customer_id",
     "as_of_date",
-    "client_id",
     "confidence",
     "is_ambiguous",
     "rationale"
@@ -72,14 +70,6 @@
       "description": "Snapshot date",
       "x-derivation": "from customer_360.as_of_date: Snapshot date.",
       "x-golden-type": "date",
-      "x-pii": "none",
-      "x-group": "need_state"
-    },
-    "client_id": {
-      "type": "string",
-      "description": "Client",
-      "x-derivation": "from customer_360.client_id: Client / tenant.",
-      "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "need_state"
     },

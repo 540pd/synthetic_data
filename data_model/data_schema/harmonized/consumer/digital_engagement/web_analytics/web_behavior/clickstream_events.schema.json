@@ -19,7 +19,6 @@
   ],
   "x-deduplication": "exact duplicate deliveries collapsed on eventId",
   "x-column-order": [
-    "client_id",
     "as_of_date",
     "event_ts",
     "ingestion_ts",
@@ -108,7 +107,6 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "client_id",
     "as_of_date",
     "event_ts",
     "ingestion_ts",
@@ -125,11 +123,6 @@
     "event_type"
   ],
   "properties": {
-    "client_id": {
-      "type": "string",
-      "description": "Client / tenant",
-      "x-harmonized-type": "string"
-    },
     "as_of_date": {
       "type": "string",
       "format": "date",

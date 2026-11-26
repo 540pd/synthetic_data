@@ -3,7 +3,7 @@ Step,Name,What happens,Table
 2,Normalize,"Identifier values are normalized (trim, lower-case email, E.164 phone, 15-character Salesforce ids); the raw value is kept in id_value_raw.",identity_link
 3,Anchor,Each Contact Id anchors one known customer; a GA client id with no link to a Contact anchors one anonymous customer.,customer_identity_map
 4,Link,Other identifiers resolve to an anchor through the record they were observed on (linked_via) or by exact email / phone match.,customer_identity_map
-5,Mint,"customer_id = 'cus_' + UUIDv5(namespace, client_id | anchor namespace | anchor value); same input gives the same id on every run.",customer_identity_map
+5,Mint,"customer_id = 'cus_' + UUIDv5(namespace, client | anchor namespace | anchor value), client a constant of the environment; same input gives the same id on every run.",customer_identity_map
 6,Survive ids,First minted id wins and is never reused; on a merge the absorbed identifiers re-point to the surviving customer_id.,customer_identity_map
 7,Register,"One row per customer_id with its anchor, type (known / anonymous) and identifier counts.",customer_registry
 8,Consume,Golden reads customer_id; it picks the trusted value per attribute (survivorship) but never re-resolves identity.,customer_360
