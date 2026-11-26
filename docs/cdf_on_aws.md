@@ -21,6 +21,20 @@ The Glue jobs do not reimplement the pipeline. Each job downloads the code bundl
 
 **Verified:** the full pipeline run through the Glue job code against a local stand-in for the bucket reproduces all 36 published tables of the reference build byte for byte (plus the identity stage's working data under curated/_identity/); this runs in the test suite (`datagen/tests/test_aws.py`).
 
+## Current way of working: notebooks on S3 (2026-11-26)
+
+The pipeline currently runs as AWS Glue notebooks directly on S3, from aws/notebooks/; the Glue jobs and Athena sections below are kept for later and are not maintained for now. Each notebook is self-contained (engine, mappings, schemas and catalogues in cells) and is generated from the repo, so it always matches the local pipeline byte for byte.
+
+| # | Notebook | Reads | Writes |
+| --- | --- | --- | --- |
+| 1 | cdf_raw_to_harmonized.ipynb | raw | harmonized |
+| 2 | cdf_harmonized_to_curated.ipynb | harmonized | identity first (customer_identity_map, customer_registry; identity_link under curated/_identity/), then the curated domain tables, each carrying customer_id |
+| 3 | cdf_curated_signals.ipynb | curated | curated signals |
+| 4 | cdf_curated_to_golden.ipynb | curated | golden |
+| – | cdf_test_harmonized2curated.ipynb | harmonized | the same as 2, with dated file names (<entity>_<yyyymmdd>.csv) |
+
+Since 2026-11-26 identity resolution runs before the curated domain (in the pipeline as the identity stage, in notebook 2 as its first step), and web consent keeps only changes of state. After any change to the model or pipeline, the notebooks are regenerated with aws/notebooks/build/ and checked against the reference build.
+
 ## S3 layout
 
 One bucket, one prefix for the CDF (default `cdf`). Every harmonized, curated and golden table has its own prefix, because Athena reads a whole prefix as one table. `load_date` is the date of the raw extract a run processed; each run writes a new partition and never changes an older one.
