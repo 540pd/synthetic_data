@@ -47,3 +47,22 @@ The recommended sequence is G01 and G02 first, because they are the likeliest so
 7. The rest (G10–G15, G18, G19) as the data matures.
 
 Each gap follows the returns pattern: model first (contracts, curated fields, signals), then data at a benchmarked rate, then a realism benchmark, a plausibility rule where one applies, and a control profile. Existing profiles must keep passing.
+
+## Proposed model change: identity (discussed 2026-11-26, not implemented)
+
+The proposal is to split identity_link into input and output, and to stamp the resolved customer_id on every curated behaviour table. It was discussed and agreed in principle, but parked: it reverses an earlier decision, so it needs its own decision-log entry before any build.
+
+**Today.** identity_link is in the curated customer domain: 3,009 rows on main, one per sighting of an identifier (Contact, email, phone, User, web user id, GA client id, device, transaction id). It also carries the resolution result (customer_id, is_anchor, match_rule, match_confidence). Behaviour tables (orders, sessions, events, consent, loyalty) keep identity references only, and signals and golden resolve customer_id through customer_identity_map.
+
+**Suggestion raised.** Move identity_link to harmonized, and map contact_id onto each curated table.
+
+**Position.**
+
+- Keep it out of harmonized. Harmonized is one clean table per source object; identity_link unions Contact, User, Order and web events, and resolution needs all sources at once. The identifiers are already in harmonized as columns of each source table.
+- Split it in curated instead: identifier_sighting (input, no customer_id) and customer_identity_map (output: customer_id, match rule, confidence), which already exists.
+- Stamp customer_id, not contact_id. Anonymous browsers and guest orders have no Contact; Salesforce merges change contact ids (G04); and customer_id is stable and not tied to Salesforce.
+- Add customer_id and identity_match_rule to sales_order, sales_order_line, digital_session, digital_event, consent, loyalty_membership, contact_point, profile_attribute, individual and login, next to the source identity reference.
+- Recompute them every run. Once loads are incremental (G16), restate the affected rows whenever the identity map changes, for example a guest who logs in, a merge or an erasure.
+- Signals and golden then read customer_id directly, which removes about a dozen identity-map lookups. Their output must stay byte-identical.
+
+**When it is picked up.** Record the decision, which reverses "behaviour tables hold identity references, never customer_id". Then change the schemas, mappings, the curated domain build, signals and golden, the workbook, diagrams and Glue notebooks, and prove signals and golden unchanged. Natural timing: with G03 cookie churn and G04 duplicate contacts, which stress the same resolution.
