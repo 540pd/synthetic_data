@@ -10,9 +10,7 @@
   "mapping_version": "0.4.0",
   "record_id": "contact_id",
   "value_maps": "data_model/mappings/cpg_demo/value_maps.json",
-  "defaults": {
-    "e164_country": "US"
-  },
+  "defaults": {},
   "notes": [
     "Lineage columns (source_system, source_object, source_record_id) are filled automatically for every emitted row.",
     "B2B fields and fax consent are not in this client's extract (contract 1.2.0).",
@@ -565,7 +563,14 @@
               "const": "string"
             },
             "valid_from": {
-              "from": "last_modified_date"
+              "coalesce": [
+                {
+                  "from": "household_updated_date"
+                },
+                {
+                  "from": "last_modified_date"
+                }
+              ]
             },
             "source_field": {
               "const": "Household_Type__c"
@@ -597,7 +602,14 @@
               "const": "number"
             },
             "valid_from": {
-              "from": "last_modified_date"
+              "coalesce": [
+                {
+                  "from": "household_updated_date"
+                },
+                {
+                  "from": "last_modified_date"
+                }
+              ]
             },
             "source_field": {
               "const": "Household_Size__c"
@@ -665,7 +677,14 @@
               "const": "string"
             },
             "valid_from": {
-              "from": "last_modified_date"
+              "coalesce": [
+                {
+                  "from": "preferred_channel_updated_date"
+                },
+                {
+                  "from": "last_modified_date"
+                }
+              ]
             },
             "source_field": {
               "const": "Preferred_Channel__c"

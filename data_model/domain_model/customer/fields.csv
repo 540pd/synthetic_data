@@ -119,7 +119,7 @@ loyalty_membership,tier,string,false,false,,none,,,,Tier name as the programme c
 loyalty_membership,tier_rank,integer,false,false,,none,,,,Tier position within the programme: 0 = entry level; comparable across programmes and clients
 loyalty_membership,enrolled_at,date,false,false,,none,,,,First enrolment date
 loyalty_membership,valid_from,datetime,true,true,,none,,,,When this status / tier took effect
-loyalty_membership,points_balance,number,false,false,,none,,,,Points balance at valid_from (null when the source does not send it)
+loyalty_membership,points_balance,integer,false,false,,none,,,,Points balance at valid_from (null when the source does not send it)
 customer_identity_map,id_namespace,string,true,true,,none,,,identity_link.id_namespace,Kind of identifier
 customer_identity_map,id_value,string,true,true,,direct,,,identity_link.id_value,Normalised identifier
 customer_identity_map,id_type,string,true,false,,none,person_key;login_key;contact_point;transaction_ref;cookie;device;social_handle,,identity_link.id_type (first observation),Role of the identifier

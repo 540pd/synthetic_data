@@ -58,6 +58,6 @@
     }
   },
   "defaults": {
-    "e164_country": "US"
+    "e164_country_from": "country"
   }
 }

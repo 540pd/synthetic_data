@@ -9,7 +9,7 @@
   "record_id": "Id",
   "value_maps": "data_model/mappings/cpg_demo/value_maps.json",
   "defaults": {
-    "e164_country": "US"
+    "e164_country_from": "country"
   },
   "targets": [
     {

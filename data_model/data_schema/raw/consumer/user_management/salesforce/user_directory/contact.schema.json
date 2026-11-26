@@ -87,6 +87,7 @@
     "Preferred_Category__c",
     "Household_Type__c",
     "Household_Size__c",
+    "Household_Updated_Date__c",
     "Life_Stage__c",
     "Life_Stage_Updated_Date__c",
     "Loyalty_Member__c",
@@ -99,6 +100,7 @@
     "Marketing_Opt_In__c",
     "Marketing_Opt_In_Date__c",
     "Preferred_Channel__c",
+    "Preferred_Channel_Updated_Date__c",
     "Preferred_Language__c"
   ],
   "x-standard-fields-not-delivered": [
@@ -928,6 +930,19 @@
       "x-pii": "quasi",
       "x-group": "profile_attribute"
     },
+    "Household_Updated_Date__c": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "When Household_Type__c or Household_Size__c last changed",
+      "x-sf-api-name": "Household_Updated_Date__c",
+      "x-sf-type": "datetime",
+      "x-origin": "custom",
+      "x-pii": "quasi",
+      "x-group": "profile_attribute"
+    },
     "Life_Stage__c": {
       "enum": [
         "student",
@@ -1112,6 +1127,19 @@
       "x-origin": "custom",
       "x-pii": "none",
       "x-group": "consent"
+    },
+    "Preferred_Channel_Updated_Date__c": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "When Preferred_Channel__c last changed",
+      "x-sf-api-name": "Preferred_Channel_Updated_Date__c",
+      "x-sf-type": "datetime",
+      "x-origin": "custom",
+      "x-pii": "none",
+      "x-group": "profile_attribute"
     },
     "Preferred_Language__c": {
       "enum": [

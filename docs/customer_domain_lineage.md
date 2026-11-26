@@ -362,14 +362,16 @@ Self-declared attributes that vary by client (preferences, category interest, ho
 | 3 | attribute_name | fixed value 'household_type' | — | — | household_type |
 | 3 | attribute_value | household_type | household_type (trim) | Household_Type__c (picklist) | family_young_children → family_young_children → family_young_children |
 | 3 | value_type | fixed value 'string' | — | — | string |
-| 3 | valid_from | last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z |
+| 3 | valid_from | first present of: household_updated_date or last_modified_date | household_updated_date (to_datetime_utc) | Household_Updated_Date__c (datetime) | 2024-04-02T13:06:49Z → 2024-04-02T13:06:49Z → 2024-04-02T13:06:49Z |
+| 3 | valid_from | first present of: household_updated_date or last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z → 2024-04-02T13:06:49Z |
 | 3 | source_field | fixed value 'Household_Type__c' | — | — | Household_Type__c |
 | 4 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
 | 4 | attribute_group | fixed value 'household' | — | — | household |
 | 4 | attribute_name | fixed value 'household_size' | — | — | household_size |
 | 4 | attribute_value | household_size -> to_string | household_size (to_int) | Household_Size__c (double) | 4 → 4 → 4 |
 | 4 | value_type | fixed value 'number' | — | — | number |
-| 4 | valid_from | last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z |
+| 4 | valid_from | first present of: household_updated_date or last_modified_date | household_updated_date (to_datetime_utc) | Household_Updated_Date__c (datetime) | 2024-04-02T13:06:49Z → 2024-04-02T13:06:49Z → 2024-04-02T13:06:49Z |
+| 4 | valid_from | first present of: household_updated_date or last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z → 2024-04-02T13:06:49Z |
 | 4 | source_field | fixed value 'Household_Size__c' | — | — | Household_Size__c |
 | 5 | individual_id | pattern salesforce:Contact:{contact_id} | contact_id (trim) | Id (id) | 00380000P09U004 → 00380000P09U004 → salesforce:Contact:00380000P09U004 |
 | 5 | attribute_group | fixed value 'life_stage' | — | — | life_stage |
@@ -384,7 +386,8 @@ Self-declared attributes that vary by client (preferences, category interest, ho
 | 6 | attribute_name | fixed value 'preferred_channel' | — | — | preferred_channel |
 | 6 | attribute_value | preferred_channel | preferred_channel (trim) | Preferred_Channel__c (picklist) | app → app → app |
 | 6 | value_type | fixed value 'string' | — | — | string |
-| 6 | valid_from | last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z |
+| 6 | valid_from | first present of: preferred_channel_updated_date or last_modified_date | preferred_channel_updated_date (to_datetime_utc) | Preferred_Channel_Updated_Date__c (datetime) | 2024-04-02T13:06:49Z → 2024-04-02T13:06:49Z → 2024-04-02T13:06:49Z |
+| 6 | valid_from | first present of: preferred_channel_updated_date or last_modified_date | last_modified_date (to_datetime_utc) | LastModifiedDate (datetime) | 2024-07-07T12:52:00Z → 2024-07-07T12:52:00Z → 2024-04-02T13:06:49Z |
 | 6 | source_field | fixed value 'Preferred_Channel__c' | — | — | Preferred_Channel__c |
 
 **Set from the identity stage** (scripts/build_identity.py runs before the curated domain).

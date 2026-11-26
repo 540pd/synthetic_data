@@ -222,9 +222,21 @@
       "layer": "harmonized",
       "tables": "contact",
       "severity": "warning",
-      "rule": "A profile value (declared preferences / preferred categories / life stage) comes with its updated date",
+      "rule": "A profile value (declared preferences / preferred categories / life stage / household / preferred channel) comes with its updated date",
       "why": "Without it curated must fall back to the record's last-modified date",
-      "checked": 360,
+      "checked": 720,
+      "violations": 0,
+      "status": "pass",
+      "examples": []
+    },
+    {
+      "rule_id": "PL20",
+      "layer": "harmonized",
+      "tables": "all",
+      "severity": "error",
+      "rule": "Every raw value of a mapped (categorical) field is in its value map; none is replaced by a guess",
+      "why": "An unknown value would otherwise be emptied or mislabelled",
+      "checked": 24,
       "violations": 0,
       "status": "pass",
       "examples": []

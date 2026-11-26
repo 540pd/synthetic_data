@@ -7,8 +7,7 @@
       "Female": "female",
       "Nonbinary": "nonbinary",
       "Not Listed": "not_listed",
-      "Undisclosed": "undisclosed",
-      "_default": "not_listed"
+      "Undisclosed": "undisclosed"
     },
     "acquisition_channel": {
       "Website Signup": "website_signup",
@@ -26,7 +25,6 @@
       "Trade Show": "other",
       "Event": "sampling_event",
       "Employee Referral": "referral",
-      "_default": "unknown",
       "External Referral": "referral",
       "Public Relations": "other"
     },
@@ -73,8 +71,7 @@
       "referral": "referral",
       "display": "display",
       "affiliate": "affiliate",
-      "none": "direct",
-      "_default": "unknown"
+      "none": "direct"
     },
     "web_page_type": {
       "home": "home",
@@ -86,8 +83,7 @@
       "search_results": "search_results",
       "cart": "cart",
       "checkout": "checkout",
-      "account": "account",
-      "_default": "other"
+      "account": "account"
     },
     "web_content_group": {
       "shop": "shop",
@@ -97,8 +93,7 @@
       "recipes": "recipes",
       "occasions": "occasions",
       "sustainability": "sustainability",
-      "account": "account",
-      "_default": "other"
+      "account": "account"
     },
     "web_content_topic": {
       "indulgence_treats": "indulgence",
@@ -121,8 +116,7 @@
       "tv_evening": "tv_evening",
       "sharing": "sharing",
       "gifting": "gifting",
-      "lunchbox": "lunchbox",
-      "_default": "other"
+      "lunchbox": "lunchbox"
     },
     "web_event_type": {
       "page_view": "page_view",
@@ -145,14 +139,12 @@
     "web_device_type": {
       "mobile": "mobile",
       "desktop": "desktop",
-      "tablet": "tablet",
-      "_default": "other"
+      "tablet": "tablet"
     },
     "product_category": {
       "Cookies": "cookies",
       "Chocolate": "chocolate",
-      "Beauty": "beauty",
-      "_default": "other"
+      "Beauty": "beauty"
     },
     "web_consent_purpose": {
       "analytics": "analytics",
@@ -168,14 +160,12 @@
       "Draft": "placed",
       "Activated": "placed",
       "Fulfilled": "fulfilled",
-      "Cancelled": "cancelled",
-      "_default": "placed"
+      "Cancelled": "cancelled"
     },
     "order_channel": {
       "web": "web",
       "app": "app",
-      "customer_care": "customer_care",
-      "_default": "other"
+      "customer_care": "customer_care"
     },
     "indulgence_tier": {
       "indulgent": "indulgent",
@@ -187,16 +177,14 @@
       "single": "single",
       "mini": "mini",
       "sharing": "sharing",
-      "family": "family",
-      "_default": "not_applicable"
+      "family": "family"
     },
     "order_type": {
       "Web Order": "sale",
       "App Order": "sale",
       "Customer Care Order": "sale",
       "Return Order": "return",
-      "Credit Order": "credit",
-      "_default": "sale"
+      "Credit Order": "credit"
     },
     "loyalty_program_scope": {
       "cpg_demo_rewards": "corporate"

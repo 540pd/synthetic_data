@@ -71,6 +71,7 @@
     "preferences_updated_date",
     "preferred_category",
     "household_type",
+    "household_updated_date",
     "life_stage",
     "life_stage_updated_date",
     "loyalty_member",
@@ -81,6 +82,7 @@
     "marketing_opt_in",
     "marketing_opt_in_date",
     "preferred_channel",
+    "preferred_channel_updated_date",
     "preferred_language",
     "salutation",
     "gender_identity",
@@ -928,6 +930,22 @@
         ]
       }
     },
+    "household_updated_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When Household_Type__c or Household_Size__c last changed",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "Household_Updated_Date__c",
+      "x-standardization": {
+        "from": "Household_Updated_Date__c",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
+    },
     "life_stage": {
       "type": [
         "string",
@@ -1096,6 +1114,22 @@
         "from": "Preferred_Channel__c",
         "transform": [
           "trim"
+        ]
+      }
+    },
+    "preferred_channel_updated_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time",
+      "description": "When Preferred_Channel__c last changed",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "Preferred_Channel_Updated_Date__c",
+      "x-standardization": {
+        "from": "Preferred_Channel_Updated_Date__c",
+        "transform": [
+          "to_datetime_utc"
         ]
       }
     },

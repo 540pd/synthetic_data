@@ -88,6 +88,7 @@
     "Preferred_Category__c",
     "Household_Type__c",
     "Household_Size__c",
+    "Household_Updated_Date__c",
     "Life_Stage__c",
     "Life_Stage_Updated_Date__c",
     "Loyalty_Member__c",
@@ -100,6 +101,7 @@
     "Marketing_Opt_In__c",
     "Marketing_Opt_In_Date__c",
     "Preferred_Channel__c",
+    "Preferred_Channel_Updated_Date__c",
     "Preferred_Language__c"
   ],
   "known_delivery_issues": [

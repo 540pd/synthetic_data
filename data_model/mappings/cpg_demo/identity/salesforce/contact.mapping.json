@@ -10,9 +10,7 @@
   "mapping_version": "0.4.0",
   "record_id": "contact_id",
   "value_maps": "data_model/mappings/cpg_demo/value_maps.json",
-  "defaults": {
-    "e164_country": "US"
-  },
+  "defaults": {},
   "notes": [
     "Identity stage: identifiers this source holds for a person, read from the harmonized table. Runs right after harmonize (scripts/build_identity.py), before the curated domain, so every curated table can carry customer_id."
   ],

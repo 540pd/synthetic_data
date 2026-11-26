@@ -228,11 +228,11 @@
     },
     "points_balance": {
       "type": [
-        "number",
+        "integer",
         "null"
       ],
       "description": "Points balance at valid_from (null when the source does not send it)",
-      "x-canonical-type": "number",
+      "x-canonical-type": "integer",
       "x-pii": "none"
     }
   }

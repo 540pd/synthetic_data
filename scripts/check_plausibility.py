@@ -187,7 +187,8 @@ def pl18():
 def pl19():
     bad, n = [], 0
     for c in contacts:
-        for vals, date_col in ((("declared_preferences", "preferred_category"), "preferences_updated_date"), (("life_stage",), "life_stage_updated_date")):
+        for vals, date_col in ((("declared_preferences", "preferred_category"), "preferences_updated_date"), (("life_stage",), "life_stage_updated_date"),
+                               (("household_type", "household_size"), "household_updated_date"), (("preferred_channel",), "preferred_channel_updated_date")):
             if any(c.get(v) for v in vals):
                 n += 1
                 if not c.get(date_col):
@@ -195,7 +196,14 @@ def pl19():
     return bad, n
 
 
-CHECKS = {f"PL{i:02d}": f for i, f in enumerate([pl01, pl02, pl03, pl04, pl05, pl06, pl07, pl08, pl09, pl10, pl11, pl12, pl13, pl14, pl15, pl16, pl17, pl18, pl19], 1)}
+def pl20():
+    rep = H / "_run_report.json"
+    notes = json.loads(rep.read_text(encoding="utf-8")).get("load_notes", {}) if rep.exists() else {}
+    bad = [(k, n) for k, n in notes.items() if k.startswith("value not in map")]
+    return bad, len(json.loads((ROOT / "data_model/mappings/cpg_demo/value_maps.json").read_text())["maps"])   # value maps in force
+
+
+CHECKS = {f"PL{i:02d}": f for i, f in enumerate([pl01, pl02, pl03, pl04, pl05, pl06, pl07, pl08, pl09, pl10, pl11, pl12, pl13, pl14, pl15, pl16, pl17, pl18, pl19, pl20], 1)}
 
 if __name__ == "__main__":
     results, errors = [], 0

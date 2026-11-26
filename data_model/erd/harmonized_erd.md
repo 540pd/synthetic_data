@@ -13,7 +13,7 @@ erDiagram
     }
     contact {
         string contact_id PK
-        string column_count "76 columns"
+        string column_count "78 columns"
     }
     salesforce_order {
         string order_id PK

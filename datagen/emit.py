@@ -86,6 +86,8 @@ def contacts(cfg: Config, users: list[User]) -> list[dict]:
         last_order = max((o.at for o in u.orders), default=None)
         last_mod = max(x for x in (p["created"], pref_at, opt_at, loy_at, stage_at) if x) + timedelta(minutes=int(rng.integers(5, 600)))
         rng_x = np.random.default_rng([prof.number, u.no, 8])                 # own stream: new fields do not shift existing values
+        signup = p["created"] + timedelta(minutes=int(np.random.default_rng([prof.number, u.no, 10]).integers(1, 5)))
+        household_at = stage_at if ls else signup                            # captured at sign-up, re-captured at a life transition
         points = _loyalty_points(rng_x, p["loyalty_tier"], loy.status if loy else None) if loy else ""
         lang = _preferred_language(rng_x, p["country_code"])
         rows.append({
@@ -103,13 +105,13 @@ def contacts(cfg: Config, users: list[User]) -> list[dict]:
             "MailingStateCode": p["state"], "MailingCountryCode": p["country_code"],
             "Declared_Preferences__c": ";".join(dp.values) if dp else "", "Preferences_Updated_Date__c": iso(pref_at),
             "Preferred_Category__c": ";".join(prof.profile_attributes.preferred_category),
-            "Household_Type__c": hh_type, "Household_Size__c": str(hh_size), "Life_Stage__c": stage,
+            "Household_Type__c": hh_type, "Household_Size__c": str(hh_size), "Household_Updated_Date__c": iso(household_at), "Life_Stage__c": stage,
             "Life_Stage_Updated_Date__c": stage_at.date().isoformat(),
             "Loyalty_Member__c": "true" if loy else "false", "Loyalty_Tier__c": p["loyalty_tier"], "Loyalty_Status__c": loy.status if loy else "",
             "Loyalty_Enrolled_Date__c": p["loyalty_enrolled"].isoformat() if loy else "", "Loyalty_Status_Updated_Date__c": iso(loy_at),
             "Loyalty_Program__c": cfg.loyalty_program if loy else "", "Loyalty_Points_Balance__c": points,
             "Marketing_Opt_In__c": "true" if prof.identity.marketing_opt_in else "false", "Marketing_Opt_In_Date__c": iso(opt_at),
-            "Preferred_Channel__c": prof.identity.preferred_channel, "Preferred_Language__c": lang,
+            "Preferred_Channel__c": prof.identity.preferred_channel, "Preferred_Channel_Updated_Date__c": iso(signup), "Preferred_Language__c": lang,
         })
     return rows
 

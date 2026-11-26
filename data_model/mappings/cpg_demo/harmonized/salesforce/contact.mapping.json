@@ -9,7 +9,7 @@
   "record_id": "Id",
   "value_maps": "data_model/mappings/cpg_demo/value_maps.json",
   "defaults": {
-    "e164_country": "US"
+    "e164_country_from": "MailingCountryCode"
   },
   "targets": [
     {
@@ -331,6 +331,12 @@
                 "trim"
               ]
             },
+            "household_updated_date": {
+              "from": "Household_Updated_Date__c",
+              "transform": [
+                "to_datetime_utc"
+              ]
+            },
             "life_stage": {
               "from": "Life_Stage__c",
               "transform": [
@@ -389,6 +395,12 @@
               "from": "Preferred_Channel__c",
               "transform": [
                 "trim"
+              ]
+            },
+            "preferred_channel_updated_date": {
+              "from": "Preferred_Channel_Updated_Date__c",
+              "transform": [
+                "to_datetime_utc"
               ]
             },
             "preferred_language": {

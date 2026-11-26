@@ -50,6 +50,8 @@ def parse_dt(v):
         return None
 
 
+CALLING_CODES = {"US": "1", "CA": "1", "GB": "44", "IE": "353", "FR": "33", "DE": "49", "ES": "34", "IT": "39", "MX": "52", "AU": "61"}
+
 def transform(v, t, ctx):
     name = t if isinstance(t, str) else next(iter(t))
     if v is None:
@@ -72,7 +74,10 @@ def transform(v, t, ctx):
         return s if re.match(t["keep_if"], s) else None
     if name == "map":
         m = ctx["maps"][t["map"]]
-        return m.get(s, m.get("_default"))
+        if s in m:
+            return m[s]
+        issues[f"value not in map {t['map']}: {s!r}"] += 1     # never replaced by a guess: empty, and reported (PL20)
+        return None
     if name == "to_bool":
         return {"true": True, "false": False}.get(s.strip().lower())
     if name in ("to_date", "to_datetime_utc"):
@@ -94,12 +99,23 @@ def transform(v, t, ctx):
             return None
     if name == "e164":
         d = re.sub(r"\D", "", s)
-        if len(d) == 10 and ctx["defaults"].get("e164_country") in ("US", "CA"):
-            return "+1" + d
-        if len(d) == 11 and d.startswith("1"):
+        if s.strip().startswith("+") and 8 <= len(d) <= 15:              # already international
             return "+" + d
-        issues["phone not convertible to E.164"] += 1
-        return None
+        cf = ctx["defaults"].get("e164_country_from")                       # the row's own country, never an assumed one
+        country = get(ctx.get("_rec"), cf) if cf else None
+        country = ctx["maps"].get("country_name_to_iso2", {}).get(str(country).strip(), country) if country else None
+        code = CALLING_CODES.get(str(country).strip().upper()) if country else None
+        if code is None:
+            issues["phone without a known country: not converted to E.164"] += 1
+            return None
+        if code == "1" and len(d) == 11 and d.startswith("1"):
+            d = d[1:]
+        elif code != "1" and d.startswith("0"):                              # national trunk prefix
+            d = d[1:]
+        if code == "1" and len(d) != 10 or not 8 <= len(code + d) <= 15:
+            issues["phone not convertible to E.164"] += 1
+            return None
+        return "+" + code + d
     if name == "is_not_null":
         return True
     if name == "left":
@@ -116,6 +132,7 @@ def scalar_text(v):
 
 
 def evaluate(expr, rec, var, ctx):
+    ctx["_rec"] = rec                     # the current record, for transforms that read another field of it (e164 country)
     if "const" in expr:
         return expr["const"]
     if "coalesce" in expr:

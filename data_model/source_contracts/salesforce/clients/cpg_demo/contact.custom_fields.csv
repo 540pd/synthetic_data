@@ -17,3 +17,5 @@ Preferred_Channel__c,picklist,false,none,consent,,email;sms;app;none,Preferred m
 Loyalty_Program__c,picklist,false,none,loyalty,,cpg_demo_rewards,Loyalty programme the Contact is enrolled in (empty when never enrolled)
 Loyalty_Points_Balance__c,double,false,none,loyalty,,,Current points balance in the programme
 Preferred_Language__c,picklist,false,none,person,,en_US;es_US;en_CA;fr_CA,Language the person prefers to be contacted in (locale code)
+Household_Updated_Date__c,datetime,false,quasi,profile_attribute,,,When Household_Type__c or Household_Size__c last changed
+Preferred_Channel_Updated_Date__c,datetime,false,none,profile_attribute,,,When Preferred_Channel__c last changed

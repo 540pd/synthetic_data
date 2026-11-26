@@ -14,7 +14,6 @@ acquisition_channel,Purchased List,other,contact.acquisition_channel
 acquisition_channel,Trade Show,other,contact.acquisition_channel
 acquisition_channel,Event,sampling_event,contact.acquisition_channel
 acquisition_channel,Employee Referral,referral,contact.acquisition_channel
-acquisition_channel,(any other value),unknown,contact.acquisition_channel
 acquisition_channel,External Referral,referral,contact.acquisition_channel
 acquisition_channel,Public Relations,other,contact.acquisition_channel
 consented_flag_to_status,true,opt_in,consent.status
@@ -34,7 +33,6 @@ gender_identity,Female,female,contact.gender_identity
 gender_identity,Nonbinary,nonbinary,contact.gender_identity
 gender_identity,Not Listed,not_listed,contact.gender_identity
 gender_identity,Undisclosed,undisclosed,contact.gender_identity
-gender_identity,(any other value),not_listed,contact.gender_identity
 indulgence_tier,indulgent,indulgent,salesforce_product.indulgence_tier
 indulgence_tier,classic,classic,salesforce_product.indulgence_tier
 indulgence_tier,better_for_you,better_for_you,salesforce_product.indulgence_tier
@@ -52,27 +50,22 @@ opt_out_flag_to_status,false,unknown,consent.status
 order_channel,web,web,salesforce_order.sales_channel
 order_channel,app,app,salesforce_order.sales_channel
 order_channel,customer_care,customer_care,salesforce_order.sales_channel
-order_channel,(any other value),other,salesforce_order.sales_channel
 order_status,Draft,placed,salesforce_order.order_status
 order_status,Activated,placed,salesforce_order.order_status
 order_status,Fulfilled,fulfilled,salesforce_order.order_status
 order_status,Cancelled,cancelled,salesforce_order.order_status
-order_status,(any other value),placed,salesforce_order.order_status
 order_type,Web Order,sale,sales_order.order_type
 order_type,App Order,sale,sales_order.order_type
 order_type,Customer Care Order,sale,sales_order.order_type
 order_type,Return Order,return,sales_order.order_type
 order_type,Credit Order,credit,sales_order.order_type
-order_type,(any other value),sale,sales_order.order_type
 pack_size,single,single,salesforce_product.pack_size
 pack_size,mini,mini,salesforce_product.pack_size
 pack_size,sharing,sharing,salesforce_product.pack_size
 pack_size,family,family,salesforce_product.pack_size
-pack_size,(any other value),not_applicable,salesforce_product.pack_size
 product_category,Cookies,cookies,"clickstream_events.product_category, salesforce_product.category"
 product_category,Chocolate,chocolate,"clickstream_events.product_category, salesforce_product.category"
 product_category,Beauty,beauty,"clickstream_events.product_category, salesforce_product.category"
-product_category,(any other value),other,"clickstream_events.product_category, salesforce_product.category"
 user_type_to_account_type,CspLitePortal,consumer,salesforce_user.account_type
 user_type_to_account_type,CustomerSuccess,consumer,salesforce_user.account_type
 user_type_to_account_type,PowerCustomerSuccess,consumer,salesforce_user.account_type
@@ -92,7 +85,6 @@ web_content_group,recipes,recipes,clickstream_events.content_group
 web_content_group,occasions,occasions,clickstream_events.content_group
 web_content_group,sustainability,sustainability,clickstream_events.content_group
 web_content_group,account,account,clickstream_events.content_group
-web_content_group,(any other value),other,clickstream_events.content_group
 web_content_topic,indulgence_treats,indulgence,clickstream_events.content_topic
 web_content_topic,occasion_ideas,occasion_ideas,clickstream_events.content_topic
 web_content_topic,mindful_balance,balance,clickstream_events.content_topic
@@ -109,7 +101,6 @@ web_content_topic,product_range,product_info,clickstream_events.content_topic
 web_device_type,mobile,mobile,clickstream_events.device_type
 web_device_type,desktop,desktop,clickstream_events.device_type
 web_device_type,tablet,tablet,clickstream_events.device_type
-web_device_type,(any other value),other,clickstream_events.device_type
 web_event_type,page_view,page_view,clickstream_events.event_type
 web_event_type,scroll,scroll,clickstream_events.event_type
 web_event_type,search,search,clickstream_events.event_type
@@ -132,7 +123,6 @@ web_occasion,tv_evening,tv_evening,clickstream_events.occasion
 web_occasion,sharing,sharing,clickstream_events.occasion
 web_occasion,gifting,gifting,clickstream_events.occasion
 web_occasion,lunchbox,lunchbox,clickstream_events.occasion
-web_occasion,(any other value),other,clickstream_events.occasion
 web_page_type,home,home,clickstream_events.page_type
 web_page_type,product_listing,listing,clickstream_events.page_type
 web_page_type,product_detail,product_detail,clickstream_events.page_type
@@ -143,7 +133,6 @@ web_page_type,search_results,search_results,clickstream_events.page_type
 web_page_type,cart,cart,clickstream_events.page_type
 web_page_type,checkout,checkout,clickstream_events.page_type
 web_page_type,account,account,clickstream_events.page_type
-web_page_type,(any other value),other,clickstream_events.page_type
 web_traffic_medium,organic,organic,clickstream_events.traffic_medium
 web_traffic_medium,cpc,paid_search,clickstream_events.traffic_medium
 web_traffic_medium,social,social,clickstream_events.traffic_medium
@@ -152,4 +141,3 @@ web_traffic_medium,referral,referral,clickstream_events.traffic_medium
 web_traffic_medium,display,display,clickstream_events.traffic_medium
 web_traffic_medium,affiliate,affiliate,clickstream_events.traffic_medium
 web_traffic_medium,none,direct,clickstream_events.traffic_medium
-web_traffic_medium,(any other value),unknown,clickstream_events.traffic_medium

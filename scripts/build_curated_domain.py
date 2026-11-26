@@ -68,6 +68,9 @@ def main():
     a = ap.parse_args()
     produced, schemas, domains, log, report = run(a.client, "curated")
     print("\n".join(log) + "\n")
+    unmapped = {k: v for k, v in report.items() if k.startswith("value not in map")}
+    if unmapped:                 # a raw value no value map knows: never guessed, the run stops (add it to value_maps)
+        raise SystemExit(f"raw values not in their value map: {unmapped}")
     stamped = stamp(produced, schemas, resolved_identifiers())
     summary = write_valid_and_quarantine(produced, schemas, lambda e: OUT / domains[e] / f"{e}.csv", OUT / "_quarantine" / QUARANTINE)
     for ent in sorted(summary, key=lambda e: (domains[e], e)):

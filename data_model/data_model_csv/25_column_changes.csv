@@ -52,6 +52,7 @@ Raw -> Harmonized,Raw,contact,Declared_Preferences__c,Name standardized (snake_c
 Raw -> Harmonized,Raw,contact,Preferences_Updated_Date__c,Name standardized (snake_case) + type cast,contact,preferences_updated_date,Preferences_Updated_Date__c -> to_datetime_utc
 Raw -> Harmonized,Raw,contact,Preferred_Category__c,Name standardized (snake_case),contact,preferred_category,Preferred_Category__c -> trim
 Raw -> Harmonized,Raw,contact,Household_Type__c,Name standardized (snake_case),contact,household_type,Household_Type__c -> trim
+Raw -> Harmonized,Raw,contact,Household_Updated_Date__c,Name standardized (snake_case) + type cast,contact,household_updated_date,Household_Updated_Date__c -> to_datetime_utc
 Raw -> Harmonized,Raw,contact,Life_Stage__c,Name standardized (snake_case),contact,life_stage,Life_Stage__c -> trim
 Raw -> Harmonized,Raw,contact,Life_Stage_Updated_Date__c,Name standardized (snake_case) + type cast,contact,life_stage_updated_date,Life_Stage_Updated_Date__c -> to_date
 Raw -> Harmonized,Raw,contact,Loyalty_Member__c,Name standardized (snake_case) + type cast,contact,loyalty_member,Loyalty_Member__c -> to_bool
@@ -62,6 +63,7 @@ Raw -> Harmonized,Raw,contact,Loyalty_Points_Balance__c,Name standardized (snake
 Raw -> Harmonized,Raw,contact,Marketing_Opt_In__c,Name standardized (snake_case) + type cast,contact,marketing_opt_in,Marketing_Opt_In__c -> to_bool
 Raw -> Harmonized,Raw,contact,Marketing_Opt_In_Date__c,Name standardized (snake_case) + type cast,contact,marketing_opt_in_date,Marketing_Opt_In_Date__c -> to_datetime_utc
 Raw -> Harmonized,Raw,contact,Preferred_Channel__c,Name standardized (snake_case),contact,preferred_channel,Preferred_Channel__c -> trim
+Raw -> Harmonized,Raw,contact,Preferred_Channel_Updated_Date__c,Name standardized (snake_case) + type cast,contact,preferred_channel_updated_date,Preferred_Channel_Updated_Date__c -> to_datetime_utc
 Raw -> Harmonized,Raw,contact,Preferred_Language__c,Name standardized (snake_case),contact,preferred_language,Preferred_Language__c -> trim
 Raw -> Harmonized,Raw,contact,Salutation,Name standardized (snake_case) + standardized,contact,salutation,Salutation -> trim -> lower -> strip(.)
 Raw -> Harmonized,Raw,contact,Gender,"Added (standardized copy) + value mapped, standardized",contact,gender_identity,Gender -> trim -> map(gender_identity)
@@ -462,7 +464,6 @@ Harmonized -> Curated,Harmonized,contact,created_date,Renamed,identity_link,firs
 Harmonized -> Curated,Harmonized,contact,created_date,Renamed,individual,source_created_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,created_by_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
 Harmonized -> Curated,Harmonized,contact,last_modified_date,Renamed,individual,source_updated_at,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,contact,last_modified_date,Renamed,profile_attribute,valid_from,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,last_modified_by_id,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
 Harmonized -> Curated,Harmonized,contact,system_modstamp,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
 Harmonized -> Curated,Harmonized,contact,last_activity_date,Dropped,,,"Salesforce admin / audit field; not needed downstream (OD04 harmonized column rule, OD07 User admin columns)"
@@ -472,6 +473,7 @@ Harmonized -> Curated,Harmonized,contact,declared_preferences,Used to derive,pro
 Harmonized -> Curated,Harmonized,contact,preferences_updated_date,Used to derive,profile_attribute,valid_from,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,contact,preferred_category,Used to derive,profile_attribute,attribute_value,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,contact,household_type,Renamed,profile_attribute,attribute_value,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,household_updated_date,Used to derive,profile_attribute,valid_from,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,contact,life_stage,Renamed,profile_attribute,attribute_value,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,life_stage_updated_date,Used to derive,profile_attribute,valid_from,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,contact,loyalty_member,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed) (read by the plausibility check)
@@ -482,6 +484,7 @@ Harmonized -> Curated,Harmonized,contact,loyalty_points_balance,Used to derive,l
 Harmonized -> Curated,Harmonized,contact,marketing_opt_in,Used to derive,consent,status,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,contact,marketing_opt_in_date,Renamed,consent,captured_at,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,preferred_channel,Renamed,profile_attribute,attribute_value,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,contact,preferred_channel_updated_date,Used to derive,profile_attribute,valid_from,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,contact,mailing_state_code,Renamed,contact_point,state_code,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,mailing_country_code,Renamed,contact_point,country_code,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,contact,household_size,Used to derive,profile_attribute,attribute_value,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"

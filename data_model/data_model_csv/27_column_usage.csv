@@ -94,6 +94,7 @@ Raw,contact,HasOptedOutOfEmail,Used downstream,harmonize.py,contact.has_opted_ou
 Raw,contact,HomePhone,Used downstream,harmonize.py,contact.home_phone; contact.home_phone_raw,,2
 Raw,contact,Household_Size__c,Used downstream,harmonize.py,contact.household_size,,1
 Raw,contact,Household_Type__c,Used downstream,harmonize.py,contact.household_type,,1
+Raw,contact,Household_Updated_Date__c,Used downstream,harmonize.py,contact.household_updated_date,,1
 Raw,contact,Id,Used downstream,harmonize.py,contact.contact_id,,1
 Raw,contact,IndividualId,Used downstream,harmonize.py,contact.individual_id,,1
 Raw,contact,IsDeleted,Used downstream,harmonize.py,contact.is_deleted,,1
@@ -142,6 +143,7 @@ Raw,contact,OwnerId,Used downstream,harmonize.py,contact.owner_id,,1
 Raw,contact,Phone,Used downstream,harmonize.py,contact.phone; contact.phone_raw,,2
 Raw,contact,Preferences_Updated_Date__c,Used downstream,harmonize.py,contact.preferences_updated_date,,1
 Raw,contact,Preferred_Category__c,Used downstream,harmonize.py,contact.preferred_category,,1
+Raw,contact,Preferred_Channel_Updated_Date__c,Used downstream,harmonize.py,contact.preferred_channel_updated_date,,1
 Raw,contact,Preferred_Channel__c,Used downstream,harmonize.py,contact.preferred_channel,,1
 Raw,contact,Preferred_Language__c,Used downstream,harmonize.py,contact.preferred_language,,1
 Raw,contact,Salutation,Used downstream,harmonize.py,contact.salutation,,1
@@ -503,6 +505,7 @@ Harmonized,contact,home_phone,Used downstream,build_curated_domain.py,contact_po
 Harmonized,contact,home_phone_raw,Used downstream,build_curated_domain.py,contact_point.phone_raw,,1
 Harmonized,contact,household_size,Used downstream,build_curated_domain.py,profile_attribute.attribute_value,curated row condition,2
 Harmonized,contact,household_type,Used downstream,build_curated_domain.py,profile_attribute.attribute_value,curated row condition,2
+Harmonized,contact,household_updated_date,Used downstream,build_curated_domain.py,profile_attribute.valid_from,,1
 Harmonized,contact,individual_id,Not used downstream,,,,0
 Harmonized,contact,is_deleted,Used downstream,build_curated_domain.py,individual.is_deleted,,1
 Harmonized,contact,last_activity_date,Not used downstream,,,,0
@@ -553,6 +556,7 @@ Harmonized,contact,phone_raw,Used downstream,build_curated_domain.py,contact_poi
 Harmonized,contact,preferences_updated_date,Used downstream,build_curated_domain.py,profile_attribute.valid_from,,1
 Harmonized,contact,preferred_category,Used downstream,build_curated_domain.py,profile_attribute.attribute_value,curated row condition,2
 Harmonized,contact,preferred_channel,Used downstream,build_curated_domain.py,profile_attribute.attribute_value,curated row condition,2
+Harmonized,contact,preferred_channel_updated_date,Used downstream,build_curated_domain.py,profile_attribute.valid_from,,1
 Harmonized,contact,preferred_language,Used downstream,build_curated_domain.py,individual.preferred_language,,1
 Harmonized,contact,salutation,Used downstream,build_curated_domain.py,individual.salutation,,1
 Harmonized,contact,suffix,Used downstream,build_curated_domain.py,individual.name_suffix,,1

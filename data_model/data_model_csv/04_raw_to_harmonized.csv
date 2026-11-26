@@ -21,6 +21,7 @@ contact,HomePhone,phone,contact,home_phone,string,Standardized,HomePhone -> e164
 contact,HomePhone,phone,contact,home_phone_raw,string,Standardized copy,HomePhone,D08,direct,HomePhone exactly as delivered (the standardised E.164 value is in the matching column)
 contact,Household_Size__c,double,contact,household_size,integer,Type cast,Household_Size__c -> to_int,T13,quasi,Self-reported number of people in household
 contact,Household_Type__c,picklist,contact,household_type,string,Direct,Household_Type__c -> trim,T01,quasi,Self-reported household composition
+contact,Household_Updated_Date__c,datetime,contact,household_updated_date,datetime,Type cast,Household_Updated_Date__c -> to_datetime_utc,T11,quasi,When Household_Type__c or Household_Size__c last changed
 contact,IndividualId,reference,contact,individual_id,string,Direct,IndividualId -> trim,T01,none,Individual (data privacy / consent) record
 contact,IsDeleted,boolean,contact,is_deleted,boolean,Type cast,IsDeleted -> to_bool,T09,none,True if the record is in the recycle bin
 contact,LastActivityDate,date,contact,last_activity_date,date,Type cast,LastActivityDate -> to_date,T10,none,Latest task/event due date
@@ -71,6 +72,7 @@ contact,Phone,phone,contact,phone_raw,string,Standardized copy,Phone,D08,direct,
 contact,Preferences_Updated_Date__c,datetime,contact,preferences_updated_date,datetime,Type cast,Preferences_Updated_Date__c -> to_datetime_utc,T11,none,When Declared_Preferences__c last changed (preserves time for change detection)
 contact,Preferred_Category__c,multipicklist,contact,preferred_category,string,Direct,Preferred_Category__c -> trim,T01,none,Categories the consumer said they are interested in
 contact,Preferred_Channel__c,picklist,contact,preferred_channel,string,Direct,Preferred_Channel__c -> trim,T01,none,Preferred marketing channel
+contact,Preferred_Channel_Updated_Date__c,datetime,contact,preferred_channel_updated_date,datetime,Type cast,Preferred_Channel_Updated_Date__c -> to_datetime_utc,T11,none,When Preferred_Channel__c last changed
 contact,Preferred_Language__c,picklist,contact,preferred_language,string,Direct,Preferred_Language__c -> trim,T01,none,Language the person prefers to be contacted in (locale code)
 contact,Salutation,picklist,contact,salutation,string,Standardized,Salutation -> trim -> lower -> strip(.),"T01, T02, T04",none,Salutation without punctuation
 contact,Suffix,string,contact,suffix,string,Direct,Suffix -> trim,T01,direct,Name suffix

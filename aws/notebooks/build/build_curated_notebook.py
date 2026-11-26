@@ -101,7 +101,7 @@ ENGINE = ("# ---------------------------------------------------------------- en
           "import csv, io, json, re, uuid\n"
           "from collections import Counter, defaultdict\n"
           "from datetime import datetime, timezone\n\n"
-          + extract("mapping_engine.py", ["DT_IN", "PLACEHOLDER", "issues", "get", "parse_dt", "transform", "scalar_text",
+          + extract("mapping_engine.py", ["DT_IN", "PLACEHOLDER", "issues", "get", "parse_dt", "CALLING_CODES", "transform", "scalar_text",
                                           "evaluate", "holds", "chosen", "CAST", "type_ok", "row_errors", "keep_state_changes", "csv_value"])
           + "\n\n\n" + extract("harmonize.py", ["sort_key"])
           + "\n\n\n" + extract("build_identity.py", ["NAMESPACE", "HOP", "FLOOR", "customer_id", "resolve"])
@@ -293,6 +293,9 @@ s3.put_object(Bucket=BUCKET, Key=report_key, Body=json.dumps(
     {"client": CLIENT, "load_date": LOAD_DATE, "stage": "curated_domain", "tables": summary,
      "identity_status": dict(status), "load_notes": dict(report)}, indent=2).encode())
 print(f"report s3://{BUCKET}/{report_key}")
+unmapped = {k: v for k, v in report.items() if k.startswith("value not in map")}
+if unmapped:                     # a raw value no value map knows: never guessed, the run stops (add it to value_maps)
+    raise SystemExit(f"raw values not in their value map: {unmapped}")
 '''
 
 CHECK = """
