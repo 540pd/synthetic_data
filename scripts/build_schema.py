@@ -188,10 +188,6 @@ HARMONIZED_META = {
                          "primary_key": ["order_number"],
                          "foreign_keys": [{"column": "customer_id", "references": "salesforce_user.customer_id",
                                            "note": "Resolved via customerauthorizedbyid -> contact; empty when no match"}]},
-    "pega_data": {"source": "pega_data (Pega customer service)", "grain": "one row per service request x consumer",
-                  "primary_key": ["service_request_id", "consumer_email"],
-                  "foreign_keys": [{"column": "customer_id", "references": "salesforce_user.customer_id",
-                                    "note": "Resolved via consumer_email -> contact/user email; empty when no match"}]},
     "social_interactions": {"source": "social_interactions (social listening)", "grain": "one row per social post",
                             "primary_key": ["social_post_id"]},
     "google_trends": {"source": "google_trends", "grain": "one row per keyword x market x month",
@@ -222,7 +218,7 @@ HARMONIZED_META = {
                                             {"column": "social_post_id", "references": "social_interactions.social_post_id"}]},
 }
 COMMON_FK = [{"column": "customer_id", "references": "salesforce_user.customer_id"}]
-PRODUCT_FK_NOTE = "product_key / brand / sub_brand are conformed product attributes shared by salesforce_order, pega_data, clickstream_events and social_interactions."
+PRODUCT_FK_NOTE = "product_key / brand / sub_brand are conformed product attributes shared by salesforce_order, clickstream_events and social_interactions (Pega: pega_service_request contract)."
 
 if LAYER == "harmonized":
     HARM = ROOT / "data" / "harmonized"

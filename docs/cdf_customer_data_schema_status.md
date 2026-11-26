@@ -89,8 +89,8 @@ The four seed tables feed the sample builders and validation only. Each now has 
 | customer | profile\_attribute | individual × attribute × value × valid\_from | individual\_id, attribute\_name, attribute\_value, valid\_from | Contact |
 | customer | loyalty\_membership | individual × programme × state | membership\_id, valid\_from | Contact |
 | customer | login | one login account per source | login\_id | User |
-| customer | identity\_link | identifier × namespace × observing source | client\_id, id\_namespace, id\_value, source\_system, source\_object | Contact, User, Order, clickstream |
-| customer | customer\_identity\_map | one row per identifier, resolved | client\_id, id\_namespace, id\_value | identity\_link |
+| customer (identity stage, working data) | identity\_link | identifier × namespace × observing source | id\_namespace, id\_value, source\_system, source\_object | Contact, User, Order, clickstream, Pega |
+| customer | customer\_identity\_map | one row per identifier, resolved | id\_namespace, id\_value | identity\_link |
 | customer | customer\_registry | one row per customer | customer\_id | customer\_identity\_map |
 | commerce | product | one product (SKU) per source | product\_id | Product2 |
 | commerce | product\_claim | product × claim type × claim | product\_id, claim\_type, claim | Product2 |
@@ -98,8 +98,9 @@ The four seed tables feed the sample builders and validation only. Each now has 
 | commerce | sales\_order\_line | one order line per source | order\_line\_id | OrderItem |
 | engagement | digital\_session | one visit per source | session\_id | clickstream |
 | engagement | digital\_event | one event, duplicate deliveries collapsed | event\_id | clickstream |
+| engagement | service\_case | one service request per source | case\_id | Pega service request |
 
-Pega, Sprinklr and Google Trends are parked and left out of this model. The curated signals tables are built from these domain tables and are not shown here.
+Pega has been in scope since 2026-11-26 (decision OD18): its service requests become engagement.service\_case, with customer\_id from the identity stage (see [Pega consumer care](pega_consumer_care.md)). Sprinklr and Google Trends are still parked and left out of this model. The curated signals tables are built from these domain tables and are not shown here.
 
 ### Golden layer (proposed)
 
@@ -136,12 +137,12 @@ The full column-level model is in `data_model/CDF_Data_Model_Detailed.xlsx`, wit
 
 | Layer | Tables | Built | Parked | Columns detailed |
 | --- | --- | --- | --- | --- |
-| Seed | 4 | 4 | 0 | 58 |
-| Raw | 9 | 6 | 3 | 391 |
-| Harmonized | 6 | 6 | 0 | 290 |
-| Curated | 21 | 21 | 0 | 348 |
-| Golden | 4 | 4 | 0 | 216 |
-| Total | 44 | 41 | 3 | 1,303 |
+| Seed | 4 | 4 | 0 | 57 |
+| Raw | 9 | 7 | 2 | 428 |
+| Harmonized | 7 | 7 | 0 | 275 |
+| Curated | 23 | 23 | 0 | 413 |
+| Golden | 4 | 4 | 0 | 248 |
+| Total (workbook v3.2, 2026-11-26) | 47 | 45 | 2 | 1,421 |
 
 Version 2.0 (2026-11-24) adds the conceptual and business views. The golden layer is built: customer\_360, customer\_need\_state, customer\_audience and customer\_features. Version 2.1 (2026-11-25) adds column-level change and usage tracking across every hop:
 
@@ -259,10 +260,10 @@ Salesforce customer data is proven end to end; five sources, the generic engine 
 | 1 | Canonical customer model v0.4.0 (7 entities) | — | Done |
 | 2 | Salesforce → canonical mapping + value maps + checker | 1 | Done |
 | 3 | Salesforce sample regenerated to contract + HS01 seed manifest | 2 | Done |
-| 4 | Raw contracts for the next sources, in HS01 evidence order: clickstream → Orders (+ order\_item, product) → Pega → Sprinklr / Google Trends; seed their HS01 behaviour | 3 | In progress |
+| 4 | Raw contracts for the next sources, in HS01 evidence order: clickstream → Orders (+ order\_item, product) → Pega → Sprinklr / Google Trends; seed their HS01 behaviour. Pega done 2026-11-26 (contract pega\_service\_request); Sprinklr and Google Trends parked | 3 | In progress |
 | 5 | Generic harmonize engine from `apply_mapping.py`, with a declarative source-repair hook; retire `harmonize.py`; regenerate `data/harmonized` | 4 | Done |
 | 6 | Identity resolution (fills customer\_id, anchor, match rule) and golden `customer_360` | 5 | Done |
-| 7 | Re-point `use_case_variable_map.csv` at canonical attributes | 1 | Not started |
+| 7 | Re-point `use_case_variable_map.csv` at canonical attributes. Pega rows re-pointed 2026-11-26 (pega\_service\_request, service\_case, customer\_service\_monthly, with the use cases each attribute feeds) | 1 | In progress |
 | 8 | Detailed workbook generated (CDF\_Data\_Model\_Detailed.xlsx); `ERDs per layer and table-level lineage generated in data_model/erd/; CDF_Data_Model.xlsx archived (2026-11-25)` | 4 | In progress |
 
 Step 4a (clickstream raw) done 2026-11-22: web-analytics standard dictionary + cpg\_demo custom-dimension registry (contract v1.0.0, 74 leaf fields, nested NDJSON); CRM profile fields dropped from the extract; shared product catalogue (coffee removed); 1,519 events / 343 visits with stable gaClientId, 30 anonymous browsers and 4 anonymous-then-login stitching cases. HS01: all 15 positives show 3+ return visits in Apr–Jun mixing indulgence, balance and nutrition content with no purchase; all 10 negative controls purchase. Contract flags only the deliberate defects (13 numeric gaClientId, 6 duplicate events). Next: engagement canonical model + clickstream mapping.

@@ -19,7 +19,7 @@ The Glue jobs do not reimplement the pipeline. Each job downloads the code bundl
 | 7. Golden | customer\_360, need state, audiences, features | Glue job `cdf-golden` |
 | 8. Query | Typed views over every table | Athena |
 
-**Verified:** the full pipeline run through the Glue job code against a local stand-in for the bucket reproduces all 36 published tables of the reference build byte for byte (plus the identity stage's working data under curated/_identity/); this runs in the test suite (`datagen/tests/test_aws.py`).
+**Verified:** the full pipeline run through the Glue job code against a local stand-in for the bucket reproduces all 37 published tables of the reference build byte for byte (plus the identity stage's working data under curated/_identity/); this runs in the test suite (`datagen/tests/test_aws.py`). Pega's harmonized table is built from raw, so `aws/bootstrap.py` now loads only Sprinklr and Google Trends as frozen inputs.
 
 ## Current way of working: notebooks on S3 (2026-11-26)
 
@@ -33,7 +33,7 @@ The pipeline currently runs as AWS Glue notebooks directly on S3, from aws/noteb
 | 4 | cdf_curated_to_golden.ipynb | curated | golden |
 | – | cdf_test_harmonized2curated.ipynb | harmonized | the same as 2, with dated file names (<entity>_<yyyymmdd>.csv) |
 
-Since 2026-11-26 identity resolution runs before the curated domain (in the pipeline as the identity stage, in notebook 2 as its first step), and web consent keeps only changes of state. After any change to the model or pipeline, the notebooks are regenerated with aws/notebooks/build/ and checked against the reference build.
+Since 2026-11-26 identity resolution runs before the curated domain (in the pipeline as the identity stage, in notebook 2 as its first step), and web consent keeps only changes of state. Pega is in all of them since 2026-11-26: notebook 1 harmonizes pega_data_<yymmdd>_1.csv (the export's duplicate request rows go to quarantine), notebook 2 resolves cases by email and phone and writes engagement/service_case, notebook 3 writes customer_service_monthly and the care evidence, and notebook 4 adds the care columns to customer_360 and the activation guard (suppression_reason) to customer_audience. After any change to the model or pipeline, the notebooks are regenerated with aws/notebooks/build/ and checked against the reference build.
 
 ## S3 layout
 
@@ -42,7 +42,7 @@ One bucket, one prefix for the CDF (default `cdf`). Every harmonized, curated an
 | Prefix | Holds |
 | --- | --- |
 | `cdf/raw/<source hierarchy>/<file>` | Raw extracts exactly as delivered (CSV, User JSON, clickstream NDJSON); the extract date is in the file name |
-| `cdf/harmonized/<table>/load_date=YYYY-MM-DD/<table>.csv` | Harmonized tables (6 in scope, plus the frozen parked Pega, Sprinklr and Trends inputs) |
+| `cdf/harmonized/<table>/load_date=YYYY-MM-DD/<table>.csv` | Harmonized tables (7 in scope, including Pega pega_service_request since 2026-11-26, plus the frozen parked Sprinklr and Trends inputs) |
 | `cdf/curated/<table>/load_date=YYYY-MM-DD/<table>.csv` | Curated domain, identity, market and signal tables (25) |
 | `cdf/golden/<table>/load_date=YYYY-MM-DD/<table>.csv` | customer\_360, customer\_need\_state, customer\_audience, customer\_features |
 | `cdf/<layer>/_quarantine/<table>/load_date=.../` | Rows that failed their schema, with the reason |

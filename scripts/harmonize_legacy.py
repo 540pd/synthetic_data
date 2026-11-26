@@ -1,7 +1,6 @@
 """LEGACY - superseded by scripts/harmonize.py (contract + mapping driven) for Salesforce contact / user / order and
-clickstream. Kept only as the record of how the Pega, Sprinklr and Google Trends harmonized files were produced.
-DO NOT RUN: the Salesforce sample now follows the consumer contracts, so this script would mis-link Pega cases
-(its email crosswalk uses Contact.OwnerId) and overwrite retired files. Run with --i-know-this-is-legacy to override.
+clickstream, and since 2026-11-26 for Pega (contract pega_service_request). Kept only as the record of how the
+Sprinklr and Google Trends harmonized files were produced. DO NOT RUN: it would overwrite retired files. Run with --i-know-this-is-legacy to override.
 """
 import sys as _sys
 if "--i-know-this-is-legacy" not in _sys.argv:
@@ -21,7 +20,6 @@ Harmonization rules
     - contact         : OwnerId (1:1 with contact Id)
     - clickstream     : userProperties.userid
     - salesforce_order: customerauthorizedbyid -> contact Id -> customer_id
-    - pega            : consumer_email -> contact/user email -> customer_id
   Unmatched rows keep an empty customer_id (lookups only see sample data).
 * Each table keeps its own record key (order_number, service_request_id,
   event_id/visit_id, social_post_id) for counting / de-duplication.
@@ -176,7 +174,6 @@ def fix_user_address(u):
 p_contact = find("contact_", ".csv")
 p_user = find("salesforce_user_", ".json")
 p_order = find("salesforce_order_", ".csv")
-p_pega = find("pega_data_", ".csv")
 p_social = find("social_interactions_", ".csv")
 p_trends = find("google_trends_", ".csv")
 p_click = find("clickstream_events_", ".ndjson")
@@ -291,37 +288,7 @@ for r in (dict(zip(oh, x)) for x in orr):
     })
 write_csv(p_order, cols, rows)
 
-# ---------------------------------------------------------------- pega
-ph, pr = read_csv(p_pega)
-cols = ["service_request_id", "customer_id", "created_date", "contact_channel", "contact_channel_detail",
-        "product_key", "brand", "sub_brand", "sector", "product_kic_num", "plant_location", "lot_number",
-        "shop_point", "reason_type", "reason_category", "reason_code", "verbatim",
-        "consumer_first_name", "consumer_last_name", "consumer_email", "consumer_phone",
-        "consumer_city", "consumer_state"]
-rows, seen = [], set()
-for r in (dict(zip(ph, x)) for x in pr):
-    key = tuple(r.values())
-    if key in seen:          # drop exact duplicate rows only
-        continue
-    seen.add(key)
-    addr = clean(r["consumer_address"]) or ""
-    m = re.match(r"^(.*)\s+([A-Z]{2})$", addr)
-    rows.append({
-        "service_request_id": clean(r["service_request_id"]),
-        "customer_id": email_to_cust.get(norm_email(r["consumer_email"])),
-        "created_date": to_date(r["service_request_created_on"]),
-        "contact_channel": clean(r["contact_origin_l1_desc"]), "contact_channel_detail": clean(r["contact_origin_l2_desc"]),
-        "product_key": clean(r["product_description"]), "brand": clean(r["product_brand"]),
-        "sub_brand": clean(r["product_sub_brand"]), "sector": clean(r["sector"]),
-        "product_kic_num": clean(r["product_kic_num"]), "plant_location": clean(r["plant_location"]),
-        "lot_number": clean(r["lot_number"]), "shop_point": clean(r["shop_point_description"]),
-        "reason_type": clean(r["reason_code_level_0"]), "reason_category": clean(r["reason_code_category"]),
-        "reason_code": clean(r["reason_code"]), "verbatim": clean(r["verbatim"]),
-        "consumer_first_name": clean(r["consumer_first_name"]), "consumer_last_name": clean(r["consumer_last_name"]),
-        "consumer_email": clean(r["consumer_email"]), "consumer_phone": clean(r["consumer_phone"]),
-        "consumer_city": m.group(1) if m else (addr or None), "consumer_state": m.group(2) if m else None,
-    })
-write_csv(p_pega, cols, rows)
+# ---------------------------------------------------------------- pega: removed (now scripts/harmonize.py, contract pega_service_request)
 
 # ---------------------------------------------------------------- social
 sh, sr = read_csv(p_social)

@@ -1,15 +1,15 @@
 # CDF Synthetic Data Generation
 
-Snapshot of the Claude Doc [CDF Synthetic Data Generation](https://claude.ai/artifact/6wq7Gij2fp35pV9cGp2Fap), exported 2026-11-24 after the final regression. The live doc is updated as work progresses; see [README](README.md).
+Snapshot of the Claude Doc [CDF Synthetic Data Generation](https://claude.ai/artifact/6wq7Gij2fp35pV9cGp2Fap), exported 2026-11-26. The live doc is updated as work progresses; see [README](README.md).
 
 How the CDF test data is created: one spec per customer profile becomes realistic US raw data for Salesforce and web analytics, checked by validation gates before the pipeline must find the expected Hidden Signal.
 
 ## Purpose and principles
 
-The data exists to prove that the CDF finds each Hidden Signal in data that looks like a real US client's, and ignores look-alikes. Every customer belongs to one of 18 profiles (see [Segments and seed profiles](segments_and_profiles.md)); each profile is a spec, and the spec is the only source of truth for its data.
+The data exists to prove that the CDF finds each Hidden Signal in data that looks like a real US client's, and ignores look-alikes. Every customer belongs to one of 20 profiles (see [Segments and seed profiles](segments_and_profiles.md); P19 and P20 were added for stock-outs and consumer care); each profile is a spec, and the spec is the only source of truth for its data.
 
 - **Spec-driven.** One YAML spec per profile states who the customers are, what they do month by month, the constraints they must meet, and what the pipeline must conclude. Code never hard-codes a profile.
-- **Raw looks delivered.** Files follow the raw source contracts exactly: Salesforce Contact and Order as CSV, User as REST-style JSON, web analytics as nested NDJSON, one daily full extract per source.
+- **Raw looks delivered.** Files follow the raw source contracts exactly: Salesforce Contact, Product2, Order and OrderItem as CSV, User as REST-style JSON, web analytics as nested NDJSON, Pega service requests as CSV, one daily full extract per source.
 - **Realistic US behaviour.** Activity follows local time zones, weekly and daily rhythms, replenishment cycles, the 2026 US holiday calendar and product seasons.
 - **Deterministic.** The same specs always produce byte-identical files: every random draw is seeded by profile, user and attempt.
 - **Ground truth outside raw.** Persona, profile and expected answer live in the seed manifest, used only for validation, never as a pipeline input.
@@ -232,6 +232,29 @@ Every reduction order has IsReductionOrder = true, OriginalOrderId pointing at t
 
 **Gates.** Plausibility PL10 and PL11 accept negative reduction orders. New PL14 checks that the original is an earlier sale of the same buyer, PL15 that no more units are returned than were bought, and PL16 that each line points at the original line with the same product. Realism adds R13 (cancellations), R14 (snack credits), R15 (beauty returns), R16 (melting in summer) and R17 (median 5.3 days to return); all pass.
 
+## Consumer care (Pega)
+
+Added 2026-11-26 (datagen/care.py, config care:). Service requests are generated inside each customer's own draw, after their orders and refunds, so care, refunds and orders always agree. The extract is pega\_data\_<yymmdd>\_1.csv in the client's Pega export format (contract pega\_service\_request).
+
+| Kind | Who | Rule |
+| --- | --- | --- |
+| Credit cases | Any customer | Every credit raised by customer care (damaged, missing, wrong item, melted, stale) has its case, 5–120 minutes before the refund, on the same order and product |
+| Return requests | Beauty buyers | A beauty return handled by customer care starts as a return request |
+| Segment patterns | From the spec's care: list | Each pattern names a phase, a Pega reason, a product (favourite, family\_pack or ordered), a number of cases, and optionally with\_credit (the case also creates its refund) or last\_month. P04, P09, P13, P14, P15, P16 and P20 use them |
+| Background | Any customer | A product or price question (0.8% a month) and a compliment about the favourite (0.4% a month) |
+| Follow-ups | Complaints open over 2 days | 35% are chased by the consumer: a new request with parent\_service\_request\_id |
+| Not in the CRM | 12 retail consumers | One case for each reason that fits a shop purchase; they stay unresolved |
+
+**Lifecycle.** Each case carries the Pega standard status on the extract date: taste and bloom complaints are investigated with the lot (Pending-Investigation, 5–18 days); 30% of return requests and packaging complaints wait on the consumer (Pending-Customer); 10% of questions and packaging complaints are never answered back (Resolved-Withdrawn, No Action); bloom is resolved with a Replacement. Lifecycle and wording draws use their own random stream seeded by the case, so adding them moves no order or refund.
+
+**How consumers present themselves.** The agent records what the consumer gives: no email on 40% of calls, another email 8%, capitals 6%, no phone on 30% of digital contacts. Two request rows are repeated with another consumer's details, the export defect seen in the client's first sample; the contract declares it (expected\_defects) and harmonize quarantines the copies.
+
+**Verbatims.** Two to four sentences per reason, some naming the order number, with greetings and sign-offs that fit the kind of contact.
+
+**Constraints and expectations.** Specs constrain care counts per phase and category (for example window.care\_delivery\_cases >= 2 for P20). Supporting care evidence may be missed when a case cannot be tied to the customer; identity\_tolerance in expect allows this for up to 20% of a profile's users, and the test checks every miss against an unresolved case.
+
+**Gates.** Realism R19 care contacts per online sale (1–10%; 9.1%) and R20 customer-care credits with a case (95–100%; 100%). Plausibility PL21–PL27: closed after opened; status and resolution agree; order reference and product SKU exist; a case about an order follows it; every care refund follows a complaint case; a follow-up's parent exists and is earlier. Tests in datagen/tests/test\_pega\_raw.py check each segment's pattern, the lifecycle, follow-ups, the callers and the verbatims in the raw extract.
+
 ## How to run it and add a profile
 
 One-time setup creates the project's Python 3.12 environment with the pinned packages (pydantic, PyYAML, Faker, numpy, jsonschema, pytest):
@@ -290,3 +313,5 @@ HS01 and HS04 are verified from raw through golden (210 tests pass): P01 10 HS01
 | P16 Settled Loyalist | Control | 10 | Verified end to end | All 10 none; holiday baskets no longer trip pack mix or co-purchase (seasonal baseline) |
 | P17 Promo-Driven Family Shopper | Control | 10 | Verified end to end | Orders cluster in FAMILY20 holiday windows, phone orders included. Exposed the weak status rule (all 10 were 'supported'); now all 10 none with the seasonal baseline |
 | P18 Anonymous Explorer | Identity control | 10 browsers | Verified end to end | 10 anonymous browsers (no Contact, never logged in): resolve to anonymous customers on their GA client id; 8 HS01 partial at low confidence, 2 none; never supported, in no audience |
+
+Added later (2026-11-25 and 2026-11-26): P19 Stocked-Out Family Shopper (control, 10 users) never reaches supported although shipped family packs fall during the stock-out; P20 Service-Hit Shopper (control, 10 users) is HS05 counter for all 10 and never joins the HS05 audience. Consumer care adds one supporting item for P04, P09, P13, P15 (all 10) and P14 (9 of 10). The full suite has 686 tests.

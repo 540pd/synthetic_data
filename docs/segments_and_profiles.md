@@ -1,8 +1,8 @@
 # Segments and seed profiles
 
-Snapshot of the "Segments & profiles" tab of the Claude Doc [CDF Customer Data Schema — Status](https://claude.ai/artifact/N278hi3tNujqAwHQEfM8Ak), exported 2026-11-24 after the final regression. The profile cards are the design; "As built" at the end records the generated data and where it differs. See [CDF Synthetic Data Generation](synthetic_data_generation.md) for how each profile is built.
+Snapshot of the "Segments & profiles" tab of the Claude Doc [CDF Customer Data Schema — Status](https://claude.ai/artifact/N278hi3tNujqAwHQEfM8Ak), exported 2026-11-26 (P19 and P20 added after the final regression). The profile cards are the design; "As built" at the end records the generated data and where it differs. See [CDF Synthetic Data Generation](synthetic_data_generation.md) for how each profile is built.
 
-Eighteen profiles turn the use cases into testable customers: 15 need-state profiles across 8 Hidden Signals plus 3 controls, totalling 50 known customers and about 10 anonymous browsers. Each profile states its foundation segment, zero-party profile, behaviour in the baseline (Jan–Mar 2026) and window (Apr–Jun 2026), the evidence it must and must not trigger, and the golden output expected for it.
+Twenty profiles turn the use cases into testable customers: 15 need-state profiles across 8 Hidden Signals plus 5 controls (P19 and P20 added for stock-outs and consumer care). The cards below were designed for 50 known customers and about 10 anonymous browsers; the build has 10 users per profile (190 known, 10 anonymous). Each profile states its foundation segment, zero-party profile, behaviour in the baseline and window, the evidence it must and must not trigger, and the golden output expected for it (dates as built are in "As built").
 
 ## Overview
 
@@ -28,7 +28,9 @@ Every use case has a positive profile and at least one contrast profile, so the 
 | P16 | Settled Loyalist | — | Control | — (no change) | 4 |
 | P17 | Promo-Driven Family Shopper | — | Control | — (promotion explains change) | 4 |
 | P18 | Anonymous Explorer | identity | Control | — (not attributable until login) | \~10 browsers |
-|  | **Total** |  |  |  | **50 known + \~10 anonymous** |
+| P19 | Stocked-Out Family Shopper | — | Control (realism gap G01, added 2026-11-25) | — (a stock-out explains what ships) | 10 |
+| P20 | Service-Hit Shopper | — | Control (consumer care, added 2026-11-26) | — (delivery failures explain buying less) | 10 |
+|  | **Total** |  |  |  | **Cards: 50 known + \~10 anonymous. Built: 10 per profile, 190 known + 10 anonymous** |
 
 Decided 2026-11-24: every profile is generated with 10 users (P18: 10 anonymous browsers), so 170 known customers in total. The Customers column above is the original 50-customer allocation and is kept only for reference; it still shows each profile's relative weight.
 
@@ -308,6 +310,47 @@ These profiles must produce no Hidden Signal. They catch false positives from st
 | Must trigger | Nothing at customer level while anonymous; after login, the attached history counts toward that customer's evidence |
 | Golden output | customer\_type anonymous; never in an activation audience |
 
+## Realism controls (added after the final regression)
+
+Two controls added when the data gained stock-outs (realism gap G01) and consumer care (Pega). Each looks like a positive on one source and is explained by another, so the model must not flag it.
+
+### P19 Stocked-Out Family Shopper — control (10)
+
+| Field | Value |
+| --- | --- |
+| Personas | loyal_family_shopper (7), brand_advocate (3) |
+| Foundation segment | Active, steady · family households · cookies family pack · rewards silver / gold · can_email |
+| Behaviour | The family cookie pack on every order, three orders a month in baseline and window. In the window the pack is out of stock for six weeks (2026-08-10 to 2026-09-20): the warehouse ships two sharing packs instead, or refunds the line. What ships changes; what the customer ordered does not |
+| Must trigger | Nothing. Must not: HS02_ORD_FAMILY_PACK_DECLINE, HS05_ORD_FAVOURITE_DECLINING, HS05_COUNTER_CATEGORY_EXIT, HS01 pack mix, co-purchase, theme mix or declared balance |
+| Golden output | No use case supported; confidence none or low |
+
+### P20 Service-Hit Shopper — control (10)
+
+| Field | Value |
+| --- | --- |
+| Personas | indulgence_seeker (5), brand_advocate (5) |
+| Foundation segment | Active · chocolate favourite · rewards gold · can_email |
+| Behaviour | Looks like P15 on orders and web: chocolate three times a month in the baseline, half as often in the window, while treat and gifting content continues with a little balance. But in the window two or three orders arrive damaged or with an item missing; each is reported to consumer care and refunded. No complaint about the product itself |
+| Must trigger | HS05_COUNTER_SERVICE_FAILURE (counter). Must not: HS05_CARE_FAVOURITE_QUALITY |
+| Golden output | HS05 not supported (counter); never in hs05_fading_favourites; primary use case not HS05 |
+
+## Consumer care by profile
+
+Pega cases follow each customer's behaviour and segment. Care evidence is supporting only (plus one counter), so no use case depends on care alone.
+
+| Profile | Care pattern | Evidence |
+| --- | --- | --- |
+| P04 Values-Led Switcher | A sourcing, certification or recyclability question in the window | HS04_CARE_SOURCING_QUESTIONS (supporting) |
+| P09 Ritual Adapter | "The family pack is too big for us now", in the window | HS02_CARE_LARGE_PACK_FIT (supporting) |
+| P13 Undecided Comparer | One or two comparison questions and an ingredients question in the window | HS09_CARE_COMPARISON_QUESTIONS (supporting) |
+| P14 Life-Stage Shifter | "Is it suitable for a young child?", in the window | HS10_CARE_SUITABILITY_QUESTIONS (supporting) |
+| P15 Fading Favourite | A taste complaint about the favourite in the last baseline month, before buying fades | HS05_CARE_FAVOURITE_QUALITY (supporting) |
+| P16 Settled Loyalist | A compliment about the favourite in the baseline, sometimes again in the window | None: compliments only feed customer_360 |
+| P20 Service-Hit Shopper | Two or three delivery failures in the window, each refunded | HS05_COUNTER_SERVICE_FAILURE (counter) |
+| Everyone | A case for every customer-care refund or return; a small chance of a product question (0.8% a month) or a compliment (0.4% a month) | Only through the rules above |
+
+Supporting care evidence can be missed when a consumer gives care an email and phone the CRM does not know (as for one P14 customer). Specs allow this for up to 20% of a profile's users (identity_tolerance), and a test checks each miss against an unresolved case. Details are in [Pega consumer care](pega_consumer_care.md).
+
 ## What the model needs
 
 Most of these profiles fit the current schema. The additions are catalogue rows, two content tags and one seed column; no new source is needed.
@@ -326,7 +369,7 @@ Volume (decided 2026-11-24): 10 users per profile, wave 2 included, so 170 known
 
 ## As built (final regression, 2026-11-24)
 
-All 18 profiles are generated from specs and verified raw → harmonized → curated → golden. Each positive profile fills exactly its own audience (8 audiences × 10 customers); controls and negative controls are in none.
+All 20 profiles are generated from specs and verified raw → harmonized → curated → golden (P19 added 2026-11-25, P20 2026-11-26). Each positive profile fills exactly its own audience (8 audiences × 10 customers); controls and negative controls are in none.
 
 | Profile | Reading in golden |
 | --- | --- |
@@ -335,9 +378,9 @@ All 18 profiles are generated from specs and verified raw → harmonized → cur
 | P11 | HS03 supported, medium confidence (beginner routine content also reads as HS08) |
 | P15 | HS05 supported, medium confidence, HS01 the alternative (as designed) |
 | P03 | HS01 and HS04 both supported: ambiguous, low confidence, no audience |
-| P02, P10 | Counter-evidence: HS01 counter (P02), HS02 counter (P10) |
+| P02, P10, P20 | Counter-evidence: HS01 counter (P02), HS02 counter (P10), HS05 counter from service failures (P20) |
 | P05, P08 | Partial only, low confidence |
-| P07, P12, P16, P17 | None or low; never supported |
+| P07, P12, P16, P17, P19 | None or low; never supported |
 | P18 | Anonymous customers; never supported, never activatable |
 
 Where the build differs from the profile cards above:
@@ -351,3 +394,6 @@ Where the build differs from the profile cards above:
 - P13 has no HS09 order evidence of its own beyond hesitation (orders falling while the cart fills).
 - P14 records the life-stage change on the Contact (snapshot shows the new values, dated by Life\_Stage\_Updated\_Date\_\_c).
 - P18 browsers never log in; customers who log in after anonymous browsing are covered by P11.
+- P19's stock-out substitutions keep the ordered product (Substituted_For__c), so pack and favourite rules read what was ordered.
+- Consumer care: each positive with a care pattern gains one supporting item; P20 is counter for HS05. One P14 customer's suitability question cannot be tied to them (another email, no phone); HS10 stays supported.
+- Activation: an audience member with an open care complaint stays in the audience but is not activatable (suppression_reason open_care_complaint): one HS02 member today.

@@ -1,4 +1,5 @@
-"""Build data_model/use_case_mapping/use_case_variable_map.csv (HS01 granular attribute map).
+"""Build data_model/use_case_mapping/use_case_variable_map.csv (HS01 granular attribute map, plus the consumer-care
+attributes of Pega with the use cases each one feeds; a row's use case defaults to HS01).
 
 Usage: python scripts/build_use_case_map.py
 """
@@ -14,7 +15,7 @@ EV = {
     "Sprinklr": "Conversation combining enjoyment, guilt, balance, 'treat', restriction fatigue and self-permission.",
     "Web / App": "Repeated movement between indulgence content, serving/occasion content and nutrition information; return visits without a settled path.",
     "Orders": "Continued treat-category purchasing with changing frequency, pack mix or co-purchase patterns rather than simple category exit.",
-    "Pega": "Questions or complaints may reveal confusion about portion, suitability or changing expectations (use with other sources).",
+    "Pega": "Consumer-care contacts (complaints, questions, compliments) about products and orders, tied to the customer through the email or phone given to care; supporting evidence and one counter, never core.",
     "Salesforce": "Identity and linkage layer; cohort context (who the consumers are).",
     "Synthetic test design": "Negative controls and ambiguous cases so confidence and explanation can be tested.",
 }
@@ -83,15 +84,28 @@ R = [
     ("Orders", H, "product", "indulgence_tier", "mapping", "signal", "add_to_sample", "NEW table: indulgent | classic | better_for_you (taxonomy mapping on sub_brand)"),
     ("Orders", H, "product", "category", "mapping", "context", "add_to_sample", "cookies | chocolate | beauty"),
     ("Orders", H, "product", "nutrition_claims", "mapping", "context", "add_to_sample", "Product hypothesis only - guardrail: 'low sugar' is not the answer"),
-    # ---------------- Pega
-    ("Pega", H, "pega_data", "service_request_id", "granular", "provenance", "exists", ""),
-    ("Pega", H, "pega_data", "customer_id", "granular", "linkage", "update_sample_values", "Seed native customer id (79% via email today)"),
-    ("Pega", H, "pega_data", "created_date", "granular", "signal", "exists", ""),
-    ("Pega", H, "pega_data", "verbatim", "granular", "signal", "update_sample_values", "Seed portion / suitability / expectation text e.g. 'is one bar a reasonable daily treat?'"),
-    ("Pega", H, "pega_data", "reason_type", "granular", "context", "exists", "Inquiry vs Complaint"),
-    ("Pega", H, "pega_data", "reason_code", "granular", "context", "update_sample_values", "Add codes e.g. Portion / Serving Question, Suitability / Ingredients"),
-    ("Pega", H, "pega_data", "sub_brand", "granular", "context", "exists", ""),
-    ("Pega", H, "pega_data", "inquiry_topic", "granular", "signal", "add_to_sample", "portion | suitability | nutrition | expectation_change"),
+    # ---------------- Pega (consumer care): the use cases each attribute feeds; status exists = built and tested
+    ("Pega", H, "pega_service_request", "service_request_id", "granular", "provenance", "exists", "Pega request id; source_record_id of service_case", "HS02; HS04; HS05; HS09; HS10"),
+    ("Pega", H, "pega_service_request", "parent_service_request_id", "granular", "context", "exists", "Set on a follow-up: the request it chases (service_case.parent_case_id)", "HS02; HS04; HS05; HS09; HS10"),
+    ("Pega", H, "pega_service_request", "service_request_created_on", "granular", "signal", "exists", "Puts the contact in its month (baseline / window)", "HS02; HS04; HS05; HS09; HS10"),
+    ("Pega", H, "pega_service_request", "status", "mapping", "context", "exists", "open | pending | resolved | withdrawn (map case_status)", "activation"),
+    ("Pega", H, "pega_service_request", "case_type", "mapping", "signal", "exists", "complaint | enquiry | compliment (map case_type)", "HS02; HS04; HS05; HS09; HS10"),
+    ("Pega", H, "pega_service_request", "reason_category", "mapping", "signal", "exists", "delivery | quality | packaging | product_information | price | sustainability | suitability | ... (map case_reason_category)", "HS02; HS04; HS05; HS09; HS10"),
+    ("Pega", H, "pega_service_request", "reason", "mapping", "signal", "exists", "Pega reason leaf, e.g. taste_changed, pack_too_large, product_comparison (map case_reason)", "HS02; HS04; HS05; HS09; HS10"),
+    ("Pega", H, "pega_service_request", "resolution", "mapping", "context", "exists", "refund | replacement | coupon | return_label | information | none", "HS02; HS04; HS05; HS09; HS10"),
+    ("Pega", H, "pega_service_request", "verbatim", "granular", "context", "exists", "The consumer's words; kept for reading, not used by any rule", "HS02; HS04; HS05; HS09; HS10"),
+    ("Pega", H, "pega_service_request", "product_sku", "granular", "linkage", "exists", "Joins product: favourite category (HS05), family pack (HS02)", "HS02; HS05"),
+    ("Pega", H, "pega_service_request", "order_reference", "granular", "linkage", "exists", "Joins sales_order: service failures counted once per order with its refund", "HS05"),
+    ("Pega", H, "pega_service_request", "consumer_email", "granular", "linkage", "exists", "Identity: exact match to the CRM email, else linked through the phone on the case", "HS02; HS04; HS05; HS09; HS10"),
+    ("Pega", H, "pega_service_request", "consumer_phone", "granular", "linkage", "exists", "Identity: E.164 with the consumer's country; resolves calls without an email", "HS02; HS04; HS05; HS09; HS10"),
+    ("Pega", C, "service_case", "customer_id", "derived", "linkage", "exists", "Stamped by the identity stage; empty for consumers not in the CRM", "HS02; HS04; HS05; HS09; HS10"),
+    ("Pega", C, "customer_service_monthly", "favourite_quality_complaints", "derived", "signal", "exists", "HS05_CARE_FAVOURITE_QUALITY (taste / bloom about the favourite)", "HS05"),
+    ("Pega", C, "customer_service_monthly", "favourite_service_failures", "derived", "signal", "exists", "HS05_COUNTER_SERVICE_FAILURE (counter: delivery failures on the favourite)", "HS05"),
+    ("Pega", C, "customer_service_monthly", "large_pack_packaging_complaints", "derived", "signal", "exists", "HS02_CARE_LARGE_PACK_FIT (family / sharing pack too big)", "HS02"),
+    ("Pega", C, "customer_service_monthly", "product_questions", "derived", "signal", "exists", "HS09_CARE_COMPARISON_QUESTIONS (two or more in the window)", "HS09"),
+    ("Pega", C, "customer_service_monthly", "sourcing_questions", "derived", "signal", "exists", "HS04_CARE_SOURCING_QUESTIONS", "HS04"),
+    ("Pega", C, "customer_service_monthly", "suitability_questions", "derived", "signal", "exists", "HS10_CARE_SUITABILITY_QUESTIONS", "HS10"),
+    ("Pega", "golden", "customer_360", "has_open_complaint", "derived", "activation", "exists", "Holds activation (customer_audience.suppression_reason = open_care_complaint)", "activation"),
     # ---------------- Salesforce
     ("Salesforce", H, "contact", "customer_id", "granular", "linkage", "exists", "Identity hub"),
     ("Salesforce", H, "contact", "birthdate", "granular", "context", "exists", "Age cohort"),
@@ -109,8 +123,8 @@ cols = ["use_case", "source_platform", "brief_evidence", "layer", "table", "colu
 with (OUT / "use_case_variable_map.csv").open("w", encoding="utf-8-sig", newline="") as f:
     w = csv.writer(f)
     w.writerow(cols)
-    for src, layer, table, col, atype, role, status, notes in R:
-        w.writerow(["HS01", src, EV[src], layer, table, col, atype, role, status, notes])
+    for src, layer, table, col, atype, role, status, notes, *uc in R:
+        w.writerow([uc[0] if uc else "HS01", src, EV[src], layer, table, col, atype, role, status, notes])
 print(len(R), "rows")
 from collections import Counter
 print(Counter(r[6] for r in R))
