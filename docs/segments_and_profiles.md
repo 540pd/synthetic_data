@@ -2,7 +2,7 @@
 
 Snapshot of the "Segments & profiles" tab of the Claude Doc [CDF Customer Data Schema — Status](https://claude.ai/artifact/N278hi3tNujqAwHQEfM8Ak), exported 2026-11-26 (P19 and P20 added after the final regression). The profile cards are the design; "As built" at the end records the generated data and where it differs. See [CDF Synthetic Data Generation](synthetic_data_generation.md) for how each profile is built.
 
-Twenty profiles turn the use cases into testable customers: 15 need-state profiles across 8 Hidden Signals plus 5 controls (P19 and P20 added for stock-outs and consumer care). The cards below were designed for 50 known customers and about 10 anonymous browsers; the build has 10 users per profile (190 known, 10 anonymous). Each profile states its foundation segment, zero-party profile, behaviour in the baseline and window, the evidence it must and must not trigger, and the golden output expected for it (dates as built are in "As built").
+Twenty-three profiles turn the use cases into testable customers: 17 need-state profiles across all 10 Hidden Signals plus 6 controls (P19 and P20 added for stock-outs and consumer care, P21–P23 for HS06 and HS07). The cards below were designed for 50 known customers and about 10 anonymous browsers; the build has 10 users per profile (220 known, 10 anonymous). Each profile states its foundation segment, zero-party profile, behaviour in the baseline and window, the evidence it must and must not trigger, and the golden output expected for it (dates as built are in "As built").
 
 ## Overview
 
@@ -33,7 +33,7 @@ Every use case has a positive profile and at least one contrast profile, so the 
 | P21 | Tradition Keeper | HS07 | Positive (added 2026-11-27) | UN07 Legacy & Continuity → AU08 Legacy Elevation | 10 |
 | P22 | Mainstream Adopter | HS06 | Positive (added 2026-11-27) | UN10 Belonging & Norm Validation → AU09 Empathy & Mirroring | 10 |
 | P23 | One-time Trier | HS06 | Negative control (added 2026-11-27) | — (a trial, not adoption) | 10 |
-|  | **Total** |  |  |  | **Cards: 50 known + \~10 anonymous. Built: 10 per profile, 190 known + 10 anonymous** |
+|  | **Total** |  |  |  | **Cards: 50 known + \~10 anonymous. Built: 10 per profile, 220 known + 10 anonymous** |
 
 Decided 2026-11-24: every profile is generated with 10 users (P18: 10 anonymous browsers), so 170 known customers in total. The Customers column above is the original 50-customer allocation and is kept only for reference; it still shows each profile's relative weight.
 
@@ -406,17 +406,17 @@ Volume (decided 2026-11-24): 10 users per profile, wave 2 included, so 170 known
 
 ## As built (final regression, 2026-11-24)
 
-All 20 profiles are generated from specs and verified raw → harmonized → curated → golden (P19 added 2026-11-25, P20 2026-11-26). Each positive profile fills exactly its own audience (8 audiences × 10 customers); controls and negative controls are in none.
+All 23 profiles are generated from specs and verified raw → harmonized → curated → golden (P19 added 2026-11-25, P20 2026-11-26, P21–P23 2026-11-27). Each positive profile fills exactly its own audience (10 audiences × 10 customers, one per Hidden Signal); controls and negative controls are in none. Real customers of each profile, with their behaviour and evidence, are in the Use-case scenarios tab ([use_case_scenarios_summary.md](use_case_scenarios_summary.md)).
 
 | Profile | Reading in golden |
 | --- | --- |
-| P01, P04, P09, P13 | Their use case supported, high confidence |
+| P01, P04, P09, P13, P21, P22 | Their use case supported, high confidence |
 | P06, P14 | Supported; high, or medium where content also supports an alternative (HS03 for P06, HS01 for P14) |
 | P11 | HS03 supported, medium confidence (beginner routine content also reads as HS08) |
 | P15 | HS05 supported, medium confidence, HS01 the alternative (as designed) |
 | P03 | HS01 and HS04 both supported: ambiguous, low confidence, no audience |
 | P02, P10, P20 | Counter-evidence: HS01 counter (P02), HS02 counter (P10), HS05 counter from service failures (P20) |
-| P05, P08 | Partial only, low confidence |
+| P05, P08, P23 | Partial only, low confidence (P23: half read partial from the social web visit alone) |
 | P07, P12, P16, P17, P19 | None or low; never supported |
 | P18 | Anonymous customers; never supported, never activatable |
 

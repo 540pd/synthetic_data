@@ -133,7 +133,7 @@ One-time setup:
 Each extract:
 
 4. `python aws/run_pipeline.py --load_date 2026-11-24` runs the six jobs in order.
-5. Check: the plausibility report under `cdf/harmonized/_reports/plausibility/`, no files under `cdf/*/_quarantine/`, and the Athena audience query returning eight audiences.
+5. Check: the plausibility report under `cdf/harmonized/_reports/plausibility/`, no files under `cdf/*/_quarantine/`, and the Athena audience query returning ten audiences (one per Hidden Signal).
 
 Before deploying a change, run it locally: `python aws/run_local.py` runs the whole AWS pipeline against a local folder and checks every table against the reference build; `python -m pytest datagen/tests` includes it.
 

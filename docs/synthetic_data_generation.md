@@ -6,7 +6,7 @@ How the CDF test data is created: one spec per customer profile becomes realisti
 
 ## Purpose and principles
 
-The data exists to prove that the CDF finds each Hidden Signal in data that looks like a real US client's, and ignores look-alikes. Every customer belongs to one of 20 profiles (see [Segments and seed profiles](segments_and_profiles.md); P19 and P20 were added for stock-outs and consumer care); each profile is a spec, and the spec is the only source of truth for its data.
+The data exists to prove that the CDF finds each Hidden Signal in data that looks like a real US client's, and ignores look-alikes. Every customer belongs to one of 23 profiles (see [Segments and seed profiles](segments_and_profiles.md); P19 and P20 were added for stock-outs and consumer care, P21–P23 for HS06 and HS07); each profile is a spec, and the spec is the only source of truth for its data.
 
 - **Spec-driven.** One YAML spec per profile states who the customers are, what they do month by month, the constraints they must meet, and what the pipeline must conclude. Code never hard-codes a profile.
 - **Raw looks delivered.** Files follow the raw source contracts exactly: Salesforce Contact, Product2, Order and OrderItem as CSV, User as REST-style JSON, web analytics as nested NDJSON, Pega service requests as CSV, one daily full extract per source.
