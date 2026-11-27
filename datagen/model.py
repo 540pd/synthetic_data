@@ -50,6 +50,7 @@ class Config(Strict):
     care: dict = {}                               # consumer care (Pega): reasons, channels, background rates
     trends: dict = {}                             # Google Trends extract: markets, drift by theme, seasonality
     crm: dict = {}                                # CRM realism on the Contact: bounces, extra phones, second addresses, merged duplicates
+    social: dict = {}                             # Sprinklr export: posts by perspective, theme mix, platforms, the web link
     loyalty_program: str = "cpg_demo_rewards"     # Contact.Loyalty_Program__c of enrolled members
     stockouts: dict = {}                          # supply episodes: SKU out of stock, substitute, acceptance (gap G01)
     sunscreen_month_weight: dict[int, float] = {}

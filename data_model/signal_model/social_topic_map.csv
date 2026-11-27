@@ -1,0 +1,25 @@
+hashtag,signal_theme,product_category,use_case,description
+treatyourself,treat_occasion,,HS01;HS05,Treat moments
+coffeebreak,treat_occasion,cookies,HS01;HS02,Coffee-break treats
+movienight,treat_occasion,,HS01;HS02,Movie-night snacking
+giftideas,treat_occasion,chocolate,HS01;HS07,Gifting
+bakingwithkids,treat_occasion,cookies,HS07,Baking and recipes
+mindfulindulgence,balance,,HS01,Mindful indulgence
+everythinginmoderation,balance,,HS01,Moderation rather than restriction
+smalltreats,balance,,HS01,Smaller treats
+sugarfree,restriction,,HS01 (negative),Sugar-free and cutting back
+cuttingback,restriction,,HS01 (negative),Cutting back on treats
+nosugarchallenge,restriction,,HS01 (negative),No-sugar challenges
+sustainablysourced,values,,HS04,Where ingredients come from
+fairtrade,values,chocolate,HS04,Fair trade
+recyclablepackaging,values,,HS04,Packaging commitments
+selfcare,self_care,beauty,HS03;HS08,Self-care
+skincareroutine,self_care,beauty,HS03;HS08,Skincare routines
+pampernight,self_care,beauty,HS03,Pamper nights
+suncare,self_care,beauty,HS03,Sun-care
+healthysnacks,wellness,cookies,HS01;HS04,Healthier snacking
+highprotein,wellness,cookies,HS01,Protein snacks
+brandchocolate,,chocolate,,Brand tag: Brand Chocolate
+brandcookies,,cookies,,Brand tag: Brand Cookies
+brandserum,,beauty,,Brand tag: Brand Serum
+brandsunscreen,,beauty,,Brand tag: Brand Sunscreen

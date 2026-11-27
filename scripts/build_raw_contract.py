@@ -33,7 +33,8 @@ RAW_SCHEMA = ROOT / "data_model" / "data_schema" / "raw"
 SAMPLE = ROOT / "data" / "sample"
 
 OBJECTS = [("salesforce", "contact"), ("salesforce", "user"), ("salesforce", "order"), ("salesforce", "order_item"),
-           ("salesforce", "product2"), ("web_analytics", "event"), ("pega", "service_request"), ("google_trends", "search_trends")]
+           ("salesforce", "product2"), ("web_analytics", "event"), ("pega", "service_request"), ("google_trends", "search_trends"),
+           ("sprinklr", "social_interactions")]
 CONTAINERS = {"object", "kv_array", "object_array"}
 
 ID_RE = r"^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$"

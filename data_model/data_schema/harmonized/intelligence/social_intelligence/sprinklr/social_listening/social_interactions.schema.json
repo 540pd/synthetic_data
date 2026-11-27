@@ -1,42 +1,47 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "social_interactions",
-  "description": "Harmonized (flattened, cleaned) social_interactions (social listening). Grain: one row per social post.",
+  "description": "Harmonized (cleaned, standardised) sprinklr social_interactions: one row per source record.",
+  "x-schema-kind": "harmonized",
   "x-layer": "harmonized",
-  "x-file": "data/harmonized/intelligence/social_intelligence/sprinklr/social_listening/social_interactions_20261118_1.csv",
-  "x-file-format": "csv (UTF-8, header row, comma-delimited, empty string = null)",
-  "x-lineage": "data/sample/intelligence/social_intelligence/sprinklr/social_listening/social_interactions_20261118_1.csv -> scripts/harmonize.py",
-  "x-inferred-from-rows": 100,
+  "x-client": "cpg_demo",
+  "x-source-system": "sprinklr",
+  "x-source-object": "social_interactions",
+  "x-source-contract": "data_model/data_schema/raw/intelligence/social_intelligence/sprinklr/social_listening/social_interactions.schema.json",
+  "x-composed-from": [
+    "data_model/mappings/cpg_demo/harmonized/sprinklr/social_interactions.harmonize.json",
+    "data_model/data_schema/raw/intelligence/social_intelligence/sprinklr/social_listening/social_interactions.schema.json"
+  ],
+  "x-file": "data/harmonized/intelligence/social_intelligence/sprinklr/social_listening/social_interactions.csv",
+  "x-grain": "one row per social post",
   "x-primary-key": [
     "social_post_id"
   ],
-  "x-primary-key-unique-in-sample": true,
-  "x-foreign-keys": [],
-  "x-conformed-dimensions": "product_key / brand / sub_brand are conformed product attributes shared by salesforce_order, pega_data, clickstream_events and social_interactions.",
-  "type": "object",
   "x-column-order": [
+    "as_of_date",
+    "run_id",
+    "source_mode",
+    "scope_label",
+    "perspective",
     "social_post_id",
-    "brand",
-    "sub_brand",
+    "social_message_id",
+    "permalink",
     "platform",
     "post_type",
     "source_subtype",
-    "perspective",
     "sentiment_label",
-    "sentiment_score",
     "country",
     "city",
-    "state",
     "gender",
     "hashtags",
-    "hashtag_count",
     "author_name",
-    "author_verified",
+    "author_id",
     "title",
     "message",
     "created_at",
     "ingested_at",
     "author_followers",
+    "author_verified",
     "mentions",
     "earned_engagement",
     "likes",
@@ -51,432 +56,666 @@
     "overall_reach",
     "potential_reach",
     "distinct_users",
-    "followers"
+    "sentiment_score",
+    "followers",
+    "country_code"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "as_of_date",
+    "run_id",
+    "source_mode",
+    "perspective",
+    "social_post_id",
+    "social_message_id",
+    "platform",
+    "post_type",
+    "created_at",
+    "ingested_at"
   ],
   "properties": {
-    "social_post_id": {
+    "as_of_date": {
       "type": "string",
-      "examples": [
-        "TWITTER_SYN_CPG_000204",
-        "INSTAGRAM_SYN_CPG_000247",
-        "TWITTER_SYN_CPG_000164"
-      ]
+      "format": "date",
+      "description": "Extract (snapshot) date of the raw file",
+      "x-harmonized-type": "date"
     },
-    "brand": {
+    "run_id": {
       "type": "string",
-      "examples": [
-        "Brand_Cookies",
-        "Brand_Coffee",
-        "Brand_Serum"
-      ],
-      "enum_observed": [
-        "Brand_Chocolate",
-        "Brand_Coffee",
-        "Brand_Cookies",
-        "Brand_Serum"
-      ]
+      "description": "Export run of the Sprinklr listening topic",
+      "x-harmonized-type": "string",
+      "x-raw-field": "run_id",
+      "x-standardization": {
+        "from": "run_id",
+        "transform": [
+          "trim"
+        ]
+      }
     },
-    "sub_brand": {
+    "source_mode": {
       "type": "string",
-      "examples": [
-        "Cookies_SB_Indulge",
-        "Cookies_SB_Wellness",
-        "Coffee_SB_Essentials"
+      "description": "How the message entered the export: listening topic or owned account",
+      "x-harmonized-type": "string",
+      "x-raw-field": "source_mode",
+      "x-raw-allowed-values": [
+        "topic",
+        "owned"
       ],
-      "enum_observed": [
-        "Chocolate_SB_Classic",
-        "Chocolate_SB_Indulge",
-        "Coffee_SB_Essentials",
-        "Coffee_SB_Indulge",
-        "Cookies_SB_Indulge",
-        "Cookies_SB_Wellness",
-        "Serum_SB_AgeCare",
-        "Serum_SB_Hydra01"
-      ]
+      "x-standardization": {
+        "from": "source_mode",
+        "transform": [
+          "trim"
+        ]
+      }
     },
-    "platform": {
-      "type": "string",
-      "examples": [
-        "X",
-        "Instagram",
-        "Facebook"
+    "scope_label": {
+      "type": [
+        "string",
+        "null"
       ],
-      "enum_observed": [
-        "Facebook",
-        "Instagram",
-        "X",
-        "YouTube"
-      ]
-    },
-    "post_type": {
-      "type": "string",
-      "examples": [
-        "Owned Content",
-        "Earned Mentions"
-      ],
-      "enum_observed": [
-        "Earned Mentions",
-        "Owned Content"
-      ]
-    },
-    "source_subtype": {
-      "type": "string",
-      "examples": [
-        "Reply",
-        "Reel",
-        "Story"
-      ],
-      "enum_observed": [
-        "Nothing",
-        "Photo",
-        "Reel",
-        "Reply",
-        "Retweet",
-        "Short",
-        "Status",
-        "Story",
-        "Tweet",
-        "Video"
-      ]
+      "description": "Listening scope label (often empty)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "scope_label",
+      "x-standardization": {
+        "from": "scope_label",
+        "transform": [
+          "trim"
+        ]
+      }
     },
     "perspective": {
       "type": "string",
-      "examples": [
+      "description": "Who wrote the post",
+      "x-harmonized-type": "string",
+      "x-raw-field": "perspective",
+      "x-raw-allowed-values": [
         "Brand",
         "Consumer",
         "Influencer"
       ],
-      "enum_observed": [
-        "Brand",
-        "Consumer",
-        "Influencer"
-      ]
+      "x-standardization": {
+        "from": "perspective",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "social_post_id": {
+      "type": "string",
+      "description": "Sprinklr post id (platform prefix + message number); the id a web visit names in eventProperties{social_post_id}",
+      "x-harmonized-type": "string",
+      "x-raw-field": "post_id",
+      "x-standardization": {
+        "from": "post_id",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "social_message_id": {
+      "type": "string",
+      "description": "Sprinklr message id",
+      "x-harmonized-type": "string",
+      "x-raw-field": "sn_msg_id",
+      "x-standardization": {
+        "from": "sn_msg_id",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "permalink": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Link to the post on the platform",
+      "x-harmonized-type": "string",
+      "x-raw-field": "permalink",
+      "x-standardization": {
+        "from": "permalink",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "platform": {
+      "type": "string",
+      "description": "Social platform",
+      "x-harmonized-type": "string",
+      "x-raw-field": "platform",
+      "x-raw-allowed-values": [
+        "Instagram",
+        "Facebook",
+        "X",
+        "YouTube",
+        "TikTok"
+      ],
+      "x-standardization": {
+        "from": "platform",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "post_type": {
+      "type": "string",
+      "description": "Owned by the brand or an earned mention",
+      "x-harmonized-type": "string",
+      "x-raw-field": "post_type",
+      "x-raw-allowed-values": [
+        "Owned Content",
+        "Earned Mentions"
+      ],
+      "x-standardization": {
+        "from": "post_type",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "source_subtype": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Format of the post",
+      "x-harmonized-type": "string",
+      "x-raw-field": "source_subtype",
+      "x-raw-allowed-values": [
+        "Photo",
+        "Video",
+        "Reply",
+        "Short",
+        "Story",
+        "Retweet",
+        "Post",
+        "Reel",
+        "Comment"
+      ],
+      "x-standardization": {
+        "from": "source_subtype",
+        "transform": [
+          "trim"
+        ]
+      }
     },
     "sentiment_label": {
-      "type": "string",
-      "examples": [
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sprinklr sentiment",
+      "x-harmonized-type": "string",
+      "x-raw-field": "sentiment_label",
+      "x-raw-allowed-values": [
         "Positive",
-        "Negative",
-        "Neutral"
-      ],
-      "enum_observed": [
-        "Negative",
         "Neutral",
-        "Positive"
-      ]
-    },
-    "sentiment_score": {
-      "type": "number",
-      "examples": [
-        "0.75",
-        "-0.72",
-        "-0.6"
+        "Negative"
       ],
-      "minimum_observed": -0.77,
-      "maximum_observed": 0.78
+      "x-standardization": {
+        "from": "sentiment_label",
+        "transform": [
+          "trim"
+        ]
+      }
     },
     "country": {
-      "type": "string",
-      "examples": [
-        "United States"
+      "type": [
+        "string",
+        "null"
       ],
-      "enum_observed": [
-        "United States"
-      ]
+      "description": "Author country as Sprinklr resolves it (e.g. United States)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "country",
+      "x-standardization": {
+        "from": "country",
+        "transform": [
+          "trim"
+        ]
+      },
+      "x-role": "audit",
+      "x-role-reason": "Raw value kept next to the value-mapped country_code: audits the value map (PL20)"
     },
     "city": {
-      "type": "string",
-      "examples": [
-        "New York",
-        "Seattle",
-        "Charlotte"
-      ]
-    },
-    "state": {
-      "type": "string",
-      "examples": [
-        "NY",
-        "WA",
-        "NC"
-      ]
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Author city and state (e.g. New York; NY)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "city",
+      "x-standardization": {
+        "from": "city",
+        "transform": [
+          "trim"
+        ]
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: who wrote the post, for influencer analysis; authors are never resolved to customers"
     },
     "gender": {
-      "type": "string",
-      "examples": [
-        "Unknown",
-        "Male",
-        "Female"
+      "type": [
+        "string",
+        "null"
       ],
-      "enum_observed": [
+      "description": "Author gender as Sprinklr infers it",
+      "x-harmonized-type": "string",
+      "x-raw-field": "gender",
+      "x-raw-allowed-values": [
         "Female",
         "Male",
         "Non-binary",
         "Unknown"
-      ]
+      ],
+      "x-standardization": {
+        "from": "gender",
+        "transform": [
+          "trim"
+        ]
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: who wrote the post, for influencer analysis; authors are never resolved to customers"
     },
     "hashtags": {
-      "type": "string",
-      "examples": [
-        "BrandCookies|CookiesSBIndulge|NewLaunch",
-        "BrandCookies|CookiesSBIndulge|GroceryHaul|USMade|NewLaunch",
-        "BrandCookies|CookiesSBWellness|WorthIt"
-      ]
-    },
-    "hashtag_count": {
-      "type": "integer",
-      "examples": [
-        "3",
-        "5",
-        "4"
+      "type": [
+        "string",
+        "null"
       ],
-      "minimum_observed": 3.0,
-      "maximum_observed": 5.0
+      "description": "Comma-separated hashtags, lower-cased (joins the social topic map)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "hashtags",
+        "transform": [
+          "trim",
+          "lower"
+        ]
+      }
     },
     "author_name": {
-      "type": "string",
-      "examples": [
-        "Brand Cookies Official",
-        "Quinn E. Reviews",
-        "Sawyer P. Daily"
-      ]
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Display name of the author (consumers and influencers are not resolved to customers)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "author_name",
+      "x-standardization": {
+        "from": "author_name",
+        "transform": [
+          "trim"
+        ]
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: who wrote the post, for influencer analysis; authors are never resolved to customers"
     },
-    "author_verified": {
-      "type": "boolean",
-      "examples": [
-        "true",
-        "false"
-      ]
+    "author_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Author id on the platform",
+      "x-harmonized-type": "string",
+      "x-raw-field": "author_snid",
+      "x-standardization": {
+        "from": "author_snid",
+        "transform": [
+          "trim"
+        ]
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: who wrote the post, for influencer analysis; authors are never resolved to customers"
     },
     "title": {
-      "type": "string",
-      "examples": [
-        "Cookies SB Indulge: My new coffee-break companion",
-        "Cookies SB Indulge: My new coffee-break companion | nearby grocery store",
-        "Cookies SB Wellness: My new coffee-break companion"
-      ]
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Post title or first line",
+      "x-harmonized-type": "string",
+      "x-raw-field": "title",
+      "x-standardization": {
+        "from": "title",
+        "transform": [
+          "trim"
+        ]
+      }
     },
     "message": {
-      "type": "string",
-      "examples": [
-        "A few Cookies SB Indulge cookies made my coffee break feel like a proper treat. I will be looking for them on the next grocery run. I picked up the 12-count box at a neighborhood convenience store. I am keeping the box near the mugs rather than with the cooking ingredients.",
-        "A few Cookies SB Indulge cookies made my coffee break feel like a proper treat. I will be looking for them on the next grocery run. My purchase was the 24-count box from a nearby grocery store. The next grocery list now has a separate line for these cookies.",
-        "A few Cookies SB Wellness cookies made my coffee break feel like a proper treat. I will be looking for them on the next grocery run. I picked up the 12-count box at a nearby grocery store. I am keeping the box near the mugs rather than with the cooking ingredients."
-      ]
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Post text",
+      "x-harmonized-type": "string",
+      "x-raw-field": "message",
+      "x-standardization": {
+        "from": "message",
+        "transform": [
+          "trim"
+        ]
+      }
     },
     "created_at": {
-      "format": "date-time",
       "type": "string",
-      "examples": [
-        "2026-05-08 17:51:00",
-        "2026-05-07 02:38:47",
-        "2026-01-30 15:43:30"
-      ]
+      "format": "date-time",
+      "description": "When the post was published (UTC)",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "created_at",
+      "x-standardization": {
+        "from": "created_at",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
     },
     "ingested_at": {
-      "format": "date-time",
       "type": "string",
-      "examples": [
-        "2026-07-17 07:13:37",
-        "2026-07-17 18:30:36",
-        "2026-07-17 06:37:10"
-      ]
+      "format": "date-time",
+      "description": "When Sprinklr ingested it (UTC)",
+      "x-harmonized-type": "datetime",
+      "x-raw-field": "ingested_at",
+      "x-standardization": {
+        "from": "ingested_at",
+        "transform": [
+          "to_datetime_utc"
+        ]
+      }
     },
     "author_followers": {
-      "type": "integer",
-      "examples": [
-        "107738",
-        "10752",
-        "238783"
+      "type": [
+        "integer",
+        "null"
       ],
-      "minimum_observed": 153.0,
-      "maximum_observed": 868207.0
+      "description": "Author followers when ingested",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "author_followers",
+      "x-standardization": {
+        "from": "author_followers",
+        "transform": [
+          "to_int"
+        ]
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: who wrote the post, for influencer analysis; authors are never resolved to customers"
+    },
+    "author_verified": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Verified account",
+      "x-harmonized-type": "boolean",
+      "x-raw-field": "author_verified",
+      "x-standardization": {
+        "from": "author_verified",
+        "transform": [
+          "to_bool"
+        ]
+      },
+      "x-role": "reserved",
+      "x-role-reason": "Kept for later: who wrote the post, for influencer analysis; authors are never resolved to customers"
     },
     "mentions": {
-      "type": "integer",
-      "examples": [
-        "0",
-        "1",
-        "2"
+      "type": [
+        "integer",
+        "null"
       ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 2.0
+      "description": "Mentions of the brand in the post",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "mentions",
+      "x-standardization": {
+        "from": "mentions",
+        "transform": [
+          "to_int"
+        ]
+      }
     },
     "earned_engagement": {
-      "type": "integer",
-      "examples": [
-        "12",
-        "17",
-        "0"
+      "type": [
+        "integer",
+        "null"
       ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 1247.0
+      "description": "Earned engagement as a number (the export's thousands separator stripped)",
+      "x-harmonized-type": "integer",
+      "x-standardization": {
+        "from": "earned_engagement",
+        "transform": [
+          "trim",
+          {
+            "strip": ","
+          },
+          "to_int"
+        ]
+      }
     },
     "likes": {
-      "type": "integer",
-      "examples": [
-        "8",
-        "13",
-        "0"
+      "type": [
+        "integer",
+        "null"
       ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 1154.0
+      "description": "Likes",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "likes",
+      "x-standardization": {
+        "from": "likes",
+        "transform": [
+          "to_int"
+        ]
+      }
     },
     "comments": {
-      "type": "integer",
-      "examples": [
-        "2",
-        "0",
-        "41"
+      "type": [
+        "integer",
+        "null"
       ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 109.0
+      "description": "Comments",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "comments",
+      "x-standardization": {
+        "from": "comments",
+        "transform": [
+          "to_int"
+        ]
+      }
     },
     "shares": {
-      "type": "integer",
-      "examples": [
-        "1",
-        "0",
-        "5"
+      "type": [
+        "integer",
+        "null"
       ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 71.0
+      "description": "Shares",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "shares",
+      "x-standardization": {
+        "from": "shares",
+        "transform": [
+          "to_int"
+        ]
+      }
     },
     "replies": {
-      "type": "integer",
-      "examples": [
-        "1",
-        "0",
-        "15"
+      "type": [
+        "integer",
+        "null"
       ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 42.0
+      "description": "Replies",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "replies",
+      "x-standardization": {
+        "from": "replies",
+        "transform": [
+          "to_int"
+        ]
+      }
     },
     "retweets": {
-      "type": "integer",
-      "examples": [
-        "0",
-        "1",
-        "66"
+      "type": [
+        "integer",
+        "null"
       ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 66.0
+      "description": "Reposts (X)",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "retweets",
+      "x-standardization": {
+        "from": "retweets",
+        "transform": [
+          "to_int"
+        ]
+      }
     },
     "saves": {
-      "type": "integer",
-      "examples": [
-        "0",
-        "1",
-        "15"
+      "type": [
+        "integer",
+        "null"
       ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 61.0
+      "description": "Saves",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "saves",
+      "x-standardization": {
+        "from": "saves",
+        "transform": [
+          "to_int"
+        ]
+      }
     },
     "total_reactions": {
-      "type": "integer",
-      "examples": [
-        "0",
-        "674",
-        "53"
+      "type": [
+        "integer",
+        "null"
       ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 674.0
+      "description": "All reactions",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "total_reactions",
+      "x-standardization": {
+        "from": "total_reactions",
+        "transform": [
+          "to_int"
+        ]
+      }
     },
     "views": {
-      "type": "integer",
-      "examples": [
-        "0",
-        "428",
-        "1186"
+      "type": [
+        "integer",
+        "null"
       ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 11230.0
+      "description": "Views (video and stories)",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "views",
+      "x-standardization": {
+        "from": "views",
+        "transform": [
+          "to_int"
+        ]
+      }
     },
     "reach": {
-      "type": "integer",
-      "examples": [
-        "108139",
-        "11294",
-        "248017"
+      "type": [
+        "integer",
+        "null"
       ],
-      "minimum_observed": 327.0,
-      "maximum_observed": 868761.0
+      "description": "Unique accounts reached",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "reach",
+      "x-standardization": {
+        "from": "reach",
+        "transform": [
+          "to_int"
+        ]
+      }
     },
     "overall_reach": {
-      "type": "integer",
-      "examples": [
-        "108139",
-        "11294",
-        "248017"
+      "type": [
+        "integer",
+        "null"
       ],
-      "minimum_observed": 327.0,
-      "maximum_observed": 868761.0
+      "description": "Reach including shares",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "overall_reach",
+      "x-standardization": {
+        "from": "overall_reach",
+        "transform": [
+          "to_int"
+        ]
+      }
     },
     "potential_reach": {
-      "type": "integer",
-      "examples": [
-        "108139",
-        "11294",
-        "248017"
+      "type": [
+        "integer",
+        "null"
       ],
-      "minimum_observed": 327.0,
-      "maximum_observed": 868761.0
+      "description": "Followers of the author and of those who shared",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "potential_reach",
+      "x-standardization": {
+        "from": "potential_reach",
+        "transform": [
+          "to_int"
+        ]
+      }
     },
     "distinct_users": {
-      "type": "integer",
-      "examples": [
-        "1"
+      "type": [
+        "integer",
+        "null"
       ],
-      "minimum_observed": 1.0,
-      "maximum_observed": 1.0
+      "description": "Distinct users engaging",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "distinct_users",
+      "x-standardization": {
+        "from": "distinct_users",
+        "transform": [
+          "to_int"
+        ]
+      }
+    },
+    "sentiment_score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Sprinklr sentiment score -1 to 1",
+      "x-harmonized-type": "number",
+      "x-raw-field": "snt_score",
+      "x-standardization": {
+        "from": "snt_score",
+        "transform": [
+          "to_number"
+        ]
+      }
     },
     "followers": {
-      "type": "integer",
-      "examples": [
-        "108139",
-        "11294",
-        "248017"
+      "type": [
+        "integer",
+        "null"
       ],
-      "minimum_observed": 327.0,
-      "maximum_observed": 868761.0
+      "description": "Followers of the brand account (owned content)",
+      "x-harmonized-type": "integer",
+      "x-raw-field": "followers",
+      "x-standardization": {
+        "from": "followers",
+        "transform": [
+          "to_int"
+        ]
+      }
+    },
+    "country_code": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Author country as ISO 3166-1 alpha-2 (the market a post is read for)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "country",
+        "transform": [
+          "trim",
+          {
+            "map": "country_name_to_iso2"
+          }
+        ]
+      }
     }
-  },
-  "required": [
-    "social_post_id",
-    "brand",
-    "sub_brand",
-    "platform",
-    "post_type",
-    "source_subtype",
-    "perspective",
-    "sentiment_label",
-    "sentiment_score",
-    "country",
-    "city",
-    "state",
-    "gender",
-    "hashtags",
-    "hashtag_count",
-    "author_name",
-    "author_verified",
-    "title",
-    "message",
-    "created_at",
-    "ingested_at",
-    "author_followers",
-    "mentions",
-    "earned_engagement",
-    "likes",
-    "comments",
-    "shares",
-    "replies",
-    "retweets",
-    "saves",
-    "total_reactions",
-    "views",
-    "reach",
-    "overall_reach",
-    "potential_reach",
-    "distinct_users",
-    "followers"
-  ]
+  }
 }

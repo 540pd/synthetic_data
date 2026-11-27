@@ -65,6 +65,7 @@ key_tier = {p["product_group_key"]: p["indulgence_tier"] for p in rd("commerce/p
 web = defaultdict(lambda: defaultdict(float))
 theme = defaultdict(lambda: defaultdict(float))
 theme_sessions = defaultdict(set)
+post_theme = {"sprinklr.post_id:" + r["social_post_id"]: r["signal_theme"] for r in rd("intelligence/social_intelligence/social_post.csv")}
 for sid, s in sessions.items():
     cust = s["customer_id"]                              # stamped by the curated domain from the identity stage
     if not cust:
@@ -96,6 +97,8 @@ for sid, s in sessions.items():
     viewed = {key_tier.get(e["product_key"]) for e in evs if e["event_type"] == "view_item"}
     w["tier_comparison_sessions"] += {"indulgent", "better_for_you"} <= viewed
     w["purchase_sessions"] += any(e["event_type"] == "purchase" for e in evs)
+    w["social_values_post_sessions"] += post_theme.get(s["social_post_ref"]) == "values"          # came from a Sprinklr post on the theme
+    w["social_self_care_post_sessions"] += post_theme.get(s["social_post_ref"]) == "self_care"
     w["_as_of"] = max(w.get("_as_of", ""), s["as_of_date"])
     for e in content:
         th = catalog.get(e["content_topic"], "none")
@@ -111,7 +114,7 @@ for (cust, month), w in sorted(web.items()):
     web_rows.append({"customer_id": cust, "month": month, **{c: int(w[c]) for c in (
         "sessions", "returning_sessions", "anonymous_sessions", "content_sessions", "content_views", "beginner_content_views", "occasion_content_views", "multi_theme_sessions",
         "searches", "natural_language_searches", "product_views", "cart_adds", "abandoned_cart_adds",
-        "tier_comparison_sessions", "purchase_sessions")},
+        "tier_comparison_sessions", "purchase_sessions", "social_values_post_sessions", "social_self_care_post_sessions")},
         "active_days": len(w["_days"]), "self_care_weeks": len(w.get("_care_weeks", ())), "content_engaged_seconds": round(w["content_engaged_seconds"], 1),
         "distinct_content_topics": len(w.get("_topics", ())),
         "conversion_session_share": round(w["purchase_sessions"] / w["sessions"], 4), "as_of_date": w["_as_of"]})
@@ -397,6 +400,13 @@ for r in mix_rows:
     if r["month"] in BASELINE + WINDOW and r["units"]:
         bought_cats[r["customer_id"]].add(r["category"])
 BALANCE_FAMILY = ("balance", "mindful_indulgence", "self_permission")
+talk = [r for r in rd("intelligence/social_intelligence/social_theme_monthly.csv") if r["month"].startswith(WINDOW[-1])]
+
+
+def social_hs01(rows):
+    """HS01 conversation in one category: balance talk rising, treat talk not declining, restriction talk not rising."""
+    d = {r["signal_theme"]: r["theme_direction"] for r in rows}
+    return d.get("balance") == "rising" and d.get("treat_occasion") not in ("declining", None) and d.get("restriction") != "rising"
 
 
 def market_hs01(rows):
@@ -446,16 +456,18 @@ for cust in active:
             prov = f"curated.customer.profile_attribute[individual_id=salesforce:Contact:{cid}]" if cid else "none"
         else:
             mkt, cats = country.get(cid), sorted(bought_cats.get(cust, ()))
-            rows = [r for r in trends if r["market_code"] == mkt]
+            social_ = e["evidence_code"] == "HS01_SOCIAL_BALANCE_TALK"
+            rows = [r for r in (talk if social_ else trends) if r["market_code"] == mkt]
             if not rows:
                 supports, observed = None, f"no market data for {mkt or 'unknown market'}"
             elif not cats:
                 supports, observed = None, f"market={mkt}; no purchases in baseline or window (no category to read the market for)"
             else:
-                per = {c: market_hs01([r for r in rows if r["product_category"] == c]) for c in cats}
+                per = {c: (social_hs01 if social_ else market_hs01)([r for r in rows if r["product_category"] == c]) for c in cats}
                 supports = any(per.values())
                 observed = f"market={mkt}; " + "; ".join(f"{c}={'yes' if v else 'no'}" for c, v in per.items())
-            prov = (f"curated.intelligence.market_intelligence.search_interest_theme_monthly[market_code={mkt}, month={WINDOW[-1]}, "
+            table_ = "social_intelligence.social_theme_monthly" if social_ else "market_intelligence.search_interest_theme_monthly"
+            prov = (f"curated.intelligence.{table_}[market_code={mkt}, month={WINDOW[-1]}, "
                     f"product_category in ({', '.join(cats) or 'none'})]")
         ev_rows.append({"customer_id": cust, "use_case": e["use_case"], "evidence_code": e["evidence_code"], "evidence_source": src,
                         "evidence_level": e["evidence_level"], "brief_requirement": e["brief_requirement"], "observed_value": observed,

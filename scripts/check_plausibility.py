@@ -316,8 +316,34 @@ def pl33():
     return [(k, m) for k in kmap for m in markets if (k, m) not in series], len(kmap) * len(markets)
 
 
+posts = {r["social_post_id"]: r for r in read("social_interactions")}
+
+
+def pl34():
+    """A post id is unique; a post is ingested after it was published."""
+    rows = read("social_interactions")
+    bad = [(r["social_post_id"], "duplicate") for r in rows if sum(x["social_post_id"] == r["social_post_id"] for x in rows) > 1]
+    bad += [(r["social_post_id"], r["created_at"], r["ingested_at"]) for r in rows if r["ingested_at"] < r["created_at"]]
+    return bad, len(rows)
+
+
+def pl35():
+    """A web visit from social names an existing Sprinklr post, on the same platform, published before the visit."""
+    refs = [e for e in events if e.get("event_social_post_id")]
+    bad = [(e["visit_id"], e["event_social_post_id"]) for e in refs if e["event_social_post_id"] not in posts
+           or posts[e["event_social_post_id"]]["platform"] != e.get("event_social_platform")
+           or posts[e["event_social_post_id"]]["created_at"] >= e["event_ts"]]
+    return bad, len(refs)
+
+
+def pl36():
+    """Owned content is written by the brand; earned mentions by consumers or influencers."""
+    return [(r["social_post_id"], r["post_type"], r["perspective"]) for r in posts.values()
+            if (r["post_type"] == "Owned Content") != (r["perspective"] == "Brand")], len(posts)
+
+
 CHECKS = {f"PL{i:02d}": f for i, f in enumerate([pl01, pl02, pl03, pl04, pl05, pl06, pl07, pl08, pl09, pl10, pl11, pl12, pl13, pl14, pl15, pl16, pl17, pl18, pl19, pl20,
-                                                 pl21, pl22, pl23, pl24, pl25, pl26, pl27, pl28, pl29, pl30, pl31, pl32, pl33], 1)}
+                                                 pl21, pl22, pl23, pl24, pl25, pl26, pl27, pl28, pl29, pl30, pl31, pl32, pl33, pl34, pl35, pl36], 1)}
 
 if __name__ == "__main__":
     results, errors = [], 0

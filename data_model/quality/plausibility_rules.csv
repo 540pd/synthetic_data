@@ -32,3 +32,6 @@ PL30,harmonized,google_trends,error,"Interest index and momentum score are 0-100
 PL31,harmonized,google_trends,warning,Every keyword and market series covers its months without a gap,A missing month breaks the 3- and 6-month changes
 PL32,harmonized,google_trends,error,Only the latest month of the extract is marked partial,A partial month inside the history would be read as a real drop
 PL33,harmonized,google_trends;keyword_theme_map,warning,Every keyword of the theme map is tracked in every market of the extract,A mapped keyword without data silently weakens its theme
+PL34,harmonized,social_interactions,error,"A post id is unique, and a post is ingested after it was published",A repeated or back-dated post breaks counts and the web link
+PL35,harmonized,clickstream_events;social_interactions,error,"A web visit from social names an existing Sprinklr post, on the same platform, published before the visit",The visit-to-post link is the only personal use of social data
+PL36,harmonized,social_interactions,warning,Owned content is written by the brand and earned mentions by consumers or influencers,Perspective and post type that disagree mislabel the conversation

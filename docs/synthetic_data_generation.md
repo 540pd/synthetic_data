@@ -270,6 +270,19 @@ Added 2026-11-26 (datagen/trends.py, config trends:). The extract is google\_tre
 
 Each series draws from its own random stream, so generating the extract moves no customer data. Gates: realism R21 (treat searches peak in December) and R22 (restriction and wellness lift in January); plausibility PL30–PL33 (index range and one peak per series, no gap in a series, only the latest month partial, every mapped keyword tracked in every market). Tests in datagen/tests/test\_trends\_raw.py check the format, the scaling, the US pattern, the GB control and the seasonality.
 
+## Sprinklr (social listening)
+
+Added 2026-11-26 (datagen/social.py, config social:). The export is social\_interactions\_<yyyymmdd>\_1.csv in the client's format (contract social\_interactions): one row per post with perspective, platform, hashtags, text, sentiment and reach; engagement of 1000 and more is written with a thousands separator.
+
+| Part | Rule |
+| --- | --- |
+| Posts | Every month Nov 2025 to Nov 2026: 6 brand posts (values, self-care, treats, balance in turn), 4 influencer posts, 40 consumer mentions; Instagram 35%, Facebook 25%, X 25%, YouTube 15% |
+| Themes | Each post carries a theme hashtag and a brand hashtag from data\_model/signal\_model/social\_topic\_map.csv |
+| Consumer talk | Ramps over Apr to Oct 2026: balance 10% → 27% of mentions, restriction 16% → 7%, treats 34% steady (the US HS01 conversation); sentiment by theme |
+| Web link | Every event of a social web visit names a brand or influencer post (eventProperties social\_post\_id, social\_message\_id, social\_platform) on the visit's theme, published up to 14 days before; a shop landing comes from a product post (self-care for beauty, else treats). The session source is the platform |
+
+Posts have their own random stream; in the clickstream only social visits change. Gates: plausibility PL34–PL36 (unique posts ingested after publication, every web post reference exists on the same platform and before the visit, perspective matches post type). Tests in datagen/tests/test\_social\_raw.py.
+
 ## How to run it and add a profile
 
 One-time setup creates the project's Python 3.12 environment with the pinned packages (pydantic, PyYAML, Faker, numpy, jsonschema, pytest):

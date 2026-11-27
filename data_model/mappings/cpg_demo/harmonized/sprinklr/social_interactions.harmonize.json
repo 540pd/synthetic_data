@@ -1,0 +1,68 @@
+{
+  "dataset": "social_interactions",
+  "source_contract": "data_model/data_schema/raw/intelligence/social_intelligence/sprinklr/social_listening/social_interactions.schema.json",
+  "record_id": "post_id",
+  "primary_key": [
+    "social_post_id"
+  ],
+  "grain": "one row per social post",
+  "rename": {
+    "post_id": "social_post_id",
+    "sn_msg_id": "social_message_id",
+    "snt_score": "sentiment_score",
+    "author_snid": "author_id"
+  },
+  "columns": {
+    "earned_engagement": {
+      "expr": {
+        "from": "earned_engagement",
+        "transform": [
+          "trim",
+          {
+            "strip": ","
+          },
+          "to_int"
+        ]
+      },
+      "type": "integer",
+      "description": "Earned engagement as a number (the export's thousands separator stripped)"
+    },
+    "hashtags": {
+      "expr": {
+        "from": "hashtags",
+        "transform": [
+          "trim",
+          "lower"
+        ]
+      },
+      "type": "string",
+      "description": "Comma-separated hashtags, lower-cased (joins the social topic map)"
+    },
+    "country_code": {
+      "expr": {
+        "from": "country",
+        "transform": [
+          "trim",
+          {
+            "map": "country_name_to_iso2"
+          }
+        ]
+      },
+      "type": "string",
+      "description": "Author country as ISO 3166-1 alpha-2 (the market a post is read for)"
+    }
+  },
+  "column_roles": {
+    "reserved": {
+      "why": "Kept for later: who wrote the post, for influencer analysis; authors are never resolved to customers",
+      "columns": [
+        "author_name",
+        "author_id",
+        "author_followers",
+        "author_verified",
+        "city",
+        "gender"
+      ]
+    }
+  }
+}

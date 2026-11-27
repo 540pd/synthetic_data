@@ -16,6 +16,10 @@ GT = "intelligence/market_intelligence/google_trends/search_trends"
 p = fake / "test" / "harmonized" / GT / "google_trends_20261124_1.csv"      # the raw -> harmonized notebook's output name
 p.parent.mkdir(parents=True, exist_ok=True)
 shutil.copy(REPO / "data" / "harmonized" / GT / "google_trends.csv", p)
+SP = "intelligence/social_intelligence/sprinklr/social_listening"
+p = fake / "test" / "harmonized" / SP / "social_interactions_20261124_1.csv"
+p.parent.mkdir(parents=True, exist_ok=True)
+shutil.copy(REPO / "data" / "harmonized" / SP / "social_interactions.csv", p)
 
 
 class FakeS3:
@@ -41,7 +45,7 @@ for c in cells[1:-1]:
     exec(compile("".join(c["source"]), "cell", "exec"), g)
 
 ok, n = True, 0
-for ref in sorted((C / "signals").glob("*.csv")) + sorted((C / "intelligence" / "market_intelligence").glob("*.csv")):
+for ref in sorted((C / "signals").glob("*.csv")) + sorted((C / "intelligence").rglob("*.csv")):
     got = fake / "test" / "curated" / ref.relative_to(C)
     same = got.exists() and got.read_bytes() == ref.read_bytes()
     ok &= same

@@ -100,7 +100,7 @@ The four seed tables feed the sample builders and validation only. Each now has 
 | engagement | digital\_event | one event, duplicate deliveries collapsed | event\_id | clickstream |
 | engagement | service\_case | one service request per source | case\_id | Pega service request |
 
-Pega has been in scope since 2026-11-26 (decision OD18): its service requests become engagement.service\_case, with customer\_id from the identity stage (see [Pega consumer care](pega_consumer_care.md)). Google Trends has been in scope since 2026-11-26 too (decision OD20): market context in curated search\_interest\_monthly and search\_interest\_theme\_monthly, read per category a customer buys (see [Google Trends](google_trends.md)). Sprinklr is still parked and left out of this model. The curated signals tables are built from these domain tables and are not shown here.
+Pega has been in scope since 2026-11-26 (decision OD18): its service requests become engagement.service\_case, with customer\_id from the identity stage (see [Pega consumer care](pega_consumer_care.md)). Google Trends has been in scope since 2026-11-26 too (decision OD20): market context in curated search\_interest\_monthly and search\_interest\_theme\_monthly, read per category a customer buys (see [Google Trends](google_trends.md)). Sprinklr has been in scope since 2026-11-26 too (decision OD21): social\_post and social\_theme\_monthly, and digital\_session.social\_post\_ref names the post a social visit came from (see [Sprinklr](sprinklr.md)). Nothing is parked. The curated signals tables are built from these domain tables and are not shown here.
 
 ### Golden layer (proposed)
 
@@ -138,11 +138,11 @@ The full column-level model is in `data_model/CDF_Data_Model_Detailed.xlsx`, wit
 | Layer | Tables | Built | Parked | Columns detailed |
 | --- | --- | --- | --- | --- |
 | Seed | 4 | 4 | 0 | 57 |
-| Raw | 9 | 8 | 1 | 440 |
-| Harmonized | 8 | 8 | 0 | 285 |
-| Curated | 23 | 23 | 0 | 417 |
-| Golden | 4 | 4 | 0 | 249 |
-| Total (workbook v3.6, 2026-11-26) | 48 | 47 | 1 | 1,448 |
+| Raw | 9 | 9 | 0 | 479 |
+| Harmonized | 9 | 9 | 0 | 326 |
+| Curated | 23 | 23 | 0 | 419 |
+| Golden | 4 | 4 | 0 | 261 |
+| Total (workbook v3.7, 2026-11-27) | 49 | 49 | 0 | 1,542 |
 
 Version 2.0 (2026-11-24) adds the conceptual and business views. The golden layer is built: customer\_360, customer\_need\_state, customer\_audience and customer\_features. Version 2.1 (2026-11-25) adds column-level change and usage tracking across every hop:
 
@@ -260,7 +260,7 @@ Salesforce customer data is proven end to end; five sources, the generic engine 
 | 1 | Canonical customer model v0.4.0 (7 entities) | — | Done |
 | 2 | Salesforce → canonical mapping + value maps + checker | 1 | Done |
 | 3 | Salesforce sample regenerated to contract + HS01 seed manifest | 2 | Done |
-| 4 | Raw contracts for the next sources, in HS01 evidence order: clickstream → Orders (+ order\_item, product) → Pega → Sprinklr / Google Trends; seed their HS01 behaviour. Pega done 2026-11-26 (contract pega\_service\_request); Google Trends done 2026-11-26 (contract google\_trends); Sprinklr parked | 3 | In progress |
+| 4 | Raw contracts for the next sources, in HS01 evidence order: clickstream → Orders (+ order\_item, product) → Pega → Sprinklr / Google Trends; seed their HS01 behaviour. Pega done 2026-11-26 (contract pega\_service\_request); Google Trends done 2026-11-26 (contract google\_trends); Sprinklr done 2026-11-26 (contract social\_interactions) | 3 | Done |
 | 5 | Generic harmonize engine from `apply_mapping.py`, with a declarative source-repair hook; retire `harmonize.py`; regenerate `data/harmonized` | 4 | Done |
 | 6 | Identity resolution (fills customer\_id, anchor, match rule) and golden `customer_360` | 5 | Done |
 | 7 | Re-point `use_case_variable_map.csv` at canonical attributes. Pega rows re-pointed 2026-11-26 (pega\_service\_request, service\_case, customer\_service\_monthly, with the use cases each attribute feeds) | 1 | In progress |
@@ -330,3 +330,4 @@ Until step 5, do not run `harmonize.py`: it expects the old contact layout, and 
 | Final regression | Every generated layer rebuilds from the specs alone and reproduces byte for byte. The parked sources (Pega, Sprinklr, Google Trends) stay as frozen harmonized inputs; the curated Trends tables are rebuilt by a pipeline stage (build\_curated\_synthetic.py). Known limitation: the Trends series ends June 2026, so the market evidence (HS01\_MARKET\_BALANCE\_RISING) reads 'no market data' for the October window until that source is brought back in scope |
 | Harmonized columns curated does not read (OD19) | Harmonized stays the full, clean copy of each source: a column is not dropped because curated does not read it today or because it is empty in synthetic data. Each kept column says why (harmonize spec column_roles, schema x-role): identity (names, addresses, ids and merge links), audit (the raw value next to a value-mapped column) or reserved (record dates for incremental loads, recency, bounces). Harmonize reports a fill rate per column and lists columns under 5% filled; a column is dropped only when the client's real extract confirms the source never delivers it (2026-11-26) |
 | Google Trends in scope (OD20) | Google Trends is a source: monthly full extract, 24 months of history, the current month partial. Harmonized keeps every tracked keyword; curated market tables are built from it and the keyword theme map, now a catalogue kept by the insights team. Market evidence is read per product category the customer bought and is supporting only, so it never qualifies a use case or moves an audience. US carries the HS01 pattern, GB is the negative control. Phase 1 covers HS01 (2026-11-26) |
+| Sprinklr in scope (OD21) | Sprinklr is a source: posts are market context and authors are never resolved to customers. Themes come from hashtags through the social topic map catalogue. The personal link is a social web visit that names the post it came from. All Sprinklr evidence is supporting, so no use case qualifies on social alone (2026-11-26) |

@@ -1,0 +1,40 @@
+api_name,sf_type,required,pii,group,references,picklist_values,description
+run_id,string,true,none,export,,,Export run of the Sprinklr listening topic
+source_mode,picklist,true,none,export,,topic;owned,How the message entered the export: listening topic or owned account
+scope_label,string,false,none,export,,,Listening scope label (often empty)
+perspective,picklist,true,none,post,,Brand;Consumer;Influencer,Who wrote the post
+post_id,string,true,none,key,,,Sprinklr post id (platform prefix + message number); the id a web visit names in eventProperties{social_post_id}
+sn_msg_id,string,true,none,key,,,Sprinklr message id
+permalink,url,false,none,post,,,Link to the post on the platform
+platform,picklist,true,none,post,,Instagram;Facebook;X;YouTube;TikTok,Social platform
+post_type,picklist,true,none,post,,Owned Content;Earned Mentions,Owned by the brand or an earned mention
+source_subtype,picklist,false,none,post,,Photo;Video;Reply;Short;Story;Retweet;Post;Reel;Comment,Format of the post
+sentiment_label,picklist,false,none,sentiment,,Positive;Neutral;Negative,Sprinklr sentiment
+country,string,false,none,author,,,Author country as Sprinklr resolves it (e.g. United States)
+city,string,false,quasi,author,,,Author city and state (e.g. New York; NY)
+gender,picklist,false,quasi,author,,Female;Male;Non-binary;Unknown,Author gender as Sprinklr infers it
+hashtags,string,false,none,post,,,Comma-separated hashtags without the #
+author_name,string,false,direct,author,,,Display name of the author (consumers and influencers are not resolved to customers)
+author_snid,string,false,direct,author,,,Author id on the platform
+title,textarea,false,none,post,,,Post title or first line
+message,textarea,false,quasi,post,,,Post text
+created_at,datetime,true,none,post,,,When the post was published (UTC)
+ingested_at,datetime,true,none,export,,,When Sprinklr ingested it (UTC)
+author_followers,int,false,none,reach,,,Author followers when ingested
+author_verified,boolean,false,none,author,,,Verified account
+mentions,int,false,none,engagement,,,Mentions of the brand in the post
+earned_engagement,string,false,none,engagement,,,Earned engagement; the export formats values of 1000 and more with a thousands separator ('1,247')
+likes,int,false,none,engagement,,,Likes
+comments,int,false,none,engagement,,,Comments
+shares,int,false,none,engagement,,,Shares
+replies,int,false,none,engagement,,,Replies
+retweets,int,false,none,engagement,,,Reposts (X)
+saves,int,false,none,engagement,,,Saves
+total_reactions,int,false,none,engagement,,,All reactions
+views,int,false,none,reach,,,Views (video and stories)
+reach,int,false,none,reach,,,Unique accounts reached
+overall_reach,int,false,none,reach,,,Reach including shares
+potential_reach,int,false,none,reach,,,Followers of the author and of those who shared
+distinct_users,int,false,none,engagement,,,Distinct users engaging
+snt_score,double,false,none,sentiment,,,Sprinklr sentiment score -1 to 1
+followers,int,false,none,reach,,,Followers of the brand account (owned content)

@@ -5,7 +5,7 @@
 
 - Raw: every file under data/sample/ goes to <prefix>/raw/<source hierarchy>/<file> unchanged. In production the source
   systems deliver here instead.
-- Frozen parked inputs: the Pega, Sprinklr and Google Trends harmonized files (out of scope, not rebuilt) are loaded as
+- Frozen parked inputs: none since 2026-11-26 (Pega, Google Trends and Sprinklr are built from raw); any listed in PARKED are loaded as
   harmonized tables, partitioned by the extract date in their file name, so the curated market stage can read them.
 """
 import argparse
@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "aws" / "glue"))
 import cdf_glue_job as job  # noqa: E402
 
-PARKED = ["data/harmonized/intelligence/social_intelligence"]   # Sprinklr (Pega and Google Trends are built from raw since 2026-11-26)
+PARKED = []          # nothing parked: Pega, Google Trends and Sprinklr are built from raw since 2026-11-26
 
 
 def main():

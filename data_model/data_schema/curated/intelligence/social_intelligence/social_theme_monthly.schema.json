@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "social_theme_monthly",
+  "description": "Social conversation per theme, category, market and month: the consumer share of a theme over 3 months and its change.",
+  "x-layer": "curated",
+  "x-domain": "intelligence/social_intelligence",
+  "x-file": "data/curated/intelligence/social_intelligence/social_theme_monthly.csv",
+  "x-grain": "one row per theme x product category x market x month",
+  "x-primary-key": [
+    "signal_theme",
+    "product_category",
+    "market_code",
+    "month"
+  ],
+  "x-source-tables": [
+    "curated.social_post"
+  ],
+  "x-built-by": "scripts/build_curated_market.py",
+  "x-evidence-level": "market context - never a person-level claim",
+  "x-parameters": {
+    "rising_threshold_pts": 5,
+    "declining_threshold_pts": -5,
+    "min_category_posts_3m": 6
+  },
+  "x-column-order": [
+    "signal_theme",
+    "product_category",
+    "market_code",
+    "month",
+    "consumer_posts_3m",
+    "category_consumer_posts_3m",
+    "theme_share_3m",
+    "change_3m_pts",
+    "theme_direction",
+    "positive_share_3m",
+    "brand_posts_3m"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "signal_theme",
+    "product_category",
+    "market_code",
+    "month",
+    "consumer_posts_3m",
+    "category_consumer_posts_3m",
+    "theme_direction",
+    "brand_posts_3m"
+  ],
+  "properties": {
+    "signal_theme": {
+      "type": "string",
+      "description": "Theme",
+      "x-derivation": "group key",
+      "x-source-columns": [
+        "social_post.signal_theme"
+      ],
+      "x-status": "available",
+      "enum": [
+        "treat_occasion",
+        "balance",
+        "restriction",
+        "values",
+        "self_care",
+        "wellness"
+      ]
+    },
+    "product_category": {
+      "type": "string",
+      "description": "Product category",
+      "x-derivation": "group key",
+      "x-source-columns": [
+        "social_post.product_category"
+      ],
+      "x-status": "available",
+      "enum": [
+        "chocolate",
+        "cookies",
+        "beauty"
+      ]
+    },
+    "market_code": {
+      "type": "string",
+      "description": "Market",
+      "x-derivation": "group key",
+      "x-source-columns": [
+        "social_post.market_code"
+      ],
+      "x-status": "available"
+    },
+    "month": {
+      "type": "string",
+      "description": "Month (first day)",
+      "x-derivation": "group key",
+      "x-source-columns": [
+        "social_post.month"
+      ],
+      "x-status": "available"
+    },
+    "consumer_posts_3m": {
+      "type": "integer",
+      "description": "Consumer mentions on the theme in the category, this month and the 2 before",
+      "x-derivation": "count(perspective = Consumer) over months t-2..t",
+      "x-source-columns": [
+        "social_post.perspective",
+        "social_post.month"
+      ],
+      "x-status": "available",
+      "minimum": 0
+    },
+    "category_consumer_posts_3m": {
+      "type": "integer",
+      "description": "All consumer mentions in the category, this month and the 2 before",
+      "x-derivation": "count(perspective = Consumer, any theme) over months t-2..t",
+      "x-source-columns": [
+        "social_post.perspective",
+        "social_post.month"
+      ],
+      "x-status": "available",
+      "minimum": 0
+    },
+    "theme_share_3m": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of the category's consumer mentions on the theme (3 months)",
+      "x-derivation": "consumer_posts_3m / nullif(category_consumer_posts_3m, 0)",
+      "x-source-columns": [
+        "social_post.perspective",
+        "social_post.signal_theme"
+      ],
+      "x-status": "available",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "change_3m_pts": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Change of theme_share_3m against the 3 months before, in percentage points",
+      "x-derivation": "100 * (theme_share_3m(t) - theme_share_3m(t-3))",
+      "x-source-columns": [
+        "social_post.signal_theme",
+        "social_post.month"
+      ],
+      "x-status": "available"
+    },
+    "theme_direction": {
+      "type": "string",
+      "description": "rising if change_3m_pts >= 5; declining if <= -5; stable otherwise; insufficient when either 3-month period has fewer than 6 consumer mentions in the category",
+      "x-derivation": "see description",
+      "x-source-columns": [
+        "social_post.signal_theme",
+        "social_post.month"
+      ],
+      "x-status": "available",
+      "enum": [
+        "rising",
+        "stable",
+        "declining",
+        "insufficient"
+      ]
+    },
+    "positive_share_3m": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of the theme's consumer mentions with positive sentiment (3 months)",
+      "x-derivation": "count(sentiment_label = Positive) / consumer_posts_3m",
+      "x-source-columns": [
+        "social_post.sentiment_label"
+      ],
+      "x-status": "available",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "brand_posts_3m": {
+      "type": "integer",
+      "description": "Brand and influencer posts on the theme in the category (3 months)",
+      "x-derivation": "count(perspective in (Brand, Influencer)) over months t-2..t",
+      "x-source-columns": [
+        "social_post.perspective"
+      ],
+      "x-status": "available",
+      "minimum": 0
+    }
+  }
+}

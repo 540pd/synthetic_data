@@ -36,6 +36,7 @@ flowchart LR
         r_salesforce_order_item["salesforce_order_item"]
         r_salesforce_product["salesforce_product"]
         r_salesforce_user["salesforce_user"]
+        r_social_interactions["social_interactions"]
     end
     subgraph Harmonized["Harmonized"]
         h_clickstream_events["clickstream_events"]
@@ -46,6 +47,7 @@ flowchart LR
         h_salesforce_order_item["salesforce_order_item"]
         h_salesforce_product["salesforce_product"]
         h_salesforce_user["salesforce_user"]
+        h_social_interactions["social_interactions"]
     end
     subgraph Curated_domain["Curated domain"]
         c_consent["consent"]
@@ -153,6 +155,7 @@ flowchart LR
     r_salesforce_order_item --> h_salesforce_order_item
     r_salesforce_product --> h_salesforce_product
     r_salesforce_user --> h_salesforce_user
+    r_social_interactions --> h_social_interactions
 ```
 
 ## Stages and Glue jobs
@@ -167,6 +170,7 @@ flowchart LR
 | Raw | salesforce_order_item | source extract (datagen in test) | (source) | harmonize.py |
 | Raw | salesforce_product | source extract (datagen in test) | (source) | harmonize.py |
 | Raw | salesforce_user | source extract (datagen in test) | (source) | harmonize.py |
+| Raw | social_interactions | source extract (datagen in test) | (source) | harmonize.py |
 | Harmonized | clickstream_events | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |
 | Harmonized | contact | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |
 | Harmonized | google_trends | harmonize.py | cdf-harmonize | build_curated_market.py; check_plausibility.py |
@@ -175,6 +179,7 @@ flowchart LR
 | Harmonized | salesforce_order_item | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |
 | Harmonized | salesforce_product | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |
 | Harmonized | salesforce_user | harmonize.py | cdf-harmonize | build_curated_domain.py; check_plausibility.py |
+| Harmonized | social_interactions | harmonize.py | cdf-harmonize | build_curated_market.py; check_plausibility.py |
 | Curated | consent | build_curated_domain.py | cdf-curated_domain | build_golden.py |
 | Curated | contact_point | build_curated_domain.py | cdf-curated_domain | build_curated_signals.py; build_golden.py |
 | Curated | customer_content_theme_monthly | build_curated_signals.py | cdf-curated_signals | build_golden.py |

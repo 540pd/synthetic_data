@@ -396,6 +396,42 @@
       "violations": 0,
       "status": "pass",
       "examples": []
+    },
+    {
+      "rule_id": "PL34",
+      "layer": "harmonized",
+      "tables": "social_interactions",
+      "severity": "error",
+      "rule": "A post id is unique, and a post is ingested after it was published",
+      "why": "A repeated or back-dated post breaks counts and the web link",
+      "checked": 637,
+      "violations": 0,
+      "status": "pass",
+      "examples": []
+    },
+    {
+      "rule_id": "PL35",
+      "layer": "harmonized",
+      "tables": "clickstream_events;social_interactions",
+      "severity": "error",
+      "rule": "A web visit from social names an existing Sprinklr post, on the same platform, published before the visit",
+      "why": "The visit-to-post link is the only personal use of social data",
+      "checked": 769,
+      "violations": 0,
+      "status": "pass",
+      "examples": []
+    },
+    {
+      "rule_id": "PL36",
+      "layer": "harmonized",
+      "tables": "social_interactions",
+      "severity": "warning",
+      "rule": "Owned content is written by the brand and earned mentions by consumers or influencers",
+      "why": "Perspective and post type that disagree mislabel the conversation",
+      "checked": 637,
+      "violations": 0,
+      "status": "pass",
+      "examples": []
     }
   ]
 }

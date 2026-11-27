@@ -1,5 +1,7 @@
 indicator_code,source_domain,source_table,value_type,formula,threshold,min_denominator,seasonal_adjust,description,used_by
 web_sessions,engagement,customer_web_activity_monthly,count,sum(sessions),2,,false,Visits,HS01;HS08
+web_social_values_post_sessions,engagement,customer_web_activity_monthly,count,sum(social_values_post_sessions),1,,false,Visits from a values post (Sprinklr),HS04
+web_social_self_care_post_sessions,engagement,customer_web_activity_monthly,count,sum(social_self_care_post_sessions),1,,false,Visits from a self-care post (Sprinklr),HS03
 web_returning_sessions,engagement,customer_web_activity_monthly,count,sum(returning_sessions),2,,false,Visits by a returning browser,HS01;HS08
 web_multi_theme_sessions,engagement,customer_web_activity_monthly,count,sum(multi_theme_sessions),2,,false,Visits moving between signal themes,HS01
 web_content_engaged_minutes,engagement,customer_web_activity_monthly,count,sum(content_engaged_seconds) / 60,5,,false,Minutes reading content,HS01;HS03

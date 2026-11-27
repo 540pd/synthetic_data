@@ -126,7 +126,8 @@ def write(name, cols, rows, schema):
     errs = validate(rows, schema)
     if errs:
         raise SystemExit(f"{name}: schema validation failed: {errs[:5]}")
-    with (OUT / f"{name}.csv").open("w", encoding="utf-8", newline="") as f:
+    (ROOT / schema["x-file"]).parent.mkdir(parents=True, exist_ok=True)
+    with (ROOT / schema["x-file"]).open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         for r in rows:
@@ -136,3 +137,60 @@ def write(name, cols, rows, schema):
 
 write("search_interest_monthly", kw_cols, kw_rows, kw_schema)
 write("search_interest_theme_monthly", th_cols, th_rows, th_schema)
+
+
+# ------------------------------------------------------------------ Sprinklr: social posts -> social_post, social_theme_monthly
+SOC_DIR = ROOT / "data_model/data_schema/curated/intelligence/social_intelligence"
+sp_schema = json.loads((SOC_DIR / "social_post.schema.json").read_text(encoding="utf-8"))
+st_schema = json.loads((SOC_DIR / "social_theme_monthly.schema.json").read_text(encoding="utf-8"))
+S_SCHEMA = ROOT / "data_model/data_schema/harmonized/intelligence/social_intelligence/sprinklr/social_listening/social_interactions.schema.json"
+with (ROOT / json.loads(S_SCHEMA.read_text(encoding="utf-8"))["x-file"]).open(encoding="utf-8", newline="") as f:
+    social = list(csv.DictReader(f))
+with (ROOT / "data_model/signal_model/social_topic_map.csv").open(encoding="utf-8", newline="") as f:
+    topic = {r["hashtag"]: r for r in csv.DictReader(f)}
+SP = st_schema["x-parameters"]
+num_or_none = lambda v, cast: cast(v) if v not in ("", None) else None
+
+sp_rows = []
+for r in sorted(social, key=lambda r: r["social_post_id"]):
+    tags = [h.strip() for h in (r["hashtags"] or "").split(",") if h.strip() in topic]
+    theme_ = next((topic[h]["signal_theme"] for h in tags if topic[h]["signal_theme"]), None)
+    cat = (next((topic[h]["product_category"] for h in tags if not topic[h]["signal_theme"] and topic[h]["product_category"]), None)
+           or next((topic[h]["product_category"] for h in tags if topic[h]["product_category"]), None))
+    sp_rows.append({"social_post_id": r["social_post_id"], "platform": r["platform"], "perspective": r["perspective"], "post_type": r["post_type"],
+                    "published_at": r["created_at"], "month": r["created_at"][:7] + "-01", "market_code": r["country_code"],
+                    "signal_theme": theme_, "product_category": cat, "hashtags": r["hashtags"] or None, "sentiment_label": r["sentiment_label"] or None,
+                    "sentiment_score": num_or_none(r["sentiment_score"], float), "reach": num_or_none(r["reach"], int),
+                    "earned_engagement": num_or_none(r["earned_engagement"], int), "as_of_date": r["as_of_date"]})
+
+mon = sorted({r["month"] for r in sp_rows})
+idx_of = {m: i for i, m in enumerate(mon)}
+cons = defaultdict(lambda: defaultdict(list))         # (category, market) -> month -> consumer posts
+brand = defaultdict(lambda: defaultdict(int))         # (theme, category, market) -> month -> brand / influencer posts
+for r in sp_rows:
+    if r["signal_theme"] and r["product_category"]:
+        if r["perspective"] == "Consumer":
+            cons[(r["product_category"], r["market_code"])][r["month"]].append(r)
+        else:
+            brand[(r["signal_theme"], r["product_category"], r["market_code"])][r["month"]] += 1
+st_rows = []
+keys = sorted({(r["signal_theme"], r["product_category"], r["market_code"]) for r in sp_rows if r["signal_theme"] and r["product_category"]})
+for th_, cat, mk in keys:
+    for i, m in enumerate(mon):
+        win = lambda a, b: [p for mm in mon[max(0, a):b + 1] for p in cons[(cat, mk)][mm]] if b >= 0 else []
+        now, before = win(i - 2, i), win(i - 5, i - 3)
+        on_now, on_before = [p for p in now if p["signal_theme"] == th_], [p for p in before if p["signal_theme"] == th_]
+        share = round(len(on_now) / len(now), 4) if now else None
+        prev = round(len(on_before) / len(before), 4) if before else None
+        ok = i >= 5 and len(now) >= SP["min_category_posts_3m"] and len(before) >= SP["min_category_posts_3m"]
+        chg = round(100 * (share - prev), 2) if ok else None
+        direction = ("insufficient" if not ok else "rising" if chg >= SP["rising_threshold_pts"] else
+                     "declining" if chg <= SP["declining_threshold_pts"] else "stable")
+        st_rows.append({"signal_theme": th_, "product_category": cat, "market_code": mk, "month": m,
+                        "consumer_posts_3m": len(on_now), "category_consumer_posts_3m": len(now), "theme_share_3m": share,
+                        "change_3m_pts": chg, "theme_direction": direction,
+                        "positive_share_3m": round(sum(p["sentiment_label"] == "Positive" for p in on_now) / len(on_now), 4) if on_now else None,
+                        "brand_posts_3m": sum(brand[(th_, cat, mk)][mm] for mm in mon[max(0, i - 2):i + 1])})
+
+write("social_post", sp_schema["x-column-order"], sp_rows, sp_schema)
+write("social_theme_monthly", st_schema["x-column-order"], st_rows, st_schema)

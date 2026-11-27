@@ -202,3 +202,25 @@ crm:
   other_address: 0.05                 # a second address (work, a second home)
   other_streets: [Commerce Way, Market Street, Corporate Blvd, Industrial Park Dr, Main Street, Tech Center Dr]
   merged_duplicates: 3                # older duplicate Contacts merged into the customer: IsDeleted = true, MasterRecordId = survivor (gap G04)
+
+# ---------------------------------------------------------------- Sprinklr (social listening: posts, no person resolved)
+social:
+  months: [2025-11, 2026-11]          # 12 months of posts, the current month up to data_through
+  run_id: CPG_LISTENING_2026
+  per_month: {Brand: 6, Influencer: 4, Consumer: 40}
+  platforms: {Instagram: 0.35, Facebook: 0.25, X: 0.25, YouTube: 0.15}
+  owned_themes: [values, self_care, treat_occasion, balance, treat_occasion, values]   # what the brand posts about, in turn
+  influencer_themes: [self_care, treat_occasion, balance, values]
+  consumer_mix:                       # theme share of consumer mentions; ramps from 'before' to 'after' over shift_months (US HS01 pattern)
+    before: {treat_occasion: 0.34, balance: 0.10, restriction: 0.16, values: 0.12, self_care: 0.15, wellness: 0.13}
+    after:  {treat_occasion: 0.34, balance: 0.27, restriction: 0.07, values: 0.12, self_care: 0.12, wellness: 0.08}
+  shift_months: [2026-04, 2026-10]
+  sentiment:                          # positive, neutral, negative
+    treat_occasion: [0.75, 0.15, 0.10]
+    balance: [0.65, 0.25, 0.10]
+    restriction: [0.30, 0.30, 0.40]
+    values: [0.60, 0.25, 0.15]
+    self_care: [0.70, 0.20, 0.10]
+    wellness: [0.55, 0.30, 0.15]
+  link_days: 14                       # a social web visit came from a brand or influencer post published up to 14 days before
+  influencers: [Mia Rivera, Jordan Blake, Priya Shah, Leo Martins, Ava Chen, Sam Okafor]

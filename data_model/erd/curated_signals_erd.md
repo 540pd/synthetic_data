@@ -40,7 +40,7 @@ erDiagram
     customer_web_activity_monthly {
         string customer_id PK,FK
         string month PK
-        string column_count "23 columns"
+        string column_count "25 columns"
     }
     hs_customer_evidence {
         string customer_id PK,FK

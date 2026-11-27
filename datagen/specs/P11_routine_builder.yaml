@@ -79,7 +79,7 @@ boundary:
 
 expect:
   must_trigger: [HS03_WEB_REPEATED_LEARNING, HS03_ORD_EXPLORATORY, HS03_WEB_QUESTIONS, HS03_IDENTITY_PROGRESSION]
-  must_not: [HS03_COUNTER_SETTLED_REPEAT, HS08_ORD_GAP_AND_RETURN, HS01_MARKET_BALANCE_RISING]   # beauty only: snack market context does not apply
+  must_not: [HS03_COUNTER_SETTLED_REPEAT, HS08_ORD_GAP_AND_RETURN, HS01_MARKET_BALANCE_RISING, HS01_SOCIAL_BALANCE_TALK]   # beauty only: snack market context does not apply
   golden: {hs03_status: supported, audience: hs03_routine_builders, need_state.primary_use_case: HS03,
            need_state.confidence: "high|medium", customer_type: known, browser_count: "!0",
            hs01_status: "!supported", hs02_status: "!supported", hs04_status: "!supported", hs08_status: "!supported", hs05_status: "!supported", hs09_status: "!supported", hs10_status: "!supported"}

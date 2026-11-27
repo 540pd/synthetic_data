@@ -122,6 +122,17 @@
     },
     {
       "use_case": "HS01",
+      "evidence_code": "HS01_SOCIAL_BALANCE_TALK",
+      "evidence_source": "market",
+      "evidence_level": "market",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "Conversation combining enjoyment and balance rather than restriction",
+      "rule": "social_theme_monthly for the customer's market in the window's last month, in a product category the customer bought in baseline or window: the balance theme's share of consumer mentions is rising AND treat_occasion is not declining AND restriction is not rising (Sprinklr); no purchases = unknown",
+      "indicators": ""
+    },
+    {
+      "use_case": "HS01",
       "evidence_code": "HS01_COUNTER_CATEGORY_EXIT",
       "evidence_source": "orders",
       "evidence_level": "individual",
@@ -152,6 +163,17 @@
       "brief_requirement": "Repeated engagement with sourcing and sustainability content",
       "rule": "window(theme_views_values) >= 2",
       "indicators": "theme_views_values"
+    },
+    {
+      "use_case": "HS04",
+      "evidence_code": "HS04_WEB_FROM_VALUES_POST",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "Arrives from social content about sourcing and sustainability",
+      "rule": "window(web_social_values_post_sessions) >= 1",
+      "indicators": "web_social_values_post_sessions"
     },
     {
       "use_case": "HS04",
@@ -350,6 +372,17 @@
       "brief_requirement": "Questions about how to do it",
       "rule": "window(web_natural_language_searches) >= 1 AND window(self_care_weeks) >= 1",
       "indicators": "web_natural_language_searches;self_care_weeks"
+    },
+    {
+      "use_case": "HS03",
+      "evidence_code": "HS03_WEB_FROM_SELF_CARE_POST",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "Arrives from social content about self-care routines",
+      "rule": "window(web_social_self_care_post_sessions) >= 1",
+      "indicators": "web_social_self_care_post_sessions"
     },
     {
       "use_case": "HS03",

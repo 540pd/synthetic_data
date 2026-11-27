@@ -11,7 +11,7 @@ Raw,salesforce_order_item,Built,2677,data/sample/commercial/commerce/salesforce/
 Raw,clickstream_events,Built,9617,data/sample/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events_20261124_1.ndjson
 Raw,pega_service_request,Built,,
 Raw,google_trends,Built,1600,data/sample/intelligence/market_intelligence/google_trends/search_trends/google_trends_20261124_1.csv
-Raw,social_interactions,Parked,,
+Raw,social_interactions,Built,637,data/sample/intelligence/social_intelligence/sprinklr/social_listening/social_interactions_20261124_1.csv
 Harmonized,contact,Built,193,data/harmonized/consumer/user_management/salesforce/user_directory/contact.csv
 Harmonized,salesforce_user,Built,194,data/harmonized/consumer/user_management/salesforce/user_directory/salesforce_user.csv
 Harmonized,salesforce_product,Built,16,data/harmonized/commercial/commerce/salesforce/product_catalog/salesforce_product.csv
@@ -20,6 +20,7 @@ Harmonized,salesforce_order_item,Built,2677,data/harmonized/commercial/commerce/
 Harmonized,clickstream_events,Built,9617,data/harmonized/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.csv
 Harmonized,pega_service_request,Built,215,data/harmonized/consumer/consumer_care/pega/service_operations/pega_service_request.csv
 Harmonized,google_trends,Built,1600,data/harmonized/intelligence/market_intelligence/google_trends/search_trends/google_trends.csv
+Harmonized,social_interactions,Built,637,data/harmonized/intelligence/social_intelligence/sprinklr/social_listening/social_interactions.csv
 Curated,product,Built,16,data/curated/commerce/product.csv
 Curated,product_claim,Built,11,data/curated/commerce/product_claim.csv
 Curated,sales_order,Built,2025,data/curated/commerce/sales_order.csv
@@ -40,9 +41,9 @@ Curated,customer_content_theme_monthly,Built,876,data/curated/signals/customer_c
 Curated,customer_purchase_mix_monthly,Built,1855,data/curated/signals/customer_purchase_mix_monthly.csv
 Curated,customer_purchase_monthly,Built,1031,data/curated/signals/customer_purchase_monthly.csv
 Curated,customer_service_monthly,Built,167,data/curated/signals/customer_service_monthly.csv
-Curated,customer_signal_change,Built,8600,data/curated/signals/customer_signal_change.csv
+Curated,customer_signal_change,Built,9000,data/curated/signals/customer_signal_change.csv
 Curated,customer_web_activity_monthly,Built,1186,data/curated/signals/customer_web_activity_monthly.csv
-Curated,hs_customer_evidence,Built,9800,data/curated/signals/hs_customer_evidence.csv
+Curated,hs_customer_evidence,Built,10400,data/curated/signals/hs_customer_evidence.csv
 Golden,customer_360,Built,200,data/golden/customer_360.csv
 Golden,customer_audience,Built,80,data/golden/customer_audience.csv
 Golden,customer_features,Built,200,data/golden/customer_features.csv

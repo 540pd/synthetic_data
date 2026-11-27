@@ -258,6 +258,32 @@ Raw -> Harmonized,Raw,google_trends,date,Renamed + type cast,google_trends,month
 Raw -> Harmonized,Raw,google_trends,trend_score,Kept + type cast,google_trends,trend_score,trend_score -> to_int
 Raw -> Harmonized,Raw,google_trends,search_volume_index,Kept + type cast,google_trends,search_volume_index,search_volume_index -> to_int
 Raw -> Harmonized,Raw,google_trends,is_partial,Kept + type cast,google_trends,is_partial,is_partial -> to_bool
+Raw -> Harmonized,Raw,social_interactions,,Added (load metadata),social_interactions,as_of_date,added by the harmonize engine
+Raw -> Harmonized,Raw,social_interactions,post_id,Renamed,social_interactions,social_post_id,post_id -> trim
+Raw -> Harmonized,Raw,social_interactions,sn_msg_id,Renamed,social_interactions,social_message_id,sn_msg_id -> trim
+Raw -> Harmonized,Raw,social_interactions,hashtags,Added (standardized copy) + standardized,social_interactions,hashtags,hashtags -> trim -> lower
+Raw -> Harmonized,Raw,social_interactions,author_snid,Renamed,social_interactions,author_id,author_snid -> trim
+Raw -> Harmonized,Raw,social_interactions,created_at,Kept + type cast,social_interactions,created_at,created_at -> to_datetime_utc
+Raw -> Harmonized,Raw,social_interactions,ingested_at,Kept + type cast,social_interactions,ingested_at,ingested_at -> to_datetime_utc
+Raw -> Harmonized,Raw,social_interactions,author_followers,Kept + type cast,social_interactions,author_followers,author_followers -> to_int
+Raw -> Harmonized,Raw,social_interactions,author_verified,Kept + type cast,social_interactions,author_verified,author_verified -> to_bool
+Raw -> Harmonized,Raw,social_interactions,mentions,Kept + type cast,social_interactions,mentions,mentions -> to_int
+Raw -> Harmonized,Raw,social_interactions,earned_engagement,"Added (standardized copy) + type cast, standardized",social_interactions,earned_engagement,"earned_engagement -> trim -> strip(,) -> to_int"
+Raw -> Harmonized,Raw,social_interactions,likes,Kept + type cast,social_interactions,likes,likes -> to_int
+Raw -> Harmonized,Raw,social_interactions,comments,Kept + type cast,social_interactions,comments,comments -> to_int
+Raw -> Harmonized,Raw,social_interactions,shares,Kept + type cast,social_interactions,shares,shares -> to_int
+Raw -> Harmonized,Raw,social_interactions,replies,Kept + type cast,social_interactions,replies,replies -> to_int
+Raw -> Harmonized,Raw,social_interactions,retweets,Kept + type cast,social_interactions,retweets,retweets -> to_int
+Raw -> Harmonized,Raw,social_interactions,saves,Kept + type cast,social_interactions,saves,saves -> to_int
+Raw -> Harmonized,Raw,social_interactions,total_reactions,Kept + type cast,social_interactions,total_reactions,total_reactions -> to_int
+Raw -> Harmonized,Raw,social_interactions,views,Kept + type cast,social_interactions,views,views -> to_int
+Raw -> Harmonized,Raw,social_interactions,reach,Kept + type cast,social_interactions,reach,reach -> to_int
+Raw -> Harmonized,Raw,social_interactions,overall_reach,Kept + type cast,social_interactions,overall_reach,overall_reach -> to_int
+Raw -> Harmonized,Raw,social_interactions,potential_reach,Kept + type cast,social_interactions,potential_reach,potential_reach -> to_int
+Raw -> Harmonized,Raw,social_interactions,distinct_users,Kept + type cast,social_interactions,distinct_users,distinct_users -> to_int
+Raw -> Harmonized,Raw,social_interactions,snt_score,Renamed + type cast,social_interactions,sentiment_score,snt_score -> to_number
+Raw -> Harmonized,Raw,social_interactions,followers,Kept + type cast,social_interactions,followers,followers -> to_int
+Raw -> Harmonized,Raw,social_interactions,country,"Added (standardized copy) + value mapped, standardized",social_interactions,country_code,country -> trim -> map(country_name_to_iso2)
 Raw -> Harmonized,Raw,contact,AccountId,Dropped,,,Excluded by harmonize spec
 Raw -> Harmonized,Raw,contact,OwnerId,Dropped,,,Excluded by harmonize spec
 Raw -> Harmonized,Raw,contact,Description,Dropped,,,Excluded by harmonize spec
@@ -646,7 +672,7 @@ Harmonized -> Curated,Harmonized,clickstream_events,event_transaction_id,Renamed
 Harmonized -> Curated,Harmonized,clickstream_events,event_value,Renamed,digital_event,order_value,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,clickstream_events,event_social_post_id,Used to derive,digital_session,social_post_ref,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,clickstream_events,event_social_message_id,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
-Harmonized -> Curated,Harmonized,clickstream_events,event_social_platform,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,clickstream_events,event_social_platform,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed) (read by the plausibility check)
 Harmonized -> Curated,Harmonized,clickstream_events,page_brand,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,clickstream_events,page_market,Used to derive,digital_session,market,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,clickstream_events,page_category,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
@@ -693,6 +719,37 @@ Harmonized -> Curated,Harmonized,google_trends,category,Dropped,,,"Kept in harmo
 Harmonized -> Curated,Harmonized,google_trends,data_source,Dropped,,,"Kept in harmonized (reserved): Kept for later: the export's own category and tool name, for reading the feed and adding keywords to the theme map"
 Harmonized -> Curated,Harmonized,google_trends,trend_score,Used to derive,search_interest_monthly,trend_score,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,google_trends,search_volume_index,Used to derive,search_interest_monthly,interest_index,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,social_interactions,run_id,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,source_mode,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,scope_label,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,social_message_id,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,permalink,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,source_subtype,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,country,Dropped,,,Kept in harmonized (audit): Raw value kept next to the value-mapped country_code: audits the value map (PL20)
+Harmonized -> Curated,Harmonized,social_interactions,city,Dropped,,,"Kept in harmonized (reserved): Kept for later: who wrote the post, for influencer analysis; authors are never resolved to customers"
+Harmonized -> Curated,Harmonized,social_interactions,gender,Dropped,,,"Kept in harmonized (reserved): Kept for later: who wrote the post, for influencer analysis; authors are never resolved to customers"
+Harmonized -> Curated,Harmonized,social_interactions,author_name,Dropped,,,"Kept in harmonized (reserved): Kept for later: who wrote the post, for influencer analysis; authors are never resolved to customers"
+Harmonized -> Curated,Harmonized,social_interactions,author_id,Dropped,,,"Kept in harmonized (reserved): Kept for later: who wrote the post, for influencer analysis; authors are never resolved to customers"
+Harmonized -> Curated,Harmonized,social_interactions,title,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,message,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,created_at,Renamed,social_post,published_at,Copied as is under the source-agnostic business name
+Harmonized -> Curated,Harmonized,social_interactions,ingested_at,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed) (read by the plausibility check)
+Harmonized -> Curated,Harmonized,social_interactions,author_followers,Dropped,,,"Kept in harmonized (reserved): Kept for later: who wrote the post, for influencer analysis; authors are never resolved to customers"
+Harmonized -> Curated,Harmonized,social_interactions,author_verified,Dropped,,,"Kept in harmonized (reserved): Kept for later: who wrote the post, for influencer analysis; authors are never resolved to customers"
+Harmonized -> Curated,Harmonized,social_interactions,mentions,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,likes,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,comments,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,shares,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,replies,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,retweets,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,saves,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,total_reactions,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,views,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,overall_reach,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,potential_reach,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,distinct_users,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,followers,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,social_interactions,country_code,Renamed,social_post,market_code,Copied as is under the source-agnostic business name
 Curated -> Signals / Golden,Curated,consent,consent_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,consent,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,consent,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
@@ -776,7 +833,6 @@ Curated -> Signals / Golden,Curated,digital_session,traffic_medium,Not used down
 Curated -> Signals / Golden,Curated,digital_session,traffic_source,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_session,campaign,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_session,campaign_content,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,digital_session,social_post_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_session,landing_page_path,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_session,device_type,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_session,os,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden

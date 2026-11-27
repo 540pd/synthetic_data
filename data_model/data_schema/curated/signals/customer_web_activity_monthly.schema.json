@@ -59,6 +59,8 @@
     "abandoned_cart_adds",
     "tier_comparison_sessions",
     "purchase_sessions",
+    "social_values_post_sessions",
+    "social_self_care_post_sessions",
     "conversion_session_share",
     "as_of_date"
   ],
@@ -86,6 +88,8 @@
     "abandoned_cart_adds",
     "tier_comparison_sessions",
     "purchase_sessions",
+    "social_values_post_sessions",
+    "social_self_care_post_sessions",
     "conversion_session_share",
     "as_of_date"
   ],
@@ -214,6 +218,18 @@
       "type": "integer",
       "description": "Visits that ended in a purchase",
       "x-derivation": "count(sessions with event_type = purchase)",
+      "x-curated-type": "integer"
+    },
+    "social_values_post_sessions": {
+      "type": "integer",
+      "description": "Visits that came from a brand or influencer post about sourcing and sustainability (Sprinklr)",
+      "x-derivation": "count(sessions whose social_post_ref is a post with signal_theme = values)",
+      "x-curated-type": "integer"
+    },
+    "social_self_care_post_sessions": {
+      "type": "integer",
+      "description": "Visits that came from a brand or influencer post about self-care routines (Sprinklr)",
+      "x-derivation": "count(sessions whose social_post_ref is a post with signal_theme = self_care)",
       "x-curated-type": "integer"
     },
     "conversion_session_share": {

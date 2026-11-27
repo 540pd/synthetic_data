@@ -14,7 +14,7 @@ The Glue jobs do not reimplement the pipeline. Each job downloads the code bundl
 | 2. Harmonize | One clean table per source object; failing rows quarantined | Glue job `cdf-harmonize` |
 | 3. Check | Plausibility rules; an error rule stops the run | Glue job `cdf-plausibility` |
 | 4. Resolve identity | One customer_id per person across Contact, User, orders and web ids, from the harmonized tables | Glue job `cdf-identity` |
-| 5. Curate | Customer, commerce and engagement tables, each carrying customer_id; market tables from Google Trends | Glue jobs `cdf-curated_domain`, `cdf-curated_market` |
+| 5. Curate | Customer, commerce and engagement tables, each carrying customer_id; market and social tables from Google Trends and Sprinklr | Glue jobs `cdf-curated_domain`, `cdf-curated_market` |
 | 6. Signals | Monthly facts, indicator changes, Hidden Signal evidence | Glue job `cdf-curated_signals` |
 | 7. Golden | customer\_360, need state, audiences, features | Glue job `cdf-golden` |
 | 8. Query | Typed views over every table | Athena |
@@ -42,7 +42,7 @@ One bucket, one prefix for the CDF (default `cdf`). Every harmonized, curated an
 | Prefix | Holds |
 | --- | --- |
 | `cdf/raw/<source hierarchy>/<file>` | Raw extracts exactly as delivered (CSV, User JSON, clickstream NDJSON); the extract date is in the file name |
-| `cdf/harmonized/<table>/load_date=YYYY-MM-DD/<table>.csv` | Harmonized tables (8 in scope, including Pega pega_service_request and Google Trends google_trends since 2026-11-26, plus the frozen parked Sprinklr input) |
+| `cdf/harmonized/<table>/load_date=YYYY-MM-DD/<table>.csv` | Harmonized tables (9 in scope, including Pega pega_service_request, Google Trends google_trends and Sprinklr social_interactions since 2026-11-26; nothing parked) |
 | `cdf/curated/<table>/load_date=YYYY-MM-DD/<table>.csv` | Curated domain, identity, market and signal tables (25) |
 | `cdf/golden/<table>/load_date=YYYY-MM-DD/<table>.csv` | customer\_360, customer\_need\_state, customer\_audience, customer\_features |
 | `cdf/<layer>/_quarantine/<table>/load_date=.../` | Rows that failed their schema, with the reason |

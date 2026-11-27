@@ -64,16 +64,16 @@ case_type,Enquiry,enquiry,pega_service_request.case_type
 case_type,Compliment,compliment,pega_service_request.case_type
 consented_flag_to_status,true,opt_in,consent.status
 consented_flag_to_status,false,opt_out,consent.status
-country_name_to_iso2,USA,US,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code"
-country_name_to_iso2,US,US,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code"
-country_name_to_iso2,United States,US,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code"
-country_name_to_iso2,United States of America,US,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code"
-country_name_to_iso2,Canada,CA,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code"
-country_name_to_iso2,CA,CA,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code"
-country_name_to_iso2,United Kingdom,GB,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code"
-country_name_to_iso2,UK,GB,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code"
-country_name_to_iso2,GB,GB,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code"
-country_name_to_iso2,Great Britain,GB,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code"
+country_name_to_iso2,USA,US,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code, social_interactions.country_code"
+country_name_to_iso2,US,US,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code, social_interactions.country_code"
+country_name_to_iso2,United States,US,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code, social_interactions.country_code"
+country_name_to_iso2,United States of America,US,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code, social_interactions.country_code"
+country_name_to_iso2,Canada,CA,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code, social_interactions.country_code"
+country_name_to_iso2,CA,CA,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code, social_interactions.country_code"
+country_name_to_iso2,United Kingdom,GB,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code, social_interactions.country_code"
+country_name_to_iso2,UK,GB,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code, social_interactions.country_code"
+country_name_to_iso2,GB,GB,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code, social_interactions.country_code"
+country_name_to_iso2,Great Britain,GB,"clickstream_events.geo_country_code, contact.mailing_country_code, contact_point.country_code, salesforce_order.billing_country_code, salesforce_order.shipping_country_code, social_interactions.country_code"
 gender_identity,Male,male,contact.gender_identity
 gender_identity,Female,female,contact.gender_identity
 gender_identity,Nonbinary,nonbinary,contact.gender_identity

@@ -375,7 +375,7 @@ clickstream_events,eventProperties{search_term},Flattened,clickstream_events.eve
 clickstream_events,eventProperties{sku},Flattened,clickstream_events.event_sku,digital_event.product_sku,,,curated,none
 clickstream_events,eventProperties{social_message_id},Flattened,clickstream_events.event_social_message_id,,,,harmonized,none
 clickstream_events,eventProperties{social_platform},Flattened,clickstream_events.event_social_platform,,,,harmonized,none
-clickstream_events,eventProperties{social_post_id},Flattened,clickstream_events.event_social_post_id,digital_session.social_post_ref,,,curated,none
+clickstream_events,eventProperties{social_post_id},Flattened,clickstream_events.event_social_post_id,digital_session.social_post_ref,customer_web_activity_monthly.social_self_care_post_sessions; customer_web_activity_monthly.social_values_post_sessions; evidence HS03_WEB_FROM_SELF_CARE_POST; evidence HS04_WEB_FROM_VALUES_POST; indicator web_social_self_care_post_sessions; indicator web_social_values_post_sessions,customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count; customer_360.hs04_counter_evidence; customer_360.hs04_sources_converging ...,golden,none
 clickstream_events,eventProperties{transaction_id},Flattened,clickstream_events.event_transaction_id,digital_event.transaction_ref; identity_link.id_value; identity_link.id_value_raw,,customer_360.primary_email,golden,none
 clickstream_events,eventProperties{value},Flattened,clickstream_events.event_value,digital_event.order_value,,,curated,none
 clickstream_events,event_ts,Kept,clickstream_events.event_ts,digital_event.event_at; identity_link.first_seen_at,customer_content_theme_monthly.month,customer_360.last_seen_at,golden,none
@@ -466,3 +466,43 @@ google_trends,magnitude,Kept,google_trends.magnitude,search_interest_monthly.mag
 google_trends,market_code,Added (standardized copy),google_trends.market_code,search_interest_monthly.market_code,,,curated,none
 google_trends,search_volume_index,Kept,google_trends.search_volume_index,search_interest_monthly.interest_index,,,curated,none
 google_trends,trend_score,Kept,google_trends.trend_score,search_interest_monthly.trend_score,,,curated,none
+social_interactions,author_followers,Kept,social_interactions.author_followers,,,,harmonized,none
+social_interactions,author_name,Kept,social_interactions.author_name,,,,harmonized,direct
+social_interactions,author_snid,Renamed,social_interactions.author_id,,,,harmonized,direct
+social_interactions,author_verified,Kept,social_interactions.author_verified,,,,harmonized,none
+social_interactions,city,Kept,social_interactions.city,,,,harmonized,quasi
+social_interactions,comments,Kept,social_interactions.comments,,,,harmonized,none
+social_interactions,country,Kept,social_interactions.country,,,,harmonized,none
+social_interactions,country,Added (standardized copy),social_interactions.country_code,social_post.market_code,,,curated,none
+social_interactions,created_at,Kept,social_interactions.created_at,social_post.month; social_post.published_at,,,curated,none
+social_interactions,distinct_users,Kept,social_interactions.distinct_users,,,,harmonized,none
+social_interactions,earned_engagement,Added (standardized copy),social_interactions.earned_engagement,social_post.earned_engagement,,,curated,none
+social_interactions,followers,Kept,social_interactions.followers,,,,harmonized,none
+social_interactions,gender,Kept,social_interactions.gender,,,,harmonized,quasi
+social_interactions,hashtags,Added (standardized copy),social_interactions.hashtags,social_post.hashtags; social_post.product_category; social_post.signal_theme,,,curated,none
+social_interactions,ingested_at,Kept,social_interactions.ingested_at,,,,harmonized,none
+social_interactions,likes,Kept,social_interactions.likes,,,,harmonized,none
+social_interactions,mentions,Kept,social_interactions.mentions,,,,harmonized,none
+social_interactions,message,Kept,social_interactions.message,,,,harmonized,quasi
+social_interactions,overall_reach,Kept,social_interactions.overall_reach,,,,harmonized,none
+social_interactions,permalink,Kept,social_interactions.permalink,,,,harmonized,none
+social_interactions,perspective,Kept,social_interactions.perspective,social_post.perspective,,,curated,none
+social_interactions,platform,Kept,social_interactions.platform,social_post.platform,,,curated,none
+social_interactions,post_id,Renamed,social_interactions.social_post_id,social_post.social_post_id,,,curated,none
+social_interactions,post_type,Kept,social_interactions.post_type,social_post.post_type,,,curated,none
+social_interactions,potential_reach,Kept,social_interactions.potential_reach,,,,harmonized,none
+social_interactions,reach,Kept,social_interactions.reach,social_post.reach,,,curated,none
+social_interactions,replies,Kept,social_interactions.replies,,,,harmonized,none
+social_interactions,retweets,Kept,social_interactions.retweets,,,,harmonized,none
+social_interactions,run_id,Kept,social_interactions.run_id,,,,harmonized,none
+social_interactions,saves,Kept,social_interactions.saves,,,,harmonized,none
+social_interactions,scope_label,Kept,social_interactions.scope_label,,,,harmonized,none
+social_interactions,sentiment_label,Kept,social_interactions.sentiment_label,social_post.sentiment_label,,,curated,none
+social_interactions,shares,Kept,social_interactions.shares,,,,harmonized,none
+social_interactions,sn_msg_id,Renamed,social_interactions.social_message_id,,,,harmonized,none
+social_interactions,snt_score,Renamed,social_interactions.sentiment_score,social_post.sentiment_score,,,curated,none
+social_interactions,source_mode,Kept,social_interactions.source_mode,,,,harmonized,none
+social_interactions,source_subtype,Kept,social_interactions.source_subtype,,,,harmonized,none
+social_interactions,title,Kept,social_interactions.title,,,,harmonized,none
+social_interactions,total_reactions,Kept,social_interactions.total_reactions,,,,harmonized,none
+social_interactions,views,Kept,social_interactions.views,,,,harmonized,none

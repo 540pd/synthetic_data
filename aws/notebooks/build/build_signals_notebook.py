@@ -102,7 +102,8 @@ msrc = replace_once(msrc, '''with MAP.open(encoding="utf-8", newline="") as f:
                     'mapping = {r["keyword"]: r for r in csv.DictReader(io.StringIO(KEYWORD_THEME_MAP)) if r["is_active"] == "true"}')
 msrc = replace_once(msrc, '''with (ROOT / json.loads(H_SCHEMA.read_text(encoding="utf-8"))["x-file"]).open(encoding="utf-8", newline="") as f:
     trends = list(csv.DictReader(f))''', 'trends = read_trends()                    # harmonized google_trends from S3 (the newest extract)')
-msrc = replace_once(msrc, '''    with (OUT / f"{name}.csv").open("w", encoding="utf-8", newline="") as f:
+msrc = replace_once(msrc, '''    (ROOT / schema["x-file"]).parent.mkdir(parents=True, exist_ok=True)
+    with (ROOT / schema["x-file"]).open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
         for r in rows:
@@ -111,30 +112,47 @@ msrc = replace_once(msrc, '''    with (OUT / f"{name}.csv").open("w", encoding="
     w.writeheader()
     for r in rows:
         w.writerow({c: "" if r.get(c) is None else r[c] for c in cols})
-    key = f"{CURATED_ROOT}intelligence/market_intelligence/{name}.csv"
+    key = CURATED_ROOT + schema["x-file"].split("data/curated/", 1)[1]
     s3.put_object(Bucket=BUCKET, Key=key, Body=f.getvalue().encode("utf-8"))
     CURATED_KEYS.add(key)''')
+msrc = replace_once(msrc, '''SOC_DIR = ROOT / "data_model/data_schema/curated/intelligence/social_intelligence"
+sp_schema = json.loads((SOC_DIR / "social_post.schema.json").read_text(encoding="utf-8"))
+st_schema = json.loads((SOC_DIR / "social_theme_monthly.schema.json").read_text(encoding="utf-8"))
+S_SCHEMA = ROOT / "data_model/data_schema/harmonized/intelligence/social_intelligence/sprinklr/social_listening/social_interactions.schema.json"
+with (ROOT / json.loads(S_SCHEMA.read_text(encoding="utf-8"))["x-file"]).open(encoding="utf-8", newline="") as f:
+    social = list(csv.DictReader(f))
+with (ROOT / "data_model/signal_model/social_topic_map.csv").open(encoding="utf-8", newline="") as f:
+    topic = {r["hashtag"]: r for r in csv.DictReader(f)}''', '''sp_schema, st_schema = MARKET_SCHEMAS["social_post"], MARKET_SCHEMAS["social_theme_monthly"]
+social = read_harmonized("social_intelligence/sprinklr/social_listening/", "social_interactions_")   # Sprinklr posts from S3
+topic = {r["hashtag"]: r for r in csv.DictReader(io.StringIO(SOCIAL_TOPIC_MAP))}''')
 
 
 def market_schema(s):
     keep = ("type", "enum", "minimum", "maximum")
-    return {"x-column-order": s["x-column-order"], "x-primary-key": s["x-primary-key"], "required": s["required"],
+    return {"x-file": s["x-file"], "x-column-order": s["x-column-order"], "x-primary-key": s["x-primary-key"], "required": s["required"],
             **({"x-parameters": s["x-parameters"]} if "x-parameters" in s else {}),
             "properties": {c: {k: v for k, v in p_.items() if k in keep} for c, p_ in s["properties"].items()}}
 
 
-MARKET = ("# ---------------------------------------------------------------- market context: Google Trends -> curated market tables\n"
-          "# keyword theme map (data_model/signal_model/keyword_theme_map.csv) and the two curated market schemas, embedded\n"
+MARKET = ("# ---------------------------------------------------------------- market context: Google Trends and Sprinklr -> curated tables\n"
+          "# keyword theme map and social topic map (data_model/signal_model/) and the four curated schemas, embedded\n"
           f"KEYWORD_THEME_MAP = r'''{text_of('data_model/signal_model/keyword_theme_map.csv')}'''\n"
-          "MARKET_SCHEMAS = " + lit({t: market_schema(load(f"data_model/data_schema/curated/intelligence/market_intelligence/{t}.schema.json"))
-                                    for t in ("search_interest_monthly", "search_interest_theme_monthly")}) + "\n\n\n"
-          + '''def read_trends():
-    """The newest harmonized Google Trends extract (written by the raw -> harmonized notebook)."""
-    prefix = f"{PREFIX}/harmonized/intelligence/market_intelligence/google_trends/search_trends/"
-    keys = sorted(k for k in list_keys(prefix) if k.rsplit("/", 1)[-1].startswith("google_trends_"))
+          f"SOCIAL_TOPIC_MAP = r'''{text_of('data_model/signal_model/social_topic_map.csv')}'''\n"
+          "MARKET_SCHEMAS = " + lit({t: market_schema(load(f"data_model/data_schema/curated/intelligence/{d}/{t}.schema.json"))
+                                    for d, t in (("market_intelligence", "search_interest_monthly"), ("market_intelligence", "search_interest_theme_monthly"),
+                                                 ("social_intelligence", "social_post"), ("social_intelligence", "social_theme_monthly"))}) + "\n\n\n"
+          + '''def read_harmonized(folder, stem):
+    """The newest harmonized extract under intelligence/<folder> named <stem>... (written by the raw -> harmonized notebook)."""
+    prefix = f"{PREFIX}/harmonized/intelligence/{folder}"
+    keys = sorted(k for k in list_keys(prefix) if k.rsplit("/", 1)[-1].startswith(stem))
     if not keys:
-        raise SystemExit(f"missing harmonized Google Trends under s3://{BUCKET}/{prefix} - run the raw -> harmonized notebook first")
+        raise SystemExit(f"missing harmonized {stem}* under s3://{BUCKET}/{prefix} - run the raw -> harmonized notebook first")
     return list(csv.DictReader(io.StringIO(s3.get_object(Bucket=BUCKET, Key=keys[-1])["Body"].read().decode("utf-8"))))
+
+
+def read_trends():
+    """The newest harmonized Google Trends extract."""
+    return read_harmonized("market_intelligence/google_trends/search_trends/", "google_trends_")
 
 
 ''' + msrc)
@@ -293,7 +311,7 @@ No local files. Run the harmonized -> curated notebook first, then these cells i
     code(CATALOGS), code(INDICATORS), code(EVIDENCE),
     md("**4. Schemas**"), code(SCHEMA_CELL),
     md("**5. Helpers** - read curated tables from S3, validate, write CSV"), code(HELPERS),
-    md("**6. Market context** - harmonized Google Trends + keyword theme map -> curated market tables (from `scripts/build_curated_market.py`)"),
+    md("**6. Market context** - harmonized Google Trends and Sprinklr + the keyword and social topic maps -> curated market and social tables (from `scripts/build_curated_market.py`)"),
     code(MARKET),
     md("**7. Signal logic** (from `scripts/build_curated_signals.py`)"),
 ]

@@ -18,7 +18,7 @@ erDiagram
     customer_features {
         string customer_id PK,FK
         date as_of_date PK,FK
-        string column_count "133 columns"
+        string column_count "145 columns"
     }
     customer_need_state {
         string customer_id PK,FK

@@ -474,3 +474,44 @@ google_trends,market_code,string,google_trends,market_code,string,"Standardized 
 google_trends,date,month,google_trends,month,date,"Renamed, Type cast",date -> trim -> to_date,"D01, T01, T10",none,Month of the data point (text 'Mon YYYY')
 google_trends,search_volume_index,int,google_trends,search_volume_index,integer,Type cast,search_volume_index -> to_int,T13,none,Google Trends interest over time 0-100: relative to the series' own peak (100) in the exported period; compare changes within a series not levels across keywords
 google_trends,trend_score,int,google_trends,trend_score,integer,Type cast,trend_score -> to_int,T13,none,Momentum score 0-100 from the export tool: 50 = flat; above 50 rising over the last 3 months
+social_interactions,,,social_interactions,as_of_date,date,Load metadata,added by the harmonize engine,D07,none,Extract (snapshot) date of the raw file
+social_interactions,author_followers,int,social_interactions,author_followers,integer,Type cast,author_followers -> to_int,T13,none,Author followers when ingested
+social_interactions,author_snid,string,social_interactions,author_id,string,Renamed,author_snid -> trim,"D01, T01",direct,Author id on the platform
+social_interactions,author_name,string,social_interactions,author_name,string,Direct,author_name -> trim,T01,direct,Display name of the author (consumers and influencers are not resolved to customers)
+social_interactions,author_verified,boolean,social_interactions,author_verified,boolean,Type cast,author_verified -> to_bool,T09,none,Verified account
+social_interactions,city,string,social_interactions,city,string,Direct,city -> trim,T01,quasi,Author city and state (e.g. New York; NY)
+social_interactions,comments,int,social_interactions,comments,integer,Type cast,comments -> to_int,T13,none,Comments
+social_interactions,country,string,social_interactions,country,string,Direct,country -> trim,T01,none,Author country as Sprinklr resolves it (e.g. United States)
+social_interactions,country,string,social_interactions,country_code,string,"Standardized copy, Value mapped",country -> trim -> map(country_name_to_iso2),"D08, T01, T08",none,Author country as ISO 3166-1 alpha-2 (the market a post is read for)
+social_interactions,created_at,datetime,social_interactions,created_at,datetime,Type cast,created_at -> to_datetime_utc,T11,none,When the post was published (UTC)
+social_interactions,distinct_users,int,social_interactions,distinct_users,integer,Type cast,distinct_users -> to_int,T13,none,Distinct users engaging
+social_interactions,earned_engagement,string,social_interactions,earned_engagement,integer,"Standardized copy, Type cast, Standardized","earned_engagement -> trim -> strip(,) -> to_int","D08, T01, T04, T13",none,Earned engagement as a number (the export's thousands separator stripped)
+social_interactions,followers,int,social_interactions,followers,integer,Type cast,followers -> to_int,T13,none,Followers of the brand account (owned content)
+social_interactions,gender,picklist,social_interactions,gender,string,Direct,gender -> trim,T01,quasi,Author gender as Sprinklr infers it
+social_interactions,hashtags,string,social_interactions,hashtags,string,"Standardized copy, Standardized",hashtags -> trim -> lower,"D08, T01, T02",none,"Comma-separated hashtags, lower-cased (joins the social topic map)"
+social_interactions,ingested_at,datetime,social_interactions,ingested_at,datetime,Type cast,ingested_at -> to_datetime_utc,T11,none,When Sprinklr ingested it (UTC)
+social_interactions,likes,int,social_interactions,likes,integer,Type cast,likes -> to_int,T13,none,Likes
+social_interactions,mentions,int,social_interactions,mentions,integer,Type cast,mentions -> to_int,T13,none,Mentions of the brand in the post
+social_interactions,message,textarea,social_interactions,message,string,Direct,message -> trim,T01,quasi,Post text
+social_interactions,overall_reach,int,social_interactions,overall_reach,integer,Type cast,overall_reach -> to_int,T13,none,Reach including shares
+social_interactions,permalink,url,social_interactions,permalink,string,Direct,permalink -> trim,T01,none,Link to the post on the platform
+social_interactions,perspective,picklist,social_interactions,perspective,string,Direct,perspective -> trim,T01,none,Who wrote the post
+social_interactions,platform,picklist,social_interactions,platform,string,Direct,platform -> trim,T01,none,Social platform
+social_interactions,post_type,picklist,social_interactions,post_type,string,Direct,post_type -> trim,T01,none,Owned by the brand or an earned mention
+social_interactions,potential_reach,int,social_interactions,potential_reach,integer,Type cast,potential_reach -> to_int,T13,none,Followers of the author and of those who shared
+social_interactions,reach,int,social_interactions,reach,integer,Type cast,reach -> to_int,T13,none,Unique accounts reached
+social_interactions,replies,int,social_interactions,replies,integer,Type cast,replies -> to_int,T13,none,Replies
+social_interactions,retweets,int,social_interactions,retweets,integer,Type cast,retweets -> to_int,T13,none,Reposts (X)
+social_interactions,run_id,string,social_interactions,run_id,string,Direct,run_id -> trim,T01,none,Export run of the Sprinklr listening topic
+social_interactions,saves,int,social_interactions,saves,integer,Type cast,saves -> to_int,T13,none,Saves
+social_interactions,scope_label,string,social_interactions,scope_label,string,Direct,scope_label -> trim,T01,none,Listening scope label (often empty)
+social_interactions,sentiment_label,picklist,social_interactions,sentiment_label,string,Direct,sentiment_label -> trim,T01,none,Sprinklr sentiment
+social_interactions,snt_score,double,social_interactions,sentiment_score,number,"Renamed, Type cast",snt_score -> to_number,"D01, T12",none,Sprinklr sentiment score -1 to 1
+social_interactions,shares,int,social_interactions,shares,integer,Type cast,shares -> to_int,T13,none,Shares
+social_interactions,sn_msg_id,string,social_interactions,social_message_id,string,Renamed,sn_msg_id -> trim,"D01, T01",none,Sprinklr message id
+social_interactions,post_id,string,social_interactions,social_post_id,string,Renamed,post_id -> trim,"D01, T01",none,Sprinklr post id (platform prefix + message number); the id a web visit names in eventProperties{social_post_id}
+social_interactions,source_mode,picklist,social_interactions,source_mode,string,Direct,source_mode -> trim,T01,none,How the message entered the export: listening topic or owned account
+social_interactions,source_subtype,picklist,social_interactions,source_subtype,string,Direct,source_subtype -> trim,T01,none,Format of the post
+social_interactions,title,textarea,social_interactions,title,string,Direct,title -> trim,T01,none,Post title or first line
+social_interactions,total_reactions,int,social_interactions,total_reactions,integer,Type cast,total_reactions -> to_int,T13,none,All reactions
+social_interactions,views,int,social_interactions,views,integer,Type cast,views -> to_int,T13,none,Views (video and stories)

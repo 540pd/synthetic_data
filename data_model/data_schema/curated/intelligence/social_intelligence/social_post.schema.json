@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "social_post",
+  "description": "Sprinklr posts with their theme and category: market context, authors never resolved to customers.",
+  "x-layer": "curated",
+  "x-domain": "intelligence/social_intelligence",
+  "x-file": "data/curated/intelligence/social_intelligence/social_post.csv",
+  "x-grain": "one row per social post",
+  "x-primary-key": [
+    "social_post_id"
+  ],
+  "x-source-tables": [
+    "harmonized.social_interactions",
+    "catalogue.social_topic_map (data_model/signal_model/social_topic_map.csv)"
+  ],
+  "x-built-by": "scripts/build_curated_market.py",
+  "x-evidence-level": "market context - never a person-level claim",
+  "x-column-order": [
+    "social_post_id",
+    "platform",
+    "perspective",
+    "post_type",
+    "published_at",
+    "month",
+    "market_code",
+    "signal_theme",
+    "product_category",
+    "hashtags",
+    "sentiment_label",
+    "sentiment_score",
+    "reach",
+    "earned_engagement",
+    "as_of_date"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "social_post_id",
+    "platform",
+    "perspective",
+    "post_type",
+    "published_at",
+    "month",
+    "market_code",
+    "as_of_date"
+  ],
+  "properties": {
+    "social_post_id": {
+      "type": "string",
+      "description": "Sprinklr post id",
+      "x-derivation": "pass-through",
+      "x-source-columns": [
+        "harmonized.social_interactions.social_post_id"
+      ],
+      "x-status": "available"
+    },
+    "platform": {
+      "type": "string",
+      "description": "Social platform",
+      "x-derivation": "pass-through",
+      "x-source-columns": [
+        "harmonized.social_interactions.platform"
+      ],
+      "x-status": "available",
+      "enum": [
+        "Instagram",
+        "Facebook",
+        "X",
+        "YouTube",
+        "TikTok"
+      ]
+    },
+    "perspective": {
+      "type": "string",
+      "description": "Who wrote it",
+      "x-derivation": "pass-through",
+      "x-source-columns": [
+        "harmonized.social_interactions.perspective"
+      ],
+      "x-status": "available",
+      "enum": [
+        "Brand",
+        "Consumer",
+        "Influencer"
+      ]
+    },
+    "post_type": {
+      "type": "string",
+      "description": "Owned or earned",
+      "x-derivation": "pass-through",
+      "x-source-columns": [
+        "harmonized.social_interactions.post_type"
+      ],
+      "x-status": "available",
+      "enum": [
+        "Owned Content",
+        "Earned Mentions"
+      ]
+    },
+    "published_at": {
+      "type": "string",
+      "description": "When the post was published (UTC)",
+      "x-derivation": "pass-through",
+      "x-source-columns": [
+        "harmonized.social_interactions.created_at"
+      ],
+      "x-status": "available"
+    },
+    "month": {
+      "type": "string",
+      "description": "Month of publication (first day)",
+      "x-derivation": "first day of month(published_at)",
+      "x-source-columns": [
+        "harmonized.social_interactions.created_at"
+      ],
+      "x-status": "available"
+    },
+    "market_code": {
+      "type": "string",
+      "description": "Market the post is read for (author country)",
+      "x-derivation": "pass-through",
+      "x-source-columns": [
+        "harmonized.social_interactions.country_code"
+      ],
+      "x-status": "available"
+    },
+    "signal_theme": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Theme of the post: the first hashtag with a theme in the social topic map",
+      "x-derivation": "lookup of hashtags in social_topic_map (first themed hashtag)",
+      "x-source-columns": [
+        "harmonized.social_interactions.hashtags",
+        "social_topic_map.signal_theme"
+      ],
+      "x-status": "available",
+      "enum": [
+        "treat_occasion",
+        "balance",
+        "restriction",
+        "values",
+        "self_care",
+        "wellness",
+        null
+      ]
+    },
+    "product_category": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Product category: the brand hashtag, else the theme hashtag's category",
+      "x-derivation": "lookup of hashtags in social_topic_map",
+      "x-source-columns": [
+        "harmonized.social_interactions.hashtags",
+        "social_topic_map.product_category"
+      ],
+      "x-status": "available",
+      "enum": [
+        "chocolate",
+        "cookies",
+        "beauty",
+        null
+      ]
+    },
+    "hashtags": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Hashtags as delivered, lower-cased",
+      "x-derivation": "pass-through",
+      "x-source-columns": [
+        "harmonized.social_interactions.hashtags"
+      ],
+      "x-status": "available"
+    },
+    "sentiment_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sprinklr sentiment",
+      "x-derivation": "pass-through",
+      "x-source-columns": [
+        "harmonized.social_interactions.sentiment_label"
+      ],
+      "x-status": "available",
+      "enum": [
+        "Positive",
+        "Neutral",
+        "Negative",
+        null
+      ]
+    },
+    "sentiment_score": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Sprinklr sentiment score -1 to 1",
+      "x-derivation": "pass-through",
+      "x-source-columns": [
+        "harmonized.social_interactions.sentiment_score"
+      ],
+      "x-status": "available",
+      "minimum": -1,
+      "maximum": 1
+    },
+    "reach": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Unique accounts reached",
+      "x-derivation": "pass-through",
+      "x-source-columns": [
+        "harmonized.social_interactions.reach"
+      ],
+      "x-status": "available",
+      "minimum": 0
+    },
+    "earned_engagement": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Earned engagement",
+      "x-derivation": "pass-through",
+      "x-source-columns": [
+        "harmonized.social_interactions.earned_engagement"
+      ],
+      "x-status": "available",
+      "minimum": 0
+    },
+    "as_of_date": {
+      "type": "string",
+      "description": "Extract date",
+      "x-derivation": "pass-through",
+      "x-source-columns": [
+        "harmonized.social_interactions.as_of_date"
+      ],
+      "x-status": "available"
+    }
+  }
+}

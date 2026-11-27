@@ -46,6 +46,10 @@ erDiagram
         string contact_id FK
         string column_count "14 columns"
     }
+    social_interactions {
+        string social_post_id PK
+        string column_count "41 columns"
+    }
     salesforce_order }o--o| contact : "bill_to_contact_id"
     salesforce_order ||..o| clickstream_events : "order_reference_number"
     salesforce_order_item }o--|| salesforce_order : "order_id"

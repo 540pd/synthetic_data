@@ -1,11 +1,32 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "social_interactions",
-  "x-source-file": "social_interactions_20261118_1.csv",
-  "x-file-format": "csv",
-  "x-sample-file": "data/sample/intelligence/social_intelligence/sprinklr/social_listening/social_interactions_20261118_1.csv",
-  "x-inferred-from-rows": 100,
-  "type": "object",
+  "description": "Raw source contract: sprinklr social_interactions as delivered for client cpg_demo.",
+  "x-schema-kind": "source_contract",
+  "x-layer": "raw",
+  "x-client": "cpg_demo",
+  "x-source-system": "sprinklr",
+  "x-source-object": "social_interactions",
+  "x-contract-version": "2.0.0",
+  "x-composed-from": [
+    "data_model/source_contracts/sprinklr/standard/social_interactions.fields.csv",
+    "data_model/source_contracts/sprinklr/clients/cpg_demo/social_interactions.extract.json"
+  ],
+  "x-file-pattern": "social_interactions_<yyyymmdd>_<n>.csv",
+  "x-delivery": {
+    "format": "csv",
+    "encoding": "UTF-8",
+    "delimiter": ",",
+    "header": true,
+    "null": "empty string",
+    "datetime": "YYYY-MM-DD hh:mm:ss.ffffff UTC",
+    "cadence": "monthly full export of the listening topic and owned accounts: 12 months of posts"
+  },
+  "x-primary-key": [
+    "post_id"
+  ],
+  "x-consumer-link": "Posts are not people: authors are never resolved to customers. A web visit names the post it came from (clickstream eventProperties{social_post_id}); that is the only link to a customer.",
+  "x-identity-fields": {},
   "x-column-order": [
     "run_id",
     "source_mode",
@@ -47,433 +68,531 @@
     "snt_score",
     "followers"
   ],
-  "properties": {
-    "run_id": {
-      "type": "string",
-      "examples": [
-        "SYN_CPG_PROJECT_001"
-      ],
-      "enum_observed": [
-        "SYN_CPG_PROJECT_001"
-      ]
-    },
-    "source_mode": {
-      "type": "string",
-      "examples": [
-        "topic"
-      ],
-      "enum_observed": [
-        "topic"
-      ]
-    },
-    "scope_label": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "All values null in sample; type assumed string."
-    },
-    "perspective": {
-      "type": "string",
-      "examples": [
-        "Brand",
-        "Consumer",
-        "Influencer"
-      ],
-      "enum_observed": [
-        "Brand",
-        "Consumer",
-        "Influencer"
-      ]
-    },
-    "post_id": {
-      "type": "string",
-      "examples": [
-        "TWITTER_SYN_CPG_000204",
-        "INSTAGRAM_SYN_CPG_000247",
-        "TWITTER_SYN_CPG_000164"
-      ]
-    },
-    "sn_msg_id": {
-      "type": "string",
-      "examples": [
-        "SYN_CPG_000204",
-        "SYN_CPG_000247",
-        "SYN_CPG_000164"
-      ]
-    },
-    "permalink": {
-      "type": "string",
-      "examples": [
-        "https://www.twitter.com/synthetic/Cookies_SB_Indulge/SYN_CPG_000204",
-        "https://www.instagram.com/synthetic/Cookies_SB_Indulge/SYN_CPG_000247",
-        "https://www.twitter.com/synthetic/Cookies_SB_Wellness/SYN_CPG_000164"
-      ]
-    },
-    "platform": {
-      "type": "string",
-      "examples": [
-        "X",
-        "Instagram",
-        "Facebook"
-      ],
-      "enum_observed": [
-        "Facebook",
-        "Instagram",
-        "X",
-        "YouTube"
-      ]
-    },
-    "post_type": {
-      "type": "string",
-      "examples": [
-        "Owned Content",
-        "Earned Mentions"
-      ],
-      "enum_observed": [
-        "Earned Mentions",
-        "Owned Content"
-      ]
-    },
-    "source_subtype": {
-      "type": "string",
-      "examples": [
-        "Reply",
-        "Reel",
-        "Story"
-      ],
-      "enum_observed": [
-        "Nothing",
-        "Photo",
-        "Reel",
-        "Reply",
-        "Retweet",
-        "Short",
-        "Status",
-        "Story",
-        "Tweet",
-        "Video"
-      ]
-    },
-    "sentiment_label": {
-      "type": "string",
-      "examples": [
-        "Positive",
-        "Negative",
-        "Neutral"
-      ],
-      "enum_observed": [
-        "Negative",
-        "Neutral",
-        "Positive"
-      ]
-    },
-    "country": {
-      "type": "string",
-      "examples": [
-        "United States"
-      ],
-      "enum_observed": [
-        "United States"
-      ]
-    },
-    "city": {
-      "type": "string",
-      "examples": [
-        "New York, NY",
-        "Seattle, WA",
-        "Charlotte, NC"
-      ]
-    },
-    "gender": {
-      "type": "string",
-      "examples": [
-        "Unknown",
-        "Male",
-        "Female"
-      ],
-      "enum_observed": [
-        "Female",
-        "Male",
-        "Non-binary",
-        "Unknown"
-      ]
-    },
-    "hashtags": {
-      "type": "string",
-      "examples": [
-        "BrandCookies,CookiesSBIndulge,NewLaunch",
-        "BrandCookies,CookiesSBIndulge,GroceryHaul,USMade,NewLaunch",
-        "BrandCookies,CookiesSBWellness,WorthIt"
-      ]
-    },
-    "author_name": {
-      "type": "string",
-      "examples": [
-        "Brand Cookies Official",
-        "Quinn E. Reviews",
-        "Sawyer P. Daily"
-      ]
-    },
-    "author_snid": {
-      "type": "string",
-      "examples": [
-        "SYN_AUTHOR_000204",
-        "SYN_AUTHOR_000247",
-        "SYN_AUTHOR_000164"
-      ]
-    },
-    "title": {
-      "type": "string",
-      "examples": [
-        "Cookies SB Indulge: My new coffee-break companion",
-        "Cookies SB Indulge: My new coffee-break companion | nearby grocery store",
-        "Cookies SB Wellness: My new coffee-break companion"
-      ]
-    },
-    "message": {
-      "type": "string",
-      "examples": [
-        "A few Cookies SB Indulge cookies made my coffee break feel like a proper treat. I will be looking for them on the next grocery run. I picked up the 12-count box at a neighborhood convenience store. I am keeping the box near the mugs rather than with the cooking ingredients.",
-        "A few Cookies SB Indulge cookies made my coffee break feel like a proper treat. I will be looking for them on the next grocery run. My purchase was the 24-count box from a nearby grocery store. The next grocery list now has a separate line for these cookies.",
-        "A few Cookies SB Wellness cookies made my coffee break feel like a proper treat. I will be looking for them on the next grocery run. I picked up the 12-count box at a nearby grocery store. I am keeping the box near the mugs rather than with the cooking ingredients."
-      ]
-    },
-    "created_at": {
-      "format": "date-time",
-      "type": "string",
-      "examples": [
-        "2026-05-08 17:51:00.000000 UTC",
-        "2026-05-07 02:38:47.000000 UTC",
-        "2026-01-30 15:43:30.000000 UTC"
-      ]
-    },
-    "ingested_at": {
-      "format": "date-time",
-      "type": "string",
-      "examples": [
-        "2026-07-17 07:13:37.000000 UTC",
-        "2026-07-17 18:30:36.000000 UTC",
-        "2026-07-17 06:37:10.000000 UTC"
-      ]
-    },
-    "author_followers": {
-      "type": "integer",
-      "examples": [
-        "107738",
-        "10752",
-        "238783"
-      ],
-      "minimum_observed": 153.0,
-      "maximum_observed": 868207.0
-    },
-    "author_verified": {
-      "type": "boolean",
-      "examples": [
-        "TRUE",
-        "FALSE"
-      ]
-    },
-    "mentions": {
-      "type": "integer",
-      "examples": [
-        "0",
-        "1",
-        "2"
-      ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 2.0
-    },
-    "earned_engagement": {
-      "description": "Integer, sometimes formatted with thousands separators.",
-      "type": "string",
-      "examples": [
-        "12",
-        "17",
-        "0"
-      ]
-    },
-    "likes": {
-      "type": "integer",
-      "examples": [
-        "8",
-        "13",
-        "0"
-      ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 1154.0
-    },
-    "comments": {
-      "type": "integer",
-      "examples": [
-        "2",
-        "0",
-        "41"
-      ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 109.0
-    },
-    "shares": {
-      "type": "integer",
-      "examples": [
-        "1",
-        "0",
-        "5"
-      ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 71.0
-    },
-    "replies": {
-      "type": "integer",
-      "examples": [
-        "1",
-        "0",
-        "15"
-      ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 42.0
-    },
-    "retweets": {
-      "type": "integer",
-      "examples": [
-        "0",
-        "1",
-        "66"
-      ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 66.0
-    },
-    "saves": {
-      "type": "integer",
-      "examples": [
-        "0",
-        "1",
-        "15"
-      ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 61.0
-    },
-    "total_reactions": {
-      "type": "integer",
-      "examples": [
-        "0",
-        "674",
-        "53"
-      ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 674.0
-    },
-    "views": {
-      "type": "integer",
-      "examples": [
-        "0",
-        "428",
-        "1186"
-      ],
-      "minimum_observed": 0.0,
-      "maximum_observed": 11230.0
-    },
-    "reach": {
-      "type": "integer",
-      "examples": [
-        "108139",
-        "11294",
-        "248017"
-      ],
-      "minimum_observed": 327.0,
-      "maximum_observed": 868761.0
-    },
-    "overall_reach": {
-      "type": "integer",
-      "examples": [
-        "108139",
-        "11294",
-        "248017"
-      ],
-      "minimum_observed": 327.0,
-      "maximum_observed": 868761.0
-    },
-    "potential_reach": {
-      "type": "integer",
-      "examples": [
-        "108139",
-        "11294",
-        "248017"
-      ],
-      "minimum_observed": 327.0,
-      "maximum_observed": 868761.0
-    },
-    "distinct_users": {
-      "type": "integer",
-      "examples": [
-        "1"
-      ],
-      "minimum_observed": 1.0,
-      "maximum_observed": 1.0
-    },
-    "snt_score": {
-      "type": "number",
-      "examples": [
-        "0.75",
-        "-0.72",
-        "-0.6"
-      ],
-      "minimum_observed": -0.77,
-      "maximum_observed": 0.78
-    },
-    "followers": {
-      "type": "integer",
-      "examples": [
-        "108139",
-        "11294",
-        "248017"
-      ],
-      "minimum_observed": 327.0,
-      "maximum_observed": 868761.0
-    }
-  },
+  "x-standard-fields-not-delivered": [],
+  "x-known-delivery-issues": [
+    "earned_engagement is text: values of 1000 and more carry a thousands separator ('1,247'); harmonize strips it.",
+    "The client's first sample had stray Windows-1252 bytes in message text; the contract expects UTF-8 and harmonize would report them."
+  ],
+  "x-expected-defects": [],
+  "type": "object",
   "required": [
     "run_id",
     "source_mode",
     "perspective",
     "post_id",
     "sn_msg_id",
-    "permalink",
     "platform",
     "post_type",
-    "source_subtype",
-    "sentiment_label",
-    "country",
-    "city",
-    "gender",
-    "hashtags",
-    "author_name",
-    "author_snid",
-    "title",
-    "message",
     "created_at",
-    "ingested_at",
-    "author_followers",
-    "author_verified",
-    "mentions",
-    "earned_engagement",
-    "likes",
-    "comments",
-    "shares",
-    "replies",
-    "retweets",
-    "saves",
-    "total_reactions",
-    "views",
-    "reach",
-    "overall_reach",
-    "potential_reach",
-    "distinct_users",
-    "snt_score",
-    "followers"
+    "ingested_at"
   ],
-  "x-data-quality-notes": [
-    "File is mostly UTF-8 but contains stray Windows-1252 bytes (e.g. 0x92 right single quote at byte offset 367044). Read with a tolerant decoder or fix upstream.",
-    "earned_engagement is mostly integers but some values use thousands separators (e.g. \"1,247\"); kept as string - strip commas and cast to integer downstream."
-  ]
+  "properties": {
+    "run_id": {
+      "type": "string",
+      "description": "Export run of the Sprinklr listening topic",
+      "x-sf-api-name": "run_id",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "export"
+    },
+    "source_mode": {
+      "enum": [
+        "topic",
+        "owned"
+      ],
+      "type": "string",
+      "description": "How the message entered the export: listening topic or owned account",
+      "x-sf-api-name": "source_mode",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "export"
+    },
+    "scope_label": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Listening scope label (often empty)",
+      "x-sf-api-name": "scope_label",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "export"
+    },
+    "perspective": {
+      "enum": [
+        "Brand",
+        "Consumer",
+        "Influencer"
+      ],
+      "type": "string",
+      "description": "Who wrote the post",
+      "x-sf-api-name": "perspective",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "post"
+    },
+    "post_id": {
+      "type": "string",
+      "description": "Sprinklr post id (platform prefix + message number); the id a web visit names in eventProperties{social_post_id}",
+      "x-sf-api-name": "post_id",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key"
+    },
+    "sn_msg_id": {
+      "type": "string",
+      "description": "Sprinklr message id",
+      "x-sf-api-name": "sn_msg_id",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key"
+    },
+    "permalink": {
+      "format": "uri",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Link to the post on the platform",
+      "x-sf-api-name": "permalink",
+      "x-sf-type": "url",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "post"
+    },
+    "platform": {
+      "enum": [
+        "Instagram",
+        "Facebook",
+        "X",
+        "YouTube",
+        "TikTok"
+      ],
+      "type": "string",
+      "description": "Social platform",
+      "x-sf-api-name": "platform",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "post"
+    },
+    "post_type": {
+      "enum": [
+        "Owned Content",
+        "Earned Mentions"
+      ],
+      "type": "string",
+      "description": "Owned by the brand or an earned mention",
+      "x-sf-api-name": "post_type",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "post"
+    },
+    "source_subtype": {
+      "enum": [
+        "Photo",
+        "Video",
+        "Reply",
+        "Short",
+        "Story",
+        "Retweet",
+        "Post",
+        "Reel",
+        "Comment"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Format of the post",
+      "x-sf-api-name": "source_subtype",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "post"
+    },
+    "sentiment_label": {
+      "enum": [
+        "Positive",
+        "Neutral",
+        "Negative"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sprinklr sentiment",
+      "x-sf-api-name": "sentiment_label",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "sentiment"
+    },
+    "country": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Author country as Sprinklr resolves it (e.g. United States)",
+      "x-sf-api-name": "country",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "author"
+    },
+    "city": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Author city and state (e.g. New York; NY)",
+      "x-sf-api-name": "city",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "author"
+    },
+    "gender": {
+      "enum": [
+        "Female",
+        "Male",
+        "Non-binary",
+        "Unknown"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Author gender as Sprinklr infers it",
+      "x-sf-api-name": "gender",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "author"
+    },
+    "hashtags": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Comma-separated hashtags without the #",
+      "x-sf-api-name": "hashtags",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "post"
+    },
+    "author_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Display name of the author (consumers and influencers are not resolved to customers)",
+      "x-sf-api-name": "author_name",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "author"
+    },
+    "author_snid": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Author id on the platform",
+      "x-sf-api-name": "author_snid",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "direct",
+      "x-group": "author"
+    },
+    "title": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Post title or first line",
+      "x-sf-api-name": "title",
+      "x-sf-type": "textarea",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "post"
+    },
+    "message": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Post text",
+      "x-sf-api-name": "message",
+      "x-sf-type": "textarea",
+      "x-origin": "standard",
+      "x-pii": "quasi",
+      "x-group": "post"
+    },
+    "created_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}(\\.\\d+)? UTC$",
+      "type": "string",
+      "description": "When the post was published (UTC)",
+      "x-sf-api-name": "created_at",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "post"
+    },
+    "ingested_at": {
+      "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}(\\.\\d+)? UTC$",
+      "type": "string",
+      "description": "When Sprinklr ingested it (UTC)",
+      "x-sf-api-name": "ingested_at",
+      "x-sf-type": "datetime",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "export"
+    },
+    "author_followers": {
+      "pattern": "^-?\\d+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Author followers when ingested",
+      "x-sf-api-name": "author_followers",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "reach"
+    },
+    "author_verified": {
+      "enum": [
+        "true",
+        "false"
+      ],
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Verified account",
+      "x-sf-api-name": "author_verified",
+      "x-sf-type": "boolean",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "author"
+    },
+    "mentions": {
+      "pattern": "^-?\\d+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Mentions of the brand in the post",
+      "x-sf-api-name": "mentions",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "engagement"
+    },
+    "earned_engagement": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Earned engagement; the export formats values of 1000 and more with a thousands separator ('1",
+      "x-sf-api-name": "earned_engagement",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "engagement"
+    },
+    "likes": {
+      "pattern": "^-?\\d+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Likes",
+      "x-sf-api-name": "likes",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "engagement"
+    },
+    "comments": {
+      "pattern": "^-?\\d+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Comments",
+      "x-sf-api-name": "comments",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "engagement"
+    },
+    "shares": {
+      "pattern": "^-?\\d+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Shares",
+      "x-sf-api-name": "shares",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "engagement"
+    },
+    "replies": {
+      "pattern": "^-?\\d+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Replies",
+      "x-sf-api-name": "replies",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "engagement"
+    },
+    "retweets": {
+      "pattern": "^-?\\d+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Reposts (X)",
+      "x-sf-api-name": "retweets",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "engagement"
+    },
+    "saves": {
+      "pattern": "^-?\\d+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Saves",
+      "x-sf-api-name": "saves",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "engagement"
+    },
+    "total_reactions": {
+      "pattern": "^-?\\d+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "All reactions",
+      "x-sf-api-name": "total_reactions",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "engagement"
+    },
+    "views": {
+      "pattern": "^-?\\d+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Views (video and stories)",
+      "x-sf-api-name": "views",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "reach"
+    },
+    "reach": {
+      "pattern": "^-?\\d+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Unique accounts reached",
+      "x-sf-api-name": "reach",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "reach"
+    },
+    "overall_reach": {
+      "pattern": "^-?\\d+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Reach including shares",
+      "x-sf-api-name": "overall_reach",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "reach"
+    },
+    "potential_reach": {
+      "pattern": "^-?\\d+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Followers of the author and of those who shared",
+      "x-sf-api-name": "potential_reach",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "reach"
+    },
+    "distinct_users": {
+      "pattern": "^-?\\d+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Distinct users engaging",
+      "x-sf-api-name": "distinct_users",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "engagement"
+    },
+    "snt_score": {
+      "pattern": "^-?\\d+(\\.\\d+)?$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Sprinklr sentiment score -1 to 1",
+      "x-sf-api-name": "snt_score",
+      "x-sf-type": "double",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "sentiment"
+    },
+    "followers": {
+      "pattern": "^-?\\d+$",
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Followers of the brand account (owned content)",
+      "x-sf-api-name": "followers",
+      "x-sf-type": "int",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "reach"
+    }
+  },
+  "additionalProperties": false
 }

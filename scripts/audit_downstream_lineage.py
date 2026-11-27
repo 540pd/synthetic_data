@@ -33,6 +33,14 @@ MARKET_RAW = {   # curated market tables (build_curated_market.py, from harmoniz
                                 "magnitude": _GT("magnitude"), "is_partial": _GT("is_partial"), "*": _SERIES},
     "search_interest_theme_monthly": {"market_code": _GT("market_code"), "month": _GT("date"), "avg_trend_score": _GT("trend_score"),
                                       "avg_magnitude": _GT("magnitude"), "*": _SERIES},
+    # Sprinklr: social_post is one row per post; social_theme_monthly counts posts by theme (hashtags), perspective and month
+    "social_post": {c: {f"social_interactions.{r}"} for c, r in (("social_post_id", "post_id"), ("platform", "platform"), ("perspective", "perspective"),
+                    ("post_type", "post_type"), ("published_at", "created_at"), ("month", "created_at"), ("market_code", "country"),
+                    ("signal_theme", "hashtags"), ("product_category", "hashtags"), ("hashtags", "hashtags"), ("sentiment_label", "sentiment_label"),
+                    ("sentiment_score", "snt_score"), ("reach", "reach"), ("earned_engagement", "earned_engagement"))} | {"*": {"social_interactions.post_id"}},
+    "social_theme_monthly": {"*": {"social_interactions.post_id", "social_interactions.hashtags", "social_interactions.perspective",
+                                   "social_interactions.created_at", "social_interactions.country"},
+                             "positive_share_3m": {"social_interactions.sentiment_label", "social_interactions.hashtags", "social_interactions.created_at"}},
 }
 CATALOGS = {"indicator_catalog": "data_model/signal_model/indicator_catalog.csv", "hs_evidence_catalog": "data_model/signal_model/hs_evidence_catalog.csv",
             "use_case_catalog": "data_model/signal_model/use_case_catalog.csv", "audiences": "data_model/golden_model/audiences.csv",
@@ -430,7 +438,7 @@ def recompute():
             theme_at[(m, cat)].append((th, "mixed" if not usable else "rising" if share("rising") >= 0.5 else "declining" if share("declining") >= 0.5
                                        else "stable" if share("stable") >= 0.5 else "mixed"))
     for r in rd(CUR / "signals/hs_customer_evidence.csv"):
-        if r["evidence_source"] != "market":
+        if r["evidence_source"] != "market" or r["evidence_code"] != "HS01_MARKET_BALANCE_RISING":
             continue
         checked["market evidence rows"] += 1
         mkt = country.get(contact.get(r["customer_id"]))
@@ -448,6 +456,40 @@ def recompute():
             want = "true" if any(ok(c) for c in cats[r["customer_id"]]) else "false"
         if r["supports"] != want:
             mism.append(f"market evidence {r['customer_id']}: stored {r['supports']!r} recomputed {want!r}")
+    # social conversation: social_theme_monthly recomputed from social_post (3-month consumer shares), then HS01_SOCIAL_BALANCE_TALK
+    sp = rd(CUR / "intelligence/social_intelligence/social_post.csv")
+    mons = sorted({r["month"] for r in sp})
+    cons = defaultdict(list)
+    for r in sp:
+        if r["perspective"] == "Consumer" and r["signal_theme"] and r["product_category"]:
+            cons[(r["product_category"], r["market_code"])].append(r)
+    talk_dir = {}
+    for r in rd(CUR / "intelligence/social_intelligence/social_theme_monthly.csv"):
+        checked["social_theme_monthly rows"] += 1
+        i = mons.index(r["month"])
+        pool = cons[(r["product_category"], r["market_code"])]
+        now = [p for p in pool if p["month"] in mons[max(0, i - 2):i + 1]]
+        before = [p for p in pool if i >= 3 and p["month"] in mons[max(0, i - 5):i - 2]]
+        share = lambda ps: sum(p["signal_theme"] == r["signal_theme"] for p in ps) / len(ps) if ps else None
+        ok = i >= 5 and len(now) >= 6 and len(before) >= 6
+        chg = 100 * (share(now) - share(before)) if ok else None
+        want = "insufficient" if not ok else "rising" if chg >= 5 - 1e-9 else "declining" if chg <= -5 + 1e-9 else "stable"
+        talk_dir[(r["signal_theme"], r["product_category"], r["market_code"], r["month"])] = want
+        if r["theme_direction"] != want or int(r["consumer_posts_3m"]) != sum(p["signal_theme"] == r["signal_theme"] for p in now):
+            mism.append(f"social_theme_monthly {r['signal_theme']}/{r['product_category']}/{r['month']}: {r['theme_direction']} vs {want}")
+    for r in rd(CUR / "signals/hs_customer_evidence.csv"):
+        if r["evidence_code"] != "HS01_SOCIAL_BALANCE_TALK":
+            continue
+        checked["social evidence rows"] += 1
+        mkt = country.get(contact.get(r["customer_id"]))
+        at = lambda th, c: talk_dir.get((th, c, mkt, f"{win[-1]}-01"))
+        holds = lambda c: at("balance", c) == "rising" and at("treat_occasion", c) not in ("declining", None) and at("restriction", c) != "rising"
+        if not mkt or not any(k[2] == mkt for k in talk_dir) or not cats[r["customer_id"]]:
+            want = ""
+        else:
+            want = "true" if any(holds(c) for c in cats[r["customer_id"]]) else "false"
+        if r["supports"] != want:
+            mism.append(f"social evidence {r['customer_id']}: stored {r['supports']!r} recomputed {want!r}")
     # every customer id resolves
     for t in ("customer_web_activity_monthly", "customer_content_theme_monthly", "customer_purchase_monthly", "customer_purchase_mix_monthly",
               "customer_service_monthly", "customer_signal_change", "hs_customer_evidence"):

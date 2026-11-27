@@ -38,6 +38,18 @@
     "web_sessions_baseline",
     "web_sessions_window",
     "web_sessions_direction",
+    "web_social_values_post_sessions_baseline",
+    "web_social_values_post_sessions_window",
+    "web_social_values_post_sessions_direction",
+    "web_social_self_care_post_sessions_baseline",
+    "web_social_self_care_post_sessions_window",
+    "web_social_self_care_post_sessions_direction",
+    "web_social_values_post_sessions_baseline",
+    "web_social_values_post_sessions_window",
+    "web_social_values_post_sessions_direction",
+    "web_social_self_care_post_sessions_baseline",
+    "web_social_self_care_post_sessions_window",
+    "web_social_self_care_post_sessions_direction",
     "web_returning_sessions_baseline",
     "web_returning_sessions_window",
     "web_returning_sessions_direction",
@@ -246,6 +258,92 @@
       ],
       "description": "Visits",
       "x-derivation": "from customer_signal_change (web_sessions).direction: Visits: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_social_values_post_sessions_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Visits from a values post (Sprinklr)",
+      "x-derivation": "from customer_signal_change (web_social_values_post_sessions).baseline_value: Visits from a values post (Sprinklr): baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_social_values_post_sessions_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Visits from a values post (Sprinklr)",
+      "x-derivation": "from customer_signal_change (web_social_values_post_sessions).window_value: Visits from a values post (Sprinklr): window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_social_values_post_sessions_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Visits from a values post (Sprinklr)",
+      "x-derivation": "from customer_signal_change (web_social_values_post_sessions).direction: Visits from a values post (Sprinklr): direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_social_self_care_post_sessions_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Visits from a self-care post (Sprinklr)",
+      "x-derivation": "from customer_signal_change (web_social_self_care_post_sessions).baseline_value: Visits from a self-care post (Sprinklr): baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_social_self_care_post_sessions_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Visits from a self-care post (Sprinklr)",
+      "x-derivation": "from customer_signal_change (web_social_self_care_post_sessions).window_value: Visits from a self-care post (Sprinklr): window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_social_self_care_post_sessions_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Visits from a self-care post (Sprinklr)",
+      "x-derivation": "from customer_signal_change (web_social_self_care_post_sessions).direction: Visits from a self-care post (Sprinklr): direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

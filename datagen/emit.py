@@ -11,7 +11,7 @@ import numpy as np
 
 from faker import Faker
 
-from . import catalog, trends, us_calendar
+from . import catalog, social, trends, us_calendar
 from .model import Config
 from .simulate import User
 
@@ -28,6 +28,7 @@ SOURCES = {  # dataset -> (raw folder, file name builder)
     "clickstream_events": ("consumer/digital_engagement/web_analytics/web_behavior", lambda d: f"clickstream_events_{d:%Y%m%d}_1.ndjson"),
     "pega_service_request": ("consumer/consumer_care/pega/service_operations", lambda d: f"pega_data_{d:%y%m%d}_1.csv"),
     "google_trends": ("intelligence/market_intelligence/google_trends/search_trends", lambda d: f"google_trends_{d:%Y%m%d}_1.csv"),
+    "social_interactions": ("intelligence/social_intelligence/sprinklr/social_listening", lambda d: f"social_interactions_{d:%Y%m%d}_1.csv"),
 }
 iso = lambda dt: dt.strftime("%Y-%m-%dT%H:%M:%SZ") if dt else ""
 sfdt = lambda dt: dt.strftime("%Y-%m-%d %H:%M:%S.000000 UTC") if dt else None
@@ -365,7 +366,11 @@ CATEGORY = {"page_view": "navigation", "scroll": "engagement", "search": "discov
             "add_to_cart": "commerce", "remove_from_cart": "commerce", "purchase": "commerce", "refund": "commerce"}
 
 
-def clickstream(cfg: Config, users: list[User]) -> list[dict]:
+SOCIAL_SOURCE = {"Instagram": ("instagram", "https://www.instagram.com/"), "Facebook": ("facebook", "https://www.facebook.com/"),
+                 "X": ("t.co", "https://t.co/"), "YouTube": ("youtube", "https://www.youtube.com/"), "TikTok": ("tiktok", "https://www.tiktok.com/")}
+
+
+def clickstream(cfg: Config, users: list[User], posts: list | None = None) -> list[dict]:
     events = []
     for u in users:
         pp, p = u.profile.number, u.person
@@ -374,6 +379,19 @@ def clickstream(cfg: Config, users: list[User]) -> list[dict]:
         adv = rng.random() < u.profile.identity.web_advertising_consent
         for vi, s in enumerate(u.sessions, 1):
             source, campaign, referrer = SOURCE[s.medium]
+            post = None
+            if s.medium == "social" and posts:                 # the brand or influencer post the visit came from (Sprinklr)
+                theme = next((catalog.TOPIC_THEME.get(catalog.CONTENT[st.path][2]) for st in s.steps if st.path in catalog.CONTENT), None)
+                if theme is None:                              # a shop landing came from a product post: self-care for beauty, else treats
+                    beauty = any((st.extra.get("product") or {}).get("category") == "Beauty" for st in s.steps)
+                    theme = "self_care" if beauty else "treat_occasion"
+                if theme is None:                              # a shop landing came from a product post: self-care for beauty, else treats
+                    beauty = any((st.extra.get("product") or {}).get("category") == "Beauty" for st in s.steps)
+                    theme = "self_care" if beauty else "treat_occasion"
+                post = social.link(cfg, posts, s.start, theme, [pp, u.no, vi])
+                if post:
+                    source, referrer = SOCIAL_SOURCE[post.platform]
+                    campaign = "social_amplify" if post.perspective == "Brand" else "influencer_collab"
             session = {"startTime": s.start.strftime("%Y-%m-%d %H:%M:%S+00:00"), "sessionNumber": s.session_number, "source": source,
                        "medium": s.medium, "campaign": campaign, "content": f"EMAIL_{campaign.upper()}" if s.medium == "email" else None,
                        "firstPage": s.steps[0].path, "firstTimeUser": s.session_number == 1}
@@ -384,6 +402,8 @@ def clickstream(cfg: Config, users: list[User]) -> list[dict]:
                 deep = s.kind == "explore" and st.path in catalog.CONTENT
                 dwell = int(rng.integers(45000, 210000)) if deep else int(rng.integers(4000, 40000))
                 ep = [("page_type", ptype)]
+                if post:                                       # session-scoped, like the source: on every event of the visit
+                    ep += [("social_post_id", post.post_id), ("social_message_id", post.row["sn_msg_id"]), ("social_platform", post.platform)]
                 if st.event == "search":
                     ep += [("search_term", st.extra["term"]), ("results_count", int(rng.integers(1, 14)))]
                 if st.event == "scroll":
@@ -578,12 +598,14 @@ def service_requests(cfg: Config, users: list[User]) -> list[dict]:
 
 def write_all(cfg: Config, users: list[User]) -> dict:
     finalize_orders(cfg, users)
-    events = clickstream(cfg, users)                   # sets web order times from their purchase events
+    posts = social.posts(cfg)                          # Sprinklr posts first: social web visits name the post they came from
+    events = clickstream(cfg, users, posts)            # sets web order times from their purchase events
     order_rows, item_rows = orders(cfg, users)
     written = {}
     for dataset, rows in (("contact", contacts(cfg, users)), ("salesforce_product", products(cfg)),
                           ("salesforce_order", order_rows), ("salesforce_order_item", item_rows),
-                          ("pega_service_request", service_requests(cfg, users)), ("google_trends", trends.rows(cfg))):
+                          ("pega_service_request", service_requests(cfg, users)), ("google_trends", trends.rows(cfg)),
+                          ("social_interactions", social.rows(posts))):
         path = out_path(cfg, dataset)
         _csv(path, columns(dataset), rows)
         written[dataset] = (path, len(rows))

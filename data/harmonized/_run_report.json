@@ -14,10 +14,7 @@
         "event_search_term",
         "event_results_count",
         "event_coupon",
-        "event_discount",
-        "event_social_post_id",
-        "event_social_message_id",
-        "event_social_platform"
+        "event_discount"
       ],
       "fill_rate": {
         "as_of_date": 1.0,
@@ -78,9 +75,9 @@
         "event_discount": 0.007,
         "event_transaction_id": 0.089,
         "event_value": 0.089,
-        "event_social_post_id": 0.0,
-        "event_social_message_id": 0.0,
-        "event_social_platform": 0.0,
+        "event_social_post_id": 0.08,
+        "event_social_message_id": 0.08,
+        "event_social_platform": 0.08,
         "page_brand": 1.0,
         "page_market": 1.0,
         "page_category": 1.0,
@@ -393,6 +390,60 @@
         "contact_id": 0.979,
         "username": 1.0,
         "account_type": 1.0
+      }
+    },
+    "social_interactions": {
+      "rows": 637,
+      "quarantined": 0,
+      "file": "data/harmonized/intelligence/social_intelligence/sprinklr/social_listening/social_interactions.csv",
+      "by_source": {
+        "sprinklr:social_interactions": 637
+      },
+      "sparse_columns": [
+        "scope_label"
+      ],
+      "fill_rate": {
+        "as_of_date": 1.0,
+        "run_id": 1.0,
+        "source_mode": 1.0,
+        "scope_label": 0.0,
+        "perspective": 1.0,
+        "social_post_id": 1.0,
+        "social_message_id": 1.0,
+        "permalink": 1.0,
+        "platform": 1.0,
+        "post_type": 1.0,
+        "source_subtype": 1.0,
+        "sentiment_label": 1.0,
+        "country": 1.0,
+        "city": 1.0,
+        "gender": 1.0,
+        "hashtags": 1.0,
+        "author_name": 1.0,
+        "author_id": 1.0,
+        "title": 1.0,
+        "message": 1.0,
+        "created_at": 1.0,
+        "ingested_at": 1.0,
+        "author_followers": 1.0,
+        "author_verified": 1.0,
+        "mentions": 1.0,
+        "earned_engagement": 1.0,
+        "likes": 1.0,
+        "comments": 1.0,
+        "shares": 1.0,
+        "replies": 1.0,
+        "retweets": 1.0,
+        "saves": 1.0,
+        "total_reactions": 1.0,
+        "views": 1.0,
+        "reach": 1.0,
+        "overall_reach": 1.0,
+        "potential_reach": 1.0,
+        "distinct_users": 1.0,
+        "sentiment_score": 1.0,
+        "followers": 0.119,
+        "country_code": 1.0
       }
     }
   },

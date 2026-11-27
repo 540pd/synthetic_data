@@ -188,8 +188,6 @@ HARMONIZED_META = {
                          "primary_key": ["order_number"],
                          "foreign_keys": [{"column": "customer_id", "references": "salesforce_user.customer_id",
                                            "note": "Resolved via customerauthorizedbyid -> contact; empty when no match"}]},
-    "social_interactions": {"source": "social_interactions (social listening)", "grain": "one row per social post",
-                            "primary_key": ["social_post_id"]},
     "clickstream_events": {"source": "clickstream_events (web analytics)", "grain": "one row per web event",
                            "primary_key": ["event_id"],
                            "foreign_keys": [{"column": "customer_id", "references": "salesforce_user.customer_id"},
