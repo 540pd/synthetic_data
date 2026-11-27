@@ -54,4 +54,5 @@ def test_merged_duplicates_resolve_to_their_survivor():
         assert cust == imap[("salesforce.contact_id", x["master_record_id"])]
         assert imap[("email", x["email"])] == cust                             # the old email still finds the customer
         assert c360[cust]["primary_email"] in ("", survivors[x["master_record_id"]]["email"])   # never the merged-away email
-    assert len({r["customer_id"] for r in rd("data/curated/customer/customer_registry.csv")}) == 200   # no extra customer
+    anchors = {r["anchor_value"] for r in rd("data/curated/customer/customer_registry.csv")}
+    assert not anchors & {x["contact_id"] for x in merged}                     # a merged duplicate never anchors a customer of its own

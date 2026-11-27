@@ -49,11 +49,16 @@ One real customer per profile, from the reference build (as of 2026-11-23): what
 
 ## HS06 — A niche behaviour is becoming normal
 
-No profile in the data yet.
+| Profile | Customer | What they did | Evidence that fired | Result |
+| --- | --- | --- | --- | --- |
+| P22 Mainstream Adopter (reads as the signal) | cus_f12aa85455865f798e0a743c08d5c114 (source 00380000P22U001) | Nutrition / wellness content views 0 → 7; Visits from a healthier-snacking post (Sprinklr) 0 → 4; Orders with a better-for-you product 0 → 2 | HS06_WEB_NICHE_FROM_SOCIAL, HS06_ORD_NICHE_ADOPTED, HS06_ORD_TREATS_KEPT, HS06_MARKET_NICHE_RISING, HS06_SOCIAL_NICHE_TALK | HS06 supported; audience hs06_niche_adopters; need state HS06 (high) |
+| P23 One-time Trier (look-alike) | cus_0cf1d73a03da508180d2d3847ec4763c (source 00380000P23U001) | Nutrition / wellness content views 0 → 2; Visits from a healthier-snacking post (Sprinklr) 0 → 1; Orders with a better-for-you product 0 → 1 | HS06_WEB_NICHE_FROM_SOCIAL, HS06_ORD_TREATS_KEPT, HS06_MARKET_NICHE_RISING, HS06_SOCIAL_NICHE_TALK | HS06 partial; need state HS06 (low) |
 
 ## HS07 — Tradition is adapting
 
-No profile in the data yet.
+| Profile | Customer | What they did | Evidence that fired | Result |
+| --- | --- | --- | --- | --- |
+| P21 Tradition Keeper (reads as the signal) | cus_3248d27b6adc5bd6acbc782071c58eba (source 00380000P21U001) | Cookie units (sharing and baking) 0 → 23; Units of the classic (heritage) range 8 → 0; Orders containing an indulgent product 0 → 8 | HS07_WEB_TRADITION_CONTENT, HS07_ORD_TRADITION_FORMAT, HS07_ORD_OCCASION_KEPT | HS07 supported; audience hs07_tradition_keepers; need state HS07 (high) |
 
 ## HS08 — An aspiration is hard to sustain
 

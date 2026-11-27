@@ -13,8 +13,8 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS03 | A new routine is taking hold | P11 Routine Builder | P12 One-off Browser, P18 Anonymous Explorer | 10 / 0 / 0 | 10 |
 | HS04 | Values are entering everyday choice | P04 Values-Led Switcher | P05 Claim-Curious Browser, P18 Anonymous Explorer | 10 / 0 / 0 | 10 |
 | HS05 | An old favourite is being reconsidered | P15 Fading Favourite | P19 Stocked-Out Family Shopper, P20 Service-Hit Shopper | 10 / 0 / 0 | 10 |
-| HS06 | A niche behaviour is becoming normal | none yet | - | 0 / 0 / 0 | 0 |
-| HS07 | Tradition is adapting | none yet | - | 0 / 0 / 0 | 0 |
+| HS06 | A niche behaviour is becoming normal | P22 Mainstream Adopter | P23 One-time Trier | 10 / 0 / 0 | 10 |
+| HS07 | Tradition is adapting | P21 Tradition Keeper | - | 10 / 0 / 0 | 10 |
 | HS08 | An aspiration is hard to sustain | P06 Restarter | P07 Drifting Away, P08 Seasonal Pauser | 10 / 0 / 0 | 10 |
 | HS09 | A trade-off is preventing commitment | P13 Undecided Comparer | - | 10 / 0 / 0 | 10 |
 | HS10 | A life transition changes category expectations | P14 Life-Stage Shifter | - | 10 / 0 / 0 | 10 |
@@ -51,7 +51,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS01_ORD_CO_PURCHASE | orders | core | direction(indulgent_with_bfy_share)=rising | **yes** |
 | HS01_PROFILE_DECLARED_BALANCE | profile | supporting | declared_preference(window)=balanced_lifestyle;treats | **yes** |
 | HS01_MARKET_BALANCE_RISING | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
-| HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; chocolate=no; cookies=yes | **yes** |
+| HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; chocolate=yes; cookies=no | **yes** |
 | HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=stable | no |
 | HS01_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0; window(theme_views_balance)=4.0; direction(theme_views_restriction)=no_a... | no |
 
@@ -86,7 +86,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS01_ORD_CO_PURCHASE | orders | core | direction(indulgent_with_bfy_share)=insufficient_data | no |
 | HS01_PROFILE_DECLARED_BALANCE | profile | supporting | declared_preference(window)=low_sugar | no |
 | HS01_MARKET_BALANCE_RISING | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
-| HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; chocolate=no; cookies=yes | **yes** |
+| HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; chocolate=yes; cookies=no | **yes** |
 | HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=stopped | **yes** |
 | HS01_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=5.0; window(theme_views_balance)=0; direction(theme_views_restriction)=new | **yes** |
 
@@ -121,7 +121,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS01_ORD_CO_PURCHASE | orders | core | direction(indulgent_with_bfy_share)=stable | no |
 | HS01_PROFILE_DECLARED_BALANCE | profile | supporting | declared_preference(window)=sustainability;treats | no |
 | HS01_MARKET_BALANCE_RISING | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
-| HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; chocolate=no; cookies=yes | **yes** |
+| HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; chocolate=yes; cookies=no | **yes** |
 | HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=declining | no |
 | HS01_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0; window(theme_views_balance)=4.0; direction(theme_views_restriction)=no_a... | no |
 
@@ -152,7 +152,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS01_ORD_CO_PURCHASE | orders | core | direction(indulgent_with_bfy_share)=stable | no |
 | HS01_PROFILE_DECLARED_BALANCE | profile | supporting | declared_preference(window)= | no |
 | HS01_MARKET_BALANCE_RISING | market | supporting | market=US; beauty=no; chocolate=yes; cookies=yes | **yes** |
-| HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; beauty=no; chocolate=no; cookies=yes | **yes** |
+| HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; beauty=no; chocolate=yes; cookies=no | **yes** |
 | HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=rising | no |
 | HS01_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0; window(theme_views_balance)=0; direction(theme_views_restriction)=no_act... | no |
 
@@ -183,7 +183,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS01_ORD_CO_PURCHASE | orders | core | direction(indulgent_with_bfy_share)=declining | no |
 | HS01_PROFILE_DECLARED_BALANCE | profile | supporting | declared_preference(window)= | no |
 | HS01_MARKET_BALANCE_RISING | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
-| HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; chocolate=no; cookies=yes | **yes** |
+| HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; chocolate=yes; cookies=no | **yes** |
 | HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=stable | no |
 | HS01_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0; window(theme_views_balance)=0; direction(theme_views_restriction)=no_act... | no |
 
@@ -245,7 +245,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS01_ORD_CO_PURCHASE | orders | core | direction(indulgent_with_bfy_share)=stable | no |
 | HS01_PROFILE_DECLARED_BALANCE | profile | supporting | declared_preference(window)= | no |
 | HS01_MARKET_BALANCE_RISING | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
-| HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; chocolate=no; cookies=yes | **yes** |
+| HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; chocolate=yes; cookies=no | **yes** |
 | HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=stable | no |
 | HS01_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0; window(theme_views_balance)=0; direction(theme_views_restriction)=no_act... | no |
 
@@ -603,7 +603,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 - **What looks like the signal:** A long-standing favourite bought less, but still bought; Attachment to the favourite continues in content while it is bought less.
 - **Why it reads differently:** Repeated service failures with the favourite in the window (damaged, missing, melted, stale): buying it less is explained by the service, not by reconsidering it (counter evidence).
-- **Result:** HS05 status **counter**; need state HS01 (partial, confidence low); not in the use case's audience.
+- **Result:** HS05 status **counter**; need state HS01 (partial, confidence low, alternative HS07); not in the use case's audience.
 - **Across the profile's 10 customers:** counter 10.
 
 
@@ -611,13 +611,89 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 *Social or cultural normalization.* Understanding need UN10 Belonging & Norm Validation; brand act AU09 Empathy & Mirroring.
 
-No profile in the data yet: this use case has no generated customers, evidence rules or audience to show.
+**Story (P22 Mainstream Adopter):** Healthier, higher-fibre snacking moves from niche to normal: after brand and influencer posts about it, they read about it and start buying the Wellness cookies, again and again, in their own orders. Their usual treats stay: this is a new behaviour joining the routine, not cutting back.
+
+#### Example: P22 Mainstream Adopter (positive), user 1
+
+- **Customer:** `cus_f12aa85455865f798e0a743c08d5c114` (source 00380000P22U001; persona socially influenced prospect; known customer, market US, top category chocolate, 9 orders and 6 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Visits from a healthier-snacking post (Sprinklr) (`web_social_wellness_post_sessions`) | 0 | 4 | new |
+| Nutrition / wellness content views (`theme_views_wellness`) | 0 | 7 | new |
+| Orders with a better-for-you product (`better_for_you_orders`) | 0 | 2 | new |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 7 | rising |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS06_WEB_NICHE_FROM_SOCIAL | web | core | window(web_social_wellness_post_sessions)=4.0; window(theme_views_wellness)=7.0 | **yes** |
+| HS06_ORD_NICHE_ADOPTED | orders | core | baseline(better_for_you_orders)=0.0; window(better_for_you_orders)=2.0; window(indulgent_with_bfy_share)=0.0 | **yes** |
+| HS06_ORD_TREATS_KEPT | orders | supporting | window(indulgent_orders)=7.0 | **yes** |
+| HS06_MARKET_NICHE_RISING | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS06_SOCIAL_NICHE_TALK | market | supporting | market=US; chocolate=no; cookies=yes | **yes** |
+| HS06_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+
+- **Hidden signal in the data:** Arrives from social content about a behaviour that is spreading and reads about it; The niche product is adopted: bought for the first time and again in its own orders (not paired with treats as in HS01); Treats stay: the new behaviour joins the routine rather than replacing it; Search interest in the behaviour is rising in the market; The conversation about the behaviour is growing.
+- **Result:** HS06 status **supported**; need state HS06 (supported, confidence high); member of **Niche adopters** (`hs06_niche_adopters`), activatable, channels email; sms; web.
+- **Across the profile's 10 customers:** supported 10.
+
+**Story (P23 One-time Trier):** Sees the same healthier-snacking posts and tries the Wellness cookies once, then goes back to the usual treats. A trial is not adoption: HS06 must not reach supported.
+
+#### Look-alike: P23 One-time Trier (negative control), user 1
+
+- **Customer:** `cus_0cf1d73a03da508180d2d3847ec4763c` (source 00380000P23U001; persona socially influenced prospect; known customer, market US, top category cookies, 6 orders and 4 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Visits from a healthier-snacking post (Sprinklr) (`web_social_wellness_post_sessions`) | 0 | 1 | new |
+| Nutrition / wellness content views (`theme_views_wellness`) | 0 | 2 | new |
+| Orders with a better-for-you product (`better_for_you_orders`) | 0 | 1 | new |
+| Share of indulgent orders that also contain better-for-you (`indulgent_with_bfy_share`) | 0 | 0.1667 | stable |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | stable |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS06_WEB_NICHE_FROM_SOCIAL | web | core | window(web_social_wellness_post_sessions)=1.0; window(theme_views_wellness)=2.0 | **yes** |
+| HS06_ORD_NICHE_ADOPTED | orders | core | baseline(better_for_you_orders)=0.0; window(better_for_you_orders)=1.0; window(indulgent_with_bfy_share)=0.... | no |
+| HS06_ORD_TREATS_KEPT | orders | supporting | window(indulgent_orders)=6.0 | **yes** |
+| HS06_MARKET_NICHE_RISING | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS06_SOCIAL_NICHE_TALK | market | supporting | market=US; chocolate=no; cookies=yes | **yes** |
+| HS06_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+
+- **What looks like the signal:** Arrives from social content about a behaviour that is spreading and reads about it; Treats stay: the new behaviour joins the routine rather than replacing it; Search interest in the behaviour is rising in the market; The conversation about the behaviour is growing.
+- **Result:** HS06 status **partial**; need state HS06 (partial, confidence low); not in the use case's audience.
+- **Across the profile's 10 customers:** partial 5, none 5.
+
 
 ## HS07 — Tradition is adapting
 
 *Routine or occasion shift.* Understanding need UN07 Legacy & Continuity; brand act AU08 Legacy Elevation.
 
-No profile in the data yet: this use case has no generated customers, evidence rules or audience to show.
+**Story (P21 Tradition Keeper):** The family gathering keeps its treat, but the way it is kept changes: the classic chocolate sharing box that was always on the table gives way to cookies baked and shared together, and attention moves to recipes and gifting ideas. No promotion behind it, and the category stays.
+
+#### Example: P21 Tradition Keeper (positive), user 1
+
+- **Customer:** `cus_3248d27b6adc5bd6acbc782071c58eba` (source 00380000P21U001; persona loyal premium buyer; known customer, market US, top category cookies, 8 orders and 11 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Recipe and gifting content views (`tradition_content_views`) | 0 | 5 | new |
+| Units of the classic (heritage) range (`classic_units`) | 8 | 0 | stopped |
+| Cookie units (sharing and baking) (`cookie_units`) | 0 | 23 | new |
+| Orders containing an indulgent product (`indulgent_orders`) | 0 | 8 | new |
+| Orders (`orders_total`) | 6 | 8 | rising |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS07_WEB_TRADITION_CONTENT | web | core | window(tradition_content_views)=5.0; direction(tradition_content_views)=new | **yes** |
+| HS07_ORD_TRADITION_FORMAT | orders | core | direction(classic_units)=stopped; direction(cookie_units)=new | **yes** |
+| HS07_ORD_OCCASION_KEPT | orders | supporting | window(indulgent_orders)=8.0 | **yes** |
+| HS07_COUNTER_CATEGORY_EXIT | orders | counter | direction(orders_total)=rising | no |
+
+- **Hidden signal in the data:** New attention to recipes and gifting for the occasion; The traditional product gives way to a new way of keeping the occasion; The occasion is still kept: treats are still bought.
+- **Result:** HS07 status **supported**; need state HS07 (supported, confidence high); member of **Tradition keepers** (`hs07_tradition_keepers`), activatable, channels sms; web.
+- **Across the profile's 10 customers:** supported 10.
+
 
 ## HS08 — An aspiration is hard to sustain
 
@@ -762,7 +838,7 @@ These profiles look like several signals at once but should reach none of them: 
 Same products at the same rhythm in baseline and window; only the US calendar moves their basket (holiday items). Population baseline for the seasonal adjustment of the signal rules (step 4).
 
 - **Customer:** `cus_59c040a1fbf457ef8f17f9fa7749d48d` (source 00380000P16U001, user 1; known, top category cookies)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS10_ORD_BASKET_SHIFT
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS06_SOCIAL_NICHE_TALK, HS07_ORD_OCCASION_KEPT, HS10_ORD_BASKET_SHIFT
 - **Result:** LOYA active; need state none (confidence none); in no audience.
 
 ### P17 Promo-Driven Family Shopper
@@ -770,7 +846,7 @@ Same products at the same rhythm in baseline and window; only the US calendar mo
 Buys family and sharing packs when FAMILY20 runs (holiday promotions), little in between, in both periods. Population baseline for the seasonal adjustment; the contrast case for promotion-explained change (HS02 later).
 
 - **Customer:** `cus_a5558161e6a35f69a71feb9bf9ff5ceb` (source 00380000P17U001, user 1; known, top category cookies)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_UNSETTLED_RETURNS, HS02_ORD_CATEGORY_KEPT, HS04_ORD_SPEND_HELD
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_UNSETTLED_RETURNS, HS02_ORD_CATEGORY_KEPT, HS04_ORD_SPEND_HELD, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS06_SOCIAL_NICHE_TALK, HS07_ORD_OCCASION_KEPT
 - **Result:** LOYA active; need state none (confidence none); in no audience.
 
 ### P18 Anonymous Explorer
@@ -786,7 +862,7 @@ Browsers that read HS01-like content mixes (indulgence, balance, portions) and n
 Buys the family cookie pack every order in both periods. In the window the pack is out of stock for six weeks (config stockouts, 2026-08-10..2026-09-20): the warehouse ships two sharing packs instead, or refunds the line. Shipped products show the family pack falling; what the customer ordered does not change. No Hidden Signal may fire.
 
 - **Customer:** `cus_50ba019d3a7f595c9c66994cd6cdeb0e` (source 00380000P19U001, user 1; known, top category cookies)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS04_ORD_CLAIM_SHIFT, HS04_ORD_SPEND_HELD
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS04_ORD_CLAIM_SHIFT, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS06_SOCIAL_NICHE_TALK, HS07_ORD_OCCASION_KEPT
 - **Result:** LOYA active, HS04 partial; need state HS04 (confidence low); in no audience.
 
 ### P20 Service-Hit Shopper
@@ -794,5 +870,5 @@ Buys the family cookie pack every order in both periods. In the window the pack 
 Looks like P15 on orders and web: a chocolate favourite bought less while the content continues. But the window brings repeated delivery failures, each reported to care and refunded. Buying less is explained by the service, not by reconsidering the favourite: the counter evidence must stop HS05.
 
 - **Customer:** `cus_edb2a6999dd15fdfb81c11beb4acdf93` (source 00380000P20U001, user 1; known, top category chocolate)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_WEB_THEME_MIX, HS01_WEB_UNSETTLED_RETURNS, HS02_ORD_SMALL_FORMAT_TRIAL, HS04_ORD_CLAIM_SHIFT, HS05_ORD_FAVOURITE_DECLINING, HS05_WEB_ATTACHMENT_KEPT; counter: HS05_COUNTER_SERVICE_FAILURE
-- **Result:** LOYA active, HS01 partial, HS04 partial, HS05 counter; need state HS01 (confidence low); in no audience.
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_THEME_MIX, HS01_WEB_UNSETTLED_RETURNS, HS02_ORD_SMALL_FORMAT_TRIAL, HS04_ORD_CLAIM_SHIFT, HS05_ORD_FAVOURITE_DECLINING, HS05_WEB_ATTACHMENT_KEPT, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_ORD_OCCASION_KEPT, HS07_WEB_TRADITION_CONTENT; counter: HS05_COUNTER_SERVICE_FAILURE
+- **Result:** LOYA active, HS01 partial, HS04 partial, HS05 counter, HS07 partial; need state HS01 (confidence low); in no audience.

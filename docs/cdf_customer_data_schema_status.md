@@ -140,9 +140,9 @@ The full column-level model is in `data_model/CDF_Data_Model_Detailed.xlsx`, wit
 | Seed | 4 | 4 | 0 | 57 |
 | Raw | 9 | 9 | 0 | 479 |
 | Harmonized | 9 | 9 | 0 | 326 |
-| Curated | 23 | 23 | 0 | 419 |
-| Golden | 4 | 4 | 0 | 261 |
-| Total (workbook v3.7, 2026-11-27) | 49 | 49 | 0 | 1,542 |
+| Curated | 23 | 23 | 0 | 422 |
+| Golden | 4 | 4 | 0 | 284 |
+| Total (workbook v3.8, 2026-11-27) | 49 | 49 | 0 | 1,568 |
 
 Version 2.0 (2026-11-24) adds the conceptual and business views. The golden layer is built: customer\_360, customer\_need\_state, customer\_audience and customer\_features. Version 2.1 (2026-11-25) adds column-level change and usage tracking across every hop:
 
@@ -331,3 +331,4 @@ Until step 5, do not run `harmonize.py`: it expects the old contact layout, and 
 | Harmonized columns curated does not read (OD19) | Harmonized stays the full, clean copy of each source: a column is not dropped because curated does not read it today or because it is empty in synthetic data. Each kept column says why (harmonize spec column_roles, schema x-role): identity (names, addresses, ids and merge links), audit (the raw value next to a value-mapped column) or reserved (record dates for incremental loads, recency, bounces). Harmonize reports a fill rate per column and lists columns under 5% filled; a column is dropped only when the client's real extract confirms the source never delivers it (2026-11-26) |
 | Google Trends in scope (OD20) | Google Trends is a source: monthly full extract, 24 months of history, the current month partial. Harmonized keeps every tracked keyword; curated market tables are built from it and the keyword theme map, now a catalogue kept by the insights team. Market evidence is read per product category the customer bought and is supporting only, so it never qualifies a use case or moves an audience. US carries the HS01 pattern, GB is the negative control. Phase 1 covers HS01 (2026-11-26) |
 | Sprinklr in scope (OD21) | Sprinklr is a source: posts are market context and authors are never resolved to customers. Themes come from hashtags through the social topic map catalogue. The personal link is a social web visit that names the post it came from. All Sprinklr evidence is supporting, so no use case qualifies on social alone (2026-11-26) |
+| HS06 and HS07 in the data (OD22) | Every use case now has a positive profile. HS07: P21 Tradition Keeper keeps the occasion but swaps the classic chocolate box for cookies baked and shared, with new recipe and gifting content. HS06: P22 Mainstream Adopter adopts healthier snacks after social posts about them, bought again and again in their own orders while treats stay; P23 One-time Trier (bought once) is the control. 23 profiles, 230 customers (2026-11-27) |

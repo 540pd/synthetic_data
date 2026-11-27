@@ -53,6 +53,7 @@
     "indulgent_small_pack_units",
     "indulgent_large_pack_units",
     "better_for_you_units",
+    "better_for_you_orders",
     "indulgent_with_better_for_you_orders",
     "family_pack_orders",
     "small_format_snack_orders",
@@ -84,6 +85,7 @@
     "indulgent_small_pack_units",
     "indulgent_large_pack_units",
     "better_for_you_units",
+    "better_for_you_orders",
     "indulgent_with_better_for_you_orders",
     "family_pack_orders",
     "small_format_snack_orders",
@@ -177,6 +179,12 @@
       "description": "Better-for-you units",
       "x-derivation": "sum(quantity where indulgence_tier = better_for_you)",
       "x-curated-type": "number"
+    },
+    "better_for_you_orders": {
+      "type": "integer",
+      "description": "Orders containing a better-for-you product",
+      "x-derivation": "count(orders with a better_for_you product)",
+      "x-curated-type": "integer"
     },
     "indulgent_with_better_for_you_orders": {
       "type": "integer",

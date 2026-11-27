@@ -50,6 +50,21 @@
     "web_social_self_care_post_sessions_baseline",
     "web_social_self_care_post_sessions_window",
     "web_social_self_care_post_sessions_direction",
+    "web_social_wellness_post_sessions_baseline",
+    "web_social_wellness_post_sessions_window",
+    "web_social_wellness_post_sessions_direction",
+    "tradition_content_views_baseline",
+    "tradition_content_views_window",
+    "tradition_content_views_direction",
+    "better_for_you_orders_baseline",
+    "better_for_you_orders_window",
+    "better_for_you_orders_direction",
+    "classic_units_baseline",
+    "classic_units_window",
+    "classic_units_direction",
+    "cookie_units_baseline",
+    "cookie_units_window",
+    "cookie_units_direction",
     "web_returning_sessions_baseline",
     "web_returning_sessions_window",
     "web_returning_sessions_direction",
@@ -344,6 +359,221 @@
       ],
       "description": "Visits from a self-care post (Sprinklr)",
       "x-derivation": "from customer_signal_change (web_social_self_care_post_sessions).direction: Visits from a self-care post (Sprinklr): direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_social_wellness_post_sessions_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Visits from a healthier-snacking post (Sprinklr)",
+      "x-derivation": "from customer_signal_change (web_social_wellness_post_sessions).baseline_value: Visits from a healthier-snacking post (Sprinklr): baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_social_wellness_post_sessions_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Visits from a healthier-snacking post (Sprinklr)",
+      "x-derivation": "from customer_signal_change (web_social_wellness_post_sessions).window_value: Visits from a healthier-snacking post (Sprinklr): window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_social_wellness_post_sessions_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Visits from a healthier-snacking post (Sprinklr)",
+      "x-derivation": "from customer_signal_change (web_social_wellness_post_sessions).direction: Visits from a healthier-snacking post (Sprinklr): direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "tradition_content_views_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Recipe and gifting content views",
+      "x-derivation": "from customer_signal_change (tradition_content_views).baseline_value: Recipe and gifting content views: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "tradition_content_views_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Recipe and gifting content views",
+      "x-derivation": "from customer_signal_change (tradition_content_views).window_value: Recipe and gifting content views: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "tradition_content_views_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Recipe and gifting content views",
+      "x-derivation": "from customer_signal_change (tradition_content_views).direction: Recipe and gifting content views: direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "better_for_you_orders_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders with a better-for-you product",
+      "x-derivation": "from customer_signal_change (better_for_you_orders).baseline_value: Orders with a better-for-you product: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "better_for_you_orders_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders with a better-for-you product",
+      "x-derivation": "from customer_signal_change (better_for_you_orders).window_value: Orders with a better-for-you product: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "better_for_you_orders_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Orders with a better-for-you product",
+      "x-derivation": "from customer_signal_change (better_for_you_orders).direction: Orders with a better-for-you product: direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "classic_units_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Units of the classic (heritage) range",
+      "x-derivation": "from customer_signal_change (classic_units).baseline_value: Units of the classic (heritage) range: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "classic_units_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Units of the classic (heritage) range",
+      "x-derivation": "from customer_signal_change (classic_units).window_value: Units of the classic (heritage) range: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "classic_units_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Units of the classic (heritage) range",
+      "x-derivation": "from customer_signal_change (classic_units).direction: Units of the classic (heritage) range: direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "cookie_units_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Cookie units (sharing and baking)",
+      "x-derivation": "from customer_signal_change (cookie_units).baseline_value: Cookie units (sharing and baking): baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "cookie_units_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Cookie units (sharing and baking)",
+      "x-derivation": "from customer_signal_change (cookie_units).window_value: Cookie units (sharing and baking): window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "cookie_units_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Cookie units (sharing and baking)",
+      "x-derivation": "from customer_signal_change (cookie_units).direction: Cookie units (sharing and baking): direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

@@ -2,6 +2,8 @@ indicator_code,source_domain,source_table,value_type,formula,threshold,min_denom
 web_sessions,engagement,customer_web_activity_monthly,count,sum(sessions),2,,false,Visits,HS01;HS08
 web_social_values_post_sessions,engagement,customer_web_activity_monthly,count,sum(social_values_post_sessions),1,,false,Visits from a values post (Sprinklr),HS04
 web_social_self_care_post_sessions,engagement,customer_web_activity_monthly,count,sum(social_self_care_post_sessions),1,,false,Visits from a self-care post (Sprinklr),HS03
+web_social_wellness_post_sessions,engagement,customer_web_activity_monthly,count,sum(social_wellness_post_sessions),1,,false,Visits from a healthier-snacking post (Sprinklr),HS06
+tradition_content_views,engagement,customer_web_activity_monthly,count,sum(tradition_content_views),2,,false,Recipe and gifting content views,HS07
 web_returning_sessions,engagement,customer_web_activity_monthly,count,sum(returning_sessions),2,,false,Visits by a returning browser,HS01;HS08
 web_multi_theme_sessions,engagement,customer_web_activity_monthly,count,sum(multi_theme_sessions),2,,false,Visits moving between signal themes,HS01
 web_content_engaged_minutes,engagement,customer_web_activity_monthly,count,sum(content_engaged_seconds) / 60,5,,false,Minutes reading content,HS01;HS03
@@ -16,6 +18,9 @@ indulgent_orders,commerce,customer_purchase_monthly,count,sum(indulgent_orders),
 indulgent_small_pack_share,commerce,customer_purchase_monthly,share,sum(indulgent_small_pack_units) / sum(indulgent_small_pack_units + indulgent_large_pack_units),0.25,3,true,Share of indulgent units bought in mini / single packs,HS01
 indulgent_with_bfy_share,commerce,customer_purchase_monthly,share,sum(indulgent_with_better_for_you_orders) / sum(indulgent_orders),0.25,3,true,Share of indulgent orders that also contain better-for-you,HS01
 better_for_you_units,commerce,customer_purchase_monthly,count,sum(better_for_you_units),2,,true,Better-for-you units,HS01;HS04
+better_for_you_orders,commerce,customer_purchase_monthly,count,sum(better_for_you_orders),2,,false,Orders with a better-for-you product,HS06
+classic_units,commerce,customer_purchase_mix_monthly,count,sum(units where indulgence_tier = classic),2,,false,Units of the classic (heritage) range,HS07
+cookie_units,commerce,customer_purchase_mix_monthly,count,sum(units where category = cookies),2,,false,Cookie units (sharing and baking),HS07
 sourcing_claim_units,commerce,customer_purchase_monthly,count,sum(sourcing_claim_units),1,,true,Units with a sourcing claim,HS04
 theme_views_values,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = values),2,,false,Sourcing / sustainability content views,HS04
 spend_total,commerce,customer_purchase_monthly,count,sum(spend),10,,true,Spend (order currency),HS04

@@ -99,6 +99,8 @@ for sid, s in sessions.items():
     w["purchase_sessions"] += any(e["event_type"] == "purchase" for e in evs)
     w["social_values_post_sessions"] += post_theme.get(s["social_post_ref"]) == "values"          # came from a Sprinklr post on the theme
     w["social_self_care_post_sessions"] += post_theme.get(s["social_post_ref"]) == "self_care"
+    w["social_wellness_post_sessions"] += post_theme.get(s["social_post_ref"]) == "wellness"
+    w["tradition_content_views"] += sum(e["event_type"] == "page_view" and e["content_topic"] in ("recipes", "gifting") for e in content)
     w["_as_of"] = max(w.get("_as_of", ""), s["as_of_date"])
     for e in content:
         th = catalog.get(e["content_topic"], "none")
@@ -114,7 +116,8 @@ for (cust, month), w in sorted(web.items()):
     web_rows.append({"customer_id": cust, "month": month, **{c: int(w[c]) for c in (
         "sessions", "returning_sessions", "anonymous_sessions", "content_sessions", "content_views", "beginner_content_views", "occasion_content_views", "multi_theme_sessions",
         "searches", "natural_language_searches", "product_views", "cart_adds", "abandoned_cart_adds",
-        "tier_comparison_sessions", "purchase_sessions", "social_values_post_sessions", "social_self_care_post_sessions")},
+        "tier_comparison_sessions", "purchase_sessions", "social_values_post_sessions", "social_self_care_post_sessions",
+        "social_wellness_post_sessions", "tradition_content_views")},
         "active_days": len(w["_days"]), "self_care_weeks": len(w.get("_care_weeks", ())), "content_engaged_seconds": round(w["content_engaged_seconds"], 1),
         "distinct_content_topics": len(w.get("_topics", ())),
         "conversion_session_share": round(w["purchase_sessions"] / w["sessions"], 4), "as_of_date": w["_as_of"]})
@@ -188,6 +191,7 @@ for o in sorted(rd("commerce/sales_order.csv"), key=lambda o: o["ordered_at"]):
     b["indulgent_large_pack_units"] += sum(num(l["quantity"]) for l, p in ls if p["indulgence_tier"] == "indulgent" and p["pack_size"] in ("sharing", "family"))
     b["better_for_you_units"] += sum(num(l["quantity"]) for l, p in ls if p["indulgence_tier"] == "better_for_you")
     b["indulgent_with_better_for_you_orders"] += {"indulgent", "better_for_you"} <= tiers
+    b["better_for_you_orders"] += "better_for_you" in tiers
     b["sourcing_claim_units"] += sum(num(l["quantity"]) for l, p in ls if p["product_id"] in sourcing)
     b["_as_of"] = max(b.get("_as_of", ""), o["as_of_date"])
     for l, p in ls:
@@ -197,7 +201,7 @@ for o in sorted(rd("commerce/sales_order.csv"), key=lambda o: o["ordered_at"]):
         mix[mk]["_as_of"] = max(mix[mk].get("_as_of", ""), o["as_of_date"])
         mix_orders[mk].add(o["order_id"])
 COUNT_COLS = ("orders", "web_orders", "app_orders", "customer_care_orders", "promotion_orders", "indulgent_orders",
-              "indulgent_with_better_for_you_orders", "family_pack_orders", "small_format_snack_orders",
+              "indulgent_with_better_for_you_orders", "better_for_you_orders", "family_pack_orders", "small_format_snack_orders",
               "new_sub_brands", "repeat_sku_lines", "return_orders", "substituted_lines")
 buy_rows = [{"customer_id": c, "month": m, **{x: int(b[x]) for x in COUNT_COLS}, "spend": round(b["spend"], 2),
              **{x: b[x] for x in ("units", "indulgent_small_pack_units", "indulgent_large_pack_units", "better_for_you_units",
@@ -403,6 +407,16 @@ BALANCE_FAMILY = ("balance", "mindful_indulgence", "self_permission")
 talk = [r for r in rd("intelligence/social_intelligence/social_theme_monthly.csv") if r["month"].startswith(WINDOW[-1])]
 
 
+def niche(rows):
+    """HS06 market context in one category (Trends or Sprinklr): the wellness theme rising, restriction not rising."""
+    d = {r.get("primary_theme") or r.get("signal_theme"): r["theme_direction"] for r in rows}
+    return d.get("wellness") == "rising" and d.get("restriction") != "rising"
+
+
+MARKET_RULE = {"HS01_MARKET_BALANCE_RISING": ("trends", None), "HS01_SOCIAL_BALANCE_TALK": ("talk", None),
+               "HS06_MARKET_NICHE_RISING": ("trends", niche), "HS06_SOCIAL_NICHE_TALK": ("talk", niche)}   # rule functions set below
+
+
 def social_hs01(rows):
     """HS01 conversation in one category: balance talk rising, treat talk not declining, restriction talk not rising."""
     d = {r["signal_theme"]: r["theme_direction"] for r in rows}
@@ -456,14 +470,16 @@ for cust in active:
             prov = f"curated.customer.profile_attribute[individual_id=salesforce:Contact:{cid}]" if cid else "none"
         else:
             mkt, cats = country.get(cid), sorted(bought_cats.get(cust, ()))
-            social_ = e["evidence_code"] == "HS01_SOCIAL_BALANCE_TALK"
+            src_, fn_ = MARKET_RULE[e["evidence_code"]]
+            fn_ = fn_ or (social_hs01 if src_ == "talk" else market_hs01)
+            social_ = src_ == "talk"
             rows = [r for r in (talk if social_ else trends) if r["market_code"] == mkt]
             if not rows:
                 supports, observed = None, f"no market data for {mkt or 'unknown market'}"
             elif not cats:
                 supports, observed = None, f"market={mkt}; no purchases in baseline or window (no category to read the market for)"
             else:
-                per = {c: (social_hs01 if social_ else market_hs01)([r for r in rows if r["product_category"] == c]) for c in cats}
+                per = {c: fn_([r for r in rows if r["product_category"] == c]) for c in cats}
                 supports = any(per.values())
                 observed = f"market={mkt}; " + "; ".join(f"{c}={'yes' if v else 'no'}" for c, v in per.items())
             table_ = "social_intelligence.social_theme_monthly" if social_ else "market_intelligence.search_interest_theme_monthly"

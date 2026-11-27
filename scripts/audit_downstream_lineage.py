@@ -280,7 +280,7 @@ def recompute():
         mism.append(f"customer_service_monthly rows with no case or failure behind them: {sorted(set(cm) - set(cexp))[:3]}")
     # indicators: every sum-based formula from the monthly tables
     base, win = periods()
-    monthly = {t: defaultdict(list) for t in ("customer_web_activity_monthly", "customer_content_theme_monthly", "customer_purchase_monthly",
+    monthly = {t: defaultdict(list) for t in ("customer_web_activity_monthly", "customer_content_theme_monthly", "customer_purchase_monthly", "customer_purchase_mix_monthly",
                                               "customer_service_monthly")}
     for t in monthly:
         for r in rd(CUR / f"signals/{t}.csv"):

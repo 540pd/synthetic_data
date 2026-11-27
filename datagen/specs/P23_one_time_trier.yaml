@@ -1,0 +1,65 @@
+# P23 One-time Trier - HS06 negative control
+# Sees the same healthier-snacking posts and tries the Wellness cookies once, then goes back to the usual treats.
+# A trial is not adoption: HS06 must not reach supported.
+profile_id: P23
+name: One-time Trier
+use_case: HS06
+role: negative_control
+understanding_need: UN10
+brand_act: AU09
+
+users:
+  count: 10
+  personas: [socially_influenced_prospect, socially_influenced_prospect, socially_influenced_prospect, socially_influenced_prospect,
+             socially_influenced_prospect, brand_advocate, brand_advocate, brand_advocate, indulgence_seeker, indulgence_seeker]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2022-01-01, 2025-06-30]
+  loyalty: {tiers: [silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.7
+  preferred_channel: app
+  devices: [mobile]
+
+profile_attributes:
+  household:
+    - [couple, 2, young_professional]
+    - [single, 1, young_professional]
+  preferred_category: [cookies, chocolate]
+
+min_days_between_orders: 6
+
+phases:
+  baseline:
+    orders_per_month: [2, 2]
+    channel_mix: {app: 0.7, web: 0.3}
+    basket:
+      - {skus: [CKI-IND-SHR-300, CHO-IND-SHR-200], qty: [1, 1]}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {indulgence_treats: 1.0}
+    pages_per_explore: [1, 1]
+    traffic: {organic: 0.5, none: 0.5}
+  window: &tried                         # Aug-Oct: one look at healthier snacking from social, one Wellness order, then the usual
+    orders_per_month: [2, 2]
+    channel_mix: {app: 0.7, web: 0.3}
+    basket:
+      - {skus: [CKI-IND-SHR-300, CHO-IND-SHR-200], qty: [1, 1]}
+      - {skus: [CKI-WEL-SGL-045], qty: [1, 1], share_of_orders: 0.15}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {nutrition_facts: 1.0}
+    pages_per_explore: [1, 1]
+    traffic: {social: 0.8, organic: 0.2}
+  current: *tried
+
+constraints:
+  baseline.better_for_you_orders: "== 0"
+  window.better_for_you_orders: "== 1"                   # tried once: HS06_ORD_NICHE_ADOPTED must not fire
+  window.indulgent_orders: ">= 4"
+  window.restriction_views: "== 0"
+
+expect:
+  must_trigger: [HS06_ORD_TREATS_KEPT]
+  must_not: [HS06_ORD_NICHE_ADOPTED]
+  golden: {hs06_status: "!supported", audience: "!hs06_niche_adopters"}

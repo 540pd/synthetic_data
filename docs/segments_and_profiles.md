@@ -30,6 +30,9 @@ Every use case has a positive profile and at least one contrast profile, so the 
 | P18 | Anonymous Explorer | identity | Control | — (not attributable until login) | \~10 browsers |
 | P19 | Stocked-Out Family Shopper | — | Control (realism gap G01, added 2026-11-25) | — (a stock-out explains what ships) | 10 |
 | P20 | Service-Hit Shopper | — | Control (consumer care, added 2026-11-26) | — (delivery failures explain buying less) | 10 |
+| P21 | Tradition Keeper | HS07 | Positive (added 2026-11-27) | UN07 Legacy & Continuity → AU08 Legacy Elevation | 10 |
+| P22 | Mainstream Adopter | HS06 | Positive (added 2026-11-27) | UN10 Belonging & Norm Validation → AU09 Empathy & Mirroring | 10 |
+| P23 | One-time Trier | HS06 | Negative control (added 2026-11-27) | — (a trial, not adoption) | 10 |
 |  | **Total** |  |  |  | **Cards: 50 known + \~10 anonymous. Built: 10 per profile, 190 known + 10 anonymous** |
 
 Decided 2026-11-24: every profile is generated with 10 users (P18: 10 anonymous browsers), so 170 known customers in total. The Customers column above is the original 50-customer allocation and is kept only for reference; it still shows each profile's relative weight.
@@ -333,6 +336,40 @@ Two controls added when the data gained stock-outs (realism gap G01) and consume
 | Behaviour | Looks like P15 on orders and web: chocolate three times a month in the baseline, half as often in the window, while treat and gifting content continues with a little balance. But in the window two or three orders arrive damaged or with an item missing; each is reported to consumer care and refunded. No complaint about the product itself |
 | Must trigger | HS05_COUNTER_SERVICE_FAILURE (counter). Must not: HS05_CARE_FAVOURITE_QUALITY |
 | Golden output | HS05 not supported (counter); never in hs05_fading_favourites; primary use case not HS05 |
+
+## HS06 and HS07 (added 2026-11-27)
+
+Every use case now has a positive profile: 23 profiles, 230 customers (220 known, 10 anonymous).
+
+### P21 Tradition Keeper — HS07 positive (10)
+
+| Field | Value |
+| --- | --- |
+| Personas | loyal_premium_buyer (4), brand_advocate (3), promotion_driven_family_shopper (3) |
+| Foundation segment | Active · families · rewards gold / silver · can_email |
+| Behaviour | Baseline: the classic chocolate sharing box for family gatherings, twice a month, treat content only. Window: the occasion is kept but changes: cookies to bake and share (2–3 packs an order) with a chocolate sharing bar in every order; the classic box all but stops; recipe and gift-idea content, new. No promotion |
+| Must trigger | HS07_WEB_TRADITION_CONTENT, HS07_ORD_TRADITION_FORMAT, HS07_ORD_OCCASION_KEPT. Must not: HS07_COUNTER_CATEGORY_EXIT, HS02_COUNTER_PROMO_DRIVEN |
+| Golden output | HS07 supported, in hs07_tradition_keepers, primary use case HS07 (high); HS01, HS02, HS04, HS05, HS06 not supported |
+
+### P22 Mainstream Adopter — HS06 positive (10)
+
+| Field | Value |
+| --- | --- |
+| Personas | socially_influenced_prospect (4), health_and_wellness_seeker (3), brand_advocate (3) |
+| Foundation segment | Active · couples and singles · rewards silver · mobile app |
+| Behaviour | Baseline: the usual indulgent cookies and chocolate, no content about healthier snacking. Window: arrives from brand and influencer posts on healthier snacking (Sprinklr), reads nutrition content, and buys the Wellness cookies again and again in their own orders, while the treats stay (never paired with them, which would read as HS01) |
+| Must trigger | HS06_ORD_NICHE_ADOPTED, HS06_ORD_TREATS_KEPT (and the web link HS06_WEB_NICHE_FROM_SOCIAL). Must not: HS06_COUNTER_RESTRICTION |
+| Golden output | HS06 supported, in hs06_niche_adopters, primary use case HS06 (high); HS01, HS02, HS04, HS09 not supported |
+
+### P23 One-time Trier — HS06 negative control (10)
+
+| Field | Value |
+| --- | --- |
+| Personas | socially_influenced_prospect (5), brand_advocate (3), indulgence_seeker (2) |
+| Foundation segment | As P22 |
+| Behaviour | Sees the same posts and tries the Wellness cookies once in the window, then goes back to the usual treats |
+| Must trigger | HS06_ORD_TREATS_KEPT. Must not: HS06_ORD_NICHE_ADOPTED |
+| Golden output | HS06 not supported (5 read partial from the web link alone); never in hs06_niche_adopters |
 
 ## Consumer care by profile
 

@@ -1,0 +1,70 @@
+# P22 Mainstream Adopter - HS06 positive
+# Healthier, higher-fibre snacking moves from niche to normal: after brand and influencer posts about it, they read about it
+# and start buying the Wellness cookies, again and again, in their own orders. Their usual treats stay: this is a new
+# behaviour joining the routine, not cutting back.
+profile_id: P22
+name: Mainstream Adopter
+use_case: HS06
+role: positive
+understanding_need: UN10
+brand_act: AU09
+
+users:
+  count: 10
+  personas: [socially_influenced_prospect, socially_influenced_prospect, socially_influenced_prospect, socially_influenced_prospect,
+             health_and_wellness_seeker, health_and_wellness_seeker, health_and_wellness_seeker, brand_advocate, brand_advocate, brand_advocate]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2022-01-01, 2025-06-30]
+  loyalty: {tiers: [silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.7
+  preferred_channel: app
+  devices: [mobile]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [couple, 2, young_professional]
+    - [single, 1, young_professional]
+  preferred_category: [cookies, chocolate]
+
+min_days_between_orders: 6
+
+phases:
+  baseline:                              # May-Jul: the usual indulgent treats; no healthier snacking, no content about it
+    orders_per_month: [2, 2]
+    channel_mix: {app: 0.7, web: 0.3}
+    basket:
+      - {skus: [CKI-IND-SHR-300, CHO-IND-SHR-200], qty: [1, 1]}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {indulgence_treats: 1.0}
+    pages_per_explore: [1, 1]
+    traffic: {organic: 0.5, none: 0.5}
+  window: &adopted                       # Aug-Oct: arrives from social posts on healthier snacking; Wellness cookies in their own orders
+    orders_per_month: [3, 4]
+    channel_mix: {app: 0.7, web: 0.3}
+    basket:                              # one product per order: a treat or a healthier snack, about half each
+      - {skus: [CKI-IND-SHR-300, CHO-IND-SHR-200, CKI-WEL-SHR-250, CKI-WEL-SGL-045], qty: [1, 2]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {nutrition_facts: 1.0}
+    pages_per_explore: [1, 2]
+    traffic: {social: 0.8, organic: 0.2}
+  current: *adopted
+
+constraints:
+  baseline.better_for_you_orders: "== 0"
+  window.better_for_you_orders: ">= 2"                   # HS06_ORD_NICHE_ADOPTED: adopted, not tried once
+  window.indulgent_orders: ">= 2"                        # HS06_ORD_TREATS_KEPT
+  window.social_sessions: ">= 1"
+  window.theme_views.wellness: ">= 2"                    # HS06_WEB_NICHE_FROM_SOCIAL
+  window.restriction_views: "== 0"                       # must not: cutting back
+  window.theme_views.treat_occasion: "== 0"              # keeps HS01's content mix out
+  window.indulgent_with_bfy_share: "== 0"                # healthier snacks in their own orders, not paired with treats (HS01)
+
+expect:
+  must_trigger: [HS06_ORD_NICHE_ADOPTED, HS06_ORD_TREATS_KEPT]
+  must_not: [HS06_COUNTER_RESTRICTION]
+  golden: {hs06_status: supported, audience: hs06_niche_adopters, need_state.primary_use_case: HS06,
+           hs01_status: "!supported", hs02_status: "!supported", hs04_status: "!supported", hs09_status: "!supported"}

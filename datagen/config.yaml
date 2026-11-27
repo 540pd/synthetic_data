@@ -209,12 +209,12 @@ social:
   run_id: CPG_LISTENING_2026
   per_month: {Brand: 6, Influencer: 4, Consumer: 40}
   platforms: {Instagram: 0.35, Facebook: 0.25, X: 0.25, YouTube: 0.15}
-  owned_themes: [values, self_care, treat_occasion, balance, treat_occasion, values]   # what the brand posts about, in turn
-  influencer_themes: [self_care, treat_occasion, balance, values]
+  owned_themes: [values, self_care, treat_occasion, balance, wellness, values]   # what the brand posts about, in turn
+  influencer_themes: [self_care, wellness, balance, values]
   consumer_mix:                       # theme share of consumer mentions; ramps from 'before' to 'after' over shift_months (US HS01 pattern)
     before: {treat_occasion: 0.34, balance: 0.10, restriction: 0.16, values: 0.12, self_care: 0.15, wellness: 0.13}
-    after:  {treat_occasion: 0.34, balance: 0.27, restriction: 0.07, values: 0.12, self_care: 0.12, wellness: 0.08}
-  shift_months: [2026-04, 2026-10]
+    after:  {treat_occasion: 0.34, balance: 0.26, restriction: 0.05, values: 0.07, self_care: 0.04, wellness: 0.24}
+  shift_months: [2026-07, 2026-10]
   sentiment:                          # positive, neutral, negative
     treat_occasion: [0.75, 0.15, 0.10]
     balance: [0.65, 0.25, 0.10]

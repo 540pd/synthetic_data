@@ -603,6 +603,116 @@
       "brief_requirement": "Repeated service failures with the favourite in the window (damaged, missing, melted, stale): buying it less is explained by the service, not by reconsidering it",
       "rule": "window(care_favourite_service_failures) >= 2",
       "indicators": "care_favourite_service_failures"
+    },
+    {
+      "use_case": "HS06",
+      "evidence_code": "HS06_WEB_NICHE_FROM_SOCIAL",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Arrives from social content about a behaviour that is spreading and reads about it",
+      "rule": "window(web_social_wellness_post_sessions) >= 1 AND window(theme_views_wellness) >= 2",
+      "indicators": "web_social_wellness_post_sessions;theme_views_wellness"
+    },
+    {
+      "use_case": "HS06",
+      "evidence_code": "HS06_ORD_NICHE_ADOPTED",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "The niche product is adopted: bought for the first time and again in its own orders (not paired with treats as in HS01)",
+      "rule": "baseline(better_for_you_orders) <= 0 AND window(better_for_you_orders) >= 2 AND window(indulgent_with_bfy_share) <= 0",
+      "indicators": "better_for_you_orders;indulgent_with_bfy_share"
+    },
+    {
+      "use_case": "HS06",
+      "evidence_code": "HS06_ORD_TREATS_KEPT",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "Treats stay: the new behaviour joins the routine rather than replacing it",
+      "rule": "window(indulgent_orders) >= 2",
+      "indicators": "indulgent_orders"
+    },
+    {
+      "use_case": "HS06",
+      "evidence_code": "HS06_MARKET_NICHE_RISING",
+      "evidence_source": "market",
+      "evidence_level": "market",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "Search interest in the behaviour is rising in the market",
+      "rule": "search_interest_theme_monthly for the customer's market in the window's last month, in a product category the customer bought: the wellness theme is rising AND restriction is not rising (Google Trends); no purchases = unknown",
+      "indicators": ""
+    },
+    {
+      "use_case": "HS06",
+      "evidence_code": "HS06_SOCIAL_NICHE_TALK",
+      "evidence_source": "market",
+      "evidence_level": "market",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "The conversation about the behaviour is growing",
+      "rule": "social_theme_monthly for the customer's market in the window's last month, in a product category the customer bought: the wellness theme's share of consumer mentions is rising AND restriction is not rising (Sprinklr); no purchases = unknown",
+      "indicators": ""
+    },
+    {
+      "use_case": "HS06",
+      "evidence_code": "HS06_COUNTER_RESTRICTION",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "Cutting back rather than adopting something new",
+      "rule": "window(theme_views_restriction) >= 2",
+      "indicators": "theme_views_restriction"
+    },
+    {
+      "use_case": "HS07",
+      "evidence_code": "HS07_WEB_TRADITION_CONTENT",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "New attention to recipes and gifting for the occasion",
+      "rule": "window(tradition_content_views) >= 2 AND direction(tradition_content_views) in (new; rising)",
+      "indicators": "tradition_content_views"
+    },
+    {
+      "use_case": "HS07",
+      "evidence_code": "HS07_ORD_TRADITION_FORMAT",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "The traditional product gives way to a new way of keeping the occasion",
+      "rule": "direction(classic_units) in (declining; stopped) AND direction(cookie_units) in (new; rising)",
+      "indicators": "classic_units;cookie_units"
+    },
+    {
+      "use_case": "HS07",
+      "evidence_code": "HS07_ORD_OCCASION_KEPT",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "The occasion is still kept: treats are still bought",
+      "rule": "window(indulgent_orders) >= 2",
+      "indicators": "indulgent_orders"
+    },
+    {
+      "use_case": "HS07",
+      "evidence_code": "HS07_COUNTER_CATEGORY_EXIT",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "The occasion is dropped rather than adapted",
+      "rule": "direction(orders_total) = stopped",
+      "indicators": "orders_total"
     }
   ],
   "x-conventions": {

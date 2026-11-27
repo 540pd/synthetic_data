@@ -75,6 +75,14 @@ customer_360,hs05_status,string,N,none,signals,hs_customer_evidence (use_case = 
 customer_360,hs05_supporting_evidence_count,integer,N,none,signals,hs_customer_evidence,count where supports = true and is_counter_evidence = false.,Built
 customer_360,hs05_sources_converging,integer,N,none,signals,hs_customer_evidence.evidence_source,distinct evidence_source with supporting evidence.,Built
 customer_360,hs05_counter_evidence,boolean,N,none,signals,hs_customer_evidence,any row with supports = true and is_counter_evidence = true.,Built
+customer_360,hs06_status,string,N,none,signals,hs_customer_evidence (use_case = HS06),"supported = core web AND core orders evidence, no counter-evidence; counter = any counter-evidence; partial = any core evidence; none = supporting evidence only (e.g. buying any treat), or none.",Built
+customer_360,hs06_supporting_evidence_count,integer,N,none,signals,hs_customer_evidence,count where supports = true and is_counter_evidence = false.,Built
+customer_360,hs06_sources_converging,integer,N,none,signals,hs_customer_evidence.evidence_source,distinct evidence_source with supporting evidence.,Built
+customer_360,hs06_counter_evidence,boolean,N,none,signals,hs_customer_evidence,any row with supports = true and is_counter_evidence = true.,Built
+customer_360,hs07_status,string,N,none,signals,hs_customer_evidence (use_case = HS07),"supported = core web AND core orders evidence, no counter-evidence; counter = any counter-evidence; partial = any core evidence; none = supporting evidence only (e.g. buying any treat), or none.",Built
+customer_360,hs07_supporting_evidence_count,integer,N,none,signals,hs_customer_evidence,count where supports = true and is_counter_evidence = false.,Built
+customer_360,hs07_sources_converging,integer,N,none,signals,hs_customer_evidence.evidence_source,distinct evidence_source with supporting evidence.,Built
+customer_360,hs07_counter_evidence,boolean,N,none,signals,hs_customer_evidence,any row with supports = true and is_counter_evidence = true.,Built
 customer_360,hs08_status,string,N,none,signals,hs_customer_evidence (use_case = HS08),"supported = core web AND core orders evidence, no counter-evidence; counter = any counter-evidence; partial = any core evidence; none = supporting evidence only (e.g. buying any treat), or none.",Built
 customer_360,hs08_supporting_evidence_count,integer,N,none,signals,hs_customer_evidence,count where supports = true and is_counter_evidence = false.,Built
 customer_360,hs08_sources_converging,integer,N,none,signals,hs_customer_evidence.evidence_source,distinct evidence_source with supporting evidence.,Built
@@ -121,6 +129,21 @@ customer_features,web_social_values_post_sessions_direction,string,N,none,indica
 customer_features,web_social_self_care_post_sessions_baseline,number,N,none,indicator,customer_signal_change (web_social_self_care_post_sessions).baseline_value,Visits from a self-care post (Sprinklr): baseline value.,Built
 customer_features,web_social_self_care_post_sessions_window,number,N,none,indicator,customer_signal_change (web_social_self_care_post_sessions).window_value,Visits from a self-care post (Sprinklr): window value.,Built
 customer_features,web_social_self_care_post_sessions_direction,string,N,none,indicator,customer_signal_change (web_social_self_care_post_sessions).direction,"Visits from a self-care post (Sprinklr): direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",Built
+customer_features,web_social_wellness_post_sessions_baseline,number,N,none,indicator,customer_signal_change (web_social_wellness_post_sessions).baseline_value,Visits from a healthier-snacking post (Sprinklr): baseline value.,Built
+customer_features,web_social_wellness_post_sessions_window,number,N,none,indicator,customer_signal_change (web_social_wellness_post_sessions).window_value,Visits from a healthier-snacking post (Sprinklr): window value.,Built
+customer_features,web_social_wellness_post_sessions_direction,string,N,none,indicator,customer_signal_change (web_social_wellness_post_sessions).direction,"Visits from a healthier-snacking post (Sprinklr): direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",Built
+customer_features,tradition_content_views_baseline,number,N,none,indicator,customer_signal_change (tradition_content_views).baseline_value,Recipe and gifting content views: baseline value.,Built
+customer_features,tradition_content_views_window,number,N,none,indicator,customer_signal_change (tradition_content_views).window_value,Recipe and gifting content views: window value.,Built
+customer_features,tradition_content_views_direction,string,N,none,indicator,customer_signal_change (tradition_content_views).direction,"Recipe and gifting content views: direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",Built
+customer_features,better_for_you_orders_baseline,number,N,none,indicator,customer_signal_change (better_for_you_orders).baseline_value,Orders with a better-for-you product: baseline value.,Built
+customer_features,better_for_you_orders_window,number,N,none,indicator,customer_signal_change (better_for_you_orders).window_value,Orders with a better-for-you product: window value.,Built
+customer_features,better_for_you_orders_direction,string,N,none,indicator,customer_signal_change (better_for_you_orders).direction,"Orders with a better-for-you product: direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",Built
+customer_features,classic_units_baseline,number,N,none,indicator,customer_signal_change (classic_units).baseline_value,Units of the classic (heritage) range: baseline value.,Built
+customer_features,classic_units_window,number,N,none,indicator,customer_signal_change (classic_units).window_value,Units of the classic (heritage) range: window value.,Built
+customer_features,classic_units_direction,string,N,none,indicator,customer_signal_change (classic_units).direction,"Units of the classic (heritage) range: direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",Built
+customer_features,cookie_units_baseline,number,N,none,indicator,customer_signal_change (cookie_units).baseline_value,Cookie units (sharing and baking): baseline value.,Built
+customer_features,cookie_units_window,number,N,none,indicator,customer_signal_change (cookie_units).window_value,Cookie units (sharing and baking): window value.,Built
+customer_features,cookie_units_direction,string,N,none,indicator,customer_signal_change (cookie_units).direction,"Cookie units (sharing and baking): direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",Built
 customer_features,web_returning_sessions_baseline,number,N,none,indicator,customer_signal_change (web_returning_sessions).baseline_value,Visits by a returning browser: baseline value.,Built
 customer_features,web_returning_sessions_window,number,N,none,indicator,customer_signal_change (web_returning_sessions).window_value,Visits by a returning browser: window value.,Built
 customer_features,web_returning_sessions_direction,string,N,none,indicator,customer_signal_change (web_returning_sessions).direction,"Visits by a returning browser: direction (new, rising, stable, declining, stopped).",Built

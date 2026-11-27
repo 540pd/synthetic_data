@@ -112,6 +112,26 @@
       "status_value": "supported",
       "rule_version": "1.0",
       "description": "Still attached to a long-standing favourite in content while buying it less (Brand Act AU15 Maturity Reframe)"
+    },
+    {
+      "audience_id": "hs06_niche_adopters",
+      "audience_name": "Niche adopters",
+      "use_case": "HS06",
+      "profile_id": "P22",
+      "status_column": "hs06_status",
+      "status_value": "supported",
+      "rule_version": "1.0",
+      "description": "Adopt a behaviour that is spreading (healthier snacks) after social content about it, buying it repeatedly while treats stay (Brand Act AU09 Empathy & Mirroring)"
+    },
+    {
+      "audience_id": "hs07_tradition_keepers",
+      "audience_name": "Tradition keepers",
+      "use_case": "HS07",
+      "profile_id": "P21",
+      "status_column": "hs07_status",
+      "status_value": "supported",
+      "rule_version": "1.0",
+      "description": "Keep the occasion but change how: recipes and gifting content, sharing and baking packs instead of the classic box (Brand Act AU08 Legacy Elevation)"
     }
   ],
   "x-column-order": [

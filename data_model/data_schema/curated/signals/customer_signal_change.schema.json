@@ -69,6 +69,30 @@
       "used_by": "HS03"
     },
     {
+      "indicator_code": "web_social_wellness_post_sessions",
+      "source_domain": "engagement",
+      "source_table": "customer_web_activity_monthly",
+      "value_type": "count",
+      "formula": "sum(social_wellness_post_sessions)",
+      "threshold": "1",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Visits from a healthier-snacking post (Sprinklr)",
+      "used_by": "HS06"
+    },
+    {
+      "indicator_code": "tradition_content_views",
+      "source_domain": "engagement",
+      "source_table": "customer_web_activity_monthly",
+      "value_type": "count",
+      "formula": "sum(tradition_content_views)",
+      "threshold": "2",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Recipe and gifting content views",
+      "used_by": "HS07"
+    },
+    {
       "indicator_code": "web_returning_sessions",
       "source_domain": "engagement",
       "source_table": "customer_web_activity_monthly",
@@ -235,6 +259,42 @@
       "seasonal_adjust": "true",
       "description": "Better-for-you units",
       "used_by": "HS01;HS04"
+    },
+    {
+      "indicator_code": "better_for_you_orders",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "count",
+      "formula": "sum(better_for_you_orders)",
+      "threshold": "2",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Orders with a better-for-you product",
+      "used_by": "HS06"
+    },
+    {
+      "indicator_code": "classic_units",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_mix_monthly",
+      "value_type": "count",
+      "formula": "sum(units where indulgence_tier = classic)",
+      "threshold": "2",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Units of the classic (heritage) range",
+      "used_by": "HS07"
+    },
+    {
+      "indicator_code": "cookie_units",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_mix_monthly",
+      "value_type": "count",
+      "formula": "sum(units where category = cookies)",
+      "threshold": "2",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Cookie units (sharing and baking)",
+      "used_by": "HS07"
     },
     {
       "indicator_code": "sourcing_claim_units",

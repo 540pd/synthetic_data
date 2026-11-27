@@ -1,0 +1,74 @@
+# P21 Tradition Keeper - HS07 positive
+# The family gathering keeps its treat, but the way it is kept changes: the classic chocolate sharing box that was always on
+# the table gives way to cookies baked and shared together, and attention moves to recipes and gifting ideas. No promotion
+# behind it, and the category stays.
+profile_id: P21
+name: Tradition Keeper
+use_case: HS07
+role: positive
+understanding_need: UN07
+brand_act: AU08
+
+users:
+  count: 10
+  personas: [loyal_premium_buyer, loyal_premium_buyer, loyal_premium_buyer, loyal_premium_buyer, brand_advocate,
+             brand_advocate, brand_advocate, promotion_driven_family_shopper, promotion_driven_family_shopper, promotion_driven_family_shopper]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2021-06-01, 2024-12-31]
+  loyalty: {tiers: [gold, silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [desktop, mobile]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [family_young_children, 4, established_family]
+    - [family_teens, 5, established_family]
+  preferred_category: [chocolate, cookies]
+
+min_days_between_orders: 7
+
+phases:
+  baseline:                              # May-Jul: the classic chocolate sharing box for family gatherings, twice a month
+    orders_per_month: [2, 2]
+    channel_mix: {web: 0.6, app: 0.4}
+    basket:
+      - {skus: [CHO-CLA-SHR-300], qty: [1, 2]}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {indulgence_treats: 1.0}
+    pages_per_explore: [1, 1]
+    traffic: {organic: 0.4, email: 0.4, none: 0.2}
+  window: &adapted                       # Aug-Oct: cookies to bake and share instead of the box; recipes and gifting ideas
+    orders_per_month: [2, 3]
+    channel_mix: {web: 0.6, app: 0.4}
+    basket:
+      - {skus: [CKI-IND-SHR-300], qty: [2, 3]}
+      - {skus: [CHO-IND-SHR-200], qty: [1, 1]}                            # chocolate stays in every order: the favourite is kept, the box is not
+      - {skus: [CHO-CLA-SHR-300], qty: [1, 1], share_of_orders: 0.1}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {recipes: 0.6, gifting_ideas: 0.4}
+    pages_per_explore: [1, 2]
+    traffic: {organic: 0.4, email: 0.4, none: 0.2}
+  current: *adapted
+
+constraints:
+  baseline.classic_units: ">= 4"
+  window.classic_units: "<= 1"                           # HS07_ORD_TRADITION_FORMAT: the classic box gives way ...
+  baseline.cookie_units: "== 0"
+  window.cookie_units: ">= 6"                            # ... to cookies for baking and sharing
+  baseline.tradition_content_views: "== 0"
+  window.tradition_content_views: ">= 3"                 # HS07_WEB_TRADITION_CONTENT (new)
+  window.indulgent_orders: ">= 4"                        # HS07_ORD_OCCASION_KEPT: the occasion is still kept
+  window.promotion_orders: "== 0"
+  window.theme_views.balance_or_wellness: "== 0"
+  window.category_orders.chocolate: ">= 4"               # the favourite category stays (not HS05)
+
+expect:
+  must_trigger: [HS07_WEB_TRADITION_CONTENT, HS07_ORD_TRADITION_FORMAT, HS07_ORD_OCCASION_KEPT]
+  must_not: [HS07_COUNTER_CATEGORY_EXIT, HS02_COUNTER_PROMO_DRIVEN]
+  golden: {hs07_status: supported, audience: hs07_tradition_keepers, need_state.primary_use_case: HS07,
+           hs01_status: "!supported", hs02_status: "!supported", hs04_status: "!supported", hs05_status: "!supported", hs06_status: "!supported"}
