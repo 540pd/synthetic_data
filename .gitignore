@@ -9,3 +9,6 @@ Thumbs.db
 # raw source extracts are not versioned
 data/raw/
 aws/dist/
+
+# AWS Glue job exports hold the account id, role ARN and asset bucket: keep them local
+aws/notebooks/**/*.json
