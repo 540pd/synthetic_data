@@ -13,6 +13,16 @@ It is composed from reusable parts so a new client changes configuration, not co
 data_model/data_schema/raw/<raw_path>/<dataset>.schema.json   (x-schema-kind = source_contract)
 ```
 
+In scope for cpg_demo (nothing parked since 2026-11-26):
+
+| System | Objects (dataset) | Delivery |
+| --- | --- | --- |
+| salesforce | contact, user, order, order_item, product2 | daily full extracts (CSV; User as JSON); merged-away Contacts included with MasterRecordId |
+| web_analytics | event (clickstream_events) | daily NDJSON, nested; social visits name their Sprinklr post |
+| pega | service_request (pega_service_request) | daily full extract (CSV); reopen count and dates on the case; duplicate export rows declared |
+| google_trends | search_trends (google_trends) | monthly full extract, 24 months; month as text, current month partial |
+| sprinklr | social_interactions | monthly full export of 12 months of posts; earned engagement with a thousands separator |
+
 Field dictionary columns: `api_name, sf_type, required, pii (direct|quasi|none), group, references,
 picklist_values (;-separated), description`. An `api_name` ending in `*` is a family
 (e.g. `UserPreferences*`) that matches any delivered column with that prefix.

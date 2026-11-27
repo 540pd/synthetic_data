@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "hs_customer_evidence",
-  "description": "Per customer per Hidden Signal evidence item: the observed value, whether it supports or counters the signal, and where it came from. Evidence items are defined in hs_evidence_catalog.csv (HS01 today). Individual evidence and market context sit side by side; no single row decides.",
+  "description": "Per customer per Hidden Signal evidence item: the observed value, whether it supports or counters the signal, and where it came from. Evidence items are defined in hs_evidence_catalog.csv (HS01-HS10). Individual evidence (web, orders, care, profile) and market context (Google Trends search interest, Sprinklr conversation, read per category the customer bought) sit side by side; no single row decides.",
   "x-schema-kind": "signal",
   "x-layer": "curated",
   "x-domain": "signals",
@@ -17,6 +17,8 @@
     "curated.signals.customer_signal_change",
     "curated.customer.profile_attribute",
     "curated.intelligence.market_intelligence.search_interest_theme_monthly",
+    "curated.intelligence.social_intelligence.social_theme_monthly",
+    "curated.signals.customer_purchase_mix_monthly",
     "data_model/signal_model/hs_evidence_catalog.csv"
   ],
   "x-parameters": {
@@ -678,7 +680,7 @@
       "is_counter_evidence": "false",
       "strength": "core",
       "brief_requirement": "New attention to recipes and gifting for the occasion",
-      "rule": "window(tradition_content_views) >= 2 AND direction(tradition_content_views) in (new; rising)",
+      "rule": "window(tradition_content_views) >= 3 AND direction(tradition_content_views) in (new; rising)",
       "indicators": "tradition_content_views"
     },
     {

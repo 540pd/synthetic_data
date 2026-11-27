@@ -3,7 +3,7 @@ attributes of Pega with the use cases each one feeds; a row's use case defaults 
 
 Usage: python scripts/build_use_case_map.py
 """
-import csv, sys
+import csv, re, sys
 from pathlib import Path
 
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
@@ -102,6 +102,14 @@ R = [
     ("Pega", C, "customer_service_monthly", "product_questions", "derived", "signal", "exists", "HS09_CARE_COMPARISON_QUESTIONS (two or more in the window)", "HS09"),
     ("Pega", C, "customer_service_monthly", "sourcing_questions", "derived", "signal", "exists", "HS04_CARE_SOURCING_QUESTIONS", "HS04"),
     ("Pega", C, "customer_service_monthly", "suitability_questions", "derived", "signal", "exists", "HS10_CARE_SUITABILITY_QUESTIONS", "HS10"),
+    # ---------------- HS06 / HS07 (added 2026-11-27)
+    ("Web / App", C, "customer_web_activity_monthly", "tradition_content_views", "derived", "signal", "exists", "HS07_WEB_TRADITION_CONTENT: recipe and gifting content, new in the window", "HS07"),
+    ("Orders", C, "customer_purchase_mix_monthly", "units", "derived", "signal", "exists", "Indicators classic_units and cookie_units: HS07_ORD_TRADITION_FORMAT (the classic box gives way to cookies baked and shared)", "HS07"),
+    ("Orders", C, "customer_purchase_monthly", "indulgent_orders", "derived", "signal", "exists", "HS07_ORD_OCCASION_KEPT and HS06_ORD_TREATS_KEPT: treats stay", "HS06; HS07"),
+    ("Orders", C, "customer_purchase_monthly", "better_for_you_orders", "derived", "signal", "exists", "HS06_ORD_NICHE_ADOPTED: bought for the first time and again, in its own orders", "HS06"),
+    ("Sprinklr", C, "customer_web_activity_monthly", "social_wellness_post_sessions", "derived", "signal", "exists", "HS06_WEB_NICHE_FROM_SOCIAL: arrives from a post on healthier snacking", "HS06"),
+    ("Sprinklr", C, "social_theme_monthly", "theme_direction", "derived", "signal", "exists", "HS06_SOCIAL_NICHE_TALK: wellness talk rising, restriction not rising", "HS06"),
+    ("Google Trends", C, "search_interest_theme_monthly", "theme_direction", "derived", "signal", "exists", "HS06_MARKET_NICHE_RISING: wellness searches rising, restriction not rising", "HS06"),
     ("Pega", "golden", "customer_360", "has_open_complaint", "derived", "activation", "exists", "Holds activation (customer_audience.suppression_reason = open_care_complaint)", "activation"),
     # ---------------- Salesforce
     ("Salesforce", H, "contact", "customer_id", "granular", "linkage", "exists", "Identity hub"),
@@ -120,8 +128,12 @@ cols = ["use_case", "source_platform", "brief_evidence", "layer", "table", "colu
 with (OUT / "use_case_variable_map.csv").open("w", encoding="utf-8-sig", newline="") as f:
     w = csv.writer(f)
     w.writerow(cols)
+    brief_of = {e["evidence_code"]: e["brief_requirement"] for e in csv.DictReader((ROOT / "data_model/signal_model/hs_evidence_catalog.csv").open(encoding="utf-8"))}
     for src, layer, table, col, atype, role, status, notes, *uc in R:
-        w.writerow([uc[0] if uc else "HS01", src, EV[src], layer, table, col, atype, role, status, notes])
+        # a row tied to a named use case takes the brief of the evidence rule it names; HS01 rows keep the source's HS01 brief
+        codes = [c for c in re.findall(r"HS\d\d_[A-Z0-9_]+", notes) if c in brief_of]
+        brief = brief_of[codes[0]] if uc and codes else EV[src]
+        w.writerow([uc[0] if uc else "HS01", src, brief, layer, table, col, atype, role, status, notes])
 print(len(R), "rows")
 from collections import Counter
 print(Counter(r[6] for r in R))

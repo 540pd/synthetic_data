@@ -32,7 +32,8 @@
       "source_tables": [
         "curated.engagement.digital_session",
         "curated.engagement.digital_event",
-        "curated.customer.customer_identity_map"
+        "curated.customer.customer_identity_map",
+        "curated.intelligence.social_intelligence.social_post"
       ],
       "attribution": "A session belongs to the customer its browser_ref resolves to (so anonymous sessions attach retroactively once the browser is identified); login_ref is used when the browser is unresolved."
     },
@@ -104,7 +105,7 @@
     },
     "hs_customer_evidence": {
       "domain": "signals",
-      "description": "Per customer per Hidden Signal evidence item: the observed value, whether it supports or counters the signal, and where it came from. Evidence items are defined in hs_evidence_catalog.csv (HS01 today). Individual evidence and market context sit side by side; no single row decides.",
+      "description": "Per customer per Hidden Signal evidence item: the observed value, whether it supports or counters the signal, and where it came from. Evidence items are defined in hs_evidence_catalog.csv (HS01-HS10). Individual evidence (web, orders, care, profile) and market context (Google Trends search interest, Sprinklr conversation, read per category the customer bought) sit side by side; no single row decides.",
       "grain": "one row per customer_id x use_case x evidence_code",
       "primary_key": [
         "customer_id",
@@ -115,6 +116,8 @@
         "curated.signals.customer_signal_change",
         "curated.customer.profile_attribute",
         "curated.intelligence.market_intelligence.search_interest_theme_monthly",
+        "curated.intelligence.social_intelligence.social_theme_monthly",
+        "curated.signals.customer_purchase_mix_monthly",
         "data_model/signal_model/hs_evidence_catalog.csv"
       ]
     },

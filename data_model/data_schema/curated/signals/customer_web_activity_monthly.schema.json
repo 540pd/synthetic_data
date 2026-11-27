@@ -15,7 +15,8 @@
   "x-source-tables": [
     "curated.engagement.digital_session",
     "curated.engagement.digital_event",
-    "curated.customer.customer_identity_map"
+    "curated.customer.customer_identity_map",
+    "curated.intelligence.social_intelligence.social_post"
   ],
   "x-parameters": {
     "as_of_date": "2026-11-23",

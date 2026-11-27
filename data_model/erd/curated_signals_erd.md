@@ -21,7 +21,7 @@ erDiagram
     customer_purchase_monthly {
         string customer_id PK,FK
         string month PK
-        string column_count "27 columns"
+        string column_count "28 columns"
     }
     customer_registry {
         string customer_id PK
@@ -40,7 +40,7 @@ erDiagram
     customer_web_activity_monthly {
         string customer_id PK,FK
         string month PK
-        string column_count "25 columns"
+        string column_count "27 columns"
     }
     hs_customer_evidence {
         string customer_id PK,FK
