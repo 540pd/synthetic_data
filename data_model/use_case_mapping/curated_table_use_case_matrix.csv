@@ -1,0 +1,11 @@
+curated_domain,curated_table,HS01,HS02,HS03,HS04,HS05,HS06,HS07,HS08,HS09,HS10,use_case_count
+commerce,product,counter/support,counter/support,counter/support,counter/support,counter/support,support,support,,counter/support,support,9
+commerce,product_claim,,,,counter/support,,,,,,,1
+commerce,sales_order,counter/support,counter/support,counter/support,counter/support,counter/support,support,counter/support,counter/support,counter/support,counter/support,10
+commerce,sales_order_line,counter/support,counter/support,counter/support,counter/support,counter/support,support,support,,counter,support,9
+customer,profile_attribute,support,,,support,,,,,,support,3
+engagement,digital_event,counter/support,support,counter/support,support,support,counter/support,support,support,counter/support,support,10
+engagement,digital_session,support,,counter/support,support,,support,,,,,4
+engagement,service_case,,support,,support,counter/support,,,,support,support,5
+intelligence,search_interest_theme_monthly,support,,,,,support,,,,,2
+intelligence,social_theme_monthly,support,,,,,,,,,,1
