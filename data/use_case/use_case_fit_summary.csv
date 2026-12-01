@@ -1,0 +1,11 @@
+use_case,use_case_name,strong,good,possible,weak,not_a_fit,strong_or_good,in_audience,built_to_fit,built_to_fit_in_strong_or_good,strong_or_good_not_built_to_fit,top_score
+HS01,Indulgence is being renegotiated,10,10,52,105,53,20,10,20,20,0,100.0
+HS02,A familiar ritual no longer fits,10,0,24,83,113,10,10,10,10,0,100.0
+HS03,A new routine is taking hold,0,10,3,12,205,10,10,10,10,0,100.0
+HS04,Values are entering everyday choice,10,10,27,86,97,20,10,10,10,10,92.5
+HS05,An old favourite is being reconsidered,0,10,30,0,190,10,10,10,10,0,100.0
+HS06,A niche behaviour is becoming normal,10,0,5,153,62,10,10,10,10,0,100.0
+HS07,Tradition is adapting,10,0,17,112,91,10,10,10,10,0,100.0
+HS08,An aspiration is hard to sustain,7,3,27,0,193,10,10,20,10,0,100.0
+HS09,A trade-off is preventing commitment,10,0,0,12,208,10,10,10,10,0,100.0
+HS10,A life transition changes category expectations,7,3,0,109,111,10,10,10,10,0,100.0
