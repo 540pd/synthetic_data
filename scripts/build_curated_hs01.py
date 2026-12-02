@@ -7,6 +7,13 @@
 - every column is kept; the folder layout matches data/curated
 - working data (folders starting with "_", run reports) is left out
 
+Then the benefit layer (HS01 only, not in data/curated):
+- commerce/product_claim gets benefit_code and benefit_source, plus one row per benefit read from the product's
+  indulgence_tier and pack_size (benefit_source = tier / pack; the brand's own claims are benefit_source = claim).
+  Tables with a product id (sales_order_line, digital_event, service_case) reach benefits through it.
+- reference/benefit_lookup.csv maps values that name a benefit without a product (web content topic, declared
+  preference, Google Trends and social themes) to a benefit_code.
+
 Run: .venv/bin/python scripts/build_curated_hs01.py
 """
 import csv
@@ -18,12 +25,70 @@ CURATED = ROOT / "data" / "curated"
 OUT = ROOT / "data" / "curated_HS01"
 FIT = ROOT / "data" / "use_case" / "use_case_customer_fit.csv"
 USE_CASE = "HS01"
+FOOD = {"cookies", "chocolate"}
+
+# HS01 benefits: pleasure, balance, portion_control, sharing
+CLAIM_BENEFIT = {"reduced_sugar": "balance", "source_of_fibre": "balance", "wholegrain": "balance"}
+TIER_BENEFIT = {"indulgent": "pleasure", "classic": "pleasure", "better_for_you": "balance"}
+PACK_BENEFIT = {"single": "portion_control", "mini": "portion_control", "sharing": "sharing", "family": "sharing"}
+LOOKUP = [  # source_table, source_field, source_value, benefit_code
+    ("engagement/digital_event", "content_topic", "indulgence", "pleasure"),
+    ("engagement/digital_event", "content_topic", "balance", "balance"),
+    ("engagement/digital_event", "content_topic", "nutrition", "balance"),
+    ("engagement/digital_event", "content_topic", "portion", "portion_control"),
+    ("engagement/digital_event", "content_topic", "gifting", "sharing"),
+    ("customer/profile_attribute", "declared_preference", "treats", "pleasure"),
+    ("customer/profile_attribute", "declared_preference", "balanced_lifestyle", "balance"),
+    ("intelligence/market_intelligence/search_interest_monthly", "primary_theme", "treat_occasion", "pleasure"),
+    ("intelligence/market_intelligence/search_interest_monthly", "primary_theme", "self_permission", "pleasure"),
+    ("intelligence/market_intelligence/search_interest_monthly", "primary_theme", "balance", "balance"),
+    ("intelligence/market_intelligence/search_interest_monthly", "primary_theme", "wellness", "balance"),
+    ("intelligence/market_intelligence/search_interest_monthly", "primary_theme", "mindful_indulgence", "portion_control"),
+    ("intelligence/social_intelligence/social_post", "signal_theme", "treat_occasion", "pleasure"),
+    ("intelligence/social_intelligence/social_post", "signal_theme", "balance", "balance"),
+    ("intelligence/social_intelligence/social_post", "signal_theme", "wellness", "balance"),
+]
 
 
 def strong_customers():
     with FIT.open(newline="") as f:
         return {r["customer_id"] for r in csv.DictReader(f)
                 if r["use_case"] == USE_CASE and r["fit_tier"] == "strong"}
+
+
+def write(rel, columns, rows):
+    dst = OUT / rel
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    with dst.open("w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=columns, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def add_benefits():
+    with (OUT / "commerce/product.csv").open(newline="") as f:
+        products = list(csv.DictReader(f))
+    with (OUT / "commerce/product_claim.csv").open(newline="") as f:
+        reader = csv.DictReader(f)
+        columns = reader.fieldnames + ["benefit_code", "benefit_source"]
+        claims = [{**r, "benefit_code": CLAIM_BENEFIT.get(r["claim"], ""), "benefit_source": "claim"} for r in reader]
+    for p in products:
+        if p["category"] not in FOOD:
+            continue
+        base = {"product_id": p["product_id"], "source_system": p["source_system"],
+                "source_object": p["source_object"], "source_record_id": p["source_record_id"],
+                "as_of_date": p["as_of_date"]}
+        for kind, value, table in (("tier", p["indulgence_tier"], TIER_BENEFIT), ("pack", p["pack_size"], PACK_BENEFIT)):
+            if value in table:
+                claims.append({**base, "claim_type": kind, "claim": value, "benefit_code": table[value],
+                               "benefit_source": kind})
+    order = {p["product_id"]: i for i, p in enumerate(products)}
+    claims.sort(key=lambda r: (order[r["product_id"]], ["claim", "tier", "pack"].index(r["benefit_source"])))
+    write("commerce/product_claim.csv", columns, claims)
+    print(f"commerce/product_claim.csv: {len(claims)} rows with benefit_code / benefit_source")
+    write("reference/benefit_lookup.csv", ["source_table", "source_field", "source_value", "benefit_code"],
+          [dict(zip(("source_table", "source_field", "source_value", "benefit_code"), r)) for r in LOOKUP])
+    print(f"reference/benefit_lookup.csv: {len(LOOKUP)} rows")
 
 
 def main():
@@ -52,6 +117,7 @@ def main():
             writer.writeheader()
             writer.writerows(kept)
         print(f"{str(rel):62} {len(kept):6} of {len(rows):6} rows")
+    add_benefits()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HS01 Benefit Ontology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a data-model note for the CDF team, read cold
+   IDEA the slide's knowledge graph, redrawn as a journal figure with every node counted from curated_HS01
+   PICTURE the nine-node ontology, existing concepts in ultramarine, the new benefit layer in orange
+   COLOUR white ground, ink, ultramarine for what exists, orange for what must be built
+   TYPE Spectral for titles, Inter for text and tables
+   LAYOUT title and figures across the top, graph with a detail column beside it, then the benefit layer section by section */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5d6170,#a3a6b8);--rule:light-dark(#dfe1e8,#2a2c3d);--soft:light-dark(#f4f5f9,#161827);--ac:light-dark(#1d2bd8,#8b94ff);--new:light-dark(#d2501a,#ff8d52)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2{font-family:Spectral,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);max-width:20ch}
+h2{font-size:clamp(24px,2.6vw,32px);margin-bottom:10px}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:17px;margin-top:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:18px;margin-top:22px;border-top:1px solid var(--rule);padding-top:16px}
+.figs b{display:block;font:600 clamp(26px,3vw,36px)/1 Spectral,Georgia,serif;font-variant-numeric:tabular-nums}
+.figs span{color:var(--mute);font-size:14px}
+.figs .n b{color:var(--new)}
+.graph{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.scroll{overflow-x:auto}
+.fig{position:relative;height:480px;min-width:820px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:13px Inter,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+svg .el{fill:var(--mute);font-size:12.5px}
+svg g.nd{cursor:pointer}
+svg g.nd:focus{outline:none}
+svg g.nd:focus circle.c,svg g.nd.on circle.c{stroke:var(--ink);stroke-width:3}
+.key{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin-top:8px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.panel{border:1px solid var(--rule);background:var(--soft);border-radius:6px;padding:16px}
+.panel h3{margin:0 0 2px;font:600 20px/1.2 Spectral,Georgia,serif}
+.panel .st{font-size:13px;font-weight:600}
+.panel ul{margin:8px 0 0;padding-left:18px;font-size:14px}
+.panel code{font-size:13px}
+.panel .ct{font:600 30px/1.1 Spectral,Georgia,serif;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:13.5px}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.c,th.c{text-align:center}
+code{font-size:13px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12.5px;padding:1px 7px;border-radius:10px;background:var(--soft);border:1px solid var(--rule);white-space:nowrap}
+.tag.new{color:var(--new);border-color:var(--new)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--new)}
+.heat{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:start}
+.alt{background:var(--soft)}
+.note{color:var(--mute);font-size:14px}
+ol.steps{padding-left:20px;max-width:75ch}ol.steps li{margin-bottom:8px}
+@media(max-width:900px){.graph,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
+@media(prefers-reduced-motion:no-preference){svg g.nd circle.c{transition:r .2s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>HS01 ontology: benefit now sits in product_claim</h1>
+<p class="lede">The “Benefit engagement” slide links a consumer’s behaviour to categories and to benefits. In <code>data/curated_HS01</code> the consumer, engagement, category and product sides are already tables. Benefit was missing; it is now two additions and no other new column. <code>product_claim</code> carries a <code>benefit_code</code> for every food product, and anything with a product id reaches it by a join. A 15-row <code>benefit_lookup</code> covers what names a benefit without a product: web content topics, declared preferences and market themes. Every link on the slide is now countable, and it shows the HS01 shift: from August these customers keep buying pleasure but add portion control and balance.</p>
+<div class="figs" id="figs"></div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<div class="graph">
+<div>
+<div class="scroll"><div class="fig" id="fig"><svg id="g" role="img" aria-label="Ontology graph: consumer qualifies consumer behavior; engagement is a subclass of it; behaviour determines category response and benefit response, which quantify engagement and are about category and benefit; category categorizes and benefit qualifies product; market themes are about benefits."></svg></div></div>
+<div class="key"><span><i style="background:var(--ac)"></i>exists in curated_HS01</span><span><i style="background:color-mix(in srgb,var(--ac) 45%,var(--bg))"></i>derived from existing tables</span><span><i style="background:var(--new)"></i>new: the benefit layer</span><span>Dashed: not on the slide. Select a node for its tables.</span></div>
+</div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Every relation on the slide, with its source</h2>
+<p>Counts are rows in curated_HS01 or rows the benefit layer would hold.</p>
+<div class="scroll"><table class="stack" id="rels"><thead><tr><th>From</th><th>Relation</th><th>To</th><th>Built from</th><th class="r">In the data</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Benefit: where each one comes from</h2>
+<p>Rows in <code>product_claim</code> (by benefit_source) and in <code>reference/benefit_lookup</code>. Changing the list means editing these two files only.</p>
+<div class="scroll"><table class="stack" id="bens"><thead><tr><th>Benefit</th><th>Kind</th><th>Meaning</th><th>Reached from</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Benefit qualifies product, category qualifies benefit</h2>
+<div class="two">
+<div><p>Benefit rows per product in <code>product_claim</code>. Hover a dot for the benefit_source and value.</p>
+<div class="scroll"><table id="pb"><thead></thead><tbody></tbody></table></div></div>
+<div><p>Products per category carrying each benefit.</p>
+<div class="scroll"><table id="cb"><thead></thead><tbody></tbody></table></div>
+<p class="note" id="pbnote" style="margin-top:12px"></p></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Benefit response: what each HS01 customer engages with</h2>
+<p>Share of each customer’s benefit-mapped engagement, May to November 2026: units bought and cart adds through <code>product_claim</code>, content views and declared preferences through <code>benefit_lookup</code>, care contacts through the product they name. Darker means a larger share.</p>
+<div class="scroll"><table id="cust"><thead></thead><tbody></tbody></table></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<div class="two">
+<div><h2>From August, portion and balance join pleasure while sharing packs fall away</h2>
+<p>All 10 customers: units bought carrying each benefit, and web touches mapped to it. Pleasure holds steady; that is indulgence being renegotiated, not dropped. November runs to the 22nd only.</p>
+<div class="scroll"><table id="mon"><thead></thead><tbody></tbody></table></div></div>
+<div><h2>Market themes about the same benefits</h2>
+<p>US, latest month, chocolate and cookies.</p>
+<div class="scroll"><table class="stack" id="mkt"><thead><tr><th>Source</th><th>Theme</th><th>Category</th><th>Direction</th><th>Benefit</th></tr></thead><tbody></tbody></table></div></div>
+</div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>What changed in curated_HS01, and what is still open</h2>
+<ol class="steps">
+<li><b><code>commerce/product_claim</code></b> has two new columns, <code>benefit_code</code> and <code>benefit_source</code>, and grows from 11 to 35 rows: the brand's claims (<code>claim</code>) plus one row each for the product's indulgence tier (<code>tier</code>) and pack size (<code>pack</code>). Responsibly sourced cocoa stays a claim with no HS01 benefit.</li>
+<li><b><code>reference/benefit_lookup</code></b> is new: 15 rows mapping content_topic, declared_preference, Google Trends primary_theme and social signal_theme values to a benefit.</li>
+<li><b>No other table changed.</b> sales_order_line, digital_event (cart and product views) and service_case join to product_claim through their product id.</li>
+<li><b>Known limits:</b> product views name a sub-brand, not a pack, so they carry pleasure and balance but not portion or sharing. Free-text searches are not mapped. Restriction themes are left out on purpose: cutting back is the opposite of HS01. Beauty products have no benefit.</li>
+<li><b>Open:</b> the benefit list still needs sign-off (the slide leaves it to Paul), and chocolate has no better-for-you product, so balance shows up only in cookies.</li>
+</ol>
+<p class="note">Built by <code>scripts/build_hs01_ontology.py</code> from <code>data/curated_HS01</code>, which <code>scripts/build_curated_hs01.py</code> builds.</p>
+</div></section>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US');
+const B=Object.fromEntries(D.benefits.map(b=>[b.code,b]));
+const codes=D.benefits.map(b=>b.code);
+const N=D.nodes;
+const pairs=D.products.reduce((a,p)=>a+Object.keys(p.ben).length,0);
+const noBen=D.products.filter(p=>!Object.keys(p.ben).length).length;
+
+document.getElementById('figs').innerHTML=[
+ [N.consumer.count,'HS01 customers'],[fmt(N.engagement.count),'engagement records'],[N.product.count,'products in 3 categories'],
+ [N.benefit.count,'HS01 benefits','n'],[pairs,'product-benefit pairs','n'],[fmt(N.ben_resp.count),'benefit-response rows','n']
+].map(([v,l,c])=>`<div class="${c||''}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+
+const pos={consumer:[0,.5],behavior:[.24,.5],engagement:[.5,.5],cat_resp:[.5,.08],ben_resp:[.5,.86],category:[.77,.08],benefit:[.77,.86],product:[1,.5],market:[1,.86]};
+const lab={consumer:'b',behavior:'bl',engagement:'r',cat_resp:'t',ben_resp:'b',category:'t',benefit:'b',product:'b',market:'b'};
+const col=id=>N[id].state==='new'?'var(--new)':N[id].state==='derived'?'color-mix(in srgb,var(--ac) 45%,var(--bg))':'var(--ac)';
+let sel='benefit';
+const s=document.getElementById('g');
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight,px=70,py=46;
+ const P=id=>[px+pos[id][0]*(W-2*px),py+pos[id][1]*(H-2*py-20)];
+ const R=id=>id==='behavior'||id==='engagement'?24:id==='consumer'?14:18;
+ let h=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>`;
+ for(const e of D.edges){
+  const [x1,y1]=P(e.a),[x2,y2]=P(e.b),dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+  const a=[x1+ux*(R(e.a)+3),y1+uy*(R(e.a)+3)],b=[x2-ux*(R(e.b)+5),y2-uy*(R(e.b)+5)];
+  const hot=e.a===sel||e.b===sel,newE=N[e.a].state==='new'||N[e.b].state==='new';
+  const c=newE?'var(--new)':'var(--ac)';
+  h+=`<g style="color:${c}" opacity="${hot?1:.55}"><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="currentColor" stroke-width="${hot?2.2:1.4}" ${e.a==='market'?'stroke-dasharray="5 4"':''} marker-end="url(#ar)" ${e.rel.includes('both')?'marker-start="url(#ar)"':''}/></g>`;
+ }
+ for(const e of D.edges){
+  const [x1,y1]=P(e.a),[x2,y2]=P(e.b);let mx=(x1+x2)/2,my=(y1+y2)/2,anc='middle';
+  if(Math.abs(x1-x2)<2){mx+=8;anc='start';my+=4}else my-=7;
+  h+=`<text class="el" x="${mx}" y="${my}" text-anchor="${anc}">${esc(e.rel)}</text>`;
+ }
+ for(const id in pos){
+  const [x,y]=P(id),r=R(id),n=N[id],o=lab[id];
+  const [tx,ty,ta]=o==='t'?[x,y-r-10,'middle']:o==='r'?[x+r+10,y+5,'start']:o==='bl'?[x+14,y+r+20,'end']:[x,y+r+20,'middle'];
+  h+=`<g class="nd${id===sel?' on':''}" data-id="${id}" tabindex="0" role="button" aria-label="${esc(n.label)}">
+   ${id==='market'?`<circle cx="${x}" cy="${y}" r="${r+5}" fill="none" stroke="var(--ac)" stroke-dasharray="3 3"/>`:''}
+   ${n.state==='new'?`<circle cx="${x}" cy="${y}" r="${r+6}" fill="none" stroke="var(--new)" stroke-width="1.5" stroke-dasharray="4 3"/>`:''}
+   <circle class="c" cx="${x}" cy="${y}" r="${r}" fill="${col(id)}"/>
+   <text x="${tx}" y="${ty}" text-anchor="${ta}" font-weight="600">${esc(n.label)}</text>
+   <text class="el" x="${tx}" y="${ty+16}" text-anchor="${ta}">${esc(fmt(n.count))}</text></g>`;
+ }
+ s.innerHTML=h;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+const panel=()=>{
+ const n=N[sel],st=n.state==='new'?'New: to build':n.state==='derived'?'Derived from existing tables':'Exists in curated_HS01';
+ const ins=D.edges.filter(e=>e.a===sel||e.b===sel).map(e=>`<li>${esc(N[e.a].label)} <b>${esc(e.rel)}</b> ${esc(N[e.b].label)}</li>`).join('');
+ const parts=n.parts?`<ul>${Object.entries(n.parts).map(([k,v])=>`<li>${esc(fmt(v))} ${esc(k)}</li>`).join('')}</ul>`:'';
+ const extra=sel==='benefit'?`<ul>${D.benefits.map(b=>`<li>${esc(b.name)}</li>`).join('')}</ul>`:'';
+ document.getElementById('panel').innerHTML=`<span class="st" style="color:${n.state==='new'?'var(--new)':'var(--ac)'}">${st}</span><h3>${esc(n.label)}</h3>
+ <div class="ct">${esc(fmt(n.count))}</div><div class="note">${esc(n.unit)}</div>
+ <p style="margin-top:10px;font-size:15px">${esc(n.note)}</p>${parts}${extra}
+ <div class="note" style="margin-top:10px">Tables</div><ul>${n.tables.map(t=>`<li><code>${esc(t)}</code></li>`).join('')}</ul>
+ <div class="note" style="margin-top:10px">Relations</div><ul>${ins}</ul>`;
+};
+const pick=id=>{if(!id||!N[id])return;sel=id;draw();panel();const g=s.querySelector(`g[data-id="${id}"]`);g&&g.focus({preventScroll:true})};
+s.addEventListener('click',e=>{const g=e.target.closest('g.nd');g&&pick(g.dataset.id)});
+s.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('g.nd');if(g){e.preventDefault();pick(g.dataset.id)}}});
+panel();
+
+document.querySelector('#rels tbody').innerHTML=D.edges.map(e=>`<tr><td data-l="From">${esc(N[e.a].label)}</td><td data-l="Relation"><b>${esc(e.rel)}</b></td><td data-l="To">${esc(N[e.b].label)}</td><td data-l="Built from">${esc(e.rule).replace(/^new:/,'<span class="tag new">new</span>')}</td><td class="r" data-l="In the data">${esc(e.count)}</td></tr>`).join('');
+
+document.querySelector('#bens tbody').innerHTML=D.benefits.map(b=>{
+ const m=D.map.filter(x=>x.ben.includes(b.code)).map(x=>`<div><code>${esc(x.table)}.${esc(x.field)}</code> = ${esc(x.value)}</div>`).join('')||'<span class="note">nothing yet</span>';
+ return `<tr><td data-l="Benefit"><b>${esc(b.name)}</b><br><code>${esc(b.code)}</code></td><td data-l="Kind">${esc(b.group)}</td><td data-l="Meaning">${esc(b.desc)}</td><td data-l="Reached from" style="text-align:left">${m}</td></tr>`}).join('');
+
+const short={pleasure:'Pleasure',balance:'Balance',portion_control:'Portion',sharing:'Sharing'};
+const bh=codes.map(c=>`<th class="c" title="${esc(B[c].name)}">${esc(short[c])}</th>`).join('');
+document.querySelector('#pb thead').innerHTML=`<tr><th>Product</th><th>Category</th>${bh}</tr>`;
+document.querySelector('#pb tbody').innerHTML=D.products.map(p=>`<tr><td><code>${esc(p.sku)}</code></td><td>${esc(p.category)}</td>${codes.map(c=>`<td class="c">${p.ben[c]?`<span class="dot" title="${esc(p.ben[c])}" aria-label="${esc(p.ben[c])}"></span>`:''}</td>`).join('')}</tr>`).join('');
+const cats=Object.keys(D.catben).concat(D.products.some(p=>p.category==='beauty')&&!D.catben.beauty?['beauty']:[]);
+const cn=c=>D.products.filter(p=>p.category===c).length;
+document.querySelector('#cb thead').innerHTML=`<tr><th>Category</th><th class="r">Products</th>${bh}</tr>`;
+document.querySelector('#cb tbody').innerHTML=cats.map(c=>`<tr><td>${esc(c)}</td><td class="r">${cn(c)}</td>${codes.map(b=>`<td class="r">${(D.catben[c]||{})[b]||''}</td>`).join('')}</tr>`).join('');
+document.getElementById('pbnote').textContent=`${noBen} of ${D.products.length} products carry no benefit (the beauty range). Beauty is outside HS01.`;
+
+const heat=v=>`background:color-mix(in srgb,var(--ac) ${Math.round(Math.min(v,.6)/.6*70)}%,transparent);color:${v>.33?'#fff':'inherit'}`;
+document.querySelector('#cust thead').innerHTML=`<tr><th>Customer</th>${codes.map(c=>`<th class="r" title="${esc(B[c].name)}">${esc(short[c])}</th>`).join('')}<th class="r">Units</th><th class="r">Web</th></tr>`;
+document.querySelector('#cust tbody').innerHTML=D.customers.map(c=>{
+ const u=codes.reduce((a,b)=>a+(c.ben[b].units||0),0),w=codes.reduce((a,b)=>a+(c.ben[b].web||0),0);
+ return `<tr><td>${esc(c.name)}<br><code class="note">${esc(c.id.slice(0,12))}…</code></td>${codes.map(b=>{const v=c.ben[b].share;return `<td class="heat" style="${heat(v)}" title="${esc(B[b].name)}: ${c.ben[b].units||0} units, ${c.ben[b].web||0} web, ${c.ben[b].declared||0} declared, ${c.ben[b].care||0} care">${v?Math.round(v*100)+'%':''}</td>`}).join('')}<td class="r">${u}</td><td class="r">${w}</td></tr>`}).join('');
+
+const mc=codes;
+document.querySelector('#mon thead').innerHTML=`<tr><th>Month</th>${mc.map(c=>`<th class="r">${esc(short[c])}<br><span class="note">units / web</span></th>`).join('')}</tr>`;
+document.querySelector('#mon tbody').innerHTML=D.monthly.map(m=>`<tr><td style="white-space:nowrap">${esc(m.month)}</td>${mc.map(c=>`<td class="r">${m.units[c]||0} / ${m.web[c]||0}</td>`).join('')}</tr>`).join('');
+
+document.querySelector('#mkt tbody').innerHTML=D.market.map(m=>`<tr><td data-l="Source">${esc(m.source)}</td><td data-l="Theme"><code>${esc(m.theme)}</code></td><td data-l="Category">${esc(m.category)}</td><td data-l="Direction">${esc(m.direction)}</td><td data-l="Benefit">${m.benefits.map(b=>esc(B[b].name)).join(', ')}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
