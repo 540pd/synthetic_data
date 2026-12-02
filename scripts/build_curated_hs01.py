@@ -37,6 +37,7 @@ LOOKUP = [  # source_table, source_field, source_value, benefit_code
     ("engagement/digital_event", "content_topic", "nutrition", "balance"),
     ("engagement/digital_event", "content_topic", "portion", "portion_control"),
     ("engagement/digital_event", "content_topic", "gifting", "sharing"),
+    ("engagement/digital_event", "content_topic", "occasion_ideas", "sharing"),
     ("customer/profile_attribute", "declared_preference", "treats", "pleasure"),
     ("customer/profile_attribute", "declared_preference", "balanced_lifestyle", "balance"),
     ("intelligence/market_intelligence/search_interest_monthly", "primary_theme", "treat_occasion", "pleasure"),
@@ -56,8 +57,8 @@ def strong_customers():
                 if r["use_case"] == USE_CASE and r["fit_tier"] == "strong"}
 
 
-def write(rel, columns, rows):
-    dst = OUT / rel
+def write(rel, columns, rows, out=OUT):
+    dst = out / rel
     dst.parent.mkdir(parents=True, exist_ok=True)
     with dst.open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=columns, lineterminator="\n")
@@ -65,10 +66,10 @@ def write(rel, columns, rows):
         writer.writerows(rows)
 
 
-def add_benefits():
-    with (OUT / "commerce/product.csv").open(newline="") as f:
+def add_benefits(out=OUT):
+    with (out / "commerce/product.csv").open(newline="") as f:
         products = list(csv.DictReader(f))
-    with (OUT / "commerce/product_claim.csv").open(newline="") as f:
+    with (out / "commerce/product_claim.csv").open(newline="") as f:
         reader = csv.DictReader(f)
         columns = reader.fieldnames + ["benefit_code", "benefit_source"]
         claims = [{**r, "benefit_code": CLAIM_BENEFIT.get(r["claim"], ""), "benefit_source": "claim"} for r in reader]
@@ -84,21 +85,19 @@ def add_benefits():
                                "benefit_source": kind})
     order = {p["product_id"]: i for i, p in enumerate(products)}
     claims.sort(key=lambda r: (order[r["product_id"]], ["claim", "tier", "pack"].index(r["benefit_source"])))
-    write("commerce/product_claim.csv", columns, claims)
+    write("commerce/product_claim.csv", columns, claims, out)
     print(f"commerce/product_claim.csv: {len(claims)} rows with benefit_code / benefit_source")
     write("reference/benefit_lookup.csv", ["source_table", "source_field", "source_value", "benefit_code"],
-          [dict(zip(("source_table", "source_field", "source_value", "benefit_code"), r)) for r in LOOKUP])
+          [dict(zip(("source_table", "source_field", "source_value", "benefit_code"), r)) for r in LOOKUP], out)
     print(f"reference/benefit_lookup.csv: {len(LOOKUP)} rows")
 
 
-def main():
-    customers = strong_customers()
-    print(f"{USE_CASE}: {len(customers)} strong-fit customers")
-    if OUT.exists():
-        shutil.rmtree(OUT)
-
-    for src in sorted(CURATED.rglob("*.csv")):
-        rel = src.relative_to(CURATED)
+def cut(curated, out, customers):
+    """Copy curated to out, keeping only these customers (and the HS01 rows of use-case tables)."""
+    if out.exists():
+        shutil.rmtree(out)
+    for src in sorted(curated.rglob("*.csv")):
+        rel = src.relative_to(curated)
         if any(part.startswith("_") for part in rel.parts):
             continue
         with src.open(newline="") as f:
@@ -110,13 +109,14 @@ def main():
             kept = [r for r in kept if r["customer_id"] in customers]
         if "use_case" in columns:
             kept = [r for r in kept if r["use_case"] == USE_CASE]
-        dst = OUT / rel
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        with dst.open("w", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=columns, lineterminator="\n")
-            writer.writeheader()
-            writer.writerows(kept)
+        write(rel, columns, kept, out)
         print(f"{str(rel):62} {len(kept):6} of {len(rows):6} rows")
+
+
+def main():
+    customers = strong_customers()
+    print(f"{USE_CASE}: {len(customers)} strong-fit customers")
+    cut(CURATED, OUT, customers)
     add_benefits()
 
 

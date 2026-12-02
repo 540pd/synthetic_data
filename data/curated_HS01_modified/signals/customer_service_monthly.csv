@@ -1,0 +1,12 @@
+customer_id,month,cases,complaints,delivery_complaints,quality_complaints,packaging_complaints,service_failures,favourite_service_failures,product_questions,favourite_quality_complaints,large_pack_packaging_complaints,sourcing_questions,suitability_questions,compliments,follow_ups,reopened_cases,open_cases,as_of_date
+cus_11b5c6ddf53d580d9fab68781a19e91e,2026-05,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,2026-11-24
+cus_11b5c6ddf53d580d9fab68781a19e91e,2026-09,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,2026-11-24
+cus_415c8c535a3552ef879765ec263773ea,2026-06,2,1,1,0,0,1,0,0,0,0,0,0,0,1,0,0,2026-11-24
+cus_5e5b1ab58e6f51c887e53592c2dc6f20,2026-07,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,2026-11-24
+cus_775c721b6bf959a78dda642d11fb9988,2026-08,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,2026-11-24
+cus_7b217f2e606f5bbaa4ea91ac62b8faa6,2026-06,1,1,1,0,0,1,1,0,0,0,0,0,0,0,0,0,2026-11-24
+cus_7b217f2e606f5bbaa4ea91ac62b8faa6,2026-07,1,1,1,0,0,1,1,0,0,0,0,0,0,0,0,0,2026-11-24
+cus_d12f4870e83b5d778277e9e1909533ea,2026-09,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,2026-11-24
+cus_d5f7aa057e9254babaf518d16f7cb761,2026-08,1,1,1,0,0,1,0,0,0,0,0,0,0,0,0,0,2026-11-24
+cus_e490f06b1e915943853a3355fbc1ad21,2026-07,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,2026-11-24
+cus_fa9d377f7943520c8b1b374a815aa753,2026-07,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,2026-11-24

@@ -1,0 +1,73 @@
+# P25 Gradual Rebalancer - HS01 positive (curated_HS01_modified variant of P01)
+# Already buys some small packs; the rebalancing is gradual: large packs do not disappear, better-for-you cookies join
+# about half the baskets. Never fills in a preference: the change shows in behaviour only.
+profile_id: P25
+name: Gradual Rebalancer
+use_case: HS01
+role: positive
+understanding_need: UN06
+brand_act: AU02
+
+users:
+  count: 6
+  personas: [health_and_wellness_seeker, loyal_premium_buyer, loyal_premium_buyer, indulgence_seeker, brand_advocate, health_and_wellness_seeker]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2022-03-01, 2025-06-30]
+  loyalty: {tiers: [silver, gold], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.5
+  preferred_channel: email
+  devices: [desktop, mobile]
+
+profile_attributes:
+  household:
+    - [couple, 2, established_family]
+    - [empty_nester, 2, pre_retirement]
+    - [couple, 2, pre_retirement]
+  preferred_category: [cookies, chocolate]
+
+phases:
+  baseline:
+    orders_per_month: [2, 2]
+    channel_mix: {web: 0.7, app: 0.3}
+    basket:
+      - {pool: indulgent_large, qty: [1, 1]}
+      - {pool: indulgent_small, qty: [1, 1], share_of_orders: 0.3}
+    browse_sessions_per_month: [1, 2]
+  window:
+    orders_per_month: [2, 3]
+    channel_mix: {web: 0.6, app: 0.4}
+    basket:
+      - {pool: indulgent_small, qty: [1, 2]}
+      - {pool: indulgent_large, qty: [1, 1], share_of_orders: 0.3}
+      - {pool: better_for_you, qty: [1, 1], share_of_orders: 0.55}
+    explore_sessions_per_month: [1, 1]
+    explore_topics: {indulgence_treats: 0.4, nutrition_facts: 0.3, mindful_balance: 0.3}
+    question_searches: [0, 1]
+    traffic: {organic: 0.5, email: 0.3, none: 0.2}
+  current:
+    orders_per_month: [1, 1]
+    channel_mix: {web: 0.6, app: 0.4}
+    basket:
+      - {pool: indulgent_small, qty: [1, 1]}
+      - {pool: better_for_you, qty: [1, 1], share_of_orders: 0.5}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {indulgence_treats: 0.5, mindful_balance: 0.5}
+
+constraints:
+  baseline.sessions: ">= 1"
+  window.theme_views.treat_occasion: ">= 1"
+  window.theme_views.balance_or_wellness: ">= 1"
+  window.multi_theme_sessions: ">= 1"
+  window.indulgent_orders: ">= 2"
+  change.indulgent_with_bfy_share: ">= 0.5"
+  window.promotion_orders: "== 0"
+  window.restriction_views: "== 0"
+
+expect:
+  must_trigger: [HS01_ORD_CONTINUED_TREATS, HS01_ORD_CO_PURCHASE]
+  must_not: [HS01_COUNTER_CATEGORY_EXIT, HS01_COUNTER_RESTRICTION]
+  golden: {need_state.primary_use_case: HS01}
