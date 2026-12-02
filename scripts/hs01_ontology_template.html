@@ -8,7 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Spectral:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a data-model note for the CDF team, read cold
-   IDEA the slide's knowledge graph, redrawn as a journal figure with every node counted from curated_HS01
+   IDEA the slide's knowledge graph, redrawn as a journal figure with every node counted from the HS01 folder
    PICTURE the nine-node ontology, existing concepts in ultramarine, the new benefit layer in orange
    COLOUR white ground, ink, ultramarine for what exists, orange for what must be built
    TYPE Spectral for titles, Inter for text and tables
@@ -67,7 +67,7 @@ ol.steps{padding-left:20px;max-width:75ch}ol.steps li{margin-bottom:8px}
 <body>
 <header class="band"><div class="wrap">
 <h1>HS01 ontology: benefit now sits in product_claim</h1>
-<p class="lede">The “Benefit engagement” slide links a consumer’s behaviour to categories and to benefits. In <code>data/curated_HS01</code> the consumer, engagement, category and product sides are already tables. Benefit was missing; it is now two additions and no other new column. <code>product_claim</code> carries a <code>benefit_code</code> for every food product, and anything with a product id reaches it by a join. A 15-row <code>benefit_lookup</code> covers what names a benefit without a product: web content topics, declared preferences and market themes. Every link on the slide is now countable, and it shows the HS01 shift: from August these customers keep buying pleasure but add portion control and balance.</p>
+<p class="lede">The “Benefit engagement” slide links a consumer’s behaviour to categories and to benefits. In <code>data/__FOLDER__</code> the consumer, engagement, category and product sides are already tables. Benefit was missing; it is now two additions and no other new column. <code>product_claim</code> carries a <code>benefit_code</code> for every food product, and anything with a product id reaches it by a join. A __LOOKUP__-row <code>benefit_lookup</code> covers what names a benefit without a product: web content topics, declared preferences and market themes. Every link on the slide is now countable for its __N__ customers, and it shows the HS01 shift: from August these customers keep buying pleasure but add portion control and balance.</p>
 <div class="figs" id="figs"></div>
 </div></header>
 
@@ -75,7 +75,7 @@ ol.steps{padding-left:20px;max-width:75ch}ol.steps li{margin-bottom:8px}
 <div class="graph">
 <div>
 <div class="scroll"><div class="fig" id="fig"><svg id="g" role="img" aria-label="Ontology graph: consumer qualifies consumer behavior; engagement is a subclass of it; behaviour determines category response and benefit response, which quantify engagement and are about category and benefit; category categorizes and benefit qualifies product; market themes are about benefits."></svg></div></div>
-<div class="key"><span><i style="background:var(--ac)"></i>exists in curated_HS01</span><span><i style="background:color-mix(in srgb,var(--ac) 45%,var(--bg))"></i>derived from existing tables</span><span><i style="background:var(--new)"></i>new: the benefit layer</span><span>Dashed: not on the slide. Select a node for its tables.</span></div>
+<div class="key"><span><i style="background:var(--ac)"></i>exists in __FOLDER__</span><span><i style="background:color-mix(in srgb,var(--ac) 45%,var(--bg))"></i>derived from existing tables</span><span><i style="background:var(--new)"></i>new: the benefit layer</span><span>Dashed: not on the slide. Select a node for its tables.</span></div>
 </div>
 <aside class="panel" id="panel" aria-live="polite"></aside>
 </div>
@@ -83,7 +83,7 @@ ol.steps{padding-left:20px;max-width:75ch}ol.steps li{margin-bottom:8px}
 
 <section class="band alt"><div class="wrap">
 <h2>Every relation on the slide, with its source</h2>
-<p>Counts are rows in curated_HS01 or rows the benefit layer would hold.</p>
+<p>Counts are rows in <code>__FOLDER__</code>.</p>
 <div class="scroll"><table class="stack" id="rels"><thead><tr><th>From</th><th>Relation</th><th>To</th><th>Built from</th><th class="r">In the data</th></tr></thead><tbody></tbody></table></div>
 </div></section>
 
@@ -106,14 +106,14 @@ ol.steps{padding-left:20px;max-width:75ch}ol.steps li{margin-bottom:8px}
 
 <section class="band"><div class="wrap">
 <h2>Benefit response: what each HS01 customer engages with</h2>
-<p>Share of each customer’s benefit-mapped engagement, May to November 2026: units bought and cart adds through <code>product_claim</code>, content views and declared preferences through <code>benefit_lookup</code>, care contacts through the product they name. Darker means a larger share.</p>
+<p>Customers in HS01 rank order (<code>use_case/hs01_customer_rank.csv</code>: fit tier, then fit score, then how far their buying shifted beyond the seasonal expectation). Share of each customer’s benefit-mapped engagement, May to November 2026: units bought and cart adds through <code>product_claim</code>, content views and declared preferences through <code>benefit_lookup</code>, care contacts through the product they name. Darker means a larger share.</p>
 <div class="scroll"><table id="cust"><thead></thead><tbody></tbody></table></div>
 </div></section>
 
 <section class="band alt"><div class="wrap">
 <div class="two">
-<div><h2>From August, portion and balance join pleasure while sharing packs fall away</h2>
-<p>All 10 customers: units bought carrying each benefit, and web touches mapped to it. Pleasure holds steady; that is indulgence being renegotiated, not dropped. November runs to the 22nd only.</p>
+<div><h2>From August, portion and balance join pleasure while sharing packs fall back</h2>
+<p>All __N__ customers: units bought carrying each benefit, and web touches mapped to it. Pleasure holds steady; that is indulgence being renegotiated, not dropped. November runs to the 22nd only.</p>
 <div class="scroll"><table id="mon"><thead></thead><tbody></tbody></table></div></div>
 <div><h2>Market themes about the same benefits</h2>
 <p>US, latest month, chocolate and cookies.</p>
@@ -122,15 +122,15 @@ ol.steps{padding-left:20px;max-width:75ch}ol.steps li{margin-bottom:8px}
 </div></section>
 
 <section class="band"><div class="wrap">
-<h2>What changed in curated_HS01, and what is still open</h2>
+<h2>The benefit layer in __FOLDER__, and what is still open</h2>
 <ol class="steps">
-<li><b><code>commerce/product_claim</code></b> has two new columns, <code>benefit_code</code> and <code>benefit_source</code>, and grows from 11 to 35 rows: the brand's claims (<code>claim</code>) plus one row each for the product's indulgence tier (<code>tier</code>) and pack size (<code>pack</code>). Responsibly sourced cocoa stays a claim with no HS01 benefit.</li>
-<li><b><code>reference/benefit_lookup</code></b> is new: 15 rows mapping content_topic, declared_preference, Google Trends primary_theme and social signal_theme values to a benefit.</li>
+<li><b><code>commerce/product_claim</code></b> has two new columns, <code>benefit_code</code> and <code>benefit_source</code>, and holds __CLAIMS__: the brand's claims (<code>claim</code>) plus one row each for the product's indulgence tier (<code>tier</code>) and pack size (<code>pack</code>). Responsibly sourced cocoa stays a claim with no HS01 benefit.</li>
+<li><b><code>reference/benefit_lookup</code></b> is new: __LOOKUP__ rows mapping content_topic, declared_preference, Google Trends primary_theme and social signal_theme values to a benefit.</li>
 <li><b>No other table changed.</b> sales_order_line, digital_event (cart and product views) and service_case join to product_claim through their product id.</li>
 <li><b>Known limits:</b> product views name a sub-brand, not a pack, so they carry pleasure and balance but not portion or sharing. Free-text searches are not mapped. Restriction themes are left out on purpose: cutting back is the opposite of HS01. Beauty products have no benefit.</li>
-<li><b>Open:</b> the benefit list still needs sign-off (the slide leaves it to Paul), and chocolate has no better-for-you product, so balance shows up only in cookies.</li>
+<li><b>Open:</b> the benefit list still needs sign-off (the slide leaves it to Paul). Across categories, __BALANCE__</li>
 </ol>
-<p class="note">Built by <code>scripts/build_hs01_ontology.py</code> from <code>data/curated_HS01</code>, which <code>scripts/build_curated_hs01.py</code> builds.</p>
+<p class="note">Built by <code>scripts/build_hs01_ontology.py</code> from <code>data/__FOLDER__</code>, which <code>scripts/build_curated_hs01_modified.py</code> (or <code>build_curated_hs01.py</code> for curated_HS01) builds.</p>
 </div></section>
 
 <script id="data" type="application/json">__DATA__</script>
@@ -187,7 +187,7 @@ const draw=()=>{
 const ro=new ResizeObserver(draw);ro.observe(s);
 
 const panel=()=>{
- const n=N[sel],st=n.state==='new'?'New: to build':n.state==='derived'?'Derived from existing tables':'Exists in curated_HS01';
+ const n=N[sel],st=n.state==='new'?'New: to build':n.state==='derived'?'Derived from existing tables':'Exists in __FOLDER__';
  const ins=D.edges.filter(e=>e.a===sel||e.b===sel).map(e=>`<li>${esc(N[e.a].label)} <b>${esc(e.rel)}</b> ${esc(N[e.b].label)}</li>`).join('');
  const parts=n.parts?`<ul>${Object.entries(n.parts).map(([k,v])=>`<li>${esc(fmt(v))} ${esc(k)}</li>`).join('')}</ul>`:'';
  const extra=sel==='benefit'?`<ul>${D.benefits.map(b=>`<li>${esc(b.name)}</li>`).join('')}</ul>`:'';
@@ -219,10 +219,10 @@ document.querySelector('#cb tbody').innerHTML=cats.map(c=>`<tr><td>${esc(c)}</td
 document.getElementById('pbnote').textContent=`${noBen} of ${D.products.length} products carry no benefit (the beauty range). Beauty is outside HS01.`;
 
 const heat=v=>`background:color-mix(in srgb,var(--ac) ${Math.round(Math.min(v,.6)/.6*70)}%,transparent);color:${v>.33?'#fff':'inherit'}`;
-document.querySelector('#cust thead').innerHTML=`<tr><th>Customer</th>${codes.map(c=>`<th class="r" title="${esc(B[c].name)}">${esc(short[c])}</th>`).join('')}<th class="r">Units</th><th class="r">Web</th></tr>`;
+document.querySelector('#cust thead').innerHTML=`<tr><th class="r">HS01 rank</th><th>Customer</th>${D.customers.some(c=>c.variant)?'<th>Variant</th>':''}${codes.map(c=>`<th class="r" title="${esc(B[c].name)}">${esc(short[c])}</th>`).join('')}<th class="r">Units</th><th class="r">Web</th></tr>`;
 document.querySelector('#cust tbody').innerHTML=D.customers.map(c=>{
  const u=codes.reduce((a,b)=>a+(c.ben[b].units||0),0),w=codes.reduce((a,b)=>a+(c.ben[b].web||0),0);
- return `<tr><td>${esc(c.name)}<br><code class="note">${esc(c.id.slice(0,12))}…</code></td>${codes.map(b=>{const v=c.ben[b].share;return `<td class="heat" style="${heat(v)}" title="${esc(B[b].name)}: ${c.ben[b].units||0} units, ${c.ben[b].web||0} web, ${c.ben[b].declared||0} declared, ${c.ben[b].care||0} care">${v?Math.round(v*100)+'%':''}</td>`}).join('')}<td class="r">${u}</td><td class="r">${w}</td></tr>`}).join('');
+ return `<tr><td class="r" title="${esc(c.rank.fit_tier||'')}, fit ${esc(c.rank.fit_score||'')}, shift ${esc(c.rank.shift_strength||'')}"><b>${esc(c.rank.rank||'')}</b><br><span class="note">${esc(c.rank.fit_tier||'')} ${esc(c.rank.fit_score?Math.round(c.rank.fit_score):'')}</span></td><td>${esc(c.name)}<br><code class="note">${esc(c.id.slice(0,12))}…</code></td>${D.customers.some(x=>x.variant)?`<td>${esc(c.variant.replace(/^P\d+ /,''))}</td>`:''}${codes.map(b=>{const v=c.ben[b].share;return `<td class="heat" style="${heat(v)}" title="${esc(B[b].name)}: ${c.ben[b].units||0} units, ${c.ben[b].web||0} web, ${c.ben[b].declared||0} declared, ${c.ben[b].care||0} care">${v?Math.round(v*100)+'%':''}</td>`}).join('')}<td class="r">${u}</td><td class="r">${w}</td></tr>`}).join('');
 
 const mc=codes;
 document.querySelector('#mon thead').innerHTML=`<tr><th>Month</th>${mc.map(c=>`<th class="r">${esc(short[c])}<br><span class="note">units / web</span></th>`).join('')}</tr>`;

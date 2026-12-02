@@ -1,4 +1,5 @@
-"""Build docs/hs01_customer_showcase.html: three HS01 customers told from data/curated_HS01_modified only.
+"""Build docs/hs01_customer_showcase.html: every HS01 customer in data/curated_HS01_modified, ranked, each told
+from the folder only. Pick a customer from the ranked list (sortable, filterable) and the whole case file follows.
 
 For each customer: who they are (customer tables), what they bought month by month by benefit and kcal per treat
 (orders joined to product_claim and product), what they read and asked (digital_event through benefit_lookup), what
@@ -17,7 +18,6 @@ D = ROOT / "data" / "curated_HS01_modified"
 BEFORE = ROOT / "data" / "curated_HS01"
 OUT = ROOT / "docs" / "hs01_customer_showcase.html"
 TEMPLATE = ROOT / "scripts" / "hs01_showcase_template.html"
-SHOW = ["1a19e91e", "9e007ca0", "fbc1ad21"]   # id suffixes: P24, P25, P26 (picked for range)
 MONTHS = ["2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"]
 PHASE = {m: ("before" if m < "2026-08" else "window" if m < "2026-11" else "current") for m in MONTHS}
 BEN = ["pleasure", "balance", "portion_control", "sharing"]
@@ -31,7 +31,7 @@ def rd(rel, root=D):
 
 def main():
     variant = {r["customer_id"]: r["seeded_profile"] for r in rd("reference/customer_variant.csv")}
-    show = [next(c for c in variant if c.endswith(s)) for s in SHOW]
+    ranks = {r["customer_id"]: r for r in rd("use_case/hs01_customer_rank.csv")}
     products = {p["product_id"]: p for p in rd("commerce/product.csv")}
     by_sku = {p["sku"]: p for p in products.values()}
     pben = defaultdict(set)
@@ -125,7 +125,7 @@ def main():
         ad = addr.get(cid, {})
         lm = loy.get(cid, {})
         return {
-            "id": cid, "variant": variant[cid], "name": p["full_name"], "gender": p["gender_identity"],
+            "id": cid, "variant": variant[cid], "rank": ranks[cid], "name": p["full_name"], "gender": p["gender_identity"],
             "age": (date(2026, 11, 23) - born).days // 365 if born else None, "city": ad.get("city", ""),
             "state": ad.get("state_code", ""), "since": reg[cid]["first_seen_at"][:10], "channel": p["acquisition_channel"],
             "household": [f"{x['attribute_name']}: {x['attribute_value']}" for x in a if x["attribute_group"] == "household"],
@@ -163,7 +163,7 @@ def main():
             c = checks[r["evidence_code"]]
             c[1], c[2] = r["brief_requirement"], r["evidence_strength"] + ("; counter" if r["is_counter_evidence"] == "true" else "")
             c[0] += r["supports"] == "true"
-    data = {"customers": [customer(c) for c in show], "months": MONTHS, "phase": PHASE, "compare": compare,
+    data = {"ranking": sorted(ranks.values(), key=lambda r: int(r["rank"])), "customers": [customer(r["customer_id"]) for r in sorted(ranks.values(), key=lambda r: int(r["rank"]))], "months": MONTHS, "phase": PHASE, "compare": compare,
             "variants": [{"v": k, **v} for k, v in sorted(per_variant.items())], "n": len(variant),
             "checks": [{"code": k, "n": v[0], "req": v[1], "kind": v[2]} for k, v in sorted(checks.items())],
             "market": market, "products": [{"sku": p["sku"], "name": p["product_name"], "tier": p["indulgence_tier"],
@@ -171,7 +171,7 @@ def main():
                                             "sugar": p.get("sugars_g_per_100g", ""), "kcal": p.get("energy_kcal_per_100g", ""), "ben": sorted(pben[p["product_id"]])}
                                            for p in products.values() if p["category"] != "beauty"]}
     OUT.write_text(TEMPLATE.read_text().replace("__DATA__", json.dumps(data, separators=(",", ":")).replace("</", "<\\/")))
-    print(f"wrote {OUT.relative_to(ROOT)}: {', '.join(c['name'] for c in data['customers'])}")
+    print(f"wrote {OUT.relative_to(ROOT)}: {len(data['customers'])} customers, {OUT.stat().st_size // 1024} KB")
 
 
 if __name__ == "__main__":

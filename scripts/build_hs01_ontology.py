@@ -1,16 +1,17 @@
-"""Build docs/hs01_ontology.html: the 'Benefit engagement' ontology (use_case/HS01.jpeg) filled from data/curated_HS01.
+"""Build docs/hs01_ontology.html: the 'Benefit engagement' ontology (use_case/HS01.jpeg) filled from an HS01 folder.
 
-Every node and relation of the slide is mapped to curated_HS01 tables. Benefit has no table of its own, so it
-is derived here from a draft vocabulary (BENEFITS) and a mapping of existing values onto it (rules below).
-Run: .venv/bin/python scripts/build_hs01_ontology.py
+Every node and relation of the slide is mapped to the folder's tables. Benefits come from product_claim
+(benefit_code / benefit_source) and reference/benefit_lookup, which build_curated_hs01*.py write.
+Run: .venv/bin/python scripts/build_hs01_ontology.py [folder under data/, default curated_HS01_modified]
 """
 import csv
 import json
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-D = ROOT / "data" / "curated_HS01"
+D = ROOT / "data" / (sys.argv[1] if len(sys.argv) > 1 else "curated_HS01_modified")
 OUT = ROOT / "docs" / "hs01_ontology.html"
 FOOD = {"cookies", "chocolate"}
 
@@ -53,6 +54,10 @@ def main():
         by_group[p["product_group_key"]].append(p)
 
     people = {r["customer_id"]: r for r in read("customer/individual.csv")}
+    rank = ({r["customer_id"]: r for r in read("use_case/hs01_customer_rank.csv")}
+            if (D / "use_case/hs01_customer_rank.csv").exists() else {})
+    variant = ({r["customer_id"]: r["seeded_profile"].split(" (")[0] for r in read("reference/customer_variant.csv")}
+               if (D / "reference/customer_variant.csv").exists() else {})
     cust_ids = sorted(people)
     # customer x benefit x month -> {units, web, declared, care}; customer x category x month -> {units, web}
     ben = defaultdict(lambda: Counter())
@@ -130,10 +135,11 @@ def main():
             if c == cid:
                 cats[x] += v["units"] + v["web"]
         p = people[cid]
-        customers.append({"id": cid, "name": p["full_name"],
+        customers.append({"id": cid, "name": p["full_name"], "variant": variant.get(cid, ""), "rank": rank.get(cid, {}),
                           "ben": {b: {**row[b], "share": round(sig(row[b]) / tot, 3)} for b in CODES},
                           "cat": dict(cats)})
 
+    customers.sort(key=lambda c: int(c["rank"].get("rank", 0) or 0))
     months = sorted({m for (_c, _b, m) in ben} | {m for (_c, _x, m) in cat})
     months = [m for m in months if m >= "2026-05"]
     monthly = []
@@ -179,7 +185,8 @@ def main():
         "consumer": {"label": "consumer", "state": "exists", "count": len(cust_ids), "unit": "customers",
                      "tables": ["customer/individual", "customer/customer_registry", "customer/profile_attribute",
                                 "customer/loyalty_membership"],
-                     "note": "The 10 strong-fit HS01 customers (all P01 Mindful Treater)."},
+                     "note": f"The {len(cust_ids)} HS01 customers in {D.name}" + (
+                         " (" + ", ".join(f"{n} {v}" for v, n in sorted(Counter(variant.values()).items())) + ")." if variant else ".")},
         "behavior": {"label": "consumer behavior", "state": "exists", "count": n_eng, "unit": "records",
                      "tables": ["commerce/sales_order", "commerce/sales_order_line", "engagement/digital_event",
                                 "engagement/digital_session", "engagement/service_case"],
@@ -230,7 +237,19 @@ def main():
             "map": [{"table": r["source_table"], "field": r["source_field"], "value": r["source_value"], "ben": [r["benefit_code"]]} for r in read("reference/benefit_lookup.csv")] + [{"table": "commerce/product_claim", "field": f"benefit_source = {k}", "value": ", ".join(sorted({r["claim"] for r in read("commerce/product_claim.csv") if r["benefit_source"] == k and r["benefit_code"] == b})), "ben": [b]} for k in ("claim", "tier", "pack") for b in CODES if any(r["benefit_source"] == k and r["benefit_code"] == b for r in read("commerce/product_claim.csv"))],
             "products": prods, "catben": {k: dict(v) for k, v in catben.items()}, "customers": customers,
             "monthly": monthly, "market": market}
+    claim_rows = read("commerce/product_claim.csv")
+    lookup_rows = read("reference/benefit_lookup.csv")
+    bal = sorted({by_id[pid]["category"] for pid, bs in pb.items() if "balance" in bs})
+    facts = {
+        "__FOLDER__": D.name, "__N__": str(len(cust_ids)),
+        "__CLAIMS__": f"{len(claim_rows)} rows",
+        "__LOOKUP__": str(len(lookup_rows)),
+        "__BALANCE__": ("balance shows up in " + " and ".join(bal) + "." if len(bal) > 1 else
+                        f"only {bal[0]} has a better-for-you product, so balance shows up only there." if bal else ""),
+    }
     tpl = (ROOT / "scripts" / "hs01_ontology_template.html").read_text()
+    for k, v in facts.items():
+        tpl = tpl.replace(k, v)
     OUT.write_text(tpl.replace("__DATA__", json.dumps(data, separators=(",", ":")).replace("</", "<\\/")))
     print(f"wrote {OUT.relative_to(ROOT)}: {n_eng} engagement records, {n_br} benefit-response rows, "
           f"{n_pb} product-benefit pairs")

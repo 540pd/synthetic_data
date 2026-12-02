@@ -12,7 +12,7 @@
    PICTURE per customer, units bought each month stacked by benefit with the average pack size bought as a line across the shift
    COLOUR white ground, ink; four benefit colours (pleasure orange, balance teal, portion ultramarine, sharing grey)
    TYPE Spectral for names and titles, Inter for data
-   LAYOUT tabs for three customers; card + chart in the first screen, then evidence, orders, web, care, data used; folder overview last */
+   LAYOUT ranked customer list on the left (sort, filter); the case file beside it: card + chart, evidence, orders, web, care, market, data used; folder overview last */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mute:light-dark(#5d6170,#a3a6b8);--rule:light-dark(#dfe1e8,#2a2c3d);--soft:light-dark(#f4f5f9,#161827);--ac:light-dark(#1d2bd8,#8b94ff);--ok:light-dark(#0b7a5e,#4fd1a5);--no:light-dark(#b3261e,#ff8a80);
 --b-pleasure:light-dark(#d2501a,#ff8d52);--b-balance:light-dark(#0b7a8a,#47c4d4);--b-portion_control:light-dark(#1d2bd8,#8b94ff);--b-sharing:light-dark(#9a9cab,#6f7285)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -29,11 +29,27 @@ p{margin:0 0 12px;max-width:72ch}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:16px;margin-top:20px;border-top:1px solid var(--rule);padding-top:14px}
 .figs b{display:block;font:600 clamp(24px,2.8vw,34px)/1 Spectral,Georgia,serif;font-variant-numeric:tabular-nums}
 .figs span{color:var(--mute);font-size:14px}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.tabs a{display:flex;flex-direction:column;justify-content:center;min-height:56px;padding:8px 16px;border:1px solid var(--rule);border-radius:6px;color:var(--ink);text-decoration:none;background:var(--bg)}
-.tabs a small{color:var(--mute);font-size:13px}
-.tabs a[aria-current=true]{border-color:var(--ac);box-shadow:inset 0 -3px 0 var(--ac)}
-.tabs a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.shell{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start;max-width:1400px;margin:0 auto;padding:0 max(3vw,16px) 24px}
+.side{position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column;border:1px solid var(--rule);border-radius:6px;background:var(--bg)}
+.side .ctl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px;border-bottom:1px solid var(--rule)}
+.side .ctl label{font-size:13px;color:var(--mute);display:flex;flex-direction:column;gap:3px}
+select{font:15px Inter,system-ui,sans-serif;min-height:40px;padding:6px 8px;border:1px solid var(--rule);border-radius:5px;background:var(--bg);color:var(--ink);width:100%}
+select:focus-visible,button:focus-visible,.side a:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.side ol{list-style:none;margin:0;padding:4px 0;overflow-y:auto}
+.side a{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:8px 12px;color:var(--ink);text-decoration:none;border-left:3px solid transparent;min-height:44px}
+.side a:hover{background:var(--soft)}
+.side a[aria-current=true]{background:var(--soft);border-left-color:var(--ac)}
+.side a .rk{font:600 17px/1 Spectral,Georgia,serif;text-align:right;font-variant-numeric:tabular-nums}
+.side a .sc{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;text-align:right}
+.side a small{grid-column:2/4;color:var(--mute);font-size:12.5px;line-height:1.3}
+.side a .bar{grid-column:2/4;height:3px;background:var(--rule);border-radius:2px}.side a .bar i{display:block;height:100%;background:var(--ac);border-radius:2px}
+.side .cnt{padding:8px 12px;border-top:1px solid var(--rule);font-size:13px;color:var(--mute)}
+.pick{display:none}
+.nav{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.nav button{font:500 14px Inter,system-ui,sans-serif;min-height:40px;padding:6px 14px;border:1px solid var(--rule);border-radius:5px;background:var(--bg);color:var(--ink);cursor:pointer}
+.nav button:disabled{opacity:.4;cursor:default}
+.nav .pos{color:var(--mute);font-size:14px}
+.sec{padding-block:24px;border-top:1px solid var(--rule)}
 .top{display:grid;grid-template-columns:330px minmax(0,1fr);gap:28px;align-items:stretch}
 .card{border:1px solid var(--rule);background:var(--soft);border-radius:6px;padding:18px}
 .card .nm{font:600 28px/1.1 Spectral,Georgia,serif}
@@ -63,22 +79,37 @@ code{font-size:13px;overflow-wrap:anywhere}
 .note{color:var(--mute);font-size:14px}
 ul.plain{list-style:none;padding:0;margin:0}ul.plain li{padding:5px 0;border-bottom:1px solid var(--rule);font-size:14.5px}
 blockquote{margin:6px 0 0;padding-left:10px;border-left:2px solid var(--rule);color:var(--mute);font-size:14px}
-@media(max-width:900px){.top,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1180px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:980px){.shell{grid-template-columns:minmax(0,1fr)}.side{display:none}.pick{display:grid}.grid2{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mute);text-align:left}}
 </style>
 </head>
 <body>
 <header class="band"><div class="wrap">
-<h1>Three HS01 customers, each told from curated data alone</h1>
-<p class="lede">HS01, “indulgence is being renegotiated”: the customer keeps the treat but changes how they have it, with smaller packs and better-for-you products in the same baskets, while reading balance and portion content. Each case file below is built only from <code>data/curated_HS01_modified</code>. The customers are three different ways into HS01: a chocolate lover, a quiet gradual switcher and a family.</p>
+<h1>Every HS01 customer, ranked by fit and told from curated data alone</h1>
+<p class="lede">HS01, “indulgence is being renegotiated”: the customer keeps the treat but changes how they have it, with smaller packs and better-for-you products in the same baskets, while reading balance and portion content. Pick a customer from the ranked list; every section of the case file is built only from that customer’s rows in <code>data/curated_HS01_modified</code>.</p>
 <div class="figs" id="figs"></div>
-<nav class="tabs" id="tabs" aria-label="Customers"></nav>
 </div></header>
 
-<main id="case"></main>
+<div class="shell">
+<aside class="side" aria-label="Customers by HS01 fit">
+ <div class="ctl"><label for="sort">Sort by<select id="sort"><option value="rank">HS01 rank</option><option value="score">Fit score</option><option value="shift">Shift strength</option><option value="name">Name</option></select></label>
+ <label for="filt">Variant<select id="filt"></select></label></div>
+ <ol id="list"></ol>
+ <div class="cnt" id="cnt"></div>
+</aside>
+<main>
+ <div class="pick ctl" style="gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-bottom:12px"><label for="sel" class="note" style="grid-column:1/3;display:flex;flex-direction:column;gap:3px">Customer, by HS01 rank<select id="sel"></select></label></div>
+ <div class="nav"><button type="button" id="prev">← Previous</button><button type="button" id="next">Next →</button><span class="pos" id="pos"></span></div>
+ <div id="case"></div>
+</main>
+</div>
 
 <section class="band alt"><div class="wrap">
 <h2>The whole folder: 26 HS01 customers in four variants</h2>
+<h3>HS01 rank</h3>
+<p class="note">From <code>use_case/hs01_customer_rank.csv</code>: fit tier, then fit score (evidence, convergence of sources, need-state focus), then shift strength, which is how far small-pack share and treat + better-for-you co-purchase rose beyond the seasonal expectation. Most customers score 100, so the shift strength orders them.</p>
+<div class="scroll" style="margin-bottom:26px"><table class="stack" id="rank"><thead><tr><th class="r">Rank</th><th>Customer</th><th>Variant</th><th>Tier</th><th class="r">Score</th><th class="r">Core</th><th class="r">Supporting</th><th class="r">Pack-mix shift</th><th class="r">Co-purchase shift</th></tr></thead><tbody></tbody></table></div>
 <div class="grid2">
 <div><h3>Variants and how strongly they fit</h3>
 <div class="scroll"><table id="var"><thead><tr><th>Variant</th><th class="r">Customers</th><th class="r">Core checks passed</th><th class="r">Supporting passed</th></tr></thead><tbody></tbody></table></div>
@@ -106,7 +137,8 @@ const BEN=['pleasure','balance','portion_control','sharing'];
 const BN={pleasure:'Pleasure',balance:'Balance',portion_control:'Portion control',sharing:'Sharing'};
 const dot=b=>`<span class="dot" style="background:var(--b-${b})" title="${esc(BN[b]||b)}"></span>`;
 const mon=m=>new Date(m+'-15').toLocaleString('en-US',{month:'short'});
-const slug=c=>c.name.replace(/^(Mr|Ms|Mx|Mrs)\.\s*/,'').split(' ')[0].toLowerCase();
+const bare=n=>n.replace(/^(Mr|Ms|Mx|Mrs|Dr)\.\s*/,'');
+const slug=c=>bare(c.name).toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
 const C=D.customers;
 const sum=(o,ks)=>ks.reduce((a,k)=>a+(o[k]||0),0);
 
@@ -114,7 +146,19 @@ const tot=C.length;
 document.getElementById('figs').innerHTML=[[D.n,'HS01 customers'],[D.variants.length,'variants'],[D.products.length,'food products'],
  [D.compare.find(t=>t.t==='commerce/sales_order').after,'orders'],[D.compare.find(t=>t.t==='engagement/digital_event').after,'web events'],
  [D.compare.length,'tables']].map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
-document.getElementById('tabs').innerHTML=C.map(c=>`<a href="#${slug(c)}" data-id="${esc(c.id)}"><b>${esc(c.name)}</b><small>${esc(c.variant)}</small></a>`).join('');
+const short=v=>v.replace(/^P\d+ /,'').replace(/ \(.*\)$/,'');
+const variants=[...new Set(C.map(c=>short(c.variant)))];
+document.getElementById('filt').innerHTML=['<option value="">All</option>',...variants.map(v=>`<option>${esc(v)}</option>`)].join('');
+document.getElementById('sel').innerHTML=C.map(c=>`<option value="${esc(slug(c))}">#${esc(c.rank.rank)} ${esc(bare(c.name))} · ${esc(short(c.variant))} · ${esc(c.rank.fit_tier)} ${Math.round(c.rank.fit_score)}</option>`).join('');
+let cur=null;
+const sorters={rank:(a,b)=>a.rank.rank-b.rank.rank,score:(a,b)=>b.rank.fit_score-a.rank.fit_score||a.rank.rank-b.rank.rank,
+ shift:(a,b)=>b.rank.shift_strength-a.rank.shift_strength||a.rank.rank-b.rank.rank,name:(a,b)=>bare(a.name).localeCompare(bare(b.name))};
+const visible=()=>{const f=document.getElementById('filt').value;return C.filter(c=>!f||short(c.variant)===f).sort(sorters[document.getElementById('sort').value])};
+const list=()=>{
+ const v=visible();
+ document.getElementById('list').innerHTML=v.map(c=>`<li><a href="#${esc(slug(c))}" data-id="${esc(c.id)}" aria-current="${cur&&cur.id===c.id}"><span class="rk">${esc(c.rank.rank)}</span><b>${esc(bare(c.name))}</b><span class="sc">${esc(c.rank.fit_tier)} ${Math.round(c.rank.fit_score)}</span><small>${esc(short(c.variant))} · shift ${(+c.rank.shift_strength).toFixed(2)}</small><span class="bar"><i style="width:${Math.min(100,(+c.rank.shift_strength)/2*100)}%"></i></span></a></li>`).join('');
+ document.getElementById('cnt').textContent=`${v.length} of ${C.length} customers. Rank: fit tier, fit score, then shift strength (bar).`;
+};
 
 const story=c=>{
  const ph=p=>D.months.filter(m=>D.phase[m]===p);
@@ -146,7 +190,9 @@ const chart=(s,c)=>{
  s.innerHTML=h;
 };
 
+let ro=null;
 const page=c=>{
+ cur=c;
  const ev=c.evidence.slice().sort((a,b)=>(a.counter-b.counter)||(a.strength==='core'?-1:1)-(b.strength==='core'?-1:1));
  const ok=ev.filter(e=>e.ok&&!e.counter).length, all=ev.filter(e=>!e.counter).length;
  const orders=['before','window','current'].map(p=>{const os=c.orders.filter(o=>o.phase===p);if(!os.length)return'';
@@ -154,9 +200,8 @@ const page=c=>{
  const webrows=D.months.map(m=>`<tr><td>${esc(mon(m))}</td>${BEN.map(b=>`<td class="r">${c.web[m][b]||''}</td>`).join('')}</tr>`).join('');
  const pg=['before','window','current'].map(p=>{const ps=c.pages.filter(x=>x.phase===p);return ps.length?`<li><b>${{before:'Before',window:'Window',current:'November'}[p]}:</b> ${ps.map(x=>`<code>${esc(x.path)}</code> ×${x.n}`).join(', ')}</li>`:''}).join('');
  const s=document.getElementById('case');
- s.innerHTML=`<section class="band" style="padding-top:8px"><div class="wrap">
- <div class="top">
-  <div class="card"><div class="nm">${esc(c.name)}</div><div class="vr">${esc(c.variant)} · ${ok} of ${all} HS01 checks pass</div>
+ s.innerHTML=`<div class="top">
+  <div class="card"><div class="nm">${esc(c.name)}</div><div class="vr">HS01 rank #${esc(c.rank.rank)} of ${D.n} · ${esc(c.rank.fit_tier)} fit, score ${Math.round(c.rank.fit_score)} · ${ok} of ${all} checks pass</div><div class="note">${esc(c.variant)}</div>
    <dl><dt>Age, gender</dt><dd>${esc(c.age)}, ${esc(c.gender)}</dd><dt>Lives in</dt><dd>${esc(c.city)}, ${esc(c.state)}</dd>
    <dt>Household</dt><dd>${c.household.map(esc).join('<br>')}</dd><dt>Customer since</dt><dd>${esc(c.since)} (${esc(c.channel)})</dd>
    <dt>Loyalty</dt><dd>${esc(c.loyalty)}, ${esc(c.points)} points</dd><dt>Prefers</dt><dd>${c.preferred.map(esc).join(', ')}</dd>
@@ -166,12 +211,12 @@ const page=c=>{
   <div class="chartbox"><h2>Units bought each month by benefit, and the average pack size</h2>
    <div class="fig"><svg id="chart" role="img" aria-label="Monthly units by benefit with average pack size for ${esc(c.name)}"></svg></div>
    <div class="key">${BEN.map(b=>`<span><i style="background:var(--b-${b})"></i>${BN[b]}</span>`).join('')}<span>Line: average grams per food pack bought. *November to the 23rd.</span></div></div>
- </div></div></section>
- <section class="band alt"><div class="wrap"><h2>Every HS01 check, with what the data observed</h2>
+ </div>
+ <section class="sec" style="margin-top:24px"><h2>Every HS01 check, with what the data observed</h2>
   <div class="scroll"><table class="stack"><thead><tr><th>Result</th><th>Check</th><th>Brief requirement</th><th>Kind</th><th>Observed</th></tr></thead><tbody>
   ${ev.map(e=>`<tr><td data-l="Result">${e.counter?(e.ok?'<span class="no">present</span>':'<span class="ok">absent, as it should be</span>'):(e.ok?'<span class="ok">✓ passes</span>':'<span class="na">not shown</span>')}</td><td data-l="Check"><code>${esc(e.code)}</code></td><td data-l="Requirement">${esc(e.req)}</td><td data-l="Kind">${esc(e.counter?'counter':e.strength)}, ${esc(e.src)}</td><td data-l="Observed"><code>${esc(e.obs)}</code></td></tr>`).join('')}
-  </tbody></table></div></div></section>
- <section class="band"><div class="wrap"><div class="grid2">
+  </tbody></table></div></section>
+ <section class="sec"><div class="grid2">
   <div><h2>Orders</h2><p class="note">Dots show each product's benefits from <code>product_claim</code>.</p>
    <div class="scroll"><table><thead><tr><th>Date</th><th>Channel</th><th>Items</th><th></th></tr></thead><tbody>${orders}</tbody></table></div></div>
   <div><h2>What they read and asked</h2>
@@ -180,8 +225,8 @@ const page=c=>{
    <h3 style="margin-top:20px">Searches</h3><ul class="plain">${c.searches.map(x=>`<li><span class="note">${esc(x.date)}</span> “${esc(x.term)}”</li>`).join('')||'<li class="note">none</li>'}</ul>
    <h3 style="margin-top:20px">Pages</h3><ul class="plain">${pg}</ul>
    <h3 style="margin-top:20px">Customer care</h3><ul class="plain">${c.cases.map(x=>`<li><span class="note">${esc(x.date)}</span> ${esc(x.type)}: ${esc(x.reason)} (${esc(x.sku)}, ${esc(x.channel)}, ${esc(x.status)})${x.verbatim?`<blockquote>${esc(x.verbatim)}</blockquote>`:''}</li>`).join('')||'<li class="note">no cases</li>'}</ul>
-  </div></div></div></section>
- <section class="band alt"><div class="wrap"><div class="grid2">
+  </div></div></section>
+ <section class="sec"><div class="grid2">
   <div><h2>Market around ${esc(c.cats.join(' and '))}</h2><p class="note">US, latest month, the themes HS01 reads.</p>
    <div class="scroll"><table class="stack"><thead><tr><th>Source</th><th>Theme</th><th>Category</th><th>Direction</th><th>Benefit</th></tr></thead><tbody>
    ${D.market.filter(m=>c.cats.includes(m.cat)).map(m=>`<tr><td data-l="Source">${esc(m.src)}</td><td data-l="Theme"><code>${esc(m.theme)}</code></td><td data-l="Category">${esc(m.cat)}</td><td data-l="Direction">${esc(m.dir)}</td><td data-l="Benefit">${m.ben?dot(m.ben)+esc(BN[m.ben]):'<span class="note">counter (restriction)</span>'}</td></tr>`).join('')}
@@ -190,19 +235,34 @@ const page=c=>{
    <div class="scroll"><table><thead><tr><th>Table</th><th class="r">Rows</th></tr></thead><tbody>
    ${Object.entries(c.coverage).map(([t,n])=>`<tr><td><code>${esc(t)}</code></td><td class="r">${n}</td></tr>`).join('')}
    </tbody></table></div></div>
- </div></div></section>`;
+ </div></section>`;
  const svg=document.getElementById('chart');
- const ro=new ResizeObserver(()=>chart(svg,c));ro.observe(svg);
- document.querySelectorAll('#tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.id===c.id?'true':'false'));
+ if(ro)ro.disconnect();
+ ro=new ResizeObserver(()=>chart(svg,c));ro.observe(svg);
+ document.querySelectorAll('#list a').forEach(a=>a.setAttribute('aria-current',a.dataset.id===c.id?'true':'false'));
+ document.getElementById('sel').value=slug(c);
+ const v=visible(),i=v.findIndex(x=>x.id===c.id);
+ document.getElementById('prev').disabled=i<=0;document.getElementById('next').disabled=i<0||i>=v.length-1;
+ document.getElementById('pos').textContent=`HS01 rank #${c.rank.rank} of ${C.length}`;
+ document.querySelectorAll('#rank tbody tr').forEach(r=>r.style.background=r.dataset.id===c.id?'color-mix(in srgb,var(--ac) 10%,transparent)':'');
 };
-const route=()=>{const h=location.hash.slice(1);page(C.find(c=>slug(c)===h)||C[0])};
-window.addEventListener('hashchange',route);
-route();
+const find=h=>C.find(c=>slug(c)===h)||C.find(c=>slug(c).split('-')[0]===h);
+const go=c=>{if(c)location.hash=slug(c)};
+const route=()=>{const c=find(location.hash.slice(1))||C[0];page(c);const a=document.querySelector(`#list a[data-id="${c.id}"]`);a&&a.scrollIntoView?.({block:'nearest'})};
+document.getElementById('sort').addEventListener('change',()=>{list();page(cur)});
+document.getElementById('filt').addEventListener('change',()=>{list();const v=visible();if(v.length&&!v.some(c=>c.id===cur.id))go(v[0]);else page(cur)});
+document.getElementById('sel').addEventListener('change',e=>{location.hash=e.target.value});
+document.getElementById('prev').addEventListener('click',()=>{const v=visible(),i=v.findIndex(x=>x.id===cur.id);go(v[i-1])});
+document.getElementById('next').addEventListener('click',()=>{const v=visible(),i=v.findIndex(x=>x.id===cur.id);go(v[i+1])});
+window.addEventListener('hashchange',()=>{route();document.getElementById('case').scrollIntoView?.({block:'start'})});
 
+document.querySelector('#rank tbody').innerHTML=D.ranking.map(r=>`<tr data-id="${esc(r.customer_id)}"><td class="r" data-l="Rank"><b>${esc(r.rank)}</b></td><td data-l="Customer"><a href="#${esc(slug({name:r.full_name}))}">${esc(bare(r.full_name))}</a></td><td data-l="Variant">${esc(r.seeded_profile.replace(/^P\d+ /,''))}</td><td data-l="Tier">${esc(r.fit_tier)}</td><td class="r" data-l="Score">${Math.round(r.fit_score)}</td><td class="r" data-l="Core">${esc(r.core_fired)}</td><td class="r" data-l="Supporting">${esc(r.supporting_fired)}</td><td class="r" data-l="Pack-mix shift">${(+r.pack_mix_excess).toFixed(2)}</td><td class="r" data-l="Co-purchase shift">${(+r.co_purchase_excess).toFixed(2)}</td></tr>`).join('');
 document.querySelector('#var tbody').innerHTML=D.variants.map(v=>`<tr><td>${esc(v.v)}</td><td class="r">${v.n}</td><td class="r">${(v.core/v.n).toFixed(1)} of 3</td><td class="r">${(v.sup/v.n).toFixed(1)} of 6</td></tr>`).join('');
 document.querySelector('#chk tbody').innerHTML=D.checks.map(k=>`<tr><td data-l="Check"><code>${esc(k.code)}</code></td><td data-l="Requirement">${esc(k.req)}</td><td data-l="Kind">${esc(k.kind)}</td><td class="r" data-l="Customers">${k.n} of ${D.n}</td></tr>`).join('');
 document.querySelector('#prod tbody').innerHTML=D.products.map(p=>`<tr><td>${esc(p.name)}<br><code class="note">${esc(p.sku)}</code></td><td>${p.ben.map(b=>dot(b)+esc(BN[b])).join('<br>')}</td><td class="r">${esc(p.grams)}</td><td class="r">${esc(p.kcal)}</td><td class="r">${esc(p.sugar)}</td></tr>`).join('');
 document.querySelector('#cmp tbody').innerHTML=D.compare.map(t=>`<tr><td><code>${esc(t.t)}</code></td><td class="r">${t.before||'–'}</td><td class="r">${t.after}</td></tr>`).join('');
+list();
+route();
 }
 </script>
 </body>

@@ -12,7 +12,8 @@ Steps: a temporary git worktree of HEAD, the variant copied over it, the generat
 it, then the HS01 customers cut out with the same code as curated_HS01 (scripts/build_curated_hs01.py):
   fit tier strong or good for HS01 AND golden need state primary_use_case = HS01 with high or medium confidence.
 On top of the cut: the benefit layer (product_claim.benefit_code / benefit_source, reference/benefit_lookup) and
-nutrition columns on product from the variant's product_nutrition.csv (product information data, not in raw).
+nutrition columns on product from the variant's product_nutrition.csv (product information data, not in raw), and
+use_case/hs01_customer_rank.csv (the HS01 rank, see build_curated_hs01.write_rank).
 The main data/ folders are not touched.
 
 Run: .venv/bin/python scripts/build_curated_hs01_modified.py
@@ -108,6 +109,7 @@ def main():
             hs01.cut(wt / "data" / "curated", OUT, set(picked))
             hs01.add_benefits(OUT)
             add_nutrition(OUT)
+            hs01.write_rank(OUT, wt / "data/use_case/use_case_customer_fit.csv", wt / "data/golden/customer_need_state.csv")
             hs01.write("reference/customer_variant.csv", ["customer_id", "seeded_profile"],
                        [{"customer_id": c, "seeded_profile": p} for c, p in sorted(picked.items(), key=lambda x: (x[1], x[0]))], OUT)
         finally:
