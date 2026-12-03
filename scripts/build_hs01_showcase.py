@@ -32,7 +32,7 @@ def rd(rel, root=D):
 
 def main():
     variant = {r["customer_id"]: r["seeded_profile"] for r in rd("reference/customer_variant.csv")}
-    ranks = {r["customer_id"]: r for r in rd("use_case/hs01_customer_rank.csv")}
+    ranks = {r["customer_id"]: r for r in rd("use_case/customer_use_case_rank.csv") if r["use_case"] == "HS01"}
     products = {p["product_id"]: p for p in rd("commerce/product.csv")}
     by_sku = {p["sku"]: p for p in products.values()}
     pben = defaultdict(set)

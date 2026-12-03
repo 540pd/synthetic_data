@@ -11,7 +11,8 @@ Then the benefit layer (HS01 only, not in data/curated):
 - commerce/product_claim gets benefit_code and benefit_source, plus one row per benefit read from the product's
   indulgence_tier and pack_size (benefit_source = tier / pack; the brand's own claims are benefit_source = claim).
   Tables with a product id (sales_order_line, digital_event, service_case) reach benefits through it.
-- use_case/hs01_customer_rank.csv ranks the folder's customers by how well they fit HS01 (see write_rank).
+- use_case/customer_use_case_rank.csv ranks the folder's customers by how well they fit each use case, one block of
+  rows per use_case (HS01 today; see write_rank).
 - reference/benefit_lookup.csv maps values that name a benefit without a product (web content topic, declared
   preference, Google Trends and social themes) to a benefit_code.
 
@@ -98,11 +99,16 @@ TIERS = ["strong", "good", "possible", "weak", "not_a_fit"]
 SHIFT = ["indulgent_small_pack_share", "indulgent_with_bfy_share"]   # the two core HS01 order indicators
 
 
+RANK_FILE = "use_case/customer_use_case_rank.csv"   # one file for every use case: use_case column
+
+
 def write_rank(out, fit_csv, need_csv):
-    """Rank the folder's customers for HS01: fit tier, then fit score (0-100, scripts/build_use_case_fit.py), then
-    shift strength = the change beyond the seasonal expectation (customer_signal_change.excess_change) of the two
-    core order indicators, small-pack share and treat + better-for-you co-purchase. Many customers score 100, so the
-    shift strength is what orders them: how far their buying actually moved."""
+    """Rank the folder's customers for one use case (USE_CASE) in use_case/customer_use_case_rank.csv: fit tier, then
+    fit score (0-100, scripts/build_use_case_fit.py), then shift strength = the change beyond the seasonal expectation
+    (customer_signal_change.excess_change) of the use case's core order indicators (SHIFT; for HS01 small-pack share
+    and treat + better-for-you co-purchase). Many customers score 100, so the shift strength is what orders them.
+    The file holds one block of rows per use_case (primary key use_case + customer_id; rank counts within the use
+    case); writing a use case replaces only its own rows, so other use cases can be added alongside."""
     with (out / "customer/individual.csv").open(newline="") as f:
         people = {r["customer_id"]: r["full_name"] for r in csv.DictReader(f)}
     with Path(fit_csv).open(newline="") as f:
@@ -120,15 +126,20 @@ def write_rank(out, fit_csv, need_csv):
         rows.append({"customer_id": cid, "full_name": people[cid], "seeded_profile": r["seeded_profile"],
                      "fit_tier": r["fit_tier"], "fit_score": r["fit_score"], "core_fired": r["core_fired"],
                      "supporting_fired": r["supporting_fired"], "need_state_confidence": need.get(cid, {}).get("confidence", ""),
-                     "pack_mix_excess": round(e.get(SHIFT[0], 0), 4), "co_purchase_excess": round(e.get(SHIFT[1], 0), 4),
+                     "shift_indicators": "; ".join(f"{k}={e.get(k, 0):+.4f}" for k in SHIFT),
                      "shift_strength": round(sum(e.get(k, 0) for k in SHIFT), 4), "fit_reason": r["fit_reason"]})
     rows.sort(key=lambda r: (TIERS.index(r["fit_tier"]), -float(r["fit_score"]), -r["shift_strength"], r["customer_id"]))
     for n, r in enumerate(rows, 1):
-        r["rank"] = n
-    cols = ["rank", "customer_id", "full_name", "seeded_profile", "fit_tier", "fit_score", "core_fired", "supporting_fired",
-            "need_state_confidence", "pack_mix_excess", "co_purchase_excess", "shift_strength", "fit_reason"]
-    write("use_case/hs01_customer_rank.csv", cols, rows, out)
-    print(f"use_case/hs01_customer_rank.csv: {len(rows)} customers ranked")
+        r["rank"], r["use_case"] = n, USE_CASE
+    cols = ["use_case", "rank", "customer_id", "full_name", "seeded_profile", "fit_tier", "fit_score", "core_fired",
+            "supporting_fired", "need_state_confidence", "shift_indicators", "shift_strength", "fit_reason"]
+    path = out / RANK_FILE
+    if path.exists():                                   # keep the other use cases' rows
+        with path.open(newline="") as f:
+            rows = [r for r in csv.DictReader(f) if r["use_case"] != USE_CASE] + rows
+    rows.sort(key=lambda r: (r["use_case"], int(r["rank"])))
+    write(RANK_FILE, cols, rows, out)
+    print(f"{RANK_FILE}: {sum(r['use_case'] == USE_CASE for r in rows)} {USE_CASE} customers ranked")
 
 
 def cut(curated, out, customers):

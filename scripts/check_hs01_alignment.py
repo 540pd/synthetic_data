@@ -34,7 +34,7 @@ for r in rd("reference/benefit_lookup.csv"):
 print("=== ONTOLOGY ===")
 ind = {r["customer_id"] for r in rd("customer/individual.csv")}
 reg = {r["customer_id"] for r in rd("customer/customer_registry.csv")}
-rank = {r["customer_id"]: r for r in rd("use_case/hs01_customer_rank.csv")}
+rank = {r["customer_id"]: r for r in rd("use_case/customer_use_case_rank.csv") if r["use_case"] == "HS01"}
 print("consumer: individuals", len(ind), "registry", len(reg), "ranked", len(rank), "variant", len(var), "all same:", ind == reg == set(rank) == set(var))
 
 attrs = defaultdict(lambda: defaultdict(set))

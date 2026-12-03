@@ -14,7 +14,7 @@ it, then the HS01 customers cut out with the same code as curated_HS01 (scripts/
   fit tier strong or good for HS01 AND golden need state primary_use_case = HS01 with high or medium confidence.
 On top of the cut: the benefit layer (product_claim.benefit_code / benefit_source, reference/benefit_lookup) and
 nutrition columns on product from the variant's product_nutrition.csv (product information data, not in raw), and
-use_case/hs01_customer_rank.csv (the HS01 rank, see build_curated_hs01.write_rank).
+use_case/customer_use_case_rank.csv (the HS01 rows of the use-case rank, see build_curated_hs01.write_rank).
 The raw intelligence extracts of the same run (Sprinklr social listening, Google Trends) are kept flat in their area
 folder (intelligence/<area>/<dataset>_<date>_<n>.csv), next to the curated intelligence tables, which are then rebuilt
 from them by scripts/build_curated_modified_intelligence.py. They are the variant run's raw files, not data/sample's.

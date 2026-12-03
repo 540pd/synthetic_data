@@ -54,8 +54,8 @@ def main():
         by_group[p["product_group_key"]].append(p)
 
     people = {r["customer_id"]: r for r in read("customer/individual.csv")}
-    rank = ({r["customer_id"]: r for r in read("use_case/hs01_customer_rank.csv")}
-            if (D / "use_case/hs01_customer_rank.csv").exists() else {})
+    rank = ({r["customer_id"]: r for r in read("use_case/customer_use_case_rank.csv") if r["use_case"] == "HS01"}
+            if (D / "use_case/customer_use_case_rank.csv").exists() else {})
     variant = ({r["customer_id"]: r["seeded_profile"].split(" (")[0] for r in read("reference/customer_variant.csv")}
                if (D / "reference/customer_variant.csv").exists() else {})
     cust_ids = sorted(people)
