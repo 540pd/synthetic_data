@@ -8,7 +8,8 @@ pipeline, so every table in the folder agrees with every other one (raw -> harmo
 - P01 Mindful Treater: some small packs already before the shift (the mix changes, it does not appear from nothing)
 - P24 Chocolate Mindful Treater, P25 Gradual Rebalancer (never declares a preference), P26 Family Rebalancer
 
-Steps: a temporary git worktree of HEAD, the variant copied over it, the generator and every pipeline stage run in
+Steps: a temporary git worktree of the working tree's tracked files (HEAD plus uncommitted changes, via git stash
+create; untracked files are not included), the variant copied over it, the generator and every pipeline stage run in
 it, then the HS01 customers cut out with the same code as curated_HS01 (scripts/build_curated_hs01.py):
   fit tier strong or good for HS01 AND golden need state primary_use_case = HS01 with high or medium confidence.
 On top of the cut: the benefit layer (product_claim.benefit_code / benefit_source, reference/benefit_lookup) and
@@ -18,6 +19,10 @@ The raw intelligence extracts of the same run (Sprinklr social listening, Google
 folder (intelligence/<area>/<dataset>_<date>_<n>.csv), next to the curated intelligence tables, which are then rebuilt
 from them by scripts/build_curated_modified_intelligence.py. They are the variant run's raw files, not data/sample's.
 The main data/ folders are not touched.
+
+The variant may also add rows to the signal model (model/<catalogue>_add.csv appended to data_model/signal_model/
+<catalogue>.csv, then the signal schemas rebuilt): HS01_CARE_PORTION_QUESTIONS, the brief's Pega evidence for HS01, exists
+in this variant only, so the tagged main world is unchanged.
 
 Run: .venv/bin/python scripts/build_curated_hs01_modified.py
 """
@@ -60,6 +65,11 @@ def apply_variant(wt):
             if f'"{sub}"' not in text:
                 text = text.replace('"Chocolate_SB_Classic",', f'"{sub}",\n        "Chocolate_SB_Classic",', 1)
         schema.write_text(text)
+    for add in sorted((VARIANT / "model").glob("*_add.csv")):       # signal-model rows of the variant (header line skipped)
+        cat = wt / "data_model" / "signal_model" / add.name.replace("_add.csv", ".csv")
+        body = cat.read_text(encoding="utf-8")
+        rows = add.read_text(encoding="utf-8").splitlines()[1:]
+        cat.write_text(body + ("" if body.endswith("\n") else "\n") + "\n".join(rows) + "\n", encoding="utf-8")
 
 
 def select(wt):
@@ -105,10 +115,12 @@ def copy_raw_intelligence(wt):
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         wt = Path(tmp) / "wt"
-        run(["git", "worktree", "add", "--detach", str(wt), "HEAD"], ROOT)
+        base = run(["git", "stash", "create"], ROOT).strip() or "HEAD"    # the working tree's tracked files, not only HEAD
+        run(["git", "worktree", "add", "--detach", str(wt), base], ROOT)
         try:
             apply_variant(wt)
             py = sys.executable
+            run([py, "scripts/build_signal_schema.py"], wt)
             print(run([py, "-m", "datagen.build"], wt).splitlines()[0])
             for stage in STAGES:
                 run([py, f"scripts/{stage}.py"], wt)

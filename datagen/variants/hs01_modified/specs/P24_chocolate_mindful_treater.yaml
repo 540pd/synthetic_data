@@ -45,10 +45,11 @@ phases:
     basket:
       - {skus: [CHO-IND-MIN-150, CHO-IND-SGL-045], qty: [1, 2]}
       - {skus: [CHO-BAL-MIN-120, CHO-BAL-SGL-035], qty: [1, 1], share_of_orders: 0.7}
+      - {skus: [CHO-IND-SHR-200], qty: [1, 1], share_of_orders: 0.15}   # the sharing bar does not vanish completely
     explore_sessions_per_month: [1, 2]
     explore_topics: {indulgence_treats: 0.35, portion_guidance: 0.35, mindful_balance: 0.3}
     question_searches: [1, 2]
-    traffic: {organic: 0.4, email: 0.35, none: 0.25}
+    traffic: {organic: 0.3, email: 0.3, social: 0.2, none: 0.2}
   current:
     orders_per_month: [0, 1]
     channel_mix: {app: 0.7, web: 0.3}
@@ -57,6 +58,9 @@ phases:
       - {skus: [CHO-BAL-MIN-120, CHO-BAL-SGL-035], qty: [1, 1], share_of_orders: 0.7}
     explore_sessions_per_month: [0, 1]
     explore_topics: {indulgence_treats: 0.4, portion_guidance: 0.3, mindful_balance: 0.3}
+
+care:                                                  # some ask how much sugar the bar has against the balance range
+  - {phase: window, reason: question_ingredients, product: favourite, cases: [0, 1]}
 
 constraints:
   baseline.sessions: ">= 1"

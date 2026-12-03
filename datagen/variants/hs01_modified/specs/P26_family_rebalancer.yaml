@@ -37,6 +37,7 @@ phases:
     basket:
       - {skus: [CKI-IND-FAM-600, CKI-IND-SHR-300], qty: [1, 2]}
       - {skus: [CHO-IND-SHR-200], qty: [1, 1], share_of_orders: 0.3}
+      - {skus: [CKI-WEL-FAM-500], qty: [1, 1], share_of_orders: 0.1}   # occasionally the wellness family pack already
     browse_sessions_per_month: [1, 2]
   window:
     orders_per_month: [2, 3]
@@ -48,7 +49,7 @@ phases:
     explore_sessions_per_month: [1, 2]
     explore_topics: {occasion_ideas: 0.3, indulgence_treats: 0.2, nutrition_facts: 0.25, portion_guidance: 0.25}
     question_searches: [1, 2]
-    traffic: {organic: 0.35, email: 0.35, none: 0.3}
+    traffic: {organic: 0.3, email: 0.3, social: 0.1, none: 0.3}
   current:
     orders_per_month: [1, 1]
     channel_mix: {web: 0.4, app: 0.6}
@@ -58,6 +59,9 @@ phases:
       - {skus: [CKI-WEL-FAM-500, CKI-WEL-SHR-250], qty: [1, 1], share_of_orders: 0.7}
     explore_sessions_per_month: [0, 1]
     explore_topics: {occasion_ideas: 0.5, nutrition_facts: 0.5}
+
+care:                                                  # some ask whether a treat suits the children
+  - {phase: window, reason: question_suitability, product: favourite, cases: [0, 1]}
 
 constraints:
   baseline.sessions: ">= 1"

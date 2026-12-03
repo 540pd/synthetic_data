@@ -1,0 +1,77 @@
+# P27 Wavering Treater - HS01 positive, but weak and partly contradicting (curated_modified variant of P01)
+# Buys better-for-you alongside the treat and reads balance content, but the evidence is mixed: orders become less
+# frequent, large packs stay, one look at sugar-reduction content, no questions searched, and the balance preference
+# was declared long before the window (so it is not new). Meant to sit at the bottom of the HS01 ranking.
+profile_id: P27
+name: Wavering Treater
+use_case: HS01
+role: positive
+understanding_need: UN06
+brand_act: AU02
+
+users:
+  count: 4
+  personas: [indulgence_seeker, health_and_wellness_seeker, loyal_premium_buyer, brand_advocate]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2023-02-01, 2025-09-30]
+  loyalty: {tiers: [silver, gold], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:
+    - [couple, 2, young_professional]
+    - [family_teens, 4, established_family]
+    - [shared, 3, young_professional]
+  declared_preferences: {values: [balanced_lifestyle, treats], updated: M-6}
+  preferred_category: [cookies, chocolate]
+
+phases:
+  baseline:                              # regular treat buying, large packs, a better-for-you pack now and then
+    orders_per_month: [2, 3]
+    channel_mix: {web: 0.5, app: 0.5}
+    basket:
+      - {pool: indulgent_large, qty: [1, 2]}
+      - {pool: indulgent_small, qty: [1, 1], share_of_orders: 0.2}
+      - {pool: better_for_you, qty: [1, 1], share_of_orders: 0.1}
+    browse_sessions_per_month: [1, 2]
+  window:                                # fewer orders; large packs stay; better-for-you joins most baskets
+    orders_per_month: [1, 2]
+    channel_mix: {web: 0.5, app: 0.5}
+    basket:
+      - {pool: indulgent_large, qty: [1, 1], share_of_orders: 0.6}
+      - {pool: indulgent_small, qty: [1, 1], share_of_orders: 0.5}
+      - {pool: better_for_you, qty: [1, 1], share_of_orders: 0.75}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {indulgence_treats: 0.35, mindful_balance: 0.3, nutrition_facts: 0.2, sugar_reduction: 0.15}
+    traffic: {organic: 0.4, email: 0.3, social: 0.1, none: 0.2}
+  current:
+    orders_per_month: [0, 1]
+    channel_mix: {web: 0.5, app: 0.5}
+    basket:
+      - {pool: indulgent_large, qty: [1, 1]}
+      - {pool: better_for_you, qty: [1, 1], share_of_orders: 0.5}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {indulgence_treats: 0.5, mindful_balance: 0.5}
+
+constraints:
+  baseline.sessions: ">= 1"
+  window.theme_views.treat_occasion: ">= 1"
+  window.theme_views.balance_or_wellness: ">= 2"
+  window.multi_theme_sessions: ">= 2"                    # HS01_WEB_THEME_MIX
+  window.restriction_views: "== 1"                       # one look at sugar reduction: present, but below balance (no counter)
+  window.question_searches: "== 0"                       # no HS01_WEB_QUESTIONS
+  window.indulgent_orders: ">= 2"                        # HS01_ORD_CONTINUED_TREATS
+  change.indulgent_with_bfy_share: ">= 0.6"              # HS01_ORD_CO_PURCHASE
+  change.indulgent_small_pack_share: "<= 0.3"            # pack mix barely moves: no HS01_ORD_PACK_MIX
+  window.promotion_orders: "== 0"
+
+expect:
+  must_trigger: [HS01_WEB_THEME_MIX, HS01_ORD_CONTINUED_TREATS, HS01_ORD_CO_PURCHASE]
+  must_not: [HS01_COUNTER_CATEGORY_EXIT, HS01_COUNTER_RESTRICTION, HS01_ORD_PACK_MIX, HS01_PROFILE_DECLARED_BALANCE]
+  golden: {need_state.primary_use_case: HS01}

@@ -38,6 +38,7 @@ phases:
     basket:
       - {pool: indulgent_large, qty: [1, 2]}
       - {pool: indulgent_small, qty: [1, 1], share_of_orders: 0.15}
+      - {pool: better_for_you, qty: [1, 1], share_of_orders: 0.08}   # now and then a better-for-you pack already
     browse_sessions_per_month: [1, 2]
   window:                                # M-3..M-1: treats continue in small packs + better-for-you; content mix, unsettled visits
     orders_per_month: [2, 2]
@@ -48,7 +49,7 @@ phases:
     explore_sessions_per_month: [1, 2]
     explore_topics: {indulgence_treats: 0.35, mindful_balance: 0.3, portion_guidance: 0.2, nutrition_facts: 0.15}
     question_searches: [1, 3]
-    traffic: {organic: 0.45, email: 0.3, none: 0.25}
+    traffic: {organic: 0.35, email: 0.25, social: 0.15, none: 0.25}   # some visits from brand / influencer balance posts
   current:                               # M0 to data_through: the same pattern continues, lighter
     orders_per_month: [0, 1]
     channel_mix: {app: 0.75, web: 0.25}
@@ -57,6 +58,9 @@ phases:
       - {skus: [CKI-WEL-SGL-045, CKI-WEL-SHR-250], qty: [1, 1], share_of_orders: 0.75}
     explore_sessions_per_month: [0, 1]
     explore_topics: {indulgence_treats: 0.35, mindful_balance: 0.3, portion_guidance: 0.2, nutrition_facts: 0.15}
+
+care:                                                  # some ask care how the treat compares with the lighter version
+  - {phase: window, reason: question_compare, product: favourite, cases: [0, 1]}
 
 # Every generated user must meet these (same definitions as the curated signals; window and baseline are 3 months each)
 constraints:

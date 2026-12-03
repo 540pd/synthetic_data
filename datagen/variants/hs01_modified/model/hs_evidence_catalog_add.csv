@@ -1,0 +1,2 @@
+use_case,evidence_code,evidence_source,evidence_level,is_counter_evidence,strength,brief_requirement,rule,indicators
+HS01,HS01_CARE_PORTION_QUESTIONS,care,individual,false,supporting,"Questions or complaints to care about portion, suitability or how products compare: confusion about changing expectations (use with other sources)",window(care_product_questions) >= 1 OR window(care_suitability_questions) >= 1 OR window(care_large_pack_complaints) >= 1,care_product_questions;care_suitability_questions;care_large_pack_complaints
