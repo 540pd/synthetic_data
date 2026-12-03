@@ -1,0 +1,1601 @@
+keyword,market_code,magnitude,category,data_source,date,trend_score,search_volume_index,is_partial
+mindful indulgence,US,0,Chocolate,Google Trends export,Nov 2024,50,68,false
+mindful indulgence,US,0,Chocolate,Google Trends export,Dec 2024,50,69,false
+mindful indulgence,US,0,Chocolate,Google Trends export,Jan 2025,50,67,false
+mindful indulgence,US,0,Chocolate,Google Trends export,Feb 2025,54,74,false
+mindful indulgence,US,0,Chocolate,Google Trends export,Mar 2025,52,67,false
+mindful indulgence,US,0,Chocolate,Google Trends export,Apr 2025,56,72,false
+mindful indulgence,US,0,Chocolate,Google Trends export,May 2025,48,68,false
+mindful indulgence,US,0,Chocolate,Google Trends export,Jun 2025,51,70,false
+mindful indulgence,US,0,Chocolate,Google Trends export,Jul 2025,46,69,false
+mindful indulgence,US,0,Chocolate,Google Trends export,Aug 2025,54,74,false
+mindful indulgence,US,0,Chocolate,Google Trends export,Sep 2025,53,72,false
+mindful indulgence,US,0,Chocolate,Google Trends export,Oct 2025,57,72,false
+mindful indulgence,US,3,Chocolate,Google Trends export,Nov 2025,51,71,false
+mindful indulgence,US,1,Chocolate,Google Trends export,Dec 2025,49,70,false
+mindful indulgence,US,3,Chocolate,Google Trends export,Jan 2026,45,70,false
+mindful indulgence,US,-2,Chocolate,Google Trends export,Feb 2026,48,72,false
+mindful indulgence,US,4,Chocolate,Google Trends export,Mar 2026,50,71,false
+mindful indulgence,US,-4,Chocolate,Google Trends export,Apr 2026,50,68,false
+mindful indulgence,US,7,Chocolate,Google Trends export,May 2026,51,75,false
+mindful indulgence,US,6,Chocolate,Google Trends export,Jun 2026,54,76,false
+mindful indulgence,US,16,Chocolate,Google Trends export,Jul 2026,67,85,false
+mindful indulgence,US,18,Chocolate,Google Trends export,Aug 2026,76,92,false
+mindful indulgence,US,20,Chocolate,Google Trends export,Sep 2026,83,92,false
+mindful indulgence,US,28,Chocolate,Google Trends export,Oct 2026,82,100,false
+mindful indulgence,US,25,Chocolate,Google Trends export,Nov 2026,73,96,true
+balanced eating,US,0,Food & Drink,Google Trends export,Nov 2024,50,71,false
+balanced eating,US,0,Food & Drink,Google Trends export,Dec 2024,50,75,false
+balanced eating,US,0,Food & Drink,Google Trends export,Jan 2025,50,69,false
+balanced eating,US,0,Food & Drink,Google Trends export,Feb 2025,53,73,false
+balanced eating,US,0,Food & Drink,Google Trends export,Mar 2025,46,71,false
+balanced eating,US,0,Food & Drink,Google Trends export,Apr 2025,47,66,false
+balanced eating,US,0,Food & Drink,Google Trends export,May 2025,43,69,false
+balanced eating,US,0,Food & Drink,Google Trends export,Jun 2025,47,73,false
+balanced eating,US,0,Food & Drink,Google Trends export,Jul 2025,51,70,false
+balanced eating,US,0,Food & Drink,Google Trends export,Aug 2025,54,69,false
+balanced eating,US,0,Food & Drink,Google Trends export,Sep 2025,49,68,false
+balanced eating,US,0,Food & Drink,Google Trends export,Oct 2025,50,75,false
+balanced eating,US,0,Food & Drink,Google Trends export,Nov 2025,51,71,false
+balanced eating,US,-2,Food & Drink,Google Trends export,Dec 2025,58,73,false
+balanced eating,US,4,Food & Drink,Google Trends export,Jan 2026,53,73,false
+balanced eating,US,-2,Food & Drink,Google Trends export,Feb 2026,52,71,false
+balanced eating,US,2,Food & Drink,Google Trends export,Mar 2026,49,73,false
+balanced eating,US,4,Food & Drink,Google Trends export,Apr 2026,48,70,false
+balanced eating,US,9,Food & Drink,Google Trends export,May 2026,53,78,false
+balanced eating,US,8,Food & Drink,Google Trends export,Jun 2026,58,81,false
+balanced eating,US,13,Food & Drink,Google Trends export,Jul 2026,69,83,false
+balanced eating,US,18,Food & Drink,Google Trends export,Aug 2026,70,87,false
+balanced eating,US,24,Food & Drink,Google Trends export,Sep 2026,72,92,false
+balanced eating,US,24,Food & Drink,Google Trends export,Oct 2026,74,99,false
+balanced eating,US,29,Food & Drink,Google Trends export,Nov 2026,77,100,true
+everything in moderation,US,0,Food & Drink,Google Trends export,Nov 2024,50,72,false
+everything in moderation,US,0,Food & Drink,Google Trends export,Dec 2024,50,70,false
+everything in moderation,US,0,Food & Drink,Google Trends export,Jan 2025,50,69,false
+everything in moderation,US,0,Food & Drink,Google Trends export,Feb 2025,47,73,false
+everything in moderation,US,0,Food & Drink,Google Trends export,Mar 2025,49,70,false
+everything in moderation,US,0,Food & Drink,Google Trends export,Apr 2025,53,73,false
+everything in moderation,US,0,Food & Drink,Google Trends export,May 2025,52,72,false
+everything in moderation,US,0,Food & Drink,Google Trends export,Jun 2025,55,74,false
+everything in moderation,US,0,Food & Drink,Google Trends export,Jul 2025,53,74,false
+everything in moderation,US,0,Food & Drink,Google Trends export,Aug 2025,54,73,false
+everything in moderation,US,0,Food & Drink,Google Trends export,Sep 2025,47,68,false
+everything in moderation,US,0,Food & Drink,Google Trends export,Oct 2025,45,71,false
+everything in moderation,US,-3,Food & Drink,Google Trends export,Nov 2025,41,69,false
+everything in moderation,US,5,Food & Drink,Google Trends export,Dec 2025,50,75,false
+everything in moderation,US,2,Food & Drink,Google Trends export,Jan 2026,52,71,false
+everything in moderation,US,-1,Food & Drink,Google Trends export,Feb 2026,57,72,false
+everything in moderation,US,-1,Food & Drink,Google Trends export,Mar 2026,48,69,false
+everything in moderation,US,-2,Food & Drink,Google Trends export,Apr 2026,48,71,false
+everything in moderation,US,2,Food & Drink,Google Trends export,May 2026,47,74,false
+everything in moderation,US,7,Food & Drink,Google Trends export,Jun 2026,59,81,false
+everything in moderation,US,9,Food & Drink,Google Trends export,Jul 2026,67,83,false
+everything in moderation,US,15,Food & Drink,Google Trends export,Aug 2026,75,88,false
+everything in moderation,US,20,Food & Drink,Google Trends export,Sep 2026,72,88,false
+everything in moderation,US,29,Food & Drink,Google Trends export,Oct 2026,75,100,false
+everything in moderation,US,27,Food & Drink,Google Trends export,Nov 2026,71,96,true
+guilt free treats,US,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,79,false
+guilt free treats,US,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,75,false
+guilt free treats,US,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,97,false
+guilt free treats,US,0,Biscuits & Cookies,Google Trends export,Feb 2025,61,82,false
+guilt free treats,US,0,Biscuits & Cookies,Google Trends export,Mar 2025,69,80,false
+guilt free treats,US,0,Biscuits & Cookies,Google Trends export,Apr 2025,42,77,false
+guilt free treats,US,0,Biscuits & Cookies,Google Trends export,May 2025,36,76,false
+guilt free treats,US,0,Biscuits & Cookies,Google Trends export,Jun 2025,30,76,false
+guilt free treats,US,0,Biscuits & Cookies,Google Trends export,Jul 2025,44,78,false
+guilt free treats,US,0,Biscuits & Cookies,Google Trends export,Aug 2025,51,80,false
+guilt free treats,US,0,Biscuits & Cookies,Google Trends export,Sep 2025,53,76,false
+guilt free treats,US,0,Biscuits & Cookies,Google Trends export,Oct 2025,53,78,false
+guilt free treats,US,-2,Biscuits & Cookies,Google Trends export,Nov 2025,48,77,false
+guilt free treats,US,-1,Biscuits & Cookies,Google Trends export,Dec 2025,47,74,false
+guilt free treats,US,3,Biscuits & Cookies,Google Trends export,Jan 2026,61,100,false
+guilt free treats,US,2,Biscuits & Cookies,Google Trends export,Feb 2026,68,84,false
+guilt free treats,US,-4,Biscuits & Cookies,Google Trends export,Mar 2026,71,76,false
+guilt free treats,US,0,Biscuits & Cookies,Google Trends export,Apr 2026,41,77,false
+guilt free treats,US,-3,Biscuits & Cookies,Google Trends export,May 2026,29,73,false
+guilt free treats,US,-4,Biscuits & Cookies,Google Trends export,Jun 2026,25,72,false
+guilt free treats,US,-11,Biscuits & Cookies,Google Trends export,Jul 2026,33,67,false
+guilt free treats,US,-15,Biscuits & Cookies,Google Trends export,Aug 2026,35,65,false
+guilt free treats,US,-14,Biscuits & Cookies,Google Trends export,Sep 2026,31,62,false
+guilt free treats,US,-20,Biscuits & Cookies,Google Trends export,Oct 2026,32,58,false
+guilt free treats,US,-20,Biscuits & Cookies,Google Trends export,Nov 2026,32,57,true
+guilt free dessert,US,0,Chocolate,Google Trends export,Nov 2024,50,74,false
+guilt free dessert,US,0,Chocolate,Google Trends export,Dec 2024,50,78,false
+guilt free dessert,US,0,Chocolate,Google Trends export,Jan 2025,50,97,false
+guilt free dessert,US,0,Chocolate,Google Trends export,Feb 2025,75,85,false
+guilt free dessert,US,0,Chocolate,Google Trends export,Mar 2025,69,75,false
+guilt free dessert,US,0,Chocolate,Google Trends export,Apr 2025,42,77,false
+guilt free dessert,US,0,Chocolate,Google Trends export,May 2025,29,77,false
+guilt free dessert,US,0,Chocolate,Google Trends export,Jun 2025,31,75,false
+guilt free dessert,US,0,Chocolate,Google Trends export,Jul 2025,47,80,false
+guilt free dessert,US,0,Chocolate,Google Trends export,Aug 2025,54,80,false
+guilt free dessert,US,0,Chocolate,Google Trends export,Sep 2025,56,78,false
+guilt free dessert,US,0,Chocolate,Google Trends export,Oct 2025,49,73,false
+guilt free dessert,US,1,Chocolate,Google Trends export,Nov 2025,44,75,false
+guilt free dessert,US,-3,Chocolate,Google Trends export,Dec 2025,40,75,false
+guilt free dessert,US,3,Chocolate,Google Trends export,Jan 2026,63,100,false
+guilt free dessert,US,0,Chocolate,Google Trends export,Feb 2026,73,85,false
+guilt free dessert,US,-1,Chocolate,Google Trends export,Mar 2026,74,74,false
+guilt free dessert,US,-2,Chocolate,Google Trends export,Apr 2026,39,75,false
+guilt free dessert,US,-10,Chocolate,Google Trends export,May 2026,21,67,false
+guilt free dessert,US,-4,Chocolate,Google Trends export,Jun 2026,19,71,false
+guilt free dessert,US,-16,Chocolate,Google Trends export,Jul 2026,29,64,false
+guilt free dessert,US,-20,Chocolate,Google Trends export,Aug 2026,36,60,false
+guilt free dessert,US,-24,Chocolate,Google Trends export,Sep 2026,27,54,false
+guilt free dessert,US,-19,Chocolate,Google Trends export,Oct 2026,27,54,false
+guilt free dessert,US,-20,Chocolate,Google Trends export,Nov 2026,29,55,true
+sugar free candy,US,0,Chocolate,Google Trends export,Nov 2024,50,76,false
+sugar free candy,US,0,Chocolate,Google Trends export,Dec 2024,50,77,false
+sugar free candy,US,0,Chocolate,Google Trends export,Jan 2025,50,99,false
+sugar free candy,US,0,Chocolate,Google Trends export,Feb 2025,73,86,false
+sugar free candy,US,0,Chocolate,Google Trends export,Mar 2025,71,76,false
+sugar free candy,US,0,Chocolate,Google Trends export,Apr 2025,43,79,false
+sugar free candy,US,0,Chocolate,Google Trends export,May 2025,29,75,false
+sugar free candy,US,0,Chocolate,Google Trends export,Jun 2025,31,78,false
+sugar free candy,US,0,Chocolate,Google Trends export,Jul 2025,42,76,false
+sugar free candy,US,0,Chocolate,Google Trends export,Aug 2025,50,76,false
+sugar free candy,US,0,Chocolate,Google Trends export,Sep 2025,47,75,false
+sugar free candy,US,0,Chocolate,Google Trends export,Oct 2025,52,81,false
+sugar free candy,US,-2,Chocolate,Google Trends export,Nov 2025,50,74,false
+sugar free candy,US,-4,Chocolate,Google Trends export,Dec 2025,51,73,false
+sugar free candy,US,1,Chocolate,Google Trends export,Jan 2026,60,100,false
+sugar free candy,US,0,Chocolate,Google Trends export,Feb 2026,69,86,false
+sugar free candy,US,-2,Chocolate,Google Trends export,Mar 2026,71,74,false
+sugar free candy,US,-1,Chocolate,Google Trends export,Apr 2026,44,78,false
+sugar free candy,US,-1,Chocolate,Google Trends export,May 2026,28,74,false
+sugar free candy,US,-7,Chocolate,Google Trends export,Jun 2026,25,71,false
+sugar free candy,US,-8,Chocolate,Google Trends export,Jul 2026,33,68,false
+sugar free candy,US,-9,Chocolate,Google Trends export,Aug 2026,37,67,false
+sugar free candy,US,-18,Chocolate,Google Trends export,Sep 2026,29,57,false
+sugar free candy,US,-22,Chocolate,Google Trends export,Oct 2026,30,59,false
+sugar free candy,US,-16,Chocolate,Google Trends export,Nov 2026,29,58,true
+low calorie snacks,US,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,73,false
+low calorie snacks,US,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,68,false
+low calorie snacks,US,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,100,false
+low calorie snacks,US,0,Biscuits & Cookies,Google Trends export,Feb 2025,65,73,false
+low calorie snacks,US,0,Biscuits & Cookies,Google Trends export,Mar 2025,71,70,false
+low calorie snacks,US,0,Biscuits & Cookies,Google Trends export,Apr 2025,30,68,false
+low calorie snacks,US,0,Biscuits & Cookies,Google Trends export,May 2025,26,67,false
+low calorie snacks,US,0,Biscuits & Cookies,Google Trends export,Jun 2025,22,66,false
+low calorie snacks,US,0,Biscuits & Cookies,Google Trends export,Jul 2025,45,70,false
+low calorie snacks,US,0,Biscuits & Cookies,Google Trends export,Aug 2025,52,72,false
+low calorie snacks,US,0,Biscuits & Cookies,Google Trends export,Sep 2025,56,68,false
+low calorie snacks,US,0,Biscuits & Cookies,Google Trends export,Oct 2025,53,67,false
+low calorie snacks,US,-3,Biscuits & Cookies,Google Trends export,Nov 2025,48,70,false
+low calorie snacks,US,1,Biscuits & Cookies,Google Trends export,Dec 2025,47,69,false
+low calorie snacks,US,-3,Biscuits & Cookies,Google Trends export,Jan 2026,69,97,false
+low calorie snacks,US,5,Biscuits & Cookies,Google Trends export,Feb 2026,76,78,false
+low calorie snacks,US,-2,Biscuits & Cookies,Google Trends export,Mar 2026,75,68,false
+low calorie snacks,US,-2,Biscuits & Cookies,Google Trends export,Apr 2026,34,66,false
+low calorie snacks,US,-3,Biscuits & Cookies,Google Trends export,May 2026,19,64,false
+low calorie snacks,US,-6,Biscuits & Cookies,Google Trends export,Jun 2026,15,60,false
+low calorie snacks,US,-13,Biscuits & Cookies,Google Trends export,Jul 2026,29,57,false
+low calorie snacks,US,-20,Biscuits & Cookies,Google Trends export,Aug 2026,31,52,false
+low calorie snacks,US,-23,Biscuits & Cookies,Google Trends export,Sep 2026,26,45,false
+low calorie snacks,US,-29,Biscuits & Cookies,Google Trends export,Oct 2026,19,38,false
+low calorie snacks,US,-21,Biscuits & Cookies,Google Trends export,Nov 2026,25,49,true
+treat yourself,US,0,Chocolate,Google Trends export,Nov 2024,50,71,false
+treat yourself,US,0,Chocolate,Google Trends export,Dec 2024,50,95,false
+treat yourself,US,0,Chocolate,Google Trends export,Jan 2025,50,79,false
+treat yourself,US,0,Chocolate,Google Trends export,Feb 2025,84,90,false
+treat yourself,US,0,Chocolate,Google Trends export,Mar 2025,47,75,false
+treat yourself,US,0,Chocolate,Google Trends export,Apr 2025,47,76,false
+treat yourself,US,0,Chocolate,Google Trends export,May 2025,25,76,false
+treat yourself,US,0,Chocolate,Google Trends export,Jun 2025,37,72,false
+treat yourself,US,0,Chocolate,Google Trends export,Jul 2025,38,75,false
+treat yourself,US,0,Chocolate,Google Trends export,Aug 2025,42,68,false
+treat yourself,US,0,Chocolate,Google Trends export,Sep 2025,43,71,false
+treat yourself,US,0,Chocolate,Google Trends export,Oct 2025,44,75,false
+treat yourself,US,1,Chocolate,Google Trends export,Nov 2025,52,72,false
+treat yourself,US,-4,Chocolate,Google Trends export,Dec 2025,66,91,false
+treat yourself,US,-3,Chocolate,Google Trends export,Jan 2026,67,76,false
+treat yourself,US,-11,Chocolate,Google Trends export,Feb 2026,69,79,false
+treat yourself,US,6,Chocolate,Google Trends export,Mar 2026,49,81,false
+treat yourself,US,-3,Chocolate,Google Trends export,Apr 2026,46,73,false
+treat yourself,US,3,Chocolate,Google Trends export,May 2026,41,79,false
+treat yourself,US,12,Chocolate,Google Trends export,Jun 2026,50,84,false
+treat yourself,US,15,Chocolate,Google Trends export,Jul 2026,63,90,false
+treat yourself,US,21,Chocolate,Google Trends export,Aug 2026,70,89,false
+treat yourself,US,21,Chocolate,Google Trends export,Sep 2026,73,92,false
+treat yourself,US,22,Chocolate,Google Trends export,Oct 2026,67,97,false
+treat yourself,US,28,Chocolate,Google Trends export,Nov 2026,67,100,true
+small indulgences,US,0,Chocolate,Google Trends export,Nov 2024,50,74,false
+small indulgences,US,0,Chocolate,Google Trends export,Dec 2024,50,96,false
+small indulgences,US,0,Chocolate,Google Trends export,Jan 2025,50,73,false
+small indulgences,US,0,Chocolate,Google Trends export,Feb 2025,71,84,false
+small indulgences,US,0,Chocolate,Google Trends export,Mar 2025,33,72,false
+small indulgences,US,0,Chocolate,Google Trends export,Apr 2025,37,67,false
+small indulgences,US,0,Chocolate,Google Trends export,May 2025,23,74,false
+small indulgences,US,0,Chocolate,Google Trends export,Jun 2025,40,73,false
+small indulgences,US,0,Chocolate,Google Trends export,Jul 2025,47,71,false
+small indulgences,US,0,Chocolate,Google Trends export,Aug 2025,54,75,false
+small indulgences,US,0,Chocolate,Google Trends export,Sep 2025,51,69,false
+small indulgences,US,0,Chocolate,Google Trends export,Oct 2025,47,70,false
+small indulgences,US,-7,Chocolate,Google Trends export,Nov 2025,41,67,false
+small indulgences,US,-8,Chocolate,Google Trends export,Dec 2025,57,88,false
+small indulgences,US,0,Chocolate,Google Trends export,Jan 2026,59,73,false
+small indulgences,US,0,Chocolate,Google Trends export,Feb 2026,76,84,false
+small indulgences,US,2,Chocolate,Google Trends export,Mar 2026,54,74,false
+small indulgences,US,7,Chocolate,Google Trends export,Apr 2026,53,74,false
+small indulgences,US,4,Chocolate,Google Trends export,May 2026,37,78,false
+small indulgences,US,5,Chocolate,Google Trends export,Jun 2026,49,78,false
+small indulgences,US,12,Chocolate,Google Trends export,Jul 2026,55,83,false
+small indulgences,US,15,Chocolate,Google Trends export,Aug 2026,67,90,false
+small indulgences,US,28,Chocolate,Google Trends export,Sep 2026,77,97,false
+small indulgences,US,30,Chocolate,Google Trends export,Oct 2026,82,100,false
+small indulgences,US,29,Chocolate,Google Trends export,Nov 2026,78,96,true
+portion control snacks,US,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,76,false
+portion control snacks,US,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,74,false
+portion control snacks,US,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,74,false
+portion control snacks,US,0,Biscuits & Cookies,Google Trends export,Feb 2025,47,76,false
+portion control snacks,US,0,Biscuits & Cookies,Google Trends export,Mar 2025,49,73,false
+portion control snacks,US,0,Biscuits & Cookies,Google Trends export,Apr 2025,52,78,false
+portion control snacks,US,0,Biscuits & Cookies,Google Trends export,May 2025,49,72,false
+portion control snacks,US,0,Biscuits & Cookies,Google Trends export,Jun 2025,52,76,false
+portion control snacks,US,0,Biscuits & Cookies,Google Trends export,Jul 2025,47,74,false
+portion control snacks,US,0,Biscuits & Cookies,Google Trends export,Aug 2025,50,73,false
+portion control snacks,US,0,Biscuits & Cookies,Google Trends export,Sep 2025,47,75,false
+portion control snacks,US,0,Biscuits & Cookies,Google Trends export,Oct 2025,51,76,false
+portion control snacks,US,-3,Biscuits & Cookies,Google Trends export,Nov 2025,51,73,false
+portion control snacks,US,-2,Biscuits & Cookies,Google Trends export,Dec 2025,49,72,false
+portion control snacks,US,-2,Biscuits & Cookies,Google Trends export,Jan 2026,45,72,false
+portion control snacks,US,1,Biscuits & Cookies,Google Trends export,Feb 2026,48,77,false
+portion control snacks,US,4,Biscuits & Cookies,Google Trends export,Mar 2026,53,77,false
+portion control snacks,US,-4,Biscuits & Cookies,Google Trends export,Apr 2026,57,74,false
+portion control snacks,US,8,Biscuits & Cookies,Google Trends export,May 2026,57,80,false
+portion control snacks,US,8,Biscuits & Cookies,Google Trends export,Jun 2026,58,84,false
+portion control snacks,US,13,Biscuits & Cookies,Google Trends export,Jul 2026,65,87,false
+portion control snacks,US,17,Biscuits & Cookies,Google Trends export,Aug 2026,70,90,false
+portion control snacks,US,20,Biscuits & Cookies,Google Trends export,Sep 2026,73,95,false
+portion control snacks,US,20,Biscuits & Cookies,Google Trends export,Oct 2026,70,96,false
+portion control snacks,US,27,Biscuits & Cookies,Google Trends export,Nov 2026,70,100,true
+mini chocolate bars,US,0,Chocolate,Google Trends export,Nov 2024,50,77,false
+mini chocolate bars,US,0,Chocolate,Google Trends export,Dec 2024,50,77,false
+mini chocolate bars,US,0,Chocolate,Google Trends export,Jan 2025,50,74,false
+mini chocolate bars,US,0,Chocolate,Google Trends export,Feb 2025,44,71,false
+mini chocolate bars,US,0,Chocolate,Google Trends export,Mar 2025,43,76,false
+mini chocolate bars,US,0,Chocolate,Google Trends export,Apr 2025,44,72,false
+mini chocolate bars,US,0,Chocolate,Google Trends export,May 2025,51,76,false
+mini chocolate bars,US,0,Chocolate,Google Trends export,Jun 2025,55,80,false
+mini chocolate bars,US,0,Chocolate,Google Trends export,Jul 2025,57,74,false
+mini chocolate bars,US,0,Chocolate,Google Trends export,Aug 2025,53,74,false
+mini chocolate bars,US,0,Chocolate,Google Trends export,Sep 2025,45,73,false
+mini chocolate bars,US,0,Chocolate,Google Trends export,Oct 2025,46,77,false
+mini chocolate bars,US,-3,Chocolate,Google Trends export,Nov 2025,47,74,false
+mini chocolate bars,US,-2,Chocolate,Google Trends export,Dec 2025,53,75,false
+mini chocolate bars,US,3,Chocolate,Google Trends export,Jan 2026,51,77,false
+mini chocolate bars,US,1,Chocolate,Google Trends export,Feb 2026,50,72,false
+mini chocolate bars,US,2,Chocolate,Google Trends export,Mar 2026,51,78,false
+mini chocolate bars,US,4,Chocolate,Google Trends export,Apr 2026,50,76,false
+mini chocolate bars,US,3,Chocolate,Google Trends export,May 2026,56,79,false
+mini chocolate bars,US,3,Chocolate,Google Trends export,Jun 2026,57,83,false
+mini chocolate bars,US,14,Chocolate,Google Trends export,Jul 2026,66,88,false
+mini chocolate bars,US,16,Chocolate,Google Trends export,Aug 2026,69,90,false
+mini chocolate bars,US,21,Chocolate,Google Trends export,Sep 2026,73,94,false
+mini chocolate bars,US,21,Chocolate,Google Trends export,Oct 2026,71,98,false
+mini chocolate bars,US,26,Chocolate,Google Trends export,Nov 2026,71,100,true
+dark chocolate benefits,US,0,Chocolate,Google Trends export,Nov 2024,50,81,false
+dark chocolate benefits,US,0,Chocolate,Google Trends export,Dec 2024,50,84,false
+dark chocolate benefits,US,0,Chocolate,Google Trends export,Jan 2025,50,99,false
+dark chocolate benefits,US,0,Chocolate,Google Trends export,Feb 2025,67,85,false
+dark chocolate benefits,US,0,Chocolate,Google Trends export,Mar 2025,61,80,false
+dark chocolate benefits,US,0,Chocolate,Google Trends export,Apr 2025,38,81,false
+dark chocolate benefits,US,0,Chocolate,Google Trends export,May 2025,31,79,false
+dark chocolate benefits,US,0,Chocolate,Google Trends export,Jun 2025,36,83,false
+dark chocolate benefits,US,0,Chocolate,Google Trends export,Jul 2025,49,83,false
+dark chocolate benefits,US,0,Chocolate,Google Trends export,Aug 2025,53,78,false
+dark chocolate benefits,US,0,Chocolate,Google Trends export,Sep 2025,51,84,false
+dark chocolate benefits,US,0,Chocolate,Google Trends export,Oct 2025,50,83,false
+dark chocolate benefits,US,-1,Chocolate,Google Trends export,Nov 2025,52,80,false
+dark chocolate benefits,US,-2,Chocolate,Google Trends export,Dec 2025,50,82,false
+dark chocolate benefits,US,1,Chocolate,Google Trends export,Jan 2026,61,100,false
+dark chocolate benefits,US,5,Chocolate,Google Trends export,Feb 2026,67,90,false
+dark chocolate benefits,US,0,Chocolate,Google Trends export,Mar 2026,67,80,false
+dark chocolate benefits,US,-3,Chocolate,Google Trends export,Apr 2026,41,78,false
+dark chocolate benefits,US,4,Chocolate,Google Trends export,May 2026,29,83,false
+dark chocolate benefits,US,4,Chocolate,Google Trends export,Jun 2026,35,87,false
+dark chocolate benefits,US,3,Chocolate,Google Trends export,Jul 2026,55,86,false
+dark chocolate benefits,US,15,Chocolate,Google Trends export,Aug 2026,67,93,false
+dark chocolate benefits,US,15,Chocolate,Google Trends export,Sep 2026,70,99,false
+dark chocolate benefits,US,14,Chocolate,Google Trends export,Oct 2026,72,97,false
+dark chocolate benefits,US,18,Chocolate,Google Trends export,Nov 2026,69,98,true
+dark chocolate,US,0,Chocolate,Google Trends export,Nov 2024,50,76,false
+dark chocolate,US,0,Chocolate,Google Trends export,Dec 2024,50,99,false
+dark chocolate,US,0,Chocolate,Google Trends export,Jan 2025,50,66,false
+dark chocolate,US,0,Chocolate,Google Trends export,Feb 2025,65,86,false
+dark chocolate,US,0,Chocolate,Google Trends export,Mar 2025,20,65,false
+dark chocolate,US,0,Chocolate,Google Trends export,Apr 2025,36,69,false
+dark chocolate,US,0,Chocolate,Google Trends export,May 2025,15,65,false
+dark chocolate,US,0,Chocolate,Google Trends export,Jun 2025,41,70,false
+dark chocolate,US,0,Chocolate,Google Trends export,Jul 2025,36,64,false
+dark chocolate,US,0,Chocolate,Google Trends export,Aug 2025,50,65,false
+dark chocolate,US,0,Chocolate,Google Trends export,Sep 2025,43,65,false
+dark chocolate,US,0,Chocolate,Google Trends export,Oct 2025,51,71,false
+dark chocolate,US,1,Chocolate,Google Trends export,Nov 2025,59,77,false
+dark chocolate,US,1,Chocolate,Google Trends export,Dec 2025,86,100,false
+dark chocolate,US,3,Chocolate,Google Trends export,Jan 2026,80,69,false
+dark chocolate,US,-1,Chocolate,Google Trends export,Feb 2026,77,85,false
+dark chocolate,US,2,Chocolate,Google Trends export,Mar 2026,32,67,false
+dark chocolate,US,-1,Chocolate,Google Trends export,Apr 2026,33,68,false
+dark chocolate,US,2,Chocolate,Google Trends export,May 2026,15,67,false
+dark chocolate,US,-6,Chocolate,Google Trends export,Jun 2026,35,64,false
+dark chocolate,US,1,Chocolate,Google Trends export,Jul 2026,34,65,false
+dark chocolate,US,-3,Chocolate,Google Trends export,Aug 2026,43,62,false
+dark chocolate,US,1,Chocolate,Google Trends export,Sep 2026,46,66,false
+dark chocolate,US,3,Chocolate,Google Trends export,Oct 2026,54,74,false
+dark chocolate,US,1,Chocolate,Google Trends export,Nov 2026,68,78,true
+chocolate gift box,US,0,Chocolate,Google Trends export,Nov 2024,50,73,false
+chocolate gift box,US,0,Chocolate,Google Trends export,Dec 2024,50,97,false
+chocolate gift box,US,0,Chocolate,Google Trends export,Jan 2025,50,67,false
+chocolate gift box,US,0,Chocolate,Google Trends export,Feb 2025,69,84,false
+chocolate gift box,US,0,Chocolate,Google Trends export,Mar 2025,25,67,false
+chocolate gift box,US,0,Chocolate,Google Trends export,Apr 2025,37,67,false
+chocolate gift box,US,0,Chocolate,Google Trends export,May 2025,21,70,false
+chocolate gift box,US,0,Chocolate,Google Trends export,Jun 2025,39,65,false
+chocolate gift box,US,0,Chocolate,Google Trends export,Jul 2025,43,73,false
+chocolate gift box,US,0,Chocolate,Google Trends export,Aug 2025,53,70,false
+chocolate gift box,US,0,Chocolate,Google Trends export,Sep 2025,55,67,false
+chocolate gift box,US,0,Chocolate,Google Trends export,Oct 2025,53,76,false
+chocolate gift box,US,4,Chocolate,Google Trends export,Nov 2025,58,77,false
+chocolate gift box,US,3,Chocolate,Google Trends export,Dec 2025,79,100,false
+chocolate gift box,US,-1,Chocolate,Google Trends export,Jan 2026,70,66,false
+chocolate gift box,US,3,Chocolate,Google Trends export,Feb 2026,72,87,false
+chocolate gift box,US,1,Chocolate,Google Trends export,Mar 2026,29,68,false
+chocolate gift box,US,0,Chocolate,Google Trends export,Apr 2026,36,67,false
+chocolate gift box,US,-3,Chocolate,Google Trends export,May 2026,16,67,false
+chocolate gift box,US,3,Chocolate,Google Trends export,Jun 2026,37,68,false
+chocolate gift box,US,-10,Chocolate,Google Trends export,Jul 2026,34,63,false
+chocolate gift box,US,-5,Chocolate,Google Trends export,Aug 2026,46,65,false
+chocolate gift box,US,-2,Chocolate,Google Trends export,Sep 2026,44,65,false
+chocolate gift box,US,1,Chocolate,Google Trends export,Oct 2026,56,77,false
+chocolate gift box,US,0,Chocolate,Google Trends export,Nov 2026,65,77,true
+dessert after dinner,US,0,Chocolate,Google Trends export,Nov 2024,50,76,false
+dessert after dinner,US,0,Chocolate,Google Trends export,Dec 2024,50,100,false
+dessert after dinner,US,0,Chocolate,Google Trends export,Jan 2025,50,64,false
+dessert after dinner,US,0,Chocolate,Google Trends export,Feb 2025,61,80,false
+dessert after dinner,US,0,Chocolate,Google Trends export,Mar 2025,15,67,false
+dessert after dinner,US,0,Chocolate,Google Trends export,Apr 2025,28,60,false
+dessert after dinner,US,0,Chocolate,Google Trends export,May 2025,13,62,false
+dessert after dinner,US,0,Chocolate,Google Trends export,Jun 2025,33,64,false
+dessert after dinner,US,0,Chocolate,Google Trends export,Jul 2025,37,61,false
+dessert after dinner,US,0,Chocolate,Google Trends export,Aug 2025,51,65,false
+dessert after dinner,US,0,Chocolate,Google Trends export,Sep 2025,53,65,false
+dessert after dinner,US,0,Chocolate,Google Trends export,Oct 2025,57,68,false
+dessert after dinner,US,-2,Chocolate,Google Trends export,Nov 2025,61,74,false
+dessert after dinner,US,-6,Chocolate,Google Trends export,Dec 2025,80,94,false
+dessert after dinner,US,1,Chocolate,Google Trends export,Jan 2026,73,65,false
+dessert after dinner,US,6,Chocolate,Google Trends export,Feb 2026,75,86,false
+dessert after dinner,US,-4,Chocolate,Google Trends export,Mar 2026,35,63,false
+dessert after dinner,US,5,Chocolate,Google Trends export,Apr 2026,37,65,false
+dessert after dinner,US,-1,Chocolate,Google Trends export,May 2026,13,61,false
+dessert after dinner,US,0,Chocolate,Google Trends export,Jun 2026,34,64,false
+dessert after dinner,US,6,Chocolate,Google Trends export,Jul 2026,35,67,false
+dessert after dinner,US,5,Chocolate,Google Trends export,Aug 2026,58,70,false
+dessert after dinner,US,-2,Chocolate,Google Trends export,Sep 2026,57,63,false
+dessert after dinner,US,1,Chocolate,Google Trends export,Oct 2026,57,69,false
+dessert after dinner,US,-6,Chocolate,Google Trends export,Nov 2026,49,68,true
+cookie recipes,US,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,78,false
+cookie recipes,US,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,100,false
+cookie recipes,US,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,69,false
+cookie recipes,US,0,Biscuits & Cookies,Google Trends export,Feb 2025,65,87,false
+cookie recipes,US,0,Biscuits & Cookies,Google Trends export,Mar 2025,22,69,false
+cookie recipes,US,0,Biscuits & Cookies,Google Trends export,Apr 2025,36,70,false
+cookie recipes,US,0,Biscuits & Cookies,Google Trends export,May 2025,19,71,false
+cookie recipes,US,0,Biscuits & Cookies,Google Trends export,Jun 2025,41,71,false
+cookie recipes,US,0,Biscuits & Cookies,Google Trends export,Jul 2025,43,73,false
+cookie recipes,US,0,Biscuits & Cookies,Google Trends export,Aug 2025,51,67,false
+cookie recipes,US,0,Biscuits & Cookies,Google Trends export,Sep 2025,47,68,false
+cookie recipes,US,0,Biscuits & Cookies,Google Trends export,Oct 2025,48,77,false
+cookie recipes,US,2,Biscuits & Cookies,Google Trends export,Nov 2025,59,80,false
+cookie recipes,US,-3,Biscuits & Cookies,Google Trends export,Dec 2025,81,97,false
+cookie recipes,US,1,Biscuits & Cookies,Google Trends export,Jan 2026,73,70,false
+cookie recipes,US,0,Biscuits & Cookies,Google Trends export,Feb 2026,69,87,false
+cookie recipes,US,3,Biscuits & Cookies,Google Trends export,Mar 2026,33,72,false
+cookie recipes,US,3,Biscuits & Cookies,Google Trends export,Apr 2026,40,73,false
+cookie recipes,US,5,Biscuits & Cookies,Google Trends export,May 2026,28,76,false
+cookie recipes,US,0,Biscuits & Cookies,Google Trends export,Jun 2026,44,71,false
+cookie recipes,US,-1,Biscuits & Cookies,Google Trends export,Jul 2026,41,72,false
+cookie recipes,US,4,Biscuits & Cookies,Google Trends export,Aug 2026,45,71,false
+cookie recipes,US,5,Biscuits & Cookies,Google Trends export,Sep 2026,47,73,false
+cookie recipes,US,-2,Biscuits & Cookies,Google Trends export,Oct 2026,50,75,false
+cookie recipes,US,-2,Biscuits & Cookies,Google Trends export,Nov 2026,58,78,true
+cookies with coffee,US,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,81,false
+cookies with coffee,US,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,100,false
+cookies with coffee,US,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,75,false
+cookies with coffee,US,0,Biscuits & Cookies,Google Trends export,Feb 2025,62,86,false
+cookies with coffee,US,0,Biscuits & Cookies,Google Trends export,Mar 2025,25,73,false
+cookies with coffee,US,0,Biscuits & Cookies,Google Trends export,Apr 2025,35,74,false
+cookies with coffee,US,0,Biscuits & Cookies,Google Trends export,May 2025,23,73,false
+cookies with coffee,US,0,Biscuits & Cookies,Google Trends export,Jun 2025,40,72,false
+cookies with coffee,US,0,Biscuits & Cookies,Google Trends export,Jul 2025,41,75,false
+cookies with coffee,US,0,Biscuits & Cookies,Google Trends export,Aug 2025,51,75,false
+cookies with coffee,US,0,Biscuits & Cookies,Google Trends export,Sep 2025,53,74,false
+cookies with coffee,US,0,Biscuits & Cookies,Google Trends export,Oct 2025,53,76,false
+cookies with coffee,US,-3,Biscuits & Cookies,Google Trends export,Nov 2025,54,78,false
+cookies with coffee,US,-1,Biscuits & Cookies,Google Trends export,Dec 2025,69,99,false
+cookies with coffee,US,-1,Biscuits & Cookies,Google Trends export,Jan 2026,67,74,false
+cookies with coffee,US,2,Biscuits & Cookies,Google Trends export,Feb 2026,72,88,false
+cookies with coffee,US,-2,Biscuits & Cookies,Google Trends export,Mar 2026,37,71,false
+cookies with coffee,US,-3,Biscuits & Cookies,Google Trends export,Apr 2026,36,71,false
+cookies with coffee,US,1,Biscuits & Cookies,Google Trends export,May 2026,20,74,false
+cookies with coffee,US,3,Biscuits & Cookies,Google Trends export,Jun 2026,41,75,false
+cookies with coffee,US,-5,Biscuits & Cookies,Google Trends export,Jul 2026,43,70,false
+cookies with coffee,US,0,Biscuits & Cookies,Google Trends export,Aug 2026,53,75,false
+cookies with coffee,US,0,Biscuits & Cookies,Google Trends export,Sep 2026,49,74,false
+cookies with coffee,US,5,Biscuits & Cookies,Google Trends export,Oct 2026,57,81,false
+cookies with coffee,US,4,Biscuits & Cookies,Google Trends export,Nov 2026,61,82,true
+cream biscuits,US,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,72,false
+cream biscuits,US,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,95,false
+cream biscuits,US,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,64,false
+cream biscuits,US,0,Biscuits & Cookies,Google Trends export,Feb 2025,65,80,false
+cream biscuits,US,0,Biscuits & Cookies,Google Trends export,Mar 2025,20,62,false
+cream biscuits,US,0,Biscuits & Cookies,Google Trends export,Apr 2025,33,63,false
+cream biscuits,US,0,Biscuits & Cookies,Google Trends export,May 2025,17,65,false
+cream biscuits,US,0,Biscuits & Cookies,Google Trends export,Jun 2025,42,66,false
+cream biscuits,US,0,Biscuits & Cookies,Google Trends export,Jul 2025,45,67,false
+cream biscuits,US,0,Biscuits & Cookies,Google Trends export,Aug 2025,55,64,false
+cream biscuits,US,0,Biscuits & Cookies,Google Trends export,Sep 2025,51,65,false
+cream biscuits,US,0,Biscuits & Cookies,Google Trends export,Oct 2025,51,71,false
+cream biscuits,US,-1,Biscuits & Cookies,Google Trends export,Nov 2025,57,71,false
+cream biscuits,US,5,Biscuits & Cookies,Google Trends export,Dec 2025,81,100,false
+cream biscuits,US,-3,Biscuits & Cookies,Google Trends export,Jan 2026,71,61,false
+cream biscuits,US,1,Biscuits & Cookies,Google Trends export,Feb 2026,73,81,false
+cream biscuits,US,7,Biscuits & Cookies,Google Trends export,Mar 2026,29,69,false
+cream biscuits,US,2,Biscuits & Cookies,Google Trends export,Apr 2026,39,65,false
+cream biscuits,US,-2,Biscuits & Cookies,Google Trends export,May 2026,20,63,false
+cream biscuits,US,-1,Biscuits & Cookies,Google Trends export,Jun 2026,38,65,false
+cream biscuits,US,-1,Biscuits & Cookies,Google Trends export,Jul 2026,36,66,false
+cream biscuits,US,0,Biscuits & Cookies,Google Trends export,Aug 2026,49,64,false
+cream biscuits,US,-2,Biscuits & Cookies,Google Trends export,Sep 2026,50,63,false
+cream biscuits,US,-2,Biscuits & Cookies,Google Trends export,Oct 2026,51,69,false
+cream biscuits,US,6,Biscuits & Cookies,Google Trends export,Nov 2026,59,77,true
+whole grain biscuits,US,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,76,false
+whole grain biscuits,US,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,76,false
+whole grain biscuits,US,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,94,false
+whole grain biscuits,US,0,Biscuits & Cookies,Google Trends export,Feb 2025,65,80,false
+whole grain biscuits,US,0,Biscuits & Cookies,Google Trends export,Mar 2025,65,77,false
+whole grain biscuits,US,0,Biscuits & Cookies,Google Trends export,Apr 2025,43,78,false
+whole grain biscuits,US,0,Biscuits & Cookies,Google Trends export,May 2025,37,76,false
+whole grain biscuits,US,0,Biscuits & Cookies,Google Trends export,Jun 2025,35,74,false
+whole grain biscuits,US,0,Biscuits & Cookies,Google Trends export,Jul 2025,45,78,false
+whole grain biscuits,US,0,Biscuits & Cookies,Google Trends export,Aug 2025,47,74,false
+whole grain biscuits,US,0,Biscuits & Cookies,Google Trends export,Sep 2025,51,77,false
+whole grain biscuits,US,0,Biscuits & Cookies,Google Trends export,Oct 2025,49,75,false
+whole grain biscuits,US,-4,Biscuits & Cookies,Google Trends export,Nov 2025,49,72,false
+whole grain biscuits,US,-3,Biscuits & Cookies,Google Trends export,Dec 2025,44,73,false
+whole grain biscuits,US,6,Biscuits & Cookies,Google Trends export,Jan 2026,63,100,false
+whole grain biscuits,US,1,Biscuits & Cookies,Google Trends export,Feb 2026,70,81,false
+whole grain biscuits,US,-2,Biscuits & Cookies,Google Trends export,Mar 2026,74,75,false
+whole grain biscuits,US,-3,Biscuits & Cookies,Google Trends export,Apr 2026,41,75,false
+whole grain biscuits,US,3,Biscuits & Cookies,Google Trends export,May 2026,33,79,false
+whole grain biscuits,US,4,Biscuits & Cookies,Google Trends export,Jun 2026,34,78,false
+whole grain biscuits,US,4,Biscuits & Cookies,Google Trends export,Jul 2026,55,82,false
+whole grain biscuits,US,14,Biscuits & Cookies,Google Trends export,Aug 2026,63,88,false
+whole grain biscuits,US,9,Biscuits & Cookies,Google Trends export,Sep 2026,66,86,false
+whole grain biscuits,US,17,Biscuits & Cookies,Google Trends export,Oct 2026,68,92,false
+whole grain biscuits,US,16,Biscuits & Cookies,Google Trends export,Nov 2026,62,88,true
+healthy snacks,US,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,82,false
+healthy snacks,US,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,85,false
+healthy snacks,US,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,100,false
+healthy snacks,US,0,Biscuits & Cookies,Google Trends export,Feb 2025,65,84,false
+healthy snacks,US,0,Biscuits & Cookies,Google Trends export,Mar 2025,60,81,false
+healthy snacks,US,0,Biscuits & Cookies,Google Trends export,Apr 2025,36,81,false
+healthy snacks,US,0,Biscuits & Cookies,Google Trends export,May 2025,33,82,false
+healthy snacks,US,0,Biscuits & Cookies,Google Trends export,Jun 2025,34,78,false
+healthy snacks,US,0,Biscuits & Cookies,Google Trends export,Jul 2025,48,83,false
+healthy snacks,US,0,Biscuits & Cookies,Google Trends export,Aug 2025,47,79,false
+healthy snacks,US,0,Biscuits & Cookies,Google Trends export,Sep 2025,51,80,false
+healthy snacks,US,0,Biscuits & Cookies,Google Trends export,Oct 2025,48,81,false
+healthy snacks,US,0,Biscuits & Cookies,Google Trends export,Nov 2025,52,82,false
+healthy snacks,US,1,Biscuits & Cookies,Google Trends export,Dec 2025,55,86,false
+healthy snacks,US,-1,Biscuits & Cookies,Google Trends export,Jan 2026,68,99,false
+healthy snacks,US,1,Biscuits & Cookies,Google Trends export,Feb 2026,68,85,false
+healthy snacks,US,0,Biscuits & Cookies,Google Trends export,Mar 2026,61,81,false
+healthy snacks,US,-1,Biscuits & Cookies,Google Trends export,Apr 2026,36,80,false
+healthy snacks,US,0,Biscuits & Cookies,Google Trends export,May 2026,32,82,false
+healthy snacks,US,5,Biscuits & Cookies,Google Trends export,Jun 2026,37,83,false
+healthy snacks,US,3,Biscuits & Cookies,Google Trends export,Jul 2026,53,86,false
+healthy snacks,US,15,Biscuits & Cookies,Google Trends export,Aug 2026,63,94,false
+healthy snacks,US,12,Biscuits & Cookies,Google Trends export,Sep 2026,68,92,false
+healthy snacks,US,15,Biscuits & Cookies,Google Trends export,Oct 2026,71,96,false
+healthy snacks,US,12,Biscuits & Cookies,Google Trends export,Nov 2026,63,94,true
+high protein snacks,US,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,81,false
+high protein snacks,US,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,79,false
+high protein snacks,US,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,100,false
+high protein snacks,US,0,Biscuits & Cookies,Google Trends export,Feb 2025,62,82,false
+high protein snacks,US,0,Biscuits & Cookies,Google Trends export,Mar 2025,62,76,false
+high protein snacks,US,0,Biscuits & Cookies,Google Trends export,Apr 2025,34,78,false
+high protein snacks,US,0,Biscuits & Cookies,Google Trends export,May 2025,31,79,false
+high protein snacks,US,0,Biscuits & Cookies,Google Trends export,Jun 2025,34,77,false
+high protein snacks,US,0,Biscuits & Cookies,Google Trends export,Jul 2025,49,79,false
+high protein snacks,US,0,Biscuits & Cookies,Google Trends export,Aug 2025,49,76,false
+high protein snacks,US,0,Biscuits & Cookies,Google Trends export,Sep 2025,49,77,false
+high protein snacks,US,0,Biscuits & Cookies,Google Trends export,Oct 2025,49,80,false
+high protein snacks,US,-1,Biscuits & Cookies,Google Trends export,Nov 2025,53,80,false
+high protein snacks,US,-1,Biscuits & Cookies,Google Trends export,Dec 2025,54,78,false
+high protein snacks,US,-4,Biscuits & Cookies,Google Trends export,Jan 2026,64,96,false
+high protein snacks,US,3,Biscuits & Cookies,Google Trends export,Feb 2026,65,85,false
+high protein snacks,US,1,Biscuits & Cookies,Google Trends export,Mar 2026,63,77,false
+high protein snacks,US,-3,Biscuits & Cookies,Google Trends export,Apr 2026,39,75,false
+high protein snacks,US,1,Biscuits & Cookies,Google Trends export,May 2026,32,80,false
+high protein snacks,US,9,Biscuits & Cookies,Google Trends export,Jun 2026,39,86,false
+high protein snacks,US,7,Biscuits & Cookies,Google Trends export,Jul 2026,60,86,false
+high protein snacks,US,7,Biscuits & Cookies,Google Trends export,Aug 2026,65,83,false
+high protein snacks,US,10,Biscuits & Cookies,Google Trends export,Sep 2026,60,87,false
+high protein snacks,US,12,Biscuits & Cookies,Google Trends export,Oct 2026,57,92,false
+high protein snacks,US,9,Biscuits & Cookies,Google Trends export,Nov 2026,59,89,true
+healthy snacks for kids,US,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,76,false
+healthy snacks for kids,US,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,71,false
+healthy snacks for kids,US,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,99,false
+healthy snacks for kids,US,0,Biscuits & Cookies,Google Trends export,Feb 2025,69,86,false
+healthy snacks for kids,US,0,Biscuits & Cookies,Google Trends export,Mar 2025,80,80,false
+healthy snacks for kids,US,0,Biscuits & Cookies,Google Trends export,Apr 2025,47,75,false
+healthy snacks for kids,US,0,Biscuits & Cookies,Google Trends export,May 2025,34,77,false
+healthy snacks for kids,US,0,Biscuits & Cookies,Google Trends export,Jun 2025,23,73,false
+healthy snacks for kids,US,0,Biscuits & Cookies,Google Trends export,Jul 2025,43,80,false
+healthy snacks for kids,US,0,Biscuits & Cookies,Google Trends export,Aug 2025,47,75,false
+healthy snacks for kids,US,0,Biscuits & Cookies,Google Trends export,Sep 2025,53,75,false
+healthy snacks for kids,US,0,Biscuits & Cookies,Google Trends export,Oct 2025,47,76,false
+healthy snacks for kids,US,-1,Biscuits & Cookies,Google Trends export,Nov 2025,49,75,false
+healthy snacks for kids,US,6,Biscuits & Cookies,Google Trends export,Dec 2025,49,77,false
+healthy snacks for kids,US,1,Biscuits & Cookies,Google Trends export,Jan 2026,67,100,false
+healthy snacks for kids,US,-6,Biscuits & Cookies,Google Trends export,Feb 2026,71,80,false
+healthy snacks for kids,US,-6,Biscuits & Cookies,Google Trends export,Mar 2026,67,74,false
+healthy snacks for kids,US,1,Biscuits & Cookies,Google Trends export,Apr 2026,35,76,false
+healthy snacks for kids,US,-1,Biscuits & Cookies,Google Trends export,May 2026,29,76,false
+healthy snacks for kids,US,11,Biscuits & Cookies,Google Trends export,Jun 2026,38,84,false
+healthy snacks for kids,US,-3,Biscuits & Cookies,Google Trends export,Jul 2026,55,77,false
+healthy snacks for kids,US,11,Biscuits & Cookies,Google Trends export,Aug 2026,64,86,false
+healthy snacks for kids,US,14,Biscuits & Cookies,Google Trends export,Sep 2026,61,89,false
+healthy snacks for kids,US,17,Biscuits & Cookies,Google Trends export,Oct 2026,71,93,false
+healthy snacks for kids,US,15,Biscuits & Cookies,Google Trends export,Nov 2026,67,90,true
+self care routine,US,0,Beauty & Fitness,Google Trends export,Nov 2024,50,85,false
+self care routine,US,0,Beauty & Fitness,Google Trends export,Dec 2024,50,93,false
+self care routine,US,0,Beauty & Fitness,Google Trends export,Jan 2025,50,96,false
+self care routine,US,0,Beauty & Fitness,Google Trends export,Feb 2025,62,84,false
+self care routine,US,0,Beauty & Fitness,Google Trends export,Mar 2025,49,86,false
+self care routine,US,0,Beauty & Fitness,Google Trends export,Apr 2025,38,86,false
+self care routine,US,0,Beauty & Fitness,Google Trends export,May 2025,41,87,false
+self care routine,US,0,Beauty & Fitness,Google Trends export,Jun 2025,45,86,false
+self care routine,US,0,Beauty & Fitness,Google Trends export,Jul 2025,52,86,false
+self care routine,US,0,Beauty & Fitness,Google Trends export,Aug 2025,46,81,false
+self care routine,US,0,Beauty & Fitness,Google Trends export,Sep 2025,47,87,false
+self care routine,US,0,Beauty & Fitness,Google Trends export,Oct 2025,47,86,false
+self care routine,US,-1,Beauty & Fitness,Google Trends export,Nov 2025,53,84,false
+self care routine,US,7,Beauty & Fitness,Google Trends export,Dec 2025,61,100,false
+self care routine,US,-2,Beauty & Fitness,Google Trends export,Jan 2026,66,94,false
+self care routine,US,1,Beauty & Fitness,Google Trends export,Feb 2026,65,85,false
+self care routine,US,-1,Beauty & Fitness,Google Trends export,Mar 2026,46,85,false
+self care routine,US,-4,Beauty & Fitness,Google Trends export,Apr 2026,33,82,false
+self care routine,US,-3,Beauty & Fitness,Google Trends export,May 2026,31,84,false
+self care routine,US,1,Beauty & Fitness,Google Trends export,Jun 2026,43,87,false
+self care routine,US,-5,Beauty & Fitness,Google Trends export,Jul 2026,50,81,false
+self care routine,US,4,Beauty & Fitness,Google Trends export,Aug 2026,51,85,false
+self care routine,US,-3,Beauty & Fitness,Google Trends export,Sep 2026,48,84,false
+self care routine,US,-3,Beauty & Fitness,Google Trends export,Oct 2026,50,83,false
+self care routine,US,0,Beauty & Fitness,Google Trends export,Nov 2026,49,84,true
+pamper night,US,0,Beauty & Fitness,Google Trends export,Nov 2024,50,86,false
+pamper night,US,0,Beauty & Fitness,Google Trends export,Dec 2024,50,100,false
+pamper night,US,0,Beauty & Fitness,Google Trends export,Jan 2025,50,97,false
+pamper night,US,0,Beauty & Fitness,Google Trends export,Feb 2025,67,86,false
+pamper night,US,0,Beauty & Fitness,Google Trends export,Mar 2025,45,89,false
+pamper night,US,0,Beauty & Fitness,Google Trends export,Apr 2025,37,89,false
+pamper night,US,0,Beauty & Fitness,Google Trends export,May 2025,41,91,false
+pamper night,US,0,Beauty & Fitness,Google Trends export,Jun 2025,42,80,false
+pamper night,US,0,Beauty & Fitness,Google Trends export,Jul 2025,43,83,false
+pamper night,US,0,Beauty & Fitness,Google Trends export,Aug 2025,40,91,false
+pamper night,US,0,Beauty & Fitness,Google Trends export,Sep 2025,53,90,false
+pamper night,US,0,Beauty & Fitness,Google Trends export,Oct 2025,57,84,false
+pamper night,US,-1,Beauty & Fitness,Google Trends export,Nov 2025,53,85,false
+pamper night,US,-1,Beauty & Fitness,Google Trends export,Dec 2025,53,99,false
+pamper night,US,0,Beauty & Fitness,Google Trends export,Jan 2026,61,97,false
+pamper night,US,2,Beauty & Fitness,Google Trends export,Feb 2026,67,88,false
+pamper night,US,-2,Beauty & Fitness,Google Trends export,Mar 2026,53,87,false
+pamper night,US,-1,Beauty & Fitness,Google Trends export,Apr 2026,38,88,false
+pamper night,US,-5,Beauty & Fitness,Google Trends export,May 2026,35,86,false
+pamper night,US,3,Beauty & Fitness,Google Trends export,Jun 2026,40,83,false
+pamper night,US,0,Beauty & Fitness,Google Trends export,Jul 2026,43,83,false
+pamper night,US,-6,Beauty & Fitness,Google Trends export,Aug 2026,43,85,false
+pamper night,US,-1,Beauty & Fitness,Google Trends export,Sep 2026,50,89,false
+pamper night,US,3,Beauty & Fitness,Google Trends export,Oct 2026,56,87,false
+pamper night,US,6,Beauty & Fitness,Google Trends export,Nov 2026,61,91,true
+skincare routine,US,0,Beauty & Fitness,Google Trends export,Nov 2024,50,86,false
+skincare routine,US,0,Beauty & Fitness,Google Trends export,Dec 2024,50,95,false
+skincare routine,US,0,Beauty & Fitness,Google Trends export,Jan 2025,50,94,false
+skincare routine,US,0,Beauty & Fitness,Google Trends export,Feb 2025,61,86,false
+skincare routine,US,0,Beauty & Fitness,Google Trends export,Mar 2025,44,83,false
+skincare routine,US,0,Beauty & Fitness,Google Trends export,Apr 2025,33,81,false
+skincare routine,US,0,Beauty & Fitness,Google Trends export,May 2025,31,82,false
+skincare routine,US,0,Beauty & Fitness,Google Trends export,Jun 2025,39,84,false
+skincare routine,US,0,Beauty & Fitness,Google Trends export,Jul 2025,51,85,false
+skincare routine,US,0,Beauty & Fitness,Google Trends export,Aug 2025,52,80,false
+skincare routine,US,0,Beauty & Fitness,Google Trends export,Sep 2025,51,83,false
+skincare routine,US,0,Beauty & Fitness,Google Trends export,Oct 2025,46,82,false
+skincare routine,US,-6,Beauty & Fitness,Google Trends export,Nov 2025,47,80,false
+skincare routine,US,5,Beauty & Fitness,Google Trends export,Dec 2025,59,100,false
+skincare routine,US,0,Beauty & Fitness,Google Trends export,Jan 2026,69,94,false
+skincare routine,US,-9,Beauty & Fitness,Google Trends export,Feb 2026,67,77,false
+skincare routine,US,1,Beauty & Fitness,Google Trends export,Mar 2026,45,84,false
+skincare routine,US,7,Beauty & Fitness,Google Trends export,Apr 2026,33,88,false
+skincare routine,US,1,Beauty & Fitness,Google Trends export,May 2026,39,83,false
+skincare routine,US,-1,Beauty & Fitness,Google Trends export,Jun 2026,49,83,false
+skincare routine,US,0,Beauty & Fitness,Google Trends export,Jul 2026,51,85,false
+skincare routine,US,6,Beauty & Fitness,Google Trends export,Aug 2026,49,86,false
+skincare routine,US,-4,Beauty & Fitness,Google Trends export,Sep 2026,47,79,false
+skincare routine,US,1,Beauty & Fitness,Google Trends export,Oct 2026,48,83,false
+skincare routine,US,2,Beauty & Fitness,Google Trends export,Nov 2026,43,82,true
+sunscreen,US,0,Beauty & Fitness,Google Trends export,Nov 2024,50,79,false
+sunscreen,US,0,Beauty & Fitness,Google Trends export,Dec 2024,50,100,false
+sunscreen,US,0,Beauty & Fitness,Google Trends export,Jan 2025,50,98,false
+sunscreen,US,0,Beauty & Fitness,Google Trends export,Feb 2025,79,83,false
+sunscreen,US,0,Beauty & Fitness,Google Trends export,Mar 2025,48,84,false
+sunscreen,US,0,Beauty & Fitness,Google Trends export,Apr 2025,33,85,false
+sunscreen,US,0,Beauty & Fitness,Google Trends export,May 2025,33,86,false
+sunscreen,US,0,Beauty & Fitness,Google Trends export,Jun 2025,44,85,false
+sunscreen,US,0,Beauty & Fitness,Google Trends export,Jul 2025,53,86,false
+sunscreen,US,0,Beauty & Fitness,Google Trends export,Aug 2025,50,84,false
+sunscreen,US,0,Beauty & Fitness,Google Trends export,Sep 2025,47,82,false
+sunscreen,US,0,Beauty & Fitness,Google Trends export,Oct 2025,43,80,false
+sunscreen,US,1,Beauty & Fitness,Google Trends export,Nov 2025,41,80,false
+sunscreen,US,-2,Beauty & Fitness,Google Trends export,Dec 2025,54,98,false
+sunscreen,US,1,Beauty & Fitness,Google Trends export,Jan 2026,71,99,false
+sunscreen,US,-1,Beauty & Fitness,Google Trends export,Feb 2026,75,82,false
+sunscreen,US,1,Beauty & Fitness,Google Trends export,Mar 2026,55,85,false
+sunscreen,US,-3,Beauty & Fitness,Google Trends export,Apr 2026,31,82,false
+sunscreen,US,3,Beauty & Fitness,Google Trends export,May 2026,35,89,false
+sunscreen,US,-2,Beauty & Fitness,Google Trends export,Jun 2026,42,83,false
+sunscreen,US,-3,Beauty & Fitness,Google Trends export,Jul 2026,54,83,false
+sunscreen,US,-1,Beauty & Fitness,Google Trends export,Aug 2026,45,83,false
+sunscreen,US,-7,Beauty & Fitness,Google Trends export,Sep 2026,41,75,false
+sunscreen,US,4,Beauty & Fitness,Google Trends export,Oct 2026,41,84,false
+sunscreen,US,1,Beauty & Fitness,Google Trends export,Nov 2026,44,81,true
+laundry detergent,US,0,Home & Garden,Google Trends export,Nov 2024,50,96,false
+laundry detergent,US,0,Home & Garden,Google Trends export,Dec 2024,50,97,false
+laundry detergent,US,0,Home & Garden,Google Trends export,Jan 2025,50,98,false
+laundry detergent,US,0,Home & Garden,Google Trends export,Feb 2025,53,98,false
+laundry detergent,US,0,Home & Garden,Google Trends export,Mar 2025,53,98,false
+laundry detergent,US,0,Home & Garden,Google Trends export,Apr 2025,49,94,false
+laundry detergent,US,0,Home & Garden,Google Trends export,May 2025,46,95,false
+laundry detergent,US,0,Home & Garden,Google Trends export,Jun 2025,46,99,false
+laundry detergent,US,0,Home & Garden,Google Trends export,Jul 2025,51,97,false
+laundry detergent,US,0,Home & Garden,Google Trends export,Aug 2025,52,94,false
+laundry detergent,US,0,Home & Garden,Google Trends export,Sep 2025,48,94,false
+laundry detergent,US,0,Home & Garden,Google Trends export,Oct 2025,45,95,false
+laundry detergent,US,-1,Home & Garden,Google Trends export,Nov 2025,46,95,false
+laundry detergent,US,0,Home & Garden,Google Trends export,Dec 2025,51,97,false
+laundry detergent,US,-3,Home & Garden,Google Trends export,Jan 2026,53,95,false
+laundry detergent,US,2,Home & Garden,Google Trends export,Feb 2026,55,100,false
+laundry detergent,US,-2,Home & Garden,Google Trends export,Mar 2026,53,96,false
+laundry detergent,US,2,Home & Garden,Google Trends export,Apr 2026,53,96,false
+laundry detergent,US,3,Home & Garden,Google Trends export,May 2026,49,98,false
+laundry detergent,US,-3,Home & Garden,Google Trends export,Jun 2026,49,96,false
+laundry detergent,US,-4,Home & Garden,Google Trends export,Jul 2026,47,93,false
+laundry detergent,US,3,Home & Garden,Google Trends export,Aug 2026,47,97,false
+laundry detergent,US,2,Home & Garden,Google Trends export,Sep 2026,47,96,false
+laundry detergent,US,4,Home & Garden,Google Trends export,Oct 2026,53,99,false
+laundry detergent,US,3,Home & Garden,Google Trends export,Nov 2026,55,98,true
+dishwashing liquid,US,0,Home & Garden,Google Trends export,Nov 2024,50,99,false
+dishwashing liquid,US,0,Home & Garden,Google Trends export,Dec 2024,50,92,false
+dishwashing liquid,US,0,Home & Garden,Google Trends export,Jan 2025,50,93,false
+dishwashing liquid,US,0,Home & Garden,Google Trends export,Feb 2025,39,96,false
+dishwashing liquid,US,0,Home & Garden,Google Trends export,Mar 2025,52,100,false
+dishwashing liquid,US,0,Home & Garden,Google Trends export,Apr 2025,56,97,false
+dishwashing liquid,US,0,Home & Garden,Google Trends export,May 2025,59,97,false
+dishwashing liquid,US,0,Home & Garden,Google Trends export,Jun 2025,53,99,false
+dishwashing liquid,US,0,Home & Garden,Google Trends export,Jul 2025,50,97,false
+dishwashing liquid,US,0,Home & Garden,Google Trends export,Aug 2025,49,96,false
+dishwashing liquid,US,0,Home & Garden,Google Trends export,Sep 2025,48,97,false
+dishwashing liquid,US,0,Home & Garden,Google Trends export,Oct 2025,49,99,false
+dishwashing liquid,US,-1,Home & Garden,Google Trends export,Nov 2025,51,98,false
+dishwashing liquid,US,6,Home & Garden,Google Trends export,Dec 2025,53,98,false
+dishwashing liquid,US,-2,Home & Garden,Google Trends export,Jan 2026,47,91,false
+dishwashing liquid,US,1,Home & Garden,Google Trends export,Feb 2026,45,97,false
+dishwashing liquid,US,-4,Home & Garden,Google Trends export,Mar 2026,43,96,false
+dishwashing liquid,US,1,Home & Garden,Google Trends export,Apr 2026,53,98,false
+dishwashing liquid,US,-2,Home & Garden,Google Trends export,May 2026,52,95,false
+dishwashing liquid,US,-3,Home & Garden,Google Trends export,Jun 2026,53,96,false
+dishwashing liquid,US,-4,Home & Garden,Google Trends export,Jul 2026,45,93,false
+dishwashing liquid,US,2,Home & Garden,Google Trends export,Aug 2026,49,98,false
+dishwashing liquid,US,0,Home & Garden,Google Trends export,Sep 2026,49,97,false
+dishwashing liquid,US,-2,Home & Garden,Google Trends export,Oct 2026,55,97,false
+dishwashing liquid,US,-6,Home & Garden,Google Trends export,Nov 2026,49,92,true
+instant coffee,US,0,Coffee & Tea,Google Trends export,Nov 2024,50,94,false
+instant coffee,US,0,Coffee & Tea,Google Trends export,Dec 2024,50,98,false
+instant coffee,US,0,Coffee & Tea,Google Trends export,Jan 2025,50,93,false
+instant coffee,US,0,Coffee & Tea,Google Trends export,Feb 2025,53,95,false
+instant coffee,US,0,Coffee & Tea,Google Trends export,Mar 2025,45,93,false
+instant coffee,US,0,Coffee & Tea,Google Trends export,Apr 2025,49,96,false
+instant coffee,US,0,Coffee & Tea,Google Trends export,May 2025,50,97,false
+instant coffee,US,0,Coffee & Tea,Google Trends export,Jun 2025,55,95,false
+instant coffee,US,0,Coffee & Tea,Google Trends export,Jul 2025,55,99,false
+instant coffee,US,0,Coffee & Tea,Google Trends export,Aug 2025,51,93,false
+instant coffee,US,0,Coffee & Tea,Google Trends export,Sep 2025,47,92,false
+instant coffee,US,0,Coffee & Tea,Google Trends export,Oct 2025,44,97,false
+instant coffee,US,4,Coffee & Tea,Google Trends export,Nov 2025,50,98,false
+instant coffee,US,-6,Coffee & Tea,Google Trends export,Dec 2025,52,92,false
+instant coffee,US,-1,Coffee & Tea,Google Trends export,Jan 2026,50,92,false
+instant coffee,US,1,Coffee & Tea,Google Trends export,Feb 2026,45,96,false
+instant coffee,US,-4,Coffee & Tea,Google Trends export,Mar 2026,43,89,false
+instant coffee,US,0,Coffee & Tea,Google Trends export,Apr 2026,49,96,false
+instant coffee,US,-1,Coffee & Tea,Google Trends export,May 2026,51,96,false
+instant coffee,US,-2,Coffee & Tea,Google Trends export,Jun 2026,55,93,false
+instant coffee,US,-3,Coffee & Tea,Google Trends export,Jul 2026,53,96,false
+instant coffee,US,2,Coffee & Tea,Google Trends export,Aug 2026,52,95,false
+instant coffee,US,8,Coffee & Tea,Google Trends export,Sep 2026,54,100,false
+instant coffee,US,-2,Coffee & Tea,Google Trends export,Oct 2026,53,95,false
+instant coffee,US,-3,Coffee & Tea,Google Trends export,Nov 2026,54,95,true
+green tea,US,0,Coffee & Tea,Google Trends export,Nov 2024,50,95,false
+green tea,US,0,Coffee & Tea,Google Trends export,Dec 2024,50,94,false
+green tea,US,0,Coffee & Tea,Google Trends export,Jan 2025,50,89,false
+green tea,US,0,Coffee & Tea,Google Trends export,Feb 2025,45,95,false
+green tea,US,0,Coffee & Tea,Google Trends export,Mar 2025,48,96,false
+green tea,US,0,Coffee & Tea,Google Trends export,Apr 2025,59,100,false
+green tea,US,0,Coffee & Tea,Google Trends export,May 2025,59,96,false
+green tea,US,0,Coffee & Tea,Google Trends export,Jun 2025,57,95,false
+green tea,US,0,Coffee & Tea,Google Trends export,Jul 2025,47,95,false
+green tea,US,0,Coffee & Tea,Google Trends export,Aug 2025,46,96,false
+green tea,US,0,Coffee & Tea,Google Trends export,Sep 2025,49,99,false
+green tea,US,0,Coffee & Tea,Google Trends export,Oct 2025,53,95,false
+green tea,US,-3,Coffee & Tea,Google Trends export,Nov 2025,50,92,false
+green tea,US,-4,Coffee & Tea,Google Trends export,Dec 2025,41,90,false
+green tea,US,6,Coffee & Tea,Google Trends export,Jan 2026,41,95,false
+green tea,US,-4,Coffee & Tea,Google Trends export,Feb 2026,43,91,false
+green tea,US,0,Coffee & Tea,Google Trends export,Mar 2026,53,96,false
+green tea,US,-7,Coffee & Tea,Google Trends export,Apr 2026,52,93,false
+green tea,US,-1,Coffee & Tea,Google Trends export,May 2026,55,95,false
+green tea,US,-4,Coffee & Tea,Google Trends export,Jun 2026,48,91,false
+green tea,US,1,Coffee & Tea,Google Trends export,Jul 2026,51,96,false
+green tea,US,0,Coffee & Tea,Google Trends export,Aug 2026,49,96,false
+green tea,US,-2,Coffee & Tea,Google Trends export,Sep 2026,57,97,false
+green tea,US,0,Coffee & Tea,Google Trends export,Oct 2026,54,95,false
+green tea,US,4,Coffee & Tea,Google Trends export,Nov 2026,53,96,true
+oat milk,US,0,Food & Drink,Google Trends export,Nov 2024,50,99,false
+oat milk,US,0,Food & Drink,Google Trends export,Dec 2024,50,99,false
+oat milk,US,0,Food & Drink,Google Trends export,Jan 2025,50,95,false
+oat milk,US,0,Food & Drink,Google Trends export,Feb 2025,47,99,false
+oat milk,US,0,Food & Drink,Google Trends export,Mar 2025,46,97,false
+oat milk,US,0,Food & Drink,Google Trends export,Apr 2025,49,95,false
+oat milk,US,0,Food & Drink,Google Trends export,May 2025,49,99,false
+oat milk,US,0,Food & Drink,Google Trends export,Jun 2025,51,99,false
+oat milk,US,0,Food & Drink,Google Trends export,Jul 2025,53,98,false
+oat milk,US,0,Food & Drink,Google Trends export,Aug 2025,52,97,false
+oat milk,US,0,Food & Drink,Google Trends export,Sep 2025,50,98,false
+oat milk,US,0,Food & Drink,Google Trends export,Oct 2025,49,99,false
+oat milk,US,-6,Food & Drink,Google Trends export,Nov 2025,47,93,false
+oat milk,US,1,Food & Drink,Google Trends export,Dec 2025,49,100,false
+oat milk,US,3,Food & Drink,Google Trends export,Jan 2026,48,98,false
+oat milk,US,-4,Food & Drink,Google Trends export,Feb 2026,52,95,false
+oat milk,US,-2,Food & Drink,Google Trends export,Mar 2026,47,95,false
+oat milk,US,1,Food & Drink,Google Trends export,Apr 2026,47,96,false
+oat milk,US,-3,Food & Drink,Google Trends export,May 2026,46,96,false
+oat milk,US,-1,Food & Drink,Google Trends export,Jun 2026,51,98,false
+oat milk,US,1,Food & Drink,Google Trends export,Jul 2026,55,99,false
+oat milk,US,2,Food & Drink,Google Trends export,Aug 2026,56,99,false
+oat milk,US,-1,Food & Drink,Google Trends export,Sep 2026,53,97,false
+oat milk,US,-2,Food & Drink,Google Trends export,Oct 2026,50,97,false
+oat milk,US,5,Food & Drink,Google Trends export,Nov 2026,47,98,true
+breakfast cereal,US,0,Food & Drink,Google Trends export,Nov 2024,50,93,false
+breakfast cereal,US,0,Food & Drink,Google Trends export,Dec 2024,50,91,false
+breakfast cereal,US,0,Food & Drink,Google Trends export,Jan 2025,50,94,false
+breakfast cereal,US,0,Food & Drink,Google Trends export,Feb 2025,50,94,false
+breakfast cereal,US,0,Food & Drink,Google Trends export,Mar 2025,53,93,false
+breakfast cereal,US,0,Food & Drink,Google Trends export,Apr 2025,47,86,false
+breakfast cereal,US,0,Food & Drink,Google Trends export,May 2025,45,92,false
+breakfast cereal,US,0,Food & Drink,Google Trends export,Jun 2025,47,98,false
+breakfast cereal,US,0,Food & Drink,Google Trends export,Jul 2025,55,91,false
+breakfast cereal,US,0,Food & Drink,Google Trends export,Aug 2025,56,91,false
+breakfast cereal,US,0,Food & Drink,Google Trends export,Sep 2025,51,95,false
+breakfast cereal,US,0,Food & Drink,Google Trends export,Oct 2025,49,94,false
+breakfast cereal,US,0,Food & Drink,Google Trends export,Nov 2025,51,93,false
+breakfast cereal,US,2,Food & Drink,Google Trends export,Dec 2025,52,93,false
+breakfast cereal,US,4,Food & Drink,Google Trends export,Jan 2026,53,98,false
+breakfast cereal,US,1,Food & Drink,Google Trends export,Feb 2026,53,95,false
+breakfast cereal,US,1,Food & Drink,Google Trends export,Mar 2026,55,94,false
+breakfast cereal,US,14,Food & Drink,Google Trends export,Apr 2026,53,100,false
+breakfast cereal,US,2,Food & Drink,Google Trends export,May 2026,51,94,false
+breakfast cereal,US,-5,Food & Drink,Google Trends export,Jun 2026,50,93,false
+breakfast cereal,US,6,Food & Drink,Google Trends export,Jul 2026,47,97,false
+breakfast cereal,US,-2,Food & Drink,Google Trends export,Aug 2026,44,89,false
+breakfast cereal,US,-1,Food & Drink,Google Trends export,Sep 2026,45,94,false
+breakfast cereal,US,1,Food & Drink,Google Trends export,Oct 2026,46,95,false
+breakfast cereal,US,-3,Food & Drink,Google Trends export,Nov 2026,50,90,true
+mindful indulgence,GB,0,Chocolate,Google Trends export,Nov 2024,50,93,false
+mindful indulgence,GB,0,Chocolate,Google Trends export,Dec 2024,50,96,false
+mindful indulgence,GB,0,Chocolate,Google Trends export,Jan 2025,50,95,false
+mindful indulgence,GB,0,Chocolate,Google Trends export,Feb 2025,58,100,false
+mindful indulgence,GB,0,Chocolate,Google Trends export,Mar 2025,52,91,false
+mindful indulgence,GB,0,Chocolate,Google Trends export,Apr 2025,51,94,false
+mindful indulgence,GB,0,Chocolate,Google Trends export,May 2025,39,90,false
+mindful indulgence,GB,0,Chocolate,Google Trends export,Jun 2025,44,93,false
+mindful indulgence,GB,0,Chocolate,Google Trends export,Jul 2025,45,94,false
+mindful indulgence,GB,0,Chocolate,Google Trends export,Aug 2025,57,99,false
+mindful indulgence,GB,0,Chocolate,Google Trends export,Sep 2025,58,96,false
+mindful indulgence,GB,0,Chocolate,Google Trends export,Oct 2025,57,93,false
+mindful indulgence,GB,3,Chocolate,Google Trends export,Nov 2025,49,96,false
+mindful indulgence,GB,-3,Chocolate,Google Trends export,Dec 2025,45,93,false
+mindful indulgence,GB,-4,Chocolate,Google Trends export,Jan 2026,45,91,false
+mindful indulgence,GB,-5,Chocolate,Google Trends export,Feb 2026,46,95,false
+mindful indulgence,GB,1,Chocolate,Google Trends export,Mar 2026,47,92,false
+mindful indulgence,GB,0,Chocolate,Google Trends export,Apr 2026,51,94,false
+mindful indulgence,GB,4,Chocolate,Google Trends export,May 2026,51,94,false
+mindful indulgence,GB,1,Chocolate,Google Trends export,Jun 2026,53,94,false
+mindful indulgence,GB,-1,Chocolate,Google Trends export,Jul 2026,50,93,false
+mindful indulgence,GB,-7,Chocolate,Google Trends export,Aug 2026,49,92,false
+mindful indulgence,GB,3,Chocolate,Google Trends export,Sep 2026,51,99,false
+mindful indulgence,GB,3,Chocolate,Google Trends export,Oct 2026,54,96,false
+mindful indulgence,GB,-2,Chocolate,Google Trends export,Nov 2026,57,94,true
+balanced eating,GB,0,Food & Drink,Google Trends export,Nov 2024,50,100,false
+balanced eating,GB,0,Food & Drink,Google Trends export,Dec 2024,50,94,false
+balanced eating,GB,0,Food & Drink,Google Trends export,Jan 2025,50,99,false
+balanced eating,GB,0,Food & Drink,Google Trends export,Feb 2025,43,97,false
+balanced eating,GB,0,Food & Drink,Google Trends export,Mar 2025,49,94,false
+balanced eating,GB,0,Food & Drink,Google Trends export,Apr 2025,47,97,false
+balanced eating,GB,0,Food & Drink,Google Trends export,May 2025,47,94,false
+balanced eating,GB,0,Food & Drink,Google Trends export,Jun 2025,45,92,false
+balanced eating,GB,0,Food & Drink,Google Trends export,Jul 2025,48,99,false
+balanced eating,GB,0,Food & Drink,Google Trends export,Aug 2025,50,94,false
+balanced eating,GB,0,Food & Drink,Google Trends export,Sep 2025,51,91,false
+balanced eating,GB,0,Food & Drink,Google Trends export,Oct 2025,46,94,false
+balanced eating,GB,-3,Food & Drink,Google Trends export,Nov 2025,48,97,false
+balanced eating,GB,-3,Food & Drink,Google Trends export,Dec 2025,49,91,false
+balanced eating,GB,-3,Food & Drink,Google Trends export,Jan 2026,53,96,false
+balanced eating,GB,1,Food & Drink,Google Trends export,Feb 2026,52,98,false
+balanced eating,GB,1,Food & Drink,Google Trends export,Mar 2026,55,95,false
+balanced eating,GB,-1,Food & Drink,Google Trends export,Apr 2026,53,96,false
+balanced eating,GB,2,Food & Drink,Google Trends export,May 2026,51,96,false
+balanced eating,GB,1,Food & Drink,Google Trends export,Jun 2026,47,93,false
+balanced eating,GB,0,Food & Drink,Google Trends export,Jul 2026,49,99,false
+balanced eating,GB,-1,Food & Drink,Google Trends export,Aug 2026,49,93,false
+balanced eating,GB,3,Food & Drink,Google Trends export,Sep 2026,51,94,false
+balanced eating,GB,4,Food & Drink,Google Trends export,Oct 2026,48,98,false
+balanced eating,GB,-2,Food & Drink,Google Trends export,Nov 2026,51,95,true
+everything in moderation,GB,0,Food & Drink,Google Trends export,Nov 2024,50,96,false
+everything in moderation,GB,0,Food & Drink,Google Trends export,Dec 2024,50,93,false
+everything in moderation,GB,0,Food & Drink,Google Trends export,Jan 2025,50,92,false
+everything in moderation,GB,0,Food & Drink,Google Trends export,Feb 2025,43,92,false
+everything in moderation,GB,0,Food & Drink,Google Trends export,Mar 2025,46,93,false
+everything in moderation,GB,0,Food & Drink,Google Trends export,Apr 2025,50,96,false
+everything in moderation,GB,0,Food & Drink,Google Trends export,May 2025,56,97,false
+everything in moderation,GB,0,Food & Drink,Google Trends export,Jun 2025,60,99,false
+everything in moderation,GB,0,Food & Drink,Google Trends export,Jul 2025,60,100,false
+everything in moderation,GB,0,Food & Drink,Google Trends export,Aug 2025,57,98,false
+everything in moderation,GB,0,Food & Drink,Google Trends export,Sep 2025,49,92,false
+everything in moderation,GB,0,Food & Drink,Google Trends export,Oct 2025,44,97,false
+everything in moderation,GB,2,Food & Drink,Google Trends export,Nov 2025,43,98,false
+everything in moderation,GB,2,Food & Drink,Google Trends export,Dec 2025,50,95,false
+everything in moderation,GB,0,Food & Drink,Google Trends export,Jan 2026,49,92,false
+everything in moderation,GB,5,Food & Drink,Google Trends export,Feb 2026,48,97,false
+everything in moderation,GB,3,Food & Drink,Google Trends export,Mar 2026,47,96,false
+everything in moderation,GB,1,Food & Drink,Google Trends export,Apr 2026,53,97,false
+everything in moderation,GB,-2,Food & Drink,Google Trends export,May 2026,53,95,false
+everything in moderation,GB,-8,Food & Drink,Google Trends export,Jun 2026,49,91,false
+everything in moderation,GB,-6,Food & Drink,Google Trends export,Jul 2026,43,94,false
+everything in moderation,GB,-6,Food & Drink,Google Trends export,Aug 2026,43,92,false
+everything in moderation,GB,2,Food & Drink,Google Trends export,Sep 2026,48,94,false
+everything in moderation,GB,2,Food & Drink,Google Trends export,Oct 2026,53,99,false
+everything in moderation,GB,-3,Food & Drink,Google Trends export,Nov 2026,57,95,true
+guilt free treats,GB,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,75,false
+guilt free treats,GB,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,73,false
+guilt free treats,GB,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,96,false
+guilt free treats,GB,0,Biscuits & Cookies,Google Trends export,Feb 2025,66,80,false
+guilt free treats,GB,0,Biscuits & Cookies,Google Trends export,Mar 2025,67,72,false
+guilt free treats,GB,0,Biscuits & Cookies,Google Trends export,Apr 2025,39,75,false
+guilt free treats,GB,0,Biscuits & Cookies,Google Trends export,May 2025,33,77,false
+guilt free treats,GB,0,Biscuits & Cookies,Google Trends export,Jun 2025,34,72,false
+guilt free treats,GB,0,Biscuits & Cookies,Google Trends export,Jul 2025,47,74,false
+guilt free treats,GB,0,Biscuits & Cookies,Google Trends export,Aug 2025,48,75,false
+guilt free treats,GB,0,Biscuits & Cookies,Google Trends export,Sep 2025,53,79,false
+guilt free treats,GB,0,Biscuits & Cookies,Google Trends export,Oct 2025,56,78,false
+guilt free treats,GB,2,Biscuits & Cookies,Google Trends export,Nov 2025,59,77,false
+guilt free treats,GB,4,Biscuits & Cookies,Google Trends export,Dec 2025,53,77,false
+guilt free treats,GB,4,Biscuits & Cookies,Google Trends export,Jan 2026,65,100,false
+guilt free treats,GB,2,Biscuits & Cookies,Google Trends export,Feb 2026,67,82,false
+guilt free treats,GB,2,Biscuits & Cookies,Google Trends export,Mar 2026,66,74,false
+guilt free treats,GB,2,Biscuits & Cookies,Google Trends export,Apr 2026,36,77,false
+guilt free treats,GB,2,Biscuits & Cookies,Google Trends export,May 2026,31,79,false
+guilt free treats,GB,10,Biscuits & Cookies,Google Trends export,Jun 2026,38,82,false
+guilt free treats,GB,15,Biscuits & Cookies,Google Trends export,Jul 2026,61,89,false
+guilt free treats,GB,13,Biscuits & Cookies,Google Trends export,Aug 2026,69,88,false
+guilt free treats,GB,13,Biscuits & Cookies,Google Trends export,Sep 2026,71,92,false
+guilt free treats,GB,18,Biscuits & Cookies,Google Trends export,Oct 2026,67,96,false
+guilt free treats,GB,19,Biscuits & Cookies,Google Trends export,Nov 2026,67,96,true
+guilt free dessert,GB,0,Chocolate,Google Trends export,Nov 2024,50,70,false
+guilt free dessert,GB,0,Chocolate,Google Trends export,Dec 2024,50,69,false
+guilt free dessert,GB,0,Chocolate,Google Trends export,Jan 2025,50,99,false
+guilt free dessert,GB,0,Chocolate,Google Trends export,Feb 2025,75,79,false
+guilt free dessert,GB,0,Chocolate,Google Trends export,Mar 2025,76,69,false
+guilt free dessert,GB,0,Chocolate,Google Trends export,Apr 2025,35,67,false
+guilt free dessert,GB,0,Chocolate,Google Trends export,May 2025,21,68,false
+guilt free dessert,GB,0,Chocolate,Google Trends export,Jun 2025,21,69,false
+guilt free dessert,GB,0,Chocolate,Google Trends export,Jul 2025,45,71,false
+guilt free dessert,GB,0,Chocolate,Google Trends export,Aug 2025,56,73,false
+guilt free dessert,GB,0,Chocolate,Google Trends export,Sep 2025,56,69,false
+guilt free dessert,GB,0,Chocolate,Google Trends export,Oct 2025,53,71,false
+guilt free dessert,GB,0,Chocolate,Google Trends export,Nov 2025,48,70,false
+guilt free dessert,GB,2,Chocolate,Google Trends export,Dec 2025,49,71,false
+guilt free dessert,GB,1,Chocolate,Google Trends export,Jan 2026,69,100,false
+guilt free dessert,GB,-1,Chocolate,Google Trends export,Feb 2026,76,78,false
+guilt free dessert,GB,-2,Chocolate,Google Trends export,Mar 2026,72,67,false
+guilt free dessert,GB,2,Chocolate,Google Trends export,Apr 2026,32,69,false
+guilt free dessert,GB,6,Chocolate,Google Trends export,May 2026,24,74,false
+guilt free dessert,GB,8,Chocolate,Google Trends export,Jun 2026,33,77,false
+guilt free dessert,GB,9,Chocolate,Google Trends export,Jul 2026,61,80,false
+guilt free dessert,GB,14,Chocolate,Google Trends export,Aug 2026,73,87,false
+guilt free dessert,GB,24,Chocolate,Google Trends export,Sep 2026,77,93,false
+guilt free dessert,GB,25,Chocolate,Google Trends export,Oct 2026,80,96,false
+guilt free dessert,GB,26,Chocolate,Google Trends export,Nov 2026,77,96,true
+sugar free candy,GB,0,Chocolate,Google Trends export,Nov 2024,50,75,false
+sugar free candy,GB,0,Chocolate,Google Trends export,Dec 2024,50,75,false
+sugar free candy,GB,0,Chocolate,Google Trends export,Jan 2025,50,100,false
+sugar free candy,GB,0,Chocolate,Google Trends export,Feb 2025,68,77,false
+sugar free candy,GB,0,Chocolate,Google Trends export,Mar 2025,67,74,false
+sugar free candy,GB,0,Chocolate,Google Trends export,Apr 2025,33,73,false
+sugar free candy,GB,0,Chocolate,Google Trends export,May 2025,28,72,false
+sugar free candy,GB,0,Chocolate,Google Trends export,Jun 2025,29,75,false
+sugar free candy,GB,0,Chocolate,Google Trends export,Jul 2025,48,74,false
+sugar free candy,GB,0,Chocolate,Google Trends export,Aug 2025,53,74,false
+sugar free candy,GB,0,Chocolate,Google Trends export,Sep 2025,53,76,false
+sugar free candy,GB,0,Chocolate,Google Trends export,Oct 2025,51,73,false
+sugar free candy,GB,1,Chocolate,Google Trends export,Nov 2025,51,76,false
+sugar free candy,GB,-3,Chocolate,Google Trends export,Dec 2025,48,72,false
+sugar free candy,GB,-4,Chocolate,Google Trends export,Jan 2026,64,96,false
+sugar free candy,GB,5,Chocolate,Google Trends export,Feb 2026,67,82,false
+sugar free candy,GB,-3,Chocolate,Google Trends export,Mar 2026,69,71,false
+sugar free candy,GB,0,Chocolate,Google Trends export,Apr 2026,38,73,false
+sugar free candy,GB,7,Chocolate,Google Trends export,May 2026,32,79,false
+sugar free candy,GB,7,Chocolate,Google Trends export,Jun 2026,40,82,false
+sugar free candy,GB,11,Chocolate,Google Trends export,Jul 2026,63,85,false
+sugar free candy,GB,12,Chocolate,Google Trends export,Aug 2026,70,86,false
+sugar free candy,GB,15,Chocolate,Google Trends export,Sep 2026,69,91,false
+sugar free candy,GB,23,Chocolate,Google Trends export,Oct 2026,68,96,false
+sugar free candy,GB,19,Chocolate,Google Trends export,Nov 2026,69,95,true
+low calorie snacks,GB,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,74,false
+low calorie snacks,GB,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,72,false
+low calorie snacks,GB,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,100,false
+low calorie snacks,GB,0,Biscuits & Cookies,Google Trends export,Feb 2025,71,82,false
+low calorie snacks,GB,0,Biscuits & Cookies,Google Trends export,Mar 2025,77,78,false
+low calorie snacks,GB,0,Biscuits & Cookies,Google Trends export,Apr 2025,43,75,false
+low calorie snacks,GB,0,Biscuits & Cookies,Google Trends export,May 2025,32,74,false
+low calorie snacks,GB,0,Biscuits & Cookies,Google Trends export,Jun 2025,24,72,false
+low calorie snacks,GB,0,Biscuits & Cookies,Google Trends export,Jul 2025,40,74,false
+low calorie snacks,GB,0,Biscuits & Cookies,Google Trends export,Aug 2025,45,74,false
+low calorie snacks,GB,0,Biscuits & Cookies,Google Trends export,Sep 2025,51,74,false
+low calorie snacks,GB,0,Biscuits & Cookies,Google Trends export,Oct 2025,51,74,false
+low calorie snacks,GB,-1,Biscuits & Cookies,Google Trends export,Nov 2025,51,73,false
+low calorie snacks,GB,3,Biscuits & Cookies,Google Trends export,Dec 2025,50,75,false
+low calorie snacks,GB,-2,Biscuits & Cookies,Google Trends export,Jan 2026,66,98,false
+low calorie snacks,GB,-3,Biscuits & Cookies,Google Trends export,Feb 2026,71,79,false
+low calorie snacks,GB,-1,Biscuits & Cookies,Google Trends export,Mar 2026,71,77,false
+low calorie snacks,GB,2,Biscuits & Cookies,Google Trends export,Apr 2026,41,77,false
+low calorie snacks,GB,5,Biscuits & Cookies,Google Trends export,May 2026,37,79,false
+low calorie snacks,GB,9,Biscuits & Cookies,Google Trends export,Jun 2026,39,81,false
+low calorie snacks,GB,9,Biscuits & Cookies,Google Trends export,Jul 2026,57,83,false
+low calorie snacks,GB,18,Biscuits & Cookies,Google Trends export,Aug 2026,65,92,false
+low calorie snacks,GB,14,Biscuits & Cookies,Google Trends export,Sep 2026,67,88,false
+low calorie snacks,GB,23,Biscuits & Cookies,Google Trends export,Oct 2026,73,97,false
+low calorie snacks,GB,22,Biscuits & Cookies,Google Trends export,Nov 2026,66,95,true
+treat yourself,GB,0,Chocolate,Google Trends export,Nov 2024,50,82,false
+treat yourself,GB,0,Chocolate,Google Trends export,Dec 2024,50,100,false
+treat yourself,GB,0,Chocolate,Google Trends export,Jan 2025,50,85,false
+treat yourself,GB,0,Chocolate,Google Trends export,Feb 2025,70,91,false
+treat yourself,GB,0,Chocolate,Google Trends export,Mar 2025,41,84,false
+treat yourself,GB,0,Chocolate,Google Trends export,Apr 2025,42,80,false
+treat yourself,GB,0,Chocolate,Google Trends export,May 2025,33,86,false
+treat yourself,GB,0,Chocolate,Google Trends export,Jun 2025,41,80,false
+treat yourself,GB,0,Chocolate,Google Trends export,Jul 2025,47,85,false
+treat yourself,GB,0,Chocolate,Google Trends export,Aug 2025,49,83,false
+treat yourself,GB,0,Chocolate,Google Trends export,Sep 2025,53,82,false
+treat yourself,GB,0,Chocolate,Google Trends export,Oct 2025,48,83,false
+treat yourself,GB,1,Chocolate,Google Trends export,Nov 2025,50,83,false
+treat yourself,GB,-4,Chocolate,Google Trends export,Dec 2025,58,96,false
+treat yourself,GB,-1,Chocolate,Google Trends export,Jan 2026,60,84,false
+treat yourself,GB,-1,Chocolate,Google Trends export,Feb 2026,65,90,false
+treat yourself,GB,-1,Chocolate,Google Trends export,Mar 2026,47,83,false
+treat yourself,GB,-2,Chocolate,Google Trends export,Apr 2026,42,78,false
+treat yourself,GB,-1,Chocolate,Google Trends export,May 2026,34,85,false
+treat yourself,GB,1,Chocolate,Google Trends export,Jun 2026,41,81,false
+treat yourself,GB,-8,Chocolate,Google Trends export,Jul 2026,45,77,false
+treat yourself,GB,-8,Chocolate,Google Trends export,Aug 2026,41,75,false
+treat yourself,GB,0,Chocolate,Google Trends export,Sep 2026,43,82,false
+treat yourself,GB,-6,Chocolate,Google Trends export,Oct 2026,44,77,false
+treat yourself,GB,-2,Chocolate,Google Trends export,Nov 2026,55,81,true
+small indulgences,GB,0,Chocolate,Google Trends export,Nov 2024,50,89,false
+small indulgences,GB,0,Chocolate,Google Trends export,Dec 2024,50,97,false
+small indulgences,GB,0,Chocolate,Google Trends export,Jan 2025,50,90,false
+small indulgences,GB,0,Chocolate,Google Trends export,Feb 2025,60,95,false
+small indulgences,GB,0,Chocolate,Google Trends export,Mar 2025,49,93,false
+small indulgences,GB,0,Chocolate,Google Trends export,Apr 2025,49,87,false
+small indulgences,GB,0,Chocolate,Google Trends export,May 2025,39,86,false
+small indulgences,GB,0,Chocolate,Google Trends export,Jun 2025,39,88,false
+small indulgences,GB,0,Chocolate,Google Trends export,Jul 2025,41,87,false
+small indulgences,GB,0,Chocolate,Google Trends export,Aug 2025,49,89,false
+small indulgences,GB,0,Chocolate,Google Trends export,Sep 2025,53,90,false
+small indulgences,GB,0,Chocolate,Google Trends export,Oct 2025,55,89,false
+small indulgences,GB,-2,Chocolate,Google Trends export,Nov 2025,51,87,false
+small indulgences,GB,3,Chocolate,Google Trends export,Dec 2025,57,100,false
+small indulgences,GB,-3,Chocolate,Google Trends export,Jan 2026,54,87,false
+small indulgences,GB,0,Chocolate,Google Trends export,Feb 2026,61,95,false
+small indulgences,GB,-3,Chocolate,Google Trends export,Mar 2026,47,90,false
+small indulgences,GB,2,Chocolate,Google Trends export,Apr 2026,50,89,false
+small indulgences,GB,-1,Chocolate,Google Trends export,May 2026,38,85,false
+small indulgences,GB,-1,Chocolate,Google Trends export,Jun 2026,43,87,false
+small indulgences,GB,-1,Chocolate,Google Trends export,Jul 2026,39,86,false
+small indulgences,GB,0,Chocolate,Google Trends export,Aug 2026,49,89,false
+small indulgences,GB,-4,Chocolate,Google Trends export,Sep 2026,50,86,false
+small indulgences,GB,-3,Chocolate,Google Trends export,Oct 2026,52,86,false
+small indulgences,GB,-1,Chocolate,Google Trends export,Nov 2026,47,86,true
+portion control snacks,GB,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,95,false
+portion control snacks,GB,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,90,false
+portion control snacks,GB,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,96,false
+portion control snacks,GB,0,Biscuits & Cookies,Google Trends export,Feb 2025,49,98,false
+portion control snacks,GB,0,Biscuits & Cookies,Google Trends export,Mar 2025,59,97,false
+portion control snacks,GB,0,Biscuits & Cookies,Google Trends export,Apr 2025,54,92,false
+portion control snacks,GB,0,Biscuits & Cookies,Google Trends export,May 2025,51,96,false
+portion control snacks,GB,0,Biscuits & Cookies,Google Trends export,Jun 2025,47,98,false
+portion control snacks,GB,0,Biscuits & Cookies,Google Trends export,Jul 2025,49,91,false
+portion control snacks,GB,0,Biscuits & Cookies,Google Trends export,Aug 2025,48,93,false
+portion control snacks,GB,0,Biscuits & Cookies,Google Trends export,Sep 2025,43,92,false
+portion control snacks,GB,0,Biscuits & Cookies,Google Trends export,Oct 2025,45,92,false
+portion control snacks,GB,5,Biscuits & Cookies,Google Trends export,Nov 2025,51,100,false
+portion control snacks,GB,7,Biscuits & Cookies,Google Trends export,Dec 2025,59,97,false
+portion control snacks,GB,-3,Biscuits & Cookies,Google Trends export,Jan 2026,59,93,false
+portion control snacks,GB,-6,Biscuits & Cookies,Google Trends export,Feb 2026,49,92,false
+portion control snacks,GB,-2,Biscuits & Cookies,Google Trends export,Mar 2026,44,95,false
+portion control snacks,GB,6,Biscuits & Cookies,Google Trends export,Apr 2026,47,98,false
+portion control snacks,GB,-3,Biscuits & Cookies,Google Trends export,May 2026,53,93,false
+portion control snacks,GB,-1,Biscuits & Cookies,Google Trends export,Jun 2026,55,97,false
+portion control snacks,GB,7,Biscuits & Cookies,Google Trends export,Jul 2026,52,98,false
+portion control snacks,GB,6,Biscuits & Cookies,Google Trends export,Aug 2026,55,99,false
+portion control snacks,GB,5,Biscuits & Cookies,Google Trends export,Sep 2026,54,97,false
+portion control snacks,GB,3,Biscuits & Cookies,Google Trends export,Oct 2026,52,95,false
+portion control snacks,GB,-6,Biscuits & Cookies,Google Trends export,Nov 2026,45,94,true
+mini chocolate bars,GB,0,Chocolate,Google Trends export,Nov 2024,50,88,false
+mini chocolate bars,GB,0,Chocolate,Google Trends export,Dec 2024,50,92,false
+mini chocolate bars,GB,0,Chocolate,Google Trends export,Jan 2025,50,88,false
+mini chocolate bars,GB,0,Chocolate,Google Trends export,Feb 2025,54,90,false
+mini chocolate bars,GB,0,Chocolate,Google Trends export,Mar 2025,49,90,false
+mini chocolate bars,GB,0,Chocolate,Google Trends export,Apr 2025,53,93,false
+mini chocolate bars,GB,0,Chocolate,Google Trends export,May 2025,57,97,false
+mini chocolate bars,GB,0,Chocolate,Google Trends export,Jun 2025,60,93,false
+mini chocolate bars,GB,0,Chocolate,Google Trends export,Jul 2025,55,91,false
+mini chocolate bars,GB,0,Chocolate,Google Trends export,Aug 2025,47,92,false
+mini chocolate bars,GB,0,Chocolate,Google Trends export,Sep 2025,45,93,false
+mini chocolate bars,GB,0,Chocolate,Google Trends export,Oct 2025,49,95,false
+mini chocolate bars,GB,2,Chocolate,Google Trends export,Nov 2025,51,90,false
+mini chocolate bars,GB,4,Chocolate,Google Trends export,Dec 2025,53,96,false
+mini chocolate bars,GB,7,Chocolate,Google Trends export,Jan 2026,51,95,false
+mini chocolate bars,GB,10,Chocolate,Google Trends export,Feb 2026,59,100,false
+mini chocolate bars,GB,6,Chocolate,Google Trends export,Mar 2026,57,96,false
+mini chocolate bars,GB,-4,Chocolate,Google Trends export,Apr 2026,53,89,false
+mini chocolate bars,GB,-9,Chocolate,Google Trends export,May 2026,38,88,false
+mini chocolate bars,GB,2,Chocolate,Google Trends export,Jun 2026,37,95,false
+mini chocolate bars,GB,-6,Chocolate,Google Trends export,Jul 2026,39,85,false
+mini chocolate bars,GB,4,Chocolate,Google Trends export,Aug 2026,52,96,false
+mini chocolate bars,GB,3,Chocolate,Google Trends export,Sep 2026,53,96,false
+mini chocolate bars,GB,-2,Chocolate,Google Trends export,Oct 2026,61,93,false
+mini chocolate bars,GB,2,Chocolate,Google Trends export,Nov 2026,53,92,true
+dark chocolate benefits,GB,0,Chocolate,Google Trends export,Nov 2024,50,81,false
+dark chocolate benefits,GB,0,Chocolate,Google Trends export,Dec 2024,50,79,false
+dark chocolate benefits,GB,0,Chocolate,Google Trends export,Jan 2025,50,99,false
+dark chocolate benefits,GB,0,Chocolate,Google Trends export,Feb 2025,66,89,false
+dark chocolate benefits,GB,0,Chocolate,Google Trends export,Mar 2025,69,81,false
+dark chocolate benefits,GB,0,Chocolate,Google Trends export,Apr 2025,46,83,false
+dark chocolate benefits,GB,0,Chocolate,Google Trends export,May 2025,35,80,false
+dark chocolate benefits,GB,0,Chocolate,Google Trends export,Jun 2025,34,82,false
+dark chocolate benefits,GB,0,Chocolate,Google Trends export,Jul 2025,44,82,false
+dark chocolate benefits,GB,0,Chocolate,Google Trends export,Aug 2025,51,82,false
+dark chocolate benefits,GB,0,Chocolate,Google Trends export,Sep 2025,50,81,false
+dark chocolate benefits,GB,0,Chocolate,Google Trends export,Oct 2025,53,86,false
+dark chocolate benefits,GB,1,Chocolate,Google Trends export,Nov 2025,52,82,false
+dark chocolate benefits,GB,1,Chocolate,Google Trends export,Dec 2025,52,80,false
+dark chocolate benefits,GB,1,Chocolate,Google Trends export,Jan 2026,59,100,false
+dark chocolate benefits,GB,-1,Chocolate,Google Trends export,Feb 2026,63,88,false
+dark chocolate benefits,GB,0,Chocolate,Google Trends export,Mar 2026,64,81,false
+dark chocolate benefits,GB,-3,Chocolate,Google Trends export,Apr 2026,41,80,false
+dark chocolate benefits,GB,0,Chocolate,Google Trends export,May 2026,32,80,false
+dark chocolate benefits,GB,2,Chocolate,Google Trends export,Jun 2026,33,84,false
+dark chocolate benefits,GB,-2,Chocolate,Google Trends export,Jul 2026,47,80,false
+dark chocolate benefits,GB,3,Chocolate,Google Trends export,Aug 2026,55,85,false
+dark chocolate benefits,GB,5,Chocolate,Google Trends export,Sep 2026,55,86,false
+dark chocolate benefits,GB,4,Chocolate,Google Trends export,Oct 2026,61,90,false
+dark chocolate benefits,GB,4,Chocolate,Google Trends export,Nov 2026,59,86,true
+dark chocolate,GB,0,Chocolate,Google Trends export,Nov 2024,50,76,false
+dark chocolate,GB,0,Chocolate,Google Trends export,Dec 2024,50,100,false
+dark chocolate,GB,0,Chocolate,Google Trends export,Jan 2025,50,64,false
+dark chocolate,GB,0,Chocolate,Google Trends export,Feb 2025,65,86,false
+dark chocolate,GB,0,Chocolate,Google Trends export,Mar 2025,17,65,false
+dark chocolate,GB,0,Chocolate,Google Trends export,Apr 2025,36,68,false
+dark chocolate,GB,0,Chocolate,Google Trends export,May 2025,14,63,false
+dark chocolate,GB,0,Chocolate,Google Trends export,Jun 2025,36,63,false
+dark chocolate,GB,0,Chocolate,Google Trends export,Jul 2025,33,68,false
+dark chocolate,GB,0,Chocolate,Google Trends export,Aug 2025,49,64,false
+dark chocolate,GB,0,Chocolate,Google Trends export,Sep 2025,53,66,false
+dark chocolate,GB,0,Chocolate,Google Trends export,Oct 2025,59,77,false
+dark chocolate,GB,3,Chocolate,Google Trends export,Nov 2025,68,79,false
+dark chocolate,GB,-1,Chocolate,Google Trends export,Dec 2025,88,99,false
+dark chocolate,GB,-1,Chocolate,Google Trends export,Jan 2026,73,63,false
+dark chocolate,GB,1,Chocolate,Google Trends export,Feb 2026,68,87,false
+dark chocolate,GB,3,Chocolate,Google Trends export,Mar 2026,25,68,false
+dark chocolate,GB,1,Chocolate,Google Trends export,Apr 2026,39,69,false
+dark chocolate,GB,2,Chocolate,Google Trends export,May 2026,19,65,false
+dark chocolate,GB,-5,Chocolate,Google Trends export,Jun 2026,33,58,false
+dark chocolate,GB,-12,Chocolate,Google Trends export,Jul 2026,20,56,false
+dark chocolate,GB,-14,Chocolate,Google Trends export,Aug 2026,25,50,false
+dark chocolate,GB,-19,Chocolate,Google Trends export,Sep 2026,24,47,false
+dark chocolate,GB,-32,Chocolate,Google Trends export,Oct 2026,25,45,false
+dark chocolate,GB,-32,Chocolate,Google Trends export,Nov 2026,33,47,true
+chocolate gift box,GB,0,Chocolate,Google Trends export,Nov 2024,50,78,false
+chocolate gift box,GB,0,Chocolate,Google Trends export,Dec 2024,50,100,false
+chocolate gift box,GB,0,Chocolate,Google Trends export,Jan 2025,50,73,false
+chocolate gift box,GB,0,Chocolate,Google Trends export,Feb 2025,65,84,false
+chocolate gift box,GB,0,Chocolate,Google Trends export,Mar 2025,20,65,false
+chocolate gift box,GB,0,Chocolate,Google Trends export,Apr 2025,24,63,false
+chocolate gift box,GB,0,Chocolate,Google Trends export,May 2025,7,65,false
+chocolate gift box,GB,0,Chocolate,Google Trends export,Jun 2025,33,68,false
+chocolate gift box,GB,0,Chocolate,Google Trends export,Jul 2025,45,71,false
+chocolate gift box,GB,0,Chocolate,Google Trends export,Aug 2025,61,70,false
+chocolate gift box,GB,0,Chocolate,Google Trends export,Sep 2025,57,66,false
+chocolate gift box,GB,0,Chocolate,Google Trends export,Oct 2025,51,70,false
+chocolate gift box,GB,-1,Chocolate,Google Trends export,Nov 2025,53,77,false
+chocolate gift box,GB,-4,Chocolate,Google Trends export,Dec 2025,74,96,false
+chocolate gift box,GB,-3,Chocolate,Google Trends export,Jan 2026,75,70,false
+chocolate gift box,GB,-1,Chocolate,Google Trends export,Feb 2026,74,83,false
+chocolate gift box,GB,5,Chocolate,Google Trends export,Mar 2026,37,70,false
+chocolate gift box,GB,3,Chocolate,Google Trends export,Apr 2026,34,66,false
+chocolate gift box,GB,-1,Chocolate,Google Trends export,May 2026,17,64,false
+chocolate gift box,GB,-10,Chocolate,Google Trends export,Jun 2026,27,58,false
+chocolate gift box,GB,-19,Chocolate,Google Trends export,Jul 2026,20,52,false
+chocolate gift box,GB,-23,Chocolate,Google Trends export,Aug 2026,21,47,false
+chocolate gift box,GB,-15,Chocolate,Google Trends export,Sep 2026,25,51,false
+chocolate gift box,GB,-20,Chocolate,Google Trends export,Oct 2026,33,50,false
+chocolate gift box,GB,-25,Chocolate,Google Trends export,Nov 2026,47,52,true
+dessert after dinner,GB,0,Chocolate,Google Trends export,Nov 2024,50,74,false
+dessert after dinner,GB,0,Chocolate,Google Trends export,Dec 2024,50,98,false
+dessert after dinner,GB,0,Chocolate,Google Trends export,Jan 2025,50,68,false
+dessert after dinner,GB,0,Chocolate,Google Trends export,Feb 2025,67,81,false
+dessert after dinner,GB,0,Chocolate,Google Trends export,Mar 2025,20,64,false
+dessert after dinner,GB,0,Chocolate,Google Trends export,Apr 2025,29,64,false
+dessert after dinner,GB,0,Chocolate,Google Trends export,May 2025,14,65,false
+dessert after dinner,GB,0,Chocolate,Google Trends export,Jun 2025,41,71,false
+dessert after dinner,GB,0,Chocolate,Google Trends export,Jul 2025,47,69,false
+dessert after dinner,GB,0,Chocolate,Google Trends export,Aug 2025,61,69,false
+dessert after dinner,GB,0,Chocolate,Google Trends export,Sep 2025,53,66,false
+dessert after dinner,GB,0,Chocolate,Google Trends export,Oct 2025,53,74,false
+dessert after dinner,GB,-1,Chocolate,Google Trends export,Nov 2025,53,73,false
+dessert after dinner,GB,2,Chocolate,Google Trends export,Dec 2025,79,100,false
+dessert after dinner,GB,-4,Chocolate,Google Trends export,Jan 2026,69,64,false
+dessert after dinner,GB,2,Chocolate,Google Trends export,Feb 2026,73,83,false
+dessert after dinner,GB,4,Chocolate,Google Trends export,Mar 2026,29,68,false
+dessert after dinner,GB,4,Chocolate,Google Trends export,Apr 2026,38,68,false
+dessert after dinner,GB,-2,Chocolate,Google Trends export,May 2026,18,63,false
+dessert after dinner,GB,-12,Chocolate,Google Trends export,Jun 2026,33,59,false
+dessert after dinner,GB,-17,Chocolate,Google Trends export,Jul 2026,20,52,false
+dessert after dinner,GB,-17,Chocolate,Google Trends export,Aug 2026,26,52,false
+dessert after dinner,GB,-23,Chocolate,Google Trends export,Sep 2026,21,43,false
+dessert after dinner,GB,-26,Chocolate,Google Trends export,Oct 2026,29,48,false
+dessert after dinner,GB,-22,Chocolate,Google Trends export,Nov 2026,36,51,true
+cookie recipes,GB,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,76,false
+cookie recipes,GB,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,99,false
+cookie recipes,GB,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,71,false
+cookie recipes,GB,0,Biscuits & Cookies,Google Trends export,Feb 2025,69,87,false
+cookie recipes,GB,0,Biscuits & Cookies,Google Trends export,Mar 2025,28,71,false
+cookie recipes,GB,0,Biscuits & Cookies,Google Trends export,Apr 2025,42,76,false
+cookie recipes,GB,0,Biscuits & Cookies,Google Trends export,May 2025,26,74,false
+cookie recipes,GB,0,Biscuits & Cookies,Google Trends export,Jun 2025,45,72,false
+cookie recipes,GB,0,Biscuits & Cookies,Google Trends export,Jul 2025,39,71,false
+cookie recipes,GB,0,Biscuits & Cookies,Google Trends export,Aug 2025,47,73,false
+cookie recipes,GB,0,Biscuits & Cookies,Google Trends export,Sep 2025,46,72,false
+cookie recipes,GB,0,Biscuits & Cookies,Google Trends export,Oct 2025,53,76,false
+cookie recipes,GB,6,Biscuits & Cookies,Google Trends export,Nov 2025,59,82,false
+cookie recipes,GB,1,Biscuits & Cookies,Google Trends export,Dec 2025,78,100,false
+cookie recipes,GB,2,Biscuits & Cookies,Google Trends export,Jan 2026,73,73,false
+cookie recipes,GB,1,Biscuits & Cookies,Google Trends export,Feb 2026,71,88,false
+cookie recipes,GB,1,Biscuits & Cookies,Google Trends export,Mar 2026,33,72,false
+cookie recipes,GB,-4,Biscuits & Cookies,Google Trends export,Apr 2026,35,72,false
+cookie recipes,GB,-6,Biscuits & Cookies,Google Trends export,May 2026,17,68,false
+cookie recipes,GB,-5,Biscuits & Cookies,Google Trends export,Jun 2026,33,67,false
+cookie recipes,GB,-9,Biscuits & Cookies,Google Trends export,Jul 2026,27,62,false
+cookie recipes,GB,-12,Biscuits & Cookies,Google Trends export,Aug 2026,35,61,false
+cookie recipes,GB,-17,Biscuits & Cookies,Google Trends export,Sep 2026,31,55,false
+cookie recipes,GB,-20,Biscuits & Cookies,Google Trends export,Oct 2026,33,56,false
+cookie recipes,GB,-22,Biscuits & Cookies,Google Trends export,Nov 2026,37,60,true
+cookies with coffee,GB,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,81,false
+cookies with coffee,GB,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,95,false
+cookies with coffee,GB,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,70,false
+cookies with coffee,GB,0,Biscuits & Cookies,Google Trends export,Feb 2025,54,84,false
+cookies with coffee,GB,0,Biscuits & Cookies,Google Trends export,Mar 2025,26,74,false
+cookies with coffee,GB,0,Biscuits & Cookies,Google Trends export,Apr 2025,37,68,false
+cookies with coffee,GB,0,Biscuits & Cookies,Google Trends export,May 2025,25,69,false
+cookies with coffee,GB,0,Biscuits & Cookies,Google Trends export,Jun 2025,35,69,false
+cookies with coffee,GB,0,Biscuits & Cookies,Google Trends export,Jul 2025,38,70,false
+cookies with coffee,GB,0,Biscuits & Cookies,Google Trends export,Aug 2025,49,71,false
+cookies with coffee,GB,0,Biscuits & Cookies,Google Trends export,Sep 2025,54,71,false
+cookies with coffee,GB,0,Biscuits & Cookies,Google Trends export,Oct 2025,55,73,false
+cookies with coffee,GB,-3,Biscuits & Cookies,Google Trends export,Nov 2025,58,78,false
+cookies with coffee,GB,5,Biscuits & Cookies,Google Trends export,Dec 2025,76,100,false
+cookies with coffee,GB,1,Biscuits & Cookies,Google Trends export,Jan 2026,73,71,false
+cookies with coffee,GB,1,Biscuits & Cookies,Google Trends export,Feb 2026,73,85,false
+cookies with coffee,GB,-4,Biscuits & Cookies,Google Trends export,Mar 2026,33,70,false
+cookies with coffee,GB,4,Biscuits & Cookies,Google Trends export,Apr 2026,35,72,false
+cookies with coffee,GB,-1,Biscuits & Cookies,Google Trends export,May 2026,19,68,false
+cookies with coffee,GB,-5,Biscuits & Cookies,Google Trends export,Jun 2026,35,64,false
+cookies with coffee,GB,-8,Biscuits & Cookies,Google Trends export,Jul 2026,28,62,false
+cookies with coffee,GB,-14,Biscuits & Cookies,Google Trends export,Aug 2026,32,57,false
+cookies with coffee,GB,-16,Biscuits & Cookies,Google Trends export,Sep 2026,30,55,false
+cookies with coffee,GB,-16,Biscuits & Cookies,Google Trends export,Oct 2026,33,57,false
+cookies with coffee,GB,-20,Biscuits & Cookies,Google Trends export,Nov 2026,41,58,true
+cream biscuits,GB,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,78,false
+cream biscuits,GB,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,99,false
+cream biscuits,GB,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,70,false
+cream biscuits,GB,0,Biscuits & Cookies,Google Trends export,Feb 2025,64,86,false
+cream biscuits,GB,0,Biscuits & Cookies,Google Trends export,Mar 2025,23,69,false
+cream biscuits,GB,0,Biscuits & Cookies,Google Trends export,Apr 2025,36,71,false
+cream biscuits,GB,0,Biscuits & Cookies,Google Trends export,May 2025,20,70,false
+cream biscuits,GB,0,Biscuits & Cookies,Google Trends export,Jun 2025,40,69,false
+cream biscuits,GB,0,Biscuits & Cookies,Google Trends export,Jul 2025,37,68,false
+cream biscuits,GB,0,Biscuits & Cookies,Google Trends export,Aug 2025,47,68,false
+cream biscuits,GB,0,Biscuits & Cookies,Google Trends export,Sep 2025,50,74,false
+cream biscuits,GB,0,Biscuits & Cookies,Google Trends export,Oct 2025,56,74,false
+cream biscuits,GB,-2,Biscuits & Cookies,Google Trends export,Nov 2025,63,76,false
+cream biscuits,GB,1,Biscuits & Cookies,Google Trends export,Dec 2025,77,100,false
+cream biscuits,GB,0,Biscuits & Cookies,Google Trends export,Jan 2026,70,70,false
+cream biscuits,GB,-1,Biscuits & Cookies,Google Trends export,Feb 2026,71,85,false
+cream biscuits,GB,1,Biscuits & Cookies,Google Trends export,Mar 2026,33,70,false
+cream biscuits,GB,0,Biscuits & Cookies,Google Trends export,Apr 2026,37,71,false
+cream biscuits,GB,-9,Biscuits & Cookies,Google Trends export,May 2026,15,61,false
+cream biscuits,GB,-8,Biscuits & Cookies,Google Trends export,Jun 2026,29,61,false
+cream biscuits,GB,-16,Biscuits & Cookies,Google Trends export,Jul 2026,15,52,false
+cream biscuits,GB,-17,Biscuits & Cookies,Google Trends export,Aug 2026,25,51,false
+cream biscuits,GB,-26,Biscuits & Cookies,Google Trends export,Sep 2026,22,48,false
+cream biscuits,GB,-25,Biscuits & Cookies,Google Trends export,Oct 2026,33,49,false
+cream biscuits,GB,-24,Biscuits & Cookies,Google Trends export,Nov 2026,40,52,true
+whole grain biscuits,GB,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,75,false
+whole grain biscuits,GB,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,82,false
+whole grain biscuits,GB,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,100,false
+whole grain biscuits,GB,0,Biscuits & Cookies,Google Trends export,Feb 2025,76,82,false
+whole grain biscuits,GB,0,Biscuits & Cookies,Google Trends export,Mar 2025,68,81,false
+whole grain biscuits,GB,0,Biscuits & Cookies,Google Trends export,Apr 2025,39,77,false
+whole grain biscuits,GB,0,Biscuits & Cookies,Google Trends export,May 2025,34,82,false
+whole grain biscuits,GB,0,Biscuits & Cookies,Google Trends export,Jun 2025,35,82,false
+whole grain biscuits,GB,0,Biscuits & Cookies,Google Trends export,Jul 2025,53,81,false
+whole grain biscuits,GB,0,Biscuits & Cookies,Google Trends export,Aug 2025,50,77,false
+whole grain biscuits,GB,0,Biscuits & Cookies,Google Trends export,Sep 2025,45,76,false
+whole grain biscuits,GB,0,Biscuits & Cookies,Google Trends export,Oct 2025,41,78,false
+whole grain biscuits,GB,7,Biscuits & Cookies,Google Trends export,Nov 2025,47,82,false
+whole grain biscuits,GB,-1,Biscuits & Cookies,Google Trends export,Dec 2025,55,81,false
+whole grain biscuits,GB,-3,Biscuits & Cookies,Google Trends export,Jan 2026,69,97,false
+whole grain biscuits,GB,-3,Biscuits & Cookies,Google Trends export,Feb 2026,64,79,false
+whole grain biscuits,GB,-7,Biscuits & Cookies,Google Trends export,Mar 2026,56,74,false
+whole grain biscuits,GB,2,Biscuits & Cookies,Google Trends export,Apr 2026,31,79,false
+whole grain biscuits,GB,-5,Biscuits & Cookies,Google Trends export,May 2026,32,77,false
+whole grain biscuits,GB,-4,Biscuits & Cookies,Google Trends export,Jun 2026,39,78,false
+whole grain biscuits,GB,0,Biscuits & Cookies,Google Trends export,Jul 2026,53,81,false
+whole grain biscuits,GB,5,Biscuits & Cookies,Google Trends export,Aug 2026,57,82,false
+whole grain biscuits,GB,8,Biscuits & Cookies,Google Trends export,Sep 2026,59,84,false
+whole grain biscuits,GB,6,Biscuits & Cookies,Google Trends export,Oct 2026,59,84,false
+whole grain biscuits,GB,2,Biscuits & Cookies,Google Trends export,Nov 2026,57,84,true
+healthy snacks,GB,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,79,false
+healthy snacks,GB,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,78,false
+healthy snacks,GB,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,99,false
+healthy snacks,GB,0,Biscuits & Cookies,Google Trends export,Feb 2025,67,86,false
+healthy snacks,GB,0,Biscuits & Cookies,Google Trends export,Mar 2025,69,79,false
+healthy snacks,GB,0,Biscuits & Cookies,Google Trends export,Apr 2025,39,74,false
+healthy snacks,GB,0,Biscuits & Cookies,Google Trends export,May 2025,30,80,false
+healthy snacks,GB,0,Biscuits & Cookies,Google Trends export,Jun 2025,32,83,false
+healthy snacks,GB,0,Biscuits & Cookies,Google Trends export,Jul 2025,53,80,false
+healthy snacks,GB,0,Biscuits & Cookies,Google Trends export,Aug 2025,56,79,false
+healthy snacks,GB,0,Biscuits & Cookies,Google Trends export,Sep 2025,52,81,false
+healthy snacks,GB,0,Biscuits & Cookies,Google Trends export,Oct 2025,46,77,false
+healthy snacks,GB,1,Biscuits & Cookies,Google Trends export,Nov 2025,47,80,false
+healthy snacks,GB,2,Biscuits & Cookies,Google Trends export,Dec 2025,48,80,false
+healthy snacks,GB,1,Biscuits & Cookies,Google Trends export,Jan 2026,65,100,false
+healthy snacks,GB,-2,Biscuits & Cookies,Google Trends export,Feb 2026,67,84,false
+healthy snacks,GB,0,Biscuits & Cookies,Google Trends export,Mar 2026,67,79,false
+healthy snacks,GB,5,Biscuits & Cookies,Google Trends export,Apr 2026,38,79,false
+healthy snacks,GB,2,Biscuits & Cookies,Google Trends export,May 2026,34,82,false
+healthy snacks,GB,1,Biscuits & Cookies,Google Trends export,Jun 2026,38,84,false
+healthy snacks,GB,2,Biscuits & Cookies,Google Trends export,Jul 2026,54,82,false
+healthy snacks,GB,4,Biscuits & Cookies,Google Trends export,Aug 2026,56,83,false
+healthy snacks,GB,4,Biscuits & Cookies,Google Trends export,Sep 2026,53,85,false
+healthy snacks,GB,7,Biscuits & Cookies,Google Trends export,Oct 2026,53,84,false
+healthy snacks,GB,-1,Biscuits & Cookies,Google Trends export,Nov 2026,49,79,true
+high protein snacks,GB,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,70,false
+high protein snacks,GB,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,75,false
+high protein snacks,GB,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,93,false
+high protein snacks,GB,0,Biscuits & Cookies,Google Trends export,Feb 2025,79,85,false
+high protein snacks,GB,0,Biscuits & Cookies,Google Trends export,Mar 2025,74,76,false
+high protein snacks,GB,0,Biscuits & Cookies,Google Trends export,Apr 2025,47,73,false
+high protein snacks,GB,0,Biscuits & Cookies,Google Trends export,May 2025,29,72,false
+high protein snacks,GB,0,Biscuits & Cookies,Google Trends export,Jun 2025,25,71,false
+high protein snacks,GB,0,Biscuits & Cookies,Google Trends export,Jul 2025,37,71,false
+high protein snacks,GB,0,Biscuits & Cookies,Google Trends export,Aug 2025,47,74,false
+high protein snacks,GB,0,Biscuits & Cookies,Google Trends export,Sep 2025,49,70,false
+high protein snacks,GB,0,Biscuits & Cookies,Google Trends export,Oct 2025,53,74,false
+high protein snacks,GB,6,Biscuits & Cookies,Google Trends export,Nov 2025,53,76,false
+high protein snacks,GB,0,Biscuits & Cookies,Google Trends export,Dec 2025,57,75,false
+high protein snacks,GB,7,Biscuits & Cookies,Google Trends export,Jan 2026,72,100,false
+high protein snacks,GB,-2,Biscuits & Cookies,Google Trends export,Feb 2026,75,83,false
+high protein snacks,GB,-3,Biscuits & Cookies,Google Trends export,Mar 2026,71,73,false
+high protein snacks,GB,1,Biscuits & Cookies,Google Trends export,Apr 2026,36,74,false
+high protein snacks,GB,-1,Biscuits & Cookies,Google Trends export,May 2026,23,71,false
+high protein snacks,GB,5,Biscuits & Cookies,Google Trends export,Jun 2026,27,76,false
+high protein snacks,GB,5,Biscuits & Cookies,Google Trends export,Jul 2026,45,76,false
+high protein snacks,GB,4,Biscuits & Cookies,Google Trends export,Aug 2026,58,78,false
+high protein snacks,GB,9,Biscuits & Cookies,Google Trends export,Sep 2026,58,79,false
+high protein snacks,GB,5,Biscuits & Cookies,Google Trends export,Oct 2026,59,79,false
+high protein snacks,GB,8,Biscuits & Cookies,Google Trends export,Nov 2026,58,84,true
+healthy snacks for kids,GB,0,Biscuits & Cookies,Google Trends export,Nov 2024,50,78,false
+healthy snacks for kids,GB,0,Biscuits & Cookies,Google Trends export,Dec 2024,50,77,false
+healthy snacks for kids,GB,0,Biscuits & Cookies,Google Trends export,Jan 2025,50,100,false
+healthy snacks for kids,GB,0,Biscuits & Cookies,Google Trends export,Feb 2025,69,85,false
+healthy snacks for kids,GB,0,Biscuits & Cookies,Google Trends export,Mar 2025,68,75,false
+healthy snacks for kids,GB,0,Biscuits & Cookies,Google Trends export,Apr 2025,37,76,false
+healthy snacks for kids,GB,0,Biscuits & Cookies,Google Trends export,May 2025,28,78,false
+healthy snacks for kids,GB,0,Biscuits & Cookies,Google Trends export,Jun 2025,31,77,false
+healthy snacks for kids,GB,0,Biscuits & Cookies,Google Trends export,Jul 2025,48,78,false
+healthy snacks for kids,GB,0,Biscuits & Cookies,Google Trends export,Aug 2025,53,79,false
+healthy snacks for kids,GB,0,Biscuits & Cookies,Google Trends export,Sep 2025,50,74,false
+healthy snacks for kids,GB,0,Biscuits & Cookies,Google Trends export,Oct 2025,49,78,false
+healthy snacks for kids,GB,2,Biscuits & Cookies,Google Trends export,Nov 2025,49,80,false
+healthy snacks for kids,GB,1,Biscuits & Cookies,Google Trends export,Dec 2025,53,78,false
+healthy snacks for kids,GB,-1,Biscuits & Cookies,Google Trends export,Jan 2026,67,99,false
+healthy snacks for kids,GB,1,Biscuits & Cookies,Google Trends export,Feb 2026,71,86,false
+healthy snacks for kids,GB,0,Biscuits & Cookies,Google Trends export,Mar 2026,66,75,false
+healthy snacks for kids,GB,5,Biscuits & Cookies,Google Trends export,Apr 2026,40,81,false
+healthy snacks for kids,GB,1,Biscuits & Cookies,Google Trends export,May 2026,31,79,false
+healthy snacks for kids,GB,2,Biscuits & Cookies,Google Trends export,Jun 2026,36,79,false
+healthy snacks for kids,GB,0,Biscuits & Cookies,Google Trends export,Jul 2026,46,78,false
+healthy snacks for kids,GB,3,Biscuits & Cookies,Google Trends export,Aug 2026,53,82,false
+healthy snacks for kids,GB,6,Biscuits & Cookies,Google Trends export,Sep 2026,51,80,false
+healthy snacks for kids,GB,4,Biscuits & Cookies,Google Trends export,Oct 2026,55,82,false
+healthy snacks for kids,GB,6,Biscuits & Cookies,Google Trends export,Nov 2026,56,86,true
+self care routine,GB,0,Beauty & Fitness,Google Trends export,Nov 2024,50,78,false
+self care routine,GB,0,Beauty & Fitness,Google Trends export,Dec 2024,50,100,false
+self care routine,GB,0,Beauty & Fitness,Google Trends export,Jan 2025,50,90,false
+self care routine,GB,0,Beauty & Fitness,Google Trends export,Feb 2025,75,81,false
+self care routine,GB,0,Beauty & Fitness,Google Trends export,Mar 2025,38,78,false
+self care routine,GB,0,Beauty & Fitness,Google Trends export,Apr 2025,33,83,false
+self care routine,GB,0,Beauty & Fitness,Google Trends export,May 2025,30,80,false
+self care routine,GB,0,Beauty & Fitness,Google Trends export,Jun 2025,45,79,false
+self care routine,GB,0,Beauty & Fitness,Google Trends export,Jul 2025,52,86,false
+self care routine,GB,0,Beauty & Fitness,Google Trends export,Aug 2025,53,81,false
+self care routine,GB,0,Beauty & Fitness,Google Trends export,Sep 2025,56,84,false
+self care routine,GB,0,Beauty & Fitness,Google Trends export,Oct 2025,54,86,false
+self care routine,GB,5,Beauty & Fitness,Google Trends export,Nov 2025,55,83,false
+self care routine,GB,-8,Beauty & Fitness,Google Trends export,Dec 2025,57,92,false
+self care routine,GB,2,Beauty & Fitness,Google Trends export,Jan 2026,61,92,false
+self care routine,GB,2,Beauty & Fitness,Google Trends export,Feb 2026,59,83,false
+self care routine,GB,9,Beauty & Fitness,Google Trends export,Mar 2026,51,87,false
+self care routine,GB,3,Beauty & Fitness,Google Trends export,Apr 2026,43,86,false
+self care routine,GB,5,Beauty & Fitness,Google Trends export,May 2026,44,85,false
+self care routine,GB,5,Beauty & Fitness,Google Trends export,Jun 2026,45,84,false
+self care routine,GB,-2,Beauty & Fitness,Google Trends export,Jul 2026,48,84,false
+self care routine,GB,7,Beauty & Fitness,Google Trends export,Aug 2026,49,88,false
+self care routine,GB,-5,Beauty & Fitness,Google Trends export,Sep 2026,47,79,false
+self care routine,GB,-1,Beauty & Fitness,Google Trends export,Oct 2026,49,85,false
+self care routine,GB,-3,Beauty & Fitness,Google Trends export,Nov 2026,42,80,true
+pamper night,GB,0,Beauty & Fitness,Google Trends export,Nov 2024,50,89,false
+pamper night,GB,0,Beauty & Fitness,Google Trends export,Dec 2024,50,97,false
+pamper night,GB,0,Beauty & Fitness,Google Trends export,Jan 2025,50,95,false
+pamper night,GB,0,Beauty & Fitness,Google Trends export,Feb 2025,59,89,false
+pamper night,GB,0,Beauty & Fitness,Google Trends export,Mar 2025,48,92,false
+pamper night,GB,0,Beauty & Fitness,Google Trends export,Apr 2025,41,87,false
+pamper night,GB,0,Beauty & Fitness,Google Trends export,May 2025,41,88,false
+pamper night,GB,0,Beauty & Fitness,Google Trends export,Jun 2025,41,87,false
+pamper night,GB,0,Beauty & Fitness,Google Trends export,Jul 2025,45,86,false
+pamper night,GB,0,Beauty & Fitness,Google Trends export,Aug 2025,45,86,false
+pamper night,GB,0,Beauty & Fitness,Google Trends export,Sep 2025,47,85,false
+pamper night,GB,0,Beauty & Fitness,Google Trends export,Oct 2025,51,92,false
+pamper night,GB,-3,Beauty & Fitness,Google Trends export,Nov 2025,53,86,false
+pamper night,GB,2,Beauty & Fitness,Google Trends export,Dec 2025,63,99,false
+pamper night,GB,5,Beauty & Fitness,Google Trends export,Jan 2026,65,100,false
+pamper night,GB,-3,Beauty & Fitness,Google Trends export,Feb 2026,65,86,false
+pamper night,GB,-4,Beauty & Fitness,Google Trends export,Mar 2026,48,88,false
+pamper night,GB,-1,Beauty & Fitness,Google Trends export,Apr 2026,33,86,false
+pamper night,GB,2,Beauty & Fitness,Google Trends export,May 2026,36,90,false
+pamper night,GB,-1,Beauty & Fitness,Google Trends export,Jun 2026,42,86,false
+pamper night,GB,2,Beauty & Fitness,Google Trends export,Jul 2026,53,88,false
+pamper night,GB,4,Beauty & Fitness,Google Trends export,Aug 2026,50,90,false
+pamper night,GB,2,Beauty & Fitness,Google Trends export,Sep 2026,52,87,false
+pamper night,GB,-1,Beauty & Fitness,Google Trends export,Oct 2026,53,91,false
+pamper night,GB,1,Beauty & Fitness,Google Trends export,Nov 2026,51,87,true
+skincare routine,GB,0,Beauty & Fitness,Google Trends export,Nov 2024,50,90,false
+skincare routine,GB,0,Beauty & Fitness,Google Trends export,Dec 2024,50,99,false
+skincare routine,GB,0,Beauty & Fitness,Google Trends export,Jan 2025,50,99,false
+skincare routine,GB,0,Beauty & Fitness,Google Trends export,Feb 2025,59,85,false
+skincare routine,GB,0,Beauty & Fitness,Google Trends export,Mar 2025,42,87,false
+skincare routine,GB,0,Beauty & Fitness,Google Trends export,Apr 2025,31,88,false
+skincare routine,GB,0,Beauty & Fitness,Google Trends export,May 2025,35,86,false
+skincare routine,GB,0,Beauty & Fitness,Google Trends export,Jun 2025,41,83,false
+skincare routine,GB,0,Beauty & Fitness,Google Trends export,Jul 2025,49,89,false
+skincare routine,GB,0,Beauty & Fitness,Google Trends export,Aug 2025,48,86,false
+skincare routine,GB,0,Beauty & Fitness,Google Trends export,Sep 2025,53,86,false
+skincare routine,GB,0,Beauty & Fitness,Google Trends export,Oct 2025,52,89,false
+skincare routine,GB,-4,Beauty & Fitness,Google Trends export,Nov 2025,52,86,false
+skincare routine,GB,1,Beauty & Fitness,Google Trends export,Dec 2025,59,100,false
+skincare routine,GB,-2,Beauty & Fitness,Google Trends export,Jan 2026,65,97,false
+skincare routine,GB,5,Beauty & Fitness,Google Trends export,Feb 2026,67,90,false
+skincare routine,GB,-6,Beauty & Fitness,Google Trends export,Mar 2026,45,81,false
+skincare routine,GB,-4,Beauty & Fitness,Google Trends export,Apr 2026,31,84,false
+skincare routine,GB,-1,Beauty & Fitness,Google Trends export,May 2026,25,85,false
+skincare routine,GB,8,Beauty & Fitness,Google Trends export,Jun 2026,45,91,false
+skincare routine,GB,-3,Beauty & Fitness,Google Trends export,Jul 2026,55,86,false
+skincare routine,GB,0,Beauty & Fitness,Google Trends export,Aug 2026,59,86,false
+skincare routine,GB,-1,Beauty & Fitness,Google Trends export,Sep 2026,48,85,false
+skincare routine,GB,-9,Beauty & Fitness,Google Trends export,Oct 2026,43,80,false
+skincare routine,GB,0,Beauty & Fitness,Google Trends export,Nov 2026,42,86,true
+sunscreen,GB,0,Beauty & Fitness,Google Trends export,Nov 2024,50,84,false
+sunscreen,GB,0,Beauty & Fitness,Google Trends export,Dec 2024,50,93,false
+sunscreen,GB,0,Beauty & Fitness,Google Trends export,Jan 2025,50,97,false
+sunscreen,GB,0,Beauty & Fitness,Google Trends export,Feb 2025,65,85,false
+sunscreen,GB,0,Beauty & Fitness,Google Trends export,Mar 2025,50,84,false
+sunscreen,GB,0,Beauty & Fitness,Google Trends export,Apr 2025,35,83,false
+sunscreen,GB,0,Beauty & Fitness,Google Trends export,May 2025,35,85,false
+sunscreen,GB,0,Beauty & Fitness,Google Trends export,Jun 2025,38,80,false
+sunscreen,GB,0,Beauty & Fitness,Google Trends export,Jul 2025,47,83,false
+sunscreen,GB,0,Beauty & Fitness,Google Trends export,Aug 2025,46,83,false
+sunscreen,GB,0,Beauty & Fitness,Google Trends export,Sep 2025,49,81,false
+sunscreen,GB,0,Beauty & Fitness,Google Trends export,Oct 2025,49,83,false
+sunscreen,GB,2,Beauty & Fitness,Google Trends export,Nov 2025,53,86,false
+sunscreen,GB,3,Beauty & Fitness,Google Trends export,Dec 2025,62,96,false
+sunscreen,GB,3,Beauty & Fitness,Google Trends export,Jan 2026,73,100,false
+sunscreen,GB,0,Beauty & Fitness,Google Trends export,Feb 2026,71,85,false
+sunscreen,GB,-4,Beauty & Fitness,Google Trends export,Mar 2026,50,80,false
+sunscreen,GB,3,Beauty & Fitness,Google Trends export,Apr 2026,29,86,false
+sunscreen,GB,1,Beauty & Fitness,Google Trends export,May 2026,31,86,false
+sunscreen,GB,4,Beauty & Fitness,Google Trends export,Jun 2026,44,84,false
+sunscreen,GB,-1,Beauty & Fitness,Google Trends export,Jul 2026,51,82,false
+sunscreen,GB,-4,Beauty & Fitness,Google Trends export,Aug 2026,45,79,false
+sunscreen,GB,5,Beauty & Fitness,Google Trends export,Sep 2026,44,86,false
+sunscreen,GB,3,Beauty & Fitness,Google Trends export,Oct 2026,49,86,false
+sunscreen,GB,-7,Beauty & Fitness,Google Trends export,Nov 2026,54,79,true
+laundry detergent,GB,0,Home & Garden,Google Trends export,Nov 2024,50,94,false
+laundry detergent,GB,0,Home & Garden,Google Trends export,Dec 2024,50,95,false
+laundry detergent,GB,0,Home & Garden,Google Trends export,Jan 2025,50,96,false
+laundry detergent,GB,0,Home & Garden,Google Trends export,Feb 2025,53,95,false
+laundry detergent,GB,0,Home & Garden,Google Trends export,Mar 2025,54,99,false
+laundry detergent,GB,0,Home & Garden,Google Trends export,Apr 2025,54,97,false
+laundry detergent,GB,0,Home & Garden,Google Trends export,May 2025,56,99,false
+laundry detergent,GB,0,Home & Garden,Google Trends export,Jun 2025,53,98,false
+laundry detergent,GB,0,Home & Garden,Google Trends export,Jul 2025,49,93,false
+laundry detergent,GB,0,Home & Garden,Google Trends export,Aug 2025,45,97,false
+laundry detergent,GB,0,Home & Garden,Google Trends export,Sep 2025,47,99,false
+laundry detergent,GB,0,Home & Garden,Google Trends export,Oct 2025,53,99,false
+laundry detergent,GB,6,Home & Garden,Google Trends export,Nov 2025,57,100,false
+laundry detergent,GB,0,Home & Garden,Google Trends export,Dec 2025,53,95,false
+laundry detergent,GB,1,Home & Garden,Google Trends export,Jan 2026,48,97,false
+laundry detergent,GB,1,Home & Garden,Google Trends export,Feb 2026,43,96,false
+laundry detergent,GB,-1,Home & Garden,Google Trends export,Mar 2026,48,98,false
+laundry detergent,GB,-2,Home & Garden,Google Trends export,Apr 2026,48,95,false
+laundry detergent,GB,-4,Home & Garden,Google Trends export,May 2026,50,95,false
+laundry detergent,GB,0,Home & Garden,Google Trends export,Jun 2026,48,98,false
+laundry detergent,GB,-1,Home & Garden,Google Trends export,Jul 2026,47,92,false
+laundry detergent,GB,-5,Home & Garden,Google Trends export,Aug 2026,46,92,false
+laundry detergent,GB,-8,Home & Garden,Google Trends export,Sep 2026,41,91,false
+laundry detergent,GB,-1,Home & Garden,Google Trends export,Oct 2026,47,98,false
+laundry detergent,GB,-5,Home & Garden,Google Trends export,Nov 2026,51,95,true
+dishwashing liquid,GB,0,Home & Garden,Google Trends export,Nov 2024,50,87,false
+dishwashing liquid,GB,0,Home & Garden,Google Trends export,Dec 2024,50,91,false
+dishwashing liquid,GB,0,Home & Garden,Google Trends export,Jan 2025,50,95,false
+dishwashing liquid,GB,0,Home & Garden,Google Trends export,Feb 2025,60,90,false
+dishwashing liquid,GB,0,Home & Garden,Google Trends export,Mar 2025,57,92,false
+dishwashing liquid,GB,0,Home & Garden,Google Trends export,Apr 2025,55,99,false
+dishwashing liquid,GB,0,Home & Garden,Google Trends export,May 2025,57,96,false
+dishwashing liquid,GB,0,Home & Garden,Google Trends export,Jun 2025,55,89,false
+dishwashing liquid,GB,0,Home & Garden,Google Trends export,Jul 2025,49,95,false
+dishwashing liquid,GB,0,Home & Garden,Google Trends export,Aug 2025,45,95,false
+dishwashing liquid,GB,0,Home & Garden,Google Trends export,Sep 2025,48,91,false
+dishwashing liquid,GB,0,Home & Garden,Google Trends export,Oct 2025,49,92,false
+dishwashing liquid,GB,10,Home & Garden,Google Trends export,Nov 2025,51,97,false
+dishwashing liquid,GB,5,Home & Garden,Google Trends export,Dec 2025,53,96,false
+dishwashing liquid,GB,-3,Home & Garden,Google Trends export,Jan 2026,55,92,false
+dishwashing liquid,GB,2,Home & Garden,Google Trends export,Feb 2026,50,92,false
+dishwashing liquid,GB,5,Home & Garden,Google Trends export,Mar 2026,47,97,false
+dishwashing liquid,GB,-4,Home & Garden,Google Trends export,Apr 2026,49,95,false
+dishwashing liquid,GB,-6,Home & Garden,Google Trends export,May 2026,51,90,false
+dishwashing liquid,GB,2,Home & Garden,Google Trends export,Jun 2026,47,91,false
+dishwashing liquid,GB,1,Home & Garden,Google Trends export,Jul 2026,45,96,false
+dishwashing liquid,GB,-2,Home & Garden,Google Trends export,Aug 2026,49,93,false
+dishwashing liquid,GB,4,Home & Garden,Google Trends export,Sep 2026,55,95,false
+dishwashing liquid,GB,8,Home & Garden,Google Trends export,Oct 2026,57,100,false
+dishwashing liquid,GB,-5,Home & Garden,Google Trends export,Nov 2026,55,92,true
+instant coffee,GB,0,Coffee & Tea,Google Trends export,Nov 2024,50,95,false
+instant coffee,GB,0,Coffee & Tea,Google Trends export,Dec 2024,50,95,false
+instant coffee,GB,0,Coffee & Tea,Google Trends export,Jan 2025,50,97,false
+instant coffee,GB,0,Coffee & Tea,Google Trends export,Feb 2025,50,93,false
+instant coffee,GB,0,Coffee & Tea,Google Trends export,Mar 2025,49,93,false
+instant coffee,GB,0,Coffee & Tea,Google Trends export,Apr 2025,43,91,false
+instant coffee,GB,0,Coffee & Tea,Google Trends export,May 2025,44,92,false
+instant coffee,GB,0,Coffee & Tea,Google Trends export,Jun 2025,47,96,false
+instant coffee,GB,0,Coffee & Tea,Google Trends export,Jul 2025,57,100,false
+instant coffee,GB,0,Coffee & Tea,Google Trends export,Aug 2025,61,97,false
+instant coffee,GB,0,Coffee & Tea,Google Trends export,Sep 2025,60,97,false
+instant coffee,GB,0,Coffee & Tea,Google Trends export,Oct 2025,49,92,false
+instant coffee,GB,1,Coffee & Tea,Google Trends export,Nov 2025,45,96,false
+instant coffee,GB,-3,Coffee & Tea,Google Trends export,Dec 2025,41,92,false
+instant coffee,GB,-5,Coffee & Tea,Google Trends export,Jan 2026,46,92,false
+instant coffee,GB,-2,Coffee & Tea,Google Trends export,Feb 2026,43,91,false
+instant coffee,GB,-1,Coffee & Tea,Google Trends export,Mar 2026,47,92,false
+instant coffee,GB,2,Coffee & Tea,Google Trends export,Apr 2026,47,93,false
+instant coffee,GB,-5,Coffee & Tea,Google Trends export,May 2026,48,87,false
+instant coffee,GB,-3,Coffee & Tea,Google Trends export,Jun 2026,49,93,false
+instant coffee,GB,-7,Coffee & Tea,Google Trends export,Jul 2026,48,93,false
+instant coffee,GB,-4,Coffee & Tea,Google Trends export,Aug 2026,55,93,false
+instant coffee,GB,-5,Coffee & Tea,Google Trends export,Sep 2026,53,92,false
+instant coffee,GB,2,Coffee & Tea,Google Trends export,Oct 2026,54,94,false
+instant coffee,GB,1,Coffee & Tea,Google Trends export,Nov 2026,53,97,true
+green tea,GB,0,Coffee & Tea,Google Trends export,Nov 2024,50,93,false
+green tea,GB,0,Coffee & Tea,Google Trends export,Dec 2024,50,95,false
+green tea,GB,0,Coffee & Tea,Google Trends export,Jan 2025,50,90,false
+green tea,GB,0,Coffee & Tea,Google Trends export,Feb 2025,51,96,false
+green tea,GB,0,Coffee & Tea,Google Trends export,Mar 2025,47,92,false
+green tea,GB,0,Coffee & Tea,Google Trends export,Apr 2025,54,96,false
+green tea,GB,0,Coffee & Tea,Google Trends export,May 2025,49,91,false
+green tea,GB,0,Coffee & Tea,Google Trends export,Jun 2025,53,96,false
+green tea,GB,0,Coffee & Tea,Google Trends export,Jul 2025,47,93,false
+green tea,GB,0,Coffee & Tea,Google Trends export,Aug 2025,53,95,false
+green tea,GB,0,Coffee & Tea,Google Trends export,Sep 2025,53,100,false
+green tea,GB,0,Coffee & Tea,Google Trends export,Oct 2025,57,96,false
+green tea,GB,0,Coffee & Tea,Google Trends export,Nov 2025,53,93,false
+green tea,GB,-5,Coffee & Tea,Google Trends export,Dec 2025,44,90,false
+green tea,GB,1,Coffee & Tea,Google Trends export,Jan 2026,39,91,false
+green tea,GB,2,Coffee & Tea,Google Trends export,Feb 2026,43,98,false
+green tea,GB,-1,Coffee & Tea,Google Trends export,Mar 2026,51,91,false
+green tea,GB,-6,Coffee & Tea,Google Trends export,Apr 2026,53,90,false
+green tea,GB,8,Coffee & Tea,Google Trends export,May 2026,51,99,false
+green tea,GB,-3,Coffee & Tea,Google Trends export,Jun 2026,51,93,false
+green tea,GB,3,Coffee & Tea,Google Trends export,Jul 2026,56,96,false
+green tea,GB,2,Coffee & Tea,Google Trends export,Aug 2026,54,97,false
+green tea,GB,-7,Coffee & Tea,Google Trends export,Sep 2026,53,93,false
+green tea,GB,-5,Coffee & Tea,Google Trends export,Oct 2026,45,91,false
+green tea,GB,4,Coffee & Tea,Google Trends export,Nov 2026,47,97,true
+oat milk,GB,0,Food & Drink,Google Trends export,Nov 2024,50,90,false
+oat milk,GB,0,Food & Drink,Google Trends export,Dec 2024,50,96,false
+oat milk,GB,0,Food & Drink,Google Trends export,Jan 2025,50,90,false
+oat milk,GB,0,Food & Drink,Google Trends export,Feb 2025,54,90,false
+oat milk,GB,0,Food & Drink,Google Trends export,Mar 2025,48,96,false
+oat milk,GB,0,Food & Drink,Google Trends export,Apr 2025,53,94,false
+oat milk,GB,0,Food & Drink,Google Trends export,May 2025,53,90,false
+oat milk,GB,0,Food & Drink,Google Trends export,Jun 2025,49,90,false
+oat milk,GB,0,Food & Drink,Google Trends export,Jul 2025,43,89,false
+oat milk,GB,0,Food & Drink,Google Trends export,Aug 2025,45,93,false
+oat milk,GB,0,Food & Drink,Google Trends export,Sep 2025,51,94,false
+oat milk,GB,0,Food & Drink,Google Trends export,Oct 2025,56,91,false
+oat milk,GB,4,Food & Drink,Google Trends export,Nov 2025,55,94,false
+oat milk,GB,-1,Food & Drink,Google Trends export,Dec 2025,53,95,false
+oat milk,GB,4,Food & Drink,Google Trends export,Jan 2026,53,94,false
+oat milk,GB,-2,Food & Drink,Google Trends export,Feb 2026,49,88,false
+oat milk,GB,-8,Food & Drink,Google Trends export,Mar 2026,43,88,false
+oat milk,GB,-3,Food & Drink,Google Trends export,Apr 2026,39,91,false
+oat milk,GB,3,Food & Drink,Google Trends export,May 2026,47,93,false
+oat milk,GB,1,Food & Drink,Google Trends export,Jun 2026,53,91,false
+oat milk,GB,11,Food & Drink,Google Trends export,Jul 2026,61,100,false
+oat milk,GB,-3,Food & Drink,Google Trends export,Aug 2026,56,90,false
+oat milk,GB,-4,Food & Drink,Google Trends export,Sep 2026,53,90,false
+oat milk,GB,-3,Food & Drink,Google Trends export,Oct 2026,39,88,false
+oat milk,GB,-2,Food & Drink,Google Trends export,Nov 2026,43,92,true
+breakfast cereal,GB,0,Food & Drink,Google Trends export,Nov 2024,50,94,false
+breakfast cereal,GB,0,Food & Drink,Google Trends export,Dec 2024,50,90,false
+breakfast cereal,GB,0,Food & Drink,Google Trends export,Jan 2025,50,99,false
+breakfast cereal,GB,0,Food & Drink,Google Trends export,Feb 2025,51,94,false
+breakfast cereal,GB,0,Food & Drink,Google Trends export,Mar 2025,61,99,false
+breakfast cereal,GB,0,Food & Drink,Google Trends export,Apr 2025,54,96,false
+breakfast cereal,GB,0,Food & Drink,Google Trends export,May 2025,55,95,false
+breakfast cereal,GB,0,Food & Drink,Google Trends export,Jun 2025,46,95,false
+breakfast cereal,GB,0,Food & Drink,Google Trends export,Jul 2025,49,97,false
+breakfast cereal,GB,0,Food & Drink,Google Trends export,Aug 2025,51,100,false
+breakfast cereal,GB,0,Food & Drink,Google Trends export,Sep 2025,53,94,false
+breakfast cereal,GB,0,Food & Drink,Google Trends export,Oct 2025,51,95,false
+breakfast cereal,GB,1,Food & Drink,Google Trends export,Nov 2025,45,95,false
+breakfast cereal,GB,3,Food & Drink,Google Trends export,Dec 2025,45,93,false
+breakfast cereal,GB,-5,Food & Drink,Google Trends export,Jan 2026,45,94,false
+breakfast cereal,GB,4,Food & Drink,Google Trends export,Feb 2026,51,98,false
+breakfast cereal,GB,-1,Food & Drink,Google Trends export,Mar 2026,55,98,false
+breakfast cereal,GB,2,Food & Drink,Google Trends export,Apr 2026,58,98,false
+breakfast cereal,GB,2,Food & Drink,Google Trends export,May 2026,55,97,false
+breakfast cereal,GB,0,Food & Drink,Google Trends export,Jun 2026,50,95,false
+breakfast cereal,GB,-1,Food & Drink,Google Trends export,Jul 2026,46,96,false
+breakfast cereal,GB,-4,Food & Drink,Google Trends export,Aug 2026,46,96,false
+breakfast cereal,GB,5,Food & Drink,Google Trends export,Sep 2026,51,99,false
+breakfast cereal,GB,3,Food & Drink,Google Trends export,Oct 2026,53,98,false
+breakfast cereal,GB,0,Food & Drink,Google Trends export,Nov 2026,53,95,true

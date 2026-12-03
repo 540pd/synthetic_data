@@ -2,7 +2,7 @@
 
 Every node and relation of the slide is mapped to the folder's tables. Benefits come from product_claim
 (benefit_code / benefit_source) and reference/benefit_lookup, which build_curated_hs01*.py write.
-Run: .venv/bin/python scripts/build_hs01_ontology.py [folder under data/, default curated_HS01_modified]
+Run: .venv/bin/python scripts/build_hs01_ontology.py [folder under data/, default curated_modified]
 """
 import csv
 import json
@@ -11,7 +11,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-D = ROOT / "data" / (sys.argv[1] if len(sys.argv) > 1 else "curated_HS01_modified")
+D = ROOT / "data" / (sys.argv[1] if len(sys.argv) > 1 else "curated_modified")
 OUT = ROOT / "docs" / "hs01_ontology.html"
 FOOD = {"cookies", "chocolate"}
 

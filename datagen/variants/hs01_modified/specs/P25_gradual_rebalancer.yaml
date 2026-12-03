@@ -1,4 +1,4 @@
-# P25 Gradual Rebalancer - HS01 positive (curated_HS01_modified variant of P01)
+# P25 Gradual Rebalancer - HS01 positive (curated_modified variant of P01)
 # Already buys some small packs; the rebalancing is gradual: large packs do not disappear, better-for-you cookies join
 # about half the baskets. Never fills in a preference: the change shows in behaviour only.
 profile_id: P25

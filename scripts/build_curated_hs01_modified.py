@@ -1,4 +1,4 @@
-"""Build data/curated_HS01_modified: an HS01 dataset generated from the variant in datagen/variants/hs01_modified.
+"""Build data/curated_modified: an HS01 dataset generated from the variant in datagen/variants/hs01_modified.
 
 Why: in data/curated_HS01 all ten HS01 customers are the same P01 pattern (same switch month, same pack shift, same
 declared preferences, balance only in cookies). The variant generates a more varied HS01 world through the real
@@ -14,6 +14,9 @@ it, then the HS01 customers cut out with the same code as curated_HS01 (scripts/
 On top of the cut: the benefit layer (product_claim.benefit_code / benefit_source, reference/benefit_lookup) and
 nutrition columns on product from the variant's product_nutrition.csv (product information data, not in raw), and
 use_case/hs01_customer_rank.csv (the HS01 rank, see build_curated_hs01.write_rank).
+The raw intelligence extracts of the same run (Sprinklr social listening, Google Trends) are kept flat in their area
+folder (intelligence/<area>/<dataset>_<date>_<n>.csv), next to the curated intelligence tables, which are then rebuilt
+from them by scripts/build_curated_modified_intelligence.py. They are the variant run's raw files, not data/sample's.
 The main data/ folders are not touched.
 
 Run: .venv/bin/python scripts/build_curated_hs01_modified.py
@@ -30,7 +33,7 @@ import build_curated_hs01 as hs01  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 VARIANT = ROOT / "datagen" / "variants" / "hs01_modified"
-OUT = ROOT / "data" / "curated_HS01_modified"
+OUT = ROOT / "data" / "curated_modified"
 STAGES = ["harmonize", "check_plausibility", "build_identity", "build_curated_domain", "build_curated_market",
           "build_curated_signals", "build_golden_schema", "build_golden", "build_customer_use_case_links",
           "build_use_case_fit"]
@@ -90,6 +93,15 @@ def add_nutrition(out):
     print(f"commerce/product.csv: nutrition on {sum(1 for r in rows if r['sku'] in nut)} of {len(rows)} products")
 
 
+def copy_raw_intelligence(wt):
+    src = wt / "data" / "sample" / "intelligence"
+    for f in sorted(src.rglob("*.csv")):
+        dest = OUT / "intelligence" / f.relative_to(src).parts[0] / f.name  # flat: intelligence/<area>/<file>
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(f, dest)
+        print(f"raw {dest.relative_to(OUT)}")
+
+
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         wt = Path(tmp) / "wt"
@@ -110,6 +122,8 @@ def main():
             hs01.add_benefits(OUT)
             add_nutrition(OUT)
             hs01.write_rank(OUT, wt / "data/use_case/use_case_customer_fit.csv", wt / "data/golden/customer_need_state.csv")
+            copy_raw_intelligence(wt)
+            run([py, str(ROOT / "scripts" / "build_curated_modified_intelligence.py")], ROOT)
             hs01.write("reference/customer_variant.csv", ["customer_id", "seeded_profile"],
                        [{"customer_id": c, "seeded_profile": p} for c, p in sorted(picked.items(), key=lambda x: (x[1], x[0]))], OUT)
         finally:

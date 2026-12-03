@@ -1,4 +1,4 @@
-# P26 Family Rebalancer - HS01 positive (curated_HS01_modified variant of P01)
+# P26 Family Rebalancer - HS01 positive (curated_modified variant of P01)
 # A family household: the family packs stay for the household, but better-for-you family and sharing cookies join
 # them, and a parent adds single treats for themself. Reads occasion and nutrition content; declares balance early.
 profile_id: P26

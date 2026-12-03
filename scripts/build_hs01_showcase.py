@@ -1,4 +1,4 @@
-"""Build docs/hs01_customer_showcase.html: every HS01 customer in data/curated_HS01_modified, ranked, each told
+"""Build docs/hs01_customer_showcase.html: every HS01 customer in data/curated_modified, ranked, each told
 from the folder only. Pick a customer from the ranked list (sortable, filterable) and the whole case file follows.
 
 For each customer: who they are (customer tables), what they bought month by month by benefit and kcal per treat
@@ -8,13 +8,14 @@ market context for the categories they buy, and the rows each table holds for th
 Run: .venv/bin/python scripts/build_hs01_showcase.py
 """
 import csv
+import re
 import json
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-D = ROOT / "data" / "curated_HS01_modified"
+D = ROOT / "data" / "curated_modified"
 BEFORE = ROOT / "data" / "curated_HS01"
 OUT = ROOT / "docs" / "hs01_customer_showcase.html"
 TEMPLATE = ROOT / "scripts" / "hs01_showcase_template.html"
@@ -79,7 +80,8 @@ def main():
                     "ben": themes.get(r[col], "")} for r in rows if r["month"] == last
                    and (r[col] in themes or r[col] == "restriction")]
 
-    tables = sorted(str(p.relative_to(D))[:-4] for p in D.rglob("*.csv"))
+    raw = re.compile(r"_\d{8}_\d+\.csv$")  # raw intelligence extracts (<dataset>_<date>_<n>.csv) kept beside the tables
+    tables = sorted(str(p.relative_to(D))[:-4] for p in D.rglob("*.csv") if not raw.search(p.name))
     table_rows = {t: rd(t + ".csv") for t in tables}
 
     def customer(cid):
