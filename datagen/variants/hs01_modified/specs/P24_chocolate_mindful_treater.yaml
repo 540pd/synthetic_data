@@ -49,6 +49,8 @@ phases:
     explore_sessions_per_month: [1, 2]
     explore_topics: {indulgence_treats: 0.35, portion_guidance: 0.35, mindful_balance: 0.3}
     question_searches: [1, 2]
+    compare_sessions_per_month: [0, 1]   # weighs the treat against its better-for-you version, adds to cart, leaves
+    compare_pairs: [[CHO-IND-SGL-045, CHO-BAL-SGL-035], [CHO-IND-MIN-150, CHO-BAL-MIN-120]]
     traffic: {organic: 0.3, email: 0.3, social: 0.2, none: 0.2}
   current:
     orders_per_month: [0, 1]
@@ -77,6 +79,8 @@ constraints:
   profile.declared_balance_in_window: "true"
   window.promotion_orders: "== 0"
   window.restriction_views: "== 0"
+  window.abandoned_cart_adds: "<= 2"                     # unsettled, not undecided: HS09_WEB_CART_NO_BUY needs >= 3
+  window.tier_comparison_sessions: "<= 2"                # and HS09_WEB_ALTERNATING_VIEWS >= 2 stays rare
 
 expect:
   must_trigger: [HS01_WEB_THEME_MIX, HS01_WEB_QUESTIONS, HS01_ORD_CONTINUED_TREATS, HS01_ORD_PACK_MIX, HS01_ORD_CO_PURCHASE,

@@ -49,6 +49,8 @@ phases:
     explore_sessions_per_month: [1, 2]
     explore_topics: {indulgence_treats: 0.35, mindful_balance: 0.3, portion_guidance: 0.2, nutrition_facts: 0.15}
     question_searches: [1, 3]
+    compare_sessions_per_month: [0, 1]   # weighs the treat against its better-for-you version, adds to cart, leaves
+    compare_pairs: [[CKI-IND-SHR-300, CKI-WEL-SHR-250], [CKI-IND-SGL-060, CKI-WEL-SGL-045]]
     traffic: {organic: 0.35, email: 0.25, social: 0.15, none: 0.25}   # some visits from brand / influencer balance posts
   current:                               # M0 to data_through: the same pattern continues, lighter
     orders_per_month: [0, 1]
@@ -78,10 +80,12 @@ constraints:
   profile.declared_balance_in_window: "true"             # HS01_PROFILE_DECLARED_BALANCE
   window.promotion_orders: "== 0"                        # must not: promotion-driven change
   window.restriction_views: "== 0"                       # must not: HS01_COUNTER_RESTRICTION
+  window.abandoned_cart_adds: "<= 2"                     # unsettled, not undecided: HS09_WEB_CART_NO_BUY needs >= 3
+  window.tier_comparison_sessions: "<= 2"                # and HS09_WEB_ALTERNATING_VIEWS >= 2 stays rare
 
 boundary:
   overrides:
-    window: {explore_sessions_per_month: [1, 1], channel_mix: {app: 1.0}, question_searches: [1, 1]}
+    window: {explore_sessions_per_month: [1, 1], channel_mix: {app: 1.0}, question_searches: [1, 1], compare_sessions_per_month: [0, 0]}
   constraints:
     window.returning_sessions: "== 3"
     window.question_searches: "== 1"
