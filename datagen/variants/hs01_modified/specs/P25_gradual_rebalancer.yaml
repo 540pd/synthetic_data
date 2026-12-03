@@ -67,7 +67,7 @@ constraints:
   baseline.sessions: ">= 1"
   window.theme_views.treat_occasion: ">= 1"
   window.theme_views.balance_or_wellness: ">= 1"
-  window.multi_theme_sessions: ">= 1"
+  window.multi_theme_sessions: ">= 2"                    # HS01_WEB_THEME_MIX needs >= 2
   window.indulgent_orders: ">= 2"
   baseline.better_for_you_units: ">= 1"                 # gradual: better-for-you was already in the baskets before the window
   change.indulgent_with_bfy_share: ">= 0.35"               # gradual: better-for-you was already in some baskets

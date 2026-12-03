@@ -143,7 +143,8 @@ def _post(cfg, rng, n, at, persp, theme, cat, brand, sub, platform, tags) -> Pos
     product = sub.replace("_", " ")
     title, msg = TEXT[theme][int(rng.integers(len(TEXT[theme])))]
     theme_tags = [h for h, c in tags[theme] if not c or c == cat]
-    brand_tag = {"Brand_Chocolate": "brandchocolate", "Brand_Cookies": "brandcookies", "Brand_Serum": "brandserum", "Brand_Sunscreen": "brandsunscreen"}[brand]
+    sku = next(s for s in catalog.SKUS.values() if s["brand"] == brand and s["sub_brand"] == sub)
+    brand_tag = "brand" + (sku["product_line"] if sku["category"] == "Beauty" else sku["category"]).lower()
     chosen = [theme_tags[int(rng.integers(len(theme_tags)))], brand_tag]
     hashtags = ",".join("".join(w.capitalize() for w in _split(h)) for h in chosen)
     sn = f"CPG_{n:06d}"

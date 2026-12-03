@@ -1,15 +1,16 @@
-sku,energy_kcal_per_100g,sugars_g_per_100g,portion_g
-CKI-IND-SGL-060,495,34,30
-CKI-IND-SHR-300,495,34,25
-CKI-IND-FAM-600,495,34,25
-CKI-WEL-SGL-045,445,21,22.5
-CKI-WEL-FAM-500,445,21,25
-CKI-IND-MIN-180,495,34,30
-CKI-WEL-SHR-250,445,21,25
-CHO-IND-MIN-150,535,56,15
-CHO-IND-SGL-045,535,56,45
-CHO-IND-SHR-200,535,56,25
-CHO-CLA-SGL-100,545,47,25
-CHO-CLA-SHR-300,545,47,25
-CHO-BAL-MIN-120,560,24,15
-CHO-BAL-SGL-035,560,24,35
+sku,energy_kcal_per_100g,sugars_g_per_100g,portion_g,source
+OREO-ORG-REG-13P29OZ,470,41,34,approximate on-pack values (3 cookies); synthetic test data
+OREO-ORG-FAM-18P12OZ,470,41,34,approximate on-pack values (3 cookies); synthetic test data
+OREO-ORG-PTY-24P16OZ,470,41,34,approximate on-pack values (3 cookies); synthetic test data
+OREO-ZS-REG-10PK-8OZ,450,0,23,approximate on-pack values (one snack pack); synthetic test data
+OREO-ZS-DS-10PK-10P3OZ,460,0,29,approximate on-pack values (one snack pack); synthetic test data
+OREO-THINS-CHOC-9P21OZ,480,41,29,approximate on-pack values (4 thin cookies); synthetic test data
+BELV-BLU-SGL-1P76OZ,460,22,50,approximate on-pack values (one pack of 4); synthetic test data
+BELV-BLU-12PK-21P12OZ,460,22,50,approximate on-pack values (one pack of 4); synthetic test data
+CADB-FN-SGL-3P5OZ,500,54,25,approximate on-pack values (a quarter bar); synthetic test data
+CADB-FN-6PK-21OZ,500,54,25,approximate on-pack values (a quarter bar); synthetic test data
+CADB-RA-SGL-3P5OZ,540,50,25,approximate on-pack values (a quarter bar); synthetic test data
+CADB-RA-2PK-7OZ,540,50,25,approximate on-pack values (a quarter bar); synthetic test data
+CADB-RA-6PK-21OZ,540,50,25,approximate on-pack values (a quarter bar); synthetic test data
+CLIF-BLD-CPB-6PK-14P4OZ,425,29,68,approximate on-pack values (one bar); synthetic test data
+CLIF-BLD-CPB-12PK-28P8OZ,425,29,68,approximate on-pack values (one bar); synthetic test data

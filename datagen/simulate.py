@@ -170,7 +170,7 @@ def _basket(rng, cfg: Config, phase: Phase, month: int, promo: bool | None = Non
         if i and rng.random() >= line.share_of_orders:
             continue
         pool = [catalog.SKUS[s] for s in line.skus] if line.skus else catalog.POOLS[line.pool]
-        w = [cfg.sunscreen_month_weight.get(month, 1.0) if s["sku"].startswith("SUN-") else 1.0 for s in pool]
+        w = [cfg.sunscreen_month_weight.get(month, 1.0) if s["product_line"] == "Sunscreen" else 1.0 for s in pool]
         sku = pool[int(rng.choice(len(pool), p=[x / sum(w) for x in w]))]
         qty = int(rng.integers(line.qty[0], line.qty[1] + 1))
         disc = round(float(sku["list_price_usd"]) * qty * cfg.promotion_rate, 2) if (phase.promotion if promo is None else promo) else 0.0
@@ -181,7 +181,7 @@ def _basket(rng, cfg: Config, phase: Phase, month: int, promo: bool | None = Non
 def _seasonal_adds(rng, cfg: Config, prof: Profile, phase: Phase, household: str, local_day: date) -> list:
     """US retail calendar: snack buyers add event items (Halloween minis, July 4 sharing packs, lunchbox singles ...)."""
     if not any((line.pool in ("indulgent_large", "indulgent_small", "better_for_you", "sourced", "family", "food"))
-               or (line.skus and any(not s.startswith(("SER-", "SUN-")) for s in line.skus)) for line in phase.basket):
+               or (line.skus and any(catalog.SKUS[s]["category"] != "Beauty" for s in line.skus)) for line in phase.basket):
         return []
     adds = []
     for ev in us_calendar.events_on(local_day):

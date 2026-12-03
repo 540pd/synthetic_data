@@ -105,7 +105,7 @@ def measure(cfg) -> dict:
     m["pre_holiday_order_uplift"] = ((in_win, len(build_up)), (out_win, days - len(build_up)))
     # sunscreen units in May-Aug
     sun = [(int(float(li["Quantity"])), _utc(o["OrderedDate"]).month) for o in orders for li in lines[o["Id"]]
-           if products[li["Product2Id"]]["StockKeepingUnit"].startswith("SUN-")]
+           if products[li["Product2Id"]]["Product_Line__c"] == "Sunscreen"]
     m["sunscreen_summer_share"] = (sum(q for q, mo in sun if 5 <= mo <= 8), sum(q for q, _ in sun))
     # email visits on a send day or the day after
     sends = set(us_calendar.email_send_days(start, cfg.data_through, tuple(cfg.email_send_weekdays)))

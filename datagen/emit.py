@@ -342,7 +342,9 @@ def _page(cfg: Config, path: str, prod: dict | None, referrer: str | None, marke
     if path in catalog.CONTENT:
         title, group, topic, occasion, cat = catalog.CONTENT[path]
         ctype, ptype, name, sub = "content", catalog.PAGE_TYPE[group], title, None
-        brand = "CPG Demo" if cat == "Brand" else ("Brand_Serum" if topic == "skincare_routine" else "Brand_Sunscreen" if cat == "Beauty" else f"Brand_{cat}")
+        line = ("Serum" if topic == "skincare_routine" else "Sunscreen") if cat == "Beauty" else None
+        brands = {s["brand"] for s in catalog.SKUS.values() if s["category"] == cat and (line is None or s["product_line"] == line)}
+        brand = brands.pop() if cat != "Brand" and len(brands) == 1 else "CPG Demo"
     elif path.startswith("/products/"):
         title, group, topic, occasion, cat = prod["product_name"], "product", "product_range", None, prod["category"]
         ctype, ptype, name, sub, brand = "product", "product_detail", prod["product_name"], prod["sub_brand"], prod["brand"]

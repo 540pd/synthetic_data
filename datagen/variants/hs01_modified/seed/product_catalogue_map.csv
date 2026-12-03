@@ -1,0 +1,20 @@
+sku,category,product_line,indulgence_tier,pack_size,nutrition_claims,sourcing_claims,replaces,note
+OREO-ORG-REG-13P29OZ,Cookies,Cookies,indulgent,sharing,,,CKI-IND-SHR-300,regular pack
+OREO-ORG-FAM-18P12OZ,Cookies,Cookies,indulgent,family,,,CKI-IND-FAM-600,family size
+OREO-ORG-PTY-24P16OZ,Cookies,Cookies,indulgent,family,,,,party size: the largest pack
+OREO-ZS-REG-10PK-8OZ,Cookies,Cookies,better_for_you,mini,low_sugar,,CKI-WEL-SHR-250,10 snack packs of 2: zero sugar
+OREO-ZS-DS-10PK-10P3OZ,Cookies,Cookies,better_for_you,mini,low_sugar,,,10 snack packs: zero sugar
+OREO-THINS-CHOC-9P21OZ,Cookies,Cookies,indulgent,mini,,,CKI-IND-SGL-060;CKI-IND-MIN-180,nearest smaller indulgent cookie: thin cookies (smaller portion per cookie)
+BELV-BLU-SGL-1P76OZ,Cookies,Cookies,better_for_you,single,wholegrain;source_of_fibre,,CKI-WEL-SGL-045,one pack of 4 breakfast biscuits
+BELV-BLU-12PK-21P12OZ,Cookies,Cookies,better_for_you,family,wholegrain;source_of_fibre,,CKI-WEL-FAM-500,12 packs of 4
+CADB-FN-SGL-3P5OZ,Chocolate,Chocolate,indulgent,single,,,CHO-IND-SGL-045;CHO-IND-MIN-150,single bar; nearest to the indulgent minis too
+CADB-FN-6PK-21OZ,Chocolate,Chocolate,indulgent,sharing,,,CHO-IND-SHR-200,6 bars
+CADB-RA-SGL-3P5OZ,Chocolate,Chocolate,classic,single,,responsibly_sourced_cocoa,CHO-CLA-SGL-100,single bar
+CADB-RA-2PK-7OZ,Chocolate,Chocolate,classic,sharing,,responsibly_sourced_cocoa,,2 bars
+CADB-RA-6PK-21OZ,Chocolate,Chocolate,classic,sharing,,responsibly_sourced_cocoa,CHO-CLA-SHR-300,6 bars
+NEUT-HB-SER-1FLOZ,Beauty,Serum,not_applicable,single,,,SER-HYD-SGL-030,hydrating serum
+NEUT-RWR-SER-1FLOZ,Beauty,Serum,not_applicable,single,,,SER-AGE-SGL-030,retinol (age-care) serum
+NEUT-CF-SPF30-3FLOZ,Beauty,Sunscreen,not_applicable,single,,,SUN-DAY-SGL-050,SPF 30
+NEUT-ULSH-SPF55-3FLOZ,Beauty,Sunscreen,not_applicable,single,,,SUN-PRO-SGL-100,SPF 55
+CLIF-BLD-CPB-6PK-14P4OZ,Chocolate,Protein Bars,better_for_you,sharing,high_protein,,CHO-BAL-MIN-120,nearest better-for-you choice for a chocolate buyer (catalogue category Health and Wellness)
+CLIF-BLD-CPB-12PK-28P8OZ,Chocolate,Protein Bars,better_for_you,family,high_protein,,CHO-BAL-SGL-035,as above

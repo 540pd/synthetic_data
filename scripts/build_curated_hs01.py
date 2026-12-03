@@ -31,7 +31,8 @@ USE_CASE = "HS01"
 FOOD = {"cookies", "chocolate"}
 
 # HS01 benefits: pleasure, balance, portion_control, sharing
-CLAIM_BENEFIT = {"reduced_sugar": "balance", "source_of_fibre": "balance", "wholegrain": "balance"}
+CLAIM_BENEFIT = {"reduced_sugar": "balance", "low_sugar": "balance", "source_of_fibre": "balance", "wholegrain": "balance",
+                 "high_protein": "balance"}
 TIER_BENEFIT = {"indulgent": "pleasure", "classic": "pleasure", "better_for_you": "balance"}
 PACK_BENEFIT = {"single": "portion_control", "mini": "portion_control", "sharing": "sharing", "family": "sharing"}
 LOOKUP = [  # source_table, source_field, source_value, benefit_code
