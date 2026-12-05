@@ -105,6 +105,9 @@ PLACES = {
 }
 AREA_CODES = {"CA": "415", "WA": "206", "OR": "503", "CO": "303", "AZ": "602", "TX": "512", "IL": "312", "MN": "612",
               "GA": "404", "FL": "305", "MA": "617", "NY": "212", "PA": "215", "NC": "919", "ON": "416", "BC": "604", "QC": "514"}
+# the same city's overlay codes: numbering for profiles 50-99, so their numbers never meet those of profiles 1-49
+OVERLAY_AREA_CODES = {"CA": "628", "WA": "564", "OR": "971", "CO": "720", "AZ": "480", "TX": "737", "IL": "872", "MN": "952",
+                      "GA": "470", "FL": "786", "MA": "857", "NY": "646", "PA": "267", "NC": "984", "ON": "647", "BC": "778", "QC": "438"}
 LEAD_SOURCES = {"health_and_wellness_seeker": ["Website Signup", "Sampling Event", "Social"],
                 "indulgence_seeker": ["Website Signup", "Social", "Sampling Event"],
                 "loyal_premium_buyer": ["Website Signup", "Retail Partner", "Referral"],

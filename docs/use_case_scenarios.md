@@ -10,7 +10,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | --- | --- | --- | --- | --- | --- |
 | HS01 | Indulgence is being renegotiated | P01 Mindful Treater, P24 Chocolate Mindful Treater, P25 Gradual Rebalancer, P26 Family Rebalancer | P02 Cutting Back, P03 Treat & Values Juggler, P27 Wavering Treater, P16 Settled Loyalist, P17 Promo-Driven Family Shopper, P18 Anonymous Explorer, P19 Stocked-Out Family Shopper | 22 / 0 / 0 | 22 |
 | HS02 | A familiar ritual no longer fits | P09 Ritual Adapter, P28 Breakfast on the Go, P29 Smaller Gatherings Host, P46 Quiet Pack Downsizer | P10 Promo Pack Switcher, P17 Promo-Driven Family Shopper, P19 Stocked-Out Family Shopper | 26 / 0 / 0 | 26 |
-| HS03 | A new routine is taking hold | P11 Routine Builder, P30 Sun-Care Starter, P31 Serum Beginner, P47 Private Routine Builder | P12 One-off Browser, P18 Anonymous Explorer | 28 / 0 / 0 | 28 |
+| HS03 | A new routine is taking hold | P11 Routine Builder, P30 Sun-Care Starter, P31 Serum Beginner, P47 Private Routine Builder, P52 Committed Routine Starter | P12 One-off Browser, P53 Routine Reader, Not Yet Buying, P54 Shy Routine Reader, P55 Starter Kit Buyer, P56 Trial Returner, P57 Serum Loyalist Reading Up, P58 Routine Window Shopper, P18 Anonymous Explorer | 33 / 0 / 0 | 33 |
 | HS04 | Values are entering everyday choice | P04 Values-Led Switcher, P32 Ethical Gifter, P33 Household Values Shopper, P48 Quiet Values Switcher | P05 Claim-Curious Browser, P18 Anonymous Explorer | 23 / 2 / 0 | 23 |
 | HS05 | An old favourite is being reconsidered | P34 Recipe Doubter, P35 Disappointed Gifter | P15 Fading Favourite, P19 Stocked-Out Family Shopper, P20 Service-Hit Shopper | 9 / 1 / 0 | 19 |
 | HS06 | A niche behaviour is becoming normal | P22 Mainstream Adopter, P36 Protein Snack Curious, P37 Newsletter Zero-Sugar Trier, P49 Unsure Zero-Sugar Trier | P23 One-time Trier | 20 / 5 / 0 | 20 |
@@ -832,6 +832,40 @@ Status rules: **supported** needs core web and core order evidence and no counte
 - **Result:** HS03 status **supported**; need state HS03 (supported, confidence high); member of **Routine builders** (`hs03_routine_builders`), activatable, channels email; sms; web.
 - **Across the profile's 6 customers:** supported 6.
 
+**Story (P52 Committed Routine Starter):** The Routine Builder's path - anonymous beginner reading, registers in August, learns week after week, asks how-to questions, tries one product per sub-brand - and also ticks "I'm building a skincare routine" in the preference centre: all three must-haves from four personal sources (web, orders, identity, profile).
+
+#### Example: P52 Committed Routine Starter (positive), user 1
+
+- **Customer:** `cus_236c8fa06b5859b3a3c23eeabfbd4342` (source 00380000P52U001; persona digital first new customer; known customer, market US, top category beauty, 2 orders and 7 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Weeks with self-care content (`self_care_weeks`) | 3 | 5 | rising |
+| Sub-brands tried for the first time (`new_sub_brands`) | 0 | 2 | new |
+| Share of visits made before logging in (attached through the browser) (`anonymous_session_share`) | 1 | 0 | declining |
+| Question-like searches (`web_natural_language_searches`) | 0 | 2 | new |
+| Visits from a self-care post (Sprinklr) (`web_social_self_care_post_sessions`) | 0 | 4 | new |
+| Beginner-level content views (`beginner_content_views`) | 6 | 3 | declining |
+| Beauty (skincare and sun-care) units (`beauty_units`) | 0 | 2 | new |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS03_WEB_REPEATED_LEARNING | web | core | window(self_care_weeks)=5.0 | **yes** |
+| HS03_ORD_EXPLORATORY | orders | core | window(new_sub_brands)=2.0; window(repeat_sku_lines)=0.0 | **yes** |
+| HS03_PROFILE_DECLARED_ROUTINE | profile | core | declared_preference(window)=skincare_routine | **yes** |
+| HS03_IDENTITY_PROGRESSION | identity | core | baseline(anonymous_session_share)=1.0; window(anonymous_session_share)=0.0 | **yes** |
+| HS03_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=2.0; window(self_care_weeks)=5.0 | **yes** |
+| HS03_WEB_FROM_SELF_CARE_POST | web | supporting | window(web_social_self_care_post_sessions)=4.0 | **yes** |
+| HS03_WEB_BEGINNER_CONTENT | web | supporting | window(beginner_content_views)=3.0 | **yes** |
+| HS03_MARKET_ROUTINE_START | market | supporting | market=US; beauty=yes | **yes** |
+| HS03_COUNTER_SETTLED_REPEAT | orders | counter | window(repeat_sku_lines)=0.0; window(self_care_weeks)=5.0 | no |
+| HS03_COUNTER_TRIAL_RETURNED | orders | counter | window(preference_returned_units)=0.0 | no |
+| HS03_COUNTER_ESTABLISHED | orders | counter | baseline(self_care_weeks)=3.0; baseline(beauty_units)=0 | no |
+
+- **Hidden signal in the data:** Repeated learning over time, not one burst; Sparse or exploratory purchases across several products or formats, not established loyalty; Self-identification: declares the routine in the preference centre ('I'm building a skincare routine'); Salesforce link: an interest that started anonymously became a known customer, so progression is observed over time; First-person how-to questions about the routine (is this for me, how do I start); Arrives from social content about self-care routines; Beginner and how-to content: learning the routine; Sustained growth in beginner, starter and routine-oriented searches (Trends).
+- **Result:** HS03 status **supported**; need state HS03 (supported, confidence high); member of **Routine builders** (`hs03_routine_builders`), activatable, channels email; sms; web.
+- **Across the profile's 5 customers:** supported 5.
+
 **Story (P12 One-off Browser):** One burst of interest from a social campaign: self-care content in a single visit, one serum or nothing, no return.
 
 #### Look-alike: P12 One-off Browser (negative control), user 1
@@ -862,6 +896,194 @@ Status rules: **supported** needs core web and core order evidence and no counte
 - **What looks like the signal:** Arrives from social content about self-care routines; Sustained growth in beginner, starter and routine-oriented searches (Trends).
 - **Result:** HS03 status **none**; need state none (-, confidence none); not in the use case's audience.
 - **Across the profile's 10 customers:** none 10.
+
+**Story (P53 Routine Reader, Not Yet Buying):** A newsletter member who has never bought online starts reading skincare-routine content week after week, asks how to start, and ticks "I'm building a skincare routine" - but has not tried a product yet: the routine is forming, the product side has not opened (M1 + M3, no M2).
+
+#### Look-alike: P53 Routine Reader, Not Yet Buying (ambiguous), user 1
+
+- **Customer:** `cus_1907d5cb0d9e53009e1efd36a440209f` (source 00380000P53U001; persona health and wellness seeker; known customer, market US, top category -, 0 orders and 4 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Weeks with self-care content (`self_care_weeks`) | 0 | 4 | new |
+| Question-like searches (`web_natural_language_searches`) | 0 | 2 | new |
+| Beginner-level content views (`beginner_content_views`) | 0 | 5 | new |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS03_WEB_REPEATED_LEARNING | web | core | window(self_care_weeks)=4.0 | **yes** |
+| HS03_ORD_EXPLORATORY | orders | core | window(new_sub_brands)=0; window(repeat_sku_lines)=0 | unknown |
+| HS03_PROFILE_DECLARED_ROUTINE | profile | core | declared_preference(window)=skincare_routine | **yes** |
+| HS03_IDENTITY_PROGRESSION | identity | core | baseline(anonymous_session_share)=0.0; window(anonymous_session_share)=0.0 | no |
+| HS03_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=2.0; window(self_care_weeks)=4.0 | **yes** |
+| HS03_WEB_FROM_SELF_CARE_POST | web | supporting | window(web_social_self_care_post_sessions)=0.0 | no |
+| HS03_WEB_BEGINNER_CONTENT | web | supporting | window(beginner_content_views)=5.0 | **yes** |
+| HS03_MARKET_ROUTINE_START | market | supporting | market=US; no purchases in baseline or window (no category to read the market for) | unknown |
+| HS03_COUNTER_SETTLED_REPEAT | orders | counter | window(repeat_sku_lines)=0; window(self_care_weeks)=4.0 | unknown |
+| HS03_COUNTER_TRIAL_RETURNED | orders | counter | window(preference_returned_units)=0 | unknown |
+| HS03_COUNTER_ESTABLISHED | orders | counter | baseline(self_care_weeks)=0.0; baseline(beauty_units)=0 | unknown |
+
+- **What looks like the signal:** Repeated learning over time, not one burst; Self-identification: declares the routine in the preference centre ('I'm building a skincare routine'); First-person how-to questions about the routine (is this for me, how do I start); Beginner and how-to content: learning the routine.
+- **Result:** HS03 status **partial**; need state HS03 (partial, confidence low); not in the use case's audience.
+- **Across the profile's 5 customers:** partial 5.
+
+**Story (P54 Shy Routine Reader):** Like the Routine Reader, reads routine content week after week and searches how to start - but never says so in the preference centre and buys nothing: web evidence only (M1 + M3 by questions).
+
+#### Look-alike: P54 Shy Routine Reader (ambiguous), user 1
+
+- **Customer:** `cus_92e10da486f15a37af197e5445e0cebc` (source 00380000P54U001; persona health and wellness seeker; known customer, market US, top category -, 0 orders and 4 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Weeks with self-care content (`self_care_weeks`) | 0 | 4 | new |
+| Question-like searches (`web_natural_language_searches`) | 0 | 2 | new |
+| Beginner-level content views (`beginner_content_views`) | 0 | 2 | new |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS03_WEB_REPEATED_LEARNING | web | core | window(self_care_weeks)=4.0 | **yes** |
+| HS03_ORD_EXPLORATORY | orders | core | window(new_sub_brands)=0; window(repeat_sku_lines)=0 | unknown |
+| HS03_PROFILE_DECLARED_ROUTINE | profile | core | declared_preference(window)= | no |
+| HS03_IDENTITY_PROGRESSION | identity | core | baseline(anonymous_session_share)=0.0; window(anonymous_session_share)=0.0 | no |
+| HS03_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=2.0; window(self_care_weeks)=4.0 | **yes** |
+| HS03_WEB_FROM_SELF_CARE_POST | web | supporting | window(web_social_self_care_post_sessions)=0.0 | no |
+| HS03_WEB_BEGINNER_CONTENT | web | supporting | window(beginner_content_views)=2.0 | **yes** |
+| HS03_MARKET_ROUTINE_START | market | supporting | market=US; no purchases in baseline or window (no category to read the market for) | unknown |
+| HS03_COUNTER_SETTLED_REPEAT | orders | counter | window(repeat_sku_lines)=0; window(self_care_weeks)=4.0 | unknown |
+| HS03_COUNTER_TRIAL_RETURNED | orders | counter | window(preference_returned_units)=0 | unknown |
+| HS03_COUNTER_ESTABLISHED | orders | counter | baseline(self_care_weeks)=0.0; baseline(beauty_units)=0 | unknown |
+
+- **What looks like the signal:** Repeated learning over time, not one burst; First-person how-to questions about the routine (is this for me, how do I start); Beginner and how-to content: learning the routine.
+- **Result:** HS03 status **partial**; need state HS03 (partial, confidence low); not in the use case's audience.
+- **Across the profile's 5 customers:** partial 5.
+
+**Story (P55 Starter Kit Buyer):** Declares "I'm building a skincare routine" and buys both serums to try, but reads about it in only a week or two: the product side is open and the intent declared, without the repeated learning that shows the routine taking hold (M2 + M3, no M1).
+
+#### Look-alike: P55 Starter Kit Buyer (ambiguous), user 1
+
+- **Customer:** `cus_bba161c47a5b546ebab2716617264e1c` (source 00380000P55U001; persona health and wellness seeker; known customer, market US, top category beauty, 2 orders and 2 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Weeks with self-care content (`self_care_weeks`) | 0 | 1 | new |
+| Sub-brands tried for the first time (`new_sub_brands`) | 2 | 2 | stable |
+| Order lines repeating an earlier SKU (`repeat_sku_lines`) | 1 | 0 | stopped |
+| Beginner-level content views (`beginner_content_views`) | 0 | 1 | new |
+| Beauty (skincare and sun-care) units (`beauty_units`) | 0 | 2 | new |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS03_WEB_REPEATED_LEARNING | web | core | window(self_care_weeks)=1.0 | no |
+| HS03_ORD_EXPLORATORY | orders | core | window(new_sub_brands)=2.0; window(repeat_sku_lines)=0.0 | **yes** |
+| HS03_PROFILE_DECLARED_ROUTINE | profile | core | declared_preference(window)=skincare_routine | **yes** |
+| HS03_IDENTITY_PROGRESSION | identity | core | baseline(anonymous_session_share)=0.0; window(anonymous_session_share)=None | unknown |
+| HS03_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=0.0; window(self_care_weeks)=1.0 | no |
+| HS03_WEB_FROM_SELF_CARE_POST | web | supporting | window(web_social_self_care_post_sessions)=0.0 | no |
+| HS03_WEB_BEGINNER_CONTENT | web | supporting | window(beginner_content_views)=1.0 | no |
+| HS03_MARKET_ROUTINE_START | market | supporting | market=US; beauty=yes; cookies=no | **yes** |
+| HS03_COUNTER_SETTLED_REPEAT | orders | counter | window(repeat_sku_lines)=0.0; window(self_care_weeks)=1.0 | no |
+| HS03_COUNTER_TRIAL_RETURNED | orders | counter | window(preference_returned_units)=0.0 | no |
+| HS03_COUNTER_ESTABLISHED | orders | counter | baseline(self_care_weeks)=0.0; baseline(beauty_units)=0 | no |
+
+- **What looks like the signal:** Sparse or exploratory purchases across several products or formats, not established loyalty; Self-identification: declares the routine in the preference centre ('I'm building a skincare routine'); Sustained growth in beginner, starter and routine-oriented searches (Trends).
+- **Result:** HS03 status **none**; need state none (-, confidence none); not in the use case's audience.
+- **Across the profile's 5 customers:** none 5.
+
+**Story (P56 Trial Returner):** Starts like the Sun-Care Starter - weekly reading, the routine declared, both serums tried - but sends the trials back because they did not suit or irritated the skin: exploration that is not becoming a routine.
+
+#### Look-alike: P56 Trial Returner (negative control), user 1
+
+- **Customer:** `cus_eed096b2572a5c34bafca3f4c4f1d4d2` (source 00380000P56U001; persona health and wellness seeker; known customer, market US, top category beauty, 3 orders and 10 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Weeks with self-care content (`self_care_weeks`) | 0 | 4 | new |
+| Sub-brands tried for the first time (`new_sub_brands`) | 1 | 2 | rising |
+| Order lines repeating an earlier SKU (`repeat_sku_lines`) | 2 | 1 | declining |
+| Visits from a self-care post (Sprinklr) (`web_social_self_care_post_sessions`) | 0 | 4 | new |
+| Beginner-level content views (`beginner_content_views`) | 0 | 2 | new |
+| Units returned because the product did not fit the person (`preference_returned_units`) | 0 | 2 | new |
+| Beauty (skincare and sun-care) units (`beauty_units`) | 0 | 1 | new |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS03_WEB_REPEATED_LEARNING | web | core | window(self_care_weeks)=4.0 | **yes** |
+| HS03_ORD_EXPLORATORY | orders | core | window(new_sub_brands)=2.0; window(repeat_sku_lines)=1.0 | no |
+| HS03_PROFILE_DECLARED_ROUTINE | profile | core | declared_preference(window)=skincare_routine | **yes** |
+| HS03_IDENTITY_PROGRESSION | identity | core | baseline(anonymous_session_share)=0.0; window(anonymous_session_share)=0.0 | no |
+| HS03_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=0.0; window(self_care_weeks)=4.0 | no |
+| HS03_WEB_FROM_SELF_CARE_POST | web | supporting | window(web_social_self_care_post_sessions)=4.0 | **yes** |
+| HS03_WEB_BEGINNER_CONTENT | web | supporting | window(beginner_content_views)=2.0 | **yes** |
+| HS03_MARKET_ROUTINE_START | market | supporting | market=US; beauty=yes; cookies=no | **yes** |
+| HS03_COUNTER_SETTLED_REPEAT | orders | counter | window(repeat_sku_lines)=1.0; window(self_care_weeks)=4.0 | no |
+| HS03_COUNTER_TRIAL_RETURNED | orders | counter | window(preference_returned_units)=2.0 | **yes** |
+| HS03_COUNTER_ESTABLISHED | orders | counter | baseline(self_care_weeks)=0.0; baseline(beauty_units)=0 | no |
+
+- **What looks like the signal:** Repeated learning over time, not one burst; Self-identification: declares the routine in the preference centre ('I'm building a skincare routine'); Arrives from social content about self-care routines; Beginner and how-to content: learning the routine; Sustained growth in beginner, starter and routine-oriented searches (Trends).
+- **Why it reads differently:** Trial purchases sent back because they did not suit: exploration that is not becoming a routine (counter evidence).
+- **Result:** HS03 status **counter**; need state none (-, confidence none); not in the use case's audience.
+- **Across the profile's 5 customers:** counter 5.
+
+**Story (P57 Serum Loyalist Reading Up):** Has bought the same Hydro Boost and Rapid Wrinkle Repair serums every month for a while; this autumn reads routine articles too. Interest on top of settled loyalty is not a new routine forming.
+
+#### Look-alike: P57 Serum Loyalist Reading Up (negative control), user 1
+
+- **Customer:** `cus_e0d7982d49555ec19017160aaeefaee6` (source 00380000P57U001; persona health and wellness seeker; known customer, market US, top category beauty, 3 orders and 7 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Weeks with self-care content (`self_care_weeks`) | 0 | 4 | new |
+| Sub-brands tried for the first time (`new_sub_brands`) | 2 | 0 | stopped |
+| Order lines repeating an earlier SKU (`repeat_sku_lines`) | 4 | 6 | rising |
+| Beginner-level content views (`beginner_content_views`) | 0 | 4 | new |
+| Beauty (skincare and sun-care) units (`beauty_units`) | 5 | 6 | stable |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS03_WEB_REPEATED_LEARNING | web | core | window(self_care_weeks)=4.0 | **yes** |
+| HS03_ORD_EXPLORATORY | orders | core | window(new_sub_brands)=0.0; window(repeat_sku_lines)=6.0 | no |
+| HS03_PROFILE_DECLARED_ROUTINE | profile | core | declared_preference(window)= | no |
+| HS03_IDENTITY_PROGRESSION | identity | core | baseline(anonymous_session_share)=0.0; window(anonymous_session_share)=0.0 | no |
+| HS03_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=0.0; window(self_care_weeks)=4.0 | no |
+| HS03_WEB_FROM_SELF_CARE_POST | web | supporting | window(web_social_self_care_post_sessions)=0.0 | no |
+| HS03_WEB_BEGINNER_CONTENT | web | supporting | window(beginner_content_views)=4.0 | **yes** |
+| HS03_MARKET_ROUTINE_START | market | supporting | market=US; beauty=yes | **yes** |
+| HS03_COUNTER_SETTLED_REPEAT | orders | counter | window(repeat_sku_lines)=6.0; window(self_care_weeks)=4.0 | **yes** |
+| HS03_COUNTER_TRIAL_RETURNED | orders | counter | window(preference_returned_units)=0.0 | no |
+| HS03_COUNTER_ESTABLISHED | orders | counter | baseline(self_care_weeks)=0.0; baseline(beauty_units)=5.0 | no |
+
+- **What looks like the signal:** Repeated learning over time, not one burst; Beginner and how-to content: learning the routine; Sustained growth in beginner, starter and routine-oriented searches (Trends).
+- **Why it reads differently:** Self-care interest while repeat-buying the same SKUs is settled loyalty, not a routine forming (counter evidence).
+- **Result:** HS03 status **counter**; need state none (-, confidence none); not in the use case's audience.
+- **Across the profile's 5 customers:** counter 5.
+
+**Story (P58 Routine Window Shopper):** Reads how-to skincare articles in several weeks of the window, from search and the newsletter, but asks nothing, declares nothing and buys nothing: repeated interest alone (M1 only, web only) - interested, not yet doing.
+
+#### Look-alike: P58 Routine Window Shopper (negative control), user 1
+
+- **Customer:** `cus_ef165a4e76de54a09d14be370aa6b45f` (source 00380000P58U001; persona health and wellness seeker; known customer, market US, top category -, 0 orders and 3 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Weeks with self-care content (`self_care_weeks`) | 0 | 3 | new |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS03_WEB_REPEATED_LEARNING | web | core | window(self_care_weeks)=3.0 | **yes** |
+| HS03_ORD_EXPLORATORY | orders | core | window(new_sub_brands)=0; window(repeat_sku_lines)=0 | unknown |
+| HS03_PROFILE_DECLARED_ROUTINE | profile | core | declared_preference(window)= | no |
+| HS03_IDENTITY_PROGRESSION | identity | core | baseline(anonymous_session_share)=0.0; window(anonymous_session_share)=0.0 | no |
+| HS03_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=0.0; window(self_care_weeks)=3.0 | no |
+| HS03_WEB_FROM_SELF_CARE_POST | web | supporting | window(web_social_self_care_post_sessions)=0.0 | no |
+| HS03_WEB_BEGINNER_CONTENT | web | supporting | window(beginner_content_views)=0.0 | no |
+| HS03_MARKET_ROUTINE_START | market | supporting | market=US; no purchases in baseline or window (no category to read the market for) | unknown |
+| HS03_COUNTER_SETTLED_REPEAT | orders | counter | window(repeat_sku_lines)=0; window(self_care_weeks)=3.0 | unknown |
+| HS03_COUNTER_TRIAL_RETURNED | orders | counter | window(preference_returned_units)=0 | unknown |
+| HS03_COUNTER_ESTABLISHED | orders | counter | baseline(self_care_weeks)=0.0; baseline(beauty_units)=0 | unknown |
+
+- **What looks like the signal:** Repeated learning over time, not one burst.
+- **Result:** HS03 status **none**; need state none (-, confidence none); not in the use case's audience.
+- **Across the profile's 5 customers:** none 5.
 
 **Story (P18 Anonymous Explorer):** Browsers that read HS01-like content mixes (indulgence, balance, portions) and never log in. They resolve to anonymous customers anchored on their GA client id: web evidence can accumulate, but with no orders they never reach "supported", and as anonymous customers they are never activatable. (Browsers that later log in are P11.)
 
@@ -1528,8 +1750,8 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | --- | --- | --- | --- | --- |
 | HS08_ORD_GAP_AND_RETURN | orders | core | window(order_gap_return)=1 | **yes** |
 | HS08_ORD_LAPSED | orders | core | baseline(orders_total)=2.0; window(orders_total)=2.0 | no |
-| HS08_WEB_LIFESTYLE_HELD | web | core | window(web_content_views)=4.0; baseline(web_content_views)=5.0 | **yes** |
-| HS08_WEB_BRAND_HELD | web | core | window(brand_campaign_sessions)=3.0; baseline(brand_campaign_sessions)=1.0 | **yes** |
+| HS08_WEB_LIFESTYLE_HELD | web | core | baseline(web_content_views)=5.0; window(web_content_views)=4.0 | **yes** |
+| HS08_WEB_BRAND_HELD | web | core | baseline(brand_campaign_sessions)=1.0; window(brand_campaign_sessions)=3.0 | **yes** |
 | HS08_WEB_RETURN_TO_BASICS | web | core | window(beginner_content_views)=4.0 | **yes** |
 | HS08_ORD_SIMPLER_REENTRY | orders | core | window(order_gap_return)=1; window(avg_order_value)=28.28; baseline(avg_order_value)=44.47 | **yes** |
 | HS08_CARE_RESTART_QUESTION | care | core | window(care_product_questions)=0 | no |
@@ -1538,7 +1760,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS08_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
 | HS08_COUNTER_SERVICE_FAILURE | care | counter | window(care_favourite_service_failures)=0 | no |
 
-- **Hidden signal in the data:** Stop-start purchasing: a lapse followed by a return, not abandonment; Lifestyle engagement holds: content pages viewed in the window at least 75% of the baseline; Brand engagement holds: visits from the brand's own campaigns (newsletter, brand posts) at least 75% of the baseline; Repeated beginner content despite prior activity; Smaller re-entry purchases or simpler formats.
+- **Hidden signal in the data:** Stop-start purchasing: a lapse followed by a return, not abandonment; Lifestyle engagement holds: content pages viewed in the window at least 75% of a baseline of at least 1 (nothing read before is not held); Brand engagement holds: visits from the brand's own campaigns (newsletter, brand posts) at least 75% of a baseline of at least 1; Repeated beginner content despite prior activity; Smaller re-entry purchases or simpler formats.
 - **Result:** HS08 status **supported**; need state HS08 (supported, confidence high); member of **Restarters** (`hs08_restarters`), activatable, channels sms; web.
 - **Across the profile's 10 customers:** supported 10.
 
@@ -1562,8 +1784,8 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | --- | --- | --- | --- | --- |
 | HS08_ORD_GAP_AND_RETURN | orders | core | window(order_gap_return)=1 | **yes** |
 | HS08_ORD_LAPSED | orders | core | baseline(orders_total)=3.0; window(orders_total)=1.0 | **yes** |
-| HS08_WEB_LIFESTYLE_HELD | web | core | window(web_content_views)=4.0; baseline(web_content_views)=5.0 | **yes** |
-| HS08_WEB_BRAND_HELD | web | core | window(brand_campaign_sessions)=4.0; baseline(brand_campaign_sessions)=6.0 | no |
+| HS08_WEB_LIFESTYLE_HELD | web | core | baseline(web_content_views)=5.0; window(web_content_views)=4.0 | **yes** |
+| HS08_WEB_BRAND_HELD | web | core | baseline(brand_campaign_sessions)=6.0; window(brand_campaign_sessions)=4.0 | no |
 | HS08_WEB_RETURN_TO_BASICS | web | core | window(beginner_content_views)=0.0 | no |
 | HS08_ORD_SIMPLER_REENTRY | orders | core | window(order_gap_return)=1; window(avg_order_value)=9.98; baseline(avg_order_value)=16.8133 | **yes** |
 | HS08_CARE_RESTART_QUESTION | care | core | window(care_product_questions)=1.0 | **yes** |
@@ -1572,7 +1794,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS08_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
 | HS08_COUNTER_SERVICE_FAILURE | care | counter | window(care_favourite_service_failures)=0.0 | no |
 
-- **Hidden signal in the data:** Stop-start purchasing: a lapse followed by a return, not abandonment; Purchase falls away, no return yet: window orders at most a third of the baseline (bought less but kept = HS05); Lifestyle engagement holds: content pages viewed in the window at least 75% of the baseline; Smaller re-entry purchases or simpler formats; Restart intent: a product question to care in the window (how to get back to it).
+- **Hidden signal in the data:** Stop-start purchasing: a lapse followed by a return, not abandonment; Purchase falls away, no return yet: window orders at most a third of the baseline (bought less but kept = HS05); Lifestyle engagement holds: content pages viewed in the window at least 75% of a baseline of at least 1 (nothing read before is not held); Smaller re-entry purchases or simpler formats; Restart intent: a product question to care in the window (how to get back to it).
 - **Result:** HS08 status **supported**; need state HS08 (supported, confidence high); member of **Restarters** (`hs08_restarters`), activatable, channels email; sms; web.
 - **Across the profile's 5 customers:** supported 5.
 
@@ -1597,8 +1819,8 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | --- | --- | --- | --- | --- |
 | HS08_ORD_GAP_AND_RETURN | orders | core | window(order_gap_return)=1 | **yes** |
 | HS08_ORD_LAPSED | orders | core | baseline(orders_total)=6.0; window(orders_total)=1.0 | **yes** |
-| HS08_WEB_LIFESTYLE_HELD | web | core | window(web_content_views)=5.0; baseline(web_content_views)=5.0 | **yes** |
-| HS08_WEB_BRAND_HELD | web | core | window(brand_campaign_sessions)=4.0; baseline(brand_campaign_sessions)=6.0 | no |
+| HS08_WEB_LIFESTYLE_HELD | web | core | baseline(web_content_views)=5.0; window(web_content_views)=5.0 | **yes** |
+| HS08_WEB_BRAND_HELD | web | core | baseline(brand_campaign_sessions)=6.0; window(brand_campaign_sessions)=4.0 | no |
 | HS08_WEB_RETURN_TO_BASICS | web | core | window(beginner_content_views)=3.0 | **yes** |
 | HS08_ORD_SIMPLER_REENTRY | orders | core | window(order_gap_return)=1; window(avg_order_value)=7.93; baseline(avg_order_value)=6.1133 | no |
 | HS08_CARE_RESTART_QUESTION | care | core | window(care_product_questions)=1.0 | **yes** |
@@ -1607,7 +1829,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS08_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
 | HS08_COUNTER_SERVICE_FAILURE | care | counter | window(care_favourite_service_failures)=0.0 | no |
 
-- **Hidden signal in the data:** Stop-start purchasing: a lapse followed by a return, not abandonment; Purchase falls away, no return yet: window orders at most a third of the baseline (bought less but kept = HS05); Lifestyle engagement holds: content pages viewed in the window at least 75% of the baseline; Repeated beginner content despite prior activity; Restart intent: a product question to care in the window (how to get back to it).
+- **Hidden signal in the data:** Stop-start purchasing: a lapse followed by a return, not abandonment; Purchase falls away, no return yet: window orders at most a third of the baseline (bought less but kept = HS05); Lifestyle engagement holds: content pages viewed in the window at least 75% of a baseline of at least 1 (nothing read before is not held); Repeated beginner content despite prior activity; Restart intent: a product question to care in the window (how to get back to it).
 - **Result:** HS08 status **supported**; need state HS08 (supported, confidence low, alternative HS05); not in the use case's audience.
 - **Across the profile's 5 customers:** supported 5.
 
@@ -1627,8 +1849,8 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | --- | --- | --- | --- | --- |
 | HS08_ORD_GAP_AND_RETURN | orders | core | window(order_gap_return)=0 | no |
 | HS08_ORD_LAPSED | orders | core | baseline(orders_total)=3.0; window(orders_total)=0 | **yes** |
-| HS08_WEB_LIFESTYLE_HELD | web | core | window(web_content_views)=0; baseline(web_content_views)=0.0 | no |
-| HS08_WEB_BRAND_HELD | web | core | window(brand_campaign_sessions)=0; baseline(brand_campaign_sessions)=0.0 | no |
+| HS08_WEB_LIFESTYLE_HELD | web | core | baseline(web_content_views)=0.0; window(web_content_views)=0 | no |
+| HS08_WEB_BRAND_HELD | web | core | baseline(brand_campaign_sessions)=0.0; window(brand_campaign_sessions)=0 | no |
 | HS08_WEB_RETURN_TO_BASICS | web | core | window(beginner_content_views)=0 | no |
 | HS08_ORD_SIMPLER_REENTRY | orders | core | window(order_gap_return)=0; window(avg_order_value)=None; baseline(avg_order_value)=24.35 | unknown |
 | HS08_CARE_RESTART_QUESTION | care | core | window(care_product_questions)=0 | no |
@@ -1658,8 +1880,8 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | --- | --- | --- | --- | --- |
 | HS08_ORD_GAP_AND_RETURN | orders | core | window(order_gap_return)=1 | **yes** |
 | HS08_ORD_LAPSED | orders | core | baseline(orders_total)=1.0; window(orders_total)=1.0 | no |
-| HS08_WEB_LIFESTYLE_HELD | web | core | window(web_content_views)=0.0; baseline(web_content_views)=0.0 | no |
-| HS08_WEB_BRAND_HELD | web | core | window(brand_campaign_sessions)=0.0; baseline(brand_campaign_sessions)=0.0 | no |
+| HS08_WEB_LIFESTYLE_HELD | web | core | baseline(web_content_views)=0.0; window(web_content_views)=0.0 | no |
+| HS08_WEB_BRAND_HELD | web | core | baseline(brand_campaign_sessions)=0.0; window(brand_campaign_sessions)=0.0 | no |
 | HS08_WEB_RETURN_TO_BASICS | web | core | window(beginner_content_views)=0.0 | no |
 | HS08_ORD_SIMPLER_REENTRY | orders | core | window(order_gap_return)=1; window(avg_order_value)=8.4; baseline(avg_order_value)=8.4 | no |
 | HS08_CARE_RESTART_QUESTION | care | core | window(care_product_questions)=0 | no |

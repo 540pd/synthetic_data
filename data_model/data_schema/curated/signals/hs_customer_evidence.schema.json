@@ -392,8 +392,8 @@
       "evidence_level": "individual",
       "is_counter_evidence": "false",
       "strength": "core",
-      "brief_requirement": "Lifestyle engagement holds: content pages viewed in the window at least 75% of the baseline",
-      "rule": "window(web_content_views) >= 2 AND window(web_content_views) >= 0.75 * baseline(web_content_views)",
+      "brief_requirement": "Lifestyle engagement holds: content pages viewed in the window at least 75% of a baseline of at least 1 (nothing read before is not held)",
+      "rule": "baseline(web_content_views) >= 1 AND window(web_content_views) >= 2 AND window(web_content_views) >= 0.75 * baseline(web_content_views)",
       "indicators": "web_content_views",
       "definition_role": "must_have",
       "definition_group": "M2"
@@ -405,8 +405,8 @@
       "evidence_level": "individual",
       "is_counter_evidence": "false",
       "strength": "core",
-      "brief_requirement": "Brand engagement holds: visits from the brand's own campaigns (newsletter, brand posts) at least 75% of the baseline",
-      "rule": "window(brand_campaign_sessions) >= 2 AND window(brand_campaign_sessions) >= 0.75 * baseline(brand_campaign_sessions)",
+      "brief_requirement": "Brand engagement holds: visits from the brand's own campaigns (newsletter, brand posts) at least 75% of a baseline of at least 1",
+      "rule": "baseline(brand_campaign_sessions) >= 1 AND window(brand_campaign_sessions) >= 2 AND window(brand_campaign_sessions) >= 0.75 * baseline(brand_campaign_sessions)",
       "indicators": "brand_campaign_sessions",
       "definition_role": "must_have",
       "definition_group": "M2"

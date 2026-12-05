@@ -1,0 +1,55 @@
+# P54 Shy Routine Reader - HS03 candidate, thin evidence (level 6)
+# Like the Routine Reader, reads routine content week after week and searches how to start - but never says so in
+# the preference centre and buys nothing: web evidence only (M1 + M3 by questions).
+profile_id: P54
+name: Shy Routine Reader
+use_case: HS03
+role: ambiguous
+understanding_need: UN01
+brand_act: AU01
+
+users:
+  count: 5
+  personas: [health_and_wellness_seeker, socially_influenced_prospect, digital_first_new_customer, health_and_wellness_seeker, digital_first_new_customer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2024-01-01, 2025-12-31]   # registered for the newsletter earlier; has not bought online
+  marketing_opt_in: true
+  web_advertising_consent: 0.7
+  preferred_channel: email
+  devices: [mobile]
+
+profile_attributes:
+  household:
+    - [single, 1, young_professional]
+    - [couple, 2, young_professional]
+    - [shared, 3, student]
+  preferred_category: [beauty]
+
+seasonal_effects: {mothers_day: 0.0}
+
+phases:
+  baseline:                              # May-Jul: an occasional visitor; no self-care reading, no orders
+    browse_sessions_per_month: [1, 1]
+  window: &reading                       # Aug-Oct: weekly routine learning and how-to questions; nothing declared or bought
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {skincare_routine: 0.7, sun_care: 0.3}
+    content_levels: [beginner, how_to]
+    pages_per_explore: [1, 2]
+    question_searches: [1, 2]
+    search_terms: routine
+    traffic: {organic: 0.5, email: 0.3, none: 0.2}
+  current: *reading
+
+constraints:
+  baseline.self_care_weeks: "== 0"
+  window.self_care_weeks: ">= 4"
+  window.orders: "== 0"
+  window.question_searches: ">= 1"                       # HS03_WEB_QUESTIONS
+
+expect:
+  must_trigger: [HS03_WEB_REPEATED_LEARNING, HS03_WEB_QUESTIONS]
+  must_not: [HS03_PROFILE_DECLARED_ROUTINE, HS03_ORD_EXPLORATORY, HS03_IDENTITY_PROGRESSION, HS03_WEB_FROM_SELF_CARE_POST, HS03_COUNTER_SETTLED_REPEAT, HS03_COUNTER_ESTABLISHED]
+  golden: {hs03_status: partial}

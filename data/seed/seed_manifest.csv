@@ -368,3 +368,38 @@ salesforce,Contact,00380000P51U002,HS10,positive,,brand_advocate,UN03,AU15,P51,2
 salesforce,Contact,00380000P51U003,HS10,positive,,loyal_premium_buyer,UN03,AU15,P51,3,"Empty Nest, New Treat"
 salesforce,Contact,00380000P51U004,HS10,positive,,brand_advocate,UN03,AU15,P51,4,"Empty Nest, New Treat"
 salesforce,Contact,00380000P51U005,HS10,positive,,loyal_premium_buyer,UN03,AU15,P51,5,"Empty Nest, New Treat"
+salesforce,Contact,00380000P52U001,HS03,positive,,digital_first_new_customer,UN01,AU01,P52,1,Committed Routine Starter
+salesforce,Contact,00380000P52U002,HS03,positive,,socially_influenced_prospect,UN01,AU01,P52,2,Committed Routine Starter
+salesforce,Contact,00380000P52U003,HS03,positive,,health_and_wellness_seeker,UN01,AU01,P52,3,Committed Routine Starter
+salesforce,Contact,00380000P52U004,HS03,positive,,digital_first_new_customer,UN01,AU01,P52,4,Committed Routine Starter
+salesforce,Contact,00380000P52U005,HS03,positive,,socially_influenced_prospect,UN01,AU01,P52,5,Committed Routine Starter
+salesforce,Contact,00380000P53U001,HS03,ambiguous,,health_and_wellness_seeker,UN01,AU01,P53,1,"Routine Reader, Not Yet Buying"
+salesforce,Contact,00380000P53U002,HS03,ambiguous,,socially_influenced_prospect,UN01,AU01,P53,2,"Routine Reader, Not Yet Buying"
+salesforce,Contact,00380000P53U003,HS03,ambiguous,,digital_first_new_customer,UN01,AU01,P53,3,"Routine Reader, Not Yet Buying"
+salesforce,Contact,00380000P53U004,HS03,ambiguous,,health_and_wellness_seeker,UN01,AU01,P53,4,"Routine Reader, Not Yet Buying"
+salesforce,Contact,00380000P53U005,HS03,ambiguous,,digital_first_new_customer,UN01,AU01,P53,5,"Routine Reader, Not Yet Buying"
+salesforce,Contact,00380000P54U001,HS03,ambiguous,,health_and_wellness_seeker,UN01,AU01,P54,1,Shy Routine Reader
+salesforce,Contact,00380000P54U002,HS03,ambiguous,,socially_influenced_prospect,UN01,AU01,P54,2,Shy Routine Reader
+salesforce,Contact,00380000P54U003,HS03,ambiguous,,digital_first_new_customer,UN01,AU01,P54,3,Shy Routine Reader
+salesforce,Contact,00380000P54U004,HS03,ambiguous,,health_and_wellness_seeker,UN01,AU01,P54,4,Shy Routine Reader
+salesforce,Contact,00380000P54U005,HS03,ambiguous,,digital_first_new_customer,UN01,AU01,P54,5,Shy Routine Reader
+salesforce,Contact,00380000P55U001,HS03,ambiguous,,health_and_wellness_seeker,UN01,AU01,P55,1,Starter Kit Buyer
+salesforce,Contact,00380000P55U002,HS03,ambiguous,,socially_influenced_prospect,UN01,AU01,P55,2,Starter Kit Buyer
+salesforce,Contact,00380000P55U003,HS03,ambiguous,,digital_first_new_customer,UN01,AU01,P55,3,Starter Kit Buyer
+salesforce,Contact,00380000P55U004,HS03,ambiguous,,health_and_wellness_seeker,UN01,AU01,P55,4,Starter Kit Buyer
+salesforce,Contact,00380000P55U005,HS03,ambiguous,,loyal_premium_buyer,UN01,AU01,P55,5,Starter Kit Buyer
+salesforce,Contact,00380000P56U001,HS03,negative_control,,health_and_wellness_seeker,UN01,AU01,P56,1,Trial Returner
+salesforce,Contact,00380000P56U002,HS03,negative_control,,socially_influenced_prospect,UN01,AU01,P56,2,Trial Returner
+salesforce,Contact,00380000P56U003,HS03,negative_control,,digital_first_new_customer,UN01,AU01,P56,3,Trial Returner
+salesforce,Contact,00380000P56U004,HS03,negative_control,,health_and_wellness_seeker,UN01,AU01,P56,4,Trial Returner
+salesforce,Contact,00380000P56U005,HS03,negative_control,,loyal_premium_buyer,UN01,AU01,P56,5,Trial Returner
+salesforce,Contact,00380000P57U001,HS03,negative_control,,health_and_wellness_seeker,UN01,AU01,P57,1,Serum Loyalist Reading Up
+salesforce,Contact,00380000P57U002,HS03,negative_control,,socially_influenced_prospect,UN01,AU01,P57,2,Serum Loyalist Reading Up
+salesforce,Contact,00380000P57U003,HS03,negative_control,,digital_first_new_customer,UN01,AU01,P57,3,Serum Loyalist Reading Up
+salesforce,Contact,00380000P57U004,HS03,negative_control,,health_and_wellness_seeker,UN01,AU01,P57,4,Serum Loyalist Reading Up
+salesforce,Contact,00380000P57U005,HS03,negative_control,,loyal_premium_buyer,UN01,AU01,P57,5,Serum Loyalist Reading Up
+salesforce,Contact,00380000P58U001,HS03,negative_control,,health_and_wellness_seeker,UN01,AU01,P58,1,Routine Window Shopper
+salesforce,Contact,00380000P58U002,HS03,negative_control,,socially_influenced_prospect,UN01,AU01,P58,2,Routine Window Shopper
+salesforce,Contact,00380000P58U003,HS03,negative_control,,digital_first_new_customer,UN01,AU01,P58,3,Routine Window Shopper
+salesforce,Contact,00380000P58U004,HS03,negative_control,,health_and_wellness_seeker,UN01,AU01,P58,4,Routine Window Shopper
+salesforce,Contact,00380000P58U005,HS03,negative_control,,digital_first_new_customer,UN01,AU01,P58,5,Routine Window Shopper

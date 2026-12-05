@@ -1,0 +1,66 @@
+# P57 Serum Loyalist Reading Up - HS03 counter: settled repeat (X)
+# Has bought the same Hydro Boost and Rapid Wrinkle Repair serums every month for a while; this autumn reads
+# routine articles too. Interest on top of settled loyalty is not a new routine forming.
+profile_id: P57
+name: Serum Loyalist Reading Up
+use_case: HS03
+role: negative_control
+understanding_need: UN01
+brand_act: AU01
+
+users:
+  count: 5
+  personas: [health_and_wellness_seeker, socially_influenced_prospect, digital_first_new_customer, health_and_wellness_seeker, loyal_premium_buyer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2023-03-01, 2025-09-30]
+  loyalty: {tiers: [silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.7
+  preferred_channel: email
+  devices: [mobile]
+
+profile_attributes:
+  household:
+    - [single, 1, young_professional]
+    - [couple, 2, young_professional]
+    - [shared, 3, young_professional]
+  preferred_category: [beauty, cookies]
+
+seasonal_effects: {mothers_day: 0.0}
+
+phases:
+  baseline:                              # May-Jul: the same two serums every month; no routine reading
+    orders_per_month: [1, 1]
+    channel_mix: {web: 0.6, app: 0.4}
+    basket:
+      - {skus: [NEUT-HB-SER-1FLOZ], qty: [1, 1]}
+      - {skus: [NEUT-RWR-SER-1FLOZ], qty: [1, 1]}
+    browse_sessions_per_month: [1, 1]
+  window: &starting                      # Aug-Oct: the same two products; routine articles read most weeks
+    orders_per_month: [1, 1]
+    channel_mix: {web: 0.7, app: 0.3}
+    basket:
+      - {skus: [NEUT-HB-SER-1FLOZ], qty: [1, 1]}
+      - {skus: [NEUT-RWR-SER-1FLOZ], qty: [1, 1]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {skincare_routine: 0.7, sun_care: 0.3}
+    content_levels: [beginner, how_to]
+    pages_per_explore: [1, 2]
+    traffic: {organic: 0.5, email: 0.5}
+  current: *starting
+
+returns: {beauty_return_rate: 0.02, return_reasons: {damaged_in_transit: 1.0}}
+
+constraints:
+  baseline.self_care_weeks: "<= 1"                       # not established content reading (HS03_COUNTER_ESTABLISHED)
+  window.self_care_weeks: ">= 3"
+  window.repeat_sku_lines: ">= 3"                        # HS03_COUNTER_SETTLED_REPEAT
+  window.new_sub_brands: "== 0"
+
+expect:
+  must_trigger: [HS03_COUNTER_SETTLED_REPEAT, HS03_WEB_REPEATED_LEARNING]
+  must_not: [HS03_ORD_EXPLORATORY, HS03_PROFILE_DECLARED_ROUTINE]
+  golden: {hs03_status: counter}

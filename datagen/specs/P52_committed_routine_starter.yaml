@@ -1,0 +1,80 @@
+# P52 Committed Routine Starter - HS03 positive, every trace (level 1)
+# The Routine Builder's path - anonymous beginner reading, registers in August, learns week after week, asks how-to
+# questions, tries one product per sub-brand - and also ticks "I'm building a skincare routine" in the preference
+# centre: all three must-haves from four personal sources (web, orders, identity, profile).
+profile_id: P52
+name: Committed Routine Starter
+use_case: HS03
+role: positive
+understanding_need: UN01
+brand_act: AU01
+
+users:
+  count: 5
+  personas: [digital_first_new_customer, socially_influenced_prospect, health_and_wellness_seeker,
+             digital_first_new_customer, socially_influenced_prospect]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2026-08-01, 2026-08-20]   # registers at the start of the window
+  marketing_opt_in: true
+  web_advertising_consent: 0.7
+  preferred_channel: email
+  devices: [mobile]                      # one browser: the anonymous history and the logins share a GA client id
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [single, 1, student]
+    - [shared, 3, student]
+    - [single, 1, young_professional]
+  declared_preferences: {values: [skincare_routine], updated: M-2}   # self-identification, declared in the window
+  preferred_category: [beauty]
+
+seasonal_effects: {mothers_day: 0.0}
+
+phases:
+  baseline:                              # Jun-Jul: anonymous beginner reading, no account, no orders
+    anonymous: true
+    active_months: [M-5, M-4]
+    explore_sessions_per_month: [2, 2]
+    explore_topics: {skincare_routine: 0.7, sun_care: 0.3}
+    content_levels: [beginner]
+    pages_per_explore: [1, 2]
+    traffic: {social: 0.5, organic: 0.5}
+  window: &learning                      # Aug-Oct: logged in; learning over many weeks; one product per sub-brand
+    orders_per_month: [0, 1]                # a product now and then: tries each serum once
+    channel_mix: {web: 0.8, app: 0.2}
+    basket:
+      - {skus: [NEUT-HB-SER-1FLOZ, NEUT-RWR-SER-1FLOZ], qty: [1, 1]}          # serums: autumn is not sunscreen season
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {skincare_routine: 0.6, sun_care: 0.4}
+    content_levels: [beginner, how_to]
+    pages_per_explore: [1, 2]
+    question_searches: [1, 2]
+    search_terms: routine
+    traffic: {organic: 0.3, email: 0.3, social: 0.4}
+  current: *learning
+
+# Segment realism: routine builders trial beauty, so more of it goes back (online beauty trials ~8-12%); the guard
+# keeps a trial returned here and there from turning into the HS03 counter (two or more trial units sent back).
+returns: {beauty_return_rate: 0.10, return_reasons: {did_not_suit: 0.5, changed_mind: 0.2, damaged_in_transit: 0.2, skin_reaction: 0.1}}
+
+constraints:
+  window.preference_returned_units: "<= 1"            # trials mostly kept: the routine is forming
+  baseline.orders: "== 0"
+  baseline.anonymous_session_share: ">= 0.5"             # HS03_IDENTITY_PROGRESSION
+  window.anonymous_session_share: "<= 0"
+  window.self_care_weeks: ">= 4"                         # HS03_WEB_REPEATED_LEARNING (>= 3, with margin)
+  window.orders: ">= 2"
+  window.new_sub_brands: ">= 2"                          # HS03_ORD_EXPLORATORY
+  window.repeat_sku_lines: "== 0"
+  window.question_searches: ">= 1"                       # HS03_WEB_QUESTIONS
+  window.beginner_content_views: ">= 2"                  # HS03_WEB_BEGINNER_CONTENT
+
+
+expect:
+  must_trigger: [HS03_WEB_REPEATED_LEARNING, HS03_ORD_EXPLORATORY, HS03_WEB_QUESTIONS, HS03_IDENTITY_PROGRESSION,
+                 HS03_PROFILE_DECLARED_ROUTINE, HS03_WEB_BEGINNER_CONTENT]
+  must_not: [HS03_COUNTER_SETTLED_REPEAT, HS08_ORD_GAP_AND_RETURN, HS01_MARKET_BALANCE_RISING, HS01_SOCIAL_BALANCE_TALK]   # beauty only: snack market context does not apply
+  golden: {hs03_status: supported, need_state.primary_use_case: HS03, customer_type: known}

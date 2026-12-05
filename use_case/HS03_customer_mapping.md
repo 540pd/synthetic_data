@@ -117,3 +117,40 @@ matches HS08's generic rules). These go when HS08 gets its definition card. All 
 
 **Independent check:** `scripts/rank_use_case_customers_pandas.py` re-derives every tier, score and rank from the curated
 layer in pandas: 100% agreement (2,680 rows); `datagen/tests/test_rank_pandas.py` keeps it that way. Tests: 914 pass.
+
+## 7. Every fit level filled (2026-12-05)
+
+Under the 1–10 fit levels (`use_case/fit_levels.md`), HS03 had customers only at levels 2–4 and 8: every positive
+profile showed nearly all its traces. Seven profiles (35 customers) fill the rest, each a realistic step on the way
+from curiosity to a routine, or a look-alike that is not one.
+
+| Profile | Story | Must-haves | HS03 level |
+|---|---|---|---|
+| P52 Committed Routine Starter | P11's path (anonymous reading → registers → weekly learning, how-to questions, each serum tried once) **and** declares the routine | M1 M2 M3, 7/7 signals, 4 sources | **1** (92.5) |
+| P53 Routine Reader, Not Yet Buying | newsletter member; learns weekly, asks how to start, declares the routine; buys nothing yet | M1 M3 | **5** (59.1) |
+| P54 Shy Routine Reader | learns weekly and asks, never declares, buys nothing (web only) | M1 M3 | **6** (41.9) |
+| P55 Starter Kit Buyer | declares the routine and tries both serums, but reads in only a week or two | M2 M3, no M1 | **7** |
+| P58 Routine Window Shopper | reads how-to articles in three weeks; no questions, nothing declared or bought | M1 only | **9** (33.1) |
+| P56 Trial Returner | looks like the Sun-Care Starter, but sends two or more trials back (did not suit, skin reaction) | — | **X** trial returned |
+| P57 Serum Loyalist Reading Up | the same two serums every month; reads routine articles this autumn | — | **X** settled repeat |
+
+**Result:** level 1: 5 · 2: 22 · 3: 5 · 4: 1 · 5: 5 · 6: 5 · 7: 5 · 8: 5 · 9: 5 · X: 16. The two disqualifiers that
+had never fired (trial returned, settled repeat) now have customers.
+
+**One rule change in a neighbour, found on the way (HS08):** `HS08_WEB_LIFESTYLE_HELD` and `HS08_WEB_BRAND_HELD`
+read "window at least 75% of the baseline", which is true when the baseline is zero: the new routine readers read as
+"lifestyle engagement held" for HS08 (level 7). Both now need a baseline of at least 1 — nothing read before is not
+held. Only HS08's partial levels move (level 7: 104 → 65, mostly to 9 and 10); no HS08 member changes.
+
+**Side readings of the new customers:** P55 / P56 (a snack customer who moves to beauty) read as category exit for
+HS01, HS02 and HS05 (X), as P30 does; the readers show HS06 level 9 (a question search). Pandas ranker: 100%
+agreement (4,040 rows).
+
+**Two generator details, found by the tests:**
+- The new profiles buy **serums, not sunscreen**: autumn sunscreen buying pulled the realism benchmark R07 (sunscreen
+  sells mostly May–Aug) to 0.60, below its 0.70 floor. P52 and P55 order in only some months, so the exploratory
+  rule (no repeat purchase) can hold with two serums.
+- **Phone numbers for profiles 50–99:** a customer's phone was `555-<profile × 100 + user>` and their mobile 5000
+  higher, so from P50 a phone reached the 5000s and met another customer's mobile (P54's phone = P04's mobile: one
+  identity link quarantined as a duplicate), and P50+ mobiles had five digits. Profiles 50–99 now use the city's
+  overlay area code (`catalog.OVERLAY_AREA_CODES`); numbers for profiles 1–49 are unchanged.

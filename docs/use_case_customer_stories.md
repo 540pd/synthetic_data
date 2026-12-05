@@ -517,7 +517,7 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 <a id="hs03"></a>
 ## HS03 — A new routine is taking hold
 
-**Signal type:** Emerging identity or aspiration · **Understanding need:** UN01 Identity Confirmation · **Brand act:** AU01 Identity Affirmation · **Audience:** hs03_routine_builders (28 customers) · **Seeded profiles:** P11 (positive); P12 (negative control); P30 (positive); P31 (positive); P47 (positive)
+**Signal type:** Emerging identity or aspiration · **Understanding need:** UN01 Identity Confirmation · **Brand act:** AU01 Identity Affirmation · **Audience:** hs03_routine_builders (33 customers) · **Seeded profiles:** P11 (positive); P12 (negative control); P30 (positive); P31 (positive); P47 (positive); P52 (positive); P53 (ambiguous); P54 (ambiguous); P55 (ambiguous); P56 (negative control); P57 (negative control); P58 (negative control)
 
 **In plain words (P11 profile spec):** Reads beginner skincare content anonymously in June-July, registers in August (the browser's earlier visits attach to the new customer), then learns over many weeks, asks how-to questions and tries one product per sub-brand.
 
@@ -1653,8 +1653,8 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | --- | --- | --- | --- |
 | HS08_ORD_GAP_AND_RETURN | core | Stop-start purchasing: a lapse followed by a return, not abandonment | sales_order(order_id; order_status; order_type) |
 | HS08_ORD_LAPSED | core | Purchase falls away, no return yet: window orders at most a third of the baseline (bought less but kept = HS05) | sales_order(order_id; order_status; order_type) |
-| HS08_WEB_LIFESTYLE_HELD | core | Lifestyle engagement holds: content pages viewed in the window at least 75% of the baseline | digital_event(content_group; event_type) |
-| HS08_WEB_BRAND_HELD | core | Brand engagement holds: visits from the brand's own campaigns (newsletter, brand posts) at least 75% of the baseline | digital_session(campaign) |
+| HS08_WEB_LIFESTYLE_HELD | core | Lifestyle engagement holds: content pages viewed in the window at least 75% of a baseline of at least 1 (nothing read before is not held) | digital_event(content_group; event_type) |
+| HS08_WEB_BRAND_HELD | core | Brand engagement holds: visits from the brand's own campaigns (newsletter, brand posts) at least 75% of a baseline of at least 1 | digital_session(campaign) |
 | HS08_WEB_RETURN_TO_BASICS | core | Repeated beginner content despite prior activity | digital_event(content_group; content_level; event_type) |
 | HS08_ORD_SIMPLER_REENTRY | core | Smaller re-entry purchases or simpler formats | sales_order(order_id; order_status; order_type; return_reason; total_amount) |
 | HS08_CARE_RESTART_QUESTION | core | Restart intent: a product question to care in the window (how to get back to it) | service_case(case_type; reason_category) |
@@ -2035,12 +2035,12 @@ Market US, 2026-10, categories the customer bought (cookies):
 | Language / acquired via | en_US / website_signup | individual |
 | Customer since | 2023-03-20 | individual / customer_registry |
 | Lives in | Denver, CO 80202, US | contact_point |
-| Email | nicole.adams.p1401@example.com | contact_point |
+| Email | nicole.adams52@example.net | contact_point |
 | Phone | +13035556401 | contact_point |
 | Web login | nicole.adams.p1401@example.com.cpgdemo; registered 2023-05-18; last login 2026-11-16; America/Denver | login |
 | Loyalty | cpg_demo_rewards active, tier gold, 14919 points, enrolled 2023-07-12 | loyalty_membership |
-| Consent opt-in / opt-out | all/marketing, web/advertising, web/analytics, web/personalization / - | consent |
-| Identifiers linked | 12 (email ×1, phone ×2, salesforce.contact_id ×1, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×2, web.ga_client_id ×2, web.transaction_id ×1, web.user_id ×1); browsers 2 | customer_identity_map |
+| Consent opt-in / opt-out | all/marketing, web/advertising, web/analytics, web/personalization / email/marketing | consent |
+| Identifiers linked | 14 (email ×2, phone ×2, salesforce.contact_id ×2, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×2, web.ga_client_id ×2, web.transaction_id ×1, web.user_id ×1); browsers 2 | customer_identity_map |
 
 **What they declared** (profile_attribute)
 

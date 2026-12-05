@@ -129,8 +129,11 @@ def person(cfg: Config, prof: Profile, no: int) -> dict:
     last = fake.last_name()
     salutation = {"Female": "Ms.", "Male": "Mr.", "Nonbinary": "Mx."}[gender]
     city, state, postal, lat, lon, tz = catalog.PLACES[prof.identity.market][int(rng.integers(len(catalog.PLACES[prof.identity.market])))]
-    area = catalog.AREA_CODES[state]
     seq = prof.number * 100 + no                    # unique per user (profile, user < 100); 555 exchange numbers are fictional
+    # profiles 1-49: phone 555-<seq>, mobile 555-<5000 + seq>. Profiles 50-99 would reach the 5000s (another customer's
+    # mobile) and 5-digit mobiles, so they number under the city's overlay area code: phone <seq - 5000>, mobile <seq>.
+    area = catalog.AREA_CODES[state] if prof.number < 50 else catalog.OVERLAY_AREA_CODES[state]
+    phone_no, mobile_no = (seq, 5000 + seq) if prof.number < 50 else (seq - 5000, seq)
     c0, c1 = prof.identity.created_between
     created = _dt(rng, c0, c1)
     household = prof.profile_attributes.household[int(rng.integers(len(prof.profile_attributes.household)))]
@@ -139,7 +142,7 @@ def person(cfg: Config, prof: Profile, no: int) -> dict:
         **ids(prof, no), "persona": persona, "salutation": salutation, "first_name": first, "last_name": last,
         "middle_name": "", "suffix": "", "full_name": f"{salutation} {first} {last}", "gender": str(gender),
         "email": f"{first.lower()}.{last.lower().replace(' ', '')}.p{prof.number:02d}{no:02d}@example.com",
-        "phone": f"{area}-555-{seq:04d}", "mobile_phone": f"{area}-555-{5000 + seq:04d}",
+        "phone": f"{area}-555-{phone_no:04d}", "mobile_phone": f"{area}-555-{mobile_no:04d}",
         "street": fake.street_address(), "city": city, "state": state, "postal_code": postal,
         "country": "USA" if prof.identity.market == "US" else "Canada", "country_code": prof.identity.market,
         "latitude": f"{lat + rng.uniform(-0.03, 0.03):.4f}", "longitude": f"{lon + rng.uniform(-0.03, 0.03):.4f}",

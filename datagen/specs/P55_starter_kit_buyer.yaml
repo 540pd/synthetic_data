@@ -1,0 +1,67 @@
+# P55 Starter Kit Buyer - HS03 weak: two groups, not the learning (level 7)
+# Declares "I'm building a skincare routine" and buys both serums to try, but reads about it in
+# only a week or two: the product side is open and the intent declared, without the repeated learning that shows
+# the routine taking hold (M2 + M3, no M1).
+profile_id: P55
+name: Starter Kit Buyer
+use_case: HS03
+role: ambiguous
+understanding_need: UN01
+brand_act: AU01
+
+users:
+  count: 5
+  personas: [health_and_wellness_seeker, socially_influenced_prospect, digital_first_new_customer, health_and_wellness_seeker, loyal_premium_buyer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2023-03-01, 2025-09-30]
+  loyalty: {tiers: [silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.7
+  preferred_channel: email
+  devices: [mobile]
+
+profile_attributes:
+  household:
+    - [single, 1, young_professional]
+    - [couple, 2, young_professional]
+    - [shared, 3, young_professional]
+  declared_preferences: {values: [skincare_routine], updated: M-2}   # self-identification, declared in the window
+  preferred_category: [beauty, cookies]
+
+seasonal_effects: {mothers_day: 0.0}
+
+phases:
+  baseline:                              # May-Jul: a snack customer; no self-care reading
+    orders_per_month: [1, 1]
+    channel_mix: {web: 0.6, app: 0.4}
+    basket:
+      - {skus: [OREO-ORG-REG-13P29OZ, BELV-BLU-SGL-1P76OZ], qty: [1, 1]}
+    browse_sessions_per_month: [1, 1]
+  window: &starting                      # Aug-Oct: both serums bought; reading in a week or two only
+    orders_per_month: [0, 1]                # tries each serum once
+    channel_mix: {web: 0.7, app: 0.3}
+    basket:
+      - {skus: [NEUT-HB-SER-1FLOZ, NEUT-RWR-SER-1FLOZ], qty: [1, 1]}          # serums: autumn is not sunscreen season
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {sun_care: 0.5, skincare_routine: 0.5}
+    content_levels: [beginner, how_to]
+    pages_per_explore: [1, 1]
+    traffic: {organic: 0.5, email: 0.5}
+  current: *starting
+
+returns: {beauty_return_rate: 0.05, return_reasons: {changed_mind: 0.5, damaged_in_transit: 0.5}}
+
+constraints:
+  baseline.self_care_weeks: "== 0"
+  window.self_care_weeks: "<= 2"                         # no repeated learning (M1 needs >= 3)
+  window.orders: ">= 2"
+  window.new_sub_brands: ">= 2"                          # HS03_ORD_EXPLORATORY
+  window.repeat_sku_lines: "== 0"
+  window.preference_returned_units: "<= 1"
+
+expect:
+  must_trigger: [HS03_ORD_EXPLORATORY, HS03_PROFILE_DECLARED_ROUTINE]
+  must_not: [HS03_WEB_REPEATED_LEARNING, HS03_COUNTER_SETTLED_REPEAT, HS03_COUNTER_ESTABLISHED, HS03_COUNTER_TRIAL_RETURNED]

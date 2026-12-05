@@ -1,0 +1,65 @@
+# P56 Trial Returner - HS03 counter: the trials go back (X)
+# Starts like the Sun-Care Starter - weekly reading, the routine declared, both serums tried - but sends the
+# trials back because they did not suit or irritated the skin: exploration that is not becoming a routine.
+profile_id: P56
+name: Trial Returner
+use_case: HS03
+role: negative_control
+understanding_need: UN01
+brand_act: AU01
+
+users:
+  count: 5
+  personas: [health_and_wellness_seeker, socially_influenced_prospect, digital_first_new_customer, health_and_wellness_seeker, loyal_premium_buyer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2023-03-01, 2025-09-30]
+  loyalty: {tiers: [silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.7
+  preferred_channel: email
+  devices: [mobile]
+
+profile_attributes:
+  household:
+    - [single, 1, young_professional]
+    - [couple, 2, young_professional]
+    - [shared, 3, young_professional]
+  declared_preferences: {values: [skincare_routine], updated: M-2}   # self-identification, declared in the window
+  preferred_category: [beauty, cookies]
+
+seasonal_effects: {mothers_day: 0.0}
+
+phases:
+  baseline:                              # May-Jul: a snack customer; no self-care reading
+    orders_per_month: [1, 1]
+    channel_mix: {web: 0.6, app: 0.4}
+    basket:
+      - {skus: [OREO-ORG-REG-13P29OZ, BELV-BLU-SGL-1P76OZ], qty: [1, 1]}
+    browse_sessions_per_month: [1, 1]
+  window: &starting                      # Aug-Oct: weekly reading, both serums tried - and sent back
+    orders_per_month: [1, 1]
+    channel_mix: {web: 0.7, app: 0.3}
+    basket:
+      - {skus: [NEUT-HB-SER-1FLOZ, NEUT-RWR-SER-1FLOZ], qty: [1, 1]}          # serums: autumn is not sunscreen season
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {skincare_routine: 0.7, sun_care: 0.3}
+    content_levels: [beginner, how_to]
+    pages_per_explore: [1, 2]
+    traffic: {organic: 0.4, email: 0.25, social: 0.35}
+  current: *starting
+
+returns: {beauty_return_rate: 0.6, return_reasons: {did_not_suit: 0.6, skin_reaction: 0.3, changed_mind: 0.1}}
+
+constraints:
+  baseline.self_care_weeks: "== 0"
+  window.self_care_weeks: ">= 3"
+  window.new_sub_brands: ">= 2"
+  window.preference_returned_units: ">= 2"               # HS03_COUNTER_TRIAL_RETURNED
+
+expect:
+  must_trigger: [HS03_COUNTER_TRIAL_RETURNED]
+  must_not: [HS03_COUNTER_SETTLED_REPEAT, HS03_COUNTER_ESTABLISHED]
+  golden: {hs03_status: counter}
