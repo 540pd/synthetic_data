@@ -1,0 +1,79 @@
+# P65 Brand-Switching Downsizer - HS02 candidate (level 5)
+# The family Oreo pack is too big now - they say so to care and read ideas for quick shared treats - but the
+# smaller treat they settle on is a Cadbury single bar, not an Oreo format: the ritual's format changes, and its
+# brand does not stay (M1 + M3, no M2).
+profile_id: P65
+name: Brand-Switching Downsizer
+use_case: HS02
+role: ambiguous
+understanding_need: UN08
+brand_act: AU13
+
+users:
+  count: 5
+  personas: [indulgence_seeker, loyal_premium_buyer, indulgence_seeker, digital_first_new_customer, loyal_premium_buyer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2022-09-01, 2025-03-31]
+  loyalty: {tiers: [silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: app
+  devices: [mobile, tablet]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [family_teens, 4, established_family]
+    - [family_young_children, 4, established_family]
+  preferred_category: [cookies, chocolate]
+
+min_days_between_orders: 6
+
+seasonal_effects: {back_to_school: 0.0, labor_day: 0.0, halloween: 0.0}   # no occasion minis in the window: the format change is the customer's own
+
+phases:
+  baseline:                              # May-Jul: Cookies Indulge Family Pack every 2-3 weeks, ordered Thursday or Friday
+    orders_per_month: [1, 2]
+    order_weekdays: [3, 4]
+    channel_mix: {app: 0.75, web: 0.25}
+    basket:
+      - {skus: [OREO-ORG-FAM-18P12OZ], qty: [1, 1]}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {occasion_ideas: 0.2, indulgence_treats: 0.8}
+    pages_per_explore: [1, 1]
+    browse_sessions_per_month: [1, 1]
+    traffic: {organic: 0.4, email: 0.3, none: 0.3}
+  window: &adapted                       # Aug-Oct: Cadbury singles in place of the family pack; occasion ideas
+    orders_per_month: [2, 3]
+    channel_mix: {app: 0.75, web: 0.25}
+    basket:
+      - {skus: [CADB-FN-SGL-3P5OZ], qty: [1, 2]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {occasion_ideas: 0.75, indulgence_treats: 0.25}
+    pages_per_explore: [1, 2]
+    traffic: {organic: 0.4, email: 0.3, none: 0.3}
+  current: *adapted
+
+# Consumer care (Pega): the family pack is too big for how the ritual is lived now
+care:
+  - {phase: window, reason: packaging_too_large, product: family_pack}
+
+constraints:
+  window.care_packaging_cases: ">= 1"                   # HS02_CARE_LARGE_PACK_FIT
+  baseline.family_pack_orders: ">= 3"
+  window.family_pack_orders: "== 0"                      # HS02_ORD_FAMILY_PACK_DECLINE
+  baseline.small_format_snack_orders: "== 0"
+  window.small_format_snack_orders: ">= 3"               # HS02_ORD_SMALL_FORMAT_TRIAL
+  window.indulgent_orders: ">= 6"                        # HS02_ORD_CATEGORY_KEPT
+  baseline.occasion_content_views: "<= 1"
+  window.occasion_content_views: ">= 4"                  # HS02_WEB_OCCASION_SHIFT
+  window.promotion_orders: "== 0"
+  window.theme_views.balance_or_wellness: "== 0"
+
+
+expect:
+  must_trigger: [HS02_ORD_FAMILY_PACK_DECLINE, HS02_WEB_OCCASION_SHIFT, HS02_CARE_LARGE_PACK_FIT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_ORD_CATEGORY_KEPT]
+  must_not: [HS02_ORD_RITUAL_BRAND_KEPT, HS02_COUNTER_PROMO_DRIVEN, HS02_COUNTER_CATEGORY_EXIT]
+  identity_tolerance: {HS02_CARE_LARGE_PACK_FIT: 0.2}

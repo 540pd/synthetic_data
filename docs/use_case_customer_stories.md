@@ -260,7 +260,7 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 <a id="hs02"></a>
 ## HS02 — A familiar ritual no longer fits
 
-**Signal type:** Routine or occasion shift · **Understanding need:** UN08 Renewal & Reignition · **Brand act:** AU13 Ritual Refresh · **Audience:** hs02_ritual_adapters (26 customers) · **Seeded profiles:** P09 (positive); P10 (negative control); P28 (positive); P29 (positive); P46 (positive)
+**Signal type:** Routine or occasion shift · **Understanding need:** UN08 Renewal & Reignition · **Brand act:** AU13 Ritual Refresh · **Audience:** hs02_ritual_adapters (31 customers) · **Seeded profiles:** P09 (positive); P10 (negative control); P28 (positive); P29 (positive); P46 (positive); P64 (positive); P65 (ambiguous); P66 (ambiguous); P67 (negative control)
 
 **In plain words (P09 profile spec):** The Friday family movie night keeps its meaning, but the big-pack version stops fitting a busier week: family packs give way to mini packs on varied weekdays, and attention moves to occasion ideas. No promotion behind it.
 

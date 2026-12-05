@@ -1,0 +1,50 @@
+# P67 Party Ideas Reader - HS02 weak (level 9)
+# A newsletter member reads ideas for get-togethers and shared treats now and then, but has never bought online:
+# occasion content alone, from the web only (M3 only) - the meaning without any ritual to adapt.
+profile_id: P67
+name: Party Ideas Reader
+use_case: HS02
+role: negative_control
+understanding_need: UN08
+brand_act: AU13
+
+users:
+  count: 5
+  personas: [health_and_wellness_seeker, socially_influenced_prospect, digital_first_new_customer, health_and_wellness_seeker, digital_first_new_customer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2024-01-01, 2025-12-31]   # registered for the newsletter earlier; has not bought online
+  marketing_opt_in: true
+  web_advertising_consent: 0.7
+  preferred_channel: email
+  devices: [mobile]
+
+profile_attributes:
+  household:
+    - [single, 1, young_professional]
+    - [couple, 2, young_professional]
+    - [shared, 3, student]
+  preferred_category: [cookies]
+
+seasonal_effects: {mothers_day: 0.0}
+
+phases:
+  baseline:                              # May-Jul: an occasional visitor; no occasion reading, no orders
+    browse_sessions_per_month: [1, 1]
+  window: &reading                       # Aug-Oct: hosting ideas read now and then; nothing bought
+    explore_sessions_per_month: [1, 1]
+    explore_topics: {occasion_ideas: 1.0}
+    pages_per_explore: [1, 2]
+    traffic: {organic: 0.5, email: 0.3, none: 0.2}
+  current: *reading
+
+constraints:
+  baseline.occasion_content_views: "== 0"
+  window.occasion_content_views: ">= 2"                  # HS02_WEB_OCCASION_SHIFT
+  window.orders: "== 0"
+
+expect:
+  must_trigger: [HS02_WEB_OCCASION_SHIFT]
+  must_not: [HS02_ORD_FAMILY_PACK_DECLINE, HS02_ORD_RITUAL_BRAND_KEPT, HS02_CARE_LARGE_PACK_FIT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_ORD_CATEGORY_KEPT]

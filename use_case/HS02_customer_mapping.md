@@ -117,3 +117,31 @@ A customer is an **HS02 member** when all three must-haves hold and no disqualif
 
 Against §5: 21 positives (P09, P28, P29), 2 ambiguous HS01/HS02 (P25, P26), negatives P10, P17, P02, P01. Context fires for all 23 members.
 Other use cases: unchanged (HS07 one more possible). Tests: 877 pass.
+
+## 7. Fit levels filled (2026-12-05)
+
+Under the 1–10 fit levels (`use_case/fit_levels.md`), HS02 had customers at levels 1, 3, 6 (one), 7, 8 and X. Four
+profiles (20 customers) fill levels 2, 5, 6 and 9.
+
+| Profile | Story | Must-haves | HS02 level |
+|---|---|---|---|
+| P64 Pack Fit Complainer | the family pack goes stale, they tell care; now two regular Oreo packs once a month, and ideas for smaller get-togethers discovered; no minis, fewer orders | M1 M2 M3, no strengthener | **2** (78–79) |
+| P65 Brand-Switching Downsizer | the family Oreo pack is too big (care, occasion ideas) — but the smaller treat is a Cadbury single, not an Oreo format | M1 M3, no M2 | **5** (77) |
+| P66 Silent Pack Switcher | family Oreo → regular Oreo, as often as before; nothing said, nothing read | M1 M2 (orders only) | **6** (49–51) |
+| P67 Party Ideas Reader | a newsletter member reads get-together ideas; never bought online | M3 only (web) | **9** (34.5) |
+
+**Result:** level 1: 19 · 2: 5 · 3: 13 · 4: 0 · 5: 5 · 6: 6 · 7: 18 · 8: 25 · 9: 5 · X: 119.
+
+**Level 4 cannot be reached for HS02.** HS02 has four must-have rules over three personal sources (orders, web,
+care), and its three groups need orders twice. Anyone who qualifies has at least three must-haves (24 of 40), two
+sources (15 of 30) and order-heavy signal quality (about 23 of 30): about 62 at the least, which is level 3. Reaching
+level 4 would take weakly linked orders, which the synthetic data has no story for.
+
+**One profile detail:** HS05's "favourite declining" counts orders, so P64 (the same packs in fewer, bigger orders)
+read as an HS05 member once its baseline included treat-occasion reading (HS05's "attachment kept"). P64 now
+discovers the get-together ideas in the window: no baseline reading, so HS05 stays at 7–8 and HS02's occasion signal
+reads as new.
+
+**Side effects:** P65 reads as an HS01 candidate (level 6: singles are small packs, so the pack mix shifts) and as
+HS05 category exit (X: the Oreo stops). Population effects: HS01 P16 2 customers 8 → 6, P39 1 → 7, P05 1 → 8.
+Pandas ranker: 100% agreement (4,490 rows).

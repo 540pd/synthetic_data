@@ -1,0 +1,76 @@
+# P64 Pack Fit Complainer - HS02 positive, no strengthener (level 2)
+# The Thursday family-pack night gives way: the pack goes stale before it is finished, they tell care so, and now
+# buy two regular Oreo packs once a month instead of a family pack every fortnight - and read ideas for smaller
+# get-togethers. No minis and fewer orders: the ritual changes form, not the treat.
+profile_id: P64
+name: Pack Fit Complainer
+use_case: HS02
+role: positive
+understanding_need: UN08
+brand_act: AU13
+
+users:
+  count: 5
+  personas: [indulgence_seeker, loyal_premium_buyer, indulgence_seeker, digital_first_new_customer, loyal_premium_buyer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2022-09-01, 2025-03-31]
+  loyalty: {tiers: [silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: app
+  devices: [mobile, tablet]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [family_teens, 4, established_family]
+    - [family_young_children, 4, established_family]
+  preferred_category: [cookies, chocolate]
+
+min_days_between_orders: 6
+
+seasonal_effects: {back_to_school: 0.0, labor_day: 0.0, halloween: 0.0}   # no occasion minis in the window: the format change is the customer's own
+
+phases:
+  baseline:                              # May-Jul: Cookies Indulge Family Pack every 2-3 weeks, ordered Thursday or Friday
+    orders_per_month: [2, 2]
+    order_weekdays: [3, 4]
+    channel_mix: {app: 0.75, web: 0.25}
+    basket:
+      - {skus: [OREO-ORG-FAM-18P12OZ], qty: [1, 1]}
+    browse_sessions_per_month: [1, 1]                # no content reading before the window
+    traffic: {organic: 0.4, email: 0.3, none: 0.3}
+  window: &adapted                       # Aug-Oct: two regular packs once a month; occasion ideas for smaller get-togethers
+    orders_per_month: [1, 1]
+    channel_mix: {app: 0.75, web: 0.25}
+    basket:
+      - {skus: [OREO-ORG-REG-13P29OZ], qty: [2, 2]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {occasion_ideas: 1.0}
+    pages_per_explore: [1, 2]
+    traffic: {organic: 0.4, email: 0.3, none: 0.3}
+  current: *adapted
+
+# Consumer care (Pega): the family pack is too big for how the ritual is lived now
+care:
+  - {phase: window, reason: packaging_too_large, product: family_pack}
+
+constraints:
+  window.care_packaging_cases: ">= 1"                   # HS02_CARE_LARGE_PACK_FIT
+  baseline.family_pack_orders: ">= 5"
+  window.family_pack_orders: "== 0"                      # HS02_ORD_FAMILY_PACK_DECLINE
+  window.small_format_snack_orders: "== 0"               # no minis: not the small-format trial
+  window.indulgent_orders: "<= 3"                        # fewer, bigger orders: category orders not held
+  baseline.occasion_content_views: "== 0"                # the get-together ideas are new (and not an HS05 attachment kept)
+  window.occasion_content_views: ">= 4"                  # HS02_WEB_OCCASION_SHIFT
+  window.promotion_orders: "== 0"
+  window.theme_views.balance_or_wellness: "== 0"
+
+
+expect:
+  must_trigger: [HS02_ORD_FAMILY_PACK_DECLINE, HS02_ORD_RITUAL_BRAND_KEPT, HS02_WEB_OCCASION_SHIFT, HS02_CARE_LARGE_PACK_FIT]
+  must_not: [HS02_ORD_SMALL_FORMAT_TRIAL, HS02_ORD_CATEGORY_KEPT, HS02_COUNTER_PROMO_DRIVEN, HS02_COUNTER_CATEGORY_EXIT]
+  identity_tolerance: {HS02_CARE_LARGE_PACK_FIT: 0.2}     # lost only when care cannot tie the case to the customer
+  golden: {hs02_status: supported}

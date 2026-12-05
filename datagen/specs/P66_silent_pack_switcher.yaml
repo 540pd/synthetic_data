@@ -1,0 +1,66 @@
+# P66 Silent Pack Switcher - HS02 candidate, orders only (level 6)
+# The family Oreo pack gives way to the regular pack, as often as before - nothing said to care, nothing read:
+# the format changes and the brand stays, with no word on why (M1 + M2 from orders alone).
+profile_id: P66
+name: Silent Pack Switcher
+use_case: HS02
+role: ambiguous
+understanding_need: UN08
+brand_act: AU13
+
+users:
+  count: 5
+  personas: [indulgence_seeker, loyal_premium_buyer, indulgence_seeker, digital_first_new_customer, loyal_premium_buyer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2022-09-01, 2025-03-31]
+  loyalty: {tiers: [silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: app
+  devices: [mobile, tablet]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [family_teens, 4, established_family]
+    - [family_young_children, 4, established_family]
+  preferred_category: [cookies, chocolate]
+
+min_days_between_orders: 6
+
+seasonal_effects: {back_to_school: 0.0, labor_day: 0.0, halloween: 0.0}   # no occasion minis in the window: the format change is the customer's own
+
+phases:
+  baseline:                              # May-Jul: Cookies Indulge Family Pack every 2-3 weeks, ordered Thursday or Friday
+    orders_per_month: [1, 2]
+    order_weekdays: [3, 4]
+    channel_mix: {app: 0.75, web: 0.25}
+    basket:
+      - {skus: [OREO-ORG-FAM-18P12OZ], qty: [1, 1]}
+    browse_sessions_per_month: [1, 1]
+    traffic: {organic: 0.4, email: 0.3, none: 0.3}
+  window: &adapted                       # Aug-Oct: the regular pack in place of the family pack; no reading
+    orders_per_month: [1, 2]
+    channel_mix: {app: 0.75, web: 0.25}
+    basket:
+      - {skus: [OREO-ORG-REG-13P29OZ], qty: [1, 1]}
+    browse_sessions_per_month: [1, 1]
+    traffic: {organic: 0.4, email: 0.3, none: 0.3}
+  current: *adapted
+
+constraints:
+  baseline.family_pack_orders: ">= 3"
+  window.family_pack_orders: "== 0"                      # HS02_ORD_FAMILY_PACK_DECLINE
+  window.small_format_snack_orders: "== 0"
+  window.occasion_content_views: "== 0"
+  window.care_packaging_cases: "== 0"
+  window.promotion_orders: "== 0"
+  window.theme_views.balance_or_wellness: "== 0"
+
+
+expect:
+  must_trigger: [HS02_ORD_FAMILY_PACK_DECLINE, HS02_ORD_RITUAL_BRAND_KEPT]
+  must_not: [HS02_WEB_OCCASION_SHIFT, HS02_CARE_LARGE_PACK_FIT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_COUNTER_PROMO_DRIVEN, HS02_COUNTER_CATEGORY_EXIT]
+  golden: {hs02_status: partial}

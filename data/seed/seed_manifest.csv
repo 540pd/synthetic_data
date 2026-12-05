@@ -428,3 +428,23 @@ salesforce,Contact,00380000P63U002,HS06,ambiguous,,health_and_wellness_seeker,UN
 salesforce,Contact,00380000P63U003,HS06,ambiguous,,socially_influenced_prospect,UN10,AU09,P63,3,"Influenced, Not Buying"
 salesforce,Contact,00380000P63U004,HS06,ambiguous,,digital_first_new_customer,UN10,AU09,P63,4,"Influenced, Not Buying"
 salesforce,Contact,00380000P63U005,HS06,ambiguous,,health_and_wellness_seeker,UN10,AU09,P63,5,"Influenced, Not Buying"
+salesforce,Contact,00380000P64U001,HS02,positive,,indulgence_seeker,UN08,AU13,P64,1,Pack Fit Complainer
+salesforce,Contact,00380000P64U002,HS02,positive,,loyal_premium_buyer,UN08,AU13,P64,2,Pack Fit Complainer
+salesforce,Contact,00380000P64U003,HS02,positive,,indulgence_seeker,UN08,AU13,P64,3,Pack Fit Complainer
+salesforce,Contact,00380000P64U004,HS02,positive,,digital_first_new_customer,UN08,AU13,P64,4,Pack Fit Complainer
+salesforce,Contact,00380000P64U005,HS02,positive,,loyal_premium_buyer,UN08,AU13,P64,5,Pack Fit Complainer
+salesforce,Contact,00380000P65U001,HS02,ambiguous,,indulgence_seeker,UN08,AU13,P65,1,Brand-Switching Downsizer
+salesforce,Contact,00380000P65U002,HS02,ambiguous,,loyal_premium_buyer,UN08,AU13,P65,2,Brand-Switching Downsizer
+salesforce,Contact,00380000P65U003,HS02,ambiguous,,indulgence_seeker,UN08,AU13,P65,3,Brand-Switching Downsizer
+salesforce,Contact,00380000P65U004,HS02,ambiguous,,digital_first_new_customer,UN08,AU13,P65,4,Brand-Switching Downsizer
+salesforce,Contact,00380000P65U005,HS02,ambiguous,,loyal_premium_buyer,UN08,AU13,P65,5,Brand-Switching Downsizer
+salesforce,Contact,00380000P66U001,HS02,ambiguous,,indulgence_seeker,UN08,AU13,P66,1,Silent Pack Switcher
+salesforce,Contact,00380000P66U002,HS02,ambiguous,,loyal_premium_buyer,UN08,AU13,P66,2,Silent Pack Switcher
+salesforce,Contact,00380000P66U003,HS02,ambiguous,,indulgence_seeker,UN08,AU13,P66,3,Silent Pack Switcher
+salesforce,Contact,00380000P66U004,HS02,ambiguous,,digital_first_new_customer,UN08,AU13,P66,4,Silent Pack Switcher
+salesforce,Contact,00380000P66U005,HS02,ambiguous,,loyal_premium_buyer,UN08,AU13,P66,5,Silent Pack Switcher
+salesforce,Contact,00380000P67U001,HS02,negative_control,,health_and_wellness_seeker,UN08,AU13,P67,1,Party Ideas Reader
+salesforce,Contact,00380000P67U002,HS02,negative_control,,socially_influenced_prospect,UN08,AU13,P67,2,Party Ideas Reader
+salesforce,Contact,00380000P67U003,HS02,negative_control,,digital_first_new_customer,UN08,AU13,P67,3,Party Ideas Reader
+salesforce,Contact,00380000P67U004,HS02,negative_control,,health_and_wellness_seeker,UN08,AU13,P67,4,Party Ideas Reader
+salesforce,Contact,00380000P67U005,HS02,negative_control,,digital_first_new_customer,UN08,AU13,P67,5,Party Ideas Reader

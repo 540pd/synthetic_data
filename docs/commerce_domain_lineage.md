@@ -8,8 +8,8 @@ Every curated row also carries `source_system`, `source_object`, `source_record_
 | --- | --- | --- | --- |
 | [product](#product) | 19 × 20 | one row per product (SKU) per source | salesforce_product |
 | [product_claim](#product-claim) | 42 × 7 | one row per product x claim type x claim | product_claim |
-| [sales_order](#sales-order) | 4,912 × 24 | one row per order per source | salesforce_order |
-| [sales_order_line](#sales-order-line) | 6,349 × 17 | one row per order line per source | salesforce_order_item |
+| [sales_order](#sales-order) | 5,093 × 24 | one row per order per source | salesforce_order |
+| [sales_order_line](#sales-order-line) | 6,540 × 17 | one row per order line per source | salesforce_order_item |
 
 ## product
 
@@ -68,13 +68,13 @@ On-pack claims of a product (ingredient, nutrition, sourcing, skin and sun claim
 
 A purchase: who bought, when, through which channel, for how much.
 
-**Grain:** one row per order per source. **Key:** order_id. **Size:** 4,912 rows × 24 columns.
+**Grain:** one row per order per source. **Key:** order_id. **Size:** 5,093 rows × 24 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | one row per source row | curated | salesforce_order | every row |  | 4,912 |
+| 1 | one row per source row | curated | salesforce_order | every row |  | 5,093 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -111,13 +111,13 @@ A purchase: who bought, when, through which channel, for how much.
 
 One product in an order: quantity, price, discount.
 
-**Grain:** one row per order line per source. **Key:** order_line_id. **Size:** 6,349 rows × 17 columns.
+**Grain:** one row per order line per source. **Key:** order_line_id. **Size:** 6,540 rows × 17 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | one row per source row | curated | salesforce_order_item | every row |  | 6,349 |
+| 1 | one row per source row | curated | salesforce_order_item | every row |  | 6,540 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
