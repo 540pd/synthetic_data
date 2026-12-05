@@ -260,7 +260,7 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 <a id="hs02"></a>
 ## HS02 — A familiar ritual no longer fits
 
-**Signal type:** Routine or occasion shift · **Understanding need:** UN08 Renewal & Reignition · **Brand act:** AU13 Ritual Refresh · **Audience:** hs02_ritual_adapters (21 customers) · **Seeded profiles:** P09 (positive); P10 (negative control); P28 (positive); P29 (positive)
+**Signal type:** Routine or occasion shift · **Understanding need:** UN08 Renewal & Reignition · **Brand act:** AU13 Ritual Refresh · **Audience:** hs02_ritual_adapters (26 customers) · **Seeded profiles:** P09 (positive); P10 (negative control); P28 (positive); P29 (positive); P46 (positive)
 
 **In plain words (P09 profile spec):** The Friday family movie night keeps its meaning, but the big-pack version stops fitting a busier week: family packs give way to mini packs on varied weekdays, and attention moves to occasion ideas. No promotion behind it.
 
@@ -517,7 +517,7 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 <a id="hs03"></a>
 ## HS03 — A new routine is taking hold
 
-**Signal type:** Emerging identity or aspiration · **Understanding need:** UN01 Identity Confirmation · **Brand act:** AU01 Identity Affirmation · **Audience:** hs03_routine_builders (22 customers) · **Seeded profiles:** P11 (positive); P12 (negative control); P30 (positive); P31 (positive)
+**Signal type:** Emerging identity or aspiration · **Understanding need:** UN01 Identity Confirmation · **Brand act:** AU01 Identity Affirmation · **Audience:** hs03_routine_builders (28 customers) · **Seeded profiles:** P11 (positive); P12 (negative control); P30 (positive); P31 (positive); P47 (positive)
 
 **In plain words (P11 profile spec):** Reads beginner skincare content anonymously in June-July, registers in August (the browser's earlier visits attach to the new customer), then learns over many weeks, asks how-to questions and tries one product per sub-brand.
 
@@ -703,7 +703,7 @@ Market US, 2026-10, categories the customer bought (beauty):
 <a id="hs04"></a>
 ## HS04 — Values are entering everyday choice
 
-**Signal type:** Changing priority · **Understanding need:** UN06 Values Alignment · **Brand act:** AU07 Values Activation · **Audience:** hs04_values_led (20 customers) · **Seeded profiles:** P03 (ambiguous); P04 (positive); P05 (negative control); P32 (positive); P33 (positive)
+**Signal type:** Changing priority · **Understanding need:** UN06 Values Alignment · **Brand act:** AU07 Values Activation · **Audience:** hs04_values_led (23 customers) · **Seeded profiles:** P03 (ambiguous); P04 (positive); P05 (negative control); P32 (positive); P33 (positive); P48 (positive)
 
 **In plain words (P04 profile spec):** Keeps the category and the spend, but moves to products whose claims match a value they have started to act on.
 
@@ -1165,7 +1165,7 @@ Market US, 2026-10, categories the customer bought (cookies):
 <a id="hs06"></a>
 ## HS06 — A niche behaviour is becoming normal
 
-**Signal type:** Social or cultural normalization · **Understanding need:** UN10 Belonging & Norm Validation · **Brand act:** AU09 Empathy & Mirroring · **Audience:** hs06_niche_adopters (20 customers) · **Seeded profiles:** P22 (positive); P23 (negative control); P36 (positive); P37 (positive)
+**Signal type:** Social or cultural normalization · **Understanding need:** UN10 Belonging & Norm Validation · **Brand act:** AU09 Empathy & Mirroring · **Audience:** hs06_niche_adopters (20 customers) · **Seeded profiles:** P22 (positive); P23 (negative control); P36 (positive); P37 (positive); P49 (positive)
 
 **In plain words (P22 profile spec):** Healthier, higher-fibre snacking moves from niche to normal: after brand and influencer posts about it, they read about it and start buying the Wellness cookies, again and again, in their own orders. Their usual treats stay: this is a new behaviour joining the routine, not cutting back.
 
@@ -1815,7 +1815,7 @@ Market US, 2026-10, categories the customer bought (beauty):
 <a id="hs09"></a>
 ## HS09 — A trade-off is preventing commitment
 
-**Signal type:** Unresolved tension · **Understanding need:** UN09 Ambivalence Resolution · **Brand act:** AU04 Sufficiency Assurance · **Audience:** hs09_undecided_comparers (20 customers) · **Seeded profiles:** P13 (positive); P42 (positive); P43 (positive)
+**Signal type:** Unresolved tension · **Understanding need:** UN09 Ambivalence Resolution · **Brand act:** AU04 Sufficiency Assurance · **Audience:** hs09_undecided_comparers (25 customers) · **Seeded profiles:** P13 (positive); P42 (positive); P43 (positive); P50 (positive)
 
 **In plain words (P13 profile spec):** A trade-off keeps them from committing: they compare the indulgent and better-for-you versions in the same visits, leave choices in the cart, ask about the trade-off and buy much less than before.
 
@@ -1999,7 +1999,7 @@ Market US, 2026-10, categories the customer bought (cookies):
 <a id="hs10"></a>
 ## HS10 — A life transition changes category expectations
 
-**Signal type:** Changing priority · **Understanding need:** UN03 Timing & Readiness · **Brand act:** AU15 Maturity Reframe · **Audience:** hs10_life_stage_shifters (17 customers) · **Seeded profiles:** P14 (positive); P44 (positive); P45 (positive)
+**Signal type:** Changing priority · **Understanding need:** UN03 Timing & Readiness · **Brand act:** AU15 Maturity Reframe · **Audience:** hs10_life_stage_shifters (17 customers) · **Seeded profiles:** P14 (positive); P44 (positive); P45 (positive); P51 (positive)
 
 **In plain words (P14 profile spec):** A new baby (young professional couple -> new-parent family of three, recorded in August) changes what the familiar categories are for: single indulgent bars and age-care serum give way to wellness family packs and SPF50, and the content they read moves to nutrition and portions.
 

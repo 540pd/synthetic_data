@@ -1,0 +1,86 @@
+# Fit levels 1–10 — how a customer is placed for a use case
+
+Status: **implemented** (2026-12-05). Replaces strong / good / possible as the primary classification; the tier is kept
+as a summary of the level. Code: `scripts/use_case_levels.py`; weights and thresholds:
+`data_model/signal_model/use_case_levels.json`.
+
+## 1. The rule
+
+The use case's definition card decides the **band**; the **evidence score** places the customer within it.
+
+| Level | Band | Within the band |
+|---|---|---|
+| **1** | Qualifies: every must-have group met, no disqualifier | evidence score ≥ 80 |
+| **2** | Qualifies | 70–80 |
+| **3** | Qualifies | 60–70 |
+| **4** | Qualifies | < 60 |
+| **5** | Candidate: the use case's core must-have groups met | ≥ 55 |
+| **6** | Candidate | < 55 |
+| **7** | Partial: two must-have groups, not the core pair (or a candidate explained by a neighbour use case) | — |
+| **8** | Partial: one must-have group | ≥ 35 |
+| **9** | Partial: one must-have group | < 35 |
+| **10** | No must-have group met (supporting evidence at most) | — |
+| **X** | Excluded: a disqualifier fired — another explanation; shown with the reason, not ranked | — |
+
+**Evidence score (0–100)**
+
+| Part | Points | Measure |
+|---|---|---|
+| Hidden signals (depth) | 40 | The use case's must-have and strengthener rules that fired (must-have 1, strengthener 0.5), as a share of the use case's own |
+| Sources (breadth) | 30 | Distinct personal sources of those signals (web, orders, care, profile, identity), capped at 4 |
+| Signal quality | 30 | Mean over the fired signals of: kind (declared profile 1.0 > care 0.9 > orders 0.85 > web 0.7) × identity link (best `match_confidence` of the customer's ids observed in that source system) × rule strength (core 1.0, supporting 0.8) |
+
+Market context and disqualifiers are not personal evidence and do not count. The weights are judgement calls, kept in
+config to tune against real data and campaign response.
+
+**Tier (summary, for existing users):** 1–2 strong, 3–4 good, 5–6 possible, 7–9 weak, 10 and X not_a_fit.
+**Rank within a use case:** level, then evidence score, then customer_id.
+
+## 2. Where it shows
+
+| Output | Columns |
+|---|---|
+| `data/use_case/use_case_customer_fit.csv` | `fit_level`, `fit_level_reason`, `fit_score` (= evidence score), `evidence_score`, `score_depth`, `score_breadth`, `score_quality`, `signals_fired`, `fit_tier` |
+| `data/use_case/customer_fit_matrix.csv` | `best_fit_level`, `second_fit_level`, `use_cases_qualifying`, `HSxx_level` |
+| `data/use_case/use_case_fit_summary.csv` | `level_1` … `level_10`, `level_X` |
+| `data/use_case/use_case_customer_fit.xlsx` | Fit level column (coloured), score parts; Summary counts per level |
+| `data/curated/use_case/customer_use_case_map.csv` | `fit_level` (members and candidates: 1–6) |
+| `scripts/rank_use_case_customers_pandas.py` | Independent pandas implementation; 100% agreement on level, tier, score and rank |
+
+## 3. Thin-evidence customers added
+
+Every positive profile was built to fire almost all of its signals, so levels 3–6 were nearly empty. Six profiles
+(31 customers) show the same patterns with fewer traces, as real customers do:
+
+| Profile | From | What is missing | Lands at |
+|---|---|---|---|
+| P46 Quiet Pack Downsizer | P29 (HS02) | no care complaint | HS02 level 3 |
+| P47 Private Routine Builder | P30 (HS03) | never declares the routine; searches questions instead | HS03 level 3–4 |
+| P48 Quiet Values Switcher | P32 (HS04) | values never declared | HS04 level 3; 2 users level 6 (spend fell: routine not kept) |
+| P49 Unsure Zero-Sugar Trier | P37 (HS06) | no declaration, no questions | HS06 level 5 |
+| P50 Silent Weigher | P42 (HS09) | no question to care | HS09 level 3 |
+| P51 Empty Nest, New Treat | P44 (HS10) | no care, and chocolate gives way to Oreo (category not kept) | HS10 level 5 |
+
+## 4. Result (369 customers)
+
+| Use case | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | X |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| HS01 Indulgence is being renegotiated | 7 | 11 | 7 | 7 | 0 | 16 | 36 | 123 | 8 | 82 | 72 |
+| HS02 A familiar ritual no longer fits | 19 | 0 | 13 | 0 | 0 | 1 | 18 | 22 | 0 | 192 | 104 |
+| HS03 A new routine is taking hold | 0 | 22 | 5 | 1 | 0 | 0 | 0 | 5 | 0 | 330 | 6 |
+| HS04 Values are entering everyday choice | 10 | 18 | 3 | 0 | 0 | 2 | 15 | 142 | 0 | 165 | 14 |
+| HS05 An old favourite is being reconsidered | 19 | 5 | 3 | 0 | 1 | 0 | 39 | 93 | 4 | 150 | 55 |
+| HS06 A niche behaviour is becoming normal | 0 | 20 | 0 | 0 | 5 | 0 | 6 | 35 | 38 | 250 | 15 |
+| HS07 Tradition is adapting | 12 | 6 | 4 | 0 | 1 | 2 | 136 | 61 | 5 | 108 | 34 |
+| HS08 An aspiration is hard to sustain | 5 | 9 | 6 | 0 | 0 | 1 | 79 | 123 | 84 | 24 | 38 |
+| HS09 A trade-off is preventing commitment | 15 | 5 | 5 | 0 | 0 | 2 | 6 | 21 | 59 | 47 | 209 |
+| HS10 A life transition changes category expectations | 18 | 2 | 0 | 2 | 5 | 0 | 107 | 110 | 0 | 91 | 34 |
+| **All** | **105** | **98** | **46** | **10** | **12** | **24** | **442** | **735** | **198** | **1439** | **581** |
+
+Use cases whose evidence is mostly what people browsed (HS03, HS06) top out at level 2: the scale shows how much each
+use case's evidence can be trusted, not only how much of it there is.
+
+## 5. Next (second pass)
+
+- **Margin:** how far above its threshold a signal is (3 care questions vs exactly 1).
+- **Persistence:** a signal seen in all three window months vs once.

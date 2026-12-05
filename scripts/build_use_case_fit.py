@@ -5,7 +5,15 @@ Writes
   data/use_case/customer_fit_matrix.csv    one row per customer: fit score and tier per use case, best and second fit
   data/use_case/use_case_fit_summary.csv   per use case: customers per tier, and how the tiers line up with the seeding
 
-Fit score (0-100), comparable across use cases because each part is a share of what the use case can have:
+Use cases with a definition card (all ten): fit level 1-10 or X (scripts/use_case_levels.py)
+  The card decides the band - qualifies (1-4), candidate (5-6), partial (7-9), no must-have (10), excluded (X) - and
+  the evidence score decides the level within it:
+  evidence_score (0-100) = 40 x hidden-signal depth + 30 x source breadth + 30 x signal quality
+  (weights and quality factors: data_model/signal_model/use_case_levels.json). fit_score = evidence_score.
+  fit_tier summarises the level: 1-2 strong, 3-4 good, 5-6 possible, 7-9 weak, 10 / X not_a_fit.
+  Rank within the use case: level, then evidence score, then customer_id.
+
+Generic fit score (use cases without a definition card), comparable across use cases:
   evidence     60 x (2 x core fired + supporting fired) / (2 x core + supporting in the use case's catalogue)
   convergence  20 x sources the fired evidence comes from / sources the use case's evidence can come from
   focus        20 if the use case is the customer's primary reading, 10 if the alternative, 0 otherwise
@@ -30,6 +38,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import use_case_definition as ucd  # noqa: E402
+import use_case_levels as lv  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/use_case"
@@ -55,6 +64,9 @@ for r in rd("data/curated/signals/customer_signal_change.csv"):
 ev = defaultdict(list)
 for e in rd("data/curated/signals/hs_customer_evidence.csv"):
     ev[(e["customer_id"], e["use_case"])].append(e)
+SIG, AVAIL = lv.signal_catalog([e for es in cat.values() for e in es])
+N_SIG = Counter(u for u, _, _, _ in SIG.values())
+LINKS = lv.identity_links(rd("data/curated/customer/customer_identity_map.csv"))
 
 TIERS = ["strong", "good", "possible", "weak", "not_a_fit"]
 
@@ -64,9 +76,6 @@ def possible(uc):
     core = [e["evidence_code"] for e in pos if e["strength"] == "core"]
     supp = [e["evidence_code"] for e in pos if e["strength"] == "supporting"]
     return core, supp, {e["evidence_source"] for e in pos}
-
-
-LEVEL_TIER = {"candidate": "possible", "weak": "weak", "excluded": "not_a_fit", "none": "not_a_fit"}
 
 
 def defined_fit(cust, uc):
@@ -84,14 +93,12 @@ def defined_fit(cust, uc):
     if separated:
         d = {**d, "level": "weak", "strength": 0.0}
     groups = ucd.GROUPS[uc]
-    met = 50 * len(d["groups_met"]) / len(groups)
-    strength_pts = 25 * d["strength"]
-    conv = 25 * min(len(d["sources"]), 3) / 3
-    score = 0.0 if d["level"] == "excluded" else round(met + strength_pts + conv, 1)
-    if d["level"] == "member":
-        tier = "strong" if d["confidence"] == "high" and role == "primary" else "good"
-    else:
-        tier = LEVEL_TIER[d["level"]]
+    fired = [e["evidence_code"] for e in es if str(e["supports"]).lower() == "true"]
+    sc = lv.evidence_score(uc, fired, SIG, AVAIL, LINKS.get(cust, {}))
+    level = lv.fit_level(d["level"], d["groups_met"], sc["evidence_score"])
+    score = 0.0 if level == "X" else sc["evidence_score"]
+    tier = lv.TIER[level]
+    srcs = {SIG[c][2] for c in fired if c in SIG and SIG[c][0] == uc}
     brief = {e["evidence_code"]: e["brief_requirement"] for e in cat[uc]}
     gname = ucd.PARAMS.get(uc, {}).get("groups", {})
     if d["level"] == "excluded":
@@ -106,10 +113,11 @@ def defined_fit(cust, uc):
     core_all, supp_all, src_all = possible(uc)
     musts = [e for e in cat[uc] if e.get("definition_role") == "must_have"]
     return {
+        "fit_level": level, "fit_level_reason": lv.level_reason(level, len(groups), d["groups_met"], sc["signals_fired"], N_SIG[uc], len(srcs)),
         "fit_score": score, "fit_tier": tier, "fit_reason": reason, "status": status, "role": role,
         "confidence": d["confidence"] if d["level"] in ("member", "candidate") else "",
-        "score_evidence": round(met, 1), "score_convergence": round(conv, 1), "score_focus": round(strength_pts, 1),
-        "score_counter_penalty": 0 if d["level"] != "excluded" else -100,
+        "evidence_score": sc["evidence_score"], "score_depth": sc["score_depth"], "score_breadth": sc["score_breadth"],
+        "score_quality": sc["score_quality"], "signals_fired": f"{sc['signals_fired']}/{N_SIG[uc]}",
         "core_fired": f"{len(d['must_have'])}/{len(musts)}", "supporting_fired": f"{len(d['strengtheners'])}/{sum(e.get('definition_role') == 'strengthener' for e in cat[uc])}",
         "sources_fired": f"{len(d['sources'])}/{len(ucd.PERSONAL)}", "counter_fired": len(d["disqualifiers"]),
         "core_evidence": "; ".join(d["must_have"]), "supporting_evidence": "; ".join(d["strengtheners"]),
@@ -166,11 +174,13 @@ def fit(cust, uc):
                   + (f"; missing core: {', '.join(missing)}" if missing else ""))
         if status == "none" and uc_cat[uc].get("required_evidence") and uc_cat[uc]["required_evidence"] not in core + supp:
             reason += f"; required {uc_cat[uc]['required_evidence']} did not fire"
+    lvl = {"strong": "1", "good": "3", "possible": "5", "weak": "8"}.get(tier, "X" if counter else "10")
     return {
+        "fit_level": lvl, "fit_level_reason": f"level {lvl}: generic evidence score (no definition card)",
         "fit_score": round(score, 1), "fit_tier": tier, "fit_reason": reason,
         "status": status, "role": role, "confidence": conf,
-        "score_evidence": round(evidence, 1), "score_convergence": round(convergence, 1), "score_focus": focus,
-        "score_counter_penalty": -20 * len(counter),
+        "evidence_score": round(score, 1), "score_depth": round(evidence, 1), "score_breadth": round(convergence, 1),
+        "score_quality": "", "signals_fired": f"{len(core) + len(supp)}/{len(core_all) + len(supp_all)}",
         "core_fired": f"{len(core)}/{len(core_all)}", "supporting_fired": f"{len(supp)}/{len(supp_all)}",
         "sources_fired": f"{len(srcs)}/{len(src_all)}", "counter_fired": len(counter),
         "core_evidence": "; ".join(core), "supporting_evidence": "; ".join(supp),
@@ -199,7 +209,7 @@ for cust in sorted(c360):
         rows.append(row)
         by_cust[cust][uc] = row
 
-order = lambda r: (r["use_case"], TIERS.index(r["fit_tier"]), -r["fit_score"], r["customer_id"])
+order = lambda r: (r["use_case"], lv.ORDER.index(r["fit_level"]), -r["fit_score"], r["customer_id"])
 rows.sort(key=order)
 n = Counter()
 for r in rows:
@@ -216,31 +226,34 @@ with (OUT / "use_case_customer_fit.csv").open("w", newline="", encoding="utf-8")
 with (OUT / "customer_fit_matrix.csv").open("w", newline="", encoding="utf-8") as fh:
     ucs = sorted(uc_cat)
     w = csv.writer(fh)
-    w.writerow(["customer_id", "customer_type", "full_name", "seeded_profile", "best_fit", "best_fit_tier", "best_fit_score",
-                "second_fit", "second_fit_tier", "second_fit_score", "use_cases_strong_or_good"]
-               + [f"{u}_score" for u in ucs] + [f"{u}_tier" for u in ucs])
+    w.writerow(["customer_id", "customer_type", "full_name", "seeded_profile", "best_fit", "best_fit_level", "best_fit_tier",
+                "best_fit_score", "second_fit", "second_fit_level", "second_fit_tier", "second_fit_score", "use_cases_strong_or_good",
+                "use_cases_qualifying"]
+               + [f"{u}_level" for u in ucs] + [f"{u}_score" for u in ucs] + [f"{u}_tier" for u in ucs])
     for cust, d in sorted(by_cust.items()):
-        ranked = sorted(d.values(), key=lambda r: (TIERS.index(r["fit_tier"]), -r["fit_score"]))
+        ranked = sorted(d.values(), key=lambda r: (lv.ORDER.index(r["fit_level"]), -r["fit_score"]))
         b = ranked[0] if ranked[0]["fit_tier"] != "not_a_fit" else None
         s2 = ranked[1] if len(ranked) > 1 and ranked[1]["fit_tier"] not in ("not_a_fit", "weak") else None
         any_ = next(iter(d.values()))
         w.writerow([cust, any_["customer_type"], any_["full_name"], any_["seeded_profile"],
-                    b["use_case"] if b else "", b["fit_tier"] if b else "not_a_fit", b["fit_score"] if b else 0,
-                    s2["use_case"] if s2 else "", s2["fit_tier"] if s2 else "", s2["fit_score"] if s2 else "",
-                    "; ".join(r["use_case"] for r in ranked if r["fit_tier"] in ("strong", "good"))]
-                   + [d[u]["fit_score"] for u in ucs] + [d[u]["fit_tier"] for u in ucs])
+                    b["use_case"] if b else "", b["fit_level"] if b else "", b["fit_tier"] if b else "not_a_fit", b["fit_score"] if b else 0,
+                    s2["use_case"] if s2 else "", s2["fit_level"] if s2 else "", s2["fit_tier"] if s2 else "", s2["fit_score"] if s2 else "",
+                    "; ".join(r["use_case"] for r in ranked if r["fit_tier"] in ("strong", "good")),
+                    "; ".join(f'{r["use_case"]} ({r["fit_level"]})' for r in ranked if r["fit_level"] in ("1", "2", "3", "4"))]
+                   + [d[u]["fit_level"] for u in ucs] + [d[u]["fit_score"] for u in ucs] + [d[u]["fit_tier"] for u in ucs])
 
 # summary per use case
 with (OUT / "use_case_fit_summary.csv").open("w", newline="", encoding="utf-8") as fh:
     w = csv.writer(fh)
-    w.writerow(["use_case", "use_case_name", *TIERS, "strong_or_good", "in_audience",
+    w.writerow(["use_case", "use_case_name", *[f"level_{x}" for x in lv.ORDER], *TIERS, "strong_or_good", "in_audience",
                 "built_to_fit", "built_to_fit_in_strong_or_good", "strong_or_good_not_built_to_fit", "top_score"])
     for uc in sorted(uc_cat):
         rs = [r for r in rows if r["use_case"] == uc]
         t = Counter(r["fit_tier"] for r in rs)
         sg = [r for r in rs if r["fit_tier"] in ("strong", "good")]
         built = [r for r in rs if r["built_to_fit"]]
-        w.writerow([uc, uc_cat[uc]["name"], *[t[x] for x in TIERS], len(sg), sum(r["in_audience"] for r in rs),
+        lc = Counter(r["fit_level"] for r in rs)
+        w.writerow([uc, uc_cat[uc]["name"], *[lc[x] for x in lv.ORDER], *[t[x] for x in TIERS], len(sg), sum(r["in_audience"] for r in rs),
                     len(built), sum(r["built_to_fit"] for r in sg), sum(not r["built_to_fit"] for r in sg),
                     max(r["fit_score"] for r in rs)])
 print(f"wrote {len(rows)} fit rows, {len(by_cust)} customers -> data/use_case/")

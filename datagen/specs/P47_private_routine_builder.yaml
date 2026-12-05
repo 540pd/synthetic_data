@@ -1,0 +1,68 @@
+# P47 Private Routine Builder - HS03 positive, thin evidence
+# The Sun-Care Starter's new routine, never declared in the profile: they search their questions instead
+# (web and orders only, level 3-4).
+profile_id: P47
+name: Private Routine Builder
+use_case: HS03
+role: positive
+understanding_need: UN01
+brand_act: AU01
+
+users:
+  count: 6
+  personas: [health_and_wellness_seeker, socially_influenced_prospect, digital_first_new_customer, health_and_wellness_seeker, socially_influenced_prospect, loyal_premium_buyer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2023-03-01, 2025-09-30]
+  loyalty: {tiers: [silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.7
+  preferred_channel: email
+  devices: [mobile]
+
+profile_attributes:
+  household:
+    - [single, 1, young_professional]
+    - [couple, 2, young_professional]
+    - [shared, 3, young_professional]
+  preferred_category: [beauty, cookies]
+
+seasonal_effects: {mothers_day: 0.0}
+
+phases:
+  baseline:                              # May-Jul: a snack customer; no self-care reading
+    orders_per_month: [1, 1]
+    channel_mix: {web: 0.6, app: 0.4}
+    basket:
+      - {skus: [OREO-ORG-REG-13P29OZ, BELV-BLU-SGL-1P76OZ], qty: [1, 1]}
+    browse_sessions_per_month: [1, 1]
+  window: &starting                      # Aug-Oct: weekly sun-care learning; two sunscreens tried
+    orders_per_month: [1, 1]
+    channel_mix: {web: 0.7, app: 0.3}
+    basket:
+      - {skus: [NEUT-CF-SPF30-3FLOZ, NEUT-ULSH-SPF55-3FLOZ, NEUT-HB-SER-1FLOZ], qty: [1, 1]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {sun_care: 0.7, skincare_routine: 0.3}
+    question_searches: [1, 2]
+    search_terms: routine
+    content_levels: [beginner, how_to]
+    pages_per_explore: [1, 2]
+    traffic: {organic: 0.4, email: 0.25, social: 0.35}
+  current: *starting
+
+returns: {beauty_return_rate: 0.05, return_reasons: {changed_mind: 0.5, damaged_in_transit: 0.5}}
+
+constraints:
+  window.question_searches: ">= 1"                       # HS03_WEB_QUESTIONS
+  baseline.self_care_weeks: "== 0"
+  window.self_care_weeks: ">= 4"                         # HS03_WEB_REPEATED_LEARNING (>= 3, with margin)
+  window.new_sub_brands: ">= 2"                          # HS03_ORD_EXPLORATORY
+  window.repeat_sku_lines: "== 0"
+  window.preference_returned_units: "<= 1"
+
+expect:
+  must_trigger: [HS03_WEB_REPEATED_LEARNING, HS03_ORD_EXPLORATORY, HS03_WEB_QUESTIONS]
+  must_not: [HS03_COUNTER_SETTLED_REPEAT, HS03_COUNTER_ESTABLISHED, HS03_IDENTITY_PROGRESSION]
+  golden: {hs03_status: supported, need_state.primary_use_case: HS03, customer_type: known}

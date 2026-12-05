@@ -26,6 +26,7 @@
     "use_case",
     "use_case_name",
     "membership",
+    "fit_level",
     "fit_tier",
     "fit_score",
     "rank_in_use_case",
@@ -53,6 +54,7 @@
     "use_case",
     "use_case_name",
     "membership",
+    "fit_level",
     "fit_tier",
     "fit_score",
     "rank_in_use_case",
@@ -95,9 +97,21 @@
         "candidate"
       ]
     },
+    "fit_level": {
+      "type": "string",
+      "description": "Fit level from the use-case fit: 1 (strongest) to 6 for members and candidates (1-4 qualify, 5-6 candidates); scripts/use_case_levels.py",
+      "enum": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
     "fit_tier": {
       "type": "string",
-      "description": "Fit tier from the use-case fit",
+      "description": "Fit tier from the use-case fit: a summary of the level (1-2 strong, 3-4 good, 5-6 possible)",
       "enum": [
         "strong",
         "good",
@@ -106,7 +120,7 @@
     },
     "fit_score": {
       "type": "string",
-      "description": "Fit score 0-100",
+      "description": "Evidence score 0-100 (hidden signals 40, sources 30, signal quality 30)",
       "x-logical-type": "number"
     },
     "rank_in_use_case": {

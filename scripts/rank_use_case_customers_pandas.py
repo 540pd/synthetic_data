@@ -32,7 +32,11 @@ Method, per customer x use case
                it and reads weak
      other:    score = 60 x evidence share + 20 x source share + focus (20 primary, 10 alternative) - 20 x counter
                strong = supported, primary, high confidence; good = supported; possible = partial; weak; not_a_fit
-  4. Rank within the use case: tier, then score, then customer_id
+  3b. Fit level 1-10 / X (defined use cases; data_model/signal_model/use_case_levels.json)
+     band from the definition (member 1-4, candidate 5-6, partial 7-9, none 10, excluded X); within the band the
+     evidence score = 40 x hidden-signal depth + 30 x source breadth + 30 x signal quality (kind x identity link from
+     customer/customer_identity_map.csv x rule strength); fit_score = the evidence score; fit_tier summarises the level
+  4. Rank within the use case: level, then score, then customer_id
 
 Writes data/use_case/use_case_customer_rank_pandas.csv (one row per use case x customer) and, when the pipeline's
 data/use_case/use_case_customer_fit.csv exists, prints how far the two agree.
@@ -50,7 +54,6 @@ MODEL = ROOT / "data_model" / "signal_model"
 OUT = ROOT / "data" / "use_case" / "use_case_customer_rank_pandas.csv"
 TIERS = ["strong", "good", "possible", "weak", "not_a_fit"]
 LEVEL_STATUS = {"member": "supported", "candidate": "partial", "excluded": "counter"}
-LEVEL_TIER = {"candidate": "possible", "weak": "weak", "excluded": "not_a_fit", "none": "not_a_fit"}
 
 
 def read(path, **kw):
@@ -68,7 +71,59 @@ def load(curated: str):
     cat = read(MODEL / "hs_evidence_catalog.csv")
     ucat = read(MODEL / "use_case_catalog.csv")
     params = json.loads((MODEL / "use_case_definition.json").read_text(encoding="utf-8"))
-    return ev, ch, reg, names, cat, ucat, params
+    idm = read(f"{cur}/customer/customer_identity_map.csv", usecols=["customer_id", "observed_in", "match_confidence"])
+    return ev, ch, reg, names, cat, ucat, params, idm
+
+
+LV = json.loads((MODEL / "use_case_levels.json").read_text(encoding="utf-8"))
+
+
+def identity_links(idm):
+    """Best match_confidence per customer and source, from the ids observed in that source's system."""
+    x = idm[(idm["customer_id"] != "") & (idm["match_confidence"] != "")].copy()
+    x["system"] = x["observed_in"].str.split(";")
+    x = x.explode("system")
+    out = {}
+    for src, system in LV["quality"]["link_observed_in"].items():
+        s = x[x["system"] == system].assign(c=lambda d: d["match_confidence"].astype(float)).groupby("customer_id")["c"].max()
+        out[src] = s
+    return pd.DataFrame(out)
+
+
+def evidence_scores(st, cat, links):
+    """Evidence score per defined customer x use case (columns evidence_score, signals_fired)."""
+    rw = LV["depth"]["role_weight"]
+    sig = cat[cat["definition_role"].isin(list(rw))][["use_case", "evidence_code", "definition_role", "evidence_source", "strength"]]
+    avail = sig.assign(w=sig["definition_role"].map(rw)).groupby("use_case")["w"].sum()
+    x = st[["customer_id", "use_case", "evidence"]].explode("evidence").dropna(subset=["evidence"])
+    x = x.merge(sig, left_on=["use_case", "evidence"], right_on=["use_case", "evidence_code"])
+    link = links.stack().rename("link").reset_index().rename(columns={"level_1": "evidence_source"})
+    x = x.merge(link, on=["customer_id", "evidence_source"], how="left").fillna({"link": 1.0})
+    x["w"] = x["definition_role"].map(rw)
+    x["q"] = x["evidence_source"].map(LV["quality"]["kind"]).fillna(0.7) * x["link"] * x["strength"].map(LV["quality"]["rule_strength"]).fillna(1.0)
+    g = x.groupby(["customer_id", "use_case"])
+    s = pd.DataFrame({"w": g["w"].sum(), "n_src": g["evidence_source"].nunique(), "q": g["q"].mean(), "n": g.size()}).reset_index()
+    cap, W = LV["breadth"]["cap"], LV["weights"]
+    depth = (s["w"] / s["use_case"].map(avail)).clip(upper=1.0)
+    s["evidence_score"] = (W["depth"] * depth + W["breadth"] * s["n_src"].clip(upper=cap) / cap + W["quality"] * s["q"] + 1e-9).round(1)
+    s["signals_fired"] = s["n"]
+    return s[["customer_id", "use_case", "evidence_score", "signals_fired"]]
+
+
+def level_of(level, groups_met, score):
+    L = LV["levels"]
+    pick = lambda bands: next(lvl for floor, lvl in bands if score >= floor)
+    if level == "excluded":
+        return "X"
+    if level == "member":
+        return str(pick(L["member"]))
+    if level == "candidate":
+        return str(pick(L["candidate"]))
+    if len(groups_met) >= 2:
+        return str(L["partial_two_groups"])
+    if len(groups_met) == 1:
+        return str(pick(L["partial_one_group"]))
+    return str(L["none"])
 
 
 def prepare(ev, cat):
@@ -173,10 +228,11 @@ def need_state(st, ucat):
     return pd.DataFrame(out)
 
 
-def fit(st, ns, cat, defined, groups, params, personal, customers, ucs):
-    """Fit tier, score and reason for every customer x use case."""
+def fit(st, ns, cat, defined, groups, params, personal, customers, ucs, scores):
+    """Fit level, tier, score and reason for every customer x use case."""
     grid = pd.MultiIndex.from_product([customers, ucs], names=["customer_id", "use_case"]).to_frame(index=False)
     x = grid.merge(st, on=["customer_id", "use_case"], how="left").merge(ns, on="customer_id", how="left")
+    x = x.merge(scores, on=["customer_id", "use_case"], how="left").fillna({"evidence_score": 0.0, "signals_fired": 0})
     x["status"] = x["status"].fillna("none")
     for col in ("evidence", "counter", "sources", "context", "groups_met", "groups_missing"):
         x[col] = x[col].apply(lambda v: v if isinstance(v, list) else [])
@@ -195,17 +251,16 @@ def fit(st, ns, cat, defined, groups, params, personal, customers, ucs):
             also = [nb for nb in params[uc].get("neighbours", {}) if status_of.get((r["customer_id"], nb)) == "supported"]
             if level == "candidate" and also:
                 level, strength = "weak", 0.0
-            gl = groups[uc]
-            score = 0.0 if level == "excluded" else round(50 * len(r["groups_met"]) / len(gl) + 25 * strength
-                                                         + 25 * min(len(r["sources"]), 3) / 3, 1)
+            fit_level = level_of(level, r["groups_met"], float(r["evidence_score"]))
+            score = 0.0 if fit_level == "X" else float(r["evidence_score"])
             conf = r["confidence"] if isinstance(r["confidence"], str) else ""
-            tier = ("strong" if conf == "high" and r["role"] == "primary" else "good") if level == "member" else LEVEL_TIER[level]
+            tier = LV["tier"][fit_level]
             reason = (f"excluded: {', '.join(r['counter'])}" if level == "excluded" else
                       f"{level}; met {', '.join(r['groups_met']) or 'none'}" + (f"; missing {', '.join(r['groups_missing'])}" if r["groups_missing"] else "")
                       + f"; {conf or 'no'} confidence from {', '.join(r['sources']) or 'no personal source'}"
                       + (f"; {'explained by' if level == 'weak' and r['level'] == 'candidate' else 'also fits'} {', '.join(also)}" if also else ""))
             return pd.Series({"level": level, "qualifies": level == "member", "strength": strength, "confidence": conf if level in ("member", "candidate") else "",
-                              "fit_tier": tier, "fit_score": score, "reason": reason})
+                              "fit_level": fit_level, "fit_tier": tier, "fit_score": score, "reason": reason})
         # other use cases: the generic evidence score
         p = pos[pos["use_case"] == uc]
         core_all, supp_all = (p["strength"] == "core").sum(), (p["strength"] == "supporting").sum()
@@ -226,15 +281,17 @@ def fit(st, ns, cat, defined, groups, params, personal, customers, ucs):
             tier = {"partial": "possible"}.get(r["status"], "weak")
         level = {"strong": "member", "good": "member", "possible": "candidate"}.get(tier, "weak" if tier == "weak" else "none")
         reason = f"{r['status']}; {core}/{core_all} core, {supp}/{supp_all} supporting from {', '.join(r['sources']) or 'none'}; {r['role']} reading"
+        fit_level = {"strong": "1", "good": "3", "possible": "5", "weak": "8"}.get(tier, "X" if r["counter"] else "10")
         return pd.Series({"level": level, "qualifies": tier in ("strong", "good"), "strength": None, "confidence": conf,
-                          "fit_tier": tier, "fit_score": round(score, 1), "reason": reason})
+                          "fit_level": fit_level, "fit_tier": tier, "fit_score": round(score, 1), "reason": reason})
 
     x = pd.concat([x, x.apply(one, axis=1).add_prefix("_")], axis=1)
     for c in ("level", "strength", "confidence"):
         x[c] = x[f"_{c}"]
-    x = x.rename(columns={"_qualifies": "qualifies", "_fit_tier": "fit_tier", "_fit_score": "fit_score", "_reason": "reason"})
-    x["tier_order"] = x["fit_tier"].map(TIERS.index)
-    x = x.sort_values(["use_case", "tier_order", "fit_score", "customer_id"], ascending=[True, True, False, True])
+    x = x.rename(columns={"_qualifies": "qualifies", "_fit_tier": "fit_tier", "_fit_score": "fit_score", "_reason": "reason",
+                          "_fit_level": "fit_level"})
+    x["level_order"] = x["fit_level"].map(LV["level_order"].index)
+    x = x.sort_values(["use_case", "level_order", "fit_score", "customer_id"], ascending=[True, True, False, True])
     x["rank"] = x.groupby("use_case").cumcount() + 1
     return x
 
@@ -245,14 +302,15 @@ def main():
     ap.add_argument("--top", type=int, default=5, help="customers to print per use case")
     a = ap.parse_args()
 
-    ev, ch, reg, names, cat, ucat, params = load(a.curated)
+    ev, ch, reg, names, cat, ucat, params, idm = load(a.curated)
     personal = params.get("personal_sources", ["orders", "web", "care", "profile"])
     e = prepare(ev, cat)
     d, defined, groups = defined_status(e, cat, ch, params, personal)
     st = pd.concat([d, generic_status(e, defined, ucat)], ignore_index=True)
     ns = need_state(st, ucat)
     ucs = sorted(ucat["use_case"])
-    x = fit(st, ns, cat, defined, groups, params, personal, sorted(reg["customer_id"]), ucs)
+    x = fit(st, ns, cat, defined, groups, params, personal, sorted(reg["customer_id"]), ucs,
+            evidence_scores(d, cat, identity_links(idm)))
 
     x = x.merge(reg, on="customer_id", how="left").merge(names, on="customer_id", how="left")
     x = x.merge(ucat[["use_case", "name"]].rename(columns={"name": "use_case_name"}), on="use_case", how="left")
@@ -260,7 +318,7 @@ def main():
     join = lambda s: s.apply(lambda v: "; ".join(v) if isinstance(v, list) else "")
     out = pd.DataFrame({
         "use_case": x["use_case"], "use_case_name": x["use_case_name"], "rank": x["rank"], "customer_id": x["customer_id"],
-        "full_name": x["full_name"].fillna(""), "customer_type": x["customer_type"], "fit_tier": x["fit_tier"],
+        "full_name": x["full_name"].fillna(""), "customer_type": x["customer_type"], "fit_level": x["fit_level"], "fit_tier": x["fit_tier"],
         "fit_score": x["fit_score"], "membership": x["membership"], "level": x["level"], "qualifies": x["qualifies"],
         "strength": x["strength"], "confidence": x["confidence"], "role": x["role"],
         "must_haves_met": join(x["groups_met"]), "must_haves_missing": join(x["groups_missing"]),
@@ -278,15 +336,16 @@ def main():
 
     pipe = ROOT / "data" / "use_case" / "use_case_customer_fit.csv"
     if pipe.exists() and a.curated == str(ROOT / "data" / "curated"):
-        p = read(pipe, usecols=["use_case", "customer_id", "fit_tier", "fit_score", "rank"])
+        p = read(pipe, usecols=["use_case", "customer_id", "fit_level", "fit_tier", "fit_score", "rank"])
         m = out.merge(p, on=["use_case", "customer_id"], suffixes=("", "_pipeline"))
+        same_level = (m["fit_level"] == m["fit_level_pipeline"]).mean()
         same_tier = (m["fit_tier"] == m["fit_tier_pipeline"]).mean()
         same_score = (m["fit_score"].round(1) == m["fit_score_pipeline"].astype(float).round(1)).mean()
         same_rank = (m["rank"].astype(str) == m["rank_pipeline"]).mean()
-        print(f"agreement with the pipeline ({len(m)} rows): tier {same_tier:.1%}, score {same_score:.1%}, rank {same_rank:.1%}")
-        diff = m[m["fit_tier"] != m["fit_tier_pipeline"]]
+        print(f"agreement with the pipeline ({len(m)} rows): level {same_level:.1%}, tier {same_tier:.1%}, score {same_score:.1%}, rank {same_rank:.1%}")
+        diff = m[(m["fit_level"] != m["fit_level_pipeline"]) | (m["fit_score"].round(1) != m["fit_score_pipeline"].astype(float).round(1))]
         if len(diff):
-            print(diff[["use_case", "customer_id", "fit_tier", "fit_tier_pipeline", "reason"]].head(15).to_string(index=False))
+            print(diff[["use_case", "customer_id", "fit_level", "fit_level_pipeline", "fit_score", "fit_score_pipeline"]].head(15).to_string(index=False))
 
 
 if __name__ == "__main__":

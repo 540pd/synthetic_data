@@ -9,15 +9,15 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Use case | Name | Positive profile | Look-alikes | Supported / partial / counter (positive profile) | Audience members |
 | --- | --- | --- | --- | --- | --- |
 | HS01 | Indulgence is being renegotiated | P01 Mindful Treater, P24 Chocolate Mindful Treater, P25 Gradual Rebalancer, P26 Family Rebalancer | P02 Cutting Back, P03 Treat & Values Juggler, P27 Wavering Treater, P16 Settled Loyalist, P17 Promo-Driven Family Shopper, P18 Anonymous Explorer, P19 Stocked-Out Family Shopper | 22 / 0 / 0 | 22 |
-| HS02 | A familiar ritual no longer fits | P09 Ritual Adapter, P28 Breakfast on the Go, P29 Smaller Gatherings Host | P10 Promo Pack Switcher, P17 Promo-Driven Family Shopper, P19 Stocked-Out Family Shopper | 21 / 0 / 0 | 21 |
-| HS03 | A new routine is taking hold | P11 Routine Builder, P30 Sun-Care Starter, P31 Serum Beginner | P12 One-off Browser, P18 Anonymous Explorer | 22 / 0 / 0 | 22 |
-| HS04 | Values are entering everyday choice | P04 Values-Led Switcher, P32 Ethical Gifter, P33 Household Values Shopper | P05 Claim-Curious Browser, P18 Anonymous Explorer | 20 / 0 / 0 | 20 |
+| HS02 | A familiar ritual no longer fits | P09 Ritual Adapter, P28 Breakfast on the Go, P29 Smaller Gatherings Host, P46 Quiet Pack Downsizer | P10 Promo Pack Switcher, P17 Promo-Driven Family Shopper, P19 Stocked-Out Family Shopper | 26 / 0 / 0 | 26 |
+| HS03 | A new routine is taking hold | P11 Routine Builder, P30 Sun-Care Starter, P31 Serum Beginner, P47 Private Routine Builder | P12 One-off Browser, P18 Anonymous Explorer | 28 / 0 / 0 | 28 |
+| HS04 | Values are entering everyday choice | P04 Values-Led Switcher, P32 Ethical Gifter, P33 Household Values Shopper, P48 Quiet Values Switcher | P05 Claim-Curious Browser, P18 Anonymous Explorer | 23 / 2 / 0 | 23 |
 | HS05 | An old favourite is being reconsidered | P34 Recipe Doubter, P35 Disappointed Gifter | P15 Fading Favourite, P19 Stocked-Out Family Shopper, P20 Service-Hit Shopper | 9 / 1 / 0 | 19 |
-| HS06 | A niche behaviour is becoming normal | P22 Mainstream Adopter, P36 Protein Snack Curious, P37 Newsletter Zero-Sugar Trier | P23 One-time Trier | 20 / 0 / 0 | 20 |
+| HS06 | A niche behaviour is becoming normal | P22 Mainstream Adopter, P36 Protein Snack Curious, P37 Newsletter Zero-Sugar Trier, P49 Unsure Zero-Sugar Trier | P23 One-time Trier | 20 / 5 / 0 | 20 |
 | HS07 | Tradition is adapting | P21 Tradition Keeper, P38 Nut-Free Gathering, P39 Budget Birthday Baker | - | 20 / 0 / 0 | 20 |
 | HS08 | An aspiration is hard to sustain | P06 Restarter, P40 Gym Restarter, P41 Weekend Baker on a Break | P07 Drifting Away, P08 Seasonal Pauser | 20 / 0 / 0 | 11 |
-| HS09 | A trade-off is preventing commitment | P13 Undecided Comparer, P42 Gift Box or Everyday Treat, P43 Protein Bar or Treat | - | 20 / 0 / 0 | 20 |
-| HS10 | A life transition changes category expectations | P14 Life-Stage Shifter, P44 Empty Nest, P45 Newly Retired | - | 20 / 0 / 0 | 17 |
+| HS09 | A trade-off is preventing commitment | P13 Undecided Comparer, P42 Gift Box or Everyday Treat, P43 Protein Bar or Treat, P50 Silent Weigher | - | 25 / 0 / 0 | 25 |
+| HS10 | A life transition changes category expectations | P14 Life-Stage Shifter, P44 Empty Nest, P45 Newly Retired, P51 Empty Nest, New Treat | - | 20 / 5 / 0 | 17 |
 
 ## HS01 — Indulgence is being renegotiated
 
@@ -567,6 +567,37 @@ Status rules: **supported** needs core web and core order evidence and no counte
 - **Result:** HS02 status **supported**; need state HS02 (supported, confidence high); member of **Ritual adapters** (`hs02_ritual_adapters`), activatable, channels email; sms; web.
 - **Across the profile's 5 customers:** supported 5.
 
+**Story (P46 Quiet Pack Downsizer):** The Smaller Gatherings Host's story (family packs give way, the brand and the occasion kept) without a word to care: orders and web only, so they qualify on two sources (level 3-4).
+
+#### Example: P46 Quiet Pack Downsizer (positive), user 1
+
+- **Customer:** `cus_fa2f525824ca5a828a72a360f9c7bb41` (source 00380000P46U001; persona brand advocate; known customer, market US, top category cookies, 6 orders and 10 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Orders with a family pack (threshold 2: one cancelled or missed order is noise, not a decline) (`family_pack_orders`) | 3 | 1 | stable |
+| Units of the brands bought in family packs in the baseline: baseline in any format, window in other formats (the ritual kept in a new form) (`ritual_brand_units`) | 3 | 10 | rising |
+| Occasion-ideas content views (`occasion_content_views`) | 0 | 6 | new |
+| Orders containing an indulgent product (`indulgent_orders`) | 3 | 6 | rising |
+| Indulgent (treat) units bought (`indulgent_units`) | 4 | 12 | rising |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS02_ORD_FAMILY_PACK_DECLINE | orders | core | baseline(family_pack_orders)=3.0; window(family_pack_orders)=1.0 | **yes** |
+| HS02_ORD_RITUAL_BRAND_KEPT | orders | core | baseline(ritual_brand_units)=3.0; window(ritual_brand_units)=10.0 | **yes** |
+| HS02_WEB_OCCASION_SHIFT | web | core | window(occasion_content_views)=6.0; direction(occasion_content_views)=new | **yes** |
+| HS02_CARE_LARGE_PACK_FIT | care | core | window(care_large_pack_complaints)=0 | no |
+| HS02_ORD_SMALL_FORMAT_TRIAL | orders | supporting | direction(small_format_snack_orders)=no_activity | no |
+| HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=rising | **yes** |
+| HS02_MARKET_ON_THE_GO | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS02_SOCIAL_RITUAL_TALK | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS02_COUNTER_CATEGORY_EXIT | orders | counter | baseline(indulgent_units)=4.0; window(indulgent_units)=12.0 | no |
+| HS02_COUNTER_PROMO_DRIVEN | orders | counter | window(promotion_order_share)=0.0; direction(family_pack_orders)=stable | no |
+
+- **Hidden signal in the data:** The established format (the family pack) is bought less: lower frequency in the traditional format; The ritual's brand is still bought, in another format: the meaning stays while the form changes; Engagement with the occasion (lifestyle) holds or grows: usage ideas and alternate occasions; The category stays: the ritual adapts rather than ends; A stable category with rising interest in faster, smaller, portable or alternate-occasion expressions (Trends); Language of nostalgia or ritual alongside 'no time' or 'not like it used to be' (Sprinklr).
+- **Result:** HS02 status **supported**; need state HS02 (supported, confidence high); member of **Ritual adapters** (`hs02_ritual_adapters`), activatable, channels email; sms; web.
+- **Across the profile's 5 customers:** supported 5.
+
 **Story (P10 Promo Pack Switcher):** The same pack change as P09, but the promotion calendar explains it: family packs on the summer FAMILY20 weekends, sharing and mini packs on the autumn ones. No occasion content.
 
 #### Look-alike: P10 Promo Pack Switcher (negative control), user 1
@@ -767,6 +798,40 @@ Status rules: **supported** needs core web and core order evidence and no counte
 - **Result:** HS03 status **supported**; need state HS03 (supported, confidence high); member of **Routine builders** (`hs03_routine_builders`), activatable, channels email; sms; web.
 - **Across the profile's 6 customers:** supported 6.
 
+**Story (P47 Private Routine Builder):** The Sun-Care Starter's new routine, never declared in the profile: they search their questions instead (web and orders only, level 3-4).
+
+#### Example: P47 Private Routine Builder (positive), user 1
+
+- **Customer:** `cus_362b3ad482d35a598d449b6c01d29593` (source 00380000P47U001; persona health and wellness seeker; known customer, market US, top category beauty, 3 orders and 7 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Weeks with self-care content (`self_care_weeks`) | 0 | 4 | new |
+| Sub-brands tried for the first time (`new_sub_brands`) | 1 | 3 | rising |
+| Order lines repeating an earlier SKU (`repeat_sku_lines`) | 2 | 0 | stopped |
+| Question-like searches (`web_natural_language_searches`) | 0 | 1 | new |
+| Visits from a self-care post (Sprinklr) (`web_social_self_care_post_sessions`) | 0 | 2 | new |
+| Beginner-level content views (`beginner_content_views`) | 0 | 2 | new |
+| Beauty (skincare and sun-care) units (`beauty_units`) | 0 | 3 | new |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS03_WEB_REPEATED_LEARNING | web | core | window(self_care_weeks)=4.0 | **yes** |
+| HS03_ORD_EXPLORATORY | orders | core | window(new_sub_brands)=3.0; window(repeat_sku_lines)=0.0 | **yes** |
+| HS03_PROFILE_DECLARED_ROUTINE | profile | core | declared_preference(window)= | no |
+| HS03_IDENTITY_PROGRESSION | identity | core | baseline(anonymous_session_share)=0.0; window(anonymous_session_share)=0.0 | no |
+| HS03_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=1.0; window(self_care_weeks)=4.0 | **yes** |
+| HS03_WEB_FROM_SELF_CARE_POST | web | supporting | window(web_social_self_care_post_sessions)=2.0 | **yes** |
+| HS03_WEB_BEGINNER_CONTENT | web | supporting | window(beginner_content_views)=2.0 | **yes** |
+| HS03_MARKET_ROUTINE_START | market | supporting | market=US; beauty=yes; cookies=no | **yes** |
+| HS03_COUNTER_SETTLED_REPEAT | orders | counter | window(repeat_sku_lines)=0.0; window(self_care_weeks)=4.0 | no |
+| HS03_COUNTER_TRIAL_RETURNED | orders | counter | window(preference_returned_units)=0.0 | no |
+| HS03_COUNTER_ESTABLISHED | orders | counter | baseline(self_care_weeks)=0.0; baseline(beauty_units)=0 | no |
+
+- **Hidden signal in the data:** Repeated learning over time, not one burst; Sparse or exploratory purchases across several products or formats, not established loyalty; First-person how-to questions about the routine (is this for me, how do I start); Arrives from social content about self-care routines; Beginner and how-to content: learning the routine; Sustained growth in beginner, starter and routine-oriented searches (Trends).
+- **Result:** HS03 status **supported**; need state HS03 (supported, confidence high); member of **Routine builders** (`hs03_routine_builders`), activatable, channels email; sms; web.
+- **Across the profile's 6 customers:** supported 6.
+
 **Story (P12 One-off Browser):** One burst of interest from a social campaign: self-care content in a single visit, one serum or nothing, no return.
 
 #### Look-alike: P12 One-off Browser (negative control), user 1
@@ -926,6 +991,38 @@ Status rules: **supported** needs core web and core order evidence and no counte
 - **Hidden signal in the data:** The value enters the basket: the share of routine units carrying the sourcing claim rises; The routine continues (category response): orders hold and spend is not falling, so the change is not price-led; Repeated engagement with sourcing and sustainability content; Questions to care about where ingredients come from or how products are certified: the value is being acted on; Searches for sourced, fair-trade and recyclable products rising (Trends); Consumer talk about sourcing and fair trade rising (Sprinklr).
 - **Result:** HS04 status **supported**; need state HS04 (supported, confidence high); member of **Values-led switchers** (`hs04_values_led`), activatable, channels email; sms; web.
 - **Across the profile's 5 customers:** supported 5.
+
+**Story (P48 Quiet Values Switcher):** The Ethical Gifter's switch to sourced chocolate with values reading, never declared in the profile (orders and web only, level 3-4).
+
+#### Example: P48 Quiet Values Switcher (positive), user 1
+
+- **Customer:** `cus_159a91ce3a075246a8efc76003e18a6d` (source 00380000P48U001; persona brand advocate; known customer, market US, top category chocolate, 5 orders and 8 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Share of units carrying a sourcing claim (`sourcing_claim_share`) | 0 | 0.7143 | rising |
+| Units with a sourcing claim (`sourcing_claim_units`) | 0 | 5 | new |
+| Orders (`orders_total`) | 5 | 5 | stable |
+| Spend (order currency) (`spend_total`) | 115.77 | 56.99 | declining |
+| Sourcing / sustainability content views (`theme_views_values`) | 0 | 7 | new |
+| Visits from a values post (Sprinklr) (`web_social_values_post_sessions`) | 0 | 4 | new |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS04_ORD_CLAIM_SHIFT | orders | core | change(sourcing_claim_share)=0.7143; window(sourcing_claim_units)=5.0 | **yes** |
+| HS04_ORD_ROUTINE_KEPT | orders | core | baseline(orders_total)=5.0; window(orders_total)=5.0; direction(spend_total)=declining | no |
+| HS04_WEB_VALUES_CONTENT | web | core | window(theme_views_values)=7.0 | **yes** |
+| HS04_CARE_SOURCING_QUESTIONS | care | core | window(care_sourcing_questions)=0 | no |
+| HS04_PROFILE_DECLARED_VALUES | profile | core | declared_preference(window)= | no |
+| HS04_WEB_FROM_VALUES_POST | web | supporting | window(web_social_values_post_sessions)=4.0 | **yes** |
+| HS04_MARKET_VALUES_SEARCH | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS04_SOCIAL_VALUES_TALK | market | supporting | market=US; chocolate=yes; cookies=no | **yes** |
+| HS04_COUNTER_PROMO_SWITCH | orders | counter | window(promotion_order_share)=0.0; change(sourcing_claim_share)=0.7143 | no |
+| HS04_COUNTER_CATEGORY_EXIT | orders | counter | direction(orders_total)=stable | no |
+
+- **Hidden signal in the data:** The value enters the basket: the share of routine units carrying the sourcing claim rises; Repeated engagement with sourcing and sustainability content; Arrives from social content about sourcing and sustainability; Searches for sourced, fair-trade and recyclable products rising (Trends); Consumer talk about sourcing and fair trade rising (Sprinklr).
+- **Result:** HS04 status **partial**; need state HS04 (partial, confidence low); not in the use case's audience.
+- **Across the profile's 5 customers:** supported 3, partial 2.
 
 **Story (P05 Claim-Curious Browser):** Reads about sourcing, often arriving from social, but nothing in the basket changes. One source only: must not converge.
 
@@ -1237,6 +1334,36 @@ Status rules: **supported** needs core web and core order evidence and no counte
 - **Hidden signal in the data:** Campaign content about the niche (CQ 6): a campaign visit (brand or influencer post, newsletter) with healthier-snacking content, and repeated reading; The niche product is adopted: bought for the first time and again in its own orders (not paired with treats as in HS01); Seeking validation privately: declares low sugar or high protein in the preference centre; Treats stay: the new behaviour joins the routine rather than replacing it; Search interest in the behaviour is rising in the market.
 - **Result:** HS06 status **supported**; need state HS06 (supported, confidence high); member of **Niche adopters** (`hs06_niche_adopters`), activatable, channels email; sms; web.
 - **Across the profile's 5 customers:** supported 5.
+
+**Story (P49 Unsure Zero-Sugar Trier):** The newsletter brings Oreo Zero Sugar and they take it up, but never declare it, search or ask about it: campaign content and adoption without the reassurance-seeking (a candidate, level 5-6).
+
+#### Example: P49 Unsure Zero-Sugar Trier (positive), user 1
+
+- **Customer:** `cus_766197ab7d1554618f28bc7161eac18d` (source 00380000P49U001; persona loyal premium buyer; known customer, market US, top category cookies, 10 orders and 10 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Campaign visits with healthier-snacking content (`campaign_wellness_sessions`) | 0 | 3 | new |
+| Nutrition / wellness content views (`theme_views_wellness`) | 0 | 5 | new |
+| Orders with a better-for-you product (`better_for_you_orders`) | 0 | 4 | new |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | stable |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS06_WEB_NICHE_FROM_SOCIAL | web | core | window(campaign_wellness_sessions)=3.0; window(theme_views_wellness)=5.0 | **yes** |
+| HS06_ORD_NICHE_ADOPTED | orders | core | baseline(better_for_you_orders)=0.0; window(better_for_you_orders)=4.0; window(indulgent_with_bfy_share)=0.0 | **yes** |
+| HS06_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=0.0 | no |
+| HS06_CARE_NICHE_QUESTIONS | care | core | window(care_niche_questions)=0 | no |
+| HS06_PROFILE_DECLARED_NICHE | profile | core | declared_preference(window)= | no |
+| HS06_ORD_TREATS_KEPT | orders | supporting | window(indulgent_orders)=6.0 | **yes** |
+| HS06_MARKET_NICHE_RISING | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS06_SOCIAL_NICHE_TALK | market | supporting | market=US; chocolate=no; cookies=no | no |
+| HS06_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+| HS06_COUNTER_PROMO_NICHE | orders | counter | window(promotion_order_share)=0.0; window(better_for_you_orders)=4.0 | no |
+
+- **Hidden signal in the data:** Campaign content about the niche (CQ 6): a campaign visit (brand or influencer post, newsletter) with healthier-snacking content, and repeated reading; The niche product is adopted: bought for the first time and again in its own orders (not paired with treats as in HS01); Treats stay: the new behaviour joins the routine rather than replacing it; Search interest in the behaviour is rising in the market.
+- **Result:** HS06 status **partial**; need state HS06 (partial, confidence low); not in the use case's audience.
+- **Across the profile's 5 customers:** partial 5.
 
 **Story (P23 One-time Trier):** Sees the same healthier-snacking posts and tries the Wellness cookies once, then goes back to the usual treats. A trial is not adoption: HS06 must not reach supported.
 
@@ -1654,6 +1781,39 @@ Status rules: **supported** needs core web and core order evidence and no counte
 - **Result:** HS09 status **supported**; need state HS09 (supported, confidence high); member of **Undecided comparers** (`hs09_undecided_comparers`), activatable, channels email; sms; web.
 - **Across the profile's 5 customers:** supported 5.
 
+**Story (P50 Silent Weigher):** The Gift Box or Everyday Treat trade-off, weighed only on the website: no question to care (web and orders, level 3-4).
+
+#### Example: P50 Silent Weigher (positive), user 1
+
+- **Customer:** `cus_73b6715c9ec05b209a0bd9cb7fb705b5` (source 00380000P50U001; persona loyal premium buyer; known customer, market US, top category cookies, 1 orders and 5 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Product pages viewed (`web_product_views`) | 10 | 12 | rising |
+| Cart adds left without buying (`abandoned_cart_adds`) | 0 | 4 | new |
+| Orders (`orders_total`) | 3 | 1 | declining |
+| Visits comparing two or more products without buying (`comparison_sessions`) | 0 | 4 | new |
+| Visits comparing indulgent and better-for-you products (`tier_comparison_sessions`) | 1 | 0 | stopped |
+| Content pages viewed (lifestyle engagement) (`web_content_views`) | 4 | 0 | stopped |
+| Orders containing an indulgent product (`indulgent_orders`) | 3 | 1 | declining |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS09_WEB_PRODUCT_VIEWS_HELD | web | core | window(web_product_views)=12.0; baseline(web_product_views)=10.0 | **yes** |
+| HS09_WEB_CART_NO_BUY | web | core | window(abandoned_cart_adds)=4.0 | **yes** |
+| HS09_ORD_HESITATION | orders | core | baseline(orders_total)=3.0; window(orders_total)=1.0 | **yes** |
+| HS09_WEB_COMPARING | web | core | window(comparison_sessions)=4.0 | **yes** |
+| HS09_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=0.0; window(comparison_sessions)=4.0 | no |
+| HS09_CARE_COMPARISON_QUESTIONS | care | core | window(care_product_questions)=0 | no |
+| HS09_WEB_ALTERNATING_VIEWS | web | supporting | window(tier_comparison_sessions)=0.0 | no |
+| HS09_WEB_LIFESTYLE_FALLS | web | supporting | baseline(web_content_views)=4.0; window(web_content_views)=0.0 | **yes** |
+| HS09_COUNTER_TREATS_CONTINUE | orders | counter | window(indulgent_orders)=1.0 | no |
+| HS09_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+
+- **Hidden signal in the data:** Product and category engagement holds: product pages viewed in the window at least 75% of the baseline; Choices carried to the cart and left there; Purchase falls: window orders at most half of the baseline; Weighing options: two or more visits comparing products without buying (any pair: health, value, format); Lifestyle engagement falls: content views in the window below 75% of the baseline.
+- **Result:** HS09 status **supported**; need state HS09 (supported, confidence high); member of **Undecided comparers** (`hs09_undecided_comparers`), activatable, channels email; sms; web.
+- **Across the profile's 5 customers:** supported 5.
+
 
 ## HS10 — A life transition changes category expectations
 
@@ -1770,6 +1930,42 @@ Status rules: **supported** needs core web and core order evidence and no counte
 - **Hidden signal in the data:** A recorded life transition; Household details re-captured in the window: a change in who they buy for; The familiar category stays: orders in the baseline favourite category at least half of the baseline; Engagement moves across the day: the share of late-night orders (local 21:00-05:59) moves by 0.3 or more; Engagement moves across the week: the share of weekend orders moves by 0.3 or more; Engagement moves across channels: the share of app orders moves by 0.3 or more; The category and tier mix changes after the transition; Campaign response changes: visits from the brand's own campaigns start or stop; A question to care about whether familiar products still fit (pack size, how long it keeps, value).
 - **Result:** HS10 status **supported**; need state HS10 (supported, confidence low, alternative HS02); not in the use case's audience.
 - **Across the profile's 5 customers:** supported 5.
+
+**Story (P51 Empty Nest, New Treat):** The children leave home and ordering moves to weekday evenings on the website - but the chocolate gives way to Oreo: the familiar category does not stay (M2 missing), so a candidate (level 5-6).
+
+#### Example: P51 Empty Nest, New Treat (positive), user 1
+
+- **Customer:** `cus_1ca00a7a72055c4fa14c0e687cfb8a39` (source 00380000P51U001; persona loyal premium buyer; known customer, market US, top category cookies, 6 orders and 7 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Orders in the most-bought baseline category (`favourite_category_orders`) | 6 | 0 | stopped |
+| Share of orders placed late at night (local time) (`late_order_share`) | 0.6667 | 0 | declining |
+| Orders (`orders_total`) | 6 | 6 | stable |
+| Share of orders placed at the weekend (local time) (`weekend_order_share`) | 1 | 0 | declining |
+| Share of orders placed in the app (`app_order_share`) | 0.8333 | 0.1667 | declining |
+| How far the basket mix moved (0 = same, 1 = nothing in common) (`basket_mix_shift`) | 0 | 1 | rising |
+| Visits from the brand's own campaigns (`brand_campaign_sessions`) | 1 | 1 | stable |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS10_PROFILE_LIFE_STAGE_CHANGE | profile | core | life_stage(window)=pre_retirement | **yes** |
+| HS10_PROFILE_HOUSEHOLD_UPDATED | profile | core | household_size(window)=2 | **yes** |
+| HS10_CARE_SUITABILITY_QUESTIONS | care | core | window(care_suitability_questions)=0 | no |
+| HS10_ORD_CATEGORY_KEPT | orders | core | baseline(favourite_category_orders)=6.0; window(favourite_category_orders)=0.0 | no |
+| HS10_ORD_HOUR_SHIFT | orders | core | window(orders_total)=6.0; change(late_order_share)=-0.6667 | **yes** |
+| HS10_ORD_WEEKDAY_SHIFT | orders | core | window(orders_total)=6.0; change(weekend_order_share)=-1.0 | **yes** |
+| HS10_ORD_CHANNEL_SHIFT | orders | core | window(orders_total)=6.0; change(app_order_share)=-0.6666 | **yes** |
+| HS10_ORD_BASKET_SHIFT | orders | supporting | window(basket_mix_shift)=1.0 | **yes** |
+| HS10_WEB_CONTENT_SHIFT | web | supporting | window(content_mix_shift)=None | unknown |
+| HS10_WEB_CAMPAIGN_RESPONSE_SHIFT | web | supporting | direction(brand_campaign_sessions)=stable | no |
+| HS10_CARE_FIT_QUESTIONS | care | supporting | window(care_product_questions)=0 | no |
+| HS10_COUNTER_CATEGORY_EXIT | orders | counter | direction(orders_total)=stable | no |
+| HS10_COUNTER_PROMO_LED | orders | counter | window(promotion_order_share)=0.0 | no |
+
+- **Hidden signal in the data:** A recorded life transition; Household details re-captured in the window: a change in who they buy for; Engagement moves across the day: the share of late-night orders (local 21:00-05:59) moves by 0.3 or more; Engagement moves across the week: the share of weekend orders moves by 0.3 or more; Engagement moves across channels: the share of app orders moves by 0.3 or more; The category and tier mix changes after the transition.
+- **Result:** HS10 status **partial**; need state HS10 (partial, confidence low); not in the use case's audience.
+- **Across the profile's 5 customers:** partial 5.
 
 
 ## Controls with no use case

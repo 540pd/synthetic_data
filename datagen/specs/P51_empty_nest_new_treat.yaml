@@ -1,0 +1,64 @@
+# P51 Empty Nest, New Treat - HS10 candidate, thin evidence
+# The children leave home and ordering moves to weekday evenings on the website - but the chocolate gives way to
+# Oreo: the familiar category does not stay (M2 missing), so a candidate (level 5-6).
+profile_id: P51
+name: Empty Nest, New Treat
+use_case: HS10
+role: positive
+understanding_need: UN03
+brand_act: AU15
+
+users:
+  count: 5
+  personas: [loyal_premium_buyer, brand_advocate, loyal_premium_buyer, brand_advocate, loyal_premium_buyer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2019-06-01, 2023-12-31]
+  loyalty: {tiers: [gold, silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:                             # before the transition
+    - [family_teens, 4, established_family]
+  life_stage_change: {household: [empty_nester, 2, pre_retirement], updated: M-3}
+  preferred_category: [chocolate]
+
+seasonal_effects: {mothers_day: 0.0}
+min_days_between_orders: 7
+
+phases:
+  baseline:                              # May-Jul: the weekend family shop in the app
+    orders_per_month: [2, 2]
+    channel_mix: {app: 0.9, web: 0.1}
+    order_weekdays: [5, 6]
+    basket:
+      - {skus: [CADB-FN-6PK-21OZ, CADB-RA-6PK-21OZ], qty: [1, 1]}
+    browse_sessions_per_month: [0, 1]
+  window: &two                           # Aug-Oct: a 2-pack on the website, weekday evenings
+    orders_per_month: [2, 2]
+    channel_mix: {web: 0.9, app: 0.1}
+    order_weekdays: [1, 2, 3]
+    order_hours: [18, 19, 20]
+    basket:
+      - {skus: [OREO-ORG-REG-13P29OZ], qty: [1, 1]}
+    browse_sessions_per_month: [0, 1]
+  current: *two
+
+
+constraints:
+  baseline.weekend_orders: ">= 5"
+  window.weekend_orders: "== 0"                          # HS10_ORD_WEEKDAY_SHIFT
+  window.app_orders: "<= 1"                              # HS10_ORD_CHANNEL_SHIFT
+  baseline.category_orders.chocolate: ">= 5"
+  window.category_orders.chocolate: "== 0"               # M2 missing: the category changes
+  window.promotion_orders: "== 0"
+
+expect:
+  must_trigger: [HS10_PROFILE_LIFE_STAGE_CHANGE, HS10_ORD_WEEKDAY_SHIFT, HS10_ORD_CHANNEL_SHIFT]
+  must_not: [HS10_ORD_CATEGORY_KEPT, HS10_COUNTER_CATEGORY_EXIT, HS10_COUNTER_PROMO_LED]
+  golden: {hs10_status: partial}

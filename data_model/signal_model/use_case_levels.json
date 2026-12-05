@@ -1,0 +1,20 @@
+{
+  "_doc": "Fit level 1-10 per customer x use case (scripts/use_case_levels.py). The definition card decides the band (qualifies, candidate, partial, none; excluded = X); the evidence score decides the level within it. Weights and quality factors are judgement calls, to tune against real data.",
+  "weights": {"depth": 40, "breadth": 30, "quality": 30},
+  "depth": {"_doc": "hidden signals fired as a share of the use case's signals (must-haves and strengtheners)",
+            "role_weight": {"must_have": 1.0, "strengthener": 0.5}},
+  "breadth": {"_doc": "distinct personal sources the fired signals come from, capped", "cap": 4},
+  "quality": {"_doc": "per fired signal: kind x identity link x rule strength; the score uses the mean",
+              "kind": {"profile": 1.0, "identity": 1.0, "care": 0.9, "orders": 0.85, "web": 0.7},
+              "rule_strength": {"core": 1.0, "supporting": 0.8},
+              "link_observed_in": {"web": "web_analytics:event", "care": "pega:service_request",
+                                   "orders": "salesforce:Order", "profile": "salesforce:Contact", "identity": "salesforce:Contact"}},
+  "levels": {"member": [[80, 1], [70, 2], [60, 3], [0, 4]],
+             "candidate": [[55, 5], [0, 6]],
+             "partial_two_groups": 7,
+             "partial_one_group": [[35, 8], [0, 9]],
+             "none": 10},
+  "tier": {"1": "strong", "2": "strong", "3": "good", "4": "good", "5": "possible", "6": "possible",
+           "7": "weak", "8": "weak", "9": "weak", "10": "not_a_fit", "X": "not_a_fit"},
+  "level_order": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "X"]
+}

@@ -337,3 +337,34 @@ salesforce,Contact,00380000P45U002,HS10,positive,,brand_advocate,UN03,AU15,P45,2
 salesforce,Contact,00380000P45U003,HS10,positive,,promotion_driven_family_shopper,UN03,AU15,P45,3,Newly Retired
 salesforce,Contact,00380000P45U004,HS10,positive,,loyal_premium_buyer,UN03,AU15,P45,4,Newly Retired
 salesforce,Contact,00380000P45U005,HS10,positive,,brand_advocate,UN03,AU15,P45,5,Newly Retired
+salesforce,Contact,00380000P46U001,HS02,positive,,brand_advocate,UN08,AU13,P46,1,Quiet Pack Downsizer
+salesforce,Contact,00380000P46U002,HS02,positive,,loyal_premium_buyer,UN08,AU13,P46,2,Quiet Pack Downsizer
+salesforce,Contact,00380000P46U003,HS02,positive,,promotion_driven_family_shopper,UN08,AU13,P46,3,Quiet Pack Downsizer
+salesforce,Contact,00380000P46U004,HS02,positive,,indulgence_seeker,UN08,AU13,P46,4,Quiet Pack Downsizer
+salesforce,Contact,00380000P46U005,HS02,positive,,brand_advocate,UN08,AU13,P46,5,Quiet Pack Downsizer
+salesforce,Contact,00380000P47U001,HS03,positive,,health_and_wellness_seeker,UN01,AU01,P47,1,Private Routine Builder
+salesforce,Contact,00380000P47U002,HS03,positive,,socially_influenced_prospect,UN01,AU01,P47,2,Private Routine Builder
+salesforce,Contact,00380000P47U003,HS03,positive,,digital_first_new_customer,UN01,AU01,P47,3,Private Routine Builder
+salesforce,Contact,00380000P47U004,HS03,positive,,health_and_wellness_seeker,UN01,AU01,P47,4,Private Routine Builder
+salesforce,Contact,00380000P47U005,HS03,positive,,socially_influenced_prospect,UN01,AU01,P47,5,Private Routine Builder
+salesforce,Contact,00380000P47U006,HS03,positive,,loyal_premium_buyer,UN01,AU01,P47,6,Private Routine Builder
+salesforce,Contact,00380000P48U001,HS04,positive,,brand_advocate,UN06,AU07,P48,1,Quiet Values Switcher
+salesforce,Contact,00380000P48U002,HS04,positive,,loyal_premium_buyer,UN06,AU07,P48,2,Quiet Values Switcher
+salesforce,Contact,00380000P48U003,HS04,positive,,socially_influenced_prospect,UN06,AU07,P48,3,Quiet Values Switcher
+salesforce,Contact,00380000P48U004,HS04,positive,,brand_advocate,UN06,AU07,P48,4,Quiet Values Switcher
+salesforce,Contact,00380000P48U005,HS04,positive,,health_and_wellness_seeker,UN06,AU07,P48,5,Quiet Values Switcher
+salesforce,Contact,00380000P49U001,HS06,positive,,loyal_premium_buyer,UN10,AU09,P49,1,Unsure Zero-Sugar Trier
+salesforce,Contact,00380000P49U002,HS06,positive,,health_and_wellness_seeker,UN10,AU09,P49,2,Unsure Zero-Sugar Trier
+salesforce,Contact,00380000P49U003,HS06,positive,,brand_advocate,UN10,AU09,P49,3,Unsure Zero-Sugar Trier
+salesforce,Contact,00380000P49U004,HS06,positive,,loyal_premium_buyer,UN10,AU09,P49,4,Unsure Zero-Sugar Trier
+salesforce,Contact,00380000P49U005,HS06,positive,,health_and_wellness_seeker,UN10,AU09,P49,5,Unsure Zero-Sugar Trier
+salesforce,Contact,00380000P50U001,HS09,positive,,loyal_premium_buyer,UN09,AU04,P50,1,Silent Weigher
+salesforce,Contact,00380000P50U002,HS09,positive,,promotion_driven_family_shopper,UN09,AU04,P50,2,Silent Weigher
+salesforce,Contact,00380000P50U003,HS09,positive,,loyal_premium_buyer,UN09,AU04,P50,3,Silent Weigher
+salesforce,Contact,00380000P50U004,HS09,positive,,brand_advocate,UN09,AU04,P50,4,Silent Weigher
+salesforce,Contact,00380000P50U005,HS09,positive,,promotion_driven_family_shopper,UN09,AU04,P50,5,Silent Weigher
+salesforce,Contact,00380000P51U001,HS10,positive,,loyal_premium_buyer,UN03,AU15,P51,1,"Empty Nest, New Treat"
+salesforce,Contact,00380000P51U002,HS10,positive,,brand_advocate,UN03,AU15,P51,2,"Empty Nest, New Treat"
+salesforce,Contact,00380000P51U003,HS10,positive,,loyal_premium_buyer,UN03,AU15,P51,3,"Empty Nest, New Treat"
+salesforce,Contact,00380000P51U004,HS10,positive,,brand_advocate,UN03,AU15,P51,4,"Empty Nest, New Treat"
+salesforce,Contact,00380000P51U005,HS10,positive,,loyal_premium_buyer,UN03,AU15,P51,5,"Empty Nest, New Treat"

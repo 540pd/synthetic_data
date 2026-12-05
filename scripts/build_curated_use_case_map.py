@@ -23,8 +23,7 @@ FIT = ROOT / "data" / "use_case" / "use_case_customer_fit.csv"
 NEED = ROOT / "data" / "golden" / "customer_need_state.csv"
 OUT = ROOT / "data" / "curated" / "use_case" / "customer_use_case_map.csv"
 MEMBERSHIP = {"strong": "member", "good": "member", "possible": "candidate"}
-TIER_ORDER = {"strong": 0, "good": 1, "possible": 2}
-COLUMNS = ["customer_id", "use_case", "use_case_name", "membership", "fit_tier", "fit_score", "rank_in_use_case", "role",
+COLUMNS = ["customer_id", "use_case", "use_case_name", "membership", "fit_level", "fit_tier", "fit_score", "rank_in_use_case", "role",
            "is_primary_use_case", "need_state_confidence", "in_audience", "audience_id", "core_fired", "supporting_fired",
            "sources_fired", "core_evidence", "qualifies", "strength", "evidence_confidence", "must_haves_met",
            "must_haves_missing", "context_evidence", "fit_reason", "as_of_date"]
@@ -44,7 +43,7 @@ def main():
         n = need.get(r["customer_id"], {})
         rows.append({
             "customer_id": r["customer_id"], "use_case": r["use_case"], "use_case_name": r["use_case_name"],
-            "membership": MEMBERSHIP[r["fit_tier"]], "fit_tier": r["fit_tier"], "fit_score": r["fit_score"],
+            "membership": MEMBERSHIP[r["fit_tier"]], "fit_level": r["fit_level"], "fit_tier": r["fit_tier"], "fit_score": r["fit_score"],
             "rank_in_use_case": r["rank"], "role": r["role"],
             "is_primary_use_case": str(n.get("primary_use_case") == r["use_case"]).lower(),
             "need_state_confidence": n.get("confidence", "") if n.get("primary_use_case") == r["use_case"] else "",
@@ -55,7 +54,7 @@ def main():
             "evidence_confidence": r["confidence"] if r["definition_level"] else "",
             "must_haves_met": r["must_haves_met"], "must_haves_missing": r["must_haves_missing"],
             "context_evidence": r["context_evidence"], "fit_reason": r["fit_reason"], "as_of_date": n.get("as_of_date", "")})
-    rows.sort(key=lambda x: (x["customer_id"], TIER_ORDER[x["fit_tier"]], -float(x["fit_score"] or 0), x["use_case"]))
+    rows.sort(key=lambda x: (x["customer_id"], int(x["fit_level"]), -float(x["fit_score"] or 0), x["use_case"]))
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=COLUMNS, lineterminator="\n")
