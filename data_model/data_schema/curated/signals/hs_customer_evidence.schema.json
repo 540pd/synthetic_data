@@ -777,6 +777,19 @@
     },
     {
       "use_case": "HS09",
+      "evidence_code": "HS09_WEB_PRODUCT_VIEWS_HELD",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Product and category engagement holds: product pages viewed in the window at least 75% of the baseline",
+      "rule": "window(web_product_views) >= 3 AND window(web_product_views) >= 0.75 * baseline(web_product_views)",
+      "indicators": "web_product_views",
+      "definition_role": "must_have",
+      "definition_group": "M1"
+    },
+    {
+      "use_case": "HS09",
       "evidence_code": "HS09_WEB_CART_NO_BUY",
       "evidence_source": "web",
       "evidence_level": "individual",
@@ -785,8 +798,60 @@
       "brief_requirement": "Choices carried to the cart and left there",
       "rule": "window(abandoned_cart_adds) >= 3",
       "indicators": "abandoned_cart_adds",
-      "definition_role": "",
-      "definition_group": ""
+      "definition_role": "must_have",
+      "definition_group": "M1"
+    },
+    {
+      "use_case": "HS09",
+      "evidence_code": "HS09_ORD_HESITATION",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Purchase falls: window orders at most half of the baseline",
+      "rule": "baseline(orders_total) >= 2 AND window(orders_total) <= 0.5 * baseline(orders_total)",
+      "indicators": "orders_total",
+      "definition_role": "must_have",
+      "definition_group": "M2"
+    },
+    {
+      "use_case": "HS09",
+      "evidence_code": "HS09_WEB_COMPARING",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Weighing options: two or more visits comparing products without buying (any pair: health, value, format)",
+      "rule": "window(comparison_sessions) >= 2",
+      "indicators": "comparison_sessions",
+      "definition_role": "must_have",
+      "definition_group": "M3"
+    },
+    {
+      "use_case": "HS09",
+      "evidence_code": "HS09_WEB_QUESTIONS",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Questions about the trade-off",
+      "rule": "window(web_natural_language_searches) >= 1 AND window(comparison_sessions) >= 1",
+      "indicators": "web_natural_language_searches;comparison_sessions",
+      "definition_role": "must_have",
+      "definition_group": "M3"
+    },
+    {
+      "use_case": "HS09",
+      "evidence_code": "HS09_CARE_COMPARISON_QUESTIONS",
+      "evidence_source": "care",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Repeated questions to care comparing products, ingredients or value: weighing a trade-off before committing",
+      "rule": "window(care_product_questions) >= 2",
+      "indicators": "care_product_questions",
+      "definition_role": "must_have",
+      "definition_group": "M3"
     },
     {
       "use_case": "HS09",
@@ -798,33 +863,20 @@
       "brief_requirement": "Going back and forth between the indulgent and the better-for-you version",
       "rule": "window(tier_comparison_sessions) >= 2",
       "indicators": "tier_comparison_sessions",
-      "definition_role": "",
+      "definition_role": "strengthener",
       "definition_group": ""
     },
     {
       "use_case": "HS09",
-      "evidence_code": "HS09_WEB_QUESTIONS",
+      "evidence_code": "HS09_WEB_LIFESTYLE_FALLS",
       "evidence_source": "web",
       "evidence_level": "individual",
       "is_counter_evidence": "false",
       "strength": "supporting",
-      "brief_requirement": "Questions about the trade-off",
-      "rule": "window(web_natural_language_searches) >= 1 AND window(tier_comparison_sessions) >= 1",
-      "indicators": "web_natural_language_searches;tier_comparison_sessions",
-      "definition_role": "",
-      "definition_group": ""
-    },
-    {
-      "use_case": "HS09",
-      "evidence_code": "HS09_ORD_HESITATION",
-      "evidence_source": "orders",
-      "evidence_level": "individual",
-      "is_counter_evidence": "false",
-      "strength": "core",
-      "brief_requirement": "Buying falls while the cart keeps filling",
-      "rule": "direction(orders_total) in (declining; stopped) AND window(abandoned_cart_adds) >= 3",
-      "indicators": "orders_total;abandoned_cart_adds",
-      "definition_role": "",
+      "brief_requirement": "Lifestyle engagement falls: content views in the window below 75% of the baseline",
+      "rule": "baseline(web_content_views) >= 2 AND window(web_content_views) < 0.75 * baseline(web_content_views)",
+      "indicators": "web_content_views",
+      "definition_role": "strengthener",
       "definition_group": ""
     },
     {
@@ -835,9 +887,22 @@
       "is_counter_evidence": "true",
       "strength": "core",
       "brief_requirement": "Treat buying continues: the tension is being resolved by buying (points to HS01)",
-      "rule": "window(indulgent_orders) >= 3 AND window(abandoned_cart_adds) >= 3",
-      "indicators": "indulgent_orders;abandoned_cart_adds",
-      "definition_role": "",
+      "rule": "window(indulgent_orders) >= 3",
+      "indicators": "indulgent_orders",
+      "definition_role": "disqualifier",
+      "definition_group": ""
+    },
+    {
+      "use_case": "HS09",
+      "evidence_code": "HS09_COUNTER_RESTRICTION",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "Buying falls because they are cutting back (restriction content read), not because a choice is unresolved",
+      "rule": "window(theme_views_restriction) >= 2",
+      "indicators": "theme_views_restriction",
+      "definition_role": "disqualifier",
       "definition_group": ""
     },
     {
@@ -1046,19 +1111,6 @@
       "rule": "baseline(promotion_order_share) >= 0.5 AND direction(favourite_category_orders) = declining",
       "indicators": "promotion_order_share;favourite_category_orders",
       "definition_role": "disqualifier",
-      "definition_group": ""
-    },
-    {
-      "use_case": "HS09",
-      "evidence_code": "HS09_CARE_COMPARISON_QUESTIONS",
-      "evidence_source": "care",
-      "evidence_level": "individual",
-      "is_counter_evidence": "false",
-      "strength": "supporting",
-      "brief_requirement": "Repeated questions to care comparing products, ingredients or value: weighing a trade-off before committing",
-      "rule": "window(care_product_questions) >= 2",
-      "indicators": "care_product_questions",
-      "definition_role": "",
       "definition_group": ""
     },
     {

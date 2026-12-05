@@ -797,7 +797,6 @@ Curated -> Signals / Golden,Curated,customer_web_activity_monthly,active_days,No
 Curated -> Signals / Golden,Curated,customer_web_activity_monthly,content_sessions,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_web_activity_monthly,distinct_content_topics,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_web_activity_monthly,searches,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_web_activity_monthly,product_views,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_web_activity_monthly,cart_adds,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_web_activity_monthly,conversion_session_share,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_event,event_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden

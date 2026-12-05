@@ -645,6 +645,30 @@
       "used_by": "HS09"
     },
     {
+      "indicator_code": "comparison_sessions",
+      "source_domain": "engagement",
+      "source_table": "customer_web_activity_monthly",
+      "value_type": "count",
+      "formula": "sum(comparison_sessions)",
+      "threshold": "2",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Visits comparing two or more products without buying",
+      "used_by": "HS09"
+    },
+    {
+      "indicator_code": "web_product_views",
+      "source_domain": "engagement",
+      "source_table": "customer_web_activity_monthly",
+      "value_type": "count",
+      "formula": "sum(product_views)",
+      "threshold": "2",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Product pages viewed",
+      "used_by": "HS09"
+    },
+    {
       "indicator_code": "basket_mix_shift",
       "source_domain": "commerce",
       "source_table": "customer_purchase_mix_monthly",

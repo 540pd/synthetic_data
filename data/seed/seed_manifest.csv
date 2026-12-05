@@ -317,3 +317,13 @@ salesforce,Contact,00380000P41U002,HS08,positive,,loyal_premium_buyer,UN08,AU06,
 salesforce,Contact,00380000P41U003,HS08,positive,,brand_advocate,UN08,AU06,P41,3,Weekend Baker on a Break
 salesforce,Contact,00380000P41U004,HS08,positive,,promotion_driven_family_shopper,UN08,AU06,P41,4,Weekend Baker on a Break
 salesforce,Contact,00380000P41U005,HS08,positive,,loyal_premium_buyer,UN08,AU06,P41,5,Weekend Baker on a Break
+salesforce,Contact,00380000P42U001,HS09,positive,,loyal_premium_buyer,UN09,AU04,P42,1,Gift Box or Everyday Treat
+salesforce,Contact,00380000P42U002,HS09,positive,,promotion_driven_family_shopper,UN09,AU04,P42,2,Gift Box or Everyday Treat
+salesforce,Contact,00380000P42U003,HS09,positive,,loyal_premium_buyer,UN09,AU04,P42,3,Gift Box or Everyday Treat
+salesforce,Contact,00380000P42U004,HS09,positive,,brand_advocate,UN09,AU04,P42,4,Gift Box or Everyday Treat
+salesforce,Contact,00380000P42U005,HS09,positive,,promotion_driven_family_shopper,UN09,AU04,P42,5,Gift Box or Everyday Treat
+salesforce,Contact,00380000P43U001,HS09,positive,,health_and_wellness_seeker,UN09,AU04,P43,1,Protein Bar or Treat
+salesforce,Contact,00380000P43U002,HS09,positive,,indulgence_seeker,UN09,AU04,P43,2,Protein Bar or Treat
+salesforce,Contact,00380000P43U003,HS09,positive,,health_and_wellness_seeker,UN09,AU04,P43,3,Protein Bar or Treat
+salesforce,Contact,00380000P43U004,HS09,positive,,digital_first_new_customer,UN09,AU04,P43,4,Protein Bar or Treat
+salesforce,Contact,00380000P43U005,HS09,positive,,indulgence_seeker,UN09,AU04,P43,5,Protein Bar or Treat

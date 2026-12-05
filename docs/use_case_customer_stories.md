@@ -1643,7 +1643,7 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 <a id="hs08"></a>
 ## HS08 — An aspiration is hard to sustain
 
-**Signal type:** Emerging identity or aspiration · **Understanding need:** UN08 Renewal & Reignition · **Brand act:** AU06 Recommitment / Restart · **Audience:** hs08_restarters (11 customers) · **Seeded profiles:** P06 (positive); P07 (negative control); P08 (negative control); P40 (positive); P41 (positive)
+**Signal type:** Emerging identity or aspiration · **Understanding need:** UN08 Renewal & Reignition · **Brand act:** AU06 Recommitment / Restart · **Audience:** hs08_restarters (14 customers) · **Seeded profiles:** P06 (positive); P07 (negative control); P08 (negative control); P40 (positive); P41 (positive)
 
 **In plain words (P06 profile spec):** Built a serum routine, fell off it for two months, and comes back through beginner routine content with a smaller, simpler serum - at full price.
 
@@ -1815,7 +1815,7 @@ Market US, 2026-10, categories the customer bought (beauty):
 <a id="hs09"></a>
 ## HS09 — A trade-off is preventing commitment
 
-**Signal type:** Unresolved tension · **Understanding need:** UN09 Ambivalence Resolution · **Brand act:** AU04 Sufficiency Assurance · **Audience:** hs09_undecided_comparers (10 customers) · **Seeded profiles:** P13 (positive)
+**Signal type:** Unresolved tension · **Understanding need:** UN09 Ambivalence Resolution · **Brand act:** AU04 Sufficiency Assurance · **Audience:** hs09_undecided_comparers (20 customers) · **Seeded profiles:** P13 (positive); P42 (positive); P43 (positive)
 
 **In plain words (P13 profile spec):** A trade-off keeps them from committing: they compare the indulgent and better-for-you versions in the same visits, leave choices in the cart, ask about the trade-off and buy much less than before.
 
@@ -1823,12 +1823,16 @@ Market US, 2026-10, categories the customer bought (beauty):
 
 | Evidence | Kind | What it looks for | Curated table (columns) it reads |
 | --- | --- | --- | --- |
+| HS09_WEB_PRODUCT_VIEWS_HELD | core | Product and category engagement holds: product pages viewed in the window at least 75% of the baseline | digital_event(event_type) |
 | HS09_WEB_CART_NO_BUY | core | Choices carried to the cart and left there | digital_event(event_type; session_id) |
+| HS09_ORD_HESITATION | core | Purchase falls: window orders at most half of the baseline | sales_order(order_id; order_status; order_type) |
+| HS09_WEB_COMPARING | core | Weighing options: two or more visits comparing products without buying (any pair: health, value, format) | digital_event(event_type; product_key; session_id) |
+| HS09_WEB_QUESTIONS | core | Questions about the trade-off | digital_event(event_type; product_key; search_term; session_id) |
+| HS09_CARE_COMPARISON_QUESTIONS | core | Repeated questions to care comparing products, ingredients or value: weighing a trade-off before committing | service_case(case_type; reason_category) |
 | HS09_WEB_ALTERNATING_VIEWS | supporting | Going back and forth between the indulgent and the better-for-you version | digital_event(event_type; product_key; session_id); product(indulgence_tier; product_group_key) |
-| HS09_WEB_QUESTIONS | supporting | Questions about the trade-off | digital_event(event_type; product_key; search_term; session_id); product(indulgence_tier; product_group_key) |
-| HS09_ORD_HESITATION | core | Buying falls while the cart keeps filling | digital_event(event_type; session_id); sales_order(order_id; order_status; order_type) |
-| HS09_COUNTER_TREATS_CONTINUE | counter | Treat buying continues: the tension is being resolved by buying (points to HS01) | digital_event(event_type; session_id); product(indulgence_tier; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id) |
-| HS09_CARE_COMPARISON_QUESTIONS | supporting | Repeated questions to care comparing products, ingredients or value: weighing a trade-off before committing | service_case(case_type; reason_category) |
+| HS09_WEB_LIFESTYLE_FALLS | supporting | Lifestyle engagement falls: content views in the window below 75% of the baseline | digital_event(content_group; event_type) |
+| HS09_COUNTER_TREATS_CONTINUE | counter | Treat buying continues: the tension is being resolved by buying (points to HS01) | product(indulgence_tier; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id) |
+| HS09_COUNTER_RESTRICTION | counter | Buying falls because they are cutting back (restriction content read), not because a choice is unresolved | digital_event(content_group; content_topic; event_type) |
 
 ### HS09 customer 1: Mx. Andrea Stevens — `cus_f464f13ba52752a9ae473faa89359b14`
 

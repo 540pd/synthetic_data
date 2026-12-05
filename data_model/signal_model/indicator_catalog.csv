@@ -50,6 +50,8 @@ repeat_sku_lines,commerce,customer_purchase_monthly,count,sum(repeat_sku_lines),
 anonymous_session_share,engagement,customer_web_activity_monthly,share,sum(anonymous_sessions) / sum(sessions),0.25,3,false,Share of visits made before logging in (attached through the browser),HS03
 abandoned_cart_adds,engagement,customer_web_activity_monthly,count,sum(abandoned_cart_adds),2,,false,Cart adds left without buying,HS09
 tier_comparison_sessions,engagement,customer_web_activity_monthly,count,sum(tier_comparison_sessions),2,,false,Visits comparing indulgent and better-for-you products,HS09
+comparison_sessions,engagement,customer_web_activity_monthly,count,sum(comparison_sessions),2,,false,Visits comparing two or more products without buying,HS09
+web_product_views,engagement,customer_web_activity_monthly,count,sum(product_views),2,,false,Product pages viewed,HS09
 basket_mix_shift,commerce,customer_purchase_mix_monthly,ratio,"mix_shift(category;indulgence_tier;pack_size, units)",0.5,1,false,"How far the basket mix moved (0 = same, 1 = nothing in common)",HS10
 content_mix_shift,engagement,customer_content_theme_monthly,ratio,"mix_shift(signal_theme, content_views)",0.5,1,false,"How far the content-theme mix moved (0 = same, 1 = nothing in common)",HS10
 favourite_category_orders,commerce,customer_purchase_monthly,count,sum(favourite_category_orders),2,,true,Orders in the most-bought baseline category,HS05

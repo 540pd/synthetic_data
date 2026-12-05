@@ -194,6 +194,12 @@
     "tier_comparison_sessions_baseline",
     "tier_comparison_sessions_window",
     "tier_comparison_sessions_direction",
+    "comparison_sessions_baseline",
+    "comparison_sessions_window",
+    "comparison_sessions_direction",
+    "web_product_views_baseline",
+    "web_product_views_window",
+    "web_product_views_direction",
     "basket_mix_shift_baseline",
     "basket_mix_shift_window",
     "basket_mix_shift_direction",
@@ -2471,6 +2477,92 @@
       ],
       "description": "Visits comparing indulgent and better-for-you products: direction (new, rising, stable, declining, stopped)",
       "x-derivation": "from customer_signal_change (tier_comparison_sessions).direction: Visits comparing indulgent and better-for-you products: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "comparison_sessions_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Visits comparing two or more products without buying: baseline value",
+      "x-derivation": "from customer_signal_change (comparison_sessions).baseline_value: Visits comparing two or more products without buying: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "comparison_sessions_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Visits comparing two or more products without buying: window value",
+      "x-derivation": "from customer_signal_change (comparison_sessions).window_value: Visits comparing two or more products without buying: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "comparison_sessions_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Visits comparing two or more products without buying: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (comparison_sessions).direction: Visits comparing two or more products without buying: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_product_views_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Product pages viewed: baseline value",
+      "x-derivation": "from customer_signal_change (web_product_views).baseline_value: Product pages viewed: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_product_views_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Product pages viewed: window value",
+      "x-derivation": "from customer_signal_change (web_product_views).window_value: Product pages viewed: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_product_views_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Product pages viewed: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (web_product_views).direction: Product pages viewed: direction (new, rising, stable, declining, stopped).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

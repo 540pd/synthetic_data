@@ -59,6 +59,7 @@
     "cart_adds",
     "abandoned_cart_adds",
     "tier_comparison_sessions",
+    "comparison_sessions",
     "purchase_sessions",
     "social_values_post_sessions",
     "social_self_care_post_sessions",
@@ -93,6 +94,7 @@
     "cart_adds",
     "abandoned_cart_adds",
     "tier_comparison_sessions",
+    "comparison_sessions",
     "purchase_sessions",
     "social_values_post_sessions",
     "social_self_care_post_sessions",
@@ -223,6 +225,12 @@
       "type": "integer",
       "description": "Visits comparing indulgent and better-for-you products",
       "x-derivation": "count(sessions viewing both an indulgent and a better_for_you product)",
+      "x-curated-type": "integer"
+    },
+    "comparison_sessions": {
+      "type": "integer",
+      "description": "Visits comparing two or more products without buying",
+      "x-derivation": "count(sessions viewing two or more products with no purchase)",
       "x-curated-type": "integer"
     },
     "purchase_sessions": {

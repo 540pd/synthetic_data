@@ -100,6 +100,7 @@ for sid, s in sessions.items():
     w["abandoned_cart_adds"] += 0 if bought else sum(e["event_type"] == "add_to_cart" for e in evs)
     viewed = {key_tier.get(e["product_key"]) for e in evs if e["event_type"] == "view_item"}
     w["tier_comparison_sessions"] += {"indulgent", "better_for_you"} <= viewed
+    w["comparison_sessions"] += not bought and len({e["product_key"] for e in evs if e["event_type"] == "view_item"}) >= 2   # weighing products (HS09)
     w["purchase_sessions"] += any(e["event_type"] == "purchase" for e in evs)
     w["social_values_post_sessions"] += post_theme.get(s["social_post_ref"]) == "values"          # came from a Sprinklr post on the theme
     w["social_self_care_post_sessions"] += post_theme.get(s["social_post_ref"]) == "self_care"
@@ -121,7 +122,7 @@ web_rows = []
 for (cust, month), w in sorted(web.items()):
     web_rows.append({"customer_id": cust, "month": month, **{c: int(w[c]) for c in (
         "sessions", "returning_sessions", "anonymous_sessions", "content_sessions", "content_views", "beginner_content_views", "occasion_content_views", "multi_theme_sessions",
-        "searches", "natural_language_searches", "product_views", "cart_adds", "abandoned_cart_adds",
+        "searches", "natural_language_searches", "product_views", "cart_adds", "abandoned_cart_adds", "comparison_sessions",
         "tier_comparison_sessions", "purchase_sessions", "social_values_post_sessions", "social_self_care_post_sessions",
         "social_wellness_post_sessions", "campaign_wellness_sessions", "brand_campaign_sessions", "tradition_content_views")},
         "active_days": len(w["_days"]), "self_care_weeks": len(w.get("_care_weeks", ())), "content_engaged_seconds": round(w["content_engaged_seconds"], 1),

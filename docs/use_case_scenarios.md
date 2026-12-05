@@ -15,8 +15,8 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS05 | An old favourite is being reconsidered | P34 Recipe Doubter, P35 Disappointed Gifter | P15 Fading Favourite, P19 Stocked-Out Family Shopper, P20 Service-Hit Shopper | 9 / 1 / 0 | 19 |
 | HS06 | A niche behaviour is becoming normal | P22 Mainstream Adopter, P36 Protein Snack Curious, P37 Newsletter Zero-Sugar Trier | P23 One-time Trier | 20 / 0 / 0 | 20 |
 | HS07 | Tradition is adapting | P21 Tradition Keeper, P38 Nut-Free Gathering, P39 Budget Birthday Baker | - | 20 / 0 / 0 | 20 |
-| HS08 | An aspiration is hard to sustain | P06 Restarter, P40 Gym Restarter, P41 Weekend Baker on a Break | P07 Drifting Away, P08 Seasonal Pauser | 20 / 0 / 0 | 11 |
-| HS09 | A trade-off is preventing commitment | P13 Undecided Comparer | - | 10 / 0 / 0 | 10 |
+| HS08 | An aspiration is hard to sustain | P06 Restarter, P40 Gym Restarter, P41 Weekend Baker on a Break | P07 Drifting Away, P08 Seasonal Pauser | 20 / 0 / 0 | 14 |
+| HS09 | A trade-off is preventing commitment | P13 Undecided Comparer, P42 Gift Box or Everyday Treat, P43 Protein Bar or Treat | - | 20 / 0 / 0 | 20 |
 | HS10 | A life transition changes category expectations | P14 Life-Stage Shifter | - | 10 / 0 / 0 | 10 |
 
 ## HS01 — Indulgence is being renegotiated
@@ -46,7 +46,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=11.0; window(indulgent_orders)=6.0; window(indulgent_units)=12.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6466 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6288 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.6667 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=6.0; window(theme_views_balance)=6.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -89,7 +89,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=5.0; window(indulgent_orders)=7.0; window(indulgent_units)=16.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.675 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6572 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.8571 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=9.0; window(theme_views_balance)=3.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=1.0; window(care_suitability_questions)=0.0 | **yes** |
@@ -131,7 +131,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=10.0; window(indulgent_orders)=7.0; window(indulgent_units)=11.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3466 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3288 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.381 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=5.0; window(theme_views_balance)=1.0; window(theme_views_wellness)=1.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -174,7 +174,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=16.0; window(indulgent_orders)=7.0; window(indulgent_units)=25.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.4175 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3997 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=1.0 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=6.0; window(theme_views_balance)=2.0; window(theme_views_wellness)=4.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -255,7 +255,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=8.0; window(indulgent_orders)=4.0; window(indulgent_units)=8.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.7375 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.7197 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=1.0; window(theme_views_balance)=4.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -298,7 +298,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=17.0; window(indulgent_orders)=4.0; window(indulgent_units)=6.0 | no |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.0468 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.0646 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=1.0 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=4.0; window(theme_views_balance)=3.0; window(theme_views_wellness)=3.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -335,7 +335,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=5.0; window(indulgent_orders)=5.0; window(indulgent_units)=7.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.1661 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.1483 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -372,7 +372,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=3.0; window(indulgent_orders)=3.0; window(indulgent_units)=10.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.2625 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.2803 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=None | unknown |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -444,7 +444,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=12.0; window(indulgent_orders)=9.0; window(indulgent_units)=21.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.0708 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.053 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -1559,25 +1559,100 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
+| Product pages viewed (`web_product_views`) | 6 | 12 | rising |
 | Cart adds left without buying (`abandoned_cart_adds`) | 0 | 4 | new |
-| Visits comparing indulgent and better-for-you products (`tier_comparison_sessions`) | 0 | 4 | new |
-| Question-like searches (`web_natural_language_searches`) | 0 | 2 | new |
 | Orders (`orders_total`) | 3 | 1 | declining |
-| Orders containing an indulgent product (`indulgent_orders`) | 3 | 0 | stopped |
+| Visits comparing two or more products without buying (`comparison_sessions`) | 0 | 4 | new |
+| Question-like searches (`web_natural_language_searches`) | 0 | 2 | new |
 | Product and price questions to care (`care_product_questions`) | 0 | 3 | new |
+| Visits comparing indulgent and better-for-you products (`tier_comparison_sessions`) | 0 | 4 | new |
+| Orders containing an indulgent product (`indulgent_orders`) | 3 | 0 | stopped |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
+| HS09_WEB_PRODUCT_VIEWS_HELD | web | core | window(web_product_views)=12.0; baseline(web_product_views)=6.0 | **yes** |
 | HS09_WEB_CART_NO_BUY | web | core | window(abandoned_cart_adds)=4.0 | **yes** |
+| HS09_ORD_HESITATION | orders | core | baseline(orders_total)=3.0; window(orders_total)=1.0 | **yes** |
+| HS09_WEB_COMPARING | web | core | window(comparison_sessions)=4.0 | **yes** |
+| HS09_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=2.0; window(comparison_sessions)=4.0 | **yes** |
+| HS09_CARE_COMPARISON_QUESTIONS | care | core | window(care_product_questions)=3.0 | **yes** |
 | HS09_WEB_ALTERNATING_VIEWS | web | supporting | window(tier_comparison_sessions)=4.0 | **yes** |
-| HS09_WEB_QUESTIONS | web | supporting | window(web_natural_language_searches)=2.0; window(tier_comparison_sessions)=4.0 | **yes** |
-| HS09_ORD_HESITATION | orders | core | direction(orders_total)=declining; window(abandoned_cart_adds)=4.0 | **yes** |
-| HS09_COUNTER_TREATS_CONTINUE | orders | counter | window(indulgent_orders)=0.0; window(abandoned_cart_adds)=4.0 | no |
-| HS09_CARE_COMPARISON_QUESTIONS | care | supporting | window(care_product_questions)=3.0 | **yes** |
+| HS09_WEB_LIFESTYLE_FALLS | web | supporting | baseline(web_content_views)=0.0; window(web_content_views)=0.0 | no |
+| HS09_COUNTER_TREATS_CONTINUE | orders | counter | window(indulgent_orders)=0.0 | no |
+| HS09_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
 
-- **Hidden signal in the data:** Choices carried to the cart and left there; Going back and forth between the indulgent and the better-for-you version; Questions about the trade-off; Buying falls while the cart keeps filling; Repeated questions to care comparing products, ingredients or value: weighing a trade-off before committing.
+- **Hidden signal in the data:** Product and category engagement holds: product pages viewed in the window at least 75% of the baseline; Choices carried to the cart and left there; Purchase falls: window orders at most half of the baseline; Weighing options: two or more visits comparing products without buying (any pair: health, value, format); Questions about the trade-off; Repeated questions to care comparing products, ingredients or value: weighing a trade-off before committing; Going back and forth between the indulgent and the better-for-you version.
 - **Result:** HS09 status **supported**; need state HS09 (supported, confidence high); member of **Undecided comparers** (`hs09_undecided_comparers`), activatable, channels web.
 - **Across the profile's 10 customers:** supported 10.
+
+**Story (P42 Gift Box or Everyday Treat):** A Cadbury Fruit & Nut 6-pack every month, and gift ideas read around it. Money is tighter: they keep looking at the 6-pack, comparing it with an Oreo family pack and the smaller Roast Almond 2-pack, leave them in the cart, ask care about the price twice, and buy a single bar once in three months. They stop reading gift ideas.
+
+#### Example: P42 Gift Box or Everyday Treat (positive), user 1
+
+- **Customer:** `cus_91527aeacd0c59d0b332af272fa182b1` (source 00380000P42U001; persona loyal premium buyer; known customer, market US, top category chocolate, 1 orders and 5 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Product pages viewed (`web_product_views`) | 12 | 11 | stable |
+| Cart adds left without buying (`abandoned_cart_adds`) | 0 | 4 | new |
+| Orders (`orders_total`) | 3 | 1 | declining |
+| Visits comparing two or more products without buying (`comparison_sessions`) | 0 | 4 | new |
+| Product and price questions to care (`care_product_questions`) | 0 | 2 | new |
+| Visits comparing indulgent and better-for-you products (`tier_comparison_sessions`) | 1 | 0 | stopped |
+| Content pages viewed (lifestyle engagement) (`web_content_views`) | 4 | 0 | stopped |
+| Orders containing an indulgent product (`indulgent_orders`) | 3 | 1 | declining |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS09_WEB_PRODUCT_VIEWS_HELD | web | core | window(web_product_views)=11.0; baseline(web_product_views)=12.0 | **yes** |
+| HS09_WEB_CART_NO_BUY | web | core | window(abandoned_cart_adds)=4.0 | **yes** |
+| HS09_ORD_HESITATION | orders | core | baseline(orders_total)=3.0; window(orders_total)=1.0 | **yes** |
+| HS09_WEB_COMPARING | web | core | window(comparison_sessions)=4.0 | **yes** |
+| HS09_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=0.0; window(comparison_sessions)=4.0 | no |
+| HS09_CARE_COMPARISON_QUESTIONS | care | core | window(care_product_questions)=2.0 | **yes** |
+| HS09_WEB_ALTERNATING_VIEWS | web | supporting | window(tier_comparison_sessions)=0.0 | no |
+| HS09_WEB_LIFESTYLE_FALLS | web | supporting | baseline(web_content_views)=4.0; window(web_content_views)=0.0 | **yes** |
+| HS09_COUNTER_TREATS_CONTINUE | orders | counter | window(indulgent_orders)=1.0 | no |
+| HS09_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+
+- **Hidden signal in the data:** Product and category engagement holds: product pages viewed in the window at least 75% of the baseline; Choices carried to the cart and left there; Purchase falls: window orders at most half of the baseline; Weighing options: two or more visits comparing products without buying (any pair: health, value, format); Repeated questions to care comparing products, ingredients or value: weighing a trade-off before committing; Lifestyle engagement falls: content views in the window below 75% of the baseline.
+- **Result:** HS09 status **supported**; need state HS09 (supported, confidence high); member of **Undecided comparers** (`hs09_undecided_comparers`), activatable, channels email; sms; web.
+- **Across the profile's 5 customers:** supported 5.
+
+**Story (P43 Protein Bar or Treat):** Oreo Thins twice a month and recipe ideas read around them. Now torn between the Thins and CLIF Builders protein bars: they compare the two again and again, search whether a protein bar can be a treat, ask care about the ingredients and which to choose, and buy once in three months. Recipe reading falls away.
+
+#### Example: P43 Protein Bar or Treat (positive), user 1
+
+- **Customer:** `cus_5ebfbc8ecb1e5a9696c8d8bde62b72f4` (source 00380000P43U001; persona health and wellness seeker; known customer, market US, top category cookies, 1 orders and 5 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Product pages viewed (`web_product_views`) | 9 | 11 | rising |
+| Cart adds left without buying (`abandoned_cart_adds`) | 0 | 4 | new |
+| Orders (`orders_total`) | 6 | 1 | declining |
+| Visits comparing two or more products without buying (`comparison_sessions`) | 0 | 4 | new |
+| Question-like searches (`web_natural_language_searches`) | 0 | 1 | new |
+| Product and price questions to care (`care_product_questions`) | 0 | 2 | new |
+| Visits comparing indulgent and better-for-you products (`tier_comparison_sessions`) | 0 | 4 | new |
+| Content pages viewed (lifestyle engagement) (`web_content_views`) | 5 | 0 | stopped |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 1 | declining |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS09_WEB_PRODUCT_VIEWS_HELD | web | core | window(web_product_views)=11.0; baseline(web_product_views)=9.0 | **yes** |
+| HS09_WEB_CART_NO_BUY | web | core | window(abandoned_cart_adds)=4.0 | **yes** |
+| HS09_ORD_HESITATION | orders | core | baseline(orders_total)=6.0; window(orders_total)=1.0 | **yes** |
+| HS09_WEB_COMPARING | web | core | window(comparison_sessions)=4.0 | **yes** |
+| HS09_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=1.0; window(comparison_sessions)=4.0 | **yes** |
+| HS09_CARE_COMPARISON_QUESTIONS | care | core | window(care_product_questions)=2.0 | **yes** |
+| HS09_WEB_ALTERNATING_VIEWS | web | supporting | window(tier_comparison_sessions)=4.0 | **yes** |
+| HS09_WEB_LIFESTYLE_FALLS | web | supporting | baseline(web_content_views)=5.0; window(web_content_views)=0.0 | **yes** |
+| HS09_COUNTER_TREATS_CONTINUE | orders | counter | window(indulgent_orders)=1.0 | no |
+| HS09_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+
+- **Hidden signal in the data:** Product and category engagement holds: product pages viewed in the window at least 75% of the baseline; Choices carried to the cart and left there; Purchase falls: window orders at most half of the baseline; Weighing options: two or more visits comparing products without buying (any pair: health, value, format); Questions about the trade-off; Repeated questions to care comparing products, ingredients or value: weighing a trade-off before committing; Going back and forth between the indulgent and the better-for-you version; Lifestyle engagement falls: content views in the window below 75% of the baseline.
+- **Result:** HS09 status **supported**; need state HS09 (supported, confidence high); member of **Undecided comparers** (`hs09_undecided_comparers`), activatable, channels email; sms; web.
+- **Across the profile's 5 customers:** supported 5.
 
 
 ## HS10 — A life transition changes category expectations
@@ -1619,23 +1694,23 @@ These profiles look like several signals at once but should reach none of them: 
 Same products at the same rhythm in baseline and window; only the US calendar moves their basket (holiday items). Population baseline for the seasonal adjustment of the signal rules (step 4).
 
 - **Customer:** `cus_59c040a1fbf457ef8f17f9fa7749d48d` (source 00380000P16U001, user 1; known, top category chocolate)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS03_MARKET_ROUTINE_START, HS04_MARKET_VALUES_SEARCH, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_SOCIAL_TREAT_TALK_HOLDS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_MARKET_TRADITION, HS07_ORD_CONVENIENCE_SHIFT, HS07_ORD_RITUAL_KEPT, HS08_WEB_BRAND_HELD, HS10_ORD_BASKET_SHIFT
-- **Result:** LOYA active; need state none (confidence none); in no audience.
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS03_MARKET_ROUTINE_START, HS04_MARKET_VALUES_SEARCH, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_SOCIAL_TREAT_TALK_HOLDS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_MARKET_TRADITION, HS07_ORD_CONVENIENCE_SHIFT, HS07_ORD_RITUAL_KEPT, HS08_WEB_BRAND_HELD, HS09_WEB_PRODUCT_VIEWS_HELD, HS10_ORD_BASKET_SHIFT; counter: HS09_COUNTER_TREATS_CONTINUE
+- **Result:** LOYA active, HS09 counter; need state none (confidence none); in no audience.
 
 ### P17 Promo-Driven Family Shopper
 
 Buys family and sharing packs when FAMILY20 runs (holiday promotions), little in between, in both periods. Population baseline for the seasonal adjustment; the contrast case for promotion-explained change (HS02 later).
 
 - **Customer:** `cus_a5558161e6a35f69a71feb9bf9ff5ceb` (source 00380000P17U001, user 1; known, top category cookies)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_UNSETTLED_RETURNS, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_RITUAL_BRAND_KEPT, HS02_SOCIAL_RITUAL_TALK, HS04_MARKET_VALUES_SEARCH, HS04_ORD_ROUTINE_KEPT, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_SOCIAL_TREAT_TALK_HOLDS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_MARKET_TRADITION, HS07_ORD_PRICE_SHIFT, HS07_ORD_RITUAL_KEPT, HS08_WEB_BRAND_HELD, HS10_ORD_BASKET_SHIFT; counter: HS01_COUNTER_PROMO, HS07_COUNTER_PROMO_LED
-- **Result:** LOYA active, HS01 counter, HS07 counter; need state none (confidence none); in no audience.
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_UNSETTLED_RETURNS, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_RITUAL_BRAND_KEPT, HS02_SOCIAL_RITUAL_TALK, HS04_MARKET_VALUES_SEARCH, HS04_ORD_ROUTINE_KEPT, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_SOCIAL_TREAT_TALK_HOLDS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_MARKET_TRADITION, HS07_ORD_PRICE_SHIFT, HS07_ORD_RITUAL_KEPT, HS08_WEB_BRAND_HELD, HS09_WEB_PRODUCT_VIEWS_HELD, HS10_ORD_BASKET_SHIFT; counter: HS01_COUNTER_PROMO, HS07_COUNTER_PROMO_LED, HS09_COUNTER_TREATS_CONTINUE
+- **Result:** LOYA active, HS01 counter, HS07 counter, HS09 counter; need state none (confidence none); in no audience.
 
 ### P18 Anonymous Explorer
 
 Browsers that read HS01-like content mixes (indulgence, balance, portions) and never log in. They resolve to anonymous customers anchored on their GA client id: web evidence can accumulate, but with no orders they never reach "supported", and as anonymous customers they are never activatable. (Browsers that later log in are P11.)
 
 - **Customer:** `cus_c5a06c67c6fb56e0bf2980a2f9290f78` (source 786305578.1744229583, user 1; anonymous, top category -)
-- **Evidence that fired:** HS01_WEB_THEME_MIX, HS01_WEB_UNSETTLED_RETURNS
+- **Evidence that fired:** HS01_WEB_THEME_MIX, HS01_WEB_UNSETTLED_RETURNS, HS09_WEB_LIFESTYLE_FALLS
 - **Result:** no use case above none; need state none (confidence none); in no audience.
 
 ### P19 Stocked-Out Family Shopper
@@ -1643,13 +1718,13 @@ Browsers that read HS01-like content mixes (indulgence, balance, portions) and n
 Buys the family cookie pack every order in both periods. In the window the pack is out of stock for six weeks (config stockouts, 2026-08-10..2026-09-20): the warehouse ships two sharing packs instead, or refunds the line. Shipped products show the family pack falling; what the customer ordered does not change. No Hidden Signal may fire.
 
 - **Customer:** `cus_50ba019d3a7f595c9c66994cd6cdeb0e` (source 00380000P19U001, user 1; known, top category cookies)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS04_MARKET_VALUES_SEARCH, HS04_ORD_ROUTINE_KEPT, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_PROFILE_FAVOURITE_DECLARED, HS05_SOCIAL_TREAT_TALK_HOLDS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_MARKET_TRADITION, HS07_ORD_CONVENIENCE_SHIFT, HS07_ORD_RITUAL_KEPT
-- **Result:** LOYA active; need state none (confidence none); in no audience.
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS04_MARKET_VALUES_SEARCH, HS04_ORD_ROUTINE_KEPT, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_PROFILE_FAVOURITE_DECLARED, HS05_SOCIAL_TREAT_TALK_HOLDS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_MARKET_TRADITION, HS07_ORD_CONVENIENCE_SHIFT, HS07_ORD_RITUAL_KEPT; counter: HS09_COUNTER_TREATS_CONTINUE
+- **Result:** LOYA active, HS09 counter; need state none (confidence none); in no audience.
 
 ### P20 Service-Hit Shopper
 
 Looks like P15 on orders and web: a chocolate favourite bought less while the content continues. But the window brings repeated delivery failures, each reported to care and refunded. Buying less is explained by the service, not by reconsidering the favourite: the counter evidence must stop HS05.
 
 - **Customer:** `cus_edb2a6999dd15fdfb81c11beb4acdf93` (source 00380000P20U001, user 1; known, top category chocolate)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_THEME_MIX, HS01_WEB_UNSETTLED_RETURNS, HS02_MARKET_ON_THE_GO, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS04_MARKET_VALUES_SEARCH, HS04_ORD_CLAIM_SHIFT, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_ORD_FAVOURITE_DECLINING, HS05_PROFILE_FAVOURITE_DECLARED, HS05_SOCIAL_TREAT_TALK_HOLDS, HS05_WEB_ATTACHMENT_KEPT, HS05_WEB_FAVOURITE_UNBOUGHT_VIEWS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_MARKET_TRADITION, HS07_WEB_TRADITION_CONTENT, HS08_WEB_LIFESTYLE_HELD; counter: HS02_COUNTER_CATEGORY_EXIT, HS05_COUNTER_SERVICE_FAILURE, HS08_COUNTER_SERVICE_FAILURE
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_THEME_MIX, HS01_WEB_UNSETTLED_RETURNS, HS02_MARKET_ON_THE_GO, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS04_MARKET_VALUES_SEARCH, HS04_ORD_CLAIM_SHIFT, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_ORD_FAVOURITE_DECLINING, HS05_PROFILE_FAVOURITE_DECLARED, HS05_SOCIAL_TREAT_TALK_HOLDS, HS05_WEB_ATTACHMENT_KEPT, HS05_WEB_FAVOURITE_UNBOUGHT_VIEWS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_MARKET_TRADITION, HS07_WEB_TRADITION_CONTENT, HS08_WEB_LIFESTYLE_HELD, HS09_WEB_PRODUCT_VIEWS_HELD; counter: HS02_COUNTER_CATEGORY_EXIT, HS05_COUNTER_SERVICE_FAILURE, HS08_COUNTER_SERVICE_FAILURE
 - **Result:** LOYA active, HS02 counter, HS05 counter, HS08 counter; need state none (confidence none); in no audience.

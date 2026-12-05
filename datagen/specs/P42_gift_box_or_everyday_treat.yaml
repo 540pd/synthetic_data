@@ -1,0 +1,78 @@
+# P42 Gift Box or Everyday Treat - HS09 positive (a value trade-off)
+# A Cadbury Fruit & Nut 6-pack every month, and gift ideas read around it. Money is tighter: they keep looking at the
+# 6-pack, comparing it with an Oreo family pack and the smaller Roast Almond 2-pack, leave them in the cart, ask care
+# about the price twice, and buy a single bar once in three months. They stop reading gift ideas.
+profile_id: P42
+name: Gift Box or Everyday Treat
+use_case: HS09
+role: positive
+understanding_need: UN09
+brand_act: AU04
+
+users:
+  count: 5
+  personas: [loyal_premium_buyer, promotion_driven_family_shopper, loyal_premium_buyer, brand_advocate, promotion_driven_family_shopper]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2021-06-01, 2024-06-30]
+  loyalty: {tiers: [silver, bronze], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [desktop, mobile]
+
+profile_attributes:
+  household:
+    - [couple, 2, established_family]
+    - [family_teens, 4, established_family]
+  preferred_category: [chocolate]
+
+seasonal_effects: {mothers_day: 0.0}
+min_days_between_orders: 10
+
+phases:
+  baseline:                              # May-Jul: the 6-pack every month; gift ideas
+    orders_per_month: [1, 1]
+    channel_mix: {web: 1.0}
+    basket:
+      - {skus: [CADB-FN-6PK-21OZ], qty: [1, 1]}
+    browse_sessions_per_month: [1, 1]
+    browse_skus: [CADB-FN-6PK-21OZ]
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {gifting_ideas: 1.0}
+    pages_per_explore: [1, 2]
+    traffic: {organic: 0.5, email: 0.3, none: 0.2}
+  window: &weighing                      # Aug-Oct: compare, cart, leave; one single bar in October
+    orders_per_month: [1, 1]
+    order_months: [M-1]
+    channel_mix: {web: 1.0}
+    basket:
+      - {skus: [CADB-FN-SGL-3P5OZ], qty: [1, 1]}
+    compare_sessions_per_month: [1, 2]
+    compare_pairs: [[CADB-FN-6PK-21OZ, OREO-ORG-FAM-18P12OZ], [CADB-FN-6PK-21OZ, CADB-RA-2PK-7OZ]]
+    traffic: {organic: 0.6, none: 0.4}
+  current: *weighing
+
+returns: {remove_from_cart_rate: 0.35}
+
+care:                                    # "is the 6-pack better value than the singles?" - twice
+  - {phase: window, reason: question_price}
+  - {phase: window, reason: question_compare}
+
+constraints:
+  baseline.orders: ">= 3"
+  window.orders: "== 1"                                  # HS09_ORD_HESITATION
+  window.abandoned_cart_adds: ">= 3"                     # HS09_WEB_CART_NO_BUY
+  window.care_product_information_cases: ">= 1"
+  window.care_price_cases: ">= 1"                        # HS09_CARE_COMPARISON_QUESTIONS (2 together)
+  window.indulgent_orders: "<= 1"
+  window.promotion_orders: "== 0"
+  window.theme_views.balance_or_wellness: "== 0"
+
+expect:
+  must_trigger: [HS09_WEB_CART_NO_BUY, HS09_ORD_HESITATION, HS09_WEB_COMPARING]
+  must_not: [HS09_COUNTER_TREATS_CONTINUE]
+  identity_tolerance: {HS09_CARE_COMPARISON_QUESTIONS: 0.2}
+  golden: {hs09_status: supported, need_state.primary_use_case: HS09}

@@ -1,0 +1,79 @@
+# P43 Protein Bar or Treat - HS09 positive (a health trade-off)
+# Oreo Thins twice a month and recipe ideas read around them. Now torn between the Thins and CLIF Builders protein bars:
+# they compare the two again and again, search whether a protein bar can be a treat, ask care about the ingredients and
+# which to choose, and buy once in three months. Recipe reading falls away.
+profile_id: P43
+name: Protein Bar or Treat
+use_case: HS09
+role: positive
+understanding_need: UN09
+brand_act: AU04
+
+users:
+  count: 5
+  personas: [health_and_wellness_seeker, indulgence_seeker, health_and_wellness_seeker, digital_first_new_customer, indulgence_seeker]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2022-01-01, 2025-03-31]
+  loyalty: {tiers: [bronze, none], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.7
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:
+    - [single, 1, young_professional]
+    - [couple, 2, young_professional]
+  preferred_category: [cookies]
+
+seasonal_effects: {mothers_day: 0.0}
+min_days_between_orders: 7
+
+phases:
+  baseline:                              # May-Jul: Oreo Thins twice a month; recipes
+    orders_per_month: [2, 2]
+    channel_mix: {web: 0.7, app: 0.3}
+    basket:
+      - {skus: [OREO-THINS-CHOC-9P21OZ], qty: [1, 2]}
+    browse_sessions_per_month: [1, 1]
+    browse_skus: [OREO-THINS-CHOC-9P21OZ]
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {recipes: 1.0}
+    pages_per_explore: [1, 2]
+    traffic: {organic: 0.5, email: 0.3, none: 0.2}
+  window: &torn                          # Aug-Oct: compare Thins with CLIF bars; one order in October
+    orders_per_month: [1, 1]
+    order_months: [M-1]
+    channel_mix: {web: 1.0}
+    basket:
+      - {skus: [OREO-THINS-CHOC-9P21OZ], qty: [1, 1]}
+    compare_sessions_per_month: [1, 2]
+    compare_pairs: [[OREO-THINS-CHOC-9P21OZ, CLIF-BLD-CPB-6PK-14P4OZ]]
+    question_searches: [1, 2]
+    search_terms: tradeoff
+    traffic: {organic: 0.6, none: 0.4}
+  current: *torn
+
+returns: {remove_from_cart_rate: 0.35}
+
+care:                                    # "how much sugar is in a Builders bar?" and "which is the better snack?"
+  - {phase: window, reason: question_ingredients}
+  - {phase: window, reason: question_compare}
+
+constraints:
+  baseline.orders: ">= 5"
+  window.orders: "== 1"                                  # HS09_ORD_HESITATION
+  window.tier_comparison_sessions: ">= 3"                # HS09_WEB_COMPARING / ALTERNATING_VIEWS
+  window.question_searches: ">= 1"                       # HS09_WEB_QUESTIONS
+  window.care_product_information_cases: ">= 2"         # HS09_CARE_COMPARISON_QUESTIONS
+  window.indulgent_orders: "<= 1"
+  window.promotion_orders: "== 0"
+
+expect:
+  must_trigger: [HS09_ORD_HESITATION, HS09_WEB_COMPARING, HS09_WEB_QUESTIONS]
+  must_not: [HS09_COUNTER_TREATS_CONTINUE]                # the one Thins order is a continued treat (HS01 strengthener): expected
+  identity_tolerance: {HS09_CARE_COMPARISON_QUESTIONS: 0.2}
+  golden: {hs09_status: supported, need_state.primary_use_case: HS09}
