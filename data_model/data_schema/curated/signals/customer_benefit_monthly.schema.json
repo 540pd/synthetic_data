@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customer_benefit_monthly",
+  "description": "Benefit response per customer and month: units bought of products with the benefit, and content views on topics with the benefit.",
+  "x-schema-kind": "benefit",
+  "x-layer": "curated",
+  "x-file": "data/curated/signals/customer_benefit_monthly.csv",
+  "x-grain": "one row per customer x month x benefit",
+  "x-primary-key": [
+    "customer_id",
+    "month",
+    "benefit_code"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "customer_id",
+      "references": "customer_registry.customer_id"
+    }
+  ],
+  "x-built-by": "scripts/build_curated_benefit.py (lookup: data_model/signal_model/benefit_lookup.csv)",
+  "x-column-order": [
+    "customer_id",
+    "month",
+    "benefit_code",
+    "units",
+    "content_views",
+    "as_of_date"
+  ],
+  "type": "object",
+  "required": [
+    "customer_id",
+    "month",
+    "benefit_code",
+    "units",
+    "content_views",
+    "as_of_date"
+  ],
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "description": "Customer"
+    },
+    "month": {
+      "type": "string",
+      "description": "Calendar month YYYY-MM"
+    },
+    "benefit_code": {
+      "type": "string",
+      "description": "Benefit",
+      "enum": [
+        "pleasure",
+        "balance",
+        "portion_control",
+        "sharing",
+        "suitability",
+        "values",
+        "self_care"
+      ]
+    },
+    "units": {
+      "type": "string",
+      "description": "Units bought (sale orders, not cancelled) of products carrying the benefit",
+      "x-logical-type": "number"
+    },
+    "content_views": {
+      "type": "string",
+      "description": "Content page views on topics mapped to the benefit",
+      "x-logical-type": "integer"
+    },
+    "as_of_date": {
+      "type": "string",
+      "description": "Snapshot date",
+      "x-logical-type": "date"
+    }
+  }
+}

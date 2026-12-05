@@ -139,6 +139,7 @@ for l in rd("commerce/sales_order_line.csv"):
 buy = defaultdict(lambda: defaultdict(float))
 mix = defaultdict(lambda: defaultdict(float))
 mix_orders = defaultdict(set)
+BALANCE_QUESTION_REASONS = {"product_comparison", "ingredients_nutrition"}   # how a treat compares; what is in it (not price)
 PREFERENCE_REASONS = {"did_not_suit", "skin_reaction", "changed_mind"}   # the product did not fit the person (vs service failures)
 seen_sku, seen_sub = defaultdict(set), defaultdict(set)      # per customer, in order time: first purchase vs repeat
 for o in sorted(rd("commerce/sales_order.csv"), key=lambda o: o["ordered_at"]):
@@ -257,6 +258,7 @@ for c in rd("engagement/service_case.csv"):
         s["large_pack_packaging_complaints"] += c["reason_category"] == "packaging" and p.get("pack_size") in ("family", "sharing")
     elif c["case_type"] == "enquiry" and c["reason_category"] in ("product_information", "price"):
         s["product_questions"] += 1
+        s["balance_questions"] += c["reason"] in BALANCE_QUESTION_REASONS   # treat vs lighter version, sugar, nutrition (HS01)
     elif c["case_type"] == "enquiry" and c["reason_category"] == "sustainability":
         s["sourcing_questions"] += 1
     elif c["case_type"] == "enquiry" and c["reason_category"] == "suitability":
@@ -279,7 +281,7 @@ for (cid, _), (m, fav, as_of) in failures.items():
     s["favourite_service_failures"] += fav
     care_as_of = as_of
 service_rows = [{"customer_id": cid, "month": m, **{x: int(s[x]) for x in ("cases", "complaints", "delivery_complaints", "quality_complaints",
-                 "packaging_complaints", "service_failures", "favourite_service_failures", "product_questions", "favourite_quality_complaints", "large_pack_packaging_complaints",
+                 "packaging_complaints", "service_failures", "favourite_service_failures", "product_questions", "balance_questions", "favourite_quality_complaints", "large_pack_packaging_complaints",
                  "sourcing_questions", "suitability_questions", "compliments", "follow_ups", "reopened_cases", "open_cases")},
                  "as_of_date": care_as_of} for (cid, m), s in sorted(care.items())]
 
@@ -433,15 +435,16 @@ def market_hs01(rows):
 
 
 def eval_rule(rule, cust):
-    """window(x) / baseline(x) / direction(x), comparisons, 'in (a; b)', AND / OR -> Python, evaluated on this customer."""
+    """window(x) / baseline(x) / direction(x) / change(x) (excess change), comparisons, 'in (a; b)', AND / OR -> Python, evaluated on this customer."""
     vals = {}
 
     def val(kind, code):
         r = chg.get((cust, code))
-        v = None if r is None else (r["direction"] if kind == "direction" else r[f"{kind}_value"])
+        v = None if r is None else (r["direction"] if kind == "direction" else r["excess_change"] if kind == "change"
+                                    else r[f"{kind}_value"])
         vals[f"{kind}({code})"] = v
         return f"V[{kind + '(' + code + ')'!r}]"
-    expr = re.sub(r"(window|baseline|direction)\((\w+)\)", lambda m: val(m.group(1), m.group(2)), rule)
+    expr = re.sub(r"(window|baseline|direction|change)\((\w+)\)", lambda m: val(m.group(1), m.group(2)), rule)
     expr = re.sub(r"in \(([^)]*)\)", lambda m: "in (" + ", ".join(repr(x.strip()) for x in m.group(1).split(";")) + ",)", expr)
     expr = re.sub(r"(?<![<>=!])=(?!=)\s*(\w+)", r"== '\1'", expr).replace(" AND ", " and ").replace(" OR ", " or ")
     if any(v is None for v in vals.values()):

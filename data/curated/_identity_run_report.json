@@ -3,22 +3,22 @@
   "stage": "identity",
   "tables": {
     "customer_identity_map": {
-      "rows": 3251,
+      "rows": 3494,
       "quarantined": 0,
       "file": "data/curated/customer/customer_identity_map.csv",
       "by_source": {
-        "None:None": 3251
+        "None:None": 3494
       },
       "sparse_columns": [],
       "fill_rate": {
         "id_namespace": 1.0,
         "id_value": 1.0,
         "id_type": 1.0,
-        "customer_id": 0.988,
+        "customer_id": 0.989,
         "resolution_status": 1.0,
         "is_anchor": 1.0,
         "match_rule": 1.0,
-        "match_confidence": 0.988,
+        "match_confidence": 0.989,
         "resolution_path": 0.995,
         "observed_in": 1.0,
         "observation_count": 1.0,
@@ -27,11 +27,11 @@
       }
     },
     "customer_registry": {
-      "rows": 230,
+      "rows": 245,
       "quarantined": 0,
       "file": "data/curated/customer/customer_registry.csv",
       "by_source": {
-        "None:None": 230
+        "None:None": 245
       },
       "sparse_columns": [],
       "fill_rate": {
@@ -47,15 +47,15 @@
       }
     },
     "identity_link": {
-      "rows": 4735,
+      "rows": 5110,
       "quarantined": 0,
       "file": "data/curated/_identity/identity_link.csv",
       "by_source": {
-        "pega:service_request": 260,
-        "salesforce:Contact": 926,
-        "salesforce:Order": 1260,
-        "salesforce:User": 448,
-        "web_analytics:event": 1841
+        "pega:service_request": 288,
+        "salesforce:Contact": 989,
+        "salesforce:Order": 1365,
+        "salesforce:User": 478,
+        "web_analytics:event": 1990
       },
       "sparse_columns": [],
       "fill_rate": {
@@ -71,14 +71,14 @@
         "is_anchor": 1.0,
         "match_rule": 1.0,
         "match_confidence": 0.992,
-        "linked_via": 0.893,
+        "linked_via": 0.895,
         "first_seen_at": 1.0
       }
     }
   },
   "identity_status": {
-    "resolved": 3202,
-    "unresolved": 39,
+    "resolved": 3444,
+    "unresolved": 40,
     "anonymous_anchor": 10
   },
   "load_notes": {}

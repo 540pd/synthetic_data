@@ -98,6 +98,9 @@
     "indulgent_orders_baseline",
     "indulgent_orders_window",
     "indulgent_orders_direction",
+    "indulgent_units_baseline",
+    "indulgent_units_window",
+    "indulgent_units_direction",
     "indulgent_small_pack_share_baseline",
     "indulgent_small_pack_share_window",
     "indulgent_small_pack_share_direction",
@@ -182,6 +185,9 @@
     "care_product_questions_baseline",
     "care_product_questions_window",
     "care_product_questions_direction",
+    "care_balance_questions_baseline",
+    "care_balance_questions_window",
+    "care_balance_questions_direction",
     "care_favourite_service_failures_baseline",
     "care_favourite_service_failures_window",
     "care_favourite_service_failures_direction",
@@ -1047,6 +1053,49 @@
       ],
       "description": "Orders containing an indulgent product",
       "x-derivation": "from customer_signal_change (indulgent_orders).direction: Orders containing an indulgent product: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "indulgent_units_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Indulgent (treat) units bought",
+      "x-derivation": "from customer_signal_change (indulgent_units).baseline_value: Indulgent (treat) units bought: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "indulgent_units_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Indulgent (treat) units bought",
+      "x-derivation": "from customer_signal_change (indulgent_units).window_value: Indulgent (treat) units bought: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "indulgent_units_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Indulgent (treat) units bought",
+      "x-derivation": "from customer_signal_change (indulgent_units).direction: Indulgent (treat) units bought: direction (new, rising, stable, declining, stopped).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"
@@ -2251,6 +2300,49 @@
       ],
       "description": "Product and price questions to care: direction (new, rising, stable, declining, stopped)",
       "x-derivation": "from customer_signal_change (care_product_questions).direction: Product and price questions to care: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_balance_questions_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": " or about ingredients and nutrition: baseline value.",
+      "x-derivation": "from customer_signal_change (care_balance_questions).baseline_value: Questions to care comparing a treat with a lighter version",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_balance_questions_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": " or about ingredients and nutrition: window value.",
+      "x-derivation": "from customer_signal_change (care_balance_questions).window_value: Questions to care comparing a treat with a lighter version",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_balance_questions_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Questions to care comparing a treat with a lighter version, or about ingredients and nutrition: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (care_balance_questions).direction: Questions to care comparing a treat with a lighter version, or about ingredients and nutrition: direction (new, rising, stable, declining, stopped).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

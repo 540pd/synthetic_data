@@ -1,5 +1,5 @@
 Use case,Name,Signal type,Understanding Need,Brand Act,Core evidence,Supporting evidence,Counter evidence,Required evidence,Audience,Seeded profiles
-HS01,Indulgence is being renegotiated,Unresolved tension,UN06 Values Alignment,AU02 Permission Granting,3,6,2,,hs01_balance_treaters,P01 (positive); P02 (negative control); P03 (ambiguous); P15 (ambiguous)
+HS01,Indulgence is being renegotiated,Unresolved tension,UN06 Values Alignment,AU02 Permission Granting,6,5,4,,hs01_balance_treaters,P01 (positive); P02 (negative control); P03 (ambiguous); P15 (ambiguous); P24 (positive); P25 (positive); P26 (positive); P27 (negative control)
 HS02,A familiar ritual no longer fits,Routine or occasion shift,UN08 Renewal & Reignition,AU13 Ritual Refresh,2,3,1,,hs02_ritual_adapters,P09 (positive); P10 (negative control)
 HS03,A new routine is taking hold,Emerging identity or aspiration,UN01 Identity Confirmation,AU01 Identity Affirmation,2,3,2,,hs03_routine_builders,P11 (positive); P12 (negative control)
 HS04,Values are entering everyday choice,Changing priority,UN06 Values Alignment,AU07 Values Activation,2,4,2,,hs04_values_led,P03 (ambiguous); P04 (positive); P05 (negative control)

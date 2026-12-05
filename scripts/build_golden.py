@@ -12,6 +12,7 @@ from datetime import date
 from pathlib import Path
 
 from harmonize import write_valid_and_quarantine
+import use_case_definition as ucd
 
 ROOT = Path(__file__).resolve().parent.parent
 CUR = ROOT / "data" / "curated"
@@ -199,7 +200,15 @@ for cust, reg in sorted(registry.items()):
         "profile_source_record_id": ind["source_record_id"] if ind else None, "built_at": f"{AS_OF}T23:59:59Z",
     }
     for uc in use_cases:
-        status, sup = hs_status([e for e in evidence.get(cust, []) if e["use_case"].lower() == uc], uc)
+        ev_uc = [e for e in evidence.get(cust, []) if e["use_case"].lower() == uc]
+        if ucd.is_defined(uc):      # definition-driven: must-haves + disqualifiers; only personal evidence counts
+            res = ucd.evaluate(uc, ev_uc)
+            status = ucd.status(res)
+            counted = set(res["must_have"]) | set(res["strengtheners"])
+            sup = [e for e in ev_uc if e["evidence_code"] in counted]
+            sup = [{**e, "evidence_strength": "core" if e["evidence_code"] in res["must_have"] else "supporting"} for e in sup]
+        else:
+            status, sup = hs_status(ev_uc, uc)
         row[f"{uc}_status"] = status
         row[f"{uc}_supporting_evidence_count"] = len(sup)
         row[f"{uc}_sources_converging"] = len({e["evidence_source"] for e in sup})
@@ -216,7 +225,8 @@ need_state, primary_of = [], {}
 for r in c360:
     cands = sorted(((uc, r[f"{uc}_status"], r[f"_{uc}_score"], r[f"_{uc}_core"]) for uc in use_cases
                     if r[f"{uc}_status"] in ("supported", "partial")),
-                   key=lambda c: (c[1] != "supported", -c[2], -c[3], c[0]))
+                   key=lambda c: (c[1] != "supported", -c[2], c[0] not in REQUIRED, -c[3], c[0]))   # equal score: the specific
+    # explanation (a use case whose required guardrail evidence fired, e.g. HS10's life event) ranks first
     prim = cands[0] if cands else None
     # a credible alternative has core web evidence of its own: order changes are often shared between readings,
     # what the customer reads is what tells them apart

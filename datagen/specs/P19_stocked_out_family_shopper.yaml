@@ -56,4 +56,5 @@ constraints:
 expect:
   must_not: [HS02_ORD_FAMILY_PACK_DECLINE, HS05_ORD_FAVOURITE_DECLINING, HS05_COUNTER_CATEGORY_EXIT,
              HS01_ORD_PACK_MIX, HS01_ORD_CO_PURCHASE, HS01_WEB_THEME_MIX, HS01_PROFILE_DECLARED_BALANCE]
+  chance_tolerance: {HS01_ORD_CO_PURCHASE: 0.2}   # noisy order items: at most 2 of 10 users by chance
   golden: {hs01_status: "!supported", hs02_status: "!supported", hs03_status: "!supported", hs04_status: "!supported", hs05_status: "!supported", hs08_status: "!supported", hs09_status: "!supported", hs10_status: "!supported", need_state.confidence: "none|low"}

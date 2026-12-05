@@ -38,6 +38,12 @@
     "supporting_fired",
     "sources_fired",
     "core_evidence",
+    "qualifies",
+    "strength",
+    "evidence_confidence",
+    "must_haves_met",
+    "must_haves_missing",
+    "context_evidence",
     "fit_reason",
     "as_of_date"
   ],
@@ -50,7 +56,23 @@
     "fit_tier",
     "fit_score",
     "rank_in_use_case",
-    "role"
+    "role",
+    "is_primary_use_case",
+    "need_state_confidence",
+    "in_audience",
+    "audience_id",
+    "core_fired",
+    "supporting_fired",
+    "sources_fired",
+    "core_evidence",
+    "qualifies",
+    "strength",
+    "evidence_confidence",
+    "must_haves_met",
+    "must_haves_missing",
+    "context_evidence",
+    "fit_reason",
+    "as_of_date"
   ],
   "properties": {
     "customer_id": {
@@ -143,6 +165,32 @@
       "type": "string",
       "description": "Snapshot date",
       "x-logical-type": "date"
+    },
+    "qualifies": {
+      "type": "string",
+      "description": "Defined use case: every must-have group met and no disqualifier (empty for the others)",
+      "x-logical-type": "boolean"
+    },
+    "strength": {
+      "type": "string",
+      "description": "Defined use case: 0-1 size of the benefit shift (scaled excess change, capped at 1)",
+      "x-logical-type": "number"
+    },
+    "evidence_confidence": {
+      "type": "string",
+      "description": "Defined use case: high = 3+ personal sources, medium = 2, low = 1"
+    },
+    "must_haves_met": {
+      "type": "string",
+      "description": "Defined use case: must-have groups met (e.g. M1; M2; M3)"
+    },
+    "must_haves_missing": {
+      "type": "string",
+      "description": "Defined use case: must-have groups not met"
+    },
+    "context_evidence": {
+      "type": "string",
+      "description": "Defined use case: market and social signals that fired (context, never counted)"
     }
   }
 }

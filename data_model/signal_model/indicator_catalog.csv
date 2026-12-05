@@ -15,6 +15,7 @@ theme_views_wellness,engagement,customer_content_theme_monthly,count,sum(content
 theme_views_restriction,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = restriction),2,,false,Restriction content views,HS01
 orders_total,commerce,customer_purchase_monthly,count,sum(orders),1,,true,Orders,HS01;HS05;HS08
 indulgent_orders,commerce,customer_purchase_monthly,count,sum(indulgent_orders),1,,true,Orders containing an indulgent product,HS01;HS05
+indulgent_units,commerce,customer_purchase_monthly,count,sum(indulgent_small_pack_units + indulgent_large_pack_units),2,,true,Indulgent (treat) units bought,HS01
 indulgent_small_pack_share,commerce,customer_purchase_monthly,share,sum(indulgent_small_pack_units) / sum(indulgent_small_pack_units + indulgent_large_pack_units),0.25,3,true,Share of indulgent units bought in mini / single packs,HS01
 indulgent_with_bfy_share,commerce,customer_purchase_monthly,share,sum(indulgent_with_better_for_you_orders) / sum(indulgent_orders),0.25,3,true,Share of indulgent orders that also contain better-for-you,HS01
 better_for_you_units,commerce,customer_purchase_monthly,count,sum(better_for_you_units),2,,true,Better-for-you units,HS01;HS04
@@ -46,6 +47,7 @@ preference_returned_units,commerce,customer_purchase_monthly,count,sum(preferenc
 care_favourite_quality_complaints,service,customer_service_monthly,count,sum(favourite_quality_complaints),1,,false,Quality complaints about the favourite category,HS05
 care_large_pack_complaints,service,customer_service_monthly,count,sum(large_pack_packaging_complaints),1,,false,Packaging complaints about large packs,HS02
 care_product_questions,service,customer_service_monthly,count,sum(product_questions),1,,false,Product and price questions to care,HS09
+care_balance_questions,service,customer_service_monthly,count,sum(balance_questions),1,,false,"Questions to care comparing a treat with a lighter version, or about ingredients and nutrition",HS01
 care_favourite_service_failures,service,customer_service_monthly,count,sum(favourite_service_failures),1,,false,Service failures on the favourite category reported to care,HS05
 care_sourcing_questions,service,customer_service_monthly,count,sum(sourcing_questions),1,,false,Sourcing and sustainability questions to care,HS04
 care_suitability_questions,service,customer_service_monthly,count,sum(suitability_questions),1,,false,"Suitability questions to care (children, allergens, sensitive skin)",HS10

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "benefit_lookup",
+  "description": "Which benefit a claim, tier, pack format, content topic, declared preference or market theme stands for.",
+  "x-schema-kind": "benefit",
+  "x-layer": "curated",
+  "x-file": "data/curated/reference/benefit_lookup.csv",
+  "x-grain": "one row per source table x field x value",
+  "x-primary-key": [
+    "source_table",
+    "source_field",
+    "source_value"
+  ],
+  "x-foreign-keys": [],
+  "x-built-by": "scripts/build_curated_benefit.py (lookup: data_model/signal_model/benefit_lookup.csv)",
+  "x-column-order": [
+    "source_table",
+    "source_field",
+    "source_value",
+    "benefit_code",
+    "note"
+  ],
+  "type": "object",
+  "required": [
+    "source_table",
+    "source_field",
+    "source_value",
+    "benefit_code",
+    "note"
+  ],
+  "properties": {
+    "source_table": {
+      "type": "string",
+      "description": "Curated table the value is read from"
+    },
+    "source_field": {
+      "type": "string",
+      "description": "Column"
+    },
+    "source_value": {
+      "type": "string",
+      "description": "Value"
+    },
+    "benefit_code": {
+      "type": "string",
+      "description": "Benefit",
+      "enum": [
+        "pleasure",
+        "balance",
+        "portion_control",
+        "sharing",
+        "suitability",
+        "values",
+        "self_care"
+      ]
+    },
+    "note": {
+      "type": "string",
+      "description": "Why"
+    }
+  }
+}

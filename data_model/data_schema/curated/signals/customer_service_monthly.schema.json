@@ -47,6 +47,7 @@
     "service_failures",
     "favourite_service_failures",
     "product_questions",
+    "balance_questions",
     "favourite_quality_complaints",
     "large_pack_packaging_complaints",
     "sourcing_questions",
@@ -70,6 +71,7 @@
     "service_failures",
     "favourite_service_failures",
     "product_questions",
+    "balance_questions",
     "favourite_quality_complaints",
     "large_pack_packaging_complaints",
     "sourcing_questions",
@@ -139,6 +141,12 @@
       "type": "integer",
       "description": "Product and price questions",
       "x-derivation": "count(enquiry where reason_category in (product_information; price))",
+      "x-curated-type": "integer"
+    },
+    "balance_questions": {
+      "type": "integer",
+      "description": "Questions to care comparing a treat with a lighter version, or about its ingredients and nutrition (not price)",
+      "x-derivation": "count of service_case with case_type = enquiry and reason in (product_comparison; ingredients_nutrition)",
       "x-curated-type": "integer"
     },
     "favourite_quality_complaints": {

@@ -1,0 +1,89 @@
+# P24 Chocolate Mindful Treater - HS01 positive (curated_modified variant of P01)
+# A chocolate lover: keeps the chocolate, moves from sharing bars to minis and single bars, and adds the better-for-you
+# dark chocolate (Chocolate SB Balance) to the same baskets; reads the chocolate portion guide and balance content.
+profile_id: P24
+name: Chocolate Mindful Treater
+use_case: HS01
+role: positive
+understanding_need: UN06
+brand_act: AU02
+
+users:
+  count: 5
+  personas: [indulgence_seeker, indulgence_seeker, loyal_premium_buyer, health_and_wellness_seeker, brand_advocate]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2023-06-01, 2025-10-31]
+  loyalty: {tiers: [bronze, silver, gold], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [mobile, desktop, tablet]
+
+profile_attributes:
+  household:
+    - [single, 1, young_professional]
+    - [couple, 2, pre_retirement]
+    - [shared, 3, young_professional]
+  declared_preferences: {values: [treats, balanced_lifestyle], updated: M-1}
+  preferred_category: [chocolate]
+
+phases:
+  baseline:                              # chocolate sharing bars, now and then a sharing box of cookies
+    orders_per_month: [1, 2]
+    channel_mix: {web: 0.6, app: 0.4}
+    basket:
+      - {skus: [CADB-FN-6PK-21OZ], qty: [1, 2]}
+      - {skus: [OREO-ORG-REG-13P29OZ], qty: [1, 1], share_of_orders: 0.25}
+      - {skus: [CADB-FN-SGL-3P5OZ], qty: [1, 1], share_of_orders: 0.1}
+    browse_sessions_per_month: [1, 2]
+  window:                                # minis and single bars, with the dark better-for-you chocolate alongside
+    orders_per_month: [2, 3]
+    channel_mix: {app: 0.6, web: 0.4}
+    basket:
+      - {skus: [CADB-FN-SGL-3P5OZ], qty: [1, 2]}
+      - {skus: [CLIF-BLD-CPB-6PK-14P4OZ, CLIF-BLD-CPB-12PK-28P8OZ], qty: [1, 1], share_of_orders: 0.7}
+      - {skus: [CADB-FN-6PK-21OZ], qty: [1, 1], share_of_orders: 0.15}   # the sharing bar does not vanish completely
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {indulgence_treats: 0.35, portion_guidance: 0.35, mindful_balance: 0.3}
+    question_searches: [1, 2]
+    compare_sessions_per_month: [0, 1]   # weighs the treat against its better-for-you version, adds to cart, leaves
+    compare_pairs: [[CADB-FN-SGL-3P5OZ, CLIF-BLD-CPB-12PK-28P8OZ], [CADB-FN-SGL-3P5OZ, CLIF-BLD-CPB-6PK-14P4OZ]]
+    traffic: {organic: 0.3, email: 0.3, social: 0.2, none: 0.2}
+  current:
+    orders_per_month: [0, 1]
+    channel_mix: {app: 0.7, web: 0.3}
+    basket:
+      - {skus: [CADB-FN-SGL-3P5OZ], qty: [1, 1]}
+      - {skus: [CLIF-BLD-CPB-6PK-14P4OZ, CLIF-BLD-CPB-12PK-28P8OZ], qty: [1, 1], share_of_orders: 0.7}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {indulgence_treats: 0.4, portion_guidance: 0.3, mindful_balance: 0.3}
+
+care:                                                  # some ask how much sugar the bar has against the balance range
+  - {phase: window, reason: question_ingredients, product: favourite, cases: [0, 1]}
+
+constraints:
+  baseline.sessions: ">= 1"
+  baseline.indulgent_small_pack_share: "<= 0.3"
+  window.returning_sessions: ">= 3"
+  window.conversion_share: "<= 0.6"
+  window.theme_views.treat_occasion: ">= 1"
+  window.theme_views.balance_or_wellness: ">= 1"
+  window.multi_theme_sessions: ">= 2"
+  window.question_searches: ">= 1"
+  window.indulgent_orders: ">= 1"
+  change.indulgent_small_pack_share: ">= 0.7"
+  change.indulgent_with_bfy_share: ">= 0.6"
+  profile.declared_balance_in_window: "true"
+  window.promotion_orders: "== 0"
+  window.restriction_views: "== 0"
+  window.abandoned_cart_adds: "<= 2"                     # unsettled, not undecided: HS09_WEB_CART_NO_BUY needs >= 3
+  window.tier_comparison_sessions: "<= 2"                # and HS09_WEB_ALTERNATING_VIEWS >= 2 stays rare
+
+expect:
+  must_trigger: [HS01_WEB_THEME_MIX, HS01_WEB_QUESTIONS, HS01_ORD_CONTINUED_TREATS, HS01_ORD_PACK_MIX, HS01_ORD_CO_PURCHASE,
+                 HS01_PROFILE_DECLARED_BALANCE]
+  must_not: [HS01_COUNTER_CATEGORY_EXIT, HS01_COUNTER_RESTRICTION]
+  golden: {hs01_status: supported, need_state.primary_use_case: HS01}

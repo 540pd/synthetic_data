@@ -1,0 +1,48 @@
+source_table,source_field,source_value,benefit_code,note
+commerce/product_claim,claim,zero_sugar,balance,nutrition claim
+commerce/product_claim,claim,wholegrain,balance,nutrition claim
+commerce/product_claim,claim,slow_release_carbs,balance,nutrition claim
+commerce/product_claim,claim,low_glycemic,balance,nutrition claim
+commerce/product_claim,claim,high_protein,balance,nutrition claim
+commerce/product_claim,claim,gluten_free,suitability,dietary suitability
+commerce/product_claim,claim,real_cocoa,pleasure,taste and ingredient quality
+commerce/product_claim,claim,milk_chocolate,pleasure,taste
+commerce/product_claim,claim,snack_packs,portion_control,individually portioned packs
+commerce/product_claim,claim,thin_crispy,portion_control,a lighter cookie
+commerce/product_claim,claim,responsibly_sourced_cocoa,values,sourcing claim (HS04)
+commerce/product_claim,claim,hydrating,self_care,skin benefit
+commerce/product_claim,claim,improves_look_of_wrinkles,self_care,skin benefit
+commerce/product_claim,claim,acne_prone_skin,self_care,skin suitability
+commerce/product_claim,claim,oil_free,self_care,formulation
+commerce/product_claim,claim,non_greasy,self_care,formulation
+commerce/product_claim,claim,hyaluronic_acid,self_care,active skincare ingredient
+commerce/product_claim,claim,retinol,self_care,active skincare ingredient
+commerce/product_claim,claim,spf_30,self_care,sun protection
+commerce/product_claim,claim,spf_55,self_care,sun protection
+commerce/product_claim,claim,water_resistant,self_care,sun protection
+commerce/product,indulgence_tier,indulgent,pleasure,treat positioning
+commerce/product,indulgence_tier,classic,pleasure,treat positioning
+commerce/product,indulgence_tier,better_for_you,balance,better-for-you positioning
+commerce/product,pack_size,single,portion_control,one portion
+commerce/product,pack_size,mini,portion_control,small portions
+commerce/product,pack_size,sharing,sharing,shared occasion
+commerce/product,pack_size,family,sharing,shared occasion
+engagement/digital_event,content_topic,indulgence,pleasure,content read
+engagement/digital_event,content_topic,balance,balance,content read
+engagement/digital_event,content_topic,nutrition,balance,content read
+engagement/digital_event,content_topic,portion,portion_control,content read
+engagement/digital_event,content_topic,gifting,sharing,content read
+engagement/digital_event,content_topic,occasion_ideas,sharing,content read
+engagement/digital_event,content_topic,sourcing,values,content read
+engagement/digital_event,content_topic,sustainability,values,content read
+engagement/digital_event,content_topic,self_care,self_care,content read
+customer/profile_attribute,declared_preference,treats,pleasure,declared (zero-party)
+customer/profile_attribute,declared_preference,balanced_lifestyle,balance,declared (zero-party)
+intelligence/market_intelligence/search_interest_monthly,primary_theme,treat_occasion,pleasure,market context
+intelligence/market_intelligence/search_interest_monthly,primary_theme,self_permission,pleasure,market context
+intelligence/market_intelligence/search_interest_monthly,primary_theme,balance,balance,market context
+intelligence/market_intelligence/search_interest_monthly,primary_theme,wellness,balance,market context
+intelligence/market_intelligence/search_interest_monthly,primary_theme,mindful_indulgence,portion_control,market context
+intelligence/social_intelligence/social_post,signal_theme,treat_occasion,pleasure,market context
+intelligence/social_intelligence/social_post,signal_theme,balance,balance,market context
+intelligence/social_intelligence/social_post,signal_theme,wellness,balance,market context

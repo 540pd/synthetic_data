@@ -6,21 +6,21 @@ Every curated row also carries `source_system`, `source_object`, `source_record_
 
 | Table | Rows × cols | Grain | Built from |
 | --- | --- | --- | --- |
-| [digital_session](#digital-session) | 2,707 × 27 | one row per visit per source (built from the session block repeated on each raw event; one row per distinct visit id) | clickstream_events |
-| [digital_event](#digital-event) | 11,250 × 35 | one row per event (duplicate deliveries of an event id collapsed) | clickstream_events |
-| [service_case](#service-case) | 237 × 31 | one row per service request per source | pega_service_request |
+| [digital_session](#digital-session) | 2,963 × 27 | one row per visit per source (built from the session block repeated on each raw event; one row per distinct visit id) | clickstream_events |
+| [digital_event](#digital-event) | 12,471 × 35 | one row per event (duplicate deliveries of an event id collapsed) | clickstream_events |
+| [service_case](#service-case) | 264 × 31 | one row per service request per source | pega_service_request |
 
 ## digital_session
 
 One visit to a web site or app: when it started, how the visitor arrived, on what device, from where.
 
-**Grain:** one row per visit per source (built from the session block repeated on each raw event; one row per distinct visit id). **Key:** session_id. **Size:** 2,707 rows × 27 columns.
+**Grain:** one row per visit per source (built from the session block repeated on each raw event; one row per distinct visit id). **Key:** session_id. **Size:** 2,963 rows × 27 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | one row per visit | curated | clickstream_events | every row | visit_id | 2,707 |
+| 1 | one row per visit | curated | clickstream_events | every row | visit_id | 2,963 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -59,13 +59,13 @@ One visit to a web site or app: when it started, how the visitor arrived, on wha
 
 One thing a visitor did: viewed a page or product, read and scrolled content, searched, added to cart, purchased.
 
-**Grain:** one row per event (duplicate deliveries of an event id collapsed). **Key:** event_id. **Size:** 11,250 rows × 35 columns.
+**Grain:** one row per event (duplicate deliveries of an event id collapsed). **Key:** event_id. **Size:** 12,471 rows × 35 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | one row per event (duplicates collapsed) | curated | clickstream_events | every row | event_id | 11,250 |
+| 1 | one row per event (duplicates collapsed) | curated | clickstream_events | every row | event_id | 12,471 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -112,13 +112,13 @@ One thing a visitor did: viewed a page or product, read and scrolled content, se
 
 A consumer's contact with consumer care (a Pega service request): complaint, enquiry or compliment, about a product and often an online order, with its reason and resolution.
 
-**Grain:** one row per service request per source. **Key:** case_id. **Size:** 237 rows × 31 columns.
+**Grain:** one row per service request per source. **Key:** case_id. **Size:** 264 rows × 31 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | one row per service request | curated | pega_service_request | every row |  | 237 |
+| 1 | one row per service request | curated | pega_service_request | every row |  | 264 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -126,25 +126,25 @@ A consumer's contact with consumer care (a Pega service request): complaint, enq
 | --- | --- | --- | --- | --- | --- |
 | 1 | case_id | pattern pega:service_request:{service_request_id} | service_request_id (trim) | service_request_id (string) | SR-010001 → SR-010001 → pega:service_request:SR-010001 |
 | 1 | parent_case_id | pattern pega:service_request:{parent_service_request_id} | parent_service_request_id (trim) | parent_service_request_id (string) | ∅ → ∅ → ∅ |
-| 1 | contact_email_ref | pattern email:{consumer_email} | consumer_email (trim, lower) | consumer_email (email) | gregory.perez.p0106@example.com → gregory.perez.p0106@example.com → email:gregory.perez.p0106@example.com |
-| 1 | contact_phone_ref | pattern phone:{consumer_phone} | consumer_phone (e164) | consumer_phone (phone) | ∅ → ∅ → ∅ |
-| 1 | opened_at | service_request_created_on | service_request_created_on (to_datetime_utc) | service_request_created_on (datetime) | 2026-05-04 01:14:00 → 2026-05-04T01:14:00Z → 2026-05-04T01:14:00Z |
-| 1 | resolved_at | service_request_resolved_on | service_request_resolved_on (to_datetime_utc) | service_request_resolved_on (datetime) | 2026-05-06 19:14:00 → 2026-05-06T19:14:00Z → 2026-05-06T19:14:00Z |
+| 1 | contact_email_ref | pattern email:{consumer_email} | consumer_email (trim, lower) | consumer_email (email) | ∅ → ∅ → ∅ |
+| 1 | contact_phone_ref | pattern phone:{consumer_phone} | consumer_phone (e164) | consumer_phone (phone) | 312-555-0102 → +13125550102 → phone:+13125550102 |
+| 1 | opened_at | service_request_created_on | service_request_created_on (to_datetime_utc) | service_request_created_on (datetime) | 2026-08-09 02:50:59 → 2026-08-09T02:50:59Z → 2026-08-09T02:50:59Z |
+| 1 | resolved_at | service_request_resolved_on | service_request_resolved_on (to_datetime_utc) | service_request_resolved_on (datetime) | 2026-08-09 11:50:59 → 2026-08-09T11:50:59Z → 2026-08-09T11:50:59Z |
 | 1 | reopen_count | service_request_reopen_count | service_request_reopen_count (to_int) | service_request_reopen_count (int) | 0 → 0 → 0 |
 | 1 | first_resolved_at | service_request_first_resolved_on | service_request_first_resolved_on (to_datetime_utc) | service_request_first_resolved_on (datetime) | ∅ → ∅ → ∅ |
 | 1 | last_reopened_at | service_request_last_reopened_on | service_request_last_reopened_on (to_datetime_utc) | service_request_last_reopened_on (datetime) | ∅ → ∅ → ∅ |
 | 1 | status | status | status (trim, map case_status) | service_request_status (picklist) | Resolved-Completed → resolved → resolved |
-| 1 | channel | channel | channel (trim, map case_channel) | contact_origin_l1_desc (picklist) | Chat → chat → chat |
-| 1 | channel_detail | contact_origin_l2_desc | contact_origin_l2_desc (trim) | contact_origin_l2_desc (string) | Live Chat → Live Chat → Live Chat |
+| 1 | channel | channel | channel (trim, map case_channel) | contact_origin_l1_desc (picklist) | Phone → phone → phone |
+| 1 | channel_detail | contact_origin_l2_desc | contact_origin_l2_desc (trim) | contact_origin_l2_desc (string) | Inbound Call → Inbound Call → Inbound Call |
 | 1 | case_type | case_type | case_type (trim, map case_type) | reason_code_level_0 (picklist) | Enquiry → enquiry → enquiry |
-| 1 | reason_category | reason_category | reason_category (trim, map case_reason_category) | reason_code_category (picklist) | Price → price → price |
-| 1 | reason | reason | reason (trim, map case_reason) | reason_code (string) | Price / Value → price_value → price_value |
-| 1 | reason_raw | reason_code | reason_code (trim) | reason_code (string) | Price / Value → Price / Value → Price / Value |
+| 1 | reason_category | reason_category | reason_category (trim, map case_reason_category) | reason_code_category (picklist) | Product Information → product_information → product_information |
+| 1 | reason | reason | reason (trim, map case_reason) | reason_code (string) | Product Comparison → product_comparison → product_comparison |
+| 1 | reason_raw | reason_code | reason_code (trim) | reason_code (string) | Product Comparison → Product Comparison → Product Comparison |
 | 1 | resolution | resolution | resolution (trim, map case_resolution) | resolution_type (picklist) | Information Provided → information → information |
-| 1 | verbatim | verbatim | verbatim (trim) | verbatim (textarea) | Quick question: the CADBURY DAIRY MILK Fruit & Nut Milk C... → Quick question: the CADBURY DAIRY MILK Fruit & Nut Milk C... → Quick question: the CADBURY DAIRY MILK Fruit & Nut Milk C... |
-| 1 | product_sku | product_sku | product_sku (trim) | product_sku (string) | CADB-FN-SGL-3P5OZ → CADB-FN-SGL-3P5OZ → CADB-FN-SGL-3P5OZ |
-| 1 | product_brand | product_brand | product_brand (trim) | product_brand (string) | Cadbury → Cadbury → Cadbury |
-| 1 | product_sub_brand | product_sub_brand | product_sub_brand (trim) | product_sub_brand (string) | Fruit & Nut → Fruit & Nut → Fruit & Nut |
+| 1 | verbatim | verbatim | verbatim (trim) | verbatim (textarea) | Good morning. Which is the healthier choice, the OREO Cho... → Good morning. Which is the healthier choice, the OREO Cho... → Good morning. Which is the healthier choice, the OREO Cho... |
+| 1 | product_sku | product_sku | product_sku (trim) | product_sku (string) | OREO-ORG-PTY-24P16OZ → OREO-ORG-PTY-24P16OZ → OREO-ORG-PTY-24P16OZ |
+| 1 | product_brand | product_brand | product_brand (trim) | product_brand (string) | Oreo → Oreo → Oreo |
+| 1 | product_sub_brand | product_sub_brand | product_sub_brand (trim) | product_sub_brand (string) | Chocolate Sandwich Cookies → Chocolate Sandwich Cookies → Chocolate Sandwich Cookies |
 | 1 | lot_number | lot_number | lot_number (trim) | lot_number (string) | ∅ → ∅ → ∅ |
 | 1 | plant_location | plant_location | plant_location (trim) | plant_location (string) | ∅ → ∅ → ∅ |
 | 1 | purchase_point | shop_point_description | shop_point_description (trim) | shop_point_description (string) | Online Store (www.cpg-demo.example) → Online Store (www.cpg-demo.example) → Online Store (www.cpg-demo.example) |

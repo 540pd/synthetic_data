@@ -1,0 +1,82 @@
+# P25 Gradual Rebalancer - HS01 positive (curated_modified variant of P01)
+# Already buys some small packs; the rebalancing is gradual: large packs do not disappear, better-for-you cookies join
+# about half the baskets. Never fills in a preference: the change shows in behaviour only.
+profile_id: P25
+name: Gradual Rebalancer
+use_case: HS01
+role: positive
+understanding_need: UN06
+brand_act: AU02
+
+users:
+  count: 5
+  personas: [health_and_wellness_seeker, loyal_premium_buyer, loyal_premium_buyer, indulgence_seeker, brand_advocate]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2022-03-01, 2025-06-30]
+  loyalty: {tiers: [silver, gold], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.5
+  preferred_channel: email
+  devices: [desktop, mobile]
+
+profile_attributes:
+  household:
+    - [couple, 2, established_family]
+    - [empty_nester, 2, pre_retirement]
+    - [couple, 2, pre_retirement]
+  preferred_category: [cookies, chocolate]
+
+phases:
+  baseline:
+    orders_per_month: [2, 2]
+    channel_mix: {web: 0.7, app: 0.3}
+    basket:
+      - {pool: indulgent_large, qty: [1, 1]}
+      - {pool: indulgent_small, qty: [1, 1], share_of_orders: 0.3}
+      - {pool: better_for_you, qty: [1, 1], share_of_orders: 0.2}   # better-for-you already in some baskets: the change is gradual
+    browse_sessions_per_month: [1, 2]
+  window:
+    orders_per_month: [2, 3]
+    channel_mix: {web: 0.6, app: 0.4}
+    basket:
+      - {pool: indulgent_small, qty: [1, 2]}
+      - {pool: indulgent_large, qty: [1, 1], share_of_orders: 0.3}
+      - {pool: better_for_you, qty: [1, 1], share_of_orders: 0.6}
+    explore_sessions_per_month: [1, 1]
+    explore_topics: {indulgence_treats: 0.4, nutrition_facts: 0.3, mindful_balance: 0.3}
+    question_searches: [0, 1]
+    compare_sessions_per_month: [0, 1]   # weighs the treat against its better-for-you version, adds to cart, leaves
+    compare_pairs: [[OREO-ORG-REG-13P29OZ, OREO-ZS-REG-10PK-8OZ], [CADB-FN-6PK-21OZ, CLIF-BLD-CPB-6PK-14P4OZ]]
+    traffic: {organic: 0.5, email: 0.3, none: 0.2}
+  current:
+    orders_per_month: [1, 1]
+    channel_mix: {web: 0.6, app: 0.4}
+    basket:
+      - {pool: indulgent_small, qty: [1, 1]}
+      - {pool: better_for_you, qty: [1, 1], share_of_orders: 0.5}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {indulgence_treats: 0.5, mindful_balance: 0.5}
+
+care:                                                  # some say the large pack is too big for two now
+  - {phase: window, reason: packaging_too_large, product: favourite, cases: [0, 1]}
+
+constraints:
+  baseline.sessions: ">= 1"
+  window.theme_views.treat_occasion: ">= 1"
+  window.theme_views.balance_or_wellness: ">= 1"
+  window.multi_theme_sessions: ">= 2"                    # HS01_WEB_THEME_MIX needs >= 2
+  window.indulgent_orders: ">= 2"
+  baseline.better_for_you_units: ">= 1"                 # gradual: better-for-you was already in the baskets before the window
+  change.indulgent_with_bfy_share: ">= 0.35"               # gradual: better-for-you was already in some baskets
+  window.promotion_orders: "== 0"
+  window.restriction_views: "== 0"
+  window.abandoned_cart_adds: "<= 2"                     # unsettled, not undecided: HS09_WEB_CART_NO_BUY needs >= 3
+  window.tier_comparison_sessions: "<= 2"                # and HS09_WEB_ALTERNATING_VIEWS >= 2 stays rare
+
+expect:
+  must_trigger: [HS01_ORD_CONTINUED_TREATS, HS01_ORD_CO_PURCHASE]
+  must_not: [HS01_COUNTER_CATEGORY_EXIT, HS01_COUNTER_RESTRICTION]
+  golden: {need_state.primary_use_case: HS01}

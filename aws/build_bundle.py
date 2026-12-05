@@ -12,7 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "aws" / "dist" / "cdf_code.zip"
 SCRIPTS = ["mapping_engine.py", "harmonize.py", "check_plausibility.py", "build_identity.py", "build_curated_domain.py", "build_curated_market.py",
-           "build_curated_signals.py", "build_golden_schema.py", "build_golden.py"]
+           "build_curated_signals.py", "build_curated_benefit.py", "use_case_definition.py",
+           "build_golden_schema.py", "build_golden.py"]
 MODEL_DIRS = ["data_schema", "mappings", "domain_model", "signal_model", "golden_model", "quality"]
 SKIP = {".DS_Store"}
 

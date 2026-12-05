@@ -1,0 +1,22 @@
+{
+  "description": "Parameters of definition-driven use cases (scripts/use_case_definition.py). Rules and their roles are in hs_evidence_catalog.csv (definition_role, definition_group); this file holds what is not a rule. Fixed before tuning (Golden Signal Brief section 5).",
+  "HS01": {
+    "brief": "use_case/HS01_customer_mapping.md",
+    "groups": {
+      "M1": "Category kept: still buying treats (category response)",
+      "M2": "Benefit shift: portion control or balance gaining share of treat buying (benefit response)",
+      "M3": "Corroboration from a non-order personal source: web, care or declared preference"
+    },
+    "strength_indicators": {
+      "indulgent_small_pack_share": 0.6,
+      "indulgent_with_bfy_share": 0.6
+    },
+    "strength_note": "excess change (window minus baseline, beyond the seasonal median) divided by the scale, capped at 1; the larger of the two",
+    "neighbours": {
+      "HS02": "a family-pack decline with occasion content explains the pack shift (ritual no longer fits)",
+      "HS04": "the shift is to sourcing claims (values entering choice); both are reported when both are supported",
+      "HS09": "repeated cart adds without buying: an unresolved trade-off, not a settled new mix",
+      "HS06": "better-for-you adoption led by wellness content: a niche behaviour normalising"
+    }
+  }
+}

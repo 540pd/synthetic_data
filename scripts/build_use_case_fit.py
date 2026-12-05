@@ -24,8 +24,12 @@ customer tables, the evidence catalogue and (test data) the seed manifest. Chang
 Usage: python scripts/build_use_case_fit.py
 """
 import csv
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import use_case_definition as ucd  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/use_case"
@@ -45,6 +49,9 @@ uc_cat = {r["use_case"]: r for r in rd("data_model/signal_model/use_case_catalog
 cat = defaultdict(list)
 for e in rd("data_model/signal_model/hs_evidence_catalog.csv"):
     cat[e["use_case"]].append(e)
+changes = defaultdict(dict)
+for r in rd("data/curated/signals/customer_signal_change.csv"):
+    changes[r["customer_id"]][r["indicator_code"]] = r["excess_change"] or None
 ev = defaultdict(list)
 for e in rd("data/curated/signals/hs_customer_evidence.csv"):
     ev[(e["customer_id"], e["use_case"])].append(e)
@@ -59,7 +66,67 @@ def possible(uc):
     return core, supp, {e["evidence_source"] for e in pos}
 
 
+LEVEL_TIER = {"candidate": "possible", "weak": "weak", "excluded": "not_a_fit", "none": "not_a_fit"}
+
+
+def defined_fit(cust, uc):
+    """A use case with a definition card (use_case_definition.py): tier from the definition, score from what it measures.
+    score = 50 x must-have groups met / groups + 25 x strength + 25 x personal sources (max 3) / 3; 0 when excluded."""
+    es = ev[(cust, uc)]
+    d = ucd.evaluate(uc, es, changes.get(cust, {}))
+    status = c360[cust].get(f"{uc.lower()}_status", "none")
+    n = need.get(cust, {})
+    role = "primary" if n.get("primary_use_case") == uc else "alternative" if n.get("alternative_use_case") == uc else "other"
+    # separators: a neighbour use case the customer is supported for explains a partial pattern (candidate -> weak);
+    # a member that also fits a neighbour stays a member and the overlap is reported
+    also = {nb: why for nb, why in ucd.neighbours(uc).items() if c360[cust].get(f"{nb.lower()}_status") == "supported"}
+    separated = d["level"] == "candidate" and bool(also)
+    if separated:
+        d = {**d, "level": "weak", "strength": 0.0}
+    groups = ucd.GROUPS[uc]
+    met = 50 * len(d["groups_met"]) / len(groups)
+    strength_pts = 25 * d["strength"]
+    conv = 25 * min(len(d["sources"]), 3) / 3
+    score = 0.0 if d["level"] == "excluded" else round(met + strength_pts + conv, 1)
+    if d["level"] == "member":
+        tier = "strong" if d["confidence"] == "high" and role == "primary" else "good"
+    else:
+        tier = LEVEL_TIER[d["level"]]
+    brief = {e["evidence_code"]: e["brief_requirement"] for e in cat[uc]}
+    gname = ucd.PARAMS.get(uc, {}).get("groups", {})
+    if d["level"] == "excluded":
+        reason = "excluded: " + "; ".join(f"{c} ({brief[c]})" for c in d["disqualifiers"])
+    else:
+        reason = (f"{d['level']}; must-haves met {', '.join(d['groups_met']) or 'none'}"
+                  + (f", missing {', '.join(f'{g} {gname.get(g, g)}' for g in d['groups_missing'])}" if d["groups_missing"] else "")
+                  + f"; strength {d['strength']}; {d['confidence'] or 'no'} confidence from {', '.join(d['sources']) or 'no personal source'}"
+                  + f"; {role} reading")
+        if also:
+            reason += ("; explained by " if separated else "; also fits ") + "; ".join(f"{nb} ({why})" for nb, why in also.items())
+    core_all, supp_all, src_all = possible(uc)
+    musts = [e for e in cat[uc] if e.get("definition_role") == "must_have"]
+    return {
+        "fit_score": score, "fit_tier": tier, "fit_reason": reason, "status": status, "role": role,
+        "confidence": d["confidence"] if d["level"] in ("member", "candidate") else "",
+        "score_evidence": round(met, 1), "score_convergence": round(conv, 1), "score_focus": round(strength_pts, 1),
+        "score_counter_penalty": 0 if d["level"] != "excluded" else -100,
+        "core_fired": f"{len(d['must_have'])}/{len(musts)}", "supporting_fired": f"{len(d['strengtheners'])}/{sum(e.get('definition_role') == 'strengthener' for e in cat[uc])}",
+        "sources_fired": f"{len(d['sources'])}/{len(ucd.PERSONAL)}", "counter_fired": len(d["disqualifiers"]),
+        "core_evidence": "; ".join(d["must_have"]), "supporting_evidence": "; ".join(d["strengtheners"]),
+        "missing_core_evidence": "; ".join(d["groups_missing"]), "counter_evidence": "; ".join(d["disqualifiers"]),
+        "definition_level": d["level"], "qualifies": d["qualifies"], "strength": d["strength"],
+        "must_haves_met": "; ".join(d["groups_met"]), "must_haves_missing": "; ".join(d["groups_missing"]),
+        "context_evidence": "; ".join(d["context"]), "neighbour_use_cases": "; ".join(also),
+    }
+
+
+BLANK_DEF = {"definition_level": "", "qualifies": "", "strength": "", "must_haves_met": "", "must_haves_missing": "",
+             "context_evidence": "", "neighbour_use_cases": ""}
+
+
 def fit(cust, uc):
+    if ucd.is_defined(uc):
+        return defined_fit(cust, uc)
     core_all, supp_all, src_all = possible(uc)
     es = ev[(cust, uc)]
     fired = [e for e in es if e["supports"] == "true" and e["is_counter_evidence"] == "false"]
@@ -108,6 +175,7 @@ def fit(cust, uc):
         "sources_fired": f"{len(srcs)}/{len(src_all)}", "counter_fired": len(counter),
         "core_evidence": "; ".join(core), "supporting_evidence": "; ".join(supp),
         "missing_core_evidence": "; ".join(missing), "counter_evidence": "; ".join(e["evidence_code"] for e in counter),
+        **BLANK_DEF,
     }
 
 

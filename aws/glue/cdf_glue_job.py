@@ -38,9 +38,10 @@ STAGES = {
     "curated_domain":  {"script": "build_curated_domain.py",    "inputs": ["harmonized", "curated"], "writes": ["data/curated"]},
     "curated_market":  {"script": "build_curated_market.py", "inputs": ["harmonized"],           "writes": ["data/curated"]},
     "curated_signals": {"script": "build_curated_signals.py",   "inputs": ["curated"],              "writes": ["data/curated"]},
+    "curated_benefit": {"script": "build_curated_benefit.py",   "inputs": ["curated"],              "writes": ["data/curated"]},
     "golden":          {"script": "build_golden.py",            "inputs": ["curated", "golden"],    "writes": ["data/golden"]},
 }
-ORDER = ["harmonize", "plausibility", "identity", "curated_domain", "curated_market", "curated_signals", "golden"]
+ORDER = ["harmonize", "plausibility", "identity", "curated_domain", "curated_market", "curated_signals", "curated_benefit", "golden"]
 LAYERS = ("harmonized", "curated", "golden")
 DATED = re.compile(r"_(\d{6}|\d{8})_\d+$")          # parked harmonized files carry the extract date in the name
 

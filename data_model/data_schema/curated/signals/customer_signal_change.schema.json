@@ -225,6 +225,18 @@
       "used_by": "HS01;HS05"
     },
     {
+      "indicator_code": "indulgent_units",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "count",
+      "formula": "sum(indulgent_small_pack_units + indulgent_large_pack_units)",
+      "threshold": "2",
+      "min_denominator": "",
+      "seasonal_adjust": "true",
+      "description": "Indulgent (treat) units bought",
+      "used_by": "HS01"
+    },
+    {
       "indicator_code": "indulgent_small_pack_share",
       "source_domain": "commerce",
       "source_table": "customer_purchase_monthly",
@@ -595,6 +607,18 @@
       "seasonal_adjust": "false",
       "description": "Product and price questions to care",
       "used_by": "HS09"
+    },
+    {
+      "indicator_code": "care_balance_questions",
+      "source_domain": "service",
+      "source_table": "customer_service_monthly",
+      "value_type": "count",
+      "formula": "sum(balance_questions)",
+      "threshold": "1",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Questions to care comparing a treat with a lighter version, or about ingredients and nutrition",
+      "used_by": "HS01"
     },
     {
       "indicator_code": "care_favourite_service_failures",

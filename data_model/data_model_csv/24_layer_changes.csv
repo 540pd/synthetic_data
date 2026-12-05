@@ -24,7 +24,7 @@ Curated -> Signals / Golden,customer_identity_map,13,6,,,,,,7,0.462
 Curated -> Signals / Golden,customer_purchase_mix_monthly,9,9,,,,,,0,1.0
 Curated -> Signals / Golden,customer_purchase_monthly,28,22,,,,,,6,0.786
 Curated -> Signals / Golden,customer_registry,9,9,,,,,,0,1.0
-Curated -> Signals / Golden,customer_service_monthly,19,14,,,,,,5,0.737
+Curated -> Signals / Golden,customer_service_monthly,20,15,,,,,,5,0.75
 Curated -> Signals / Golden,customer_signal_change,14,8,,,,,,6,0.571
 Curated -> Signals / Golden,customer_web_activity_monthly,27,19,,,,,,8,0.704
 Curated -> Signals / Golden,digital_event,35,15,,,,,,20,0.429

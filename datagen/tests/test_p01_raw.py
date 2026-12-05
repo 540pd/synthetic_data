@@ -37,6 +37,7 @@ def raw(built):
         "contacts": read_csv("contact"),
         "users": json.loads(written["salesforce_user"][0].read_text(encoding="utf-8")),
         "orders": sales_orders(read_csv("salesforce_order")),
+        "placed": [o for o in read_csv("salesforce_order") if o.get("IsReductionOrder") != "true"],   # cancelled included
         "items": read_csv("salesforce_order_item"),
         "products": {p["Id"]: p for p in read_csv("salesforce_product")},
         "events": [json.loads(x) for x in written["clickstream_events"][0].read_text(encoding="utf-8").splitlines()],
@@ -114,7 +115,8 @@ def test_nothing_after_data_through(raw):
 def test_web_orders_match_purchase_events(raw):
     purchases = {next(x["value"] for x in e["eventProperties"] if x["key"] == "transaction_id"): e["event_ts"]
                  for e in raw["events"] if e["eventName"] == "purchase"}
-    web = {o["OrderReferenceNumber"]: o["OrderedDate"] for o in raw["orders"] if o["Sales_Channel__c"] == "web"}
+    # every web order placed has its purchase event, also one cancelled afterwards
+    web = {o["OrderReferenceNumber"]: o["OrderedDate"] for o in raw["placed"] if o["Sales_Channel__c"] == "web"}
     assert web == purchases
 
 
@@ -133,7 +135,7 @@ def test_treats_continue_in_smaller_packs(measures, contacts):
     for c in contacts:
         b, w = measures[(c, "baseline")], measures[(c, "window")]
         assert w["indulgent_orders"] >= 1, c
-        assert share(b["small"], b["large"]) == 0, c
+        assert share(b["small"], b["large"]) <= 0.3, c          # a small pack now and then already (spec constraint)
         assert share(w["small"], w["large"]) - share(b["small"], b["large"]) >= 0.25, c
 
 

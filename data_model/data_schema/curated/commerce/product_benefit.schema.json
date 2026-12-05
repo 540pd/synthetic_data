@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "product_benefit",
+  "description": "The benefits a product offers, from its claims, its indulgence tier and its pack format.",
+  "x-schema-kind": "benefit",
+  "x-layer": "curated",
+  "x-file": "data/curated/commerce/product_benefit.csv",
+  "x-grain": "one row per product x benefit x source x value",
+  "x-primary-key": [
+    "product_id",
+    "benefit_code",
+    "benefit_source",
+    "source_value"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "product_id",
+      "references": "product.product_id"
+    }
+  ],
+  "x-built-by": "scripts/build_curated_benefit.py (lookup: data_model/signal_model/benefit_lookup.csv)",
+  "x-column-order": [
+    "product_id",
+    "benefit_code",
+    "benefit_source",
+    "source_value",
+    "as_of_date"
+  ],
+  "type": "object",
+  "required": [
+    "product_id",
+    "benefit_code",
+    "benefit_source",
+    "source_value",
+    "as_of_date"
+  ],
+  "properties": {
+    "product_id": {
+      "type": "string",
+      "description": "Product"
+    },
+    "benefit_code": {
+      "type": "string",
+      "description": "Benefit",
+      "enum": [
+        "pleasure",
+        "balance",
+        "portion_control",
+        "sharing",
+        "suitability",
+        "values",
+        "self_care"
+      ]
+    },
+    "benefit_source": {
+      "type": "string",
+      "description": "Where the benefit comes from",
+      "enum": [
+        "claim",
+        "tier",
+        "pack"
+      ]
+    },
+    "source_value": {
+      "type": "string",
+      "description": "The claim, tier or pack format"
+    },
+    "as_of_date": {
+      "type": "string",
+      "description": "Snapshot date",
+      "x-logical-type": "date"
+    }
+  }
+}
