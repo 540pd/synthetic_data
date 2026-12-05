@@ -123,6 +123,9 @@ def _product(kind: str, orders, cfg: Config):
     base = _bought(orders, cfg.months("baseline")) or _bought(orders)
     if not base:
         return None
+    if kind == "window":                                       # the most bought SKU of the window (what the question is about now)
+        win = _bought(orders, cfg.months("window")) or {}
+        return catalog.SKUS[max(win, key=lambda s: (win[s], s))] if win else None
     if kind == "niche":                                        # the most bought better-for-you SKU of the window (HS06)
         win = _bought(orders, cfg.months("window")) or {}
         bfy = [s for s in win if catalog.SKUS[s]["indulgence_tier"] == "better_for_you"]

@@ -357,6 +357,66 @@
       "used_by": "HS04"
     },
     {
+      "indicator_code": "treat_orders",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "count",
+      "formula": "sum(treat_orders)",
+      "threshold": "1",
+      "min_denominator": "",
+      "seasonal_adjust": "true",
+      "description": "Orders with a treat (indulgent or classic) product",
+      "used_by": "HS07"
+    },
+    {
+      "indicator_code": "food_units",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "count",
+      "formula": "sum(food_units)",
+      "threshold": "2",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Cookie and chocolate units",
+      "used_by": "HS07"
+    },
+    {
+      "indicator_code": "contains_free_share",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "share",
+      "formula": "sum(contains_free_units) / sum(food_units)",
+      "threshold": "0.25",
+      "min_denominator": "3",
+      "seasonal_adjust": "false",
+      "description": "Share of cookie / chocolate units free of contains ingredient claims (compatibility)",
+      "used_by": "HS07"
+    },
+    {
+      "indicator_code": "convenience_share",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "share",
+      "formula": "sum(convenience_units) / sum(food_units)",
+      "threshold": "0.25",
+      "min_denominator": "3",
+      "seasonal_adjust": "false",
+      "description": "Share of cookie / chocolate units in convenience formats",
+      "used_by": "HS07"
+    },
+    {
+      "indicator_code": "food_unit_price",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "share",
+      "formula": "sum(food_spend) / sum(food_units)",
+      "threshold": "1",
+      "min_denominator": "2",
+      "seasonal_adjust": "false",
+      "description": "Average price per cookie / chocolate unit (order currency)",
+      "used_by": "HS07"
+    },
+    {
       "indicator_code": "theme_views_values",
       "source_domain": "engagement",
       "source_table": "customer_content_theme_monthly",

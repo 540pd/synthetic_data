@@ -23,7 +23,8 @@
       "HS02": "a family-pack decline with occasion content explains the pack shift (ritual no longer fits)",
       "HS04": "the shift is to sourcing claims (values entering choice); both are reported when both are supported",
       "HS09": "repeated cart adds without buying: an unresolved trade-off, not a settled new mix",
-      "HS06": "better-for-you adoption led by wellness content: a niche behaviour normalising"
+      "HS06": "better-for-you adoption led by wellness content: a niche behaviour normalising",
+      "HS07": "a ritual kept while its claims change (compatibility, convenience, price): tradition adapting"
     }
   },
   "HS02": {
@@ -102,7 +103,8 @@
       "HS01": "balance content or co-purchase explains buying less",
       "HS02": "the format changes and the brand is kept",
       "HS09": "the favourite is compared with an alternative without settling",
-      "HS10": "a recorded life event"
+      "HS10": "a recorded life event",
+      "HS07": "the favourite gives way because a ritual adapts to a new circumstance (allergy, budget)"
     }
   },
   "HS06": {
@@ -125,6 +127,30 @@
       "HS01": "better-for-you paired with treats in the same orders (balance)",
       "HS03": "a self-declared routine taking hold",
       "HS04": "a value such as sourcing entering choice"
+    }
+  },
+  "HS07": {
+    "brief": "use_case/HS07_customer_mapping.md",
+    "groups": {
+      "M1": "Lifestyle shift around the ritual: recipe and gifting content new or rising",
+      "M2": "The ritual's claims change: compatibility (free of contains claims), convenience formats, or price per unit",
+      "M3": "The ritual is kept in its category: treat orders hold"
+    },
+    "candidate_groups": [
+      "M1",
+      "M2"
+    ],
+    "candidate_note": "CQ 7: the lifestyle shift and the claim shift together",
+    "strength_indicators": {
+      "contains_free_share": 0.6,
+      "convenience_share": 0.6
+    },
+    "strength_note": "the larger claim-share shift; 0.6 beyond the baseline = 1, capped",
+    "neighbours": {
+      "HS02": "the established family pack declines with the brand kept: the ritual itself no longer fits",
+      "HS10": "a recorded life-stage change",
+      "HS05": "the favourite itself is being reconsidered",
+      "HS09": "alternatives compared without settling"
     }
   }
 }

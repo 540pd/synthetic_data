@@ -885,7 +885,6 @@ Curated -> Signals / Golden,Curated,product,is_active,Not used downstream,,,Kept
 Curated -> Signals / Golden,Curated,product_claim,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,product_claim,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,product_claim,source_record_id,Not used downstream,,,Lineage column: kept for traceability and audit
-Curated -> Signals / Golden,Curated,product_claim,claim,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,profile_attribute,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,profile_attribute,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,profile_attribute,source_record_id,Not used downstream,,,Lineage column: kept for traceability and audit

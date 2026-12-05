@@ -55,20 +55,23 @@ phases:
     traffic: {organic: 0.4, email: 0.4, none: 0.2}
   current: *adapted
 
+care:                                    # some ask whether the cookies are nut-free for the children at the table
+  - {phase: window, reason: question_suitability, product: window, cases: [0, 1]}
+
 constraints:
   baseline.classic_units: ">= 4"
-  window.classic_units: "<= 1"                           # HS07_ORD_TRADITION_FORMAT: the classic box gives way ...
+  window.classic_units: "<= 1"                           # HS07 M2: the classic (almond) box gives way ...
   baseline.cookie_units: "== 0"
   window.cookie_units: ">= 6"                            # ... to cookies for baking and sharing
   baseline.tradition_content_views: "== 0"
   window.tradition_content_views: ">= 3"                 # HS07_WEB_TRADITION_CONTENT (new)
-  window.indulgent_orders: ">= 4"                        # HS07_ORD_OCCASION_KEPT: the occasion is still kept
+  window.indulgent_orders: ">= 4"                        # HS07_ORD_RITUAL_KEPT: the occasion is still kept
   window.promotion_orders: "== 0"
   window.theme_views.balance_or_wellness: "== 0"
   window.category_orders.chocolate: ">= 4"               # the favourite category stays (not HS05)
 
 expect:
-  must_trigger: [HS07_WEB_TRADITION_CONTENT, HS07_ORD_TRADITION_FORMAT, HS07_ORD_OCCASION_KEPT]
+  must_trigger: [HS07_WEB_TRADITION_CONTENT, HS07_ORD_COMPATIBILITY_SHIFT, HS07_ORD_RITUAL_KEPT]
   must_not: [HS07_COUNTER_CATEGORY_EXIT, HS02_COUNTER_PROMO_DRIVEN]
   golden: {hs07_status: supported, audience: hs07_tradition_keepers, need_state.primary_use_case: HS07,
            hs01_status: "!supported", hs02_status: "!supported", hs04_status: "!supported", hs05_status: "!supported", hs06_status: "!supported"}

@@ -1,0 +1,74 @@
+# P38 Nut-Free Gathering - HS07 positive
+# Sunday family visits always had Cadbury Fruit & Nut and Roast Almond on the table. A grandchild now has a nut allergy:
+# the gathering is kept, but its chocolate gives way to Oreo party and family packs, attention moves to gathering
+# recipes and gifting ideas, the household details are updated, and they ask care whether Oreo is nut-free.
+profile_id: P38
+name: Nut-Free Gathering
+use_case: HS07
+role: positive
+understanding_need: UN07
+brand_act: AU08
+
+users:
+  count: 5
+  personas: [loyal_premium_buyer, brand_advocate, loyal_premium_buyer, promotion_driven_family_shopper, brand_advocate]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2020-01-01, 2023-12-31]
+  loyalty: {tiers: [gold, silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [desktop, mobile]
+
+profile_attributes:
+  household:
+    - [empty_nester, 2, pre_retirement]
+    - [couple, 2, pre_retirement]
+  household_updated: M-2                 # a grandchild at the table: household details re-captured (no life-stage change)
+  preferred_category: [chocolate, cookies]
+
+seasonal_effects: {mothers_day: 0.0}
+min_days_between_orders: 7
+
+phases:
+  baseline:                              # May-Jul: Fruit & Nut and Roast Almond boxes for the Sunday visit
+    orders_per_month: [2, 2]
+    channel_mix: {web: 0.7, app: 0.3}
+    basket:
+      - {skus: [CADB-FN-6PK-21OZ, CADB-RA-6PK-21OZ], qty: [1, 1]}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {indulgence_treats: 1.0}
+    pages_per_explore: [1, 1]
+    traffic: {organic: 0.5, email: 0.3, none: 0.2}
+  window: &nut_free                      # Aug-Oct: Oreo party / family packs instead; gathering recipes and gifting ideas
+    orders_per_month: [2, 2]
+    channel_mix: {web: 0.7, app: 0.3}
+    basket:
+      - {skus: [OREO-ORG-PTY-24P16OZ, OREO-ORG-FAM-18P12OZ], qty: [1, 2]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {recipes: 0.6, gifting_ideas: 0.4}
+    pages_per_explore: [1, 2]
+    traffic: {organic: 0.5, email: 0.3, none: 0.2}
+  current: *nut_free
+
+care:                                    # "does it contain nuts? we have a grandchild with an allergy"
+  - {phase: window, reason: question_suitability, product: window}
+
+constraints:
+  baseline.cookie_units: "== 0"
+  window.cookie_units: ">= 4"                            # HS07_ORD_COMPATIBILITY_SHIFT: free of contains claims
+  baseline.tradition_content_views: "== 0"
+  window.tradition_content_views: ">= 3"                 # HS07_WEB_TRADITION_CONTENT
+  window.orders: ">= 5"                                  # HS07_ORD_RITUAL_KEPT
+  window.care_suitability_cases: ">= 1"                  # HS07_CARE_FIT_QUESTIONS
+  window.promotion_orders: "== 0"
+  window.theme_views.balance_or_wellness: "== 0"
+
+expect:
+  must_trigger: [HS07_WEB_TRADITION_CONTENT, HS07_ORD_COMPATIBILITY_SHIFT, HS07_ORD_RITUAL_KEPT, HS07_PROFILE_HOUSEHOLD_UPDATED]
+  must_not: [HS07_COUNTER_CATEGORY_EXIT, HS07_COUNTER_PROMO_LED, HS10_PROFILE_LIFE_STAGE_CHANGE]
+  identity_tolerance: {HS07_CARE_FIT_QUESTIONS: 0.2}
+  golden: {hs07_status: supported, need_state.primary_use_case: HS07}

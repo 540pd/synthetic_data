@@ -18,7 +18,7 @@ Two customers per use case, told only from the curated domain and intelligence t
 <a id="hs01"></a>
 ## HS01 — Indulgence is being renegotiated
 
-**Signal type:** Unresolved tension · **Understanding need:** UN06 Values Alignment · **Brand act:** AU02 Permission Granting · **Audience:** hs01_balance_treaters (25 customers) · **Seeded profiles:** P01 (positive); P02 (negative control); P03 (ambiguous); P15 (ambiguous); P24 (positive); P25 (positive); P26 (positive); P27 (negative control)
+**Signal type:** Unresolved tension · **Understanding need:** UN06 Values Alignment · **Brand act:** AU02 Permission Granting · **Audience:** hs01_balance_treaters (24 customers) · **Seeded profiles:** P01 (positive); P02 (negative control); P03 (ambiguous); P15 (ambiguous); P24 (positive); P25 (positive); P26 (positive); P27 (negative control)
 
 **In plain words (P01 profile spec):** Keeps buying treats, but in smaller packs and alongside better-for-you products, while reading balance and portion content.
 
@@ -376,12 +376,14 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | tradition | rising | rising 1/1 keywords, avg 3m change 9.0 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | tradition | rising | rising 3/3 keywords, avg 3m change 7.56 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
@@ -489,12 +491,14 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | tradition | rising | rising 1/1 keywords, avg 3m change 9.0 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | tradition | rising | rising 3/3 keywords, avg 3m change 7.56 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
@@ -810,12 +814,14 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | tradition | rising | rising 1/1 keywords, avg 3m change 9.0 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | tradition | rising | rising 3/3 keywords, avg 3m change 7.56 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
@@ -930,12 +936,14 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | tradition | rising | rising 1/1 keywords, avg 3m change 9.0 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | tradition | rising | rising 3/3 keywords, avg 3m change 7.56 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
@@ -1053,6 +1061,7 @@ Market US, 2026-10, categories the customer bought (cookies):
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | tradition | rising | rising 3/3 keywords, avg 3m change 7.56 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
@@ -1142,6 +1151,7 @@ Market US, 2026-10, categories the customer bought (cookies):
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | tradition | rising | rising 3/3 keywords, avg 3m change 7.56 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
@@ -1390,7 +1400,7 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 <a id="hs07"></a>
 ## HS07 — Tradition is adapting
 
-**Signal type:** Routine or occasion shift · **Understanding need:** UN07 Legacy & Continuity · **Brand act:** AU08 Legacy Elevation · **Audience:** hs07_tradition_keepers (10 customers) · **Seeded profiles:** P21 (positive)
+**Signal type:** Routine or occasion shift · **Understanding need:** UN07 Legacy & Continuity · **Brand act:** AU08 Legacy Elevation · **Audience:** hs07_tradition_keepers (20 customers) · **Seeded profiles:** P21 (positive); P38 (positive); P39 (positive)
 
 **In plain words (P21 profile spec):** The family gathering keeps its treat, but the way it is kept changes: the classic chocolate sharing box that was always on the table gives way to cookies baked and shared together, and attention moves to recipes and gifting ideas. No promotion behind it, and the category stays.
 
@@ -1398,10 +1408,16 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 
 | Evidence | Kind | What it looks for | Curated table (columns) it reads |
 | --- | --- | --- | --- |
-| HS07_WEB_TRADITION_CONTENT | core | New attention to recipes and gifting for the occasion | digital_event(content_topic; event_type; session_id) |
-| HS07_ORD_TRADITION_FORMAT | core | The traditional product gives way to a new way of keeping the occasion | sales_order(order_status; order_type; return_reason); sales_order_line(quantity) |
-| HS07_ORD_OCCASION_KEPT | supporting | The occasion is still kept: treats are still bought | product(indulgence_tier; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id) |
+| HS07_WEB_TRADITION_CONTENT | core | Lifestyle shift around the ritual: new attention to recipes and gifting for the occasion | digital_event(content_topic; event_type; session_id) |
+| HS07_ORD_COMPATIBILITY_SHIFT | core | Claims change for compatibility: the ritual's products move to ones free of 'contains' ingredient claims (nuts, raisins) | product(category; product_id); product_claim(claim; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id; quantity) |
+| HS07_ORD_CONVENIENCE_SHIFT | core | Claims change for convenience: snack packs, single or mini formats rise or fall in the ritual's products | product(category; pack_size; product_id); product_claim(claim; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id; quantity) |
+| HS07_ORD_PRICE_SHIFT | core | Price changes: the average price per unit of the ritual's products moves by 25% or more | product(category; product_id); sales_order(order_status; order_type); sales_order_line(line_amount; ordered_product_id; quantity) |
+| HS07_ORD_RITUAL_KEPT | core | The ritual is kept in its category: treat orders hold (window >= 75% of the baseline) | product(indulgence_tier; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id) |
+| HS07_CARE_FIT_QUESTIONS | supporting | Compatibility or price asked about: a suitability / allergen or product / price question to care | service_case(case_type; customer_id; opened_at; reason_category) |
+| HS07_PROFILE_HOUSEHOLD_UPDATED | supporting | A new circumstance recorded: household details updated in the window (a life-stage change reads as HS10) | profile_attribute(household_size) |
+| HS07_MARKET_TRADITION | supporting | Search interest in adapting occasions (nut free baking, holiday baking ideas, budget birthday treats) rising (Trends) | search_interest_theme_monthly(theme_direction) |
 | HS07_COUNTER_CATEGORY_EXIT | counter | The occasion is dropped rather than adapted | sales_order(order_id; order_status; order_type) |
+| HS07_COUNTER_PROMO_LED | counter | The change is promotion-led: most window orders used a promotion | sales_order(order_id; order_status; order_type; promotion_code) |
 
 ### HS07 customer 1: Mr. Reginald Hernandez — `cus_3248d27b6adc5bd6acbc782071c58eba`
 
@@ -1458,9 +1474,10 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 |   product views | 4 | 20 |
 |   cart adds | 4 | 17 |
 |   web purchases | 4 | 7 |
-| Service cases (service_case) | 1 | 1 |
+| Service cases (service_case) | 1 | 2 |
 |   complaint: delivery | 0 | 1 |
 |   complaint: quality | 1 | 0 |
+|   enquiry: suitability | 0 | 1 |
 
 **Window timeline** (Aug–Oct 2026: orders, social-post visits, content read, searches, service cases)
 
@@ -1476,6 +1493,7 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | 2026-09-17 | sales_order / line | Order 21000102: 3× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (web, 28.37 USD) |
 | 2026-09-17 | digital_event | Read recipes content "recipes" (sharing) /recipes/easy-cookie-recipes |
 | 2026-09-27 | sales_order / line | Order 21000109: 2× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (web, 24.41 USD) |
+| 2026-10-04 | service_case | enquiry via social – suitability/suitability_allergens: "Is the OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz safe for a baby's sensitive skin?" → information (resolved) |
 | 2026-10-11 | sales_order / line | Order 21000120: 3× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate] (app, 31.34 USD) |
 | 2026-10-17 | sales_order / line | Order 21000125: 3× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (web, 28.37 USD) |
 | 2026-10-18 | service_case | complaint via chat – delivery/wrong_item: "Hello, order 21000125 had a different product instead of the CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz. Thanks." → refund (resolved) |
@@ -1493,12 +1511,14 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | tradition | rising | rising 1/1 keywords, avg 3m change 9.0 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | tradition | rising | rising 3/3 keywords, avg 3m change 7.56 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
@@ -1597,12 +1617,14 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | tradition | rising | rising 1/1 keywords, avg 3m change 9.0 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | tradition | rising | rising 3/3 keywords, avg 3m change 7.56 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
@@ -1870,6 +1892,7 @@ Market US, 2026-10, categories the customer bought (cookies):
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | tradition | rising | rising 3/3 keywords, avg 3m change 7.56 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
@@ -1949,6 +1972,7 @@ Market US, 2026-10, categories the customer bought (cookies):
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | tradition | rising | rising 3/3 keywords, avg 3m change 7.56 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
@@ -2068,12 +2092,14 @@ Market US, 2026-10, categories the customer bought (beauty, chocolate, cookies):
 | Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | tradition | rising | rising 1/1 keywords, avg 3m change 9.0 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | tradition | rising | rising 3/3 keywords, avg 3m change 7.56 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
@@ -2178,12 +2204,14 @@ Market US, 2026-10, categories the customer bought (beauty, chocolate, cookies):
 | Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | tradition | rising | rising 1/1 keywords, avg 3m change 9.0 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | tradition | rising | rising 3/3 keywords, avg 3m change 7.56 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |

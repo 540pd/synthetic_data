@@ -26,6 +26,11 @@ cookie_units,commerce,customer_purchase_mix_monthly,count,sum(units where catego
 beauty_units,commerce,customer_purchase_mix_monthly,count,sum(units where category = beauty),2,,false,Beauty (skincare and sun-care) units,HS03
 sourcing_claim_units,commerce,customer_purchase_monthly,count,sum(sourcing_claim_units),1,,true,Units with a sourcing claim,HS04
 sourcing_claim_share,commerce,customer_purchase_monthly,share,sum(sourcing_claim_units) / sum(units),0.25,3,false,Share of units carrying a sourcing claim,HS04
+treat_orders,commerce,customer_purchase_monthly,count,sum(treat_orders),1,,true,Orders with a treat (indulgent or classic) product,HS07
+food_units,commerce,customer_purchase_monthly,count,sum(food_units),2,,false,Cookie and chocolate units,HS07
+contains_free_share,commerce,customer_purchase_monthly,share,sum(contains_free_units) / sum(food_units),0.25,3,false,Share of cookie / chocolate units free of contains ingredient claims (compatibility),HS07
+convenience_share,commerce,customer_purchase_monthly,share,sum(convenience_units) / sum(food_units),0.25,3,false,Share of cookie / chocolate units in convenience formats,HS07
+food_unit_price,commerce,customer_purchase_monthly,share,sum(food_spend) / sum(food_units),1,2,false,Average price per cookie / chocolate unit (order currency),HS07
 theme_views_values,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = values),2,,false,Sourcing / sustainability content views,HS04
 spend_total,commerce,customer_purchase_monthly,count,sum(spend),10,,true,Spend (order currency),HS04
 promotion_order_share,commerce,customer_purchase_monthly,share,sum(promotion_orders) / sum(orders),0.25,3,false,Share of orders with a promotion code,HS02;HS04

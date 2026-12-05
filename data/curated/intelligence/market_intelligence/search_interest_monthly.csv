@@ -91,6 +91,52 @@ breakfast on the go,US,2026-08-01,on_the_go,,cookies,Digital-First New Customer|
 breakfast on the go,US,2026-09-01,on_the_go,,cookies,Digital-First New Customer|Loyal Premium Buyer,91,78,20,4,14.0,rising,8.33,21,false
 breakfast on the go,US,2026-10-01,on_the_go,,cookies,Digital-First New Customer|Loyal Premium Buyer,100,75,29,9,12.33,rising,8.76,22,false
 breakfast on the go,US,2026-11-01,on_the_go,,cookies,Digital-First New Customer|Loyal Premium Buyer,98,75,20,-2,12.67,rising,8.39,23,true
+budget birthday treats,GB,2025-01-01,tradition,,cookies,Promotion-Driven Family Shopper,97,50,0,,,insufficient_history,,1,false
+budget birthday treats,GB,2025-02-01,tradition,,cookies,Promotion-Driven Family Shopper,98,42,0,1,,insufficient_history,,2,false
+budget birthday treats,GB,2025-03-01,tradition,,cookies,Promotion-Driven Family Shopper,93,53,0,-5,,insufficient_history,,3,false
+budget birthday treats,GB,2025-04-01,tradition,,cookies,Promotion-Driven Family Shopper,89,46,0,-4,,insufficient_history,,4,false
+budget birthday treats,GB,2025-05-01,tradition,,cookies,Promotion-Driven Family Shopper,94,44,0,5,,insufficient_history,,5,false
+budget birthday treats,GB,2025-06-01,tradition,,cookies,Promotion-Driven Family Shopper,97,45,0,3,-2.67,stable,3.39,6,false
+budget birthday treats,GB,2025-07-01,tradition,,cookies,Promotion-Driven Family Shopper,90,51,0,-7,0.33,stable,3.62,7,false
+budget birthday treats,GB,2025-08-01,tradition,,cookies,Promotion-Driven Family Shopper,95,54,0,5,2,stable,3.03,8,false
+budget birthday treats,GB,2025-09-01,tradition,,cookies,Promotion-Driven Family Shopper,91,47,0,-4,-1.33,stable,3.14,9,false
+budget birthday treats,GB,2025-10-01,tradition,,cookies,Promotion-Driven Family Shopper,90,47,0,-1,-1.67,stable,2.93,10,false
+budget birthday treats,GB,2025-11-01,tradition,,cookies,Promotion-Driven Family Shopper,99,49,0,9,-0.67,stable,3.88,11,false
+budget birthday treats,GB,2025-12-01,tradition,,cookies,Promotion-Driven Family Shopper,91,53,1,-8,1.33,stable,3.61,12,false
+budget birthday treats,GB,2026-01-01,tradition,,cookies,Promotion-Driven Family Shopper,92,54,-5,1,2,stable,3.41,13,false
+budget birthday treats,GB,2026-02-01,tradition,,cookies,Promotion-Driven Family Shopper,91,46,-7,-1,-2.0,stable,3.33,14,false
+budget birthday treats,GB,2026-03-01,tradition,,cookies,Promotion-Driven Family Shopper,91,46,-2,0,-2.0,stable,3.33,15,false
+budget birthday treats,GB,2026-04-01,tradition,,cookies,Promotion-Driven Family Shopper,85,40,-4,-6,-5,declining,4.46,16,false
+budget birthday treats,GB,2026-05-01,tradition,,cookies,Promotion-Driven Family Shopper,96,49,2,11,-0.67,stable,3.52,17,false
+budget birthday treats,GB,2026-06-01,tradition,,cookies,Promotion-Driven Family Shopper,93,50,-4,-3,0.0,stable,3.61,18,false
+budget birthday treats,GB,2026-07-01,tradition,,cookies,Promotion-Driven Family Shopper,98,63,8,5,6.67,rising,4.55,19,false
+budget birthday treats,GB,2026-08-01,tradition,,cookies,Promotion-Driven Family Shopper,90,56,-5,-8,3.0,stable,4.62,20,false
+budget birthday treats,GB,2026-09-01,tradition,,cookies,Promotion-Driven Family Shopper,94,55,3,4,2.67,stable,4.63,21,false
+budget birthday treats,GB,2026-10-01,tradition,,cookies,Promotion-Driven Family Shopper,100,48,10,6,-1.0,stable,3.6,22,false
+budget birthday treats,GB,2026-11-01,tradition,,cookies,Promotion-Driven Family Shopper,93,54,-6,-7,2.0,stable,3.67,23,true
+budget birthday treats,US,2025-01-01,tradition,,cookies,Promotion-Driven Family Shopper,78,50,0,,,insufficient_history,,1,false
+budget birthday treats,US,2025-02-01,tradition,,cookies,Promotion-Driven Family Shopper,80,47,0,2,,insufficient_history,,2,false
+budget birthday treats,US,2025-03-01,tradition,,cookies,Promotion-Driven Family Shopper,80,48,0,0,,insufficient_history,,3,false
+budget birthday treats,US,2025-04-01,tradition,,cookies,Promotion-Driven Family Shopper,77,49,0,-3,,insufficient_history,,4,false
+budget birthday treats,US,2025-05-01,tradition,,cookies,Promotion-Driven Family Shopper,81,50,0,4,,insufficient_history,,5,false
+budget birthday treats,US,2025-06-01,tradition,,cookies,Promotion-Driven Family Shopper,80,50,0,-1,0.0,stable,1.51,6,false
+budget birthday treats,US,2025-07-01,tradition,,cookies,Promotion-Driven Family Shopper,79,52,0,-1,1,stable,1.38,7,false
+budget birthday treats,US,2025-08-01,tradition,,cookies,Promotion-Driven Family Shopper,79,50,0,0,0.0,stable,1.37,8,false
+budget birthday treats,US,2025-09-01,tradition,,cookies,Promotion-Driven Family Shopper,77,48,0,-2,-1.0,stable,1.6,9,false
+budget birthday treats,US,2025-10-01,tradition,,cookies,Promotion-Driven Family Shopper,82,49,0,5,-0.67,stable,1.75,10,false
+budget birthday treats,US,2025-11-01,tradition,,cookies,Promotion-Driven Family Shopper,82,52,1,0,1.0,stable,1.94,11,false
+budget birthday treats,US,2025-12-01,tradition,,cookies,Promotion-Driven Family Shopper,78,55,-2,-4,2.33,stable,2.07,12,false
+budget birthday treats,US,2026-01-01,tradition,,cookies,Promotion-Driven Family Shopper,74,47,-4,-4,-1.33,stable,3.08,13,false
+budget birthday treats,US,2026-02-01,tradition,,cookies,Promotion-Driven Family Shopper,78,43,-2,4,-3.67,stable,3.08,14,false
+budget birthday treats,US,2026-03-01,tradition,,cookies,Promotion-Driven Family Shopper,73,39,-7,-5,-5.67,declining,3.82,15,false
+budget birthday treats,US,2026-04-01,tradition,,cookies,Promotion-Driven Family Shopper,79,47,2,6,-1.33,stable,3.33,16,false
+budget birthday treats,US,2026-05-01,tradition,,cookies,Promotion-Driven Family Shopper,86,55,5,7,2.67,stable,4.6,17,false
+budget birthday treats,US,2026-06-01,tradition,,cookies,Promotion-Driven Family Shopper,87,68,7,1,9,rising,5.89,18,false
+budget birthday treats,US,2026-07-01,tradition,,cookies,Promotion-Driven Family Shopper,89,71,10,2,10.67,rising,6.26,19,false
+budget birthday treats,US,2026-08-01,tradition,,cookies,Promotion-Driven Family Shopper,89,68,10,0,9.0,rising,6.46,20,false
+budget birthday treats,US,2026-09-01,tradition,,cookies,Promotion-Driven Family Shopper,94,63,17,5,6.67,rising,4.93,21,false
+budget birthday treats,US,2026-10-01,tradition,,cookies,Promotion-Driven Family Shopper,96,61,14,2,5.67,rising,3.97,22,false
+budget birthday treats,US,2026-11-01,tradition,,cookies,Promotion-Driven Family Shopper,100,67,18,4,8.33,rising,5.01,23,true
 chocolate gift box,GB,2025-01-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,73,50,0,,,insufficient_history,,1,false
 chocolate gift box,GB,2025-02-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,84,65,0,11,,insufficient_history,,2,false
 chocolate gift box,GB,2025-03-01,treat_occasion,,chocolate,Loyal Premium Buyer|Brand Advocate,65,20,0,-19,,insufficient_history,,3,false
@@ -827,6 +873,52 @@ high protein snacks,US,2026-08-01,wellness,restriction,cookies,Health and Wellne
 high protein snacks,US,2026-09-01,wellness,restriction,cookies,Health and Wellness Seeker,87,60,10,4,5.0,rising,4.62,21,false
 high protein snacks,US,2026-10-01,wellness,restriction,cookies,Health and Wellness Seeker,92,57,12,5,3.33,stable,4.03,22,false
 high protein snacks,US,2026-11-01,wellness,restriction,cookies,Health and Wellness Seeker,89,59,9,-3,4.33,stable,3.06,23,true
+holiday baking ideas,GB,2025-01-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,88,50,0,,,insufficient_history,,1,false
+holiday baking ideas,GB,2025-02-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,98,40,0,10,,insufficient_history,,2,false
+holiday baking ideas,GB,2025-03-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,91,36,0,-7,,insufficient_history,,3,false
+holiday baking ideas,GB,2025-04-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,96,49,0,5,,insufficient_history,,4,false
+holiday baking ideas,GB,2025-05-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,95,48,0,-1,,insufficient_history,,5,false
+holiday baking ideas,GB,2025-06-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,95,56,0,0,3.0,stable,3.66,6,false
+holiday baking ideas,GB,2025-07-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,92,48,0,-3,-1,stable,2.59,7,false
+holiday baking ideas,GB,2025-08-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,92,48,0,0,-1,stable,2.07,8,false
+holiday baking ideas,GB,2025-09-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,98,47,0,6,-1.33,stable,2.34,9,false
+holiday baking ideas,GB,2025-10-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,93,51,0,-5,0.33,stable,2.32,10,false
+holiday baking ideas,GB,2025-11-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,90,51,-10,-3,0.67,stable,2.8,11,false
+holiday baking ideas,GB,2025-12-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,94,47,-5,4,-1.67,stable,2.71,12,false
+holiday baking ideas,GB,2026-01-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,90,44,2,-4,-3.0,stable,2.99,13,false
+holiday baking ideas,GB,2026-02-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,95,49,-3,5,-0.67,stable,3.08,14,false
+holiday baking ideas,GB,2026-03-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,93,51,2,-2,0.33,stable,2.07,15,false
+holiday baking ideas,GB,2026-04-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,99,59,3,6,4.33,stable,3.39,16,false
+holiday baking ideas,GB,2026-05-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,96,56,1,-3,3,stable,3.02,17,false
+holiday baking ideas,GB,2026-06-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,97,59,2,1,4.67,stable,3.16,18,false
+holiday baking ideas,GB,2026-07-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,99,53,7,2,1.67,stable,2.35,19,false
+holiday baking ideas,GB,2026-08-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,99,55,7,0,2.33,stable,2.4,20,false
+holiday baking ideas,GB,2026-09-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,94,50,-4,-5,0.0,stable,2.07,21,false
+holiday baking ideas,GB,2026-10-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,96,48,3,2,-1.0,stable,1.94,22,false
+holiday baking ideas,GB,2026-11-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,99,46,9,3,-2.0,stable,2.07,23,true
+holiday baking ideas,US,2025-01-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,83,50,0,,,insufficient_history,,1,false
+holiday baking ideas,US,2025-02-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,81,43,0,-2,,insufficient_history,,2,false
+holiday baking ideas,US,2025-03-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,85,50,0,4,,insufficient_history,,3,false
+holiday baking ideas,US,2025-04-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,84,51,0,-1,,insufficient_history,,4,false
+holiday baking ideas,US,2025-05-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,78,51,0,-6,,insufficient_history,,5,false
+holiday baking ideas,US,2025-06-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,83,47,0,5,-1.33,stable,2.5,6,false
+holiday baking ideas,US,2025-07-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,82,45,0,-1,-2.33,stable,2.48,7,false
+holiday baking ideas,US,2025-08-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,80,49,0,-2,-0.67,stable,2.61,8,false
+holiday baking ideas,US,2025-09-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,81,49,0,1,-0.67,stable,2.16,9,false
+holiday baking ideas,US,2025-10-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,83,51,0,2,0.33,stable,1.94,10,false
+holiday baking ideas,US,2025-11-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,86,53,1,3,1.67,stable,2.07,11,false
+holiday baking ideas,US,2025-12-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,82,55,1,-4,2.67,stable,2.07,12,false
+holiday baking ideas,US,2026-01-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,86,57,3,4,3.33,stable,2.53,13,false
+holiday baking ideas,US,2026-02-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,83,51,2,-3,0.33,stable,2.07,14,false
+holiday baking ideas,US,2026-03-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,78,47,-7,-5,-1.33,stable,2.97,15,false
+holiday baking ideas,US,2026-04-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,83,43,-1,5,-3.33,stable,2.97,16,false
+holiday baking ideas,US,2026-05-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,80,43,2,-3,-3.33,stable,2.76,17,false
+holiday baking ideas,US,2026-06-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,84,50,1,4,0.0,stable,2.88,18,false
+holiday baking ideas,US,2026-07-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,89,56,7,5,3.0,stable,3.76,19,false
+holiday baking ideas,US,2026-08-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,91,65,11,2,7.67,rising,5.04,20,false
+holiday baking ideas,US,2026-09-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,90,65,9,-1,7.67,rising,4.45,21,false
+holiday baking ideas,US,2026-10-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,99,68,16,9,9.0,rising,6.49,22,false
+holiday baking ideas,US,2026-11-01,tradition,,cookies,Brand Advocate|Promotion-Driven Family Shopper,100,67,14,1,8.33,rising,6.18,23,true
 how to start a skincare routine,GB,2025-01-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,91,50,0,,,insufficient_history,,1,false
 how to start a skincare routine,GB,2025-02-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,91,55,0,0,,insufficient_history,,2,false
 how to start a skincare routine,GB,2025-03-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,91,51,0,0,,insufficient_history,,3,false
@@ -1011,6 +1103,98 @@ mini chocolate bars,US,2026-08-01,mindful_indulgence,treat_occasion,chocolate,In
 mini chocolate bars,US,2026-09-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,94,73,21,4,11.33,rising,6.87,21,false
 mini chocolate bars,US,2026-10-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,98,71,21,4,10.67,rising,6.98,22,false
 mini chocolate bars,US,2026-11-01,mindful_indulgence,treat_occasion,chocolate,Indulgence Seeker|Promotion-Driven Family Shopper,100,71,26,2,10.33,rising,6.4,23,true
+nut free baking,GB,2025-01-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,92,50,0,,,insufficient_history,,1,false
+nut free baking,GB,2025-02-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,94,39,0,2,,insufficient_history,,2,false
+nut free baking,GB,2025-03-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,95,48,0,1,,insufficient_history,,3,false
+nut free baking,GB,2025-04-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,97,53,0,2,,insufficient_history,,4,false
+nut free baking,GB,2025-05-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,96,57,0,-1,,insufficient_history,,5,false
+nut free baking,GB,2025-06-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,95,55,0,-1,2.33,stable,1.72,6,false
+nut free baking,GB,2025-07-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,95,50,0,0,0.0,stable,1.03,7,false
+nut free baking,GB,2025-08-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,93,47,0,-2,-1.67,stable,1.33,8,false
+nut free baking,GB,2025-09-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,96,47,0,3,-1.33,stable,1.37,9,false
+nut free baking,GB,2025-10-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,92,47,0,-4,-1.67,stable,1.64,10,false
+nut free baking,GB,2025-11-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,90,47,-8,-2,-1.67,stable,2.26,11,false
+nut free baking,GB,2025-12-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,95,45,4,5,-2.33,stable,2.26,12,false
+nut free baking,GB,2026-01-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,94,49,2,-1,-0.67,stable,2.16,13,false
+nut free baking,GB,2026-02-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,97,55,3,3,2.67,stable,2.61,14,false
+nut free baking,GB,2026-03-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,99,59,4,2,4.33,stable,3.27,15,false
+nut free baking,GB,2026-04-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,100,61,3,1,5.67,rising,3.66,16,false
+nut free baking,GB,2026-05-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,98,57,2,-2,3.67,stable,2.32,17,false
+nut free baking,GB,2026-06-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,99,55,4,1,2.33,stable,2.14,18,false
+nut free baking,GB,2026-07-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,92,45,-3,-7,-2.33,stable,2.88,19,false
+nut free baking,GB,2026-08-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,98,45,5,6,-2.67,stable,2.88,20,false
+nut free baking,GB,2026-09-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,96,43,0,-2,-3.67,stable,2.86,21,false
+nut free baking,GB,2026-10-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,95,50,3,-1,0.0,stable,2.58,22,false
+nut free baking,GB,2026-11-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,95,48,5,0,-1.0,stable,2.48,23,true
+nut free baking,US,2025-01-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,82,50,0,,,insufficient_history,,1,false
+nut free baking,US,2025-02-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,80,49,0,-2,,insufficient_history,,2,false
+nut free baking,US,2025-03-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,83,48,0,3,,insufficient_history,,3,false
+nut free baking,US,2025-04-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,80,47,0,-3,,insufficient_history,,4,false
+nut free baking,US,2025-05-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,81,49,0,1,,insufficient_history,,5,false
+nut free baking,US,2025-06-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,81,48,0,0,-1.0,stable,1.17,6,false
+nut free baking,US,2025-07-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,84,52,0,3,1,stable,1.64,7,false
+nut free baking,US,2025-08-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,82,52,0,-2,1.0,stable,1.47,8,false
+nut free baking,US,2025-09-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,83,55,0,1,2.33,stable,1.47,9,false
+nut free baking,US,2025-10-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,82,51,0,-1,0.33,stable,1.17,10,false
+nut free baking,US,2025-11-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,82,50,0,0,0.0,stable,1.03,11,false
+nut free baking,US,2025-12-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,89,53,6,7,1.33,stable,2.73,12,false
+nut free baking,US,2026-01-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,81,53,-1,-8,1.67,stable,2.93,13,false
+nut free baking,US,2026-02-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,87,57,7,6,3.33,stable,3.22,14,false
+nut free baking,US,2026-03-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,77,45,-6,-10,-2.67,stable,4.34,15,false
+nut free baking,US,2026-04-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,83,47,3,6,-1.67,stable,4.31,16,false
+nut free baking,US,2026-05-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,87,43,6,4,-3.33,stable,4.52,17,false
+nut free baking,US,2026-06-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,87,58,6,0,4.0,stable,4.13,18,false
+nut free baking,US,2026-07-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,89,61,5,2,5.33,rising,4.38,19,false
+nut free baking,US,2026-08-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,93,65,11,4,7.33,rising,5.48,20,false
+nut free baking,US,2026-09-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,97,65,14,4,7.33,rising,4.97,21,false
+nut free baking,US,2026-10-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,97,66,15,0,8.0,rising,4.68,22,false
+nut free baking,US,2026-11-01,tradition,,cookies,Promotion-Driven Family Shopper|Loyal Premium Buyer,100,67,18,3,8.33,rising,5.08,23,true
+nut free chocolate for kids,GB,2025-01-01,tradition,,chocolate,Loyal Premium Buyer,89,50,0,,,insufficient_history,,1,false
+nut free chocolate for kids,GB,2025-02-01,tradition,,chocolate,Loyal Premium Buyer,94,43,0,5,,insufficient_history,,2,false
+nut free chocolate for kids,GB,2025-03-01,tradition,,chocolate,Loyal Premium Buyer,94,44,0,0,,insufficient_history,,3,false
+nut free chocolate for kids,GB,2025-04-01,tradition,,chocolate,Loyal Premium Buyer,94,51,0,0,,insufficient_history,,4,false
+nut free chocolate for kids,GB,2025-05-01,tradition,,chocolate,Loyal Premium Buyer,97,55,0,3,,insufficient_history,,5,false
+nut free chocolate for kids,GB,2025-06-01,tradition,,chocolate,Loyal Premium Buyer,90,53,0,-7,1.33,stable,2.97,6,false
+nut free chocolate for kids,GB,2025-07-01,tradition,,chocolate,Loyal Premium Buyer,94,49,0,4,-0.33,stable,2.23,7,false
+nut free chocolate for kids,GB,2025-08-01,tradition,,chocolate,Loyal Premium Buyer,96,47,0,2,-1.67,stable,2.4,8,false
+nut free chocolate for kids,GB,2025-09-01,tradition,,chocolate,Loyal Premium Buyer,88,48,0,-8,-1.0,stable,3.49,9,false
+nut free chocolate for kids,GB,2025-10-01,tradition,,chocolate,Loyal Premium Buyer,95,49,0,7,-0.67,stable,3.56,10,false
+nut free chocolate for kids,GB,2025-11-01,tradition,,chocolate,Loyal Premium Buyer,93,47,-3,-2,-1.33,stable,3.08,11,false
+nut free chocolate for kids,GB,2025-12-01,tradition,,chocolate,Loyal Premium Buyer,91,51,-4,-2,0.33,stable,2.93,12,false
+nut free chocolate for kids,GB,2026-01-01,tradition,,chocolate,Loyal Premium Buyer,93,49,4,2,-0.67,stable,2.88,13,false
+nut free chocolate for kids,GB,2026-02-01,tradition,,chocolate,Loyal Premium Buyer,96,53,2,3,1.33,stable,2.88,14,false
+nut free chocolate for kids,GB,2026-03-01,tradition,,chocolate,Loyal Premium Buyer,94,53,0,-2,1.33,stable,1.75,15,false
+nut free chocolate for kids,GB,2026-04-01,tradition,,chocolate,Loyal Premium Buyer,94,55,0,0,2.33,stable,1.64,16,false
+nut free chocolate for kids,GB,2026-05-01,tradition,,chocolate,Loyal Premium Buyer,94,51,-3,0,0.67,stable,1.63,17,false
+nut free chocolate for kids,GB,2026-06-01,tradition,,chocolate,Loyal Premium Buyer,91,47,1,-3,-1.33,stable,1.63,18,false
+nut free chocolate for kids,GB,2026-07-01,tradition,,chocolate,Loyal Premium Buyer,91,45,-3,0,-2.67,stable,1.97,19,false
+nut free chocolate for kids,GB,2026-08-01,tradition,,chocolate,Loyal Premium Buyer,95,47,-1,4,-1.67,stable,1.72,20,false
+nut free chocolate for kids,GB,2026-09-01,tradition,,chocolate,Loyal Premium Buyer,97,53,9,2,1.33,stable,2.34,21,false
+nut free chocolate for kids,GB,2026-10-01,tradition,,chocolate,Loyal Premium Buyer,100,61,5,3,5.33,rising,3.5,22,false
+nut free chocolate for kids,GB,2026-11-01,tradition,,chocolate,Loyal Premium Buyer,93,59,0,-7,4.33,stable,3.56,23,true
+nut free chocolate for kids,US,2025-01-01,tradition,,chocolate,Loyal Premium Buyer,75,50,0,,,insufficient_history,,1,false
+nut free chocolate for kids,US,2025-02-01,tradition,,chocolate,Loyal Premium Buyer,74,47,0,-1,,insufficient_history,,2,false
+nut free chocolate for kids,US,2025-03-01,tradition,,chocolate,Loyal Premium Buyer,77,47,0,3,,insufficient_history,,3,false
+nut free chocolate for kids,US,2025-04-01,tradition,,chocolate,Loyal Premium Buyer,70,45,0,-7,,insufficient_history,,4,false
+nut free chocolate for kids,US,2025-05-01,tradition,,chocolate,Loyal Premium Buyer,78,49,0,8,,insufficient_history,,5,false
+nut free chocolate for kids,US,2025-06-01,tradition,,chocolate,Loyal Premium Buyer,77,49,0,-1,-0.33,stable,2.93,6,false
+nut free chocolate for kids,US,2025-07-01,tradition,,chocolate,Loyal Premium Buyer,81,60,0,4,5.0,rising,3.76,7,false
+nut free chocolate for kids,US,2025-08-01,tradition,,chocolate,Loyal Premium Buyer,78,57,0,-3,3.67,stable,3.66,8,false
+nut free chocolate for kids,US,2025-09-01,tradition,,chocolate,Loyal Premium Buyer,78,58,0,0,4,stable,3.69,9,false
+nut free chocolate for kids,US,2025-10-01,tradition,,chocolate,Loyal Premium Buyer,83,52,0,5,1.0,stable,2.32,10,false
+nut free chocolate for kids,US,2025-11-01,tradition,,chocolate,Loyal Premium Buyer,76,51,-1,-7,0.33,stable,2.64,11,false
+nut free chocolate for kids,US,2025-12-01,tradition,,chocolate,Loyal Premium Buyer,74,47,-3,-2,-1.33,stable,3.27,12,false
+nut free chocolate for kids,US,2026-01-01,tradition,,chocolate,Loyal Premium Buyer,74,40,-1,0,-5.0,declining,3.37,13,false
+nut free chocolate for kids,US,2026-02-01,tradition,,chocolate,Loyal Premium Buyer,71,38,-3,-3,-6,declining,4.15,14,false
+nut free chocolate for kids,US,2026-03-01,tradition,,chocolate,Loyal Premium Buyer,77,43,0,6,-3.67,stable,4.07,15,false
+nut free chocolate for kids,US,2026-04-01,tradition,,chocolate,Loyal Premium Buyer,79,52,9,2,1.0,stable,2.79,16,false
+nut free chocolate for kids,US,2026-05-01,tradition,,chocolate,Loyal Premium Buyer,80,61,2,1,5.67,rising,3.43,17,false
+nut free chocolate for kids,US,2026-06-01,tradition,,chocolate,Loyal Premium Buyer,83,63,6,3,6.67,rising,4.32,18,false
+nut free chocolate for kids,US,2026-07-01,tradition,,chocolate,Loyal Premium Buyer,87,65,6,4,7.67,rising,5.43,19,false
+nut free chocolate for kids,US,2026-08-01,tradition,,chocolate,Loyal Premium Buyer,85,63,7,-2,6.33,rising,3.82,20,false
+nut free chocolate for kids,US,2026-09-01,tradition,,chocolate,Loyal Premium Buyer,92,65,14,7,7.33,rising,4.8,21,false
+nut free chocolate for kids,US,2026-10-01,tradition,,chocolate,Loyal Premium Buyer,100,68,17,8,9.0,rising,7.19,22,false
+nut free chocolate for kids,US,2026-11-01,tradition,,chocolate,Loyal Premium Buyer,96,72,20,-4,11,rising,6.66,23,true
 pamper night,GB,2025-01-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,95,50,0,,,insufficient_history,,1,false
 pamper night,GB,2025-02-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,89,59,0,-6,,insufficient_history,,2,false
 pamper night,GB,2025-03-01,self_care,self_permission,beauty,Indulgence Seeker|Socially Influenced Prospect,92,48,0,3,,insufficient_history,,3,false

@@ -198,6 +198,7 @@ class ProfileAttributes(Strict):
     life_stage_change: Optional[LifeStageChange] = None   # the Contact shows the new values, dated by Life_Stage_Updated_Date__c
     declared_preferences: Optional[Declared] = None
     preferred_category: list[str] = []
+    household_updated: Optional[str] = None        # e.g. M-2: household details re-captured in that month, no life-stage change (HS07)
 
 
 class Boundary(Strict):
@@ -221,7 +222,7 @@ class CareCase(Strict):
     """A segment's consumer-care pattern: n cases of a Pega reason in a phase, about a chosen product."""
     phase: Literal["baseline", "window", "current"]
     reason: str                                   # key of config.care.reasons
-    product: Literal["favourite", "family_pack", "ordered", "niche"] = "ordered"
+    product: Literal["favourite", "family_pack", "ordered", "niche", "window"] = "ordered"
     cases: Range = (1, 1)
     with_credit: bool = False                     # a delivery failure: the case also gets its refund (Salesforce credit order)
     last_month: bool = False                      # only in the last month of the phase (e.g. right before a decline)

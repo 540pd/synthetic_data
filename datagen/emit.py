@@ -94,6 +94,9 @@ def contacts(cfg: Config, users: list[User]) -> list[dict]:
         rng_x = np.random.default_rng([prof.number, u.no, 8])                 # own stream: new fields do not shift existing values
         signup = p["created"] + timedelta(minutes=int(np.random.default_rng([prof.number, u.no, 10]).integers(1, 5)))
         household_at = stage_at if ls else signup                            # captured at sign-up, re-captured at a life transition
+        if prof.profile_attributes.household_updated and not ls:             # re-captured without a transition (own stream)
+            household_at = _rel_month_day(cfg, prof.profile_attributes.household_updated, np.random.default_rng([prof.number, u.no, 11]))
+            last_mod = max(last_mod, household_at + timedelta(minutes=30))
         points = _loyalty_points(rng_x, p["loyalty_tier"], loy.status if loy else None) if loy else ""
         lang = _preferred_language(rng_x, p["country_code"])
         rows.append({

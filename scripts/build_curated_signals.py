@@ -138,6 +138,10 @@ theme_rows = [{"customer_id": c, "month": m, "signal_theme": th, "content_views"
 # ---------------------------------------------------------------- commerce: orders + lines + products
 products = {p["product_id"]: p for p in rd("commerce/product.csv")}
 sourcing = {c["product_id"] for c in rd("commerce/product_claim.csv") if c["claim_type"] == "sourcing"}
+# HS07 claim kinds (CQ 7): compatibility = carries a "contains" ingredient claim (nuts, raisins); convenience = snack packs
+contains_claim = {c["product_id"] for c in rd("commerce/product_claim.csv") if c["claim"].startswith("contains_")}
+snack_pack_claim = {c["product_id"] for c in rd("commerce/product_claim.csv") if c["claim"] == "snack_packs"}
+FOOD = ("cookies", "chocolate")
 lines = defaultdict(list)
 for l in rd("commerce/sales_order_line.csv"):
     lines[l["order_id"]].append(l)
@@ -199,6 +203,12 @@ for o in sorted(rd("commerce/sales_order.csv"), key=lambda o: o["ordered_at"]):
     b["indulgent_with_better_for_you_orders"] += {"indulgent", "better_for_you"} <= tiers
     b["better_for_you_orders"] += "better_for_you" in tiers
     b["sourcing_claim_units"] += sum(num(l["quantity"]) for l, p in ls if p["product_id"] in sourcing)
+    food = [(l, p) for l, p in ls if p["category"] in FOOD]                     # the ritual's products (HS07)
+    b["treat_orders"] += bool(tiers & {"indulgent", "classic"})
+    b["food_units"] += sum(num(l["quantity"]) for l, _ in food)
+    b["food_spend"] += sum(num(l["line_amount"]) for l, _ in food)
+    b["contains_free_units"] += sum(num(l["quantity"]) for l, p in food if p["product_id"] not in contains_claim)
+    b["convenience_units"] += sum(num(l["quantity"]) for l, p in food if p["product_id"] in snack_pack_claim or p["pack_size"] in ("single", "mini"))
     b["_as_of"] = max(b.get("_as_of", ""), o["as_of_date"])
     for l, p in ls:
         mk = k + (p["category"], p["brand"], p["indulgence_tier"], p["pack_size"])
@@ -206,12 +216,12 @@ for o in sorted(rd("commerce/sales_order.csv"), key=lambda o: o["ordered_at"]):
         mix[mk]["spend"] += num(l["line_amount"])
         mix[mk]["_as_of"] = max(mix[mk].get("_as_of", ""), o["as_of_date"])
         mix_orders[mk].add(o["order_id"])
-COUNT_COLS = ("orders", "web_orders", "app_orders", "customer_care_orders", "promotion_orders", "indulgent_orders",
+COUNT_COLS = ("orders", "web_orders", "app_orders", "customer_care_orders", "promotion_orders", "indulgent_orders", "treat_orders",
               "indulgent_with_better_for_you_orders", "better_for_you_orders", "family_pack_orders", "small_format_snack_orders",
               "new_sub_brands", "repeat_sku_lines", "return_orders", "substituted_lines")
 buy_rows = [{"customer_id": c, "month": m, **{x: int(b[x]) for x in COUNT_COLS}, "spend": round(b["spend"], 2),
              **{x: b[x] for x in ("units", "indulgent_small_pack_units", "indulgent_large_pack_units", "better_for_you_units",
-                                  "sourcing_claim_units", "returned_units", "preference_returned_units", "out_of_stock_units")}, "refund_amount": round(b["refund_amount"], 2),
+                                  "sourcing_claim_units", "food_units", "contains_free_units", "convenience_units", "returned_units", "preference_returned_units", "out_of_stock_units")}, "refund_amount": round(b["refund_amount"], 2), "food_spend": round(b["food_spend"], 2),
              "as_of_date": b["_as_of"]} for (c, m), b in sorted(buy.items())]
 base_cat = defaultdict(lambda: defaultdict(float))
 for (c, m, cat, _, _, _), v in mix.items():
@@ -472,7 +482,12 @@ def values_talk(rows):
     return {r["signal_theme"]: r["theme_direction"] for r in rows}.get("values") == "rising"
 
 
-MARKET_RULE = {"HS05_MARKET_TREAT_OCCASION_HOLDS": ("trends", treat_occasion_holds), "HS05_SOCIAL_TREAT_TALK_HOLDS": ("talk", treat_talk_holds),
+def tradition(rows):
+    """HS07 market context in one category (Trends): occasion-adaptation searches rising."""
+    return any(r["primary_theme"] == "tradition" and r["theme_direction"] == "rising" for r in rows)
+
+
+MARKET_RULE = {"HS07_MARKET_TRADITION": ("trends", tradition), "HS05_MARKET_TREAT_OCCASION_HOLDS": ("trends", treat_occasion_holds), "HS05_SOCIAL_TREAT_TALK_HOLDS": ("talk", treat_talk_holds),
                "HS04_MARKET_VALUES_SEARCH": ("trends", values_search), "HS04_SOCIAL_VALUES_TALK": ("talk", values_talk),
                "HS03_MARKET_ROUTINE_START": ("trends", routine_start), "HS02_MARKET_ON_THE_GO": ("trends", on_the_go), "HS02_SOCIAL_RITUAL_TALK": ("talk", ritual_talk),
                "HS01_MARKET_BALANCE_RISING": ("trends", None), "HS01_SOCIAL_BALANCE_TALK": ("talk", None),
@@ -538,7 +553,7 @@ for cust in active:
             attr, terms = re.search(r"profile_attribute (\w+) has (.+?) with valid_from in the window", e["rule"]).groups()
             recent = {a["attribute_value"] for a in prefs.get(cid, []) if a["attribute_name"] == attr and a["valid_from"][:7] in WINDOW}
             groups = [{x.strip() for x in g.split(" AND ")} for g in terms.split(" OR ")]
-            supports = None if not cid else any(g <= recent for g in groups)
+            supports = None if not cid else (bool(recent) if terms.strip() == "any value" else any(g <= recent for g in groups))
             observed = f"{attr}(window)=" + ";".join(sorted(recent)) if cid else "no contact (anonymous customer)"
             prov = f"curated.customer.profile_attribute[individual_id=salesforce:Contact:{cid}]" if cid else "none"
         else:

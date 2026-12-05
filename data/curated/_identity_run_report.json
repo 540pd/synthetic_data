@@ -3,22 +3,22 @@
   "stage": "identity",
   "tables": {
     "customer_identity_map": {
-      "rows": 4407,
+      "rows": 4608,
       "quarantined": 0,
       "file": "data/curated/customer/customer_identity_map.csv",
       "by_source": {
-        "None:None": 4407
+        "None:None": 4608
       },
       "sparse_columns": [],
       "fill_rate": {
         "id_namespace": 1.0,
         "id_value": 1.0,
         "id_type": 1.0,
-        "customer_id": 0.99,
+        "customer_id": 0.991,
         "resolution_status": 1.0,
         "is_anchor": 1.0,
         "match_rule": 1.0,
-        "match_confidence": 0.99,
+        "match_confidence": 0.991,
         "resolution_path": 0.996,
         "observed_in": 1.0,
         "observation_count": 1.0,
@@ -27,11 +27,11 @@
       }
     },
     "customer_registry": {
-      "rows": 298,
+      "rows": 308,
       "quarantined": 0,
       "file": "data/curated/customer/customer_registry.csv",
       "by_source": {
-        "None:None": 298
+        "None:None": 308
       },
       "sparse_columns": [],
       "fill_rate": {
@@ -47,15 +47,15 @@
       }
     },
     "identity_link": {
-      "rows": 6522,
+      "rows": 6855,
       "quarantined": 0,
       "file": "data/curated/_identity/identity_link.csv",
       "by_source": {
-        "pega:service_request": 365,
-        "salesforce:Contact": 1206,
-        "salesforce:Order": 1792,
-        "salesforce:User": 584,
-        "web_analytics:event": 2575
+        "pega:service_request": 389,
+        "salesforce:Contact": 1246,
+        "salesforce:Order": 1902,
+        "salesforce:User": 604,
+        "web_analytics:event": 2714
       },
       "sparse_columns": [],
       "fill_rate": {
@@ -71,13 +71,13 @@
         "is_anchor": 1.0,
         "match_rule": 1.0,
         "match_confidence": 0.994,
-        "linked_via": 0.898,
+        "linked_via": 0.9,
         "first_seen_at": 1.0
       }
     }
   },
   "identity_status": {
-    "resolved": 4355,
+    "resolved": 4556,
     "unresolved": 42,
     "anonymous_anchor": 10
   },

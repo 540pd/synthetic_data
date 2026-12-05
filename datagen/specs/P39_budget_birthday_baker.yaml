@@ -1,0 +1,71 @@
+# P39 Budget Birthday Baker - HS07 positive
+# Family birthdays always came with Cadbury gift boxes. Money is tighter this year: the birthdays are kept, but the
+# boxes give way to Oreo family packs for a home-baked birthday cake and Oreo Thins for the party bags - a much lower
+# price per pack. Attention moves to birthday recipes and gifting ideas; they ask care about prices.
+profile_id: P39
+name: Budget Birthday Baker
+use_case: HS07
+role: positive
+understanding_need: UN07
+brand_act: AU08
+
+users:
+  count: 5
+  personas: [promotion_driven_family_shopper, loyal_premium_buyer, brand_advocate, promotion_driven_family_shopper, loyal_premium_buyer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2020-06-01, 2024-06-30]
+  loyalty: {tiers: [silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:
+    - [family_young_children, 4, established_family]
+    - [family_teens, 5, established_family]
+  preferred_category: [chocolate, cookies]
+
+seasonal_effects: {mothers_day: 0.0}
+min_days_between_orders: 7
+
+phases:
+  baseline:                              # May-Jul: Cadbury gift boxes for the family birthdays
+    orders_per_month: [2, 2]
+    channel_mix: {web: 0.6, app: 0.4}
+    basket:
+      - {skus: [CADB-FN-6PK-21OZ, CADB-RA-6PK-21OZ], qty: [1, 1]}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {gifting_ideas: 1.0}
+    pages_per_explore: [1, 1]
+    traffic: {organic: 0.5, email: 0.3, none: 0.2}
+  window: &budget                        # Aug-Oct: Oreo family packs to bake the cake, Oreo Thins for party bags
+    orders_per_month: [2, 2]
+    channel_mix: {web: 0.6, app: 0.4}
+    basket:
+      - {skus: [OREO-ORG-FAM-18P12OZ, OREO-THINS-CHOC-9P21OZ], qty: [1, 2]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {recipes: 0.7, gifting_ideas: 0.3}
+    pages_per_explore: [1, 2]
+    traffic: {organic: 0.5, email: 0.3, none: 0.2}
+  current: *budget
+
+care:                                    # "is there a cheaper way to buy these for a party?"
+  - {phase: window, reason: question_price, product: window}
+
+constraints:
+  window.tradition_content_views: ">= 4"                 # HS07_WEB_TRADITION_CONTENT (new or rising)
+  window.cookie_units: ">= 4"                            # HS07_ORD_PRICE_SHIFT: much lower price per pack
+  window.orders: ">= 5"                                  # HS07_ORD_RITUAL_KEPT
+  window.care_price_cases: ">= 1"                        # HS07_CARE_FIT_QUESTIONS
+  window.promotion_orders: "== 0"
+  window.theme_views.balance_or_wellness: "== 0"
+
+expect:
+  must_trigger: [HS07_WEB_TRADITION_CONTENT, HS07_ORD_PRICE_SHIFT, HS07_ORD_RITUAL_KEPT]
+  must_not: [HS07_COUNTER_CATEGORY_EXIT, HS07_COUNTER_PROMO_LED]
+  identity_tolerance: {HS07_CARE_FIT_QUESTIONS: 0.2}
+  golden: {hs07_status: supported, need_state.primary_use_case: HS07}

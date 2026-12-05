@@ -183,6 +183,12 @@ customer_features,orders_total_direction,string,N,none,indicator,customer_signal
 customer_features,indulgent_orders_baseline,number,N,none,indicator,customer_signal_change (indulgent_orders).baseline_value,Orders containing an indulgent product: baseline value.,Built
 customer_features,indulgent_orders_window,number,N,none,indicator,customer_signal_change (indulgent_orders).window_value,Orders containing an indulgent product: window value.,Built
 customer_features,indulgent_orders_direction,string,N,none,indicator,customer_signal_change (indulgent_orders).direction,"Orders containing an indulgent product: direction (new, rising, stable, declining, stopped).",Built
+customer_features,treat_orders_baseline,number,N,none,indicator,customer_signal_change (treat_orders).baseline_value,Orders with a treat (indulgent or classic) product: baseline value.,Built
+customer_features,treat_orders_window,number,N,none,indicator,customer_signal_change (treat_orders).window_value,Orders with a treat (indulgent or classic) product: window value.,Built
+customer_features,treat_orders_direction,string,N,none,indicator,customer_signal_change (treat_orders).direction,"Orders with a treat (indulgent or classic) product: direction (new, rising, stable, declining, stopped).",Built
+customer_features,food_units_baseline,number,N,none,indicator,customer_signal_change (food_units).baseline_value,Cookie and chocolate units: baseline value.,Built
+customer_features,food_units_window,number,N,none,indicator,customer_signal_change (food_units).window_value,Cookie and chocolate units: window value.,Built
+customer_features,food_units_direction,string,N,none,indicator,customer_signal_change (food_units).direction,"Cookie and chocolate units: direction (new, rising, stable, declining, stopped).",Built
 customer_features,indulgent_units_baseline,number,N,none,indicator,customer_signal_change (indulgent_units).baseline_value,Indulgent (treat) units bought: baseline value.,Built
 customer_features,indulgent_units_window,number,N,none,indicator,customer_signal_change (indulgent_units).window_value,Indulgent (treat) units bought: window value.,Built
 customer_features,indulgent_units_direction,string,N,none,indicator,customer_signal_change (indulgent_units).direction,"Indulgent (treat) units bought: direction (new, rising, stable, declining, stopped).",Built
@@ -207,6 +213,15 @@ customer_features,spend_total_direction,string,N,none,indicator,customer_signal_
 customer_features,promotion_order_share_baseline,number,N,none,indicator,customer_signal_change (promotion_order_share).baseline_value,Share of orders with a promotion code: baseline value.,Built
 customer_features,promotion_order_share_window,number,N,none,indicator,customer_signal_change (promotion_order_share).window_value,Share of orders with a promotion code: window value.,Built
 customer_features,promotion_order_share_direction,string,N,none,indicator,customer_signal_change (promotion_order_share).direction,"Share of orders with a promotion code: direction (new, rising, stable, declining, stopped).",Built
+customer_features,food_unit_price_baseline,number,N,none,indicator,customer_signal_change (food_unit_price).baseline_value,Average price per cookie / chocolate unit: baseline value.,Built
+customer_features,food_unit_price_window,number,N,none,indicator,customer_signal_change (food_unit_price).window_value,Average price per cookie / chocolate unit: window value.,Built
+customer_features,food_unit_price_direction,string,N,none,indicator,customer_signal_change (food_unit_price).direction,"Average price per cookie / chocolate unit: direction (new, rising, stable, declining, stopped).",Built
+customer_features,convenience_share_baseline,number,N,none,indicator,customer_signal_change (convenience_share).baseline_value,Share of cookie / chocolate units in convenience formats: baseline value.,Built
+customer_features,convenience_share_window,number,N,none,indicator,customer_signal_change (convenience_share).window_value,Share of cookie / chocolate units in convenience formats: window value.,Built
+customer_features,convenience_share_direction,string,N,none,indicator,customer_signal_change (convenience_share).direction,"Share of cookie / chocolate units in convenience formats: direction (new, rising, stable, declining, stopped).",Built
+customer_features,contains_free_share_baseline,number,N,none,indicator,customer_signal_change (contains_free_share).baseline_value,Share of cookie / chocolate units free of contains ingredient claims: baseline value.,Built
+customer_features,contains_free_share_window,number,N,none,indicator,customer_signal_change (contains_free_share).window_value,Share of cookie / chocolate units free of contains ingredient claims: window value.,Built
+customer_features,contains_free_share_direction,string,N,none,indicator,customer_signal_change (contains_free_share).direction,"Share of cookie / chocolate units free of contains ingredient claims: direction (new, rising, stable, declining, stopped).",Built
 customer_features,sourcing_claim_share_baseline,number,N,none,indicator,customer_signal_change (sourcing_claim_share).baseline_value,Share of units carrying a sourcing claim: baseline value.,Built
 customer_features,sourcing_claim_share_window,number,N,none,indicator,customer_signal_change (sourcing_claim_share).window_value,Share of units carrying a sourcing claim: window value.,Built
 customer_features,sourcing_claim_share_direction,string,N,none,indicator,customer_signal_change (sourcing_claim_share).direction,"Share of units carrying a sourcing claim: direction (new, rising, stable, declining, stopped).",Built

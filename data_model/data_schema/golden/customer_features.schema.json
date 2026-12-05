@@ -104,6 +104,12 @@
     "indulgent_orders_baseline",
     "indulgent_orders_window",
     "indulgent_orders_direction",
+    "treat_orders_baseline",
+    "treat_orders_window",
+    "treat_orders_direction",
+    "food_units_baseline",
+    "food_units_window",
+    "food_units_direction",
     "indulgent_units_baseline",
     "indulgent_units_window",
     "indulgent_units_direction",
@@ -128,6 +134,15 @@
     "promotion_order_share_baseline",
     "promotion_order_share_window",
     "promotion_order_share_direction",
+    "food_unit_price_baseline",
+    "food_unit_price_window",
+    "food_unit_price_direction",
+    "convenience_share_baseline",
+    "convenience_share_window",
+    "convenience_share_direction",
+    "contains_free_share_baseline",
+    "contains_free_share_window",
+    "contains_free_share_direction",
     "sourcing_claim_share_baseline",
     "sourcing_claim_share_window",
     "sourcing_claim_share_direction",
@@ -1164,6 +1179,92 @@
       "x-pii": "none",
       "x-group": "indicator"
     },
+    "treat_orders_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders with a treat (indulgent or classic) product",
+      "x-derivation": "from customer_signal_change (treat_orders).baseline_value: Orders with a treat (indulgent or classic) product: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "treat_orders_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders with a treat (indulgent or classic) product",
+      "x-derivation": "from customer_signal_change (treat_orders).window_value: Orders with a treat (indulgent or classic) product: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "treat_orders_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Orders with a treat (indulgent or classic) product",
+      "x-derivation": "from customer_signal_change (treat_orders).direction: Orders with a treat (indulgent or classic) product: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "food_units_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Cookie and chocolate units",
+      "x-derivation": "from customer_signal_change (food_units).baseline_value: Cookie and chocolate units: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "food_units_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Cookie and chocolate units",
+      "x-derivation": "from customer_signal_change (food_units).window_value: Cookie and chocolate units: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "food_units_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Cookie and chocolate units",
+      "x-derivation": "from customer_signal_change (food_units).direction: Cookie and chocolate units: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
     "indulgent_units_baseline": {
       "type": [
         "number",
@@ -1504,6 +1605,135 @@
       ],
       "description": "Share of orders with a promotion code: direction (new, rising, stable, declining, stopped)",
       "x-derivation": "from customer_signal_change (promotion_order_share).direction: Share of orders with a promotion code: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "food_unit_price_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Average price per cookie / chocolate unit: baseline value",
+      "x-derivation": "from customer_signal_change (food_unit_price).baseline_value: Average price per cookie / chocolate unit: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "food_unit_price_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Average price per cookie / chocolate unit: window value",
+      "x-derivation": "from customer_signal_change (food_unit_price).window_value: Average price per cookie / chocolate unit: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "food_unit_price_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Average price per cookie / chocolate unit: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (food_unit_price).direction: Average price per cookie / chocolate unit: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "convenience_share_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of cookie / chocolate units in convenience formats: baseline value",
+      "x-derivation": "from customer_signal_change (convenience_share).baseline_value: Share of cookie / chocolate units in convenience formats: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "convenience_share_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of cookie / chocolate units in convenience formats: window value",
+      "x-derivation": "from customer_signal_change (convenience_share).window_value: Share of cookie / chocolate units in convenience formats: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "convenience_share_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Share of cookie / chocolate units in convenience formats: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (convenience_share).direction: Share of cookie / chocolate units in convenience formats: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "contains_free_share_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of cookie / chocolate units free of contains ingredient claims: baseline value",
+      "x-derivation": "from customer_signal_change (contains_free_share).baseline_value: Share of cookie / chocolate units free of contains ingredient claims: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "contains_free_share_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of cookie / chocolate units free of contains ingredient claims: window value",
+      "x-derivation": "from customer_signal_change (contains_free_share).window_value: Share of cookie / chocolate units free of contains ingredient claims: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "contains_free_share_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Share of cookie / chocolate units free of contains ingredient claims: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (contains_free_share).direction: Share of cookie / chocolate units free of contains ingredient claims: direction (new, rising, stable, declining, stopped).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"
