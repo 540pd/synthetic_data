@@ -34,6 +34,8 @@ CONTENT = {
     "/occasions/family-movie-night-ideas": ("Family movie night ideas", "occasions", "occasion_ideas", "tv_evening", "Brand"),
     "/occasions/quick-shared-treats": ("Quick shared treats for busy weeks", "occasions", "occasion_ideas", "sharing", "Cookies"),
     "/occasions/coffee-break-treats": ("Coffee break treats", "occasions", "indulgence_treats", "coffee_break", "Cookies"),
+    "/occasions/breakfast-on-the-go": ("Breakfast on the go for busy mornings", "occasions", "occasion_ideas", "coffee_break", "Cookies"),
+    "/occasions/small-get-together-ideas": ("Ideas for smaller get-togethers", "occasions", "occasion_ideas", "sharing", "Cookies"),
     "/inspiration/mindful-indulgence": ("Mindful indulgence", "inspiration", "mindful_balance", None, "Brand"),
     "/inspiration/balance-not-restriction": ("Balance, not restriction", "inspiration", "mindful_balance", None, "Brand"),
     "/nutrition/chocolate-portion-guide": ("Chocolate portion guide", "nutrition", "portion_guidance", None, "Chocolate"),

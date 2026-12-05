@@ -244,3 +244,14 @@ salesforce,Contact,00380000P26U004,HS01,positive,,indulgence_seeker,UN06,AU02,P2
 salesforce,Contact,00380000P27U001,HS01,negative_control,,indulgence_seeker,UN06,AU02,P27,1,Wavering Treater
 salesforce,Contact,00380000P27U002,HS01,negative_control,,health_and_wellness_seeker,UN06,AU02,P27,2,Wavering Treater
 salesforce,Contact,00380000P27U003,HS01,negative_control,,loyal_premium_buyer,UN06,AU02,P27,3,Wavering Treater
+salesforce,Contact,00380000P28U001,HS02,positive,,loyal_premium_buyer,UN08,AU13,P28,1,Breakfast on the Go
+salesforce,Contact,00380000P28U002,HS02,positive,,digital_first_new_customer,UN08,AU13,P28,2,Breakfast on the Go
+salesforce,Contact,00380000P28U003,HS02,positive,,health_and_wellness_seeker,UN08,AU13,P28,3,Breakfast on the Go
+salesforce,Contact,00380000P28U004,HS02,positive,,loyal_premium_buyer,UN08,AU13,P28,4,Breakfast on the Go
+salesforce,Contact,00380000P28U005,HS02,positive,,brand_advocate,UN08,AU13,P28,5,Breakfast on the Go
+salesforce,Contact,00380000P28U006,HS02,positive,,digital_first_new_customer,UN08,AU13,P28,6,Breakfast on the Go
+salesforce,Contact,00380000P29U001,HS02,positive,,brand_advocate,UN08,AU13,P29,1,Smaller Gatherings Host
+salesforce,Contact,00380000P29U002,HS02,positive,,loyal_premium_buyer,UN08,AU13,P29,2,Smaller Gatherings Host
+salesforce,Contact,00380000P29U003,HS02,positive,,promotion_driven_family_shopper,UN08,AU13,P29,3,Smaller Gatherings Host
+salesforce,Contact,00380000P29U004,HS02,positive,,indulgence_seeker,UN08,AU13,P29,4,Smaller Gatherings Host
+salesforce,Contact,00380000P29U005,HS02,positive,,brand_advocate,UN08,AU13,P29,5,Smaller Gatherings Host

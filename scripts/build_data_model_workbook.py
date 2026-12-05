@@ -707,6 +707,9 @@ ind_by = {i["indicator_code"]: i for i in indicators}
 
 
 def formula_columns(formula):
+    rb = re.fullmatch(r"ritual_brand\((\w+), (\w+) = \w+, (\w+)\)", formula)
+    if rb:
+        return list(rb.groups())
     m = re.fullmatch(r"(?:gap_return|mix_shift)\(([\w;]+), (\w+)\)", formula)
     if m:
         return [m.group(1).split(";")[0]] if formula.startswith("gap_return") else m.group(1).split(";") + [m.group(2)]
@@ -726,7 +729,7 @@ for e in evidence:
                         "attribute_value with valid_from in the window", "Salesforce Contact"])
         continue
     if e["evidence_source"] == "market":
-        soc = e["evidence_code"] == "HS01_SOCIAL_BALANCE_TALK"
+        soc = "_SOCIAL_" in e["evidence_code"]
         lineage.append([e["use_case"], e["evidence_code"], e["strength"], "support", "market", "(social theme)" if soc else "(market theme)", e["rule"],
                         "curated.intelligence.social_theme_monthly" if soc else "curated.intelligence.search_interest_theme_monthly", "theme_direction",
                         "harmonized.social_interactions.hashtags" if soc else "harmonized.google_trends.search_volume_index",

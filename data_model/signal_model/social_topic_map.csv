@@ -17,6 +17,9 @@ selfcare,self_care,beauty,HS03;HS08,Self-care
 skincareroutine,self_care,beauty,HS03;HS08,Skincare routines
 pampernight,self_care,beauty,HS03,Pamper nights
 suncare,self_care,beauty,HS03,Sun-care
+busyweeknights,ritual,,HS02,A ritual squeezed by busier weeks
+likeitusedtobe,ritual,,HS02,Nostalgia for how the ritual used to be
+onthegosnacks,ritual,,HS02,The ritual kept in a quicker form
 healthysnacks,wellness,cookies,HS01;HS04,Healthier snacking
 highprotein,wellness,cookies,HS01,Protein snacks
 oreo,,cookies,,Brand tag: Oreo

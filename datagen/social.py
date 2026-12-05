@@ -27,7 +27,8 @@ DOMAIN = {"Instagram": "instagram.com", "Facebook": "facebook.com", "X": "x.com"
 SUBTYPE = {"Instagram": ["Photo", "Reel", "Story"], "Facebook": ["Post", "Photo", "Video"], "X": ["Post", "Reply", "Retweet"],
            "YouTube": ["Video", "Short"], "TikTok": ["Video"]}
 CATEGORIES = {"treat_occasion": ["chocolate", "cookies"], "balance": ["chocolate", "cookies"], "restriction": ["chocolate", "cookies"],
-              "values": ["chocolate", "cookies"], "wellness": ["cookies"], "self_care": ["beauty"]}
+              "values": ["chocolate", "cookies"], "wellness": ["cookies"], "self_care": ["beauty"],
+              "ritual": ["cookies", "chocolate"]}
 TEXT = {   # (title, message) per theme; {product} is a sub-brand of the post's category
     "treat_occasion": [("{product}: my coffee-break companion", "A couple of {product} with my afternoon coffee feels like a proper treat."),
                        ("Movie night sorted", "{product} and a film tonight. Some evenings just need a treat."),
@@ -56,6 +57,11 @@ TEXT = {   # (title, message) per theme; {product} is a sub-brand of the post's 
     "self_care": [("My evening routine", "Three steps, ten minutes: {product} is the last one before bed."),
                   ("Pamper night", "Face mask, music and {product}. Sunday sorted."),
                   ("Sun-care that sticks", "Finally a daily habit: {product} every morning.")],
+    "ritual": [("Movie night isn't what it was", "We used to do {product} and a film every Friday. Nobody's home at the same time any more."),
+               ("No time for the old routine", "Weekend breakfast with {product} was our thing. Now it's grab and go on the way to work."),
+               ("Keeping the tradition, smaller", "Still have {product} with the kids, just a quick one on a weeknight instead of the big Friday night."),
+               ("Not like it used to be", "Miss the big Sunday afternoons with {product}. We grab a pack between activities now."),
+               ("Same ritual, new shape", "Party-size {product} for nobody: we do smaller get-togethers now, same snacks, smaller packs.")],
     "wellness": [("Snack swap", "Trying {product} as a lighter snack between meetings."),
                  ("Protein snack check", "Does {product} actually keep you full? Testing it this week."),
                  ("Lunchbox upgrade", "Put {product} in the lunchbox instead of crisps. No complaints so far."),
@@ -96,12 +102,17 @@ def _tags() -> dict[str, list[tuple[str, str]]]:
     return by
 
 
-def _mix(cfg: Config, m: date) -> dict[str, float]:
-    S = cfg.social
-    s0, s1 = (_month(x) for x in S["shift_months"])
+def _ramp(cfg: Config, m: date) -> float:
+    """0 before shift_months, 1 after, linear in between."""
+    s0, s1 = (_month(x) for x in cfg.social["shift_months"])
     span = (s1.year - s0.year) * 12 + s1.month - s0.month
     k = (m.year - s0.year) * 12 + m.month - s0.month
-    f = 0.0 if k <= 0 else min(k, span) / span
+    return 0.0 if k <= 0 else min(k, span) / span
+
+
+def _mix(cfg: Config, m: date) -> dict[str, float]:
+    S = cfg.social
+    f = _ramp(cfg, m)
     return {t: (1 - f) * S["consumer_mix"]["before"][t] + f * S["consumer_mix"]["after"][t] for t in S["consumer_mix"]["before"]}
 
 
@@ -115,7 +126,7 @@ def posts(cfg: Config) -> list[Post]:
     S, tags = cfg.social, _tags()
     last = datetime.combine(cfg.data_through, datetime.max.time())
     plat, pw = list(S["platforms"]), list(S["platforms"].values())
-    out, n = [], 0
+    out, n, nr = [], 0, 0
     for m in _months(cfg):
         rng = np.random.default_rng([m.year, m.month, 83])
         nxt = date(m.year + (m.month == 12), m.month % 12 + 1, 1)
@@ -135,6 +146,22 @@ def posts(cfg: Config) -> list[Post]:
             brand, sub = _subbrand(cat, rng)
             platform = plat[int(rng.choice(len(plat), p=[x / sum(pw) for x in pw]))]
             out.append(_post(cfg, rng, n, at, persp, theme, cat, brand, sub, platform, tags))
+        # HS02 ritual talk (nostalgia, 'no time'): consumer posts on their own random stream and id range, ramping over
+        # shift_months, so the rest of the conversation is drawn exactly as before
+        R = S.get("ritual_posts")
+        if R:
+            rr = np.random.default_rng([m.year, m.month, 89])
+            f = _ramp(cfg, m)
+            for _ in range(int(round((1 - f) * R["before"] + f * R["after"]))):
+                at = datetime.combine(m, datetime.min.time()) + timedelta(days=int(rr.integers(0, days)), hours=int(rr.integers(7, 23)),
+                                                                            minutes=int(rr.integers(0, 60)), seconds=int(rr.integers(0, 60)))
+                if at > last:
+                    continue
+                nr += 1
+                cat = CATEGORIES["ritual"][int(rr.integers(len(CATEGORIES["ritual"])))]
+                brand, sub = _subbrand(cat, rr)
+                platform = plat[int(rr.choice(len(plat), p=[x / sum(pw) for x in pw]))]
+                out.append(_post(cfg, rr, R["id_start"] + nr, at, "Consumer", "ritual", cat, brand, sub, platform, tags))
     return sorted(out, key=lambda p: (p.at, p.post_id))
 
 

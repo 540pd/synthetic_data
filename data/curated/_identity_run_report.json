@@ -3,11 +3,11 @@
   "stage": "identity",
   "tables": {
     "customer_identity_map": {
-      "rows": 3494,
+      "rows": 3667,
       "quarantined": 0,
       "file": "data/curated/customer/customer_identity_map.csv",
       "by_source": {
-        "None:None": 3494
+        "None:None": 3667
       },
       "sparse_columns": [],
       "fill_rate": {
@@ -19,7 +19,7 @@
         "is_anchor": 1.0,
         "match_rule": 1.0,
         "match_confidence": 0.989,
-        "resolution_path": 0.995,
+        "resolution_path": 0.996,
         "observed_in": 1.0,
         "observation_count": 1.0,
         "first_seen_at": 1.0,
@@ -27,11 +27,11 @@
       }
     },
     "customer_registry": {
-      "rows": 245,
+      "rows": 256,
       "quarantined": 0,
       "file": "data/curated/customer/customer_registry.csv",
       "by_source": {
-        "None:None": 245
+        "None:None": 256
       },
       "sparse_columns": [],
       "fill_rate": {
@@ -47,15 +47,15 @@
       }
     },
     "identity_link": {
-      "rows": 5110,
+      "rows": 5376,
       "quarantined": 0,
       "file": "data/curated/_identity/identity_link.csv",
       "by_source": {
-        "pega:service_request": 288,
-        "salesforce:Contact": 989,
-        "salesforce:Order": 1365,
-        "salesforce:User": 478,
-        "web_analytics:event": 1990
+        "pega:service_request": 307,
+        "salesforce:Contact": 1034,
+        "salesforce:Order": 1441,
+        "salesforce:User": 500,
+        "web_analytics:event": 2094
       },
       "sparse_columns": [],
       "fill_rate": {
@@ -67,17 +67,17 @@
         "source_object": 1.0,
         "source_record_id": 1.0,
         "as_of_date": 1.0,
-        "customer_id": 0.992,
+        "customer_id": 0.993,
         "is_anchor": 1.0,
         "match_rule": 1.0,
-        "match_confidence": 0.992,
+        "match_confidence": 0.993,
         "linked_via": 0.895,
         "first_seen_at": 1.0
       }
     }
   },
   "identity_status": {
-    "resolved": 3444,
+    "resolved": 3617,
     "unresolved": 40,
     "anonymous_anchor": 10
   },

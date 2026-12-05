@@ -137,6 +137,9 @@
     "family_pack_orders_baseline",
     "family_pack_orders_window",
     "family_pack_orders_direction",
+    "ritual_brand_units_baseline",
+    "ritual_brand_units_window",
+    "ritual_brand_units_direction",
     "small_format_snack_orders_baseline",
     "small_format_snack_orders_window",
     "small_format_snack_orders_direction",
@@ -1612,6 +1615,49 @@
       ],
       "description": "Orders with a family pack: direction (new, rising, stable, declining, stopped)",
       "x-derivation": "from customer_signal_change (family_pack_orders).direction: Orders with a family pack: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "ritual_brand_units_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Units of the family-pack ritual's brand (baseline any format; window other formats): baseline value",
+      "x-derivation": "from customer_signal_change (ritual_brand_units).baseline_value: Units of the family-pack ritual's brand (baseline any format; window other formats): baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "ritual_brand_units_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Units of the family-pack ritual's brand (baseline any format; window other formats): window value",
+      "x-derivation": "from customer_signal_change (ritual_brand_units).window_value: Units of the family-pack ritual's brand (baseline any format; window other formats): window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "ritual_brand_units_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Units of the family-pack ritual's brand (baseline any format; window other formats): direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (ritual_brand_units).direction: Units of the family-pack ritual's brand (baseline any format; window other formats): direction (new, rising, stable, declining, stopped).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

@@ -18,5 +18,22 @@
       "HS09": "repeated cart adds without buying: an unresolved trade-off, not a settled new mix",
       "HS06": "better-for-you adoption led by wellness content: a niche behaviour normalising"
     }
+  },
+  "HS02": {
+    "brief": "use_case/HS02_customer_mapping.md",
+    "groups": {
+      "M1": "Established format declines (purchase of the ritual's SKU falls)",
+      "M2": "Ritual brand kept in another format (brand engagement holds)",
+      "M3": "Meaning still valued: occasion (lifestyle) engagement holds, or care describes a changed use context"
+    },
+    "strength_indicators": {
+      "family_pack_orders": -3
+    },
+    "strength_note": "family-pack (established format) decline beyond the seasonal median: 3 fewer orders over the window = 1, capped",
+    "neighbours": {
+      "HS01": "balance evidence (theme mix, balance co-purchase) explains the smaller packs",
+      "HS10": "a recorded life event explains the change of format",
+      "HS05": "the favourite itself is being bought less (attachment, not the format)"
+    }
   }
 }

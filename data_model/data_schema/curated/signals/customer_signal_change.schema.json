@@ -417,6 +417,18 @@
       "used_by": "HS02"
     },
     {
+      "indicator_code": "ritual_brand_units",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_mix_monthly",
+      "value_type": "count",
+      "formula": "ritual_brand(brand, pack_size = family, units)",
+      "threshold": "1",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Units of the brands bought in family packs in the baseline: baseline in any format, window in other formats (the ritual kept in a new form)",
+      "used_by": "HS02"
+    },
+    {
       "indicator_code": "small_format_snack_orders",
       "source_domain": "commerce",
       "source_table": "customer_purchase_monthly",

@@ -1,0 +1,78 @@
+# P28 Breakfast on the Go - HS02 positive
+# The weekend family breakfast with a belVita 12-pack on the table was the ritual. Weekdays got busier: the 12-pack
+# goes stale before it is finished, and belVita is now eaten as single packs on the commute. Attention moves to
+# breakfast-on-the-go ideas. Same brand, same meaning (a proper start to the day), a new form. Not indulgence: HS02
+# is about the ritual, not about treats. No promotion behind it.
+profile_id: P28
+name: Breakfast on the Go
+use_case: HS02
+role: positive
+understanding_need: UN08
+brand_act: AU13
+
+users:
+  count: 6
+  personas: [loyal_premium_buyer, digital_first_new_customer, health_and_wellness_seeker, loyal_premium_buyer, brand_advocate, digital_first_new_customer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2022-06-01, 2025-06-30]
+  loyalty: {tiers: [silver, gold], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: app
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [couple, 2, young_professional]
+    - [family_young_children, 4, established_family]
+    - [family_teens, 4, established_family]
+  preferred_category: [cookies]
+
+min_days_between_orders: 6
+
+phases:
+  baseline:                              # May-Jul: a belVita 12-pack for the weekend breakfast table, every 2-3 weeks
+    orders_per_month: [1, 2]
+    order_weekdays: [4, 5]
+    channel_mix: {app: 0.6, web: 0.4}
+    basket:
+      - {skus: [BELV-BLU-12PK-21P12OZ], qty: [1, 1]}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {occasion_ideas: 0.3, indulgence_treats: 0.7}
+    occasions: [coffee_break]
+    pages_per_explore: [1, 1]
+    browse_sessions_per_month: [1, 1]
+    traffic: {organic: 0.4, email: 0.3, none: 0.3}
+  window: &adapted                       # Aug-Oct: single packs on weekdays, for the commute; breakfast-on-the-go ideas
+    orders_per_month: [2, 3]
+    order_weekdays: [0, 1, 2, 3]
+    channel_mix: {app: 0.7, web: 0.3}
+    basket:
+      - {skus: [BELV-BLU-SGL-1P76OZ], qty: [2, 4]}
+      - {skus: [BELV-BLU-12PK-21P12OZ], qty: [1, 1], share_of_orders: 0.1}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {occasion_ideas: 0.8, indulgence_treats: 0.2}
+    occasions: [coffee_break]
+    pages_per_explore: [1, 2]
+    traffic: {organic: 0.35, email: 0.3, social: 0.1, none: 0.25}
+  current: *adapted
+
+# Consumer care (Pega): some say the 12-pack goes stale now that it is not eaten together at the weekend
+care:
+  - {phase: window, reason: packaging_too_large, product: family_pack, cases: [0, 1]}
+
+constraints:
+  baseline.family_pack_orders: ">= 3"
+  window.family_pack_orders: "<= 1"                      # HS02_ORD_FAMILY_PACK_DECLINE
+  window.small_format_snack_orders: ">= 4"               # the brand kept, in single packs (HS02_ORD_RITUAL_BRAND_KEPT)
+  window.occasion_content_views: ">= 2"                  # HS02_WEB_OCCASION_SHIFT
+  window.promotion_orders: "== 0"                        # must not: promotion-driven
+  window.theme_views.balance_or_wellness: "== 0"
+
+expect:
+  must_trigger: [HS02_ORD_FAMILY_PACK_DECLINE, HS02_ORD_RITUAL_BRAND_KEPT, HS02_WEB_OCCASION_SHIFT]
+  must_not: [HS02_COUNTER_PROMO_DRIVEN, HS02_COUNTER_CATEGORY_EXIT, HS01_ORD_CATEGORY_KEPT]
+  golden: {hs02_status: supported, need_state.primary_use_case: HS02, hs01_status: "!supported"}

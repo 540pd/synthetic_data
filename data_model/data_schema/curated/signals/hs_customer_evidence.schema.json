@@ -392,11 +392,24 @@
       "evidence_level": "individual",
       "is_counter_evidence": "false",
       "strength": "core",
-      "brief_requirement": "The big-pack version of the ritual is bought less",
-      "rule": "direction(family_pack_orders) in (declining; stopped)",
+      "brief_requirement": "The established format (the family pack) is bought less: lower frequency in the traditional format",
+      "rule": "baseline(family_pack_orders) >= 2 AND window(family_pack_orders) <= 0.5 * baseline(family_pack_orders)",
       "indicators": "family_pack_orders",
-      "definition_role": "",
-      "definition_group": ""
+      "definition_role": "must_have",
+      "definition_group": "M1"
+    },
+    {
+      "use_case": "HS02",
+      "evidence_code": "HS02_ORD_RITUAL_BRAND_KEPT",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "The ritual's brand is still bought, in another format: the meaning stays while the form changes",
+      "rule": "baseline(ritual_brand_units) >= 1 AND window(ritual_brand_units) >= 0.5 * baseline(ritual_brand_units)",
+      "indicators": "ritual_brand_units",
+      "definition_role": "must_have",
+      "definition_group": "M2"
     },
     {
       "use_case": "HS02",
@@ -405,11 +418,24 @@
       "evidence_level": "individual",
       "is_counter_evidence": "false",
       "strength": "core",
-      "brief_requirement": "Attention moves to occasion ideas (how to keep the ritual)",
-      "rule": "direction(occasion_content_views) in (rising; new) AND window(occasion_content_views) >= 2",
+      "brief_requirement": "Engagement with the occasion (lifestyle) holds or grows: usage ideas and alternate occasions",
+      "rule": "window(occasion_content_views) >= 2 AND direction(occasion_content_views) in (new; rising; stable)",
       "indicators": "occasion_content_views",
-      "definition_role": "",
-      "definition_group": ""
+      "definition_role": "must_have",
+      "definition_group": "M3"
+    },
+    {
+      "use_case": "HS02",
+      "evidence_code": "HS02_CARE_LARGE_PACK_FIT",
+      "evidence_source": "care",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Service language about a changed use context (the pack is too big, does not reseal), not simple dissatisfaction",
+      "rule": "window(care_large_pack_complaints) >= 1",
+      "indicators": "care_large_pack_complaints",
+      "definition_role": "must_have",
+      "definition_group": "M3"
     },
     {
       "use_case": "HS02",
@@ -421,7 +447,7 @@
       "brief_requirement": "First mini or single snack packs",
       "rule": "direction(small_format_snack_orders) = new",
       "indicators": "small_format_snack_orders",
-      "definition_role": "",
+      "definition_role": "strengthener",
       "definition_group": ""
     },
     {
@@ -434,7 +460,46 @@
       "brief_requirement": "The category stays: the ritual adapts rather than ends",
       "rule": "direction(indulgent_orders) in (stable; rising; new)",
       "indicators": "indulgent_orders",
-      "definition_role": "",
+      "definition_role": "strengthener",
+      "definition_group": ""
+    },
+    {
+      "use_case": "HS02",
+      "evidence_code": "HS02_MARKET_ON_THE_GO",
+      "evidence_source": "market",
+      "evidence_level": "market",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "A stable category with rising interest in faster, smaller, portable or alternate-occasion expressions (Trends)",
+      "rule": "market search interest: on_the_go rising and treat_occasion stable or rising, in the customer's market and categories",
+      "indicators": "",
+      "definition_role": "context",
+      "definition_group": ""
+    },
+    {
+      "use_case": "HS02",
+      "evidence_code": "HS02_SOCIAL_RITUAL_TALK",
+      "evidence_source": "market",
+      "evidence_level": "market",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "Language of nostalgia or ritual alongside 'no time' or 'not like it used to be' (Sprinklr)",
+      "rule": "social conversation: ritual theme rising, in the customer's market and categories",
+      "indicators": "",
+      "definition_role": "context",
+      "definition_group": ""
+    },
+    {
+      "use_case": "HS02",
+      "evidence_code": "HS02_COUNTER_CATEGORY_EXIT",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "The ritual ends rather than adapts: treat buying falls below half",
+      "rule": "baseline(indulgent_units) >= 2 AND window(indulgent_units) < 0.5 * baseline(indulgent_units)",
+      "indicators": "indulgent_units",
+      "definition_role": "disqualifier",
       "definition_group": ""
     },
     {
@@ -447,7 +512,7 @@
       "brief_requirement": "The format change follows the promotion calendar",
       "rule": "window(promotion_order_share) >= 0.5 AND direction(family_pack_orders) in (declining; stopped)",
       "indicators": "promotion_order_share;family_pack_orders",
-      "definition_role": "",
+      "definition_role": "disqualifier",
       "definition_group": ""
     },
     {
@@ -720,19 +785,6 @@
       "brief_requirement": "A quality disappointment with the favourite, told to care: a reason the favourite is being reconsidered",
       "rule": "baseline(care_favourite_quality_complaints) + window(care_favourite_quality_complaints) >= 1",
       "indicators": "care_favourite_quality_complaints",
-      "definition_role": "",
-      "definition_group": ""
-    },
-    {
-      "use_case": "HS02",
-      "evidence_code": "HS02_CARE_LARGE_PACK_FIT",
-      "evidence_source": "care",
-      "evidence_level": "individual",
-      "is_counter_evidence": "false",
-      "strength": "supporting",
-      "brief_requirement": "Complaints that the large pack no longer fits (too much, goes stale): the ritual's format no longer works",
-      "rule": "baseline(care_large_pack_complaints) + window(care_large_pack_complaints) >= 1",
-      "indicators": "care_large_pack_complaints",
       "definition_role": "",
       "definition_group": ""
     },

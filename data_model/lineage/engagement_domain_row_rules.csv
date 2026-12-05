@@ -1,4 +1,4 @@
 Table,Rule #,Row rule,Stage,Harmonized source,Condition,Explode,De-duplicate on,Rows produced
-service_case,1,one row per service request,curated,pega_service_request,every row,,,264
-digital_session,1,one row per visit,curated,clickstream_events,every row,,visit_id,2963
-digital_event,1,one row per event (duplicates collapsed),curated,clickstream_events,every row,,event_id,12471
+service_case,1,one row per service request,curated,pega_service_request,every row,,,284
+digital_session,1,one row per visit,curated,clickstream_events,every row,,visit_id,3142
+digital_event,1,one row per event (duplicates collapsed),curated,clickstream_events,every row,,event_id,13137

@@ -83,7 +83,8 @@
         "self_permission",
         "treat_occasion",
         "wellness",
-        "self_care"
+        "self_care",
+        "on_the_go"
       ]
     },
     "product_category": {

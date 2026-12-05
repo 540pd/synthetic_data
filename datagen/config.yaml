@@ -175,8 +175,8 @@ trends:
   noise_sd: 1.5
   shift_months: [2026-04, 2026-10]    # the theme drift ramps linearly over these months, then holds
   drift:                              # index points of drift by the end of the ramp, per market and keyword-map theme
-    US: {balance: 16, mindful_indulgence: 18, self_permission: 14, treat_occasion: 0, restriction: -14, wellness: 10, self_care: 0}
-    GB: {balance: 0, mindful_indulgence: 0, self_permission: -2, treat_occasion: -16, restriction: 16, wellness: 4, self_care: 0}
+    US: {balance: 16, mindful_indulgence: 18, self_permission: 14, treat_occasion: 0, restriction: -14, wellness: 10, self_care: 0, on_the_go: 14}
+    GB: {balance: 0, mindful_indulgence: 0, self_permission: -2, treat_occasion: -16, restriction: 16, wellness: 4, self_care: 0, on_the_go: 0}
   seasonality:                        # extra index points by calendar month, per theme (applied in every year)
     treat_occasion: {2: 12, 10: 4, 11: 6, 12: 22}     # Valentine's, Halloween, the holidays
     self_permission: {2: 6, 12: 10}
@@ -215,6 +215,7 @@ social:
     before: {treat_occasion: 0.34, balance: 0.10, restriction: 0.16, values: 0.12, self_care: 0.15, wellness: 0.13}
     after:  {treat_occasion: 0.34, balance: 0.26, restriction: 0.05, values: 0.07, self_care: 0.04, wellness: 0.24}
   shift_months: [2026-07, 2026-10]
+  ritual_posts: {before: 1, after: 7, id_start: 900000}   # HS02 nostalgia / 'no time' talk, own stream (posts per month)
   sentiment:                          # positive, neutral, negative
     treat_occasion: [0.75, 0.15, 0.10]
     balance: [0.65, 0.25, 0.10]
@@ -222,5 +223,6 @@ social:
     values: [0.60, 0.25, 0.15]
     self_care: [0.70, 0.20, 0.10]
     wellness: [0.55, 0.30, 0.15]
+    ritual: [0.45, 0.30, 0.25]          # nostalgic, often wistful
   link_days: 14                       # a social web visit came from a brand or influencer post published up to 14 days before
   influencers: [Mia Rivera, Jordan Blake, Priya Shah, Leo Martins, Ava Chen, Sam Okafor]

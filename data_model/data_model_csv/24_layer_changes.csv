@@ -21,7 +21,7 @@ Curated -> Signals / Golden,consent,15,10,,,,,,5,0.667
 Curated -> Signals / Golden,contact_point,24,13,,,,,,11,0.542
 Curated -> Signals / Golden,customer_content_theme_monthly,9,5,,,,,,4,0.556
 Curated -> Signals / Golden,customer_identity_map,13,6,,,,,,7,0.462
-Curated -> Signals / Golden,customer_purchase_mix_monthly,9,9,,,,,,0,1.0
+Curated -> Signals / Golden,customer_purchase_mix_monthly,10,10,,,,,,0,1.0
 Curated -> Signals / Golden,customer_purchase_monthly,28,22,,,,,,6,0.786
 Curated -> Signals / Golden,customer_registry,9,9,,,,,,0,1.0
 Curated -> Signals / Golden,customer_service_monthly,20,15,,,,,,5,0.75
@@ -34,7 +34,7 @@ Curated -> Signals / Golden,identity_link,14,14,,,,,,0,1.0
 Curated -> Signals / Golden,individual,21,14,,,,,,7,0.667
 Curated -> Signals / Golden,login,17,4,,,,,,13,0.235
 Curated -> Signals / Golden,loyalty_membership,17,8,,,,,,9,0.471
-Curated -> Signals / Golden,product,20,8,,,,,,12,0.4
+Curated -> Signals / Golden,product,20,9,,,,,,11,0.45
 Curated -> Signals / Golden,product_claim,7,3,,,,,,4,0.429
 Curated -> Signals / Golden,profile_attribute,13,7,,,,,,6,0.538
 Curated -> Signals / Golden,sales_order,24,14,,,,,,10,0.583

@@ -9,7 +9,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Use case | Name | Positive profile | Look-alikes | Supported / partial / counter (positive profile) | Audience members |
 | --- | --- | --- | --- | --- | --- |
 | HS01 | Indulgence is being renegotiated | P01 Mindful Treater, P24 Chocolate Mindful Treater, P25 Gradual Rebalancer, P26 Family Rebalancer | P02 Cutting Back, P03 Treat & Values Juggler, P27 Wavering Treater, P16 Settled Loyalist, P17 Promo-Driven Family Shopper, P18 Anonymous Explorer, P19 Stocked-Out Family Shopper | 22 / 0 / 0 | 21 |
-| HS02 | A familiar ritual no longer fits | P09 Ritual Adapter | P10 Promo Pack Switcher, P17 Promo-Driven Family Shopper, P19 Stocked-Out Family Shopper | 10 / 0 / 0 | 10 |
+| HS02 | A familiar ritual no longer fits | P09 Ritual Adapter, P28 Breakfast on the Go, P29 Smaller Gatherings Host | P10 Promo Pack Switcher, P17 Promo-Driven Family Shopper, P19 Stocked-Out Family Shopper | 21 / 0 / 0 | 21 |
 | HS03 | A new routine is taking hold | P11 Routine Builder | P12 One-off Browser, P18 Anonymous Explorer | 10 / 0 / 0 | 10 |
 | HS04 | Values are entering everyday choice | P04 Values-Led Switcher | P05 Claim-Curious Browser, P18 Anonymous Explorer | 10 / 0 / 0 | 10 |
 | HS05 | An old favourite is being reconsidered | P15 Fading Favourite | P19 Stocked-Out Family Shopper, P20 Service-Hit Shopper | 10 / 0 / 0 | 10 |
@@ -46,7 +46,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=11.0; window(indulgent_orders)=6.0; window(indulgent_units)=12.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.5758 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6234 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.6667 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=6.0; window(theme_views_balance)=6.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -89,7 +89,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=5.0; window(indulgent_orders)=7.0; window(indulgent_units)=16.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6042 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6518 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.8571 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=9.0; window(theme_views_balance)=3.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=1.0; window(care_suitability_questions)=0.0 | **yes** |
@@ -131,7 +131,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=10.0; window(indulgent_orders)=7.0; window(indulgent_units)=11.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.2758 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3234 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.381 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=5.0; window(theme_views_balance)=1.0; window(theme_views_wellness)=1.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -174,7 +174,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=16.0; window(indulgent_orders)=7.0; window(indulgent_units)=25.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3467 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3943 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=1.0 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=6.0; window(theme_views_balance)=2.0; window(theme_views_wellness)=4.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -255,7 +255,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=8.0; window(indulgent_orders)=4.0; window(indulgent_units)=8.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6667 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.7143 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=1.0; window(theme_views_balance)=4.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -298,7 +298,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=17.0; window(indulgent_orders)=4.0; window(indulgent_units)=6.0 | no |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.1176 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.07 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=1.0 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=4.0; window(theme_views_balance)=3.0; window(theme_views_wellness)=3.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -315,7 +315,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 - **What looks like the signal:** Changing co-purchase pattern: treats bought alongside balance products; Repeated movement between indulgence; occasion and nutrition content; Return visits without a settled path; Continued treat-category purchasing; Growth in balance / mindful indulgence language with stable interest in treat occasions; Conversation combining enjoyment and balance rather than restriction.
 - **Why it reads differently:** Treats replaced by better-for-you products (keep-out: not 'consumers want lower-sugar cookies') (counter evidence).
-- **Result:** HS01 status **counter**; need state HS02 (partial, confidence low); not in the use case's audience.
+- **Result:** HS01 status **counter**; need state HS05 (partial, confidence low); not in the use case's audience.
 - **Across the profile's 3 customers:** counter 3.
 
 **Story (P16 Settled Loyalist):** Same products at the same rhythm in baseline and window; only the US calendar moves their basket (holiday items). Population baseline for the seasonal adjustment of the signal rules (step 4).
@@ -335,7 +335,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=5.0; window(indulgent_orders)=5.0; window(indulgent_units)=7.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.0953 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.1429 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -372,7 +372,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=3.0; window(indulgent_orders)=3.0; window(indulgent_units)=10.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.3333 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.2857 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=None | unknown |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -444,7 +444,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=12.0; window(indulgent_orders)=9.0; window(indulgent_units)=21.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.0 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.0476 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -477,23 +477,95 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
 | Orders with a family pack (threshold 2: one cancelled or missed order is noise, not a decline) (`family_pack_orders`) | 5 | 0 | stopped |
+| Units of the brands bought in family packs in the baseline: baseline in any format, window in other formats (the ritual kept in a new form) (`ritual_brand_units`) | 7 | 10 | rising |
 | Occasion-ideas content views (`occasion_content_views`) | 0 | 6 | new |
+| Packaging complaints about large packs (`care_large_pack_complaints`) | 0 | 1 | new |
 | Orders with a mini or single snack pack (`small_format_snack_orders`) | 0 | 8 | new |
 | Orders containing an indulgent product (`indulgent_orders`) | 5 | 8 | rising |
-| Packaging complaints about large packs (`care_large_pack_complaints`) | 0 | 1 | new |
+| Indulgent (treat) units bought (`indulgent_units`) | 7 | 20 | rising |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
-| HS02_ORD_FAMILY_PACK_DECLINE | orders | core | direction(family_pack_orders)=stopped | **yes** |
-| HS02_WEB_OCCASION_SHIFT | web | core | direction(occasion_content_views)=new; window(occasion_content_views)=6.0 | **yes** |
+| HS02_ORD_FAMILY_PACK_DECLINE | orders | core | baseline(family_pack_orders)=5.0; window(family_pack_orders)=0.0 | **yes** |
+| HS02_ORD_RITUAL_BRAND_KEPT | orders | core | baseline(ritual_brand_units)=7.0; window(ritual_brand_units)=10.0 | **yes** |
+| HS02_WEB_OCCASION_SHIFT | web | core | window(occasion_content_views)=6.0; direction(occasion_content_views)=new | **yes** |
+| HS02_CARE_LARGE_PACK_FIT | care | core | window(care_large_pack_complaints)=1.0 | **yes** |
 | HS02_ORD_SMALL_FORMAT_TRIAL | orders | supporting | direction(small_format_snack_orders)=new | **yes** |
 | HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=rising | **yes** |
+| HS02_MARKET_ON_THE_GO | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS02_SOCIAL_RITUAL_TALK | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS02_COUNTER_CATEGORY_EXIT | orders | counter | baseline(indulgent_units)=7.0; window(indulgent_units)=20.0 | no |
 | HS02_COUNTER_PROMO_DRIVEN | orders | counter | window(promotion_order_share)=0.0; direction(family_pack_orders)=stopped | no |
-| HS02_CARE_LARGE_PACK_FIT | care | supporting | baseline(care_large_pack_complaints)=0; window(care_large_pack_complaints)=1.0 | **yes** |
 
-- **Hidden signal in the data:** The big-pack version of the ritual is bought less; Attention moves to occasion ideas (how to keep the ritual); First mini or single snack packs; The category stays: the ritual adapts rather than ends; Complaints that the large pack no longer fits (too much, goes stale): the ritual's format no longer works.
+- **Hidden signal in the data:** The established format (the family pack) is bought less: lower frequency in the traditional format; The ritual's brand is still bought, in another format: the meaning stays while the form changes; Engagement with the occasion (lifestyle) holds or grows: usage ideas and alternate occasions; Service language about a changed use context (the pack is too big, does not reseal), not simple dissatisfaction; First mini or single snack packs; The category stays: the ritual adapts rather than ends; A stable category with rising interest in faster, smaller, portable or alternate-occasion expressions (Trends); Language of nostalgia or ritual alongside 'no time' or 'not like it used to be' (Sprinklr).
 - **Result:** HS02 status **supported**; need state HS02 (supported, confidence high); member of **Ritual adapters** (`hs02_ritual_adapters`), activatable, channels email; sms; web.
 - **Across the profile's 10 customers:** supported 10.
+
+**Story (P28 Breakfast on the Go):** The weekend family breakfast with a belVita 12-pack on the table was the ritual. Weekdays got busier: the 12-pack goes stale before it is finished, and belVita is now eaten as single packs on the commute. Attention moves to breakfast-on-the-go ideas. Same brand, same meaning (a proper start to the day), a new form. Not indulgence: HS02 is about the ritual, not about treats. No promotion behind it.
+
+#### Example: P28 Breakfast on the Go (positive), user 1
+
+- **Customer:** `cus_3fa25a06d43154588ed3138757349db4` (source 00380000P28U001; persona loyal premium buyer; known customer, market US, top category cookies, 7 orders and 6 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Orders with a family pack (threshold 2: one cancelled or missed order is noise, not a decline) (`family_pack_orders`) | 6 | 0 | stopped |
+| Units of the brands bought in family packs in the baseline: baseline in any format, window in other formats (the ritual kept in a new form) (`ritual_brand_units`) | 6 | 24 | rising |
+| Occasion-ideas content views (`occasion_content_views`) | 1 | 8 | rising |
+| Packaging complaints about large packs (`care_large_pack_complaints`) | 0 | 1 | new |
+| Orders with a mini or single snack pack (`small_format_snack_orders`) | 0 | 7 | new |
+| Orders containing an indulgent product (`indulgent_orders`) | 0 | 1 | new |
+| Indulgent (treat) units bought (`indulgent_units`) | 0 | 1 | new |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS02_ORD_FAMILY_PACK_DECLINE | orders | core | baseline(family_pack_orders)=6.0; window(family_pack_orders)=0.0 | **yes** |
+| HS02_ORD_RITUAL_BRAND_KEPT | orders | core | baseline(ritual_brand_units)=6.0; window(ritual_brand_units)=24.0 | **yes** |
+| HS02_WEB_OCCASION_SHIFT | web | core | window(occasion_content_views)=8.0; direction(occasion_content_views)=rising | **yes** |
+| HS02_CARE_LARGE_PACK_FIT | care | core | window(care_large_pack_complaints)=1.0 | **yes** |
+| HS02_ORD_SMALL_FORMAT_TRIAL | orders | supporting | direction(small_format_snack_orders)=new | **yes** |
+| HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=new | **yes** |
+| HS02_MARKET_ON_THE_GO | market | supporting | market=US; cookies=yes | **yes** |
+| HS02_SOCIAL_RITUAL_TALK | market | supporting | market=US; cookies=yes | **yes** |
+| HS02_COUNTER_CATEGORY_EXIT | orders | counter | baseline(indulgent_units)=0.0; window(indulgent_units)=1.0 | no |
+| HS02_COUNTER_PROMO_DRIVEN | orders | counter | window(promotion_order_share)=0.0; direction(family_pack_orders)=stopped | no |
+
+- **Hidden signal in the data:** The established format (the family pack) is bought less: lower frequency in the traditional format; The ritual's brand is still bought, in another format: the meaning stays while the form changes; Engagement with the occasion (lifestyle) holds or grows: usage ideas and alternate occasions; Service language about a changed use context (the pack is too big, does not reseal), not simple dissatisfaction; First mini or single snack packs; The category stays: the ritual adapts rather than ends; A stable category with rising interest in faster, smaller, portable or alternate-occasion expressions (Trends); Language of nostalgia or ritual alongside 'no time' or 'not like it used to be' (Sprinklr).
+- **Result:** HS02 status **supported**; need state HS02 (supported, confidence high); member of **Ritual adapters** (`hs02_ritual_adapters`), activatable, channels email; sms; web.
+- **Across the profile's 6 customers:** supported 6.
+
+**Story (P29 Smaller Gatherings Host):** Hosting was the ritual: an Oreo Party pack for the weekend get-together. The gatherings are smaller and more often now, so the party pack is too much and does not keep once opened; regular Oreo sharing packs replace it, and attention moves to ideas for smaller get-togethers. Same brand, same reason (having people over), a new form.
+
+#### Example: P29 Smaller Gatherings Host (positive), user 1
+
+- **Customer:** `cus_759f935dfba55b158e1e136aa7de19d2` (source 00380000P29U001; persona brand advocate; known customer, market US, top category cookies, 7 orders and 7 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Orders with a family pack (threshold 2: one cancelled or missed order is noise, not a decline) (`family_pack_orders`) | 5 | 0 | stopped |
+| Units of the brands bought in family packs in the baseline: baseline in any format, window in other formats (the ritual kept in a new form) (`ritual_brand_units`) | 8 | 11 | rising |
+| Occasion-ideas content views (`occasion_content_views`) | 0 | 3 | new |
+| Packaging complaints about large packs (`care_large_pack_complaints`) | 0 | 1 | new |
+| Orders with a mini or single snack pack (`small_format_snack_orders`) | 0 | 1 | new |
+| Orders containing an indulgent product (`indulgent_orders`) | 5 | 7 | rising |
+| Indulgent (treat) units bought (`indulgent_units`) | 8 | 14 | rising |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS02_ORD_FAMILY_PACK_DECLINE | orders | core | baseline(family_pack_orders)=5.0; window(family_pack_orders)=0.0 | **yes** |
+| HS02_ORD_RITUAL_BRAND_KEPT | orders | core | baseline(ritual_brand_units)=8.0; window(ritual_brand_units)=11.0 | **yes** |
+| HS02_WEB_OCCASION_SHIFT | web | core | window(occasion_content_views)=3.0; direction(occasion_content_views)=new | **yes** |
+| HS02_CARE_LARGE_PACK_FIT | care | core | window(care_large_pack_complaints)=1.0 | **yes** |
+| HS02_ORD_SMALL_FORMAT_TRIAL | orders | supporting | direction(small_format_snack_orders)=new | **yes** |
+| HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=rising | **yes** |
+| HS02_MARKET_ON_THE_GO | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS02_SOCIAL_RITUAL_TALK | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS02_COUNTER_CATEGORY_EXIT | orders | counter | baseline(indulgent_units)=8.0; window(indulgent_units)=14.0 | no |
+| HS02_COUNTER_PROMO_DRIVEN | orders | counter | window(promotion_order_share)=0.0; direction(family_pack_orders)=stopped | no |
+
+- **Hidden signal in the data:** The established format (the family pack) is bought less: lower frequency in the traditional format; The ritual's brand is still bought, in another format: the meaning stays while the form changes; Engagement with the occasion (lifestyle) holds or grows: usage ideas and alternate occasions; Service language about a changed use context (the pack is too big, does not reseal), not simple dissatisfaction; First mini or single snack packs; The category stays: the ritual adapts rather than ends; A stable category with rising interest in faster, smaller, portable or alternate-occasion expressions (Trends); Language of nostalgia or ritual alongside 'no time' or 'not like it used to be' (Sprinklr).
+- **Result:** HS02 status **supported**; need state HS02 (supported, confidence high); member of **Ritual adapters** (`hs02_ritual_adapters`), activatable, channels email; sms; web.
+- **Across the profile's 5 customers:** supported 5.
 
 **Story (P10 Promo Pack Switcher):** The same pack change as P09, but the promotion calendar explains it: family packs on the summer FAMILY20 weekends, sharing and mini packs on the autumn ones. No occasion content.
 
@@ -504,20 +576,26 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
 | Orders with a family pack (threshold 2: one cancelled or missed order is noise, not a decline) (`family_pack_orders`) | 4 | 0 | stopped |
+| Units of the brands bought in family packs in the baseline: baseline in any format, window in other formats (the ritual kept in a new form) (`ritual_brand_units`) | 6 | 9 | rising |
 | Orders with a mini or single snack pack (`small_format_snack_orders`) | 0 | 3 | new |
 | Orders containing an indulgent product (`indulgent_orders`) | 4 | 4 | stable |
+| Indulgent (treat) units bought (`indulgent_units`) | 6 | 8 | stable |
 | Share of orders with a promotion code (`promotion_order_share`) | 1 | 1 | stable |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
-| HS02_ORD_FAMILY_PACK_DECLINE | orders | core | direction(family_pack_orders)=stopped | **yes** |
-| HS02_WEB_OCCASION_SHIFT | web | core | direction(occasion_content_views)=no_activity; window(occasion_content_views)=0.0 | no |
+| HS02_ORD_FAMILY_PACK_DECLINE | orders | core | baseline(family_pack_orders)=4.0; window(family_pack_orders)=0.0 | **yes** |
+| HS02_ORD_RITUAL_BRAND_KEPT | orders | core | baseline(ritual_brand_units)=6.0; window(ritual_brand_units)=9.0 | **yes** |
+| HS02_WEB_OCCASION_SHIFT | web | core | window(occasion_content_views)=0.0; direction(occasion_content_views)=no_activity | no |
+| HS02_CARE_LARGE_PACK_FIT | care | core | window(care_large_pack_complaints)=0 | no |
 | HS02_ORD_SMALL_FORMAT_TRIAL | orders | supporting | direction(small_format_snack_orders)=new | **yes** |
 | HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=stable | **yes** |
+| HS02_MARKET_ON_THE_GO | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS02_SOCIAL_RITUAL_TALK | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS02_COUNTER_CATEGORY_EXIT | orders | counter | baseline(indulgent_units)=6.0; window(indulgent_units)=8.0 | no |
 | HS02_COUNTER_PROMO_DRIVEN | orders | counter | window(promotion_order_share)=1.0; direction(family_pack_orders)=stopped | **yes** |
-| HS02_CARE_LARGE_PACK_FIT | care | supporting | baseline(care_large_pack_complaints)=0; window(care_large_pack_complaints)=0 | no |
 
-- **What looks like the signal:** The big-pack version of the ritual is bought less; First mini or single snack packs; The category stays: the ritual adapts rather than ends.
+- **What looks like the signal:** The established format (the family pack) is bought less: lower frequency in the traditional format; The ritual's brand is still bought, in another format: the meaning stays while the form changes; First mini or single snack packs; The category stays: the ritual adapts rather than ends; A stable category with rising interest in faster, smaller, portable or alternate-occasion expressions (Trends); Language of nostalgia or ritual alongside 'no time' or 'not like it used to be' (Sprinklr).
 - **Why it reads differently:** The format change follows the promotion calendar (counter evidence).
 - **Result:** HS02 status **counter**; need state none (-, confidence none); not in the use case's audience.
 - **Across the profile's 10 customers:** counter 10.
@@ -531,21 +609,27 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
 | Orders with a family pack (threshold 2: one cancelled or missed order is noise, not a decline) (`family_pack_orders`) | 3 | 3 | stable |
+| Units of the brands bought in family packs in the baseline: baseline in any format, window in other formats (the ritual kept in a new form) (`ritual_brand_units`) | 6 | 4 | declining |
 | Orders containing an indulgent product (`indulgent_orders`) | 2 | 3 | rising |
+| Indulgent (treat) units bought (`indulgent_units`) | 3 | 10 | rising |
 | Share of orders with a promotion code (`promotion_order_share`) | 1 | 0.6667 | declining |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
-| HS02_ORD_FAMILY_PACK_DECLINE | orders | core | direction(family_pack_orders)=stable | no |
-| HS02_WEB_OCCASION_SHIFT | web | core | direction(occasion_content_views)=no_activity; window(occasion_content_views)=0.0 | no |
+| HS02_ORD_FAMILY_PACK_DECLINE | orders | core | baseline(family_pack_orders)=3.0; window(family_pack_orders)=3.0 | no |
+| HS02_ORD_RITUAL_BRAND_KEPT | orders | core | baseline(ritual_brand_units)=6.0; window(ritual_brand_units)=4.0 | **yes** |
+| HS02_WEB_OCCASION_SHIFT | web | core | window(occasion_content_views)=0.0; direction(occasion_content_views)=no_activity | no |
+| HS02_CARE_LARGE_PACK_FIT | care | core | window(care_large_pack_complaints)=0 | no |
 | HS02_ORD_SMALL_FORMAT_TRIAL | orders | supporting | direction(small_format_snack_orders)=no_activity | no |
 | HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=rising | **yes** |
+| HS02_MARKET_ON_THE_GO | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS02_SOCIAL_RITUAL_TALK | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS02_COUNTER_CATEGORY_EXIT | orders | counter | baseline(indulgent_units)=3.0; window(indulgent_units)=10.0 | no |
 | HS02_COUNTER_PROMO_DRIVEN | orders | counter | window(promotion_order_share)=0.6667; direction(family_pack_orders)=stable | no |
-| HS02_CARE_LARGE_PACK_FIT | care | supporting | baseline(care_large_pack_complaints)=0; window(care_large_pack_complaints)=0 | no |
 
-- **What looks like the signal:** The category stays: the ritual adapts rather than ends.
+- **What looks like the signal:** The ritual's brand is still bought, in another format: the meaning stays while the form changes; The category stays: the ritual adapts rather than ends; A stable category with rising interest in faster, smaller, portable or alternate-occasion expressions (Trends); Language of nostalgia or ritual alongside 'no time' or 'not like it used to be' (Sprinklr).
 - **Result:** HS02 status **none**; need state none (-, confidence none); not in the use case's audience.
-- **Across the profile's 10 customers:** none 7, counter 3.
+- **Across the profile's 10 customers:** none 8, counter 2.
 
 **Story (P19 Stocked-Out Family Shopper):** Buys the family cookie pack every order in both periods. In the window the pack is out of stock for six weeks (config stockouts, 2026-08-10..2026-09-20): the warehouse ships two sharing packs instead, or refunds the line. Shipped products show the family pack falling; what the customer ordered does not change. No Hidden Signal may fire.
 
@@ -556,19 +640,25 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
 | Orders with a family pack (threshold 2: one cancelled or missed order is noise, not a decline) (`family_pack_orders`) | 9 | 9 | stable |
+| Units of the brands bought in family packs in the baseline: baseline in any format, window in other formats (the ritual kept in a new form) (`ritual_brand_units`) | 11 | 5 | declining |
 | Orders with a mini or single snack pack (`small_format_snack_orders`) | 0 | 3 | new |
 | Orders containing an indulgent product (`indulgent_orders`) | 9 | 9 | stable |
+| Indulgent (treat) units bought (`indulgent_units`) | 12 | 21 | rising |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
-| HS02_ORD_FAMILY_PACK_DECLINE | orders | core | direction(family_pack_orders)=stable | no |
-| HS02_WEB_OCCASION_SHIFT | web | core | direction(occasion_content_views)=no_activity; window(occasion_content_views)=0.0 | no |
+| HS02_ORD_FAMILY_PACK_DECLINE | orders | core | baseline(family_pack_orders)=9.0; window(family_pack_orders)=9.0 | no |
+| HS02_ORD_RITUAL_BRAND_KEPT | orders | core | baseline(ritual_brand_units)=11.0; window(ritual_brand_units)=5.0 | no |
+| HS02_WEB_OCCASION_SHIFT | web | core | window(occasion_content_views)=0.0; direction(occasion_content_views)=no_activity | no |
+| HS02_CARE_LARGE_PACK_FIT | care | core | window(care_large_pack_complaints)=0 | no |
 | HS02_ORD_SMALL_FORMAT_TRIAL | orders | supporting | direction(small_format_snack_orders)=new | **yes** |
 | HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=stable | **yes** |
+| HS02_MARKET_ON_THE_GO | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS02_SOCIAL_RITUAL_TALK | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS02_COUNTER_CATEGORY_EXIT | orders | counter | baseline(indulgent_units)=12.0; window(indulgent_units)=21.0 | no |
 | HS02_COUNTER_PROMO_DRIVEN | orders | counter | window(promotion_order_share)=0.0; direction(family_pack_orders)=stable | no |
-| HS02_CARE_LARGE_PACK_FIT | care | supporting | baseline(care_large_pack_complaints)=0.0; window(care_large_pack_complaints)=0 | no |
 
-- **What looks like the signal:** First mini or single snack packs; The category stays: the ritual adapts rather than ends.
+- **What looks like the signal:** First mini or single snack packs; The category stays: the ritual adapts rather than ends; A stable category with rising interest in faster, smaller, portable or alternate-occasion expressions (Trends); Language of nostalgia or ritual alongside 'no time' or 'not like it used to be' (Sprinklr).
 - **Result:** HS02 status **none**; need state HS04 (partial, confidence low); not in the use case's audience.
 - **Across the profile's 10 customers:** none 10.
 
@@ -1048,7 +1138,7 @@ These profiles look like several signals at once but should reach none of them: 
 Same products at the same rhythm in baseline and window; only the US calendar moves their basket (holiday items). Population baseline for the seasonal adjustment of the signal rules (step 4).
 
 - **Customer:** `cus_59c040a1fbf457ef8f17f9fa7749d48d` (source 00380000P16U001, user 1; known, top category chocolate)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS06_SOCIAL_NICHE_TALK, HS07_ORD_OCCASION_KEPT, HS10_ORD_BASKET_SHIFT
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS06_SOCIAL_NICHE_TALK, HS07_ORD_OCCASION_KEPT, HS10_ORD_BASKET_SHIFT
 - **Result:** LOYA active; need state none (confidence none); in no audience.
 
 ### P17 Promo-Driven Family Shopper
@@ -1056,7 +1146,7 @@ Same products at the same rhythm in baseline and window; only the US calendar mo
 Buys family and sharing packs when FAMILY20 runs (holiday promotions), little in between, in both periods. Population baseline for the seasonal adjustment; the contrast case for promotion-explained change (HS02 later).
 
 - **Customer:** `cus_a5558161e6a35f69a71feb9bf9ff5ceb` (source 00380000P17U001, user 1; known, top category cookies)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_UNSETTLED_RETURNS, HS02_ORD_CATEGORY_KEPT, HS04_ORD_SPEND_HELD, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS06_SOCIAL_NICHE_TALK, HS07_ORD_OCCASION_KEPT, HS10_ORD_BASKET_SHIFT; counter: HS01_COUNTER_PROMO
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_UNSETTLED_RETURNS, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_RITUAL_BRAND_KEPT, HS02_SOCIAL_RITUAL_TALK, HS04_ORD_SPEND_HELD, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS06_SOCIAL_NICHE_TALK, HS07_ORD_OCCASION_KEPT, HS10_ORD_BASKET_SHIFT; counter: HS01_COUNTER_PROMO
 - **Result:** LOYA active, HS01 counter; need state none (confidence none); in no audience.
 
 ### P18 Anonymous Explorer
@@ -1072,7 +1162,7 @@ Browsers that read HS01-like content mixes (indulgence, balance, portions) and n
 Buys the family cookie pack every order in both periods. In the window the pack is out of stock for six weeks (config stockouts, 2026-08-10..2026-09-20): the warehouse ships two sharing packs instead, or refunds the line. Shipped products show the family pack falling; what the customer ordered does not change. No Hidden Signal may fire.
 
 - **Customer:** `cus_50ba019d3a7f595c9c66994cd6cdeb0e` (source 00380000P19U001, user 1; known, top category cookies)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS04_ORD_CLAIM_SHIFT, HS04_ORD_SPEND_HELD, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS06_SOCIAL_NICHE_TALK, HS07_ORD_OCCASION_KEPT
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS04_ORD_CLAIM_SHIFT, HS04_ORD_SPEND_HELD, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS06_SOCIAL_NICHE_TALK, HS07_ORD_OCCASION_KEPT
 - **Result:** LOYA active, HS04 partial; need state HS04 (confidence low); in no audience.
 
 ### P20 Service-Hit Shopper
@@ -1080,5 +1170,5 @@ Buys the family cookie pack every order in both periods. In the window the pack 
 Looks like P15 on orders and web: a chocolate favourite bought less while the content continues. But the window brings repeated delivery failures, each reported to care and refunded. Buying less is explained by the service, not by reconsidering the favourite: the counter evidence must stop HS05.
 
 - **Customer:** `cus_edb2a6999dd15fdfb81c11beb4acdf93` (source 00380000P20U001, user 1; known, top category chocolate)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_THEME_MIX, HS01_WEB_UNSETTLED_RETURNS, HS02_ORD_SMALL_FORMAT_TRIAL, HS04_ORD_CLAIM_SHIFT, HS05_ORD_FAVOURITE_DECLINING, HS05_WEB_ATTACHMENT_KEPT, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_ORD_OCCASION_KEPT, HS07_WEB_TRADITION_CONTENT; counter: HS05_COUNTER_SERVICE_FAILURE
-- **Result:** LOYA active, HS04 partial, HS05 counter, HS07 partial; need state HS07 (confidence low); in no audience.
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_THEME_MIX, HS01_WEB_UNSETTLED_RETURNS, HS02_MARKET_ON_THE_GO, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS04_ORD_CLAIM_SHIFT, HS05_ORD_FAVOURITE_DECLINING, HS05_WEB_ATTACHMENT_KEPT, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_ORD_OCCASION_KEPT, HS07_WEB_TRADITION_CONTENT; counter: HS02_COUNTER_CATEGORY_EXIT, HS05_COUNTER_SERVICE_FAILURE
+- **Result:** LOYA active, HS02 counter, HS04 partial, HS05 counter, HS07 partial; need state HS07 (confidence low); in no audience.

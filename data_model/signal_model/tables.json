@@ -71,12 +71,13 @@
     },
     "customer_purchase_mix_monthly": {
       "domain": "signals",
-      "description": "Per customer per month, units and orders by category x indulgence tier x pack size (the pack-mix view).",
-      "grain": "one row per customer_id x month x category x indulgence_tier x pack_size",
+      "description": "Per customer per month, units and orders by category x brand x indulgence tier x pack size (the pack-mix view; brand for HS02's ritual brand).",
+      "grain": "one row per customer_id x month x category x brand x indulgence_tier x pack_size",
       "primary_key": [
         "customer_id",
         "month",
         "category",
+        "brand",
         "indulgence_tier",
         "pack_size"
       ],

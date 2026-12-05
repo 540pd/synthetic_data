@@ -169,7 +169,7 @@ for o in sorted(rd("commerce/sales_order.csv"), key=lambda o: o["ordered_at"]):
         b["units"] -= qty
         b["_as_of"] = max(b.get("_as_of", ""), o["as_of_date"])
         for l, p in ls:
-            mk = k + (p["category"], p["indulgence_tier"], p["pack_size"])
+            mk = k + (p["category"], p["brand"], p["indulgence_tier"], p["pack_size"])
             mix[mk]["units"] += num(l["quantity"])
             mix[mk]["spend"] += num(l["line_amount"])
             mix[mk]["_as_of"] = max(mix[mk].get("_as_of", ""), o["as_of_date"])
@@ -196,7 +196,7 @@ for o in sorted(rd("commerce/sales_order.csv"), key=lambda o: o["ordered_at"]):
     b["sourcing_claim_units"] += sum(num(l["quantity"]) for l, p in ls if p["product_id"] in sourcing)
     b["_as_of"] = max(b.get("_as_of", ""), o["as_of_date"])
     for l, p in ls:
-        mk = k + (p["category"], p["indulgence_tier"], p["pack_size"])
+        mk = k + (p["category"], p["brand"], p["indulgence_tier"], p["pack_size"])
         mix[mk]["units"] += num(l["quantity"])
         mix[mk]["spend"] += num(l["line_amount"])
         mix[mk]["_as_of"] = max(mix[mk].get("_as_of", ""), o["as_of_date"])
@@ -209,7 +209,7 @@ buy_rows = [{"customer_id": c, "month": m, **{x: int(b[x]) for x in COUNT_COLS},
                                   "sourcing_claim_units", "returned_units", "preference_returned_units", "out_of_stock_units")}, "refund_amount": round(b["refund_amount"], 2),
              "as_of_date": b["_as_of"]} for (c, m), b in sorted(buy.items())]
 base_cat = defaultdict(lambda: defaultdict(float))
-for (c, m, cat, _, _), v in mix.items():
+for (c, m, cat, _, _, _), v in mix.items():
     if m in BASELINE:
         base_cat[c][cat] += v["units"]
 FAVOURITE_SHARE = 0.6        # a clear favourite: at least 60% of the customer's baseline units
@@ -217,11 +217,11 @@ favourite = {c: max(v, key=lambda k: (v[k], k)) for c, v in base_cat.items()}
 favourite = {c: k for c, k in favourite.items() if base_cat[c][k] >= FAVOURITE_SHARE * sum(base_cat[c].values())}
 for r in buy_rows:
     fav = favourite.get(r["customer_id"])
-    r["favourite_category_orders"] = len(set().union(*[o for (c, m, cat, _, _), o in mix_orders.items()
+    r["favourite_category_orders"] = len(set().union(*[o for (c, m, cat, _, _, _), o in mix_orders.items()
                                                       if c == r["customer_id"] and m == r["month"] and cat == fav])) if fav else 0
-mix_rows = [{"customer_id": c, "month": m, "category": cat, "indulgence_tier": tier, "pack_size": pack, "orders": len(mix_orders[k]),
-             "units": v["units"], "spend": round(v["spend"], 2), "as_of_date": v["_as_of"]}
-            for k, v in sorted(mix.items()) for (c, m, cat, tier, pack) in [k]]
+mix_rows = [{"customer_id": c, "month": m, "category": cat, "brand": brand, "indulgence_tier": tier, "pack_size": pack,
+             "orders": len(mix_orders[k]), "units": v["units"], "spend": round(v["spend"], 2), "as_of_date": v["_as_of"]}
+            for k, v in sorted(mix.items()) for (c, m, cat, brand, tier, pack) in [k]]
 
 # ---------------------------------------------------------------- consumer care: service cases (Pega)
 PRODUCT_QUALITY_REASONS = {"taste_changed", "bloom"}     # the product itself disappointed
@@ -315,6 +315,15 @@ def period_value(ind, cust, months):
             return {k: v / tot for k, v in d.items()} if tot else None
         b, w = dist(BASELINE), dist(WINDOW)
         return None if b is None or w is None else round(sum(abs(b.get(k, 0) - w.get(k, 0)) for k in set(b) | set(w)) / 2, 4)
+    rb = re.fullmatch(r"ritual_brand\((\w+), (\w+) = (\w+), (\w+)\)", ind["formula"])
+    if rb:   # HS02: the brands bought in the established format (e.g. pack_size = family) in the baseline. Baseline: their
+        # units in any format; window: their units in other formats (the ritual's brand kept in a new form)
+        key, fld, est, val = rb.groups()
+        own = [r for r in TABLES[ind["source_table"]] if r["customer_id"] == cust]
+        ritual = {r[key] for r in own if r["month"] in BASELINE and r[fld] == est and num(r[val]) > 0}
+        if months == BASELINE:
+            return round(sum(num(r[val]) for r in own if r["month"] in BASELINE and r[key] in ritual), 2)
+        return round(sum(num(r[val]) for r in own if r["month"] in months and r[key] in ritual and r[fld] != est), 2)
     g = re.fullmatch(r"gap_return\((\w+), (\d+)\)", ind["formula"])
     if g:   # sequence over baseline + window: activity, then >= n consecutive empty months, then a return in the window
         if months == BASELINE:
@@ -415,7 +424,21 @@ def niche(rows):
     return d.get("wellness") == "rising" and d.get("restriction") != "rising"
 
 
-MARKET_RULE = {"HS01_MARKET_BALANCE_RISING": ("trends", None), "HS01_SOCIAL_BALANCE_TALK": ("talk", None),
+def on_the_go(rows):
+    """HS02 market context in one category (Trends): portable / on-the-go interest rising, treat occasions holding."""
+    d = defaultdict(list)
+    for r in rows:
+        d[r["primary_theme"]].append(r["theme_direction"])
+    return "rising" in d["on_the_go"] and all(x in ("stable", "rising") for x in d["treat_occasion"])
+
+
+def ritual_talk(rows):
+    """HS02 conversation in one category (Sprinklr): ritual nostalgia / 'no time' talk rising."""
+    return {r["signal_theme"]: r["theme_direction"] for r in rows}.get("ritual") == "rising"
+
+
+MARKET_RULE = {"HS02_MARKET_ON_THE_GO": ("trends", on_the_go), "HS02_SOCIAL_RITUAL_TALK": ("talk", ritual_talk),
+               "HS01_MARKET_BALANCE_RISING": ("trends", None), "HS01_SOCIAL_BALANCE_TALK": ("talk", None),
                "HS06_MARKET_NICHE_RISING": ("trends", niche), "HS06_SOCIAL_NICHE_TALK": ("talk", niche)}   # rule functions set below
 
 

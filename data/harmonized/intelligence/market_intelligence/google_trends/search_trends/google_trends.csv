@@ -99,6 +99,56 @@ as_of_date,keyword,market_code,magnitude,category,data_source,month,trend_score,
 2026-11-24,breakfast cereal,US,-1,Food & Drink,Google Trends export,2026-09-01,45,94,false
 2026-11-24,breakfast cereal,US,1,Food & Drink,Google Trends export,2026-10-01,46,95,false
 2026-11-24,breakfast cereal,US,-3,Food & Drink,Google Trends export,2026-11-01,50,90,true
+2026-11-24,breakfast on the go,GB,0,Biscuits & Cookies,Google Trends export,2024-11-01,50,91,false
+2026-11-24,breakfast on the go,GB,0,Biscuits & Cookies,Google Trends export,2024-12-01,50,93,false
+2026-11-24,breakfast on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-01-01,50,88,false
+2026-11-24,breakfast on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-02-01,52,95,false
+2026-11-24,breakfast on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-03-01,48,90,false
+2026-11-24,breakfast on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-04-01,56,96,false
+2026-11-24,breakfast on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-05-01,56,99,false
+2026-11-24,breakfast on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-06-01,64,99,false
+2026-11-24,breakfast on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-07-01,58,95,false
+2026-11-24,breakfast on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-08-01,51,93,false
+2026-11-24,breakfast on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-09-01,45,99,false
+2026-11-24,breakfast on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-10-01,49,99,false
+2026-11-24,breakfast on the go,GB,2,Biscuits & Cookies,Google Trends export,2025-11-01,53,93,false
+2026-11-24,breakfast on the go,GB,1,Biscuits & Cookies,Google Trends export,2025-12-01,49,94,false
+2026-11-24,breakfast on the go,GB,12,Biscuits & Cookies,Google Trends export,2026-01-01,47,100,false
+2026-11-24,breakfast on the go,GB,1,Biscuits & Cookies,Google Trends export,2026-02-01,49,96,false
+2026-11-24,breakfast on the go,GB,0,Biscuits & Cookies,Google Trends export,2026-03-01,50,90,false
+2026-11-24,breakfast on the go,GB,-5,Biscuits & Cookies,Google Trends export,2026-04-01,43,91,false
+2026-11-24,breakfast on the go,GB,-5,Biscuits & Cookies,Google Trends export,2026-05-01,40,94,false
+2026-11-24,breakfast on the go,GB,-4,Biscuits & Cookies,Google Trends export,2026-06-01,46,95,false
+2026-11-24,breakfast on the go,GB,0,Biscuits & Cookies,Google Trends export,2026-07-01,55,95,false
+2026-11-24,breakfast on the go,GB,4,Biscuits & Cookies,Google Trends export,2026-08-01,58,97,false
+2026-11-24,breakfast on the go,GB,-6,Biscuits & Cookies,Google Trends export,2026-09-01,53,93,false
+2026-11-24,breakfast on the go,GB,-6,Biscuits & Cookies,Google Trends export,2026-10-01,49,93,false
+2026-11-24,breakfast on the go,GB,2,Biscuits & Cookies,Google Trends export,2026-11-01,46,95,true
+2026-11-24,breakfast on the go,US,0,Biscuits & Cookies,Google Trends export,2024-11-01,50,73,false
+2026-11-24,breakfast on the go,US,0,Biscuits & Cookies,Google Trends export,2024-12-01,50,76,false
+2026-11-24,breakfast on the go,US,0,Biscuits & Cookies,Google Trends export,2025-01-01,50,74,false
+2026-11-24,breakfast on the go,US,0,Biscuits & Cookies,Google Trends export,2025-02-01,51,71,false
+2026-11-24,breakfast on the go,US,0,Biscuits & Cookies,Google Trends export,2025-03-01,46,73,false
+2026-11-24,breakfast on the go,US,0,Biscuits & Cookies,Google Trends export,2025-04-01,45,72,false
+2026-11-24,breakfast on the go,US,0,Biscuits & Cookies,Google Trends export,2025-05-01,51,77,false
+2026-11-24,breakfast on the go,US,0,Biscuits & Cookies,Google Trends export,2025-06-01,53,73,false
+2026-11-24,breakfast on the go,US,0,Biscuits & Cookies,Google Trends export,2025-07-01,55,74,false
+2026-11-24,breakfast on the go,US,0,Biscuits & Cookies,Google Trends export,2025-08-01,48,72,false
+2026-11-24,breakfast on the go,US,0,Biscuits & Cookies,Google Trends export,2025-09-01,47,71,false
+2026-11-24,breakfast on the go,US,0,Biscuits & Cookies,Google Trends export,2025-10-01,43,71,false
+2026-11-24,breakfast on the go,US,5,Biscuits & Cookies,Google Trends export,2025-11-01,51,78,false
+2026-11-24,breakfast on the go,US,2,Biscuits & Cookies,Google Trends export,2025-12-01,57,78,false
+2026-11-24,breakfast on the go,US,-2,Biscuits & Cookies,Google Trends export,2026-01-01,59,72,false
+2026-11-24,breakfast on the go,US,2,Biscuits & Cookies,Google Trends export,2026-02-01,52,73,false
+2026-11-24,breakfast on the go,US,0,Biscuits & Cookies,Google Trends export,2026-03-01,44,73,false
+2026-11-24,breakfast on the go,US,-3,Biscuits & Cookies,Google Trends export,2026-04-01,41,69,false
+2026-11-24,breakfast on the go,US,0,Biscuits & Cookies,Google Trends export,2026-05-01,47,77,false
+2026-11-24,breakfast on the go,US,4,Biscuits & Cookies,Google Trends export,2026-06-01,53,77,false
+2026-11-24,breakfast on the go,US,13,Biscuits & Cookies,Google Trends export,2026-07-01,67,87,false
+2026-11-24,breakfast on the go,US,15,Biscuits & Cookies,Google Trends export,2026-08-01,71,87,false
+2026-11-24,breakfast on the go,US,20,Biscuits & Cookies,Google Trends export,2026-09-01,78,91,false
+2026-11-24,breakfast on the go,US,29,Biscuits & Cookies,Google Trends export,2026-10-01,75,100,false
+2026-11-24,breakfast on the go,US,20,Biscuits & Cookies,Google Trends export,2026-11-01,75,98,true
 2026-11-24,chocolate gift box,GB,0,Chocolate,Google Trends export,2024-11-01,50,78,false
 2026-11-24,chocolate gift box,GB,0,Chocolate,Google Trends export,2024-12-01,50,100,false
 2026-11-24,chocolate gift box,GB,0,Chocolate,Google Trends export,2025-01-01,50,73,false
@@ -1249,6 +1299,56 @@ as_of_date,keyword,market_code,magnitude,category,data_source,month,trend_score,
 2026-11-24,portion control snacks,US,20,Biscuits & Cookies,Google Trends export,2026-09-01,73,95,false
 2026-11-24,portion control snacks,US,20,Biscuits & Cookies,Google Trends export,2026-10-01,70,96,false
 2026-11-24,portion control snacks,US,27,Biscuits & Cookies,Google Trends export,2026-11-01,70,100,true
+2026-11-24,quick snack ideas,GB,0,Food & Drink,Google Trends export,2024-11-01,50,93,false
+2026-11-24,quick snack ideas,GB,0,Food & Drink,Google Trends export,2024-12-01,50,95,false
+2026-11-24,quick snack ideas,GB,0,Food & Drink,Google Trends export,2025-01-01,50,95,false
+2026-11-24,quick snack ideas,GB,0,Food & Drink,Google Trends export,2025-02-01,53,94,false
+2026-11-24,quick snack ideas,GB,0,Food & Drink,Google Trends export,2025-03-01,49,92,false
+2026-11-24,quick snack ideas,GB,0,Food & Drink,Google Trends export,2025-04-01,50,97,false
+2026-11-24,quick snack ideas,GB,0,Food & Drink,Google Trends export,2025-05-01,51,96,false
+2026-11-24,quick snack ideas,GB,0,Food & Drink,Google Trends export,2025-06-01,54,94,false
+2026-11-24,quick snack ideas,GB,0,Food & Drink,Google Trends export,2025-07-01,52,96,false
+2026-11-24,quick snack ideas,GB,0,Food & Drink,Google Trends export,2025-08-01,47,91,false
+2026-11-24,quick snack ideas,GB,0,Food & Drink,Google Trends export,2025-09-01,45,93,false
+2026-11-24,quick snack ideas,GB,0,Food & Drink,Google Trends export,2025-10-01,47,97,false
+2026-11-24,quick snack ideas,GB,7,Food & Drink,Google Trends export,2025-11-01,56,100,false
+2026-11-24,quick snack ideas,GB,0,Food & Drink,Google Trends export,2025-12-01,58,95,false
+2026-11-24,quick snack ideas,GB,-3,Food & Drink,Google Trends export,2026-01-01,54,92,false
+2026-11-24,quick snack ideas,GB,4,Food & Drink,Google Trends export,2026-02-01,47,98,false
+2026-11-24,quick snack ideas,GB,4,Food & Drink,Google Trends export,2026-03-01,46,96,false
+2026-11-24,quick snack ideas,GB,0,Food & Drink,Google Trends export,2026-04-01,53,97,false
+2026-11-24,quick snack ideas,GB,-4,Food & Drink,Google Trends export,2026-05-01,50,92,false
+2026-11-24,quick snack ideas,GB,1,Food & Drink,Google Trends export,2026-06-01,49,95,false
+2026-11-24,quick snack ideas,GB,0,Food & Drink,Google Trends export,2026-07-01,45,96,false
+2026-11-24,quick snack ideas,GB,2,Food & Drink,Google Trends export,2026-08-01,49,93,false
+2026-11-24,quick snack ideas,GB,4,Food & Drink,Google Trends export,2026-09-01,51,97,false
+2026-11-24,quick snack ideas,GB,-2,Food & Drink,Google Trends export,2026-10-01,51,95,false
+2026-11-24,quick snack ideas,GB,-4,Food & Drink,Google Trends export,2026-11-01,53,96,true
+2026-11-24,quick snack ideas,US,0,Food & Drink,Google Trends export,2024-11-01,50,74,false
+2026-11-24,quick snack ideas,US,0,Food & Drink,Google Trends export,2024-12-01,50,76,false
+2026-11-24,quick snack ideas,US,0,Food & Drink,Google Trends export,2025-01-01,50,70,false
+2026-11-24,quick snack ideas,US,0,Food & Drink,Google Trends export,2025-02-01,48,73,false
+2026-11-24,quick snack ideas,US,0,Food & Drink,Google Trends export,2025-03-01,46,76,false
+2026-11-24,quick snack ideas,US,0,Food & Drink,Google Trends export,2025-04-01,55,78,false
+2026-11-24,quick snack ideas,US,0,Food & Drink,Google Trends export,2025-05-01,57,76,false
+2026-11-24,quick snack ideas,US,0,Food & Drink,Google Trends export,2025-06-01,55,73,false
+2026-11-24,quick snack ideas,US,0,Food & Drink,Google Trends export,2025-07-01,47,74,false
+2026-11-24,quick snack ideas,US,0,Food & Drink,Google Trends export,2025-08-01,44,74,false
+2026-11-24,quick snack ideas,US,0,Food & Drink,Google Trends export,2025-09-01,47,75,false
+2026-11-24,quick snack ideas,US,0,Food & Drink,Google Trends export,2025-10-01,51,75,false
+2026-11-24,quick snack ideas,US,3,Food & Drink,Google Trends export,2025-11-01,54,77,false
+2026-11-24,quick snack ideas,US,-3,Food & Drink,Google Trends export,2025-12-01,51,73,false
+2026-11-24,quick snack ideas,US,6,Food & Drink,Google Trends export,2026-01-01,51,76,false
+2026-11-24,quick snack ideas,US,1,Food & Drink,Google Trends export,2026-02-01,47,74,false
+2026-11-24,quick snack ideas,US,2,Food & Drink,Google Trends export,2026-03-01,52,78,false
+2026-11-24,quick snack ideas,US,3,Food & Drink,Google Trends export,2026-04-01,55,81,false
+2026-11-24,quick snack ideas,US,-2,Food & Drink,Google Trends export,2026-05-01,57,74,false
+2026-11-24,quick snack ideas,US,8,Food & Drink,Google Trends export,2026-06-01,55,81,false
+2026-11-24,quick snack ideas,US,13,Food & Drink,Google Trends export,2026-07-01,56,87,false
+2026-11-24,quick snack ideas,US,19,Food & Drink,Google Trends export,2026-08-01,69,93,false
+2026-11-24,quick snack ideas,US,20,Food & Drink,Google Trends export,2026-09-01,76,95,false
+2026-11-24,quick snack ideas,US,20,Food & Drink,Google Trends export,2026-10-01,77,95,false
+2026-11-24,quick snack ideas,US,23,Food & Drink,Google Trends export,2026-11-01,69,100,true
 2026-11-24,self care routine,GB,0,Beauty & Fitness,Google Trends export,2024-11-01,50,78,false
 2026-11-24,self care routine,GB,0,Beauty & Fitness,Google Trends export,2024-12-01,50,100,false
 2026-11-24,self care routine,GB,0,Beauty & Fitness,Google Trends export,2025-01-01,50,90,false
@@ -1299,6 +1399,56 @@ as_of_date,keyword,market_code,magnitude,category,data_source,month,trend_score,
 2026-11-24,self care routine,US,-3,Beauty & Fitness,Google Trends export,2026-09-01,48,84,false
 2026-11-24,self care routine,US,-3,Beauty & Fitness,Google Trends export,2026-10-01,50,83,false
 2026-11-24,self care routine,US,0,Beauty & Fitness,Google Trends export,2026-11-01,49,84,true
+2026-11-24,single serve chocolate,GB,0,Chocolate,Google Trends export,2024-11-01,50,100,false
+2026-11-24,single serve chocolate,GB,0,Chocolate,Google Trends export,2024-12-01,50,98,false
+2026-11-24,single serve chocolate,GB,0,Chocolate,Google Trends export,2025-01-01,50,98,false
+2026-11-24,single serve chocolate,GB,0,Chocolate,Google Trends export,2025-02-01,44,95,false
+2026-11-24,single serve chocolate,GB,0,Chocolate,Google Trends export,2025-03-01,45,96,false
+2026-11-24,single serve chocolate,GB,0,Chocolate,Google Trends export,2025-04-01,44,96,false
+2026-11-24,single serve chocolate,GB,0,Chocolate,Google Trends export,2025-05-01,48,96,false
+2026-11-24,single serve chocolate,GB,0,Chocolate,Google Trends export,2025-06-01,47,93,false
+2026-11-24,single serve chocolate,GB,0,Chocolate,Google Trends export,2025-07-01,48,95,false
+2026-11-24,single serve chocolate,GB,0,Chocolate,Google Trends export,2025-08-01,45,93,false
+2026-11-24,single serve chocolate,GB,0,Chocolate,Google Trends export,2025-09-01,50,97,false
+2026-11-24,single serve chocolate,GB,0,Chocolate,Google Trends export,2025-10-01,53,98,false
+2026-11-24,single serve chocolate,GB,-6,Chocolate,Google Trends export,2025-11-01,55,94,false
+2026-11-24,single serve chocolate,GB,0,Chocolate,Google Trends export,2025-12-01,53,98,false
+2026-11-24,single serve chocolate,GB,-2,Chocolate,Google Trends export,2026-01-01,50,96,false
+2026-11-24,single serve chocolate,GB,2,Chocolate,Google Trends export,2026-02-01,51,97,false
+2026-11-24,single serve chocolate,GB,-4,Chocolate,Google Trends export,2026-03-01,47,92,false
+2026-11-24,single serve chocolate,GB,2,Chocolate,Google Trends export,2026-04-01,49,98,false
+2026-11-24,single serve chocolate,GB,-1,Chocolate,Google Trends export,2026-05-01,46,95,false
+2026-11-24,single serve chocolate,GB,-1,Chocolate,Google Trends export,2026-06-01,50,92,false
+2026-11-24,single serve chocolate,GB,-7,Chocolate,Google Trends export,2026-07-01,42,88,false
+2026-11-24,single serve chocolate,GB,3,Chocolate,Google Trends export,2026-08-01,44,96,false
+2026-11-24,single serve chocolate,GB,-5,Chocolate,Google Trends export,2026-09-01,44,92,false
+2026-11-24,single serve chocolate,GB,-3,Chocolate,Google Trends export,2026-10-01,55,95,false
+2026-11-24,single serve chocolate,GB,0,Chocolate,Google Trends export,2026-11-01,53,94,true
+2026-11-24,single serve chocolate,US,0,Chocolate,Google Trends export,2024-11-01,50,76,false
+2026-11-24,single serve chocolate,US,0,Chocolate,Google Trends export,2024-12-01,50,82,false
+2026-11-24,single serve chocolate,US,0,Chocolate,Google Trends export,2025-01-01,50,73,false
+2026-11-24,single serve chocolate,US,0,Chocolate,Google Trends export,2025-02-01,54,79,false
+2026-11-24,single serve chocolate,US,0,Chocolate,Google Trends export,2025-03-01,46,79,false
+2026-11-24,single serve chocolate,US,0,Chocolate,Google Trends export,2025-04-01,51,75,false
+2026-11-24,single serve chocolate,US,0,Chocolate,Google Trends export,2025-05-01,47,75,false
+2026-11-24,single serve chocolate,US,0,Chocolate,Google Trends export,2025-06-01,47,76,false
+2026-11-24,single serve chocolate,US,0,Chocolate,Google Trends export,2025-07-01,45,74,false
+2026-11-24,single serve chocolate,US,0,Chocolate,Google Trends export,2025-08-01,50,79,false
+2026-11-24,single serve chocolate,US,0,Chocolate,Google Trends export,2025-09-01,54,79,false
+2026-11-24,single serve chocolate,US,0,Chocolate,Google Trends export,2025-10-01,55,75,false
+2026-11-24,single serve chocolate,US,-2,Chocolate,Google Trends export,2025-11-01,49,74,false
+2026-11-24,single serve chocolate,US,-6,Chocolate,Google Trends export,2025-12-01,45,76,false
+2026-11-24,single serve chocolate,US,2,Chocolate,Google Trends export,2026-01-01,45,75,false
+2026-11-24,single serve chocolate,US,-3,Chocolate,Google Trends export,2026-02-01,49,76,false
+2026-11-24,single serve chocolate,US,-4,Chocolate,Google Trends export,2026-03-01,51,75,false
+2026-11-24,single serve chocolate,US,-1,Chocolate,Google Trends export,2026-04-01,50,74,false
+2026-11-24,single serve chocolate,US,1,Chocolate,Google Trends export,2026-05-01,49,76,false
+2026-11-24,single serve chocolate,US,4,Chocolate,Google Trends export,2026-06-01,53,80,false
+2026-11-24,single serve chocolate,US,8,Chocolate,Google Trends export,2026-07-01,59,82,false
+2026-11-24,single serve chocolate,US,9,Chocolate,Google Trends export,2026-08-01,67,88,false
+2026-11-24,single serve chocolate,US,14,Chocolate,Google Trends export,2026-09-01,72,93,false
+2026-11-24,single serve chocolate,US,23,Chocolate,Google Trends export,2026-10-01,77,98,false
+2026-11-24,single serve chocolate,US,26,Chocolate,Google Trends export,2026-11-01,77,100,true
 2026-11-24,skincare routine,GB,0,Beauty & Fitness,Google Trends export,2024-11-01,50,90,false
 2026-11-24,skincare routine,GB,0,Beauty & Fitness,Google Trends export,2024-12-01,50,99,false
 2026-11-24,skincare routine,GB,0,Beauty & Fitness,Google Trends export,2025-01-01,50,99,false
@@ -1399,6 +1549,56 @@ as_of_date,keyword,market_code,magnitude,category,data_source,month,trend_score,
 2026-11-24,small indulgences,US,28,Chocolate,Google Trends export,2026-09-01,77,97,false
 2026-11-24,small indulgences,US,30,Chocolate,Google Trends export,2026-10-01,82,100,false
 2026-11-24,small indulgences,US,29,Chocolate,Google Trends export,2026-11-01,78,96,true
+2026-11-24,snacks on the go,GB,0,Biscuits & Cookies,Google Trends export,2024-11-01,50,94,false
+2026-11-24,snacks on the go,GB,0,Biscuits & Cookies,Google Trends export,2024-12-01,50,100,false
+2026-11-24,snacks on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-01-01,50,95,false
+2026-11-24,snacks on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-02-01,55,94,false
+2026-11-24,snacks on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-03-01,42,90,false
+2026-11-24,snacks on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-04-01,43,94,false
+2026-11-24,snacks on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-05-01,42,93,false
+2026-11-24,snacks on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-06-01,51,94,false
+2026-11-24,snacks on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-07-01,54,97,false
+2026-11-24,snacks on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-08-01,56,95,false
+2026-11-24,snacks on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-09-01,57,99,false
+2026-11-24,snacks on the go,GB,0,Biscuits & Cookies,Google Trends export,2025-10-01,52,93,false
+2026-11-24,snacks on the go,GB,2,Biscuits & Cookies,Google Trends export,2025-11-01,51,96,false
+2026-11-24,snacks on the go,GB,-8,Biscuits & Cookies,Google Trends export,2025-12-01,43,92,false
+2026-11-24,snacks on the go,GB,0,Biscuits & Cookies,Google Trends export,2026-01-01,47,95,false
+2026-11-24,snacks on the go,GB,-1,Biscuits & Cookies,Google Trends export,2026-02-01,45,93,false
+2026-11-24,snacks on the go,GB,9,Biscuits & Cookies,Google Trends export,2026-03-01,54,99,false
+2026-11-24,snacks on the go,GB,-1,Biscuits & Cookies,Google Trends export,2026-04-01,51,93,false
+2026-11-24,snacks on the go,GB,4,Biscuits & Cookies,Google Trends export,2026-05-01,56,97,false
+2026-11-24,snacks on the go,GB,-2,Biscuits & Cookies,Google Trends export,2026-06-01,47,92,false
+2026-11-24,snacks on the go,GB,-4,Biscuits & Cookies,Google Trends export,2026-07-01,48,93,false
+2026-11-24,snacks on the go,GB,-3,Biscuits & Cookies,Google Trends export,2026-08-01,42,92,false
+2026-11-24,snacks on the go,GB,-2,Biscuits & Cookies,Google Trends export,2026-09-01,50,97,false
+2026-11-24,snacks on the go,GB,-1,Biscuits & Cookies,Google Trends export,2026-10-01,49,92,false
+2026-11-24,snacks on the go,GB,3,Biscuits & Cookies,Google Trends export,2026-11-01,57,99,true
+2026-11-24,snacks on the go,US,0,Biscuits & Cookies,Google Trends export,2024-11-01,50,80,false
+2026-11-24,snacks on the go,US,0,Biscuits & Cookies,Google Trends export,2024-12-01,50,80,false
+2026-11-24,snacks on the go,US,0,Biscuits & Cookies,Google Trends export,2025-01-01,50,77,false
+2026-11-24,snacks on the go,US,0,Biscuits & Cookies,Google Trends export,2025-02-01,45,75,false
+2026-11-24,snacks on the go,US,0,Biscuits & Cookies,Google Trends export,2025-03-01,45,81,false
+2026-11-24,snacks on the go,US,0,Biscuits & Cookies,Google Trends export,2025-04-01,47,77,false
+2026-11-24,snacks on the go,US,0,Biscuits & Cookies,Google Trends export,2025-05-01,51,75,false
+2026-11-24,snacks on the go,US,0,Biscuits & Cookies,Google Trends export,2025-06-01,47,77,false
+2026-11-24,snacks on the go,US,0,Biscuits & Cookies,Google Trends export,2025-07-01,48,78,false
+2026-11-24,snacks on the go,US,0,Biscuits & Cookies,Google Trends export,2025-08-01,49,76,false
+2026-11-24,snacks on the go,US,0,Biscuits & Cookies,Google Trends export,2025-09-01,53,79,false
+2026-11-24,snacks on the go,US,0,Biscuits & Cookies,Google Trends export,2025-10-01,50,75,false
+2026-11-24,snacks on the go,US,0,Biscuits & Cookies,Google Trends export,2025-11-01,52,80,false
+2026-11-24,snacks on the go,US,-3,Biscuits & Cookies,Google Trends export,2025-12-01,49,77,false
+2026-11-24,snacks on the go,US,1,Biscuits & Cookies,Google Trends export,2026-01-01,53,78,false
+2026-11-24,snacks on the go,US,-1,Biscuits & Cookies,Google Trends export,2026-02-01,47,74,false
+2026-11-24,snacks on the go,US,-3,Biscuits & Cookies,Google Trends export,2026-03-01,49,78,false
+2026-11-24,snacks on the go,US,1,Biscuits & Cookies,Google Trends export,2026-04-01,47,78,false
+2026-11-24,snacks on the go,US,7,Biscuits & Cookies,Google Trends export,2026-05-01,56,82,false
+2026-11-24,snacks on the go,US,8,Biscuits & Cookies,Google Trends export,2026-06-01,60,85,false
+2026-11-24,snacks on the go,US,11,Biscuits & Cookies,Google Trends export,2026-07-01,67,89,false
+2026-11-24,snacks on the go,US,12,Biscuits & Cookies,Google Trends export,2026-08-01,66,88,false
+2026-11-24,snacks on the go,US,16,Biscuits & Cookies,Google Trends export,2026-09-01,68,95,false
+2026-11-24,snacks on the go,US,25,Biscuits & Cookies,Google Trends export,2026-10-01,68,100,false
+2026-11-24,snacks on the go,US,19,Biscuits & Cookies,Google Trends export,2026-11-01,71,99,true
 2026-11-24,sugar free candy,GB,0,Chocolate,Google Trends export,2024-11-01,50,75,false
 2026-11-24,sugar free candy,GB,0,Chocolate,Google Trends export,2024-12-01,50,75,false
 2026-11-24,sugar free candy,GB,0,Chocolate,Google Trends export,2025-01-01,50,100,false

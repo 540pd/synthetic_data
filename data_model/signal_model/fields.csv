@@ -66,6 +66,7 @@ customer_purchase_monthly,as_of_date,date,true,false,,sales_order.as_of_date,max
 customer_purchase_mix_monthly,customer_id,string,true,true,,sales_order.customer_id,customer of the order,Customer
 customer_purchase_mix_monthly,month,string,true,true,,sales_order.ordered_at,format(ordered_at; 'YYYY-MM'),Calendar month
 customer_purchase_mix_monthly,category,string,true,true,cookies;chocolate;beauty;other,sales_order_line.ordered_product_id; product.product_id; product.category,product.category,Category
+customer_purchase_mix_monthly,brand,string,true,true,,sales_order_line.ordered_product_id; product.product_id; product.brand,product.brand,Brand (HS02: the ritual's brand kept in another format)
 customer_purchase_mix_monthly,indulgence_tier,string,true,true,indulgent;classic;better_for_you;not_applicable,sales_order_line.ordered_product_id; product.product_id; product.indulgence_tier,product.indulgence_tier,Indulgence tier
 customer_purchase_mix_monthly,pack_size,string,true,true,single;mini;sharing;family;not_applicable,sales_order_line.ordered_product_id; product.product_id; product.pack_size,product.pack_size,Pack size
 customer_purchase_mix_monthly,orders,integer,true,false,,sales_order.order_id; sales_order.order_status; sales_order.order_type,count(distinct valid_order),Orders with this mix cell

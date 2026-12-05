@@ -299,6 +299,8 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict, salt: int
                     if seasonal and rng.random() < 0.3:          # holiday content draws a share of the visit
                         topic = seasonal[int(rng.integers(len(seasonal)))]
                     pages = catalog.PAGES_BY_TOPIC[topic]
+                    if phase.occasions:
+                        pages = [pg for pg in pages if catalog.CONTENT[pg][3] in phase.occasions] or pages
                     if phase.content_levels:
                         pages = [pg for pg in pages if catalog.CONTENT_LEVEL.get(pg, phase.content_levels[0]) in phase.content_levels] or pages
                     path = pages[int(rng.integers(len(pages)))]

@@ -1,5 +1,5 @@
 Table,Rule #,Row rule,Stage,Harmonized source,Condition,Explode,De-duplicate on,Rows produced
-sales_order,1,one row per source row,curated,salesforce_order,every row,,,2755
-sales_order_line,1,one row per source row,curated,salesforce_order_item,every row,,,3821
+sales_order,1,one row per source row,curated,salesforce_order,every row,,,2919
+sales_order_line,1,one row per source row,curated,salesforce_order_item,every row,,,4027
 product,1,one row per source row,curated,salesforce_product,every row,,,19
 product_claim,1,one row per source row,curated,product_claim,every row,,,42

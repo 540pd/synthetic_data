@@ -144,7 +144,8 @@
         "self_permission",
         "treat_occasion",
         "wellness",
-        "self_care"
+        "self_care",
+        "on_the_go"
       ],
       "x-hs01-role": "Separates balance / mindful_indulgence / self_permission (expected to rise) from treat_occasion (expected stable) and restriction (negative control)."
     },
@@ -167,6 +168,7 @@
         "treat_occasion",
         "wellness",
         "self_care",
+        "on_the_go",
         null
       ]
     },

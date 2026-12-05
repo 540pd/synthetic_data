@@ -1,17 +1,18 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "customer_purchase_mix_monthly",
-  "description": "Per customer per month, units and orders by category x indulgence tier x pack size (the pack-mix view).",
+  "description": "Per customer per month, units and orders by category x brand x indulgence tier x pack size (the pack-mix view; brand for HS02's ritual brand).",
   "x-schema-kind": "signal",
   "x-layer": "curated",
   "x-domain": "signals",
   "x-model-version": "0.1.0",
   "x-file": "data/curated/signals/customer_purchase_mix_monthly.csv",
-  "x-grain": "one row per customer_id x month x category x indulgence_tier x pack_size",
+  "x-grain": "one row per customer_id x month x category x brand x indulgence_tier x pack_size",
   "x-primary-key": [
     "customer_id",
     "month",
     "category",
+    "brand",
     "indulgence_tier",
     "pack_size"
   ],
@@ -44,6 +45,7 @@
     "customer_id",
     "month",
     "category",
+    "brand",
     "indulgence_tier",
     "pack_size",
     "orders",
@@ -57,6 +59,7 @@
     "customer_id",
     "month",
     "category",
+    "brand",
     "indulgence_tier",
     "pack_size",
     "orders",
@@ -87,6 +90,12 @@
       ],
       "description": "Category",
       "x-derivation": "product.category",
+      "x-curated-type": "string"
+    },
+    "brand": {
+      "type": "string",
+      "description": "Brand (HS02: the ritual's brand kept in another format)",
+      "x-derivation": "product.brand",
       "x-curated-type": "string"
     },
     "indulgence_tier": {

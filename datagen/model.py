@@ -119,6 +119,7 @@ class Phase(Strict):
     anonymous: bool = False                    # visits in this phase are not logged in (the browser is linked later)
     order_weekdays: list[int] = []             # local weekdays orders fall on (0 = Monday), e.g. [3, 4] for Thu/Fri (empty = any)
     active_months: list[str] = []              # e.g. [M-6, M-5]: only these months of the phase have orders or visits (empty = all)
+    occasions: list[str] = []                  # explore pages are drawn from these occasions only (catalog.CONTENT occasion)
     content_levels: list[str] = []             # explore pages that carry a content level are drawn from these levels only
 
     @field_validator("orders_per_month", "explore_sessions_per_month", "browse_sessions_per_month", "pages_per_explore",
