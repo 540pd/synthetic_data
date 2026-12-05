@@ -1,0 +1,63 @@
+# P84 Balance in Mind, Same Basket - HS01 candidate (level 5)
+# They update their preferences to "a balanced lifestyle, with treats" and ask care what is in their Oreo family pack,
+# but the basket does not move: the same family pack twice a month, in the app, before and after. The intention is
+# declared and voiced, the treats are kept, and no portion or better-for-you shift follows yet (M1 + M3, no M2).
+profile_id: P84
+name: Balance in Mind, Same Basket
+use_case: HS01
+role: ambiguous
+understanding_need: UN06
+brand_act: AU02
+
+users:
+  count: 5
+  personas: [indulgence_seeker, health_and_wellness_seeker, loyal_premium_buyer, indulgence_seeker, health_and_wellness_seeker]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2022-03-01, 2025-03-31]
+  loyalty: {tiers: [silver, gold], status: active}
+  marketing_opt_in: false
+  web_advertising_consent: 0.5
+  preferred_channel: none
+  devices: [mobile]
+
+profile_attributes:
+  household:
+    - [couple, 2, young_professional]
+    - [family_teens, 4, established_family]
+  declared_preferences: {values: [balanced_lifestyle, treats], updated: M-2}   # declared in the window
+  preferred_category: [cookies]
+
+seasonal_effects: {mothers_day: 0.0, memorial_day: 0.0, july_4: 0.0, back_to_school: 0.0, labor_day: 0.0, halloween: 0.0}
+min_days_between_orders: 10
+
+phases:
+  baseline: &same                        # every month: the Oreo family pack twice, in the app
+    orders_per_month: [2, 2]
+    channel_mix: {app: 1.0}
+    basket:
+      - {skus: [OREO-ORG-FAM-18P12OZ], qty: [1, 1]}
+  window: *same
+  current: *same
+
+care:                                    # "how much sugar is in a serving of the family pack?"
+  - {phase: window, reason: question_ingredients, product: favourite}
+
+constraints:
+  baseline.indulgent_orders: ">= 5"
+  window.indulgent_orders: ">= 5"                        # HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS
+  window.better_for_you_orders: "== 0"                   # no co-purchase ...
+  window.small_format_snack_orders: "== 0"               # ... and no smaller packs: no M2
+  window.care_product_information_cases: ">= 1"          # HS01_CARE_PORTION_QUESTIONS
+  window.care_suitability_cases: "== 0"
+  window.promotion_orders: "== 0"
+  profile.declared_balance_in_window: "true"             # HS01_PROFILE_DECLARED_BALANCE
+
+expect:
+  must_trigger: [HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_CARE_PORTION_QUESTIONS, HS01_PROFILE_DECLARED_BALANCE]
+  must_not: [HS01_ORD_PACK_MIX, HS01_ORD_CO_PURCHASE, HS01_COUNTER_CATEGORY_EXIT, HS01_COUNTER_RESTRICTION,
+             HS01_COUNTER_SUBSTITUTION, HS01_COUNTER_PROMO]
+  identity_tolerance: {HS01_CARE_PORTION_QUESTIONS: 0.2}
+  golden: {hs01_status: partial}

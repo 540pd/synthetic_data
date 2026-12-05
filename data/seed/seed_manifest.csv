@@ -543,3 +543,8 @@ salesforce,Contact,00380000P83U002,HS09,ambiguous,,promotion_driven_family_shopp
 salesforce,Contact,00380000P83U003,HS09,ambiguous,,loyal_premium_buyer,UN09,AU04,P83,3,Cart and Leave
 salesforce,Contact,00380000P83U004,HS09,ambiguous,,brand_advocate,UN09,AU04,P83,4,Cart and Leave
 salesforce,Contact,00380000P83U005,HS09,ambiguous,,promotion_driven_family_shopper,UN09,AU04,P83,5,Cart and Leave
+salesforce,Contact,00380000P84U001,HS01,ambiguous,,indulgence_seeker,UN06,AU02,P84,1,"Balance in Mind, Same Basket"
+salesforce,Contact,00380000P84U002,HS01,ambiguous,,health_and_wellness_seeker,UN06,AU02,P84,2,"Balance in Mind, Same Basket"
+salesforce,Contact,00380000P84U003,HS01,ambiguous,,loyal_premium_buyer,UN06,AU02,P84,3,"Balance in Mind, Same Basket"
+salesforce,Contact,00380000P84U004,HS01,ambiguous,,indulgence_seeker,UN06,AU02,P84,4,"Balance in Mind, Same Basket"
+salesforce,Contact,00380000P84U005,HS01,ambiguous,,health_and_wellness_seeker,UN06,AU02,P84,5,"Balance in Mind, Same Basket"

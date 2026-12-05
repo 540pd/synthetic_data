@@ -8,7 +8,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 | Use case | Name | Positive profile | Look-alikes | Supported / partial / counter (positive profile) | Audience members |
 | --- | --- | --- | --- | --- | --- |
-| HS01 | Indulgence is being renegotiated | P01 Mindful Treater, P24 Chocolate Mindful Treater, P25 Gradual Rebalancer, P26 Family Rebalancer | P02 Cutting Back, P03 Treat & Values Juggler, P27 Wavering Treater, P16 Settled Loyalist, P17 Promo-Driven Family Shopper, P18 Anonymous Explorer, P19 Stocked-Out Family Shopper | 22 / 0 / 0 | 23 |
+| HS01 | Indulgence is being renegotiated | P01 Mindful Treater, P24 Chocolate Mindful Treater, P25 Gradual Rebalancer, P26 Family Rebalancer | P02 Cutting Back, P03 Treat & Values Juggler, P27 Wavering Treater, P84 Balance in Mind, Same Basket, P16 Settled Loyalist, P17 Promo-Driven Family Shopper, P18 Anonymous Explorer, P19 Stocked-Out Family Shopper | 22 / 0 / 0 | 24 |
 | HS02 | A familiar ritual no longer fits | P09 Ritual Adapter, P28 Breakfast on the Go, P29 Smaller Gatherings Host, P46 Quiet Pack Downsizer, P64 Pack Fit Complainer | P10 Promo Pack Switcher, P65 Brand-Switching Downsizer, P66 Silent Pack Switcher, P67 Party Ideas Reader, P17 Promo-Driven Family Shopper, P19 Stocked-Out Family Shopper | 31 / 0 / 0 | 31 |
 | HS03 | A new routine is taking hold | P11 Routine Builder, P30 Sun-Care Starter, P31 Serum Beginner, P47 Private Routine Builder, P52 Committed Routine Starter | P12 One-off Browser, P53 Routine Reader, Not Yet Buying, P54 Shy Routine Reader, P55 Starter Kit Buyer, P56 Trial Returner, P57 Serum Loyalist Reading Up, P58 Routine Window Shopper, P18 Anonymous Explorer | 33 / 0 / 0 | 33 |
 | HS04 | Values are entering everyday choice | P04 Values-Led Switcher, P32 Ethical Gifter, P33 Household Values Shopper, P48 Quiet Values Switcher | P05 Claim-Curious Browser, P68 Values Switcher, Buying Less, P69 Values Reader, Fewer Orders, P70 Values Article Reader, P18 Anonymous Explorer | 23 / 2 / 0 | 23 |
@@ -32,7 +32,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
 | Indulgent (treat) units bought (`indulgent_units`) | 11 | 12 | stable |
-| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | rising |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | stable |
 | Share of indulgent units bought in mini / single packs (`indulgent_small_pack_share`) | 0.0909 | 1 | rising |
 | Share of indulgent orders that also contain better-for-you (`indulgent_with_bfy_share`) | 0 | 0.6667 | rising |
 | Treat / occasion content views (`theme_views_treat_occasion`) | 0 | 6 | new |
@@ -46,7 +46,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=11.0; window(indulgent_orders)=6.0; window(indulgent_units)=12.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6843 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6934 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.6667 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=6.0; window(theme_views_balance)=6.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -56,7 +56,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS01_ORD_CONTINUED_TREATS | orders | supporting | window(indulgent_orders)=6.0 | **yes** |
 | HS01_MARKET_BALANCE_RISING | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
 | HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; chocolate=yes; cookies=no | **yes** |
-| HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=rising | no |
+| HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=stable | no |
 | HS01_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0; window(theme_views_balance)=6.0; direction(theme_views_restriction)=no_a... | no |
 | HS01_COUNTER_SUBSTITUTION | orders | counter | baseline(indulgent_units)=11.0; window(indulgent_units)=12.0; window(better_for_you_units)=4.0; baseline(be... | no |
 | HS01_COUNTER_PROMO | orders | counter | window(promotion_order_share)=0.0 | no |
@@ -89,7 +89,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=5.0; window(indulgent_orders)=7.0; window(indulgent_units)=16.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.7127 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.7218 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.8571 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=9.0; window(theme_views_balance)=3.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=1.0; window(care_suitability_questions)=0.0 | **yes** |
@@ -131,7 +131,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=10.0; window(indulgent_orders)=7.0; window(indulgent_units)=11.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3843 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3934 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.381 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=5.0; window(theme_views_balance)=1.0; window(theme_views_wellness)=1.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -159,7 +159,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
 | Indulgent (treat) units bought (`indulgent_units`) | 16 | 25 | rising |
-| Orders containing an indulgent product (`indulgent_orders`) | 7 | 7 | rising |
+| Orders containing an indulgent product (`indulgent_orders`) | 7 | 7 | stable |
 | Share of indulgent units bought in mini / single packs (`indulgent_small_pack_share`) | 0 | 0.68 | rising |
 | Share of indulgent orders that also contain better-for-you (`indulgent_with_bfy_share`) | 0 | 1 | rising |
 | Treat / occasion content views (`theme_views_treat_occasion`) | 0 | 6 | new |
@@ -174,7 +174,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=16.0; window(indulgent_orders)=7.0; window(indulgent_units)=25.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.4552 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.4643 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=1.0 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=6.0; window(theme_views_balance)=2.0; window(theme_views_wellness)=4.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -184,7 +184,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS01_ORD_CONTINUED_TREATS | orders | supporting | window(indulgent_orders)=7.0 | **yes** |
 | HS01_MARKET_BALANCE_RISING | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
 | HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; chocolate=yes; cookies=no | **yes** |
-| HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=rising | no |
+| HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=stable | no |
 | HS01_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0; window(theme_views_balance)=2.0; direction(theme_views_restriction)=no_a... | no |
 | HS01_COUNTER_SUBSTITUTION | orders | counter | baseline(indulgent_units)=16.0; window(indulgent_units)=25.0; window(better_for_you_units)=8.0; baseline(be... | no |
 | HS01_COUNTER_PROMO | orders | counter | window(promotion_order_share)=0.0 | no |
@@ -255,7 +255,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=8.0; window(indulgent_orders)=4.0; window(indulgent_units)=8.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.7752 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.7843 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=1.0; window(theme_views_balance)=4.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -298,7 +298,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=17.0; window(indulgent_orders)=4.0; window(indulgent_units)=6.0 | no |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.0091 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.0 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=1.0 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=4.0; window(theme_views_balance)=3.0; window(theme_views_wellness)=3.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -318,6 +318,40 @@ Status rules: **supported** needs core web and core order evidence and no counte
 - **Result:** HS01 status **counter**; need state none (-, confidence none); not in the use case's audience.
 - **Across the profile's 3 customers:** counter 3.
 
+**Story (P84 Balance in Mind, Same Basket):** They update their preferences to "a balanced lifestyle, with treats" and ask care what is in their Oreo family pack, but the basket does not move: the same family pack twice a month, in the app, before and after. The intention is declared and voiced, the treats are kept, and no portion or better-for-you shift follows yet (M1 + M3, no M2).
+
+#### Look-alike: P84 Balance in Mind, Same Basket (ambiguous), user 1
+
+- **Customer:** `cus_b355e01826c45164b8b7133628fdfb99` (source 00380000P84U001; persona indulgence seeker; known customer, market US, top category cookies, 6 orders and 0 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Indulgent (treat) units bought (`indulgent_units`) | 5 | 8 | rising |
+| Orders containing an indulgent product (`indulgent_orders`) | 5 | 6 | rising |
+| Questions to care comparing a treat with a lighter version, or about ingredients and nutrition (`care_balance_questions`) | 0 | 1 | new |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=5.0; window(indulgent_orders)=6.0; window(indulgent_units)=8.0 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.2157 | no |
+| HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
+| HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | unknown |
+| HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=1.0; window(care_suitability_questions)=0.0 | **yes** |
+| HS01_PROFILE_DECLARED_BALANCE | profile | core | declared_preference(window)=balanced_lifestyle;treats | **yes** |
+| HS01_WEB_QUESTIONS | web | supporting | window(web_natural_language_searches)=0 | unknown |
+| HS01_WEB_UNSETTLED_RETURNS | web | supporting | window(web_returning_sessions)=0; window(web_conversion_share)=None | unknown |
+| HS01_ORD_CONTINUED_TREATS | orders | supporting | window(indulgent_orders)=6.0 | **yes** |
+| HS01_MARKET_BALANCE_RISING | market | supporting | market=US; cookies=yes | **yes** |
+| HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; cookies=no | no |
+| HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=rising | no |
+| HS01_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0; window(theme_views_balance)=0; direction(theme_views_restriction)=no_act... | unknown |
+| HS01_COUNTER_SUBSTITUTION | orders | counter | baseline(indulgent_units)=5.0; window(indulgent_units)=8.0; window(better_for_you_units)=0.0; baseline(bett... | no |
+| HS01_COUNTER_PROMO | orders | counter | window(promotion_order_share)=0.0 | no |
+
+- **What looks like the signal:** Continued treat-category purchasing rather than simple category exit; Questions comparing a treat with its lighter version, about its nutrition, or whether it suits the household (price questions and large-pack complaints are not HS01); Declared balance alongside treats (zero-party; weak on its own); Continued treat-category purchasing; Growth in balance / mindful indulgence language with stable interest in treat occasions.
+- **Result:** HS01 status **partial**; need state HS01 (partial, confidence low); not in the use case's audience.
+- **Across the profile's 5 customers:** partial 5.
+
 **Story (P16 Settled Loyalist):** Same products at the same rhythm in baseline and window; only the US calendar moves their basket (holiday items). Population baseline for the seasonal adjustment of the signal rules (step 4).
 
 #### Look-alike: P16 Settled Loyalist (control), user 1
@@ -335,7 +369,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=5.0; window(indulgent_orders)=5.0; window(indulgent_units)=7.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.2038 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.2129 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -372,7 +406,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=3.0; window(indulgent_orders)=3.0; window(indulgent_units)=10.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.2248 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.2157 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=None | unknown |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -436,7 +470,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
 | Indulgent (treat) units bought (`indulgent_units`) | 12 | 21 | rising |
-| Orders containing an indulgent product (`indulgent_orders`) | 9 | 9 | rising |
+| Orders containing an indulgent product (`indulgent_orders`) | 9 | 9 | stable |
 | Share of indulgent units bought in mini / single packs (`indulgent_small_pack_share`) | 0 | 0.3333 | stable |
 | Visits by a returning browser (`web_returning_sessions`) | 6 | 4 | declining |
 | Share of visits ending in a purchase (settled path) (`web_conversion_share`) | 0.7143 | 0.75 | stable |
@@ -444,7 +478,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=12.0; window(indulgent_orders)=9.0; window(indulgent_units)=21.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.1085 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.1176 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -454,7 +488,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS01_ORD_CONTINUED_TREATS | orders | supporting | window(indulgent_orders)=9.0 | **yes** |
 | HS01_MARKET_BALANCE_RISING | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
 | HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; chocolate=yes; cookies=no | **yes** |
-| HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=rising | no |
+| HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=stable | no |
 | HS01_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0; window(theme_views_balance)=0; direction(theme_views_restriction)=no_act... | no |
 | HS01_COUNTER_SUBSTITUTION | orders | counter | baseline(indulgent_units)=12.0; window(indulgent_units)=21.0; window(better_for_you_units)=0.0; baseline(be... | no |
 | HS01_COUNTER_PROMO | orders | counter | window(promotion_order_share)=0.0 | no |
@@ -641,7 +675,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Orders with a family pack (threshold 2: one cancelled or missed order is noise, not a decline) (`family_pack_orders`) | 4 | 0 | stopped |
 | Units of the brands bought in family packs in the baseline: baseline in any format, window in other formats (the ritual kept in a new form) (`ritual_brand_units`) | 6 | 9 | rising |
 | Orders with a mini or single snack pack (`small_format_snack_orders`) | 0 | 3 | new |
-| Orders containing an indulgent product (`indulgent_orders`) | 4 | 4 | rising |
+| Orders containing an indulgent product (`indulgent_orders`) | 4 | 4 | stable |
 | Indulgent (treat) units bought (`indulgent_units`) | 6 | 8 | rising |
 | Share of orders with a promotion code (`promotion_order_share`) | 1 | 1 | stable |
 
@@ -652,7 +686,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS02_WEB_OCCASION_SHIFT | web | core | window(occasion_content_views)=0.0; direction(occasion_content_views)=no_activity | no |
 | HS02_CARE_LARGE_PACK_FIT | care | core | window(care_large_pack_complaints)=0 | no |
 | HS02_ORD_SMALL_FORMAT_TRIAL | orders | supporting | direction(small_format_snack_orders)=new | **yes** |
-| HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=rising | **yes** |
+| HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=stable | **yes** |
 | HS02_MARKET_ON_THE_GO | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
 | HS02_SOCIAL_RITUAL_TALK | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
 | HS02_COUNTER_CATEGORY_EXIT | orders | counter | baseline(indulgent_units)=6.0; window(indulgent_units)=8.0 | no |
@@ -706,7 +740,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | --- | --- | --- | --- |
 | Orders with a family pack (threshold 2: one cancelled or missed order is noise, not a decline) (`family_pack_orders`) | 5 | 0 | stopped |
 | Units of the brands bought in family packs in the baseline: baseline in any format, window in other formats (the ritual kept in a new form) (`ritual_brand_units`) | 5 | 4 | declining |
-| Orders containing an indulgent product (`indulgent_orders`) | 5 | 4 | stable |
+| Orders containing an indulgent product (`indulgent_orders`) | 5 | 4 | declining |
 | Indulgent (treat) units bought (`indulgent_units`) | 5 | 4 | stable |
 
 | Evidence | Source | Strength | Observed | Fired |
@@ -716,13 +750,13 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS02_WEB_OCCASION_SHIFT | web | core | window(occasion_content_views)=0.0; direction(occasion_content_views)=no_activity | no |
 | HS02_CARE_LARGE_PACK_FIT | care | core | window(care_large_pack_complaints)=0 | no |
 | HS02_ORD_SMALL_FORMAT_TRIAL | orders | supporting | direction(small_format_snack_orders)=no_activity | no |
-| HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=stable | **yes** |
+| HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=declining | no |
 | HS02_MARKET_ON_THE_GO | market | supporting | market=US; cookies=yes | **yes** |
 | HS02_SOCIAL_RITUAL_TALK | market | supporting | market=US; cookies=yes | **yes** |
 | HS02_COUNTER_CATEGORY_EXIT | orders | counter | baseline(indulgent_units)=5.0; window(indulgent_units)=4.0 | no |
 | HS02_COUNTER_PROMO_DRIVEN | orders | counter | window(promotion_order_share)=0.0; direction(family_pack_orders)=stopped | no |
 
-- **What looks like the signal:** The established format (the family pack) is bought less: lower frequency in the traditional format; The ritual's brand is still bought, in another format: the meaning stays while the form changes; The category stays: the ritual adapts rather than ends; A stable category with rising interest in faster, smaller, portable or alternate-occasion expressions (Trends); Language of nostalgia or ritual alongside 'no time' or 'not like it used to be' (Sprinklr).
+- **What looks like the signal:** The established format (the family pack) is bought less: lower frequency in the traditional format; The ritual's brand is still bought, in another format: the meaning stays while the form changes; A stable category with rising interest in faster, smaller, portable or alternate-occasion expressions (Trends); Language of nostalgia or ritual alongside 'no time' or 'not like it used to be' (Sprinklr).
 - **Result:** HS02 status **partial**; need state HS02 (partial, confidence low); not in the use case's audience.
 - **Across the profile's 5 customers:** partial 5.
 
@@ -795,7 +829,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Orders with a family pack (threshold 2: one cancelled or missed order is noise, not a decline) (`family_pack_orders`) | 9 | 9 | stable |
 | Units of the brands bought in family packs in the baseline: baseline in any format, window in other formats (the ritual kept in a new form) (`ritual_brand_units`) | 11 | 5 | declining |
 | Orders with a mini or single snack pack (`small_format_snack_orders`) | 0 | 3 | new |
-| Orders containing an indulgent product (`indulgent_orders`) | 9 | 9 | rising |
+| Orders containing an indulgent product (`indulgent_orders`) | 9 | 9 | stable |
 | Indulgent (treat) units bought (`indulgent_units`) | 12 | 21 | rising |
 
 | Evidence | Source | Strength | Observed | Fired |
@@ -805,7 +839,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS02_WEB_OCCASION_SHIFT | web | core | window(occasion_content_views)=0.0; direction(occasion_content_views)=no_activity | no |
 | HS02_CARE_LARGE_PACK_FIT | care | core | window(care_large_pack_complaints)=0 | no |
 | HS02_ORD_SMALL_FORMAT_TRIAL | orders | supporting | direction(small_format_snack_orders)=new | **yes** |
-| HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=rising | **yes** |
+| HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=stable | **yes** |
 | HS02_MARKET_ON_THE_GO | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
 | HS02_SOCIAL_RITUAL_TALK | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
 | HS02_COUNTER_CATEGORY_EXIT | orders | counter | baseline(indulgent_units)=12.0; window(indulgent_units)=21.0 | no |
@@ -1809,7 +1843,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Orders with a better-for-you product (`better_for_you_orders`) | 0 | 5 | new |
 | Question-like searches (`web_natural_language_searches`) | 0 | 1 | new |
 | Product questions about a better-for-you product (`care_niche_questions`) | 0 | 1 | new |
-| Orders containing an indulgent product (`indulgent_orders`) | 6 | 5 | stable |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 5 | declining |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
@@ -1869,7 +1903,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Campaign visits with healthier-snacking content (`campaign_wellness_sessions`) | 0 | 3 | new |
 | Nutrition / wellness content views (`theme_views_wellness`) | 0 | 5 | new |
 | Orders with a better-for-you product (`better_for_you_orders`) | 0 | 4 | new |
-| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | rising |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | stable |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
@@ -1901,7 +1935,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Orders with a better-for-you product (`better_for_you_orders`) | 0 | 4 | new |
 | Question-like searches (`web_natural_language_searches`) | 0 | 1 | new |
 | Product questions about a better-for-you product (`care_niche_questions`) | 0 | 1 | new |
-| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | rising |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | stable |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
@@ -1932,7 +1966,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Nutrition / wellness content views (`theme_views_wellness`) | 0 | 5 | new |
 | Orders with a better-for-you product (`better_for_you_orders`) | 0 | 4 | new |
 | Question-like searches (`web_natural_language_searches`) | 0 | 2 | new |
-| Orders containing an indulgent product (`indulgent_orders`) | 6 | 5 | stable |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 5 | declining |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
@@ -1994,7 +2028,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Nutrition / wellness content views (`theme_views_wellness`) | 0 | 2 | new |
 | Orders with a better-for-you product (`better_for_you_orders`) | 0 | 1 | new |
 | Orders with both an indulgent and a better-for-you product (a count: 0 also when there are no indulgent orders) (`indulgent_with_bfy_orders`) | 0 | 1 | new |
-| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | rising |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | stable |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
@@ -2054,7 +2088,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Campaign visits with healthier-snacking content (`campaign_wellness_sessions`) | 0 | 3 | new |
 | Nutrition / wellness content views (`theme_views_wellness`) | 0 | 7 | new |
 | Question-like searches (`web_natural_language_searches`) | 0 | 2 | new |
-| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | rising |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | stable |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |

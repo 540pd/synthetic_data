@@ -160,3 +160,23 @@ Was 20 members and 53 candidates; the 53 were mostly noise. Against §5: 22 posi
 - Strength saturates (1.0) for most members at the 0.6 scale; P25 (gradual) reads 0.7. Re-scale only after review, not to fit the data.
 - Other use cases: unchanged except side effects of HS01 no longer competing (HS10 P14 10/10 strong; HS05 P15 3 strong; one P26 user also HS02).
 - Tests: 844 pass.
+
+## 7. Fit levels filled (2026-12-05)
+
+Under the 1–10 fit levels (`use_case/fit_levels.md`), HS01's one empty level was 5: its candidates (category kept
+plus one more group) were all thin, at level 6. One profile (5 customers) fills it.
+
+| Profile | Story | Must-haves | HS01 level |
+|---|---|---|---|
+| P84 Balance in Mind, Same Basket | updates their preferences to "a balanced lifestyle, with treats" and asks care what is in their Oreo family pack, but the basket does not move: the same family pack twice a month in the app, before and after | M1 (category kept) M3 (care question, declared balance), no M2; profile, care and orders | **5** (66.2–66.9) |
+
+**Result:** level 1: 7 · 2: 11 · 3: 8 · 4: 7 · 5: 5 · 6: 32 · 7: 43 · 8: 160 · 9: 8 · X: 96. Every HS01 level now has
+customers.
+
+**Why it lands at 5:** the intention is declared and voiced through three high-quality sources (profile, care,
+orders), so the evidence score is well above the candidate line, but without a portion or better-for-you shift in
+the basket (M2) it cannot be a member.
+
+**Side effects:** P84 reads weakly elsewhere (levels 7–8) and is an HS09 exclusion (treat buying continues). It buys
+steadily, so the population's seasonal baselines do not move; one borderline P03 customer flips in HS04 (2 → 7), as it
+has with other rebuilds. Pandas ranker: 100% agreement (5,490 rows).
