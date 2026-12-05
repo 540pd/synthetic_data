@@ -14,7 +14,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS04 | Values are entering everyday choice | P04 Values-Led Switcher, P32 Ethical Gifter, P33 Household Values Shopper, P48 Quiet Values Switcher | P05 Claim-Curious Browser, P68 Values Switcher, Buying Less, P69 Values Reader, Fewer Orders, P70 Values Article Reader, P18 Anonymous Explorer | 23 / 2 / 0 | 23 |
 | HS05 | An old favourite is being reconsidered | P34 Recipe Doubter, P35 Disappointed Gifter | P15 Fading Favourite, P19 Stocked-Out Family Shopper, P20 Service-Hit Shopper | 9 / 1 / 0 | 19 |
 | HS06 | A niche behaviour is becoming normal | P22 Mainstream Adopter, P36 Protein Snack Curious, P37 Newsletter Zero-Sugar Trier, P49 Unsure Zero-Sugar Trier, P59 Protein Convert, P60 Quiet Protein Adopter, P61 Protein Swapper | P23 One-time Trier, P62 Zero-Sugar Switcher, P63 Influenced, Not Buying | 35 / 5 / 0 | 35 |
-| HS07 | Tradition is adapting | P21 Tradition Keeper, P38 Nut-Free Gathering, P39 Budget Birthday Baker | - | 20 / 0 / 0 | 20 |
+| HS07 | Tradition is adapting | P21 Tradition Keeper, P38 Nut-Free Gathering, P39 Budget Birthday Baker, P73 Quiet Nut-Free Host | P74 Budget Baker, Fewer Treats, P75 Recipe Baker, Fewer Orders | 25 / 0 / 0 | 25 |
 | HS08 | An aspiration is hard to sustain | P06 Restarter, P40 Gym Restarter, P41 Weekend Baker on a Break | P07 Drifting Away, P08 Seasonal Pauser | 20 / 0 / 0 | 11 |
 | HS09 | A trade-off is preventing commitment | P13 Undecided Comparer, P42 Gift Box or Everyday Treat, P43 Protein Bar or Treat, P50 Silent Weigher | - | 25 / 0 / 0 | 25 |
 | HS10 | A life transition changes category expectations | P14 Life-Stage Shifter, P44 Empty Nest, P45 Newly Retired, P51 Empty Nest, New Treat, P71 Quiet Empty Nester | P72 New Grandparent | 25 / 5 / 0 | 22 |
@@ -46,7 +46,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=11.0; window(indulgent_orders)=6.0; window(indulgent_units)=12.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6843 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6869 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.6667 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=6.0; window(theme_views_balance)=6.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -89,7 +89,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=5.0; window(indulgent_orders)=7.0; window(indulgent_units)=16.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.7127 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.7153 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.8571 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=9.0; window(theme_views_balance)=3.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=1.0; window(care_suitability_questions)=0.0 | **yes** |
@@ -131,7 +131,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=10.0; window(indulgent_orders)=7.0; window(indulgent_units)=11.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3843 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3869 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.381 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=5.0; window(theme_views_balance)=1.0; window(theme_views_wellness)=1.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -174,7 +174,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=16.0; window(indulgent_orders)=7.0; window(indulgent_units)=25.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.4552 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.4578 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=1.0 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=6.0; window(theme_views_balance)=2.0; window(theme_views_wellness)=4.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -255,7 +255,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=8.0; window(indulgent_orders)=4.0; window(indulgent_units)=8.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.7752 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.7778 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=1.0; window(theme_views_balance)=4.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -298,7 +298,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=17.0; window(indulgent_orders)=4.0; window(indulgent_units)=6.0 | no |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.0091 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.0065 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=1.0 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=4.0; window(theme_views_balance)=3.0; window(theme_views_wellness)=3.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -335,7 +335,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=5.0; window(indulgent_orders)=5.0; window(indulgent_units)=7.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.2038 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.2064 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -372,7 +372,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=3.0; window(indulgent_orders)=3.0; window(indulgent_units)=10.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.2248 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.2222 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=None | unknown |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -444,7 +444,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=12.0; window(indulgent_orders)=9.0; window(indulgent_units)=21.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.1085 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.1111 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -2090,6 +2090,103 @@ Status rules: **supported** needs core web and core order evidence and no counte
 - **Hidden signal in the data:** Lifestyle shift around the ritual: new attention to recipes and gifting for the occasion; Claims change for compatibility: the ritual's products move to ones free of 'contains' ingredient claims (nuts, raisins); Claims change for convenience: snack packs, single or mini formats rise or fall in the ritual's products; Price changes: the average price per unit of the ritual's products moves by 25% or more; The ritual is kept in its category: treat orders hold (window >= 75% of the baseline); Compatibility or price asked about: a suitability / allergen or product / price question to care; Search interest in adapting occasions (nut free baking, holiday baking ideas, budget birthday treats) rising (Trends).
 - **Result:** HS07 status **supported**; need state HS07 (supported, confidence high); member of **Tradition keepers** (`hs07_tradition_keepers`), activatable, channels email; sms; web.
 - **Across the profile's 5 customers:** supported 5.
+
+**Story (P73 Quiet Nut-Free Host):** A grandchild with a nut allergy joins the Sunday visit: the Roast Almond 2-packs give way to Oreo party packs at the same price, and they read gathering recipes and gifting ideas. They never ask care and the household details are not re-captured: web and orders only (M1 + M2 compatibility + M3, no strengthener).
+
+#### Example: P73 Quiet Nut-Free Host (positive), user 1
+
+- **Customer:** `cus_f8c0c47a8be85814b840653a380f66a5` (source 00380000P73U001; persona loyal premium buyer; known customer, market US, top category cookies, 6 orders and 12 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Recipe and gifting content views (`tradition_content_views`) | 0 | 7 | new |
+| Share of cookie / chocolate units free of contains ingredient claims (compatibility) (`contains_free_share`) | 0 | 1 | rising |
+| Cookie and chocolate units (`food_units`) | 6 | 6 | stable |
+| Average price per cookie / chocolate unit (order currency) (`food_unit_price`) | 5.69 | 5.98 | stable |
+| Orders with a treat (indulgent or classic) product (`treat_orders`) | 6 | 6 | stable |
+| Orders (`orders_total`) | 6 | 6 | stable |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS07_WEB_TRADITION_CONTENT | web | core | window(tradition_content_views)=7.0; direction(tradition_content_views)=new | **yes** |
+| HS07_ORD_COMPATIBILITY_SHIFT | orders | core | window(food_units)=6.0; change(contains_free_share)=1.0 | **yes** |
+| HS07_ORD_CONVENIENCE_SHIFT | orders | core | window(food_units)=6.0; change(convenience_share)=0.0 | no |
+| HS07_ORD_PRICE_SHIFT | orders | core | baseline(food_unit_price)=5.69; window(food_units)=6.0; window(food_unit_price)=5.98 | no |
+| HS07_ORD_RITUAL_KEPT | orders | core | baseline(treat_orders)=6.0; window(treat_orders)=6.0 | **yes** |
+| HS07_CARE_FIT_QUESTIONS | care | supporting | window(care_suitability_questions)=0; window(care_product_questions)=0 | no |
+| HS07_PROFILE_HOUSEHOLD_UPDATED | profile | supporting | household_size(window)= | no |
+| HS07_MARKET_TRADITION | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS07_COUNTER_CATEGORY_EXIT | orders | counter | direction(orders_total)=stable | no |
+| HS07_COUNTER_PROMO_LED | orders | counter | window(promotion_order_share)=0.0 | no |
+
+- **Hidden signal in the data:** Lifestyle shift around the ritual: new attention to recipes and gifting for the occasion; Claims change for compatibility: the ritual's products move to ones free of 'contains' ingredient claims (nuts, raisins); The ritual is kept in its category: treat orders hold (window >= 75% of the baseline); Search interest in adapting occasions (nut free baking, holiday baking ideas, budget birthday treats) rising (Trends).
+- **Result:** HS07 status **supported**; need state HS07 (supported, confidence high); member of **Tradition keepers** (`hs07_tradition_keepers`), activatable, channels email; sms; web.
+- **Across the profile's 5 customers:** supported 5.
+
+**Story (P74 Budget Baker, Fewer Treats):** The Budget Birthday Baker's switch - Oreo family packs to bake the cake, Thins for party bags, recipes read, care asked about a cheaper way to buy - but treats are ordered less often than before: the claims change, the ritual is not kept in its category (M1 + M2, no M3).
+
+#### Look-alike: P74 Budget Baker, Fewer Treats (ambiguous), user 1
+
+- **Customer:** `cus_55ac1f7185915ee6960a78cf7c33688d` (source 00380000P74U001; persona loyal premium buyer; known customer, market US, top category cookies, 4 orders and 8 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Recipe and gifting content views (`tradition_content_views`) | 1 | 8 | rising |
+| Share of cookie / chocolate units free of contains ingredient claims (compatibility) (`contains_free_share`) | 0 | 1 | rising |
+| Cookie and chocolate units (`food_units`) | 6 | 4 | declining |
+| Share of cookie / chocolate units in convenience formats (`convenience_share`) | 0 | 0.25 | rising |
+| Average price per cookie / chocolate unit (order currency) (`food_unit_price`) | 16.49 | 4.9225 | declining |
+| Orders with a treat (indulgent or classic) product (`treat_orders`) | 6 | 4 | declining |
+| Orders (`orders_total`) | 6 | 4 | declining |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS07_WEB_TRADITION_CONTENT | web | core | window(tradition_content_views)=8.0; direction(tradition_content_views)=rising | **yes** |
+| HS07_ORD_COMPATIBILITY_SHIFT | orders | core | window(food_units)=4.0; change(contains_free_share)=1.0 | **yes** |
+| HS07_ORD_CONVENIENCE_SHIFT | orders | core | window(food_units)=4.0; change(convenience_share)=0.25 | **yes** |
+| HS07_ORD_PRICE_SHIFT | orders | core | baseline(food_unit_price)=16.49; window(food_units)=4.0; window(food_unit_price)=4.9225 | **yes** |
+| HS07_ORD_RITUAL_KEPT | orders | core | baseline(treat_orders)=6.0; window(treat_orders)=4.0 | no |
+| HS07_CARE_FIT_QUESTIONS | care | supporting | window(care_suitability_questions)=0; window(care_product_questions)=0 | no |
+| HS07_PROFILE_HOUSEHOLD_UPDATED | profile | supporting | household_size(window)= | no |
+| HS07_MARKET_TRADITION | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS07_COUNTER_CATEGORY_EXIT | orders | counter | direction(orders_total)=declining | no |
+| HS07_COUNTER_PROMO_LED | orders | counter | window(promotion_order_share)=0.0 | no |
+
+- **What looks like the signal:** Lifestyle shift around the ritual: new attention to recipes and gifting for the occasion; Claims change for compatibility: the ritual's products move to ones free of 'contains' ingredient claims (nuts, raisins); Claims change for convenience: snack packs, single or mini formats rise or fall in the ritual's products; Price changes: the average price per unit of the ritual's products moves by 25% or more; Search interest in adapting occasions (nut free baking, holiday baking ideas, budget birthday treats) rising (Trends).
+- **Result:** HS07 status **partial**; need state HS07 (partial, confidence low); not in the use case's audience.
+- **Across the profile's 5 customers:** partial 5.
+
+**Story (P75 Recipe Baker, Fewer Orders):** Regular Oreo packs give way to party packs for baking birthday cakes, with recipes read - but treats are ordered less often, and nothing is asked: one claim shift (price per pack) and the content, no ritual kept.
+
+#### Look-alike: P75 Recipe Baker, Fewer Orders (ambiguous), user 1
+
+- **Customer:** `cus_9ff59d0461015b49959e0ac7a4ebf3ac` (source 00380000P75U001; persona loyal premium buyer; known customer, market US, top category cookies, 4 orders and 7 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Recipe and gifting content views (`tradition_content_views`) | 0 | 4 | new |
+| Share of cookie / chocolate units free of contains ingredient claims (compatibility) (`contains_free_share`) | 1 | 1 | stable |
+| Cookie and chocolate units (`food_units`) | 6 | 4 | declining |
+| Average price per cookie / chocolate unit (order currency) (`food_unit_price`) | 3.96 | 5.98 | rising |
+| Orders with a treat (indulgent or classic) product (`treat_orders`) | 6 | 4 | declining |
+| Orders (`orders_total`) | 6 | 4 | declining |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS07_WEB_TRADITION_CONTENT | web | core | window(tradition_content_views)=4.0; direction(tradition_content_views)=new | **yes** |
+| HS07_ORD_COMPATIBILITY_SHIFT | orders | core | window(food_units)=4.0; change(contains_free_share)=0.0 | no |
+| HS07_ORD_CONVENIENCE_SHIFT | orders | core | window(food_units)=4.0; change(convenience_share)=0.0 | no |
+| HS07_ORD_PRICE_SHIFT | orders | core | baseline(food_unit_price)=3.96; window(food_units)=4.0; window(food_unit_price)=5.98 | **yes** |
+| HS07_ORD_RITUAL_KEPT | orders | core | baseline(treat_orders)=6.0; window(treat_orders)=4.0 | no |
+| HS07_CARE_FIT_QUESTIONS | care | supporting | window(care_suitability_questions)=0; window(care_product_questions)=0 | no |
+| HS07_PROFILE_HOUSEHOLD_UPDATED | profile | supporting | household_size(window)= | no |
+| HS07_MARKET_TRADITION | market | supporting | market=US; cookies=yes | **yes** |
+| HS07_COUNTER_CATEGORY_EXIT | orders | counter | direction(orders_total)=declining | no |
+| HS07_COUNTER_PROMO_LED | orders | counter | window(promotion_order_share)=0.0 | no |
+
+- **What looks like the signal:** Lifestyle shift around the ritual: new attention to recipes and gifting for the occasion; Price changes: the average price per unit of the ritual's products moves by 25% or more; Search interest in adapting occasions (nut free baking, holiday baking ideas, budget birthday treats) rising (Trends).
+- **Result:** HS07 status **partial**; need state HS07 (partial, confidence low); not in the use case's audience.
+- **Across the profile's 5 customers:** partial 5.
 
 
 ## HS08 — An aspiration is hard to sustain

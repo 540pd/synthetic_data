@@ -92,3 +92,29 @@ Same method as HS01–HS06. Target: about 20 strong customers (10–30), from re
 
 Was 10 strong, 21 possible. 22 members in all; strong is within the agreed range (10–30). Context fires for all 22.
 Other use cases unchanged. Pandas ranker: 100% agreement (3,080 rows). Tests: 1,039 pass.
+
+## 7. Every fit level filled (2026-12-05)
+
+Under the 1–10 fit levels (`use_case/fit_levels.md`), HS07 had no customer at level 4, one at 5 and two at 6. Three
+profiles (15 customers) fill them.
+
+| Profile | Story | Must-haves | HS07 level |
+|---|---|---|---|
+| P73 Quiet Nut-Free Host | a grandchild with a nut allergy joins the Sunday visit: Roast Almond 2-packs give way to Oreo party packs at the same price; gathering recipes read; nothing asked, household not re-captured | M1 M2 (compatibility only) M3, web and orders | **4** (58.7) |
+| P74 Budget Baker, Fewer Treats | P39's switch (Oreo family packs to bake, Thins for party bags, recipes, a price question to care) but treats ordered less often (6 → 4) | M1 M2, no M3 | **5** (66–76) |
+| P75 Recipe Baker, Fewer Orders | regular Oreo gives way to party packs for baking cakes, recipes read; fewer orders, nothing asked | M1 M2 (price only), no M3 | **6** (51.1) |
+
+**Result:** level 1: 12 · 2: 6 · 3: 4 · 4: 5 · 5: 6 · 6: 7 · 7: 159 · 8: 91 · 9: 5 · X: 34.
+
+**Profile details, found on the way:**
+- One claim change at a time needs the price band to hold: Cadbury 6-packs (16.49) against Oreo party packs (5.98)
+  are a price change as well as a nut-free one. P73 swaps the Roast Almond 2-pack (5.69) for the Oreo party pack (5.98).
+- Seasonal extras (Memorial Day, July 4 Cadbury 6-packs; Halloween minis) shift pack price and format, so they are off
+  for P73 and P75.
+- The Oreo family pack is out of stock from mid-August to mid-September and substituted with two regular packs, which
+  hid P75's price change and gave one P73 customer a price change; both use the party pack.
+- P75 reads no treat content before the window: a baseline of treat reading plus fewer orders made four of them HS05
+  members ("attachment kept, favourite bought less"), which then explained their HS07 candidacy away.
+
+**Side effects:** the new customers read as HS05 / HS09 exclusions (the favourite category changes; treat buying
+continues). Population effects: four HS04 customers move within levels 7–10. Pandas ranker: 100% agreement (4,890 rows).

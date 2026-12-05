@@ -736,12 +736,12 @@ Market US, 2026-10, categories the customer bought (beauty):
 | Language / acquired via | en_US / website_signup | individual |
 | Customer since | 2023-02-16 | individual / customer_registry |
 | Lives in | Raleigh, NC 27601, US | contact_point |
-| Email | jennifer.taylor.p0401@example.com | contact_point |
+| Email | jennifer.taylor40@example.net | contact_point |
 | Phone | +19195555401 | contact_point |
 | Web login | jennifer.taylor.p0401@example.com.cpgdemo; registered 2023-03-17; last login 2026-11-21; America/New_York | login |
 | Loyalty | cpg_demo_rewards active, tier gold, 9852 points, enrolled 2023-06-15 | loyalty_membership |
-| Consent opt-in / opt-out | all/marketing, web/advertising, web/analytics, web/personalization / - | consent |
-| Identifiers linked | 14 (email ×1, phone ×2, salesforce.contact_id ×1, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×2, web.ga_client_id ×2, web.transaction_id ×3, web.user_id ×1); browsers 2 | customer_identity_map |
+| Consent opt-in / opt-out | all/marketing, web/advertising, web/analytics, web/personalization / email/marketing | consent |
+| Identifiers linked | 16 (email ×2, phone ×2, salesforce.contact_id ×2, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×2, web.ga_client_id ×2, web.transaction_id ×3, web.user_id ×1); browsers 2 | customer_identity_map |
 
 **What they declared** (profile_attribute)
 
@@ -1400,7 +1400,7 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 <a id="hs07"></a>
 ## HS07 — Tradition is adapting
 
-**Signal type:** Routine or occasion shift · **Understanding need:** UN07 Legacy & Continuity · **Brand act:** AU08 Legacy Elevation · **Audience:** hs07_tradition_keepers (20 customers) · **Seeded profiles:** P21 (positive); P38 (positive); P39 (positive)
+**Signal type:** Routine or occasion shift · **Understanding need:** UN07 Legacy & Continuity · **Brand act:** AU08 Legacy Elevation · **Audience:** hs07_tradition_keepers (25 customers) · **Seeded profiles:** P21 (positive); P38 (positive); P39 (positive); P73 (positive); P74 (ambiguous); P75 (ambiguous)
 
 **In plain words (P21 profile spec):** The family gathering keeps its treat, but the way it is kept changes: the classic chocolate sharing box that was always on the table gives way to cookies baked and shared together, and attention moves to recipes and gifting ideas. No promotion behind it, and the category stays.
 

@@ -473,3 +473,18 @@ salesforce,Contact,00380000P72U002,HS10,ambiguous,,brand_advocate,UN03,AU15,P72,
 salesforce,Contact,00380000P72U003,HS10,ambiguous,,loyal_premium_buyer,UN03,AU15,P72,3,New Grandparent
 salesforce,Contact,00380000P72U004,HS10,ambiguous,,brand_advocate,UN03,AU15,P72,4,New Grandparent
 salesforce,Contact,00380000P72U005,HS10,ambiguous,,loyal_premium_buyer,UN03,AU15,P72,5,New Grandparent
+salesforce,Contact,00380000P73U001,HS07,positive,,loyal_premium_buyer,UN07,AU08,P73,1,Quiet Nut-Free Host
+salesforce,Contact,00380000P73U002,HS07,positive,,indulgence_seeker,UN07,AU08,P73,2,Quiet Nut-Free Host
+salesforce,Contact,00380000P73U003,HS07,positive,,loyal_premium_buyer,UN07,AU08,P73,3,Quiet Nut-Free Host
+salesforce,Contact,00380000P73U004,HS07,positive,,brand_advocate,UN07,AU08,P73,4,Quiet Nut-Free Host
+salesforce,Contact,00380000P73U005,HS07,positive,,indulgence_seeker,UN07,AU08,P73,5,Quiet Nut-Free Host
+salesforce,Contact,00380000P74U001,HS07,ambiguous,,loyal_premium_buyer,UN07,AU08,P74,1,"Budget Baker, Fewer Treats"
+salesforce,Contact,00380000P74U002,HS07,ambiguous,,indulgence_seeker,UN07,AU08,P74,2,"Budget Baker, Fewer Treats"
+salesforce,Contact,00380000P74U003,HS07,ambiguous,,loyal_premium_buyer,UN07,AU08,P74,3,"Budget Baker, Fewer Treats"
+salesforce,Contact,00380000P74U004,HS07,ambiguous,,brand_advocate,UN07,AU08,P74,4,"Budget Baker, Fewer Treats"
+salesforce,Contact,00380000P74U005,HS07,ambiguous,,indulgence_seeker,UN07,AU08,P74,5,"Budget Baker, Fewer Treats"
+salesforce,Contact,00380000P75U001,HS07,ambiguous,,loyal_premium_buyer,UN07,AU08,P75,1,"Recipe Baker, Fewer Orders"
+salesforce,Contact,00380000P75U002,HS07,ambiguous,,indulgence_seeker,UN07,AU08,P75,2,"Recipe Baker, Fewer Orders"
+salesforce,Contact,00380000P75U003,HS07,ambiguous,,loyal_premium_buyer,UN07,AU08,P75,3,"Recipe Baker, Fewer Orders"
+salesforce,Contact,00380000P75U004,HS07,ambiguous,,brand_advocate,UN07,AU08,P75,4,"Recipe Baker, Fewer Orders"
+salesforce,Contact,00380000P75U005,HS07,ambiguous,,indulgence_seeker,UN07,AU08,P75,5,"Recipe Baker, Fewer Orders"

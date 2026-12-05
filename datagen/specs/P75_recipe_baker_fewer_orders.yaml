@@ -1,0 +1,66 @@
+# P75 Recipe Baker, Fewer Orders - HS07 candidate, thin evidence (level 6)
+# Regular Oreo packs give way to party packs for baking birthday cakes, with recipes read - but treats are
+# ordered less often, and nothing is asked: one claim shift (price per pack) and the content, no ritual kept.
+profile_id: P75
+name: Recipe Baker, Fewer Orders
+use_case: HS07
+role: ambiguous
+understanding_need: UN07
+brand_act: AU08
+
+users:
+  count: 5
+  personas: [loyal_premium_buyer, indulgence_seeker, loyal_premium_buyer, brand_advocate, indulgence_seeker]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2020-06-01, 2024-06-30]
+  loyalty: {tiers: [silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:
+    - [family_young_children, 4, established_family]
+    - [family_teens, 5, established_family]
+  preferred_category: [chocolate, cookies]
+
+seasonal_effects: {mothers_day: 0.0, memorial_day: 0.0, july_4: 0.0, back_to_school: 0.0, labor_day: 0.0, halloween: 0.0}   # no seasonal extras: one claim change only
+min_days_between_orders: 7
+
+phases:
+  baseline:                              # May-Jul: regular Oreo packs
+    orders_per_month: [2, 2]
+    channel_mix: {web: 0.6, app: 0.4}
+    basket:
+      - {skus: [OREO-ORG-REG-13P29OZ], qty: [1, 1]}
+    browse_sessions_per_month: [1, 1]                # no content reading before the window
+  window: &budget                        # Aug-Oct: Oreo party packs to bake the cake; less often
+    orders_per_month: [1, 2]
+    channel_mix: {web: 0.6, app: 0.4}
+    basket:
+      - {skus: [OREO-ORG-PTY-24P16OZ], qty: [1, 1]}          # the party pack: the family pack is out of stock Aug-Sep
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {recipes: 0.7, gifting_ideas: 0.3}
+    pages_per_explore: [1, 2]
+    traffic: {organic: 0.5, email: 0.3, none: 0.2}
+  current: *budget
+
+constraints:
+  baseline.tradition_content_views: "== 0"
+  baseline.theme_views.treat_occasion: "== 0"            # the recipes are new: not an HS05 attachment kept
+  window.tradition_content_views: ">= 4"                 # HS07_WEB_TRADITION_CONTENT
+  window.cookie_units: ">= 3"
+  baseline.orders: ">= 6"
+  window.orders: "== 4"                                  # two-thirds of the baseline: the ritual is not kept
+  window.care_cases: "== 0"
+  window.promotion_orders: "== 0"
+  window.theme_views.balance_or_wellness: "== 0"
+
+expect:
+  must_trigger: [HS07_WEB_TRADITION_CONTENT, HS07_ORD_PRICE_SHIFT]
+  must_not: [HS07_ORD_RITUAL_KEPT, HS07_ORD_COMPATIBILITY_SHIFT, HS07_ORD_CONVENIENCE_SHIFT, HS07_CARE_FIT_QUESTIONS, HS07_COUNTER_CATEGORY_EXIT, HS07_COUNTER_PROMO_LED]
+  golden: {hs07_status: partial}
