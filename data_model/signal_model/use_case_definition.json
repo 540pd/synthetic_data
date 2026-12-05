@@ -59,5 +59,27 @@
       "HS06": "led by social validation of a niche (the wellness market) rather than self-identification",
       "HS10": "a recorded life event drives the new routine"
     }
+  },
+  "HS04": {
+    "brief": "use_case/HS04_customer_mapping.md",
+    "groups": {
+      "M1": "Value in the basket: the sourcing claim's share of units rises (product / product type response with the benefit)",
+      "M2": "Routine kept: orders hold and spend is not falling (category response)",
+      "M3": "Values engagement: sourcing content, a sourcing question to care, or sustainability declared (lifestyle / benefit response)"
+    },
+    "candidate_groups": [
+      "M1",
+      "M3"
+    ],
+    "candidate_note": "CQ 4 'symmetric': the value in the basket and in engagement together; either alone is not a candidate",
+    "strength_indicators": {
+      "sourcing_claim_share": 0.6
+    },
+    "strength_note": "claim share of units up by 0.6 beyond the baseline = 1, capped",
+    "neighbours": {
+      "HS01": "the shift is to balance or portion (both reported when both are supported)",
+      "HS06": "a wellness niche normalising rather than a value",
+      "HS09": "the value is weighed against price without buying"
+    }
   }
 }

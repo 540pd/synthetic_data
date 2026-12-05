@@ -333,6 +333,18 @@
       "used_by": "HS04"
     },
     {
+      "indicator_code": "sourcing_claim_share",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "share",
+      "formula": "sum(sourcing_claim_units) / sum(units)",
+      "threshold": "0.25",
+      "min_denominator": "3",
+      "seasonal_adjust": "false",
+      "description": "Share of units carrying a sourcing claim",
+      "used_by": "HS04"
+    },
+    {
       "indicator_code": "theme_views_values",
       "source_domain": "engagement",
       "source_table": "customer_content_theme_monthly",

@@ -3,11 +3,11 @@
   "stage": "identity",
   "tables": {
     "customer_identity_map": {
-      "rows": 3837,
+      "rows": 4025,
       "quarantined": 0,
       "file": "data/curated/customer/customer_identity_map.csv",
       "by_source": {
-        "None:None": 3837
+        "None:None": 4025
       },
       "sparse_columns": [],
       "fill_rate": {
@@ -27,11 +27,11 @@
       }
     },
     "customer_registry": {
-      "rows": 268,
+      "rows": 278,
       "quarantined": 0,
       "file": "data/curated/customer/customer_registry.csv",
       "by_source": {
-        "None:None": 268
+        "None:None": 278
       },
       "sparse_columns": [],
       "fill_rate": {
@@ -47,15 +47,15 @@
       }
     },
     "identity_link": {
-      "rows": 5623,
+      "rows": 5911,
       "quarantined": 0,
       "file": "data/curated/_identity/identity_link.csv",
       "by_source": {
-        "pega:service_request": 322,
-        "salesforce:Contact": 1084,
-        "salesforce:Order": 1504,
-        "salesforce:User": 524,
-        "web_analytics:event": 2189
+        "pega:service_request": 334,
+        "salesforce:Contact": 1124,
+        "salesforce:Order": 1593,
+        "salesforce:User": 544,
+        "web_analytics:event": 2316
       },
       "sparse_columns": [],
       "fill_rate": {
@@ -71,14 +71,14 @@
         "is_anchor": 1.0,
         "match_rule": 1.0,
         "match_confidence": 0.993,
-        "linked_via": 0.895,
+        "linked_via": 0.896,
         "first_seen_at": 1.0
       }
     }
   },
   "identity_status": {
-    "resolved": 3787,
-    "unresolved": 40,
+    "resolved": 3974,
+    "unresolved": 41,
     "anonymous_anchor": 10
   },
   "load_notes": {}

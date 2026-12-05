@@ -125,6 +125,9 @@
     "promotion_order_share_baseline",
     "promotion_order_share_window",
     "promotion_order_share_direction",
+    "sourcing_claim_share_baseline",
+    "sourcing_claim_share_window",
+    "sourcing_claim_share_direction",
     "beginner_content_views_baseline",
     "beginner_content_views_window",
     "beginner_content_views_direction",
@@ -1446,6 +1449,49 @@
       ],
       "description": "Share of orders with a promotion code: direction (new, rising, stable, declining, stopped)",
       "x-derivation": "from customer_signal_change (promotion_order_share).direction: Share of orders with a promotion code: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "sourcing_claim_share_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of units carrying a sourcing claim: baseline value",
+      "x-derivation": "from customer_signal_change (sourcing_claim_share).baseline_value: Share of units carrying a sourcing claim: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "sourcing_claim_share_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of units carrying a sourcing claim: window value",
+      "x-derivation": "from customer_signal_change (sourcing_claim_share).window_value: Share of units carrying a sourcing claim: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "sourcing_claim_share_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Share of units carrying a sourcing claim: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (sourcing_claim_share).direction: Share of units carrying a sourcing claim: direction (new, rising, stable, declining, stopped).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

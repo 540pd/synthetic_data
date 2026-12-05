@@ -24,6 +24,7 @@ classic_units,commerce,customer_purchase_mix_monthly,count,sum(units where indul
 cookie_units,commerce,customer_purchase_mix_monthly,count,sum(units where category = cookies),2,,false,Cookie units (sharing and baking),HS07
 beauty_units,commerce,customer_purchase_mix_monthly,count,sum(units where category = beauty),2,,false,Beauty (skincare and sun-care) units,HS03
 sourcing_claim_units,commerce,customer_purchase_monthly,count,sum(sourcing_claim_units),1,,true,Units with a sourcing claim,HS04
+sourcing_claim_share,commerce,customer_purchase_monthly,share,sum(sourcing_claim_units) / sum(units),0.25,3,false,Share of units carrying a sourcing claim,HS04
 theme_views_values,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = values),2,,false,Sourcing / sustainability content views,HS04
 spend_total,commerce,customer_purchase_monthly,count,sum(spend),10,,true,Spend (order currency),HS04
 promotion_order_share,commerce,customer_purchase_monthly,share,sum(promotion_orders) / sum(orders),0.25,3,false,Share of orders with a promotion code,HS02;HS04

@@ -494,62 +494,62 @@ Harmonized,clickstream_events,device_screen_height,Analysis only,,,1.0,,,,,0
 Harmonized,clickstream_events,device_screen_width,Analysis only,,,1.0,,,,,0
 Harmonized,clickstream_events,device_type,Used downstream,,,1.0,,build_curated_domain.py,digital_session.device_type,,1
 Harmonized,clickstream_events,event_category,Analysis only,,,1.0,,,,,0
-Harmonized,clickstream_events,event_content_id,Used downstream,,,0.336,,build_curated_domain.py,digital_event.content_id,,1
-Harmonized,clickstream_events,event_coupon,Used downstream,,,0.009,sparse,build_curated_domain.py,digital_event.coupon_code,,1
-Harmonized,clickstream_events,event_currency,Used downstream,,,0.487,,build_curated_domain.py,digital_event.currency,,1
+Harmonized,clickstream_events,event_content_id,Used downstream,,,0.334,,build_curated_domain.py,digital_event.content_id,,1
+Harmonized,clickstream_events,event_coupon,Used downstream,,,0.008,sparse,build_curated_domain.py,digital_event.coupon_code,,1
+Harmonized,clickstream_events,event_currency,Used downstream,,,0.489,,build_curated_domain.py,digital_event.currency,,1
 Harmonized,clickstream_events,event_discount,Used downstream,,,0.005,sparse,build_curated_domain.py,digital_event.discount_amount,,1
 Harmonized,clickstream_events,event_engagement_time_msec,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,digital_event.engagement_time_ms,plausibility rules,2
 Harmonized,clickstream_events,event_hit_count,Analysis only,,,1.0,,,,,0
 Harmonized,clickstream_events,event_id,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,digital_event.event_id,plausibility rules,2
 Harmonized,clickstream_events,event_item_variant,Analysis only,,,0.15,,,,,0
 Harmonized,clickstream_events,event_name,Used downstream,audit,Raw value kept next to the value-mapped event_type: audits the value map (PL20),1.0,,build_curated_domain.py; check_plausibility.py,,curated row condition; plausibility rules,2
-Harmonized,clickstream_events,event_order_product_key,Used downstream,,,0.395,,build_curated_domain.py,digital_event.product_key,,1
+Harmonized,clickstream_events,event_order_product_key,Used downstream,,,0.396,,build_curated_domain.py,digital_event.product_key,,1
 Harmonized,clickstream_events,event_page_section,Kept for later,reserved,"Kept for later: the page module an event happened in (e.g. featured_products), tracked by the client; for placement analysis and a possible HS09 / HS04 refinement",0.0,sparse,,,,0
 Harmonized,clickstream_events,event_page_type,Kept for audit (raw value),audit,Raw value kept next to the value-mapped page_type: audits the value map (PL20),1.0,,,,,0
-Harmonized,clickstream_events,event_percent_scrolled,Used downstream,,,0.168,,build_curated_domain.py,digital_event.scroll_depth_pct,,1
-Harmonized,clickstream_events,event_price,Used downstream,,,0.395,,build_curated_domain.py,digital_event.unit_price,,1
-Harmonized,clickstream_events,event_product_category,Kept for audit (raw value),audit,Raw value kept next to the value-mapped product_category: audits the value map (PL20),0.395,,,,,0
-Harmonized,clickstream_events,event_product_family,Analysis only,,,0.395,,,,,0
-Harmonized,clickstream_events,event_product_id,Kept for tracing,,,0.395,,,,,0
-Harmonized,clickstream_events,event_product_name,Analysis only,,,0.395,,,,,0
+Harmonized,clickstream_events,event_percent_scrolled,Used downstream,,,0.167,,build_curated_domain.py,digital_event.scroll_depth_pct,,1
+Harmonized,clickstream_events,event_price,Used downstream,,,0.396,,build_curated_domain.py,digital_event.unit_price,,1
+Harmonized,clickstream_events,event_product_category,Kept for audit (raw value),audit,Raw value kept next to the value-mapped product_category: audits the value map (PL20),0.396,,,,,0
+Harmonized,clickstream_events,event_product_family,Analysis only,,,0.396,,,,,0
+Harmonized,clickstream_events,event_product_id,Kept for tracing,,,0.396,,,,,0
+Harmonized,clickstream_events,event_product_name,Analysis only,,,0.396,,,,,0
 Harmonized,clickstream_events,event_quantity,Used downstream,,,0.15,,build_curated_domain.py,digital_event.quantity,,1
-Harmonized,clickstream_events,event_results_count,Used downstream,,,0.029,sparse,build_curated_domain.py,digital_event.search_results_count,,1
-Harmonized,clickstream_events,event_search_term,Used downstream,,,0.029,sparse,build_curated_domain.py,digital_event.search_term,,1
+Harmonized,clickstream_events,event_results_count,Used downstream,,,0.028,sparse,build_curated_domain.py,digital_event.search_results_count,,1
+Harmonized,clickstream_events,event_search_term,Used downstream,,,0.028,sparse,build_curated_domain.py,digital_event.search_term,,1
 Harmonized,clickstream_events,event_sku,Used downstream,,,0.15,,build_curated_domain.py,digital_event.product_sku,,1
-Harmonized,clickstream_events,event_social_message_id,Kept for tracing,,,0.111,,,,,0
-Harmonized,clickstream_events,event_social_platform,Used downstream,,,0.111,,check_plausibility.py,,plausibility rules,1
-Harmonized,clickstream_events,event_social_post_id,Used downstream,,,0.111,,build_curated_domain.py; check_plausibility.py,digital_session.social_post_ref,plausibility rules,2
-Harmonized,clickstream_events,event_transaction_id,Used downstream,,,0.092,,build_curated_domain.py; check_plausibility.py,digital_event.transaction_ref; identity_link.id_value; identity_link.id_value_raw,plausibility rules,4
+Harmonized,clickstream_events,event_social_message_id,Kept for tracing,,,0.112,,,,,0
+Harmonized,clickstream_events,event_social_platform,Used downstream,,,0.112,,check_plausibility.py,,plausibility rules,1
+Harmonized,clickstream_events,event_social_post_id,Used downstream,,,0.112,,build_curated_domain.py; check_plausibility.py,digital_session.social_post_ref,plausibility rules,2
+Harmonized,clickstream_events,event_transaction_id,Used downstream,,,0.093,,build_curated_domain.py; check_plausibility.py,digital_event.transaction_ref; identity_link.id_value; identity_link.id_value_raw,plausibility rules,4
 Harmonized,clickstream_events,event_ts,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,digital_event.event_at; identity_link.first_seen_at,plausibility rules,3
 Harmonized,clickstream_events,event_type,Used downstream,,,1.0,,build_curated_domain.py,digital_event.event_type,,1
-Harmonized,clickstream_events,event_value,Used downstream,,,0.092,,build_curated_domain.py,digital_event.order_value,,1
+Harmonized,clickstream_events,event_value,Used downstream,,,0.093,,build_curated_domain.py,digital_event.order_value,,1
 Harmonized,clickstream_events,ga_client_id,Used downstream,identity,"Identity: the web user, browser, device and login ids that stitch sessions to a customer",1.0,,build_curated_domain.py,consent.subject_ref; digital_event.browser_ref; digital_session.browser_ref; identity_link.id_value; identity_link.id_value_raw; identity_link.linked_via,,6
 Harmonized,clickstream_events,geo_city,Used downstream,,,1.0,,build_curated_domain.py,digital_session.geo_city,,1
 Harmonized,clickstream_events,geo_country,Kept for audit (raw value),audit,Raw value kept next to the value-mapped geo_country_code: audits the value map (PL20),1.0,,,,,0
 Harmonized,clickstream_events,geo_country_code,Used downstream,,,1.0,,build_curated_domain.py,digital_session.geo_country_code,,1
 Harmonized,clickstream_events,geo_region,Used downstream,,,1.0,,build_curated_domain.py,digital_session.geo_region,,1
 Harmonized,clickstream_events,ingestion_ts,Used downstream,,,1.0,,build_curated_domain.py,digital_event.received_at,,1
-Harmonized,clickstream_events,login_user_id,Used downstream,identity,"Identity: the web user, browser, device and login ids that stitch sessions to a customer",0.944,,build_curated_domain.py,digital_event.login_ref; digital_session.login_ref; identity_link.linked_via,,3
-Harmonized,clickstream_events,occasion,Used downstream,,,0.16,,build_curated_domain.py,digital_event.occasion,,1
+Harmonized,clickstream_events,login_user_id,Used downstream,identity,"Identity: the web user, browser, device and login ids that stitch sessions to a customer",0.947,,build_curated_domain.py,digital_event.login_ref; digital_session.login_ref; identity_link.linked_via,,3
+Harmonized,clickstream_events,occasion,Used downstream,,,0.154,,build_curated_domain.py,digital_event.occasion,,1
 Harmonized,clickstream_events,page_brand,Analysis only,,,1.0,,,,,0
 Harmonized,clickstream_events,page_category,Analysis only,,,1.0,,,,,0
 Harmonized,clickstream_events,page_content_group,Kept for audit (raw value),audit,Raw value kept next to the value-mapped content_group: audits the value map (PL20),1.0,,,,,0
-Harmonized,clickstream_events,page_content_level,Used downstream,,,0.057,,build_curated_domain.py,digital_event.content_level,,1
+Harmonized,clickstream_events,page_content_level,Used downstream,,,0.055,,build_curated_domain.py,digital_event.content_level,,1
 Harmonized,clickstream_events,page_content_topic,Used downstream,audit,Raw value kept next to the value-mapped content_topic: audits the value map (PL20),1.0,,build_curated_domain.py,digital_event.content_topic_raw,,1
 Harmonized,clickstream_events,page_content_type,Analysis only,,,1.0,,,,,0
 Harmonized,clickstream_events,page_language,Analysis only,,,1.0,,,,,0
 Harmonized,clickstream_events,page_market,Used downstream,,,1.0,,build_curated_domain.py,digital_session.market,,1
 Harmonized,clickstream_events,page_name,Analysis only,,,1.0,,,,,0
-Harmonized,clickstream_events,page_occasion,Kept for audit (raw value),audit,Raw value kept next to the value-mapped occasion: audits the value map (PL20),0.16,,,,,0
+Harmonized,clickstream_events,page_occasion,Kept for audit (raw value),audit,Raw value kept next to the value-mapped occasion: audits the value map (PL20),0.154,,,,,0
 Harmonized,clickstream_events,page_path,Used downstream,,,1.0,,build_curated_domain.py,digital_event.page_path,,1
 Harmonized,clickstream_events,page_referrer,Analysis only,,,0.893,,,,,0
-Harmonized,clickstream_events,page_sub_brand,Analysis only,,,0.395,,,,,0
+Harmonized,clickstream_events,page_sub_brand,Analysis only,,,0.396,,,,,0
 Harmonized,clickstream_events,page_title,Analysis only,,,1.0,,,,,0
 Harmonized,clickstream_events,page_type,Used downstream,,,1.0,,build_curated_domain.py,digital_event.page_type,,1
 Harmonized,clickstream_events,page_url,Analysis only,,,1.0,,,,,0
-Harmonized,clickstream_events,product_category,Used downstream,,,0.395,,build_curated_domain.py,digital_event.product_category,,1
+Harmonized,clickstream_events,product_category,Used downstream,,,0.396,,build_curated_domain.py,digital_event.product_category,,1
 Harmonized,clickstream_events,session_campaign,Used downstream,,,0.337,,build_curated_domain.py,digital_session.campaign,,1
-Harmonized,clickstream_events,session_content,Used downstream,,,0.225,,build_curated_domain.py,digital_session.campaign_content,,1
+Harmonized,clickstream_events,session_content,Used downstream,,,0.226,,build_curated_domain.py,digital_session.campaign_content,,1
 Harmonized,clickstream_events,session_first_page,Used downstream,,,1.0,,build_curated_domain.py,digital_session.landing_page_path,,1
 Harmonized,clickstream_events,session_first_time_user,Used downstream,,,1.0,,build_curated_domain.py,digital_session.is_first_session,,1
 Harmonized,clickstream_events,session_medium,Kept for audit (raw value),audit,Raw value kept next to the value-mapped traffic_medium: audits the value map (PL20),1.0,,,,,0
@@ -558,7 +558,7 @@ Harmonized,clickstream_events,session_source,Used downstream,,,1.0,,build_curate
 Harmonized,clickstream_events,session_start_time,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,consent.captured_at; digital_session.session_start_at,plausibility rules,3
 Harmonized,clickstream_events,traffic_medium,Used downstream,,,1.0,,build_curated_domain.py,digital_session.traffic_medium,,1
 Harmonized,clickstream_events,visit_id,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,consent.consent_id; digital_event.session_id; digital_session.session_id,plausibility rules,4
-Harmonized,clickstream_events,web_user_id,Used downstream,identity,"Identity: the web user, browser, device and login ids that stitch sessions to a customer",0.944,,build_curated_domain.py,identity_link.id_value; identity_link.id_value_raw,curated row condition,3
+Harmonized,clickstream_events,web_user_id,Used downstream,identity,"Identity: the web user, browser, device and login ids that stitch sessions to a customer",0.947,,build_curated_domain.py,identity_link.id_value; identity_link.id_value_raw,curated row condition,3
 Harmonized,contact,acquisition_channel,Used downstream,,,1.0,,build_curated_domain.py,individual.acquisition_channel,,1
 Harmonized,contact,as_of_date,Used downstream,,,1.0,,check_plausibility.py,,plausibility rules,1
 Harmonized,contact,birth_date,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",1.0,,build_curated_domain.py; check_plausibility.py,individual.birth_date,plausibility rules,2
@@ -567,33 +567,33 @@ Harmonized,contact,created_date,Used downstream,reserved,"Kept for later: record
 Harmonized,contact,declared_preferences,Used downstream,,,0.506,,build_curated_domain.py,profile_attribute.attribute_value,curated row condition,2
 Harmonized,contact,do_not_call,Used downstream,,,1.0,,build_curated_domain.py,consent.status,curated row condition,2
 Harmonized,contact,email,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",1.0,,build_curated_domain.py,contact_point.email_address; identity_link.id_value; identity_link.id_value_raw,curated row condition,4
-Harmonized,contact,email_bounced_date,Used downstream,reserved,"Kept for later: record dates for incremental loads (G16), activity recency and email bounces for contactability",0.046,sparse,build_curated_domain.py,contact_point.bounced_at; contact_point.is_bounced,,2
-Harmonized,contact,email_bounced_reason,Used downstream,reserved,"Kept for later: record dates for incremental loads (G16), activity recency and email bounces for contactability",0.046,sparse,build_curated_domain.py,contact_point.bounce_reason,,1
+Harmonized,contact,email_bounced_date,Used downstream,reserved,"Kept for later: record dates for incremental loads (G16), activity recency and email bounces for contactability",0.048,sparse,build_curated_domain.py,contact_point.bounced_at; contact_point.is_bounced,,2
+Harmonized,contact,email_bounced_reason,Used downstream,reserved,"Kept for later: record dates for incremental loads (G16), activity recency and email bounces for contactability",0.048,sparse,build_curated_domain.py,contact_point.bounce_reason,,1
 Harmonized,contact,first_name,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",1.0,,build_curated_domain.py,individual.first_name,,1
 Harmonized,contact,full_name,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",1.0,,build_curated_domain.py,individual.full_name,,1
 Harmonized,contact,gender,Kept for audit (raw value),audit,Raw value kept next to the value-mapped gender_identity: audits the value map (PL20),1.0,,,,,0
 Harmonized,contact,gender_identity,Used downstream,,,1.0,,build_curated_domain.py,individual.gender_identity,,1
 Harmonized,contact,has_opted_out_of_email,Used downstream,,,1.0,,build_curated_domain.py,consent.status,curated row condition,2
-Harmonized,contact,home_phone,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.115,,build_curated_domain.py,contact_point.phone_number; identity_link.id_value,curated row condition,3
-Harmonized,contact,home_phone_raw,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.115,,build_curated_domain.py,contact_point.phone_raw; identity_link.id_value_raw,,2
+Harmonized,contact,home_phone,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.111,,build_curated_domain.py,contact_point.phone_number; identity_link.id_value,curated row condition,3
+Harmonized,contact,home_phone_raw,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.111,,build_curated_domain.py,contact_point.phone_raw; identity_link.id_value_raw,,2
 Harmonized,contact,household_size,Used downstream,,,0.989,,build_curated_domain.py,profile_attribute.attribute_value,curated row condition,2
 Harmonized,contact,household_type,Used downstream,,,0.989,,build_curated_domain.py,profile_attribute.attribute_value,curated row condition,2
 Harmonized,contact,household_updated_date,Used downstream,,,0.989,,build_curated_domain.py,profile_attribute.valid_from,,1
 Harmonized,contact,individual_id,Kept for identity,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",1.0,,,,,0
 Harmonized,contact,is_deleted,Used downstream,,,1.0,,build_curated_domain.py,individual.is_deleted,,1
-Harmonized,contact,last_activity_date,Kept for later,reserved,"Kept for later: record dates for incremental loads (G16), activity recency and email bounces for contactability",0.977,,,,,0
+Harmonized,contact,last_activity_date,Kept for later,reserved,"Kept for later: record dates for incremental loads (G16), activity recency and email bounces for contactability",0.978,,,,,0
 Harmonized,contact,last_modified_date,Used downstream,reserved,"Kept for later: record dates for incremental loads (G16), activity recency and email bounces for contactability",1.0,,build_curated_domain.py,individual.source_updated_at; loyalty_membership.valid_from; profile_attribute.valid_from,,3
 Harmonized,contact,last_name,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",1.0,,build_curated_domain.py,individual.last_name,,1
 Harmonized,contact,lead_source,Used downstream,audit,Raw value kept next to the value-mapped acquisition_channel: audits the value map (PL20),1.0,,build_curated_domain.py,individual.acquisition_channel_raw,,1
 Harmonized,contact,life_stage,Used downstream,,,0.989,,build_curated_domain.py,profile_attribute.attribute_value,curated row condition,2
 Harmonized,contact,life_stage_updated_date,Used downstream,,,0.989,,build_curated_domain.py,profile_attribute.valid_from,,1
-Harmonized,contact,loyalty_enrolled_date,Used downstream,,,0.812,,build_curated_domain.py,loyalty_membership.enrolled_at; loyalty_membership.valid_from,,2
+Harmonized,contact,loyalty_enrolled_date,Used downstream,,,0.819,,build_curated_domain.py,loyalty_membership.enrolled_at; loyalty_membership.valid_from,,2
 Harmonized,contact,loyalty_member,Used downstream,,,0.989,,check_plausibility.py,,plausibility rules,1
-Harmonized,contact,loyalty_points_balance,Used downstream,,,0.812,,build_curated_domain.py,loyalty_membership.points_balance,,1
-Harmonized,contact,loyalty_program,Used downstream,,,0.812,,build_curated_domain.py; check_plausibility.py,loyalty_membership.brand_code; loyalty_membership.membership_id; loyalty_membership.program_code; loyalty_membership.program_scope,curated row condition; plausibility rules,6
-Harmonized,contact,loyalty_status,Used downstream,,,0.812,,build_curated_domain.py; check_plausibility.py,loyalty_membership.member_status,plausibility rules,2
-Harmonized,contact,loyalty_status_updated_date,Used downstream,,,0.812,,build_curated_domain.py,loyalty_membership.valid_from,,1
-Harmonized,contact,loyalty_tier,Used downstream,,,0.812,,build_curated_domain.py; check_plausibility.py,loyalty_membership.tier; loyalty_membership.tier_rank,plausibility rules,3
+Harmonized,contact,loyalty_points_balance,Used downstream,,,0.819,,build_curated_domain.py,loyalty_membership.points_balance,,1
+Harmonized,contact,loyalty_program,Used downstream,,,0.819,,build_curated_domain.py; check_plausibility.py,loyalty_membership.brand_code; loyalty_membership.membership_id; loyalty_membership.program_code; loyalty_membership.program_scope,curated row condition; plausibility rules,6
+Harmonized,contact,loyalty_status,Used downstream,,,0.819,,build_curated_domain.py; check_plausibility.py,loyalty_membership.member_status,plausibility rules,2
+Harmonized,contact,loyalty_status_updated_date,Used downstream,,,0.819,,build_curated_domain.py,loyalty_membership.valid_from,,1
+Harmonized,contact,loyalty_tier,Used downstream,,,0.819,,build_curated_domain.py; check_plausibility.py,loyalty_membership.tier; loyalty_membership.tier_rank,plausibility rules,3
 Harmonized,contact,mailing_city,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",1.0,,build_curated_domain.py,contact_point.city,,1
 Harmonized,contact,mailing_country,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",1.0,,build_curated_domain.py,,curated row condition,1
 Harmonized,contact,mailing_country_code,Used downstream,,,1.0,,build_curated_domain.py,contact_point.country_code,,1
@@ -609,13 +609,13 @@ Harmonized,contact,master_record_id,Used downstream,identity,"Identity: the pers
 Harmonized,contact,middle_name,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.0,sparse,build_curated_domain.py,individual.middle_name,,1
 Harmonized,contact,mobile_phone,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.989,,build_curated_domain.py,contact_point.phone_number; identity_link.id_value,curated row condition,3
 Harmonized,contact,mobile_phone_raw,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.989,,build_curated_domain.py,contact_point.phone_raw; identity_link.id_value_raw,,2
-Harmonized,contact,other_city,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.092,,build_curated_domain.py,contact_point.city,,1
-Harmonized,contact,other_country,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.092,,build_curated_domain.py,contact_point.country_code,curated row condition,2
-Harmonized,contact,other_phone,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.061,,build_curated_domain.py,contact_point.phone_number; identity_link.id_value,curated row condition,3
-Harmonized,contact,other_phone_raw,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.061,,build_curated_domain.py,contact_point.phone_raw; identity_link.id_value_raw,,2
-Harmonized,contact,other_postal_code,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.092,,build_curated_domain.py,contact_point.postal_code,,1
-Harmonized,contact,other_state,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.092,,build_curated_domain.py,contact_point.state_code,,1
-Harmonized,contact,other_street,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.092,,build_curated_domain.py,contact_point.address_line,,1
+Harmonized,contact,other_city,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.089,,build_curated_domain.py,contact_point.city,,1
+Harmonized,contact,other_country,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.089,,build_curated_domain.py,contact_point.country_code,curated row condition,2
+Harmonized,contact,other_phone,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.059,,build_curated_domain.py,contact_point.phone_number; identity_link.id_value,curated row condition,3
+Harmonized,contact,other_phone_raw,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.059,,build_curated_domain.py,contact_point.phone_raw; identity_link.id_value_raw,,2
+Harmonized,contact,other_postal_code,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.089,,build_curated_domain.py,contact_point.postal_code,,1
+Harmonized,contact,other_state,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.089,,build_curated_domain.py,contact_point.state_code,,1
+Harmonized,contact,other_street,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.089,,build_curated_domain.py,contact_point.address_line,,1
 Harmonized,contact,phone,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.989,,build_curated_domain.py,contact_point.phone_number; identity_link.id_value,curated row condition,3
 Harmonized,contact,phone_raw,Used downstream,identity,"Identity: the person's identifiers, names, addresses and the merge link for duplicate contacts (G04), kept even where no rule reads them yet",0.989,,build_curated_domain.py,contact_point.phone_raw; identity_link.id_value_raw,,2
 Harmonized,contact,preferences_updated_date,Used downstream,,,0.989,,build_curated_domain.py,profile_attribute.valid_from,,1
@@ -640,16 +640,16 @@ Harmonized,pega_service_request,case_type,Used downstream,,,1.0,,build_curated_d
 Harmonized,pega_service_request,channel,Used downstream,,,1.0,,build_curated_domain.py,service_case.channel,,1
 Harmonized,pega_service_request,consumer_address,Kept for identity,identity,"Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone",1.0,,,,,0
 Harmonized,pega_service_request,consumer_country,Kept for identity,identity,"Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone",1.0,,,,,0
-Harmonized,pega_service_request,consumer_email,Used downstream,identity,"Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone",0.864,,build_curated_domain.py,identity_link.id_value; identity_link.id_value_raw; identity_link.linked_via; service_case.contact_email_ref,curated row condition,5
+Harmonized,pega_service_request,consumer_email,Used downstream,identity,"Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone",0.866,,build_curated_domain.py,identity_link.id_value; identity_link.id_value_raw; identity_link.linked_via; service_case.contact_email_ref,curated row condition,5
 Harmonized,pega_service_request,consumer_first_name,Kept for identity,identity,"Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone",1.0,,,,,0
 Harmonized,pega_service_request,consumer_last_name,Kept for identity,identity,"Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone",1.0,,,,,0
-Harmonized,pega_service_request,consumer_phone,Used downstream,identity,"Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone",0.803,,build_curated_domain.py,identity_link.id_value; identity_link.linked_via; service_case.contact_phone_ref,curated row condition,4
-Harmonized,pega_service_request,consumer_phone_raw,Used downstream,identity,"Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone",0.803,,build_curated_domain.py,identity_link.id_value_raw,,1
+Harmonized,pega_service_request,consumer_phone,Used downstream,identity,"Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone",0.8,,build_curated_domain.py,identity_link.id_value; identity_link.linked_via; service_case.contact_phone_ref,curated row condition,4
+Harmonized,pega_service_request,consumer_phone_raw,Used downstream,identity,"Identity: email and phone match today; name, address and country (phone to E.164) for matching consumers who give another email and no phone",0.8,,build_curated_domain.py,identity_link.id_value_raw,,1
 Harmonized,pega_service_request,contact_origin_l1_desc,Kept for audit (raw value),audit,Raw value kept next to the value-mapped channel: audits the value map (PL20),1.0,,,,,0
 Harmonized,pega_service_request,contact_origin_l2_desc,Used downstream,,,1.0,,build_curated_domain.py,service_case.channel_detail,,1
 Harmonized,pega_service_request,lot_number,Used downstream,,,0.262,,build_curated_domain.py,service_case.lot_number,,1
-Harmonized,pega_service_request,order_reference,Used downstream,,,0.486,,build_curated_domain.py; check_plausibility.py,service_case.order_number_ref,plausibility rules,2
-Harmonized,pega_service_request,parent_service_request_id,Used downstream,,,0.112,,build_curated_domain.py; check_plausibility.py,service_case.parent_case_id,plausibility rules,2
+Harmonized,pega_service_request,order_reference,Used downstream,,,0.489,,build_curated_domain.py; check_plausibility.py,service_case.order_number_ref,plausibility rules,2
+Harmonized,pega_service_request,parent_service_request_id,Used downstream,,,0.111,,build_curated_domain.py; check_plausibility.py,service_case.parent_case_id,plausibility rules,2
 Harmonized,pega_service_request,plant_location,Used downstream,,,0.262,,build_curated_domain.py,service_case.plant_location,,1
 Harmonized,pega_service_request,product_brand,Used downstream,,,1.0,,build_curated_domain.py,service_case.product_brand,,1
 Harmonized,pega_service_request,product_description,Analysis only,,,1.0,,,,,0
@@ -665,9 +665,9 @@ Harmonized,pega_service_request,resolution,Used downstream,,,0.99,,build_curated
 Harmonized,pega_service_request,resolution_type,Kept for audit (raw value),audit,Raw value kept next to the value-mapped resolution: audits the value map (PL20),0.99,,,,,0
 Harmonized,pega_service_request,sector,Analysis only,,,1.0,,,,,0
 Harmonized,pega_service_request,service_request_created_on,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,identity_link.first_seen_at; service_case.opened_at,plausibility rules,3
-Harmonized,pega_service_request,service_request_first_resolved_on,Used downstream,,,0.071,,build_curated_domain.py; check_plausibility.py,service_case.first_resolved_at,plausibility rules,2
+Harmonized,pega_service_request,service_request_first_resolved_on,Used downstream,,,0.069,,build_curated_domain.py; check_plausibility.py,service_case.first_resolved_at,plausibility rules,2
 Harmonized,pega_service_request,service_request_id,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,service_case.case_id,plausibility rules,2
-Harmonized,pega_service_request,service_request_last_reopened_on,Used downstream,,,0.071,,build_curated_domain.py; check_plausibility.py,service_case.last_reopened_at,plausibility rules,2
+Harmonized,pega_service_request,service_request_last_reopened_on,Used downstream,,,0.069,,build_curated_domain.py; check_plausibility.py,service_case.last_reopened_at,plausibility rules,2
 Harmonized,pega_service_request,service_request_reopen_count,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,service_case.reopen_count,plausibility rules,2
 Harmonized,pega_service_request,service_request_resolved_on,Used downstream,,,0.99,,build_curated_domain.py; check_plausibility.py,service_case.resolved_at,plausibility rules,2
 Harmonized,pega_service_request,service_request_status,Kept for audit (raw value),audit,Raw value kept next to the value-mapped status: audits the value map (PL20),1.0,,,,,0
@@ -692,11 +692,11 @@ Harmonized,salesforce_order,is_reduction_order,Used downstream,,,1.0,,check_plau
 Harmonized,salesforce_order,last_modified_date,Kept for later,reserved,Kept for later: order lifecycle and record dates for incremental loads (G16),1.0,,,,,0
 Harmonized,salesforce_order,order_id,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,sales_order.order_id,plausibility rules,2
 Harmonized,salesforce_order,order_number,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,sales_order.order_number,plausibility rules,2
-Harmonized,salesforce_order,order_reference_number,Used downstream,,,0.924,,build_curated_domain.py; check_plausibility.py,identity_link.id_value; identity_link.id_value_raw; sales_order.channel_order_ref,curated row condition; plausibility rules,5
+Harmonized,salesforce_order,order_reference_number,Used downstream,,,0.925,,build_curated_domain.py; check_plausibility.py,identity_link.id_value; identity_link.id_value_raw; sales_order.channel_order_ref,curated row condition; plausibility rules,5
 Harmonized,salesforce_order,order_status,Used downstream,,,1.0,,build_curated_domain.py,sales_order.order_status,,1
 Harmonized,salesforce_order,ordered_date,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,identity_link.first_seen_at; sales_order.ordered_at,plausibility rules,3
 Harmonized,salesforce_order,original_order_id,Used downstream,,,0.059,,build_curated_domain.py; check_plausibility.py,sales_order.original_order_id,plausibility rules,2
-Harmonized,salesforce_order,promotion_code,Used downstream,,,0.065,,build_curated_domain.py,sales_order.promotion_code,,1
+Harmonized,salesforce_order,promotion_code,Used downstream,,,0.062,,build_curated_domain.py,sales_order.promotion_code,,1
 Harmonized,salesforce_order,return_reason,Used downstream,,,0.059,,build_curated_domain.py; check_plausibility.py,sales_order.return_reason,plausibility rules,2
 Harmonized,salesforce_order,sales_channel,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,sales_order.sales_channel,curated row condition; plausibility rules,3
 Harmonized,salesforce_order,ship_to_contact_id,Kept for identity,identity,"Identity: buyer and recipient contacts and the billing / shipping addresses (households, gift recipients)",1.0,,,,,0
@@ -711,7 +711,7 @@ Harmonized,salesforce_order,total_amount,Used downstream,,,1.0,,build_curated_do
 Harmonized,salesforce_order,type,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,sales_order.order_type,plausibility rules,2
 Harmonized,salesforce_order_item,as_of_date,Used downstream,,,1.0,,check_plausibility.py,,plausibility rules,1
 Harmonized,salesforce_order_item,created_date,Used downstream,reserved,Kept for later: record dates for incremental loads (G16),1.0,,check_plausibility.py,,plausibility rules,1
-Harmonized,salesforce_order_item,discount_amount,Used downstream,,,0.067,,build_curated_domain.py; check_plausibility.py,sales_order_line.discount_amount,plausibility rules,2
+Harmonized,salesforce_order_item,discount_amount,Used downstream,,,0.065,,build_curated_domain.py; check_plausibility.py,sales_order_line.discount_amount,plausibility rules,2
 Harmonized,salesforce_order_item,is_deleted,Analysis only,,,1.0,,,,,0
 Harmonized,salesforce_order_item,last_modified_date,Kept for later,reserved,Kept for later: record dates for incremental loads (G16),1.0,,,,,0
 Harmonized,salesforce_order_item,list_price,Used downstream,,,1.0,,build_curated_domain.py,sales_order_line.list_price,,1
@@ -721,7 +721,7 @@ Harmonized,salesforce_order_item,order_item_number,Analysis only,,,1.0,,,,,0
 Harmonized,salesforce_order_item,original_order_item_id,Used downstream,,,0.043,sparse,build_curated_domain.py; check_plausibility.py,sales_order_line.original_order_line_id,plausibility rules,2
 Harmonized,salesforce_order_item,product_id,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,sales_order_line.ordered_product_id; sales_order_line.product_id,plausibility rules,3
 Harmonized,salesforce_order_item,quantity,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,sales_order_line.quantity,plausibility rules,2
-Harmonized,salesforce_order_item,substituted_for,Used downstream,,,0.021,sparse,build_curated_domain.py; check_plausibility.py,sales_order_line.is_substitution; sales_order_line.ordered_product_id,plausibility rules,3
+Harmonized,salesforce_order_item,substituted_for,Used downstream,,,0.022,sparse,build_curated_domain.py; check_plausibility.py,sales_order_line.is_substitution; sales_order_line.ordered_product_id,plausibility rules,3
 Harmonized,salesforce_order_item,total_price,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,sales_order_line.line_amount,plausibility rules,2
 Harmonized,salesforce_order_item,unit_price,Used downstream,,,1.0,,build_curated_domain.py; check_plausibility.py,sales_order_line.unit_price,plausibility rules,2
 Harmonized,salesforce_product,as_of_date,Used downstream,,,1.0,,check_plausibility.py,,plausibility rules,1
@@ -775,7 +775,7 @@ Harmonized,social_interactions,country_code,Used downstream,,,1.0,,build_curated
 Harmonized,social_interactions,created_at,Used downstream,,,1.0,,build_curated_market.py; check_plausibility.py,social_post.month; social_post.published_at,plausibility rules,3
 Harmonized,social_interactions,distinct_users,Analysis only,,,1.0,,,,,0
 Harmonized,social_interactions,earned_engagement,Used downstream,,,1.0,,build_curated_market.py,social_post.earned_engagement,,1
-Harmonized,social_interactions,followers,Analysis only,,,0.113,,,,,0
+Harmonized,social_interactions,followers,Analysis only,,,0.108,,,,,0
 Harmonized,social_interactions,gender,Kept for later,reserved,"Kept for later: who wrote the post, for influencer analysis; authors are never resolved to customers",1.0,,,,,0
 Harmonized,social_interactions,hashtags,Used downstream,,,1.0,,build_curated_market.py,social_post.hashtags; social_post.product_category; social_post.signal_theme,,3
 Harmonized,social_interactions,ingested_at,Used downstream,,,1.0,,check_plausibility.py,,plausibility rules,1
@@ -805,13 +805,13 @@ Harmonized,social_interactions,title,Analysis only,,,1.0,,,,,0
 Harmonized,social_interactions,total_reactions,Analysis only,,,1.0,,,,,0
 Harmonized,social_interactions,views,Analysis only,,,1.0,,,,,0
 Curated,consent,as_of_date,Used downstream,,,1.0,,build_golden.py,,,0
-Curated,consent,captured_at,Used downstream,,,0.71,,build_golden.py,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms; customer_360.consent_updated_at,,5
+Curated,consent,captured_at,Used downstream,,,0.713,,build_golden.py,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms; customer_360.consent_updated_at,,5
 Curated,consent,channel,Used downstream,,,1.0,,build_golden.py,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms,,4
 Curated,consent,consent_id,Kept for tracing,,,1.0,,,,,0
 Curated,consent,customer_id,Used downstream,,,1.0,,build_golden.py,,,0
 Curated,consent,identity_match_rule,Kept for tracing,,,1.0,,,,,0
-Curated,consent,individual_id,Used downstream,,,0.433,,build_golden.py,,,0
-Curated,consent,last_seen_at,Used downstream,,,0.567,,build_golden.py,customer_360.consent_updated_at,,1
+Curated,consent,individual_id,Used downstream,,,0.429,,build_golden.py,,,0
+Curated,consent,last_seen_at,Used downstream,,,0.571,,build_golden.py,customer_360.consent_updated_at,,1
 Curated,consent,purpose,Used downstream,,,1.0,,build_golden.py,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms,,4
 Curated,consent,source_field,Analysis only,,,1.0,,,,,0
 Curated,consent,source_object,Kept for tracing,,,1.0,,,,,0
@@ -819,7 +819,7 @@ Curated,consent,source_record_id,Used downstream,,,1.0,,build_golden.py,,,0
 Curated,consent,source_system,Kept for tracing,,,1.0,,,,,0
 Curated,consent,status,Used downstream,,,1.0,,build_golden.py,customer_360.can_advertise; customer_360.can_email; customer_360.can_personalize; customer_360.can_sms,,4
 Curated,consent,subject_ref,Used downstream,,,1.0,,,customer_360.can_advertise; customer_360.can_personalize,,2
-Curated,contact_point,address_line,Analysis only,,,0.255,,,,,0
+Curated,contact_point,address_line,Analysis only,,,0.254,,,,,0
 Curated,contact_point,as_of_date,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,,,0
 Curated,contact_point,bounce_reason,Analysis only,,,0.011,sparse,,,,0
 Curated,contact_point,bounced_at,Analysis only,,,0.011,sparse,,,,0
@@ -889,7 +889,7 @@ Curated,customer_purchase_monthly,indulgent_small_pack_units,Used downstream,,,1
 Curated,customer_purchase_monthly,indulgent_with_better_for_you_orders,Used downstream,,,1.0,,,,evidence HS01_ORD_CO_PURCHASE; evidence HS06_ORD_NICHE_ADOPTED; indicator indulgent_with_bfy_share,3
 Curated,customer_purchase_monthly,month,Used downstream,,,1.0,,build_golden.py,,,0
 Curated,customer_purchase_monthly,new_sub_brands,Used downstream,,,1.0,,,,evidence HS03_ORD_EXPLORATORY; indicator new_sub_brands,2
-Curated,customer_purchase_monthly,orders,Used downstream,,,1.0,,build_golden.py,customer_360.orders_lifetime; customer_360.orders_window,evidence HS01_COUNTER_PROMO; evidence HS02_COUNTER_PROMO_DRIVEN; evidence HS04_COUNTER_CATEGORY_EXIT; evidence HS04_COUNTER_PROMO_SWITCH; evidence HS07_COUNTER_CATEGORY_EXIT; evidence HS08_COUNTER_DISCOUNT_RETURN; evidence HS08_ORD_GAP_AND_RETURN; evidence HS08_ORD_SIMPLER_REENTRY; evidence HS09_ORD_HESITATION; evidence HS10_COUNTER_CATEGORY_EXIT; indicator avg_order_value; indicator order_gap_return (+2 more),16
+Curated,customer_purchase_monthly,orders,Used downstream,,,1.0,,build_golden.py,customer_360.orders_lifetime; customer_360.orders_window,evidence HS01_COUNTER_PROMO; evidence HS02_COUNTER_PROMO_DRIVEN; evidence HS04_COUNTER_CATEGORY_EXIT; evidence HS04_COUNTER_PROMO_SWITCH; evidence HS04_ORD_ROUTINE_KEPT; evidence HS07_COUNTER_CATEGORY_EXIT; evidence HS08_COUNTER_DISCOUNT_RETURN; evidence HS08_ORD_GAP_AND_RETURN; evidence HS08_ORD_SIMPLER_REENTRY; evidence HS09_ORD_HESITATION; evidence HS10_COUNTER_CATEGORY_EXIT; indicator avg_order_value (+3 more),17
 Curated,customer_purchase_monthly,out_of_stock_units,Analysis only,,,1.0,,,,,0
 Curated,customer_purchase_monthly,preference_returned_units,Used downstream,,,1.0,,,,evidence HS03_COUNTER_TRIAL_RETURNED; indicator preference_returned_units,2
 Curated,customer_purchase_monthly,promotion_orders,Used downstream,,,1.0,,,,evidence HS01_COUNTER_PROMO; evidence HS02_COUNTER_PROMO_DRIVEN; evidence HS04_COUNTER_PROMO_SWITCH; evidence HS08_COUNTER_DISCOUNT_RETURN; indicator promotion_order_share; indicator promotion_orders,6
@@ -898,10 +898,10 @@ Curated,customer_purchase_monthly,repeat_sku_lines,Used downstream,,,1.0,,,,evid
 Curated,customer_purchase_monthly,return_orders,Used downstream,,,1.0,,build_golden.py,customer_360.returns_window,,1
 Curated,customer_purchase_monthly,returned_units,Used downstream,,,1.0,,,,indicator returned_units,1
 Curated,customer_purchase_monthly,small_format_snack_orders,Used downstream,,,1.0,,,,evidence HS02_ORD_SMALL_FORMAT_TRIAL; indicator small_format_snack_orders,2
-Curated,customer_purchase_monthly,sourcing_claim_units,Used downstream,,,1.0,,,,evidence HS04_COUNTER_PROMO_SWITCH; evidence HS04_ORD_CLAIM_SHIFT; indicator sourcing_claim_units,3
-Curated,customer_purchase_monthly,spend,Used downstream,,,1.0,,build_golden.py,customer_360.spend_lifetime; customer_360.spend_window,evidence HS04_ORD_SPEND_HELD; evidence HS08_ORD_SIMPLER_REENTRY; indicator avg_order_value; indicator spend_total,6
+Curated,customer_purchase_monthly,sourcing_claim_units,Used downstream,,,1.0,,,,evidence HS04_COUNTER_PROMO_SWITCH; evidence HS04_ORD_CLAIM_SHIFT; indicator sourcing_claim_share; indicator sourcing_claim_units,4
+Curated,customer_purchase_monthly,spend,Used downstream,,,1.0,,build_golden.py,customer_360.spend_lifetime; customer_360.spend_window,evidence HS04_ORD_ROUTINE_KEPT; evidence HS08_ORD_SIMPLER_REENTRY; indicator avg_order_value; indicator spend_total,6
 Curated,customer_purchase_monthly,substituted_lines,Analysis only,,,1.0,,,,,0
-Curated,customer_purchase_monthly,units,Analysis only,,,1.0,,,,,0
+Curated,customer_purchase_monthly,units,Used downstream,,,1.0,,,,evidence HS04_COUNTER_PROMO_SWITCH; evidence HS04_ORD_CLAIM_SHIFT; indicator sourcing_claim_share,3
 Curated,customer_purchase_monthly,web_orders,Analysis only,,,1.0,,,,,0
 Curated,customer_registry,anchor_namespace,Used downstream,,,1.0,,build_golden.py,customer_360.anchor_namespace,,1
 Curated,customer_registry,anchor_value,Used downstream,,,1.0,,build_golden.py,customer_360.anchor_value,,1
@@ -934,18 +934,18 @@ Curated,customer_service_monthly,sourcing_questions,Used downstream,,,1.0,,,,evi
 Curated,customer_service_monthly,suitability_questions,Used downstream,,,1.0,,,,evidence HS01_CARE_PORTION_QUESTIONS; evidence HS10_CARE_SUITABILITY_QUESTIONS; indicator care_suitability_questions,3
 Curated,customer_signal_change,as_of_date,Used downstream,,,1.0,,build_golden.py,customer_features.as_of_date,,1
 Curated,customer_signal_change,baseline_period,Used downstream,,,1.0,,build_golden.py,customer_features.baseline_period,,1
-Curated,customer_signal_change,baseline_value,Used downstream,,,0.977,,build_golden.py,customer_features.abandoned_cart_adds_baseline; customer_features.anonymous_session_share_baseline; customer_features.avg_order_value_baseline; customer_features.basket_mix_shift_baseline; customer_features.beauty_units_baseline; customer_features.beginner_content_views_baseline; customer_features.better_for_you_orders_baseline; customer_features.better_for_you_units_baseline; customer_features.care_balance_questions_baseline; customer_features.care_favourite_quality_complaints_baseline; customer_features.care_favourite_service_failures_baseline; customer_features.care_large_pack_complaints_baseline (+42 more),,54
-Curated,customer_signal_change,change,Analysis only,,,0.951,,,,,0
+Curated,customer_signal_change,baseline_value,Used downstream,,,0.975,,build_golden.py,customer_features.abandoned_cart_adds_baseline; customer_features.anonymous_session_share_baseline; customer_features.avg_order_value_baseline; customer_features.basket_mix_shift_baseline; customer_features.beauty_units_baseline; customer_features.beginner_content_views_baseline; customer_features.better_for_you_orders_baseline; customer_features.better_for_you_units_baseline; customer_features.care_balance_questions_baseline; customer_features.care_favourite_quality_complaints_baseline; customer_features.care_favourite_service_failures_baseline; customer_features.care_large_pack_complaints_baseline (+43 more),,55
+Curated,customer_signal_change,change,Analysis only,,,0.946,,,,,0
 Curated,customer_signal_change,customer_id,Used downstream,,,1.0,,build_golden.py,customer_features.customer_id,,1
-Curated,customer_signal_change,direction,Used downstream,,,1.0,,build_golden.py,customer_features.abandoned_cart_adds_direction; customer_features.anonymous_session_share_direction; customer_features.avg_order_value_direction; customer_features.basket_mix_shift_direction; customer_features.beauty_units_direction; customer_features.beginner_content_views_direction; customer_features.better_for_you_orders_direction; customer_features.better_for_you_units_direction; customer_features.care_balance_questions_direction; customer_features.care_favourite_quality_complaints_direction; customer_features.care_favourite_service_failures_direction; customer_features.care_large_pack_complaints_direction (+42 more),,54
-Curated,customer_signal_change,excess_change,Analysis only,,,0.951,,,,,0
-Curated,customer_signal_change,expected_change,Analysis only,,,0.222,,,,,0
+Curated,customer_signal_change,direction,Used downstream,,,1.0,,build_golden.py,customer_features.abandoned_cart_adds_direction; customer_features.anonymous_session_share_direction; customer_features.avg_order_value_direction; customer_features.basket_mix_shift_direction; customer_features.beauty_units_direction; customer_features.beginner_content_views_direction; customer_features.better_for_you_orders_direction; customer_features.better_for_you_units_direction; customer_features.care_balance_questions_direction; customer_features.care_favourite_quality_complaints_direction; customer_features.care_favourite_service_failures_direction; customer_features.care_large_pack_complaints_direction (+43 more),,55
+Curated,customer_signal_change,excess_change,Analysis only,,,0.946,,,,,0
+Curated,customer_signal_change,expected_change,Analysis only,,,0.218,,,,,0
 Curated,customer_signal_change,indicator_code,Used downstream,,,1.0,,build_golden.py,,,0
 Curated,customer_signal_change,seasonal_adjusted,Analysis only,,,1.0,,,,,0
 Curated,customer_signal_change,source_domain,Analysis only,,,1.0,,,,,0
 Curated,customer_signal_change,threshold,Analysis only,,,1.0,,,,,0
 Curated,customer_signal_change,window_period,Used downstream,,,1.0,,build_golden.py,customer_features.window_period,,1
-Curated,customer_signal_change,window_value,Used downstream,,,0.957,,build_golden.py,customer_360.indulgent_small_pack_share; customer_features.abandoned_cart_adds_window; customer_features.anonymous_session_share_window; customer_features.avg_order_value_window; customer_features.basket_mix_shift_window; customer_features.beauty_units_window; customer_features.beginner_content_views_window; customer_features.better_for_you_orders_window; customer_features.better_for_you_units_window; customer_features.care_balance_questions_window; customer_features.care_favourite_quality_complaints_window; customer_features.care_favourite_service_failures_window (+43 more),,55
+Curated,customer_signal_change,window_value,Used downstream,,,0.953,,build_golden.py,customer_360.indulgent_small_pack_share; customer_features.abandoned_cart_adds_window; customer_features.anonymous_session_share_window; customer_features.avg_order_value_window; customer_features.basket_mix_shift_window; customer_features.beauty_units_window; customer_features.beginner_content_views_window; customer_features.better_for_you_orders_window; customer_features.better_for_you_units_window; customer_features.care_balance_questions_window; customer_features.care_favourite_quality_complaints_window; customer_features.care_favourite_service_failures_window (+44 more),,56
 Curated,customer_web_activity_monthly,abandoned_cart_adds,Used downstream,,,1.0,,,,evidence HS09_COUNTER_TREATS_CONTINUE; evidence HS09_ORD_HESITATION; evidence HS09_WEB_CART_NO_BUY; indicator abandoned_cart_adds,4
 Curated,customer_web_activity_monthly,active_days,Analysis only,,,1.0,,,,,0
 Curated,customer_web_activity_monthly,anonymous_sessions,Used downstream,,,1.0,,,,evidence HS03_IDENTITY_PROGRESSION; indicator anonymous_session_share,2
@@ -976,12 +976,12 @@ Curated,customer_web_activity_monthly,tradition_content_views,Used downstream,,,
 Curated,digital_event,as_of_date,Used downstream,,,1.0,,build_curated_signals.py,,,0
 Curated,digital_event,browser_ref,Kept for tracing,,,1.0,,,,,0
 Curated,digital_event,content_group,Used downstream,,,1.0,,build_curated_signals.py,,,0
-Curated,digital_event,content_id,Kept for tracing,,,0.336,,,,,0
-Curated,digital_event,content_level,Used downstream,,,0.057,,build_curated_signals.py,customer_web_activity_monthly.beginner_content_views,,1
+Curated,digital_event,content_id,Kept for tracing,,,0.334,,,,,0
+Curated,digital_event,content_level,Used downstream,,,0.055,,build_curated_signals.py,customer_web_activity_monthly.beginner_content_views,,1
 Curated,digital_event,content_topic,Used downstream,,,1.0,,build_curated_signals.py,customer_content_theme_monthly.signal_theme; customer_web_activity_monthly.distinct_content_topics; customer_web_activity_monthly.occasion_content_views; customer_web_activity_monthly.tradition_content_views,,4
 Curated,digital_event,content_topic_raw,Kept for tracing,,,1.0,,,,,0
-Curated,digital_event,coupon_code,Analysis only,,,0.009,sparse,,,,0
-Curated,digital_event,currency,Analysis only,,,0.487,,,,,0
+Curated,digital_event,coupon_code,Analysis only,,,0.008,sparse,,,,0
+Curated,digital_event,currency,Analysis only,,,0.489,,,,,0
 Curated,digital_event,customer_id,Used downstream,,,1.0,,build_curated_signals.py,,,0
 Curated,digital_event,discount_amount,Analysis only,,,0.005,sparse,,,,0
 Curated,digital_event,engagement_time_ms,Used downstream,,,1.0,,build_curated_signals.py,customer_content_theme_monthly.engaged_seconds; customer_web_activity_monthly.content_engaged_seconds,,2
@@ -989,30 +989,30 @@ Curated,digital_event,event_at,Used downstream,,,1.0,,,customer_360.last_seen_at
 Curated,digital_event,event_id,Kept for tracing,,,1.0,,,,,0
 Curated,digital_event,event_type,Used downstream,,,1.0,,build_curated_signals.py,customer_web_activity_monthly.beginner_content_views; customer_web_activity_monthly.cart_adds; customer_web_activity_monthly.content_views; customer_web_activity_monthly.occasion_content_views; customer_web_activity_monthly.product_views; customer_web_activity_monthly.purchase_sessions; customer_web_activity_monthly.searches,,7
 Curated,digital_event,identity_match_rule,Kept for tracing,,,1.0,,,,,0
-Curated,digital_event,login_ref,Used downstream,,,0.944,,build_curated_signals.py,customer_web_activity_monthly.anonymous_sessions,,1
-Curated,digital_event,occasion,Analysis only,,,0.16,,,,,0
-Curated,digital_event,order_value,Analysis only,,,0.092,,,,,0
+Curated,digital_event,login_ref,Used downstream,,,0.947,,build_curated_signals.py,customer_web_activity_monthly.anonymous_sessions,,1
+Curated,digital_event,occasion,Analysis only,,,0.154,,,,,0
+Curated,digital_event,order_value,Analysis only,,,0.093,,,,,0
 Curated,digital_event,page_path,Analysis only,,,1.0,,,,,0
 Curated,digital_event,page_type,Analysis only,,,1.0,,,,,0
-Curated,digital_event,product_category,Used downstream,,,0.395,,build_curated_signals.py,,,0
-Curated,digital_event,product_key,Used downstream,,,0.395,,build_curated_signals.py,,,0
+Curated,digital_event,product_category,Used downstream,,,0.396,,build_curated_signals.py,,,0
+Curated,digital_event,product_key,Used downstream,,,0.396,,build_curated_signals.py,,,0
 Curated,digital_event,product_sku,Used downstream,,,0.15,,build_curated_signals.py,,,0
 Curated,digital_event,quantity,Used downstream,,,0.15,,build_curated_signals.py,customer_purchase_mix_monthly.units; customer_purchase_monthly.better_for_you_units; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_small_pack_units; customer_purchase_monthly.out_of_stock_units; customer_purchase_monthly.preference_returned_units; customer_purchase_monthly.returned_units; customer_purchase_monthly.sourcing_claim_units; customer_purchase_monthly.units,,9
 Curated,digital_event,received_at,Analysis only,,,1.0,,,,,0
-Curated,digital_event,scroll_depth_pct,Analysis only,,,0.168,,,,,0
-Curated,digital_event,search_results_count,Analysis only,,,0.029,sparse,,,,0
-Curated,digital_event,search_term,Used downstream,,,0.029,sparse,build_curated_signals.py,customer_web_activity_monthly.natural_language_searches,,1
+Curated,digital_event,scroll_depth_pct,Analysis only,,,0.167,,,,,0
+Curated,digital_event,search_results_count,Analysis only,,,0.028,sparse,,,,0
+Curated,digital_event,search_term,Used downstream,,,0.028,sparse,build_curated_signals.py,customer_web_activity_monthly.natural_language_searches,,1
 Curated,digital_event,session_id,Used downstream,,,1.0,,build_curated_signals.py,customer_content_theme_monthly.sessions_with_theme; customer_web_activity_monthly.sessions,,2
 Curated,digital_event,source_object,Kept for tracing,,,1.0,,,,,0
 Curated,digital_event,source_record_id,Kept for tracing,,,1.0,,,,,0
 Curated,digital_event,source_system,Kept for tracing,,,1.0,,,,,0
-Curated,digital_event,transaction_ref,Kept for tracing,,,0.092,,,,,0
-Curated,digital_event,unit_price,Analysis only,,,0.395,,,,,0
+Curated,digital_event,transaction_ref,Kept for tracing,,,0.093,,,,,0
+Curated,digital_event,unit_price,Analysis only,,,0.396,,,,,0
 Curated,digital_session,as_of_date,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,,,0
 Curated,digital_session,browser,Analysis only,,,1.0,,,,,0
 Curated,digital_session,browser_ref,Kept for tracing,,,1.0,,,,,0
 Curated,digital_session,campaign,Analysis only,,,0.334,,,,,0
-Curated,digital_session,campaign_content,Analysis only,,,0.221,,,,,0
+Curated,digital_session,campaign_content,Analysis only,,,0.222,,,,,0
 Curated,digital_session,customer_id,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,,,0
 Curated,digital_session,device_ref,Kept for tracing,,,1.0,,,,,0
 Curated,digital_session,device_type,Analysis only,,,1.0,,,,,0
@@ -1022,7 +1022,7 @@ Curated,digital_session,geo_region,Analysis only,,,1.0,,,,,0
 Curated,digital_session,identity_match_rule,Kept for tracing,,,1.0,,,,,0
 Curated,digital_session,is_first_session,Used downstream,,,1.0,,build_curated_signals.py,customer_web_activity_monthly.returning_sessions,,1
 Curated,digital_session,landing_page_path,Analysis only,,,1.0,,,,,0
-Curated,digital_session,login_ref,Used downstream,,,0.944,,build_curated_signals.py,customer_web_activity_monthly.anonymous_sessions,,1
+Curated,digital_session,login_ref,Used downstream,,,0.946,,build_curated_signals.py,customer_web_activity_monthly.anonymous_sessions,,1
 Curated,digital_session,market,Analysis only,,,1.0,,,,,0
 Curated,digital_session,os,Analysis only,,,1.0,,,,,0
 Curated,digital_session,session_id,Used downstream,,,1.0,,build_curated_signals.py,customer_content_theme_monthly.sessions_with_theme; customer_web_activity_monthly.sessions,,2
@@ -1045,7 +1045,7 @@ Curated,hs_customer_evidence,evidence_strength,Used downstream,,,1.0,,build_gold
 Curated,hs_customer_evidence,is_counter_evidence,Used downstream,,,1.0,,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+32 more),,44
 Curated,hs_customer_evidence,observed_value,Analysis only,,,1.0,,,,,0
 Curated,hs_customer_evidence,provenance,Analysis only,,,1.0,,,,,0
-Curated,hs_customer_evidence,supports,Used downstream,,,0.928,,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+32 more),,44
+Curated,hs_customer_evidence,supports,Used downstream,,,0.925,,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+32 more),,44
 Curated,hs_customer_evidence,use_case,Used downstream,,,1.0,,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+32 more),,44
 Curated,identity_link,as_of_date,Used downstream,,,,,identity resolution (build_identity.py),,,0
 Curated,identity_link,customer_id,Used downstream,,,,,identity resolution (build_identity.py),,,0
@@ -1158,7 +1158,7 @@ Curated,profile_attribute,valid_from,Used downstream,,,1.0,,build_curated_signal
 Curated,profile_attribute,value_type,Used downstream,,,1.0,,build_curated_signals.py,,,0
 Curated,sales_order,as_of_date,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,,,0
 Curated,sales_order,buyer_ref,Kept for tracing,,,1.0,,,,,0
-Curated,sales_order,channel_order_ref,Kept for tracing,,,0.924,,,,,0
+Curated,sales_order,channel_order_ref,Kept for tracing,,,0.925,,,,,0
 Curated,sales_order,currency,Analysis only,,,1.0,,,,,0
 Curated,sales_order,customer_id,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,,,0
 Curated,sales_order,identity_match_rule,Kept for tracing,,,1.0,,,,,0
@@ -1170,7 +1170,7 @@ Curated,sales_order,order_status_raw,Kept for tracing,,,1.0,,,,,0
 Curated,sales_order,order_type,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,customer_purchase_monthly.return_orders,,1
 Curated,sales_order,ordered_at,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,customer_360.first_order_at; customer_360.last_order_at; customer_360.last_seen_at; customer_purchase_mix_monthly.month; customer_purchase_monthly.month,,5
 Curated,sales_order,original_order_id,Used downstream,,,0.059,,build_curated_signals.py,,,0
-Curated,sales_order,promotion_code,Used downstream,,,0.065,,build_curated_signals.py,customer_purchase_monthly.promotion_orders,,1
+Curated,sales_order,promotion_code,Used downstream,,,0.062,,build_curated_signals.py,customer_purchase_monthly.promotion_orders,,1
 Curated,sales_order,return_reason,Used downstream,,,0.059,,build_curated_signals.py,customer_purchase_monthly.out_of_stock_units; customer_purchase_monthly.preference_returned_units; customer_service_monthly.service_failures,,3
 Curated,sales_order,sales_channel,Used downstream,,,1.0,,,customer_purchase_monthly.app_orders; customer_purchase_monthly.customer_care_orders; customer_purchase_monthly.web_orders,,3
 Curated,sales_order,ship_to_country_code,Analysis only,,,1.0,,,,,0
@@ -1182,7 +1182,7 @@ Curated,sales_order,source_system,Kept for tracing,,,1.0,,,,,0
 Curated,sales_order,total_amount,Used downstream,,,1.0,,build_curated_signals.py,customer_purchase_monthly.refund_amount; customer_purchase_monthly.spend,,2
 Curated,sales_order_line,as_of_date,Used downstream,,,1.0,,build_curated_signals.py,,,0
 Curated,sales_order_line,customer_id,Used downstream,,,1.0,,build_curated_signals.py,,,0
-Curated,sales_order_line,discount_amount,Analysis only,,,0.067,,,,,0
+Curated,sales_order_line,discount_amount,Analysis only,,,0.065,,,,,0
 Curated,sales_order_line,identity_match_rule,Kept for tracing,,,1.0,,,,,0
 Curated,sales_order_line,is_substitution,Used downstream,,,1.0,,build_curated_signals.py,customer_purchase_monthly.substituted_lines,,1
 Curated,sales_order_line,line_amount,Used downstream,,,1.0,,build_curated_signals.py,customer_purchase_mix_monthly.spend,,1
@@ -1202,16 +1202,16 @@ Curated,service_case,case_id,Used downstream,,,1.0,,build_curated_signals.py,,,0
 Curated,service_case,case_type,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,customer_360.has_open_complaint; customer_service_monthly.balance_questions; customer_service_monthly.complaints; customer_service_monthly.compliments; customer_service_monthly.follow_ups; customer_service_monthly.sourcing_questions; customer_service_monthly.suitability_questions,,7
 Curated,service_case,channel,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,,,0
 Curated,service_case,channel_detail,Analysis only,,,1.0,,,,,0
-Curated,service_case,contact_email_ref,Kept for tracing,,,0.864,,,,,0
-Curated,service_case,contact_phone_ref,Kept for tracing,,,0.803,,,,,0
-Curated,service_case,customer_id,Used downstream,,,0.932,,build_curated_signals.py; build_golden.py,,,0
-Curated,service_case,first_resolved_at,Analysis only,,,0.071,,,,,0
-Curated,service_case,identity_match_rule,Kept for tracing,,,0.932,,,,,0
-Curated,service_case,last_reopened_at,Used downstream,,,0.071,,build_curated_signals.py,,,0
+Curated,service_case,contact_email_ref,Kept for tracing,,,0.866,,,,,0
+Curated,service_case,contact_phone_ref,Kept for tracing,,,0.8,,,,,0
+Curated,service_case,customer_id,Used downstream,,,0.931,,build_curated_signals.py; build_golden.py,,,0
+Curated,service_case,first_resolved_at,Analysis only,,,0.069,,,,,0
+Curated,service_case,identity_match_rule,Kept for tracing,,,0.931,,,,,0
+Curated,service_case,last_reopened_at,Used downstream,,,0.069,,build_curated_signals.py,,,0
 Curated,service_case,lot_number,Analysis only,,,0.262,,,,,0
 Curated,service_case,opened_at,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,customer_360.last_care_contact_at; customer_service_monthly.month,,2
-Curated,service_case,order_number_ref,Used downstream,,,0.486,,build_curated_signals.py,,,0
-Curated,service_case,parent_case_id,Used downstream,,,0.112,,,customer_service_monthly.follow_ups,,1
+Curated,service_case,order_number_ref,Used downstream,,,0.489,,build_curated_signals.py,,,0
+Curated,service_case,parent_case_id,Used downstream,,,0.111,,,customer_service_monthly.follow_ups,,1
 Curated,service_case,plant_location,Analysis only,,,0.262,,,,,0
 Curated,service_case,product_brand,Analysis only,,,1.0,,,,,0
 Curated,service_case,product_sku,Used downstream,,,1.0,,build_curated_signals.py,,,0
@@ -1450,6 +1450,9 @@ Golden,customer_features,self_care_weeks_window,Terminal (consumed by Athena / a
 Golden,customer_features,small_format_snack_orders_baseline,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,small_format_snack_orders_direction,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,small_format_snack_orders_window,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_features),,,0
+Golden,customer_features,sourcing_claim_share_baseline,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_features),,,0
+Golden,customer_features,sourcing_claim_share_direction,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_features),,,0
+Golden,customer_features,sourcing_claim_share_window,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,sourcing_claim_units_baseline,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,sourcing_claim_units_direction,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,sourcing_claim_units_window,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_features),,,0

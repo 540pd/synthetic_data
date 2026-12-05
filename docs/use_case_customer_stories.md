@@ -18,7 +18,7 @@ Two customers per use case, told only from the curated domain and intelligence t
 <a id="hs01"></a>
 ## HS01 — Indulgence is being renegotiated
 
-**Signal type:** Unresolved tension · **Understanding need:** UN06 Values Alignment · **Brand act:** AU02 Permission Granting · **Audience:** hs01_balance_treaters (10 customers) · **Seeded profiles:** P01 (positive); P02 (negative control); P03 (ambiguous); P15 (ambiguous)
+**Signal type:** Unresolved tension · **Understanding need:** UN06 Values Alignment · **Brand act:** AU02 Permission Granting · **Audience:** hs01_balance_treaters (25 customers) · **Seeded profiles:** P01 (positive); P02 (negative control); P03 (ambiguous); P15 (ambiguous); P24 (positive); P25 (positive); P26 (positive); P27 (negative control)
 
 **In plain words (P01 profile spec):** Keeps buying treats, but in smaller packs and alongside better-for-you products, while reading balance and portion content.
 
@@ -26,17 +26,21 @@ Two customers per use case, told only from the curated domain and intelligence t
 
 | Evidence | Kind | What it looks for | Curated table (columns) it reads |
 | --- | --- | --- | --- |
+| HS01_ORD_CATEGORY_KEPT | core | Continued treat-category purchasing rather than simple category exit | product(indulgence_tier; pack_size; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id; quantity) |
+| HS01_ORD_PACK_MIX | core | Changing pack mix: portion control gains share of treat buying | product(indulgence_tier; pack_size; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id; quantity) |
+| HS01_ORD_CO_PURCHASE | core | Changing co-purchase pattern: treats bought alongside balance products | product(indulgence_tier; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id) |
 | HS01_WEB_THEME_MIX | core | Repeated movement between indulgence; occasion and nutrition content | digital_event(content_group; content_topic; event_type; session_id) |
-| HS01_WEB_UNSETTLED_RETURNS | supporting | Return visits without a settled path | digital_session(is_first_session; session_id); digital_event(event_type; session_id) |
+| HS01_CARE_PORTION_QUESTIONS | core | Questions comparing a treat with its lighter version, about its nutrition, or whether it suits the household (price questions and large-pack complaints are not HS01) | service_case(case_type; customer_id; opened_at; reason; reason_category) |
+| HS01_PROFILE_DECLARED_BALANCE | core | Declared balance alongside treats (zero-party; weak on its own) | profile_attribute(declared_preference) |
 | HS01_WEB_QUESTIONS | supporting | Natural-language questions about treats and portions | digital_event(event_type; search_term) |
+| HS01_WEB_UNSETTLED_RETURNS | supporting | Return visits without a settled path | digital_event(event_type; session_id); digital_session(is_first_session; session_id) |
 | HS01_ORD_CONTINUED_TREATS | supporting | Continued treat-category purchasing | product(indulgence_tier; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id) |
-| HS01_ORD_PACK_MIX | core | Changing pack mix | product(indulgence_tier; pack_size; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id; quantity) |
-| HS01_ORD_CO_PURCHASE | core | Changing co-purchase pattern | product(indulgence_tier; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id) |
-| HS01_PROFILE_DECLARED_BALANCE | supporting | Declared balance alongside treats (zero-party; weak on its own) | profile_attribute(declared_preference) |
 | HS01_MARKET_BALANCE_RISING | supporting | Growth in balance / mindful indulgence language with stable interest in treat occasions | search_interest_theme_monthly(theme_direction) |
 | HS01_SOCIAL_BALANCE_TALK | supporting | Conversation combining enjoyment and balance rather than restriction | social_theme_monthly(theme_direction) |
 | HS01_COUNTER_CATEGORY_EXIT | counter | Simple category exit (the brief's contrast case) | product(indulgence_tier; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id) |
 | HS01_COUNTER_RESTRICTION | counter | Restriction-led rather than balance-led content | digital_event(content_group; content_topic; event_type) |
+| HS01_COUNTER_SUBSTITUTION | counter | Treats replaced by better-for-you products (keep-out: not 'consumers want lower-sugar cookies') | product(indulgence_tier; pack_size; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id; quantity) |
+| HS01_COUNTER_PROMO | counter | The shift is explained by promotions | sales_order(order_id; order_status; order_type; promotion_code) |
 
 ### HS01 customer 1: Ms. Rebecca Brown — `cus_d5f7aa057e9254babaf518d16f7cb761`
 
@@ -54,7 +58,7 @@ Two customers per use case, told only from the curated domain and intelligence t
 | Lives in | Phoenix, AZ 85004, US | contact_point |
 | Email | rebecca.brown.p0101@example.com (bounced 2026-01-27: 552 5.2.2 The recipient's mailbox is full) | contact_point |
 | Phone | +16025555101 | contact_point |
-| Web login | rebecca.brown.p0101@example.com.cpgdemo; registered 2024-10-08; last login 2026-11-09; America/Phoenix | login |
+| Web login | rebecca.brown.p0101@example.com.cpgdemo; registered 2024-10-08; last login 2026-11-23; America/Phoenix | login |
 | Loyalty | cpg_demo_rewards active, tier silver, 2372 points, enrolled 2024-11-16 | loyalty_membership |
 | Consent opt-in / opt-out | all/marketing, web/advertising, web/analytics, web/personalization / - | consent |
 | Identifiers linked | 14 (email ×1, phone ×2, salesforce.contact_id ×1, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×1, web.ga_client_id ×1, web.transaction_id ×5, web.user_id ×1); browsers 1 | customer_identity_map |
@@ -77,52 +81,53 @@ Two customers per use case, told only from the curated domain and intelligence t
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
 | Orders | 6 | 6 |
-| Spend (sales_order.total_amount) | 84.88 | 32.07 |
-| Units | 12 | 13 |
-|   channel: app | 1 | 6 |
-|   channel: web | 5 | 0 |
-|   units with a product claim | 0 | 4 |
-|   units – chocolate / indulgent / mini | 0 | 2 |
-|   units – chocolate / indulgent / sharing | 6 | 0 |
-|   units – chocolate / indulgent / single | 0 | 1 |
-|   units – cookies / better_for_you / sharing | 0 | 1 |
+| Spend (sales_order.total_amount) | 59.27 | 48.33 |
+| Units | 11 | 16 |
+|   channel: app | 2 | 5 |
+|   channel: web | 4 | 1 |
+|   units with a product claim | 10 | 16 |
+|   units – chocolate / indulgent / single | 1 | 8 |
+|   units – cookies / better_for_you / mini | 0 | 1 |
 |   units – cookies / better_for_you / single | 0 | 3 |
-|   units – cookies / indulgent / family | 4 | 0 |
-|   units – cookies / indulgent / mini | 0 | 2 |
-|   units – cookies / indulgent / sharing | 2 | 0 |
-|   units – cookies / indulgent / single | 0 | 4 |
-| Web sessions (digital_session) | 8 | 3 |
-|   returning sessions | 7 | 3 |
-|   content views: balance | 0 | 1 |
-|   content views: gifting | 0 | 1 |
-|   content views: indulgence | 0 | 3 |
+|   units – cookies / indulgent / family | 9 | 0 |
+|   units – cookies / indulgent / mini | 0 | 4 |
+|   units – cookies / indulgent / sharing | 1 | 0 |
+| Web sessions (digital_session) | 8 | 7 |
+|   returning sessions | 7 | 7 |
+|   sessions from a social post: sprinklr.post_id:INSTAGRAM_CPG_000557 | 0 | 1 |
+|   content views: balance | 0 | 3 |
+|   content views: indulgence | 0 | 6 |
 |   content views: portion | 0 | 3 |
-|   searches | 1 | 3 |
-|   product views | 9 | 3 |
-|   cart adds | 6 | 0 |
-|   web purchases | 5 | 0 |
+|   searches | 1 | 2 |
+|   product views | 9 | 7 |
+|   cart adds | 5 | 3 |
+|   web purchases | 4 | 1 |
 
 **Window timeline** (Aug–Oct 2026: orders, social-post visits, content read, searches, service cases)
 
 | When | Curated table | What happened |
 | --- | --- | --- |
-| 2026-08-13 | digital_event | Read nutrition content "portion" /nutrition/what-is-in-a-serving |
-| 2026-08-13 | digital_event | Searched "how many cookies is a portion" (5 results) |
-| 2026-08-13 | digital_event | Searched "what is a mindful treat" (11 results) |
-| 2026-08-13 | digital_event | Read nutrition content "portion" /nutrition/chocolate-portion-guide |
-| 2026-08-13 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
-| 2026-08-17 | sales_order / line | Order 01000066: 1× Cookies SB Indulge Single Pack 60g [indulgent, single]; 1× Cookies SB Wellness Single Pack 45g [better_for_you, single, reduced_sugar/source_of_fibre/wholegrain] (app, 2.78 USD) |
-| 2026-08-23 | sales_order / line | Order 01000073: 2× Cookies SB Indulge Single Pack 60g [indulgent, single]; 1× Cookies SB Wellness Sharing Pack 250g [better_for_you, sharing, reduced_sugar/source_of_fibre/wholegrain] (app, 6.47 USD) |
-| 2026-09-13 | sales_order / line | Order 01000089: 1× Chocolate SB Indulge Minis Bag 150g [indulgent, mini] (app, 4.49 USD) |
-| 2026-09-24 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
-| 2026-09-24 | digital_event | Searched "how to enjoy treats and stay balanced" (3 results) |
-| 2026-09-24 | digital_event | Read nutrition content "portion" /nutrition/chocolate-portion-guide |
-| 2026-09-24 | digital_event | Read inspiration content "balance" /inspiration/mindful-indulgence |
-| 2026-09-26 | sales_order / line | Order 01000099: 1× Cookies SB Indulge Single Pack 60g [indulgent, single]; 1× Cookies SB Wellness Single Pack 45g [better_for_you, single, reduced_sugar/source_of_fibre/wholegrain] (app, 2.78 USD) |
-| 2026-10-11 | digital_event | Read occasions content "gifting" (gifting) /occasions/gift-ideas |
-| 2026-10-11 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
-| 2026-10-18 | sales_order / line | Order 01000111: 1× Chocolate SB Indulge Bar 45g [indulgent, single] (app, 1.79 USD) |
-| 2026-10-23 | sales_order / line | Order 01000115: 1× Chocolate SB Indulge Minis Bag 150g [indulgent, mini]; 1× Cookies SB Wellness Single Pack 45g [better_for_you, single, reduced_sugar/source_of_fibre/wholegrain]; 2× Cookies SB Indulge Mini Packs 6x30g [indulgent, mini] (app, 13.76 USD) |
+| 2026-08-07 | sales_order / line | Order 01000050: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate] (app, 2.97 USD) |
+| 2026-08-15 | sales_order / line | Order 01000056: 2× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy]; 1× belVita Blueberry Breakfast Biscuits, 1 Pack (4 Biscuits), 1.76 oz [better_for_you, single, slow_release_carbs/wholegrain] (web, 9.18 USD) |
+| 2026-08-18 | digital_event | Read nutrition content "portion" /nutrition/chocolate-portion-guide |
+| 2026-08-18 | digital_event | Searched "how many cookies is a portion" (2 results) |
+| 2026-08-18 | digital_event | Read inspiration content "balance" /inspiration/mindful-indulgence |
+| 2026-08-29 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
+| 2026-08-29 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
+| 2026-08-29 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
+| 2026-09-03 | sales_order / line | Order 01000066: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate]; 1× belVita Blueberry Breakfast Biscuits, 1 Pack (4 Biscuits), 1.76 oz [better_for_you, single, slow_release_carbs/wholegrain] (app, 4.21 USD) |
+| 2026-09-13 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
+| 2026-09-13 | digital_event | Searched "is a daily treat ok" (7 results) |
+| 2026-09-13 | digital_event | Read nutrition content "portion" /nutrition/what-is-in-a-serving |
+| 2026-09-16 | sales_order / line | Order 01000070: 2× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate]; 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 10.91 USD) |
+| 2026-09-17 | digital_event | Read nutrition content "portion" /nutrition/what-is-in-a-serving |
+| 2026-09-17 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
+| 2026-10-19 | digital_event | Read inspiration content "balance" /inspiration/mindful-indulgence |
+| 2026-10-19 | digital_session + social_post | Visit from instagram post sprinklr.post_id:INSTAGRAM_CPG_000557 (theme ?, ) landing /inspiration/mindful-indulgence |
+| 2026-10-19 | digital_event | Read inspiration content "balance" /inspiration/mindful-indulgence |
+| 2026-10-19 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
+| 2026-10-22 | sales_order / line | Order 01000091: 2× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (app, 7.94 USD) |
+| 2026-10-28 | sales_order / line | Order 01000094: 2× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate]; 1× belVita Blueberry Breakfast Biscuits, 1 Pack (4 Biscuits), 1.76 oz [better_for_you, single, slow_release_carbs/wholegrain]; 2× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate] (app, 13.12 USD) |
 
 **Market context** (search_interest_theme_monthly, social_theme_monthly)
 
@@ -137,12 +142,12 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
-| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2549, 3m change 15.73 pts, 13 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.098, 3m change -26.79 pts, 5 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | rising | share 0.5294, 3m change 9.04 pts, 27 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.2381, 3m change 10.7 pts, 15 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0952, 3m change -0.32 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2857, 3m change -12.41 pts, 18 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2031, 3m change 11.01 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.0781, 3m change -27.07 pts, 5 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | stable | share 0.4219, 3m change 0.33 pts, 27 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.1923, 3m change 6.92 pts, 15 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0769, 3m change -1.54 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2308, 3m change -15.38 pts, 18 consumer posts |
 
 ### HS01 customer 2: Mr. Joseph Fisher — `cus_7260cace3c5152caa2e0edc09b9cdcaf`
 
@@ -160,10 +165,10 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Lives in | Chicago, IL 60601, US | contact_point |
 | Email | joseph.fisher.p0102@example.com | contact_point |
 | Phone | +13125555102 | contact_point |
-| Web login | joseph.fisher.p0102@example.com.cpgdemo; registered 2025-11-29; last login 2026-10-18; America/Chicago | login |
+| Web login | joseph.fisher.p0102@example.com.cpgdemo; registered 2025-11-29; last login 2026-10-22; America/Chicago | login |
 | Loyalty | cpg_demo_rewards active, tier gold, 9611 points, enrolled 2025-12-25 | loyalty_membership |
 | Consent opt-in / opt-out | all/marketing, web/analytics, web/personalization / web/advertising | consent |
-| Identifiers linked | 15 (email ×1, phone ×2, salesforce.contact_id ×1, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×1, web.ga_client_id ×1, web.transaction_id ×6, web.user_id ×1); browsers 1 | customer_identity_map |
+| Identifiers linked | 15 (email ×1, phone ×2, salesforce.contact_id ×1, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×2, web.ga_client_id ×2, web.transaction_id ×4, web.user_id ×1); browsers 2 | customer_identity_map |
 
 **What they declared** (profile_attribute)
 
@@ -182,55 +187,55 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
-| Orders | 7 | 6 |
-| Spend (sales_order.total_amount) | 44.42 | 26.78 |
-| Units | 8 | 12 |
-|   channel: app | 2 | 4 |
-|   channel: web | 5 | 2 |
-|   units with a product claim | 2 | 4 |
-|   units – chocolate / classic / sharing | 2 | 0 |
-|   units – chocolate / indulgent / mini | 0 | 2 |
+| Orders | 6 | 5 |
+| Spend (sales_order.total_amount) | 63.80 | 39.97 |
+| Units | 10 | 10 |
+|   channel: app | 2 | 5 |
+|   channel: web | 4 | 0 |
+|   units with a product claim | 9 | 10 |
 |   units – chocolate / indulgent / sharing | 1 | 0 |
-|   units – chocolate / indulgent / single | 0 | 5 |
-|   units – cookies / better_for_you / sharing | 0 | 1 |
-|   units – cookies / better_for_you / single | 0 | 3 |
-|   units – cookies / indulgent / sharing | 5 | 0 |
-|   units – cookies / indulgent / single | 0 | 1 |
-|   substituted lines | 1 | 0 |
-| Web sessions (digital_session) | 8 | 6 |
-|   returning sessions | 7 | 6 |
-|   content views: balance | 0 | 1 |
+|   units – chocolate / indulgent / single | 1 | 0 |
+|   units – cookies / better_for_you / mini | 0 | 3 |
+|   units – cookies / better_for_you / single | 0 | 1 |
+|   units – cookies / indulgent / family | 7 | 0 |
+|   units – cookies / indulgent / mini | 0 | 6 |
+|   units – cookies / indulgent / sharing | 1 | 0 |
+| Web sessions (digital_session) | 8 | 5 |
+|   returning sessions | 6 | 5 |
+|   sessions from a social post: sprinklr.post_id:TWITTER_CPG_000504 | 0 | 1 |
+|   content views: balance | 0 | 3 |
 |   content views: gifting | 0 | 1 |
 |   content views: indulgence | 0 | 4 |
-|   content views: nutrition | 0 | 4 |
-|   content views: portion | 0 | 1 |
+|   content views: portion | 0 | 2 |
 |   searches | 2 | 1 |
-|   product views | 8 | 5 |
-|   cart adds | 4 | 3 |
-|   web purchases | 4 | 2 |
+|   product views | 9 | 4 |
+|   cart adds | 5 | 1 |
+|   web purchases | 4 | 0 |
+| Service cases (service_case) | 0 | 1 |
+|   enquiry: product_information | 0 | 1 |
 
 **Window timeline** (Aug–Oct 2026: orders, social-post visits, content read, searches, service cases)
 
 | When | Curated table | What happened |
 | --- | --- | --- |
-| 2026-08-15 | sales_order / line | Order 01000063: 1× Chocolate SB Indulge Bar 45g [indulgent, single] (web, 1.79 USD) |
-| 2026-08-24 | sales_order / line | Order 01000074: 2× Chocolate SB Indulge Bar 45g [indulgent, single]; 1× Cookies SB Wellness Single Pack 45g [better_for_you, single, reduced_sugar/source_of_fibre/wholegrain] (app, 4.87 USD) |
-| 2026-09-01 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
-| 2026-09-01 | digital_event | Searched "is a daily treat ok" (11 results) |
-| 2026-09-01 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
-| 2026-09-01 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
-| 2026-09-07 | sales_order / line | Order 01000085: 2× Chocolate SB Indulge Bar 45g [indulgent, single]; 1× Cookies SB Wellness Single Pack 45g [better_for_you, single, reduced_sugar/source_of_fibre/wholegrain] (web, 4.87 USD) |
-| 2026-09-18 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
-| 2026-09-18 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
-| 2026-09-19 | sales_order / line | Order 01000092: 1× Chocolate SB Indulge Minis Bag 150g [indulgent, mini] (app, 4.49 USD) |
-| 2026-10-02 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
-| 2026-10-02 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
-| 2026-10-02 | digital_event | Read inspiration content "balance" /inspiration/mindful-indulgence |
-| 2026-10-04 | sales_order / line | Order 01000101: 1× Cookies SB Indulge Single Pack 60g [indulgent, single]; 1× Cookies SB Wellness Sharing Pack 250g [better_for_you, sharing, reduced_sugar/source_of_fibre/wholegrain] (app, 4.98 USD) |
-| 2026-10-18 | digital_event | Read occasions content "gifting" (sharing) /occasions/sharing-boxes |
-| 2026-10-18 | digital_event | Read nutrition content "portion" /nutrition/what-is-in-a-serving |
-| 2026-10-18 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
-| 2026-10-31 | sales_order / line | Order 01000120: 1× Chocolate SB Indulge Minis Bag 150g [indulgent, mini]; 1× Cookies SB Wellness Single Pack 45g [better_for_you, single, reduced_sugar/source_of_fibre/wholegrain] (app, 5.78 USD) |
+| 2026-08-08 | sales_order / line | Order 01000051: 2× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy]; 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 12.91 USD) |
+| 2026-08-09 | service_case | enquiry via phone – product_information/product_comparison: "Good morning. Which is the healthier choice, the OREO Chocolate Sandwich Cookies, Party Size, 24.16 oz or the wellness range?" → information (resolved) |
+| 2026-08-20 | digital_event | Read nutrition content "portion" /nutrition/what-is-in-a-serving |
+| 2026-08-20 | digital_event | Read inspiration content "balance" /inspiration/mindful-indulgence |
+| 2026-08-28 | sales_order / line | Order 01000063: 1× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy]; 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 8.94 USD) |
+| 2026-09-04 | sales_order / line | Order 01000067: 1× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (app, 3.97 USD) |
+| 2026-09-17 | digital_event | Read inspiration content "balance" /inspiration/balance-not-restriction |
+| 2026-09-17 | digital_session + social_post | Visit from t.co post sprinklr.post_id:TWITTER_CPG_000504 (theme ?, ) landing /inspiration/balance-not-restriction |
+| 2026-09-17 | digital_event | Searched "can i still enjoy chocolate" (13 results) |
+| 2026-09-17 | digital_event | Read inspiration content "balance" /inspiration/mindful-indulgence |
+| 2026-09-17 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
+| 2026-10-01 | sales_order / line | Order 01000080: 1× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy]; 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 8.94 USD) |
+| 2026-10-07 | sales_order / line | Order 01000083: 1× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy]; 1× belVita Blueberry Breakfast Biscuits, 1 Pack (4 Biscuits), 1.76 oz [better_for_you, single, slow_release_carbs/wholegrain] (app, 5.21 USD) |
+| 2026-10-22 | digital_event | Read nutrition content "portion" /nutrition/chocolate-portion-guide |
+| 2026-10-22 | digital_event | Read occasions content "gifting" (gifting) /occasions/gift-ideas |
+| 2026-10-22 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
+| 2026-10-22 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
+| 2026-10-22 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
 
 **Market context** (search_interest_theme_monthly, social_theme_monthly)
 
@@ -245,17 +250,17 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
-| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2549, 3m change 15.73 pts, 13 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.098, 3m change -26.79 pts, 5 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | rising | share 0.5294, 3m change 9.04 pts, 27 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.2381, 3m change 10.7 pts, 15 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0952, 3m change -0.32 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2857, 3m change -12.41 pts, 18 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2031, 3m change 11.01 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.0781, 3m change -27.07 pts, 5 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | stable | share 0.4219, 3m change 0.33 pts, 27 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.1923, 3m change 6.92 pts, 15 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0769, 3m change -1.54 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2308, 3m change -15.38 pts, 18 consumer posts |
 
 <a id="hs02"></a>
 ## HS02 — A familiar ritual no longer fits
 
-**Signal type:** Routine or occasion shift · **Understanding need:** UN08 Renewal & Reignition · **Brand act:** AU13 Ritual Refresh · **Audience:** hs02_ritual_adapters (10 customers) · **Seeded profiles:** P09 (positive); P10 (negative control)
+**Signal type:** Routine or occasion shift · **Understanding need:** UN08 Renewal & Reignition · **Brand act:** AU13 Ritual Refresh · **Audience:** hs02_ritual_adapters (21 customers) · **Seeded profiles:** P09 (positive); P10 (negative control); P28 (positive); P29 (positive)
 
 **In plain words (P09 profile spec):** The Friday family movie night keeps its meaning, but the big-pack version stops fitting a busier week: family packs give way to mini packs on varied weekdays, and attention moves to occasion ideas. No promotion behind it.
 
@@ -263,12 +268,16 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 
 | Evidence | Kind | What it looks for | Curated table (columns) it reads |
 | --- | --- | --- | --- |
-| HS02_ORD_FAMILY_PACK_DECLINE | core | The big-pack version of the ritual is bought less | product(pack_size; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id) |
-| HS02_WEB_OCCASION_SHIFT | core | Attention moves to occasion ideas (how to keep the ritual) | digital_event(content_group; content_topic; event_type) |
+| HS02_ORD_FAMILY_PACK_DECLINE | core | The established format (the family pack) is bought less: lower frequency in the traditional format | product(pack_size; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id) |
+| HS02_ORD_RITUAL_BRAND_KEPT | core | The ritual's brand is still bought, in another format: the meaning stays while the form changes | product(brand; pack_size; product_id); sales_order(order_status; order_type; return_reason); sales_order_line(ordered_product_id; quantity) |
+| HS02_WEB_OCCASION_SHIFT | core | Engagement with the occasion (lifestyle) holds or grows: usage ideas and alternate occasions | digital_event(content_group; content_topic; event_type) |
+| HS02_CARE_LARGE_PACK_FIT | core | Service language about a changed use context (the pack is too big, does not reseal), not simple dissatisfaction | product(pack_size; sku); service_case(case_type; product_sku; reason_category) |
 | HS02_ORD_SMALL_FORMAT_TRIAL | supporting | First mini or single snack packs | product(category; pack_size; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id) |
 | HS02_ORD_CATEGORY_KEPT | supporting | The category stays: the ritual adapts rather than ends | product(indulgence_tier; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id) |
-| HS02_COUNTER_PROMO_DRIVEN | counter | The format change follows the promotion calendar | sales_order(order_id; order_status; order_type; promotion_code); product(pack_size; product_id); sales_order_line(ordered_product_id) |
-| HS02_CARE_LARGE_PACK_FIT | supporting | Complaints that the large pack no longer fits (too much, goes stale): the ritual's format no longer works | product(pack_size; sku); service_case(case_type; product_sku; reason_category) |
+| HS02_MARKET_ON_THE_GO | supporting | A stable category with rising interest in faster, smaller, portable or alternate-occasion expressions (Trends) | search_interest_theme_monthly(theme_direction) |
+| HS02_SOCIAL_RITUAL_TALK | supporting | Language of nostalgia or ritual alongside 'no time' or 'not like it used to be' (Sprinklr) | social_theme_monthly(theme_direction) |
+| HS02_COUNTER_CATEGORY_EXIT | counter | The ritual ends rather than adapts: treat buying falls below half | product(indulgence_tier; pack_size; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id; quantity) |
+| HS02_COUNTER_PROMO_DRIVEN | counter | The format change follows the promotion calendar | product(pack_size; product_id); sales_order(order_id; order_status; order_type; promotion_code); sales_order_line(ordered_product_id) |
 
 ### HS02 customer 1: Mr. Andrew King — `cus_9c958797a809508195f26f14a79ecb46`
 
@@ -307,19 +316,18 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
 | Orders | 5 | 10 |
-| Spend (sales_order.total_amount) | 54.93 | 70.40 |
+| Spend (sales_order.total_amount) | 34.12 | 79.46 |
 | Units | 7 | 20 |
 |   channel: app | 4 | 7 |
 |   channel: customer_care | 0 | 2 |
 |   channel: web | 1 | 1 |
-|   units with a product claim | 0 | 2 |
-|   units – chocolate / indulgent / mini | 0 | 7 |
+|   units with a product claim | 5 | 20 |
 |   units – chocolate / indulgent / sharing | 0 | 1 |
+|   units – chocolate / indulgent / single | 0 | 7 |
 |   units – cookies / better_for_you / single | 0 | 2 |
 |   units – cookies / indulgent / family | 5 | 0 |
-|   units – cookies / indulgent / mini | 0 | 6 |
+|   units – cookies / indulgent / mini | 0 | 10 |
 |   units – cookies / indulgent / sharing | 2 | 0 |
-|   units – cookies / indulgent / single | 0 | 4 |
 | Web sessions (digital_session) | 5 | 6 |
 |   returning sessions | 4 | 6 |
 |   content views: indulgence | 1 | 1 |
@@ -336,27 +344,27 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 
 | When | Curated table | What happened |
 | --- | --- | --- |
-| 2026-08-08 | sales_order / line | Order 09000050: 1× Chocolate SB Indulge Minis Bag 150g [indulgent, mini] (app, 4.49 USD) |
-| 2026-08-09 | service_case | complaint via social – quality/melted: "I am writing because the Chocolate SB Indulge Minis Bag 150g had melted by the time it arrived." → refund (resolved) |
-| 2026-08-10 | sales_order / line | Order 09900002: -1× Chocolate SB Indulge Minis Bag 150g [indulgent, mini] (customer_care, -4.49 USD) |
-| 2026-08-15 | sales_order / line | Order 09000057: 1× Chocolate SB Indulge Minis Bag 150g [indulgent, mini]; 2× Cookies SB Wellness Single Pack 45g [better_for_you, single, reduced_sugar/source_of_fibre/wholegrain] (app, 7.07 USD) |
+| 2026-08-08 | sales_order / line | Order 09000050: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate] (app, 2.97 USD) |
+| 2026-08-09 | service_case | complaint via social – quality/melted: "I am writing because the CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz had melted by the time it arrived." → refund (resolved) |
+| 2026-08-10 | sales_order / line | Order 09900002: -1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate] (customer_care, -2.97 USD) |
+| 2026-08-15 | sales_order / line | Order 09000057: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate]; 2× belVita Blueberry Breakfast Biscuits, 1 Pack (4 Biscuits), 1.76 oz [better_for_you, single, slow_release_carbs/wholegrain] (app, 5.45 USD) |
 | 2026-08-20 | digital_event | Read occasions content "occasion_ideas" (tv_evening) /occasions/family-movie-night-ideas |
 | 2026-08-27 | digital_event | Read occasions content "occasion_ideas" (tv_evening) /occasions/movie-night-snacks |
-| 2026-08-27 | digital_event | Read occasions content "occasion_ideas" (sharing) /occasions/quick-shared-treats |
-| 2026-08-30 | sales_order / line | Order 09000071: 2× Chocolate SB Indulge Minis Bag 150g [indulgent, mini]; 4× Cookies SB Indulge Single Pack 60g [indulgent, single] (app, 14.94 USD) |
-| 2026-09-01 | service_case | complaint via email – packaging/pack_too_large: "Hi there. The kids have left home and the Cookies SB Indulge Family Pack 600g family size is just too much" → information (resolved) |
-| 2026-09-05 | sales_order / line | Order 09000077: 2× Chocolate SB Indulge Minis Bag 150g [indulgent, mini]; 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (app, 15.47 USD) |
-| 2026-09-18 | sales_order / line | Order 09000088: 1× Cookies SB Indulge Mini Packs 6x30g [indulgent, mini] (app, 3.99 USD) |
+| 2026-08-27 | digital_event | Read occasions content "occasion_ideas" (sharing) /occasions/small-get-together-ideas |
+| 2026-08-30 | sales_order / line | Order 09000071: 2× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate]; 4× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (app, 21.82 USD) |
+| 2026-09-01 | service_case | complaint via email – packaging/pack_too_large: "Hi there. The kids have left home and the OREO Chocolate Sandwich Cookies, Family Size, 18.12 oz family size is just too much" → information (resolved) |
+| 2026-09-05 | sales_order / line | Order 09000077: 2× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (app, 22.43 USD) |
+| 2026-09-18 | sales_order / line | Order 09000088: 1× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (app, 3.97 USD) |
 | 2026-09-23 | digital_event | Read occasions content "occasion_ideas" (tv_evening) /occasions/movie-night-snacks |
-| 2026-09-23 | digital_event | Read occasions content "occasion_ideas" (sharing) /occasions/quick-shared-treats |
-| 2026-09-29 | sales_order / line | Order 09000094: 2× Cookies SB Indulge Mini Packs 6x30g [indulgent, mini] (app, 7.98 USD) |
-| 2026-10-05 | service_case | complaint via phone – delivery/damaged_in_transit: "Good morning. The Cookies SB Indulge Mini Packs 6x30g was squashed in the parcel, not something I can give as a gift" → refund (resolved) |
-| 2026-10-06 | sales_order / line | Order 09900004: -1× Cookies SB Indulge Mini Packs 6x30g [indulgent, mini] (customer_care, -3.99 USD) |
-| 2026-10-06 | digital_event | Read occasions content "occasion_ideas" (tv_evening) /occasions/family-movie-night-ideas |
-| 2026-10-11 | sales_order / line | Order 09000101: 2× Cookies SB Indulge Mini Packs 6x30g [indulgent, mini]; 2× Chocolate SB Indulge Minis Bag 150g [indulgent, mini] (app, 16.96 USD) |
-| 2026-10-23 | sales_order / line | Order 09000116: 1× Cookies SB Indulge Mini Packs 6x30g [indulgent, mini]; 1× Cookies SB Indulge Mini Packs 6x30g [indulgent, mini] (web, 7.98 USD) |
+| 2026-09-23 | digital_event | Read occasions content "occasion_ideas" (coffee_break) /occasions/breakfast-on-the-go |
+| 2026-09-29 | sales_order / line | Order 09000094: 2× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (app, 7.94 USD) |
+| 2026-10-05 | service_case | complaint via phone – delivery/damaged_in_transit: "Good morning. The OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz was squashed in the parcel, not something I can give as a gift" → refund (resolved) |
+| 2026-10-06 | sales_order / line | Order 09900004: -1× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (customer_care, -3.97 USD) |
+| 2026-10-06 | digital_event | Read occasions content "occasion_ideas" (sharing) /occasions/quick-shared-treats |
+| 2026-10-11 | sales_order / line | Order 09000101: 2× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy]; 2× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate] (app, 13.88 USD) |
+| 2026-10-23 | sales_order / line | Order 09000116: 1× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy]; 1× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (web, 7.94 USD) |
 | 2026-10-29 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
-| 2026-10-30 | sales_order / line | Order 09000123: 1× Cookies SB Indulge Mini Packs 6x30g [indulgent, mini]; 2× Cookies SB Indulge Mini Packs 6x30g [indulgent, mini] (app, 11.97 USD) |
+| 2026-10-30 | sales_order / line | Order 09000123: 1× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy]; 2× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (app, 11.91 USD) |
 
 **Market context** (search_interest_theme_monthly, social_theme_monthly)
 
@@ -365,23 +373,29 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Source | Category | Theme | Direction | Detail |
 | --- | --- | --- | --- | --- |
 | Google Trends (search_interest_theme_monthly) | chocolate | mindful_indulgence | rising | rising 2/2 keywords, avg 3m change 13.34 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
-| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2549, 3m change 15.73 pts, 13 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.098, 3m change -26.79 pts, 5 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | rising | share 0.5294, 3m change 9.04 pts, 27 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | values | stable | share 0.1176, 3m change 2.0 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.2381, 3m change 10.7 pts, 15 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0952, 3m change -0.32 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2857, 3m change -12.41 pts, 18 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | values | declining | share 0.0317, 3m change -6.67 pts, 2 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | wellness | rising | share 0.3492, 3m change 8.69 pts, 22 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2031, 3m change 11.01 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.0781, 3m change -27.07 pts, 5 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | ritual | rising | share 0.0938, 3m change 9.38 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | stable | share 0.4219, 3m change 0.33 pts, 27 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | values | rising | share 0.2031, 3m change 6.36 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.1923, 3m change 6.92 pts, 15 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0769, 3m change -1.54 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | ritual | rising | share 0.1154, 3m change 6.92 pts, 9 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2308, 3m change -15.38 pts, 18 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | values | stable | share 0.1026, 3m change -0.51 pts, 8 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | wellness | stable | share 0.2821, 3m change 3.59 pts, 22 consumer posts |
 
 ### HS02 customer 2: Ms. Desiree Reed — `cus_9b38e6bb7ccf5dfda7961120ded60aa3`
 
@@ -420,11 +434,12 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
 | Orders | 4 | 8 |
-| Spend (sales_order.total_amount) | 44.95 | 59.37 |
+| Spend (sales_order.total_amount) | 26.20 | 47.88 |
 | Units | 5 | 14 |
 |   channel: app | 4 | 7 |
 |   channel: customer_care | 0 | 1 |
-|   units – chocolate / indulgent / mini | 0 | 5 |
+|   units with a product claim | 5 | 12 |
+|   units – chocolate / indulgent / single | 0 | 5 |
 |   units – cookies / indulgent / family | 5 | 0 |
 |   units – cookies / indulgent / mini | 0 | 7 |
 |   units – cookies / indulgent / sharing | 0 | 2 |
@@ -445,24 +460,24 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 
 | When | Curated table | What happened |
 | --- | --- | --- |
-| 2026-08-15 | sales_order / line | Order 09000058: 2× Chocolate SB Indulge Minis Bag 150g [indulgent, mini] (app, 8.98 USD) |
-| 2026-08-22 | digital_event | Read occasions content "occasion_ideas" (sharing) /occasions/quick-shared-treats |
-| 2026-08-24 | sales_order / line | Order 09000065: 2× Chocolate SB Indulge Minis Bag 150g [indulgent, mini] (app, 8.98 USD) |
-| 2026-08-27 | digital_event | Read occasions content "occasion_ideas" (sharing) /occasions/quick-shared-treats |
-| 2026-09-02 | digital_event | Read occasions content "occasion_ideas" (sharing) /occasions/quick-shared-treats |
+| 2026-08-15 | sales_order / line | Order 09000058: 2× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate] (app, 5.94 USD) |
+| 2026-08-22 | digital_event | Read occasions content "occasion_ideas" (sharing) /occasions/small-get-together-ideas |
+| 2026-08-24 | sales_order / line | Order 09000065: 2× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate] (app, 5.94 USD) |
+| 2026-08-27 | digital_event | Read occasions content "occasion_ideas" (coffee_break) /occasions/breakfast-on-the-go |
+| 2026-09-02 | digital_event | Read occasions content "occasion_ideas" (sharing) /occasions/small-get-together-ideas |
 | 2026-09-02 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
-| 2026-09-16 | sales_order / line | Order 09000087: 1× Cookies SB Indulge Mini Packs 6x30g [indulgent, mini]; 2× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing] (substitute) (app, 12.98 USD) |
-| 2026-09-22 | service_case | complaint via phone – packaging/pack_too_large: "I am writing because the kids have left home and the Cookies SB Indulge Family Pack 600g family size is just too much Kind regards." → information (resolved) |
-| 2026-09-24 | service_case | enquiry via phone – case_status/follow_up: "I contacted you a few days ago about the Cookies SB Indulge Family Pack 600g and have not heard back." → information (resolved) |
-| 2026-09-30 | sales_order / line | Order 09000096: 1× Chocolate SB Indulge Minis Bag 150g [indulgent, mini] (app, 4.49 USD) |
-| 2026-10-06 | sales_order / line | Order 09000100: 2× Cookies SB Indulge Mini Packs 6x30g [indulgent, mini] (app, 7.98 USD) |
-| 2026-10-19 | sales_order / line | Order 09000109: 2× Cookies SB Indulge Mini Packs 6x30g [indulgent, mini] (app, 7.98 USD) |
-| 2026-10-20 | service_case | complaint via chat – quality/stale: "Hi there. The Cookies SB Indulge Mini Packs 6x30g tasted stale even though it was well within date. Can you help?" → refund (resolved) |
-| 2026-10-21 | sales_order / line | Order 09900005: -1× Cookies SB Indulge Mini Packs 6x30g [indulgent, mini] (customer_care, -3.99 USD) |
-| 2026-10-23 | service_case | enquiry via chat – case_status/follow_up: "I contacted you a few days ago about the Cookies SB Indulge Mini Packs 6x30g and have not heard back." → information (resolved) |
+| 2026-09-16 | sales_order / line | Order 09000087: 1× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy]; 2× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing] (substitute) (app, 9.21 USD) |
+| 2026-09-22 | service_case | complaint via phone – packaging/pack_too_large: "I am writing because the kids have left home and the OREO Chocolate Sandwich Cookies, Family Size, 18.12 oz family size is just too much Kind regards." → information (resolved) |
+| 2026-09-24 | service_case | enquiry via phone – case_status/follow_up: "I contacted you a few days ago about the OREO Chocolate Sandwich Cookies, Family Size, 18.12 oz and have not heard back." → information (resolved) |
+| 2026-09-30 | sales_order / line | Order 09000096: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate] (app, 2.97 USD) |
+| 2026-10-06 | sales_order / line | Order 09000100: 2× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (app, 7.94 USD) |
+| 2026-10-19 | sales_order / line | Order 09000109: 2× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (app, 7.94 USD) |
+| 2026-10-20 | service_case | complaint via chat – quality/stale: "Hi there. The OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz tasted stale even though it was well within date. Can you help?" → refund (resolved) |
+| 2026-10-21 | sales_order / line | Order 09900005: -1× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (customer_care, -3.97 USD) |
+| 2026-10-23 | service_case | enquiry via chat – case_status/follow_up: "I contacted you a few days ago about the OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz and have not heard back." → information (resolved) |
 | 2026-10-23 | digital_event | Read occasions content "gifting" (gifting) /occasions/gift-ideas |
-| 2026-10-26 | sales_order / line | Order 09000117: 2× Cookies SB Indulge Mini Packs 6x30g [indulgent, mini]; 1× Cookies SB Indulge Mini Packs 6x30g [indulgent, mini] (app, 11.97 USD) |
-| 2026-10-29 | digital_event | Read occasions content "occasion_ideas" (tv_evening) /occasions/family-movie-night-ideas |
+| 2026-10-26 | sales_order / line | Order 09000117: 2× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy]; 1× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (app, 11.91 USD) |
+| 2026-10-29 | digital_event | Read occasions content "occasion_ideas" (sharing) /occasions/quick-shared-treats |
 
 **Market context** (search_interest_theme_monthly, social_theme_monthly)
 
@@ -471,28 +486,34 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Source | Category | Theme | Direction | Detail |
 | --- | --- | --- | --- | --- |
 | Google Trends (search_interest_theme_monthly) | chocolate | mindful_indulgence | rising | rising 2/2 keywords, avg 3m change 13.34 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
-| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2549, 3m change 15.73 pts, 13 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.098, 3m change -26.79 pts, 5 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | rising | share 0.5294, 3m change 9.04 pts, 27 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | values | stable | share 0.1176, 3m change 2.0 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.2381, 3m change 10.7 pts, 15 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0952, 3m change -0.32 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2857, 3m change -12.41 pts, 18 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | values | declining | share 0.0317, 3m change -6.67 pts, 2 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | wellness | rising | share 0.3492, 3m change 8.69 pts, 22 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2031, 3m change 11.01 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.0781, 3m change -27.07 pts, 5 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | ritual | rising | share 0.0938, 3m change 9.38 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | stable | share 0.4219, 3m change 0.33 pts, 27 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | values | rising | share 0.2031, 3m change 6.36 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.1923, 3m change 6.92 pts, 15 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0769, 3m change -1.54 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | ritual | rising | share 0.1154, 3m change 6.92 pts, 9 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2308, 3m change -15.38 pts, 18 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | values | stable | share 0.1026, 3m change -0.51 pts, 8 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | wellness | stable | share 0.2821, 3m change 3.59 pts, 22 consumer posts |
 
 <a id="hs03"></a>
 ## HS03 — A new routine is taking hold
 
-**Signal type:** Emerging identity or aspiration · **Understanding need:** UN01 Identity Confirmation · **Brand act:** AU01 Identity Affirmation · **Audience:** hs03_routine_builders (10 customers) · **Seeded profiles:** P11 (positive); P12 (negative control)
+**Signal type:** Emerging identity or aspiration · **Understanding need:** UN01 Identity Confirmation · **Brand act:** AU01 Identity Affirmation · **Audience:** hs03_routine_builders (22 customers) · **Seeded profiles:** P11 (positive); P12 (negative control); P30 (positive); P31 (positive)
 
 **In plain words (P11 profile spec):** Reads beginner skincare content anonymously in June-July, registers in August (the browser's earlier visits attach to the new customer), then learns over many weeks, asks how-to questions and tries one product per sub-brand.
 
@@ -501,12 +522,16 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Evidence | Kind | What it looks for | Curated table (columns) it reads |
 | --- | --- | --- | --- |
 | HS03_WEB_REPEATED_LEARNING | core | Repeated learning over time, not one burst | digital_event(content_topic); digital_session(session_start_at) |
-| HS03_ORD_EXPLORATORY | core | Small exploratory purchases across sub-brands before settling | product(product_id; sku; sub_brand); sales_order(order_status; order_type; ordered_at); sales_order_line(ordered_product_id) |
-| HS03_WEB_QUESTIONS | supporting | Questions about how to do it | digital_event(content_topic; event_type; search_term); digital_session(session_start_at) |
+| HS03_ORD_EXPLORATORY | core | Sparse or exploratory purchases across several products or formats, not established loyalty | product(product_id; sku; sub_brand); sales_order(order_status; order_type; ordered_at); sales_order_line(ordered_product_id) |
+| HS03_PROFILE_DECLARED_ROUTINE | core | Self-identification: declares the routine in the preference centre ('I'm building a skincare routine') | profile_attribute(declared_preference) |
+| HS03_IDENTITY_PROGRESSION | core | Salesforce link: an interest that started anonymously became a known customer, so progression is observed over time | digital_event(login_ref; session_id); digital_session(session_id) |
+| HS03_WEB_QUESTIONS | core | First-person how-to questions about the routine (is this for me, how do I start) | digital_event(content_topic; event_type; search_term); digital_session(session_start_at) |
 | HS03_WEB_FROM_SELF_CARE_POST | supporting | Arrives from social content about self-care routines | digital_session(social_post_ref) |
-| HS03_IDENTITY_PROGRESSION | supporting | Interest that started anonymously and became a known relationship | digital_event(login_ref; session_id); digital_session(session_id) |
-| HS03_COUNTER_SETTLED_REPEAT | counter | Self-care interest while repeat-buying the same SKUs is settled loyalty, not a routine forming | product(product_id; sku); sales_order(order_status; order_type; ordered_at); sales_order_line(ordered_product_id); digital_event(content_topic); digital_session(session_start_at) |
+| HS03_WEB_BEGINNER_CONTENT | supporting | Beginner and how-to content: learning the routine | digital_event(content_group; content_level; event_type) |
+| HS03_MARKET_ROUTINE_START | supporting | Sustained growth in beginner, starter and routine-oriented searches (Trends) | search_interest_theme_monthly(theme_direction) |
+| HS03_COUNTER_SETTLED_REPEAT | counter | Self-care interest while repeat-buying the same SKUs is settled loyalty, not a routine forming | digital_event(content_topic); digital_session(session_start_at); product(product_id; sku); sales_order(order_status; order_type; ordered_at); sales_order_line(ordered_product_id) |
 | HS03_COUNTER_TRIAL_RETURNED | counter | Trial purchases sent back because they did not suit: exploration that is not becoming a routine | sales_order(order_type; return_reason); sales_order_line(quantity) |
+| HS03_COUNTER_ESTABLISHED | counter | The routine already existed in the baseline (regular content and purchases): not new; a lapse and return reads as HS08 | digital_event(content_topic); digital_session(session_start_at); sales_order(order_status; order_type; return_reason); sales_order_line(quantity) |
 
 ### HS03 customer 1: Mr. David Allen — `cus_78bf41028b545d5180bdcc1117e6126a`
 
@@ -545,10 +570,11 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
 | Orders | 0 | 3 |
-| Spend (sales_order.total_amount) | 0 | 71.00 |
+| Spend (sales_order.total_amount) | 0 | 68.67 |
 | Units | 0 | 3 |
 |   channel: app | 0 | 1 |
 |   channel: web | 0 | 2 |
+|   units with a product claim | 0 | 3 |
 |   units – beauty / not_applicable / single | 0 | 3 |
 | Web sessions (digital_session) | 4 | 7 |
 |   returning sessions | 3 | 7 |
@@ -568,15 +594,15 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | 2026-08-20 | digital_event | Read inspiration content "self_care", level how_to /inspiration/how-to-layer-a-serum |
 | 2026-08-20 | digital_session + social_post | Visit from facebook post sprinklr.post_id:FACEBOOK_CPG_000457 (theme ?, ) landing /inspiration/how-to-layer-a-serum |
 | 2026-08-20 | digital_event | Read inspiration content "self_care", level beginner /inspiration/daily-sun-care |
-| 2026-08-24 | sales_order / line | Order 11000008: 1× Sunscreen SB Protection SPF50 100ml [not_applicable, single] (web, 17.5 USD) |
+| 2026-08-24 | sales_order / line | Order 11000008: 1× Neutrogena Ultra Sheer Dry-Touch Sunscreen SPF 55, 3 fl oz [not_applicable, single, non_greasy/spf_55/water_resistant] (web, 8.4 USD) |
 | 2026-08-26 | digital_event | Read inspiration content "self_care", level how_to /inspiration/how-to-layer-a-serum |
 | 2026-08-26 | digital_event | Searched "how often should i wear sunscreen" (8 results) |
 | 2026-09-18 | digital_session + social_post | Visit from t.co post sprinklr.post_id:TWITTER_CPG_000502 (theme ?, ) landing /shop |
-| 2026-09-18 | sales_order / line | Order 11000016: 1× Serum SB AgeCare 30ml [not_applicable, single] (web, 29.5 USD) |
+| 2026-09-18 | sales_order / line | Order 11000016: 1× Neutrogena Rapid Wrinkle Repair Retinol Serum, 1 fl oz [not_applicable, single, retinol/improves_look_of_wrinkles] (web, 31.99 USD) |
 | 2026-09-20 | digital_event | Read inspiration content "self_care", level how_to /inspiration/how-to-layer-a-serum |
 | 2026-09-20 | digital_event | Read inspiration content "self_care", level beginner /inspiration/skincare-routine-basics |
 | 2026-10-13 | digital_event | Read inspiration content "self_care", level beginner /inspiration/start-a-simple-skincare-routine |
-| 2026-10-24 | sales_order / line | Order 11000026: 1× Serum SB Hydra01 30ml [not_applicable, single] (app, 24.0 USD) |
+| 2026-10-24 | sales_order / line | Order 11000026: 1× Neutrogena Hydro Boost Hydrating Hyaluronic Acid Serum, 1 fl oz [not_applicable, single, oil_free/hyaluronic_acid/hydrating] (app, 28.28 USD) |
 | 2026-10-28 | digital_event | Read inspiration content "self_care", level how_to /inspiration/how-to-layer-a-serum |
 | 2026-10-28 | digital_event | Read inspiration content "self_care", level beginner /inspiration/skincare-routine-basics |
 
@@ -586,6 +612,7 @@ Market US, 2026-10, categories the customer bought (beauty):
 
 | Source | Category | Theme | Direction | Detail |
 | --- | --- | --- | --- | --- |
+| Google Trends (search_interest_theme_monthly) | beauty | routine_start | rising | rising 4/4 keywords, avg 3m change 8.58 pts |
 | Google Trends (search_interest_theme_monthly) | beauty | self_care | stable | rising 0/4 keywords, avg 3m change -0.58 pts |
 | Sprinklr (social_theme_monthly) | beauty | self_care | stable | share 1.0, 3m change 0.0 pts, 6 consumer posts |
 
@@ -626,10 +653,11 @@ Market US, 2026-10, categories the customer bought (beauty):
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
 | Orders | 0 | 3 |
-| Spend (sales_order.total_amount) | 0 | 67.50 |
+| Spend (sales_order.total_amount) | 0 | 72.75 |
 | Units | 0 | 3 |
 |   channel: app | 0 | 2 |
 |   channel: web | 0 | 1 |
+|   units with a product claim | 0 | 3 |
 |   units – beauty / not_applicable / single | 0 | 3 |
 | Web sessions (digital_session) | 4 | 6 |
 |   returning sessions | 3 | 6 |
@@ -645,14 +673,14 @@ Market US, 2026-10, categories the customer bought (beauty):
 
 | When | Curated table | What happened |
 | --- | --- | --- |
-| 2026-08-23 | sales_order / line | Order 11000007: 1× Sunscreen SB Daily SPF30 50ml [not_applicable, single] (app, 14.0 USD) |
+| 2026-08-23 | sales_order / line | Order 11000007: 1× Neutrogena Clear Face Sunscreen for Acne-Prone Skin SPF 30, 3 fl oz [not_applicable, single, oil_free/acne_prone_skin/spf_30] (app, 12.48 USD) |
 | 2026-08-27 | digital_event | Read inspiration content "self_care", level beginner /inspiration/start-a-simple-skincare-routine |
 | 2026-08-27 | digital_event | Read inspiration content "self_care", level beginner /inspiration/start-a-simple-skincare-routine |
 | 2026-09-17 | digital_event | Read inspiration content "self_care", level beginner /inspiration/skincare-routine-basics |
 | 2026-09-17 | digital_event | Read inspiration content "self_care", level how_to /inspiration/how-to-layer-a-serum |
 | 2026-09-18 | digital_event | Read inspiration content "self_care", level beginner /inspiration/skincare-routine-basics |
-| 2026-09-29 | sales_order / line | Order 11000020: 1× Serum SB Hydra01 30ml [not_applicable, single] (app, 24.0 USD) |
-| 2026-10-03 | sales_order / line | Order 11000022: 1× Serum SB AgeCare 30ml [not_applicable, single] (web, 29.5 USD) |
+| 2026-09-29 | sales_order / line | Order 11000020: 1× Neutrogena Hydro Boost Hydrating Hyaluronic Acid Serum, 1 fl oz [not_applicable, single, oil_free/hyaluronic_acid/hydrating] (app, 28.28 USD) |
+| 2026-10-03 | sales_order / line | Order 11000022: 1× Neutrogena Rapid Wrinkle Repair Retinol Serum, 1 fl oz [not_applicable, single, retinol/improves_look_of_wrinkles] (web, 31.99 USD) |
 | 2026-10-13 | digital_event | Read inspiration content "self_care", level beginner /inspiration/skincare-routine-basics |
 | 2026-10-29 | digital_event | Read inspiration content "self_care", level beginner /inspiration/start-a-simple-skincare-routine |
 | 2026-10-30 | digital_event | Searched "how often should i wear sunscreen" (6 results) |
@@ -664,13 +692,14 @@ Market US, 2026-10, categories the customer bought (beauty):
 
 | Source | Category | Theme | Direction | Detail |
 | --- | --- | --- | --- | --- |
+| Google Trends (search_interest_theme_monthly) | beauty | routine_start | rising | rising 4/4 keywords, avg 3m change 8.58 pts |
 | Google Trends (search_interest_theme_monthly) | beauty | self_care | stable | rising 0/4 keywords, avg 3m change -0.58 pts |
 | Sprinklr (social_theme_monthly) | beauty | self_care | stable | share 1.0, 3m change 0.0 pts, 6 consumer posts |
 
 <a id="hs04"></a>
 ## HS04 — Values are entering everyday choice
 
-**Signal type:** Changing priority · **Understanding need:** UN06 Values Alignment · **Brand act:** AU07 Values Activation · **Audience:** hs04_values_led (10 customers) · **Seeded profiles:** P03 (ambiguous); P04 (positive); P05 (negative control)
+**Signal type:** Changing priority · **Understanding need:** UN06 Values Alignment · **Brand act:** AU07 Values Activation · **Audience:** hs04_values_led (20 customers) · **Seeded profiles:** P03 (ambiguous); P04 (positive); P05 (negative control); P32 (positive); P33 (positive)
 
 **In plain words (P04 profile spec):** Keeps the category and the spend, but moves to products whose claims match a value they have started to act on.
 
@@ -678,14 +707,16 @@ Market US, 2026-10, categories the customer bought (beauty):
 
 | Evidence | Kind | What it looks for | Curated table (columns) it reads |
 | --- | --- | --- | --- |
+| HS04_ORD_CLAIM_SHIFT | core | The value enters the basket: the share of routine units carrying the sourcing claim rises | product(product_id); product_claim(claim_type; product_id); sales_order(order_status; order_type; return_reason); sales_order_line(ordered_product_id; quantity) |
+| HS04_ORD_ROUTINE_KEPT | core | The routine continues (category response): orders hold and spend is not falling, so the change is not price-led | sales_order(order_id; order_status; order_type; return_reason; total_amount) |
 | HS04_WEB_VALUES_CONTENT | core | Repeated engagement with sourcing and sustainability content | digital_event(content_group; content_topic; event_type) |
+| HS04_CARE_SOURCING_QUESTIONS | core | Questions to care about where ingredients come from or how products are certified: the value is being acted on | service_case(case_type; customer_id; opened_at; reason_category) |
+| HS04_PROFILE_DECLARED_VALUES | core | Declares sustainability in the preference centre (zero-party) | profile_attribute(declared_preference) |
 | HS04_WEB_FROM_VALUES_POST | supporting | Arrives from social content about sourcing and sustainability | digital_session(social_post_ref) |
-| HS04_ORD_CLAIM_SHIFT | core | Routine purchases move to products whose claims match the value | product(product_id); product_claim(claim_type; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id; quantity) |
-| HS04_PROFILE_DECLARED_VALUES | supporting | Declared values (zero-party; weak on its own) | profile_attribute(declared_preference) |
-| HS04_ORD_SPEND_HELD | supporting | Spend held while switching: the change is not price-driven | sales_order(order_status; order_type; return_reason; total_amount) |
-| HS04_COUNTER_PROMO_SWITCH | counter | The claim shift is explained by promotions | sales_order(order_id; order_status; order_type; promotion_code); product(product_id); product_claim(claim_type; product_id); sales_order_line(ordered_product_id; quantity) |
+| HS04_MARKET_VALUES_SEARCH | supporting | Searches for sourced, fair-trade and recyclable products rising (Trends) | search_interest_theme_monthly(theme_direction) |
+| HS04_SOCIAL_VALUES_TALK | supporting | Consumer talk about sourcing and fair trade rising (Sprinklr) | social_theme_monthly(theme_direction) |
+| HS04_COUNTER_PROMO_SWITCH | counter | The claim shift is explained by promotions | product(product_id); product_claim(claim_type; product_id); sales_order(order_id; order_status; order_type; promotion_code; return_reason); sales_order_line(ordered_product_id; quantity) |
 | HS04_COUNTER_CATEGORY_EXIT | counter | Leaving the category rather than changing within it | sales_order(order_id; order_status; order_type) |
-| HS04_CARE_SOURCING_QUESTIONS | supporting | Questions to care about where ingredients come from or how products are certified: the value is being acted on | service_case(case_type; customer_id; opened_at; reason_category) |
 
 ### HS04 customer 1: Ms. Jennifer Taylor — `cus_95e375752cdb530a9270419d8d5d6ab9`
 
@@ -725,11 +756,11 @@ Market US, 2026-10, categories the customer bought (beauty):
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
 | Orders | 6 | 6 |
-| Spend (sales_order.total_amount) | 44.60 | 73.87 |
+| Spend (sales_order.total_amount) | 98.29 | 110.19 |
 | Units | 10 | 13 |
 |   channel: app | 5 | 4 |
 |   channel: web | 1 | 2 |
-|   units with a product claim | 1 | 9 |
+|   units with a product claim | 9 | 11 |
 |   units – chocolate / classic / sharing | 1 | 5 |
 |   units – chocolate / classic / single | 0 | 4 |
 |   units – chocolate / indulgent / sharing | 4 | 0 |
@@ -753,21 +784,21 @@ Market US, 2026-10, categories the customer bought (beauty):
 
 | When | Curated table | What happened |
 | --- | --- | --- |
-| 2026-08-17 | sales_order / line | Order 04000072: 2× Chocolate SB Classic Sharing Box 300g [classic, sharing, responsibly_sourced_cocoa]; 1× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing] (app, 20.97 USD) |
+| 2026-08-17 | sales_order / line | Order 04000071: 2× CADBURY DAIRY MILK Roast Almond Bars, 6 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa]; 1× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing] (app, 36.94 USD) |
 | 2026-08-24 | digital_event | Read sustainability content "sourcing" /sustainability/cocoa-sourcing |
 | 2026-08-24 | digital_event | Read sustainability content "sourcing" /sustainability/cocoa-sourcing |
-| 2026-08-31 | sales_order / line | Order 04000080: 1× Chocolate SB Classic Sharing Box 300g [classic, sharing, responsibly_sourced_cocoa] (app, 7.99 USD) |
-| 2026-09-13 | service_case | enquiry via phone – sustainability/sourcing: "Hello, is the packaging of the Chocolate SB Indulge Sharing Bar 200g recyclable?" → information (resolved) |
+| 2026-08-31 | sales_order / line | Order 04000080: 1× CADBURY DAIRY MILK Roast Almond Bars, 6 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (app, 16.49 USD) |
+| 2026-09-13 | service_case | enquiry via phone – sustainability/sourcing: "Hello, is the packaging of the CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz recyclable?" → information (resolved) |
 | 2026-09-14 | digital_event | Read sustainability content "sourcing" /sustainability/cocoa-sourcing |
 | 2026-09-14 | digital_event | Read sustainability content "sourcing" /sustainability/cocoa-sourcing |
-| 2026-09-17 | sales_order / line | Order 04000089: 1× Chocolate SB Classic Sharing Box 300g [classic, sharing, responsibly_sourced_cocoa]; 1× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing] (app, 12.98 USD) |
-| 2026-09-23 | sales_order / line | Order 04000096: 2× Chocolate SB Classic Bar 100g [classic, single, responsibly_sourced_cocoa] (app, 7.98 USD) |
+| 2026-09-17 | sales_order / line | Order 04000090: 1× CADBURY DAIRY MILK Roast Almond Bars, 6 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa]; 1× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing] (app, 20.45 USD) |
+| 2026-09-23 | sales_order / line | Order 04000096: 2× CADBURY DAIRY MILK Roast Almond Milk Chocolate Candy Bar, 3.5 oz [classic, single, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (app, 5.94 USD) |
 | 2026-09-29 | digital_event | Read sustainability content "sourcing" /sustainability/cocoa-sourcing |
 | 2026-09-29 | digital_event | Searched "is your packaging recyclable" (11 results) |
 | 2026-09-29 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
-| 2026-10-16 | sales_order / line | Order 04000111: 1× Chocolate SB Classic Sharing Box 300g [classic, sharing, responsibly_sourced_cocoa]; 2× Cookies SB Indulge Mini Packs 6x30g [indulgent, mini] (web, 15.97 USD) |
+| 2026-10-16 | sales_order / line | Order 04000110: 1× CADBURY DAIRY MILK Roast Almond Bars, 6 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa]; 2× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (web, 24.43 USD) |
 | 2026-10-22 | digital_event | Read sustainability content "sustainability" /sustainability/our-packaging |
-| 2026-10-22 | sales_order / line | Order 04000115: 2× Chocolate SB Classic Bar 100g [classic, single, responsibly_sourced_cocoa] (web, 7.98 USD) |
+| 2026-10-22 | sales_order / line | Order 04000114: 2× CADBURY DAIRY MILK Roast Almond Milk Chocolate Candy Bar, 3.5 oz [classic, single, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (web, 5.94 USD) |
 
 **Market context** (search_interest_theme_monthly, social_theme_monthly)
 
@@ -776,23 +807,29 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Source | Category | Theme | Direction | Detail |
 | --- | --- | --- | --- | --- |
 | Google Trends (search_interest_theme_monthly) | chocolate | mindful_indulgence | rising | rising 2/2 keywords, avg 3m change 13.34 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
-| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2549, 3m change 15.73 pts, 13 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.098, 3m change -26.79 pts, 5 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | rising | share 0.5294, 3m change 9.04 pts, 27 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | values | stable | share 0.1176, 3m change 2.0 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.2381, 3m change 10.7 pts, 15 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0952, 3m change -0.32 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2857, 3m change -12.41 pts, 18 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | values | declining | share 0.0317, 3m change -6.67 pts, 2 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | wellness | rising | share 0.3492, 3m change 8.69 pts, 22 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2031, 3m change 11.01 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.0781, 3m change -27.07 pts, 5 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | ritual | rising | share 0.0938, 3m change 9.38 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | stable | share 0.4219, 3m change 0.33 pts, 27 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | values | rising | share 0.2031, 3m change 6.36 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.1923, 3m change 6.92 pts, 15 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0769, 3m change -1.54 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | ritual | rising | share 0.1154, 3m change 6.92 pts, 9 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2308, 3m change -15.38 pts, 18 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | values | stable | share 0.1026, 3m change -0.51 pts, 8 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | wellness | stable | share 0.2821, 3m change 3.59 pts, 22 consumer posts |
 
 ### HS04 customer 2: Mr. Thomas Steele — `cus_46931bf1e1215741861fa1ac211db848`
 
@@ -832,17 +869,16 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
 | Orders | 5 | 7 |
-| Spend (sales_order.total_amount) | 35.02 | 61.39 |
+| Spend (sales_order.total_amount) | 42.23 | 87.74 |
 | Units | 8 | 11 |
 |   channel: app | 3 | 4 |
 |   channel: customer_care | 0 | 1 |
 |   channel: web | 2 | 2 |
-|   units with a product claim | 0 | 9 |
+|   units with a product claim | 3 | 10 |
 |   units – chocolate / classic / sharing | 0 | 4 |
 |   units – chocolate / classic / single | 0 | 5 |
-|   units – chocolate / indulgent / mini | 0 | 1 |
 |   units – chocolate / indulgent / sharing | 1 | 0 |
-|   units – chocolate / indulgent / single | 2 | 0 |
+|   units – chocolate / indulgent / single | 2 | 1 |
 |   units – cookies / indulgent / sharing | 5 | 1 |
 | Web sessions (digital_session) | 6 | 8 |
 |   returning sessions | 5 | 7 |
@@ -864,20 +900,20 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | --- | --- | --- |
 | 2026-08-02 | digital_event | Read sustainability content "sourcing" /sustainability/cocoa-sourcing |
 | 2026-08-02 | digital_event | Read sustainability content "sourcing" /sustainability/cocoa-sourcing |
-| 2026-08-07 | sales_order / line | Order 04000065: 2× Chocolate SB Classic Bar 100g [classic, single, responsibly_sourced_cocoa] (web, 7.98 USD) |
+| 2026-08-07 | sales_order / line | Order 04000065: 2× CADBURY DAIRY MILK Roast Almond Milk Chocolate Candy Bar, 3.5 oz [classic, single, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (web, 5.94 USD) |
 | 2026-08-18 | digital_event | Read sustainability content "sourcing" /sustainability/cocoa-sourcing |
-| 2026-08-19 | sales_order / line | Order 04000073: 2× Chocolate SB Classic Sharing Box 300g [classic, sharing, responsibly_sourced_cocoa] (app, 15.98 USD) |
-| 2026-08-20 | service_case | complaint via chat – delivery/item_missing: "Hi there. My order arrived without the Chocolate SB Classic Sharing Box 300g. Very disappointed." → refund (resolved) |
-| 2026-08-20 | sales_order / line | Order 04900006: -1× Chocolate SB Classic Sharing Box 300g [classic, sharing, responsibly_sourced_cocoa] (customer_care, -7.99 USD) |
+| 2026-08-19 | sales_order / line | Order 04000073: 2× CADBURY DAIRY MILK Roast Almond Bars, 6 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (app, 32.98 USD) |
+| 2026-08-20 | service_case | complaint via chat – delivery/item_missing: "Hi there. My order arrived without the CADBURY DAIRY MILK Roast Almond Bars, 6 x 3.5 oz. Very disappointed." → refund (resolved) |
+| 2026-08-20 | sales_order / line | Order 04900005: -1× CADBURY DAIRY MILK Roast Almond Bars, 6 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (customer_care, -16.49 USD) |
 | 2026-09-02 | digital_event | Read sustainability content "sourcing" /sustainability/cocoa-sourcing |
 | 2026-09-02 | digital_event | Read sustainability content "sustainability" /sustainability/our-packaging |
-| 2026-09-20 | sales_order / line | Order 04000094: 2× Chocolate SB Classic Bar 100g [classic, single, responsibly_sourced_cocoa] (app, 7.98 USD) |
-| 2026-09-29 | sales_order / line | Order 04000100: 1× Chocolate SB Classic Bar 100g [classic, single, responsibly_sourced_cocoa]; 1× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing] (app, 8.98 USD) |
-| 2026-09-30 | service_case | enquiry via phone – sustainability/sourcing: "Is the packaging of the Cookies SB Indulge Sharing Pack 300g recyclable?" → information (resolved) |
+| 2026-09-20 | sales_order / line | Order 04000094: 2× CADBURY DAIRY MILK Roast Almond Milk Chocolate Candy Bar, 3.5 oz [classic, single, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (app, 5.94 USD) |
+| 2026-09-29 | sales_order / line | Order 04000100: 1× CADBURY DAIRY MILK Roast Almond Milk Chocolate Candy Bar, 3.5 oz [classic, single, contains_almonds/milk_chocolate/responsibly_sourced_cocoa]; 1× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing] (app, 6.93 USD) |
+| 2026-09-30 | service_case | enquiry via phone – sustainability/sourcing: "Is the packaging of the OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz recyclable?" → information (resolved) |
 | 2026-10-01 | digital_event | Read sustainability content "sourcing" /sustainability/cocoa-sourcing |
 | 2026-10-01 | digital_event | Read sustainability content "sourcing" /sustainability/cocoa-sourcing |
-| 2026-10-06 | sales_order / line | Order 04000102: 2× Chocolate SB Classic Sharing Box 300g [classic, sharing, responsibly_sourced_cocoa] (app, 15.98 USD) |
-| 2026-10-11 | sales_order / line | Order 04000105: 1× Chocolate SB Classic Sharing Box 300g [classic, sharing, responsibly_sourced_cocoa]; 1× Chocolate SB Indulge Minis Bag 150g [indulgent, mini] (web, 12.48 USD) |
+| 2026-10-06 | sales_order / line | Order 04000102: 2× CADBURY DAIRY MILK Roast Almond Bars, 6 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (app, 32.98 USD) |
+| 2026-10-11 | sales_order / line | Order 04000105: 1× CADBURY DAIRY MILK Roast Almond Bars, 6 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate] (web, 19.46 USD) |
 | 2026-10-14 | digital_event | Read occasions content "gifting" (gifting) /occasions/gift-ideas |
 | 2026-10-14 | digital_event | Searched "how is your chocolate made" (11 results) |
 | 2026-10-14 | digital_event | Read sustainability content "sourcing" /sustainability/cocoa-sourcing |
@@ -891,23 +927,29 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Source | Category | Theme | Direction | Detail |
 | --- | --- | --- | --- | --- |
 | Google Trends (search_interest_theme_monthly) | chocolate | mindful_indulgence | rising | rising 2/2 keywords, avg 3m change 13.34 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
-| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2549, 3m change 15.73 pts, 13 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.098, 3m change -26.79 pts, 5 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | rising | share 0.5294, 3m change 9.04 pts, 27 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | values | stable | share 0.1176, 3m change 2.0 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.2381, 3m change 10.7 pts, 15 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0952, 3m change -0.32 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2857, 3m change -12.41 pts, 18 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | values | declining | share 0.0317, 3m change -6.67 pts, 2 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | wellness | rising | share 0.3492, 3m change 8.69 pts, 22 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2031, 3m change 11.01 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.0781, 3m change -27.07 pts, 5 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | ritual | rising | share 0.0938, 3m change 9.38 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | stable | share 0.4219, 3m change 0.33 pts, 27 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | values | rising | share 0.2031, 3m change 6.36 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.1923, 3m change 6.92 pts, 15 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0769, 3m change -1.54 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | ritual | rising | share 0.1154, 3m change 6.92 pts, 9 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2308, 3m change -15.38 pts, 18 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | values | stable | share 0.1026, 3m change -0.51 pts, 8 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | wellness | stable | share 0.2821, 3m change 3.59 pts, 22 consumer posts |
 
 <a id="hs05"></a>
 ## HS05 — An old favourite is being reconsidered
@@ -964,12 +1006,12 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
 | Orders | 9 | 6 |
-| Spend (sales_order.total_amount) | 68.91 | 30.95 |
+| Spend (sales_order.total_amount) | 148.41 | 69.92 |
 | Units | 9 | 5 |
 |   channel: app | 6 | 2 |
 |   channel: customer_care | 0 | 1 |
 |   channel: web | 3 | 3 |
-|   units with a product claim | 7 | 0 |
+|   units with a product claim | 9 | 4 |
 |   units – chocolate / classic / sharing | 7 | 0 |
 |   units – chocolate / indulgent / sharing | 2 | 4 |
 |   units – cookies / indulgent / sharing | 0 | 1 |
@@ -991,15 +1033,15 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | --- | --- | --- |
 | 2026-08-16 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
 | 2026-08-16 | digital_event | Read inspiration content "balance" /inspiration/mindful-indulgence |
-| 2026-08-28 | sales_order / line | Order 15000101: 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (app, 6.49 USD) |
-| 2026-08-30 | service_case | complaint via email – quality/melted: "I am writing because chocolate SB Indulge Sharing Bar 200g arrived as one melted block, it was 90 degrees here. Kind regards." → refund (resolved) |
-| 2026-08-30 | sales_order / line | Order 15900008: -1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (customer_care, -6.49 USD) |
-| 2026-09-05 | sales_order / line | Order 15000107: 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing]; 1× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing] (web, 11.48 USD) |
-| 2026-09-08 | sales_order / line | Order 15000109: 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (app, 6.49 USD) |
+| 2026-08-28 | sales_order / line | Order 15000101: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (app, 16.49 USD) |
+| 2026-08-30 | service_case | complaint via email – quality/melted: "I am writing because cADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz arrived as one melted block, it was 90 degrees here. Kind regards." → refund (resolved) |
+| 2026-08-30 | sales_order / line | Order 15900008: -1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (customer_care, -16.49 USD) |
+| 2026-09-05 | sales_order / line | Order 15000107: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate]; 1× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing] (web, 20.45 USD) |
+| 2026-09-08 | sales_order / line | Order 15000109: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (app, 16.49 USD) |
 | 2026-09-28 | digital_event | Read occasions content "gifting" (sharing) /occasions/sharing-boxes |
 | 2026-09-28 | digital_event | Read inspiration content "balance" /inspiration/mindful-indulgence |
-| 2026-10-15 | sales_order / line | Order 15000123: 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (web, 6.49 USD) |
-| 2026-10-30 | sales_order / line | Order 15000134: 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (web, 6.49 USD) |
+| 2026-10-15 | sales_order / line | Order 15000123: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (web, 16.49 USD) |
+| 2026-10-30 | sales_order / line | Order 15000134: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (web, 16.49 USD) |
 | 2026-10-30 | digital_event | Read occasions content "gifting" (sharing) /occasions/sharing-boxes |
 | 2026-10-30 | digital_event | Read inspiration content "balance" /inspiration/balance-not-restriction |
 | 2026-10-30 | digital_event | Read occasions content "gifting" (gifting) /occasions/gift-ideas |
@@ -1011,23 +1053,29 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Source | Category | Theme | Direction | Detail |
 | --- | --- | --- | --- | --- |
 | Google Trends (search_interest_theme_monthly) | chocolate | mindful_indulgence | rising | rising 2/2 keywords, avg 3m change 13.34 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
-| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2549, 3m change 15.73 pts, 13 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.098, 3m change -26.79 pts, 5 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | rising | share 0.5294, 3m change 9.04 pts, 27 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | values | stable | share 0.1176, 3m change 2.0 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.2381, 3m change 10.7 pts, 15 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0952, 3m change -0.32 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2857, 3m change -12.41 pts, 18 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | values | declining | share 0.0317, 3m change -6.67 pts, 2 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | wellness | rising | share 0.3492, 3m change 8.69 pts, 22 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2031, 3m change 11.01 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.0781, 3m change -27.07 pts, 5 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | ritual | rising | share 0.0938, 3m change 9.38 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | stable | share 0.4219, 3m change 0.33 pts, 27 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | values | rising | share 0.2031, 3m change 6.36 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.1923, 3m change 6.92 pts, 15 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0769, 3m change -1.54 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | ritual | rising | share 0.1154, 3m change 6.92 pts, 9 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2308, 3m change -15.38 pts, 18 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | values | stable | share 0.1026, 3m change -0.51 pts, 8 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | wellness | stable | share 0.2821, 3m change 3.59 pts, 22 consumer posts |
 
 ### HS05 customer 2: Mx. Allison Rose — `cus_345fd8a3ad475574bcef171eb6f9faed`
 
@@ -1067,15 +1115,15 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
 | Orders | 10 | 4 |
-| Spend (sales_order.total_amount) | 64.41 | 36.44 |
+| Spend (sales_order.total_amount) | 148.41 | 71.90 |
 | Units | 9 | 6 |
 |   channel: app | 6 | 2 |
 |   channel: customer_care | 1 | 0 |
 |   channel: web | 3 | 2 |
-|   units with a product claim | 6 | 1 |
+|   units with a product claim | 9 | 6 |
 |   units – chocolate / classic / sharing | 6 | 1 |
-|   units – chocolate / indulgent / mini | 0 | 2 |
 |   units – chocolate / indulgent / sharing | 3 | 3 |
+|   units – chocolate / indulgent / single | 0 | 2 |
 |   substituted lines | 2 | 0 |
 | Web sessions (digital_session) | 6 | 6 |
 |   returning sessions | 4 | 6 |
@@ -1092,19 +1140,19 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 
 | When | Curated table | What happened |
 | --- | --- | --- |
-| 2026-08-23 | sales_order / line | Order 15000097: 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (app, 6.49 USD) |
+| 2026-08-23 | sales_order / line | Order 15000097: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (app, 16.49 USD) |
 | 2026-08-25 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
 | 2026-08-25 | digital_event | Read occasions content "gifting" (gifting) /occasions/gift-ideas |
-| 2026-09-02 | sales_order / line | Order 15000104: 1× Chocolate SB Classic Sharing Box 300g [classic, sharing, responsibly_sourced_cocoa] (app, 7.99 USD) |
+| 2026-09-02 | sales_order / line | Order 15000104: 1× CADBURY DAIRY MILK Roast Almond Bars, 6 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (app, 16.49 USD) |
 | 2026-09-24 | digital_event | Read occasions content "gifting" (gifting) /occasions/gift-ideas |
 | 2026-09-24 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
 | 2026-09-24 | digital_event | Read inspiration content "balance" /inspiration/balance-not-restriction |
-| 2026-09-29 | sales_order / line | Order 15000118: 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (web, 6.49 USD) |
+| 2026-09-29 | sales_order / line | Order 15000118: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (web, 16.49 USD) |
 | 2026-10-03 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
 | 2026-10-03 | digital_event | Read occasions content "gifting" (sharing) /occasions/sharing-boxes |
 | 2026-10-05 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
 | 2026-10-05 | digital_event | Read inspiration content "balance" /inspiration/balance-not-restriction |
-| 2026-10-19 | sales_order / line | Order 15000127: 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing]; 2× Chocolate SB Indulge Minis Bag 150g [indulgent, mini] (web, 15.47 USD) |
+| 2026-10-19 | sales_order / line | Order 15000127: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate]; 2× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate] (web, 22.43 USD) |
 
 **Market context** (search_interest_theme_monthly, social_theme_monthly)
 
@@ -1113,14 +1161,17 @@ Market US, 2026-10, categories the customer bought (chocolate):
 | Source | Category | Theme | Direction | Detail |
 | --- | --- | --- | --- | --- |
 | Google Trends (search_interest_theme_monthly) | chocolate | mindful_indulgence | rising | rising 2/2 keywords, avg 3m change 13.34 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
-| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2549, 3m change 15.73 pts, 13 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.098, 3m change -26.79 pts, 5 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | rising | share 0.5294, 3m change 9.04 pts, 27 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | values | stable | share 0.1176, 3m change 2.0 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2031, 3m change 11.01 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.0781, 3m change -27.07 pts, 5 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | ritual | rising | share 0.0938, 3m change 9.38 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | stable | share 0.4219, 3m change 0.33 pts, 27 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | values | rising | share 0.2031, 3m change 6.36 pts, 13 consumer posts |
 
 <a id="hs06"></a>
 ## HS06 — A niche behaviour is becoming normal
@@ -1133,11 +1184,11 @@ Market US, 2026-10, categories the customer bought (chocolate):
 
 | Evidence | Kind | What it looks for | Curated table (columns) it reads |
 | --- | --- | --- | --- |
-| HS06_WEB_NICHE_FROM_SOCIAL | core | Arrives from social content about a behaviour that is spreading and reads about it | digital_session(social_post_ref); digital_event(content_group; content_topic; event_type) |
-| HS06_ORD_NICHE_ADOPTED | core | The niche product is adopted: bought for the first time and again in its own orders (not paired with treats as in HS01) | product(indulgence_tier; product_id); sales_order_line(order_id; ordered_product_id); sales_order(order_status; order_type) |
+| HS06_WEB_NICHE_FROM_SOCIAL | core | Arrives from social content about a behaviour that is spreading and reads about it | digital_event(content_group; content_topic; event_type); digital_session(social_post_ref) |
+| HS06_ORD_NICHE_ADOPTED | core | The niche product is adopted: bought for the first time and again in its own orders (not paired with treats as in HS01) | product(indulgence_tier; product_id); sales_order(order_status; order_type); sales_order_line(order_id; ordered_product_id) |
 | HS06_ORD_TREATS_KEPT | supporting | Treats stay: the new behaviour joins the routine rather than replacing it | product(indulgence_tier; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id) |
 | HS06_MARKET_NICHE_RISING | supporting | Search interest in the behaviour is rising in the market | search_interest_theme_monthly(theme_direction) |
-| HS06_SOCIAL_NICHE_TALK | supporting | The conversation about the behaviour is growing | search_interest_theme_monthly(theme_direction) |
+| HS06_SOCIAL_NICHE_TALK | supporting | The conversation about the behaviour is growing | social_theme_monthly(theme_direction) |
 | HS06_COUNTER_RESTRICTION | counter | Cutting back rather than adopting something new | digital_event(content_group; content_topic; event_type) |
 
 ### HS06 customer 1: Mx. Craig Huber — `cus_f12aa85455865f798e0a743c08d5c114`
@@ -1177,14 +1228,14 @@ Market US, 2026-10, categories the customer bought (chocolate):
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
 | Orders | 6 | 9 |
-| Spend (sales_order.total_amount) | 40.43 | 79.44 |
+| Spend (sales_order.total_amount) | 41.53 | 146.66 |
 | Units | 7 | 16 |
 |   channel: app | 3 | 7 |
 |   channel: web | 3 | 2 |
-|   units with a product claim | 0 | 4 |
-|   units – chocolate / indulgent / mini | 0 | 1 |
+|   units with a product claim | 2 | 12 |
 |   units – chocolate / indulgent / sharing | 1 | 7 |
-|   units – cookies / better_for_you / sharing | 0 | 2 |
+|   units – chocolate / indulgent / single | 0 | 1 |
+|   units – cookies / better_for_you / mini | 0 | 2 |
 |   units – cookies / better_for_you / single | 0 | 2 |
 |   units – cookies / indulgent / family | 1 | 0 |
 |   units – cookies / indulgent / sharing | 5 | 4 |
@@ -1205,26 +1256,26 @@ Market US, 2026-10, categories the customer bought (chocolate):
 
 | When | Curated table | What happened |
 | --- | --- | --- |
-| 2026-08-09 | sales_order / line | Order 22000071: 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (app, 6.49 USD) |
+| 2026-08-09 | sales_order / line | Order 22000071: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (app, 16.49 USD) |
 | 2026-08-11 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
 | 2026-08-11 | digital_session + social_post | Visit from t.co post sprinklr.post_id:TWITTER_CPG_000458 (theme ?, ) landing /nutrition/cookies-nutrition |
 | 2026-08-11 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
 | 2026-08-19 | digital_session + social_post | Visit from facebook post sprinklr.post_id:FACEBOOK_CPG_000353 (theme ?, ) landing /shop |
-| 2026-08-19 | sales_order / line | Order 22000081: 1× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing] (web, 4.99 USD) |
+| 2026-08-19 | sales_order / line | Order 22000081: 1× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing] (web, 3.96 USD) |
 | 2026-08-29 | digital_session + social_post | Visit from t.co post sprinklr.post_id:TWITTER_CPG_000453 (theme ?, ) landing /shop |
-| 2026-08-29 | sales_order / line | Order 22000092: 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (web, 6.49 USD) |
-| 2026-09-05 | sales_order / line | Order 22000101: 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing]; 1× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing] (app, 11.48 USD) |
+| 2026-08-29 | sales_order / line | Order 22000092: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (web, 16.49 USD) |
+| 2026-09-05 | sales_order / line | Order 22000101: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate]; 1× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing] (app, 20.45 USD) |
 | 2026-09-14 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
 | 2026-09-14 | digital_session + social_post | Visit from t.co post sprinklr.post_id:TWITTER_CPG_000458 (theme ?, ) landing /nutrition/cookies-nutrition |
-| 2026-09-18 | sales_order / line | Order 22000115: 2× Cookies SB Wellness Sharing Pack 250g [better_for_you, sharing, reduced_sugar/source_of_fibre/wholegrain] (app, 6.98 USD) |
+| 2026-09-18 | sales_order / line | Order 22000115: 2× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 9.94 USD) |
 | 2026-09-18 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
 | 2026-09-18 | digital_session + social_post | Visit from youtube post sprinklr.post_id:YOUTUBE_CPG_000505 (theme ?, ) landing /nutrition/cookies-nutrition |
 | 2026-09-18 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
-| 2026-09-30 | sales_order / line | Order 22000126: 2× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (app, 12.98 USD) |
-| 2026-10-05 | sales_order / line | Order 22000133: 2× Cookies SB Wellness Single Pack 45g [better_for_you, single, reduced_sugar/source_of_fibre/wholegrain] (app, 2.58 USD) |
-| 2026-10-12 | sales_order / line | Order 22000142: 2× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing]; 1× Chocolate SB Indulge Minis Bag 150g [indulgent, mini] (app, 14.47 USD) |
-| 2026-10-18 | sales_order / line | Order 22000149: 2× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (app, 12.98 USD) |
-| 2026-10-27 | sales_order / line | Order 22000157: 1× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing]; 2× Cookies SB Indulge Mini Packs 6x30g [indulgent, mini] (app, 12.97 USD) |
+| 2026-09-30 | sales_order / line | Order 22000126: 2× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (app, 32.98 USD) |
+| 2026-10-05 | sales_order / line | Order 22000133: 2× belVita Blueberry Breakfast Biscuits, 1 Pack (4 Biscuits), 1.76 oz [better_for_you, single, slow_release_carbs/wholegrain] (app, 2.48 USD) |
+| 2026-10-12 | sales_order / line | Order 22000142: 2× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate] (app, 10.89 USD) |
+| 2026-10-18 | sales_order / line | Order 22000149: 2× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (app, 32.98 USD) |
+| 2026-10-27 | sales_order / line | Order 22000157: 1× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 2× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (app, 11.9 USD) |
 | 2026-10-27 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
 | 2026-10-27 | digital_session + social_post | Visit from instagram post sprinklr.post_id:INSTAGRAM_CPG_000555 (theme ?, ) landing /nutrition/cookies-nutrition |
 | 2026-10-27 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
@@ -1239,9 +1290,9 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
-| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.098, 3m change -26.79 pts, 5 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0952, 3m change -0.32 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | wellness | rising | share 0.3492, 3m change 8.69 pts, 22 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.0781, 3m change -27.07 pts, 5 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0769, 3m change -1.54 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | wellness | stable | share 0.2821, 3m change 3.59 pts, 22 consumer posts |
 
 ### HS06 customer 2: Mr. Bradley Payne — `cus_22f34cb164575959ab137cb28dc2bba1`
 
@@ -1280,14 +1331,14 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
 | Orders | 6 | 10 |
-| Spend (sales_order.total_amount) | 35.94 | 57.26 |
+| Spend (sales_order.total_amount) | 73.88 | 115.99 |
 | Units | 6 | 14 |
 |   channel: app | 6 | 5 |
 |   channel: web | 0 | 5 |
-|   units with a product claim | 1 | 9 |
+|   units with a product claim | 4 | 14 |
 |   units – chocolate / classic / sharing | 1 | 0 |
 |   units – chocolate / indulgent / sharing | 3 | 5 |
-|   units – cookies / better_for_you / sharing | 0 | 6 |
+|   units – cookies / better_for_you / mini | 0 | 6 |
 |   units – cookies / better_for_you / single | 0 | 3 |
 |   units – cookies / indulgent / sharing | 2 | 0 |
 |   substituted lines | 1 | 0 |
@@ -1309,33 +1360,33 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 
 | When | Curated table | What happened |
 | --- | --- | --- |
-| 2026-08-06 | sales_order / line | Order 22000065: 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (app, 6.49 USD) |
-| 2026-08-13 | sales_order / line | Order 22000073: 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (app, 6.49 USD) |
+| 2026-08-06 | sales_order / line | Order 22000065: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (app, 16.49 USD) |
+| 2026-08-13 | sales_order / line | Order 22000073: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (app, 16.49 USD) |
 | 2026-08-22 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
 | 2026-08-22 | digital_session + social_post | Visit from youtube post sprinklr.post_id:YOUTUBE_CPG_000455 (theme ?, ) landing /nutrition/cookies-nutrition |
-| 2026-08-24 | sales_order / line | Order 22000084: 1× Cookies SB Wellness Sharing Pack 250g [better_for_you, sharing, reduced_sugar/source_of_fibre/wholegrain] (app, 3.49 USD) |
+| 2026-08-24 | sales_order / line | Order 22000084: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 4.97 USD) |
 | 2026-08-26 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
 | 2026-08-26 | digital_session + social_post | Visit from youtube post sprinklr.post_id:YOUTUBE_CPG_000455 (theme ?, ) landing /nutrition/cookies-nutrition |
 | 2026-08-26 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
 | 2026-09-08 | digital_session + social_post | Visit from instagram post sprinklr.post_id:INSTAGRAM_CPG_000503 (theme ?, ) landing /shop |
-| 2026-09-08 | sales_order / line | Order 22000104: 2× Cookies SB Wellness Single Pack 45g [better_for_you, single, reduced_sugar/source_of_fibre/wholegrain] (web, 2.58 USD) |
+| 2026-09-08 | sales_order / line | Order 22000104: 2× belVita Blueberry Breakfast Biscuits, 1 Pack (4 Biscuits), 1.76 oz [better_for_you, single, slow_release_carbs/wholegrain] (web, 2.48 USD) |
 | 2026-09-08 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
 | 2026-09-13 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
 | 2026-09-13 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
-| 2026-09-16 | sales_order / line | Order 22000110: 2× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (app, 12.98 USD) |
+| 2026-09-16 | sales_order / line | Order 22000110: 2× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (app, 32.98 USD) |
 | 2026-09-22 | digital_session + social_post | Visit from t.co post sprinklr.post_id:TWITTER_CPG_000453 (theme ?, ) landing /shop |
-| 2026-09-22 | sales_order / line | Order 22000118: 1× Cookies SB Wellness Sharing Pack 250g [better_for_you, sharing, reduced_sugar/source_of_fibre/wholegrain] (web, 3.49 USD) |
+| 2026-09-22 | sales_order / line | Order 22000118: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (web, 4.97 USD) |
 | 2026-10-01 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
 | 2026-10-04 | digital_session + social_post | Visit from t.co post sprinklr.post_id:TWITTER_CPG_000403 (theme ?, ) landing /shop |
-| 2026-10-04 | sales_order / line | Order 22000129: 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (web, 6.49 USD) |
+| 2026-10-04 | sales_order / line | Order 22000129: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (web, 16.49 USD) |
 | 2026-10-16 | digital_session + social_post | Visit from t.co post sprinklr.post_id:TWITTER_CPG_000453 (theme ?, ) landing /shop |
-| 2026-10-16 | sales_order / line | Order 22000146: 1× Cookies SB Wellness Single Pack 45g [better_for_you, single, reduced_sugar/source_of_fibre/wholegrain] (web, 1.29 USD) |
-| 2026-10-22 | sales_order / line | Order 22000154: 2× Cookies SB Wellness Sharing Pack 250g [better_for_you, sharing, reduced_sugar/source_of_fibre/wholegrain] (app, 6.98 USD) |
+| 2026-10-16 | sales_order / line | Order 22000146: 1× belVita Blueberry Breakfast Biscuits, 1 Pack (4 Biscuits), 1.76 oz [better_for_you, single, slow_release_carbs/wholegrain] (web, 1.24 USD) |
+| 2026-10-22 | sales_order / line | Order 22000154: 2× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 9.94 USD) |
 | 2026-10-24 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
 | 2026-10-24 | digital_session + social_post | Visit from facebook post sprinklr.post_id:FACEBOOK_CPG_000560 (theme ?, ) landing /nutrition/cookies-nutrition |
 | 2026-10-24 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
 | 2026-10-30 | digital_session + social_post | Visit from instagram post sprinklr.post_id:INSTAGRAM_CPG_000553 (theme ?, ) landing /shop |
-| 2026-10-30 | sales_order / line | Order 22000162: 2× Cookies SB Wellness Sharing Pack 250g [better_for_you, sharing, reduced_sugar/source_of_fibre/wholegrain] (web, 6.98 USD) |
+| 2026-10-30 | sales_order / line | Order 22000162: 2× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (web, 9.94 USD) |
 
 **Market context** (search_interest_theme_monthly, social_theme_monthly)
 
@@ -1347,9 +1398,9 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
-| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.098, 3m change -26.79 pts, 5 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0952, 3m change -0.32 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | wellness | rising | share 0.3492, 3m change 8.69 pts, 22 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.0781, 3m change -27.07 pts, 5 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0769, 3m change -1.54 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | wellness | stable | share 0.2821, 3m change 3.59 pts, 22 consumer posts |
 
 <a id="hs07"></a>
 ## HS07 — Tradition is adapting
@@ -1404,17 +1455,17 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
 | Orders | 7 | 9 |
-| Spend (sales_order.total_amount) | 63.92 | 154.19 |
+| Spend (sales_order.total_amount) | 131.92 | 209.51 |
 | Units | 8 | 31 |
 |   channel: app | 2 | 2 |
 |   channel: customer_care | 1 | 1 |
 |   channel: web | 4 | 6 |
-|   units with a product claim | 8 | 0 |
+|   units with a product claim | 8 | 11 |
 |   units – chocolate / classic / sharing | 8 | 0 |
-|   units – chocolate / indulgent / mini | 0 | 1 |
 |   units – chocolate / indulgent / sharing | 0 | 7 |
+|   units – chocolate / indulgent / single | 0 | 1 |
+|   units – cookies / indulgent / mini | 0 | 3 |
 |   units – cookies / indulgent / sharing | 0 | 20 |
-|   units – cookies / indulgent / single | 0 | 3 |
 | Web sessions (digital_session) | 4 | 11 |
 |   returning sessions | 3 | 11 |
 |   content views: gifting | 0 | 1 |
@@ -1431,21 +1482,21 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | When | Curated table | What happened |
 | --- | --- | --- |
 | 2026-08-05 | digital_event | Read occasions content "gifting" (gifting) /occasions/gift-ideas |
-| 2026-08-07 | sales_order / line | Order 21000066: 2× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing]; 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (web, 16.47 USD) |
+| 2026-08-07 | sales_order / line | Order 21000066: 2× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (web, 24.41 USD) |
 | 2026-08-12 | digital_event | Read recipes content "recipes" (sharing) /recipes/easy-cookie-recipes |
 | 2026-08-12 | digital_event | Read recipes content "recipes" (sharing) /recipes/easy-cookie-recipes |
-| 2026-08-15 | sales_order / line | Order 21000072: 2× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing]; 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing]; 3× Cookies SB Indulge Single Pack 60g [indulgent, single] (web, 20.94 USD) |
-| 2026-08-21 | sales_order / line | Order 21000079: 2× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing]; 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (app, 16.47 USD) |
-| 2026-09-16 | sales_order / line | Order 21000101: 3× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing]; 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (web, 21.46 USD) |
-| 2026-09-17 | sales_order / line | Order 21000102: 3× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing]; 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (web, 21.46 USD) |
+| 2026-08-15 | sales_order / line | Order 21000072: 2× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate]; 3× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (web, 36.32 USD) |
+| 2026-08-21 | sales_order / line | Order 21000079: 2× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (app, 24.41 USD) |
+| 2026-09-16 | sales_order / line | Order 21000101: 3× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (web, 28.37 USD) |
+| 2026-09-17 | sales_order / line | Order 21000102: 3× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (web, 28.37 USD) |
 | 2026-09-17 | digital_event | Read recipes content "recipes" (sharing) /recipes/easy-cookie-recipes |
-| 2026-09-27 | sales_order / line | Order 21000109: 2× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing]; 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (web, 16.47 USD) |
-| 2026-10-11 | sales_order / line | Order 21000120: 3× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing]; 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing]; 1× Chocolate SB Indulge Minis Bag 150g [indulgent, mini] (app, 25.95 USD) |
-| 2026-10-17 | sales_order / line | Order 21000125: 3× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing]; 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (web, 21.46 USD) |
-| 2026-10-18 | service_case | complaint via chat – delivery/wrong_item: "Hello, order 21000125 had a different product instead of the Chocolate SB Indulge Sharing Bar 200g. Thanks." → refund (resolved) |
-| 2026-10-19 | sales_order / line | Order 21900006: -1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (customer_care, -6.49 USD) |
+| 2026-09-27 | sales_order / line | Order 21000109: 2× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (web, 24.41 USD) |
+| 2026-10-11 | sales_order / line | Order 21000120: 3× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate] (app, 31.34 USD) |
+| 2026-10-17 | sales_order / line | Order 21000125: 3× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (web, 28.37 USD) |
+| 2026-10-18 | service_case | complaint via chat – delivery/wrong_item: "Hello, order 21000125 had a different product instead of the CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz. Thanks." → refund (resolved) |
+| 2026-10-19 | sales_order / line | Order 21900006: -1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (customer_care, -16.49 USD) |
 | 2026-10-25 | digital_event | Read recipes content "recipes" (sharing) /recipes/easy-cookie-recipes |
-| 2026-10-29 | sales_order / line | Order 21000136: 2× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing]; 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (web, 16.47 USD) |
+| 2026-10-29 | sales_order / line | Order 21000136: 2× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (web, 24.41 USD) |
 
 **Market context** (search_interest_theme_monthly, social_theme_monthly)
 
@@ -1454,23 +1505,29 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Source | Category | Theme | Direction | Detail |
 | --- | --- | --- | --- | --- |
 | Google Trends (search_interest_theme_monthly) | chocolate | mindful_indulgence | rising | rising 2/2 keywords, avg 3m change 13.34 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
-| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2549, 3m change 15.73 pts, 13 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.098, 3m change -26.79 pts, 5 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | rising | share 0.5294, 3m change 9.04 pts, 27 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | values | stable | share 0.1176, 3m change 2.0 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.2381, 3m change 10.7 pts, 15 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0952, 3m change -0.32 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2857, 3m change -12.41 pts, 18 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | values | declining | share 0.0317, 3m change -6.67 pts, 2 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | wellness | rising | share 0.3492, 3m change 8.69 pts, 22 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2031, 3m change 11.01 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.0781, 3m change -27.07 pts, 5 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | ritual | rising | share 0.0938, 3m change 9.38 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | stable | share 0.4219, 3m change 0.33 pts, 27 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | values | rising | share 0.2031, 3m change 6.36 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.1923, 3m change 6.92 pts, 15 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0769, 3m change -1.54 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | ritual | rising | share 0.1154, 3m change 6.92 pts, 9 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2308, 3m change -15.38 pts, 18 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | values | stable | share 0.1026, 3m change -0.51 pts, 8 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | wellness | stable | share 0.2821, 3m change 3.59 pts, 22 consumer posts |
 
 ### HS07 customer 2: Mx. Michael Patel — `cus_6c8d43b0441e5c25aa59a2138f1e70c1`
 
@@ -1509,16 +1566,16 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
 | Orders | 6 | 7 |
-| Spend (sales_order.total_amount) | 87.89 | 156.05 |
+| Spend (sales_order.total_amount) | 181.39 | 230.74 |
 | Units | 11 | 35 |
 |   channel: app | 3 | 2 |
 |   channel: web | 3 | 5 |
-|   units with a product claim | 11 | 4 |
+|   units with a product claim | 11 | 17 |
 |   units – chocolate / classic / sharing | 11 | 1 |
 |   units – chocolate / indulgent / sharing | 0 | 7 |
 |   units – cookies / better_for_you / single | 0 | 3 |
+|   units – cookies / indulgent / mini | 0 | 6 |
 |   units – cookies / indulgent / sharing | 0 | 18 |
-|   units – cookies / indulgent / single | 0 | 6 |
 | Web sessions (digital_session) | 6 | 8 |
 |   returning sessions | 4 | 8 |
 |   content views: gifting | 0 | 2 |
@@ -1532,16 +1589,16 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 
 | When | Curated table | What happened |
 | --- | --- | --- |
-| 2026-08-03 | sales_order / line | Order 21000061: 2× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing]; 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (app, 16.47 USD) |
+| 2026-08-03 | sales_order / line | Order 21000061: 2× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (app, 24.41 USD) |
 | 2026-08-14 | digital_event | Read recipes content "recipes" (sharing) /recipes/easy-cookie-recipes |
-| 2026-08-15 | sales_order / line | Order 21000073: 3× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing]; 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing]; 3× Cookies SB Wellness Single Pack 45g [better_for_you, single, reduced_sugar/source_of_fibre/wholegrain] (web, 25.33 USD) |
-| 2026-08-20 | sales_order / line | Order 21000078: 2× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing]; 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing]; 3× Cookies SB Indulge Single Pack 60g [indulgent, single] (web, 20.94 USD) |
-| 2026-09-04 | sales_order / line | Order 21000090: 3× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing]; 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing]; 3× Cookies SB Indulge Single Pack 60g [indulgent, single] (web, 25.93 USD) |
-| 2026-09-11 | sales_order / line | Order 21000094: 3× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing]; 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (web, 21.46 USD) |
+| 2026-08-15 | sales_order / line | Order 21000073: 3× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate]; 3× belVita Blueberry Breakfast Biscuits, 1 Pack (4 Biscuits), 1.76 oz [better_for_you, single, slow_release_carbs/wholegrain] (web, 32.09 USD) |
+| 2026-08-20 | sales_order / line | Order 21000078: 2× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate]; 3× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (web, 36.32 USD) |
+| 2026-09-04 | sales_order / line | Order 21000090: 3× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate]; 3× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (web, 40.28 USD) |
+| 2026-09-11 | sales_order / line | Order 21000094: 3× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (web, 28.37 USD) |
 | 2026-09-25 | digital_event | Read recipes content "recipes" (sharing) /recipes/easy-cookie-recipes |
 | 2026-09-25 | digital_event | Read occasions content "gifting" (sharing) /occasions/sharing-boxes |
-| 2026-10-06 | sales_order / line | Order 21000114: 3× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing]; 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing]; 1× Chocolate SB Classic Sharing Box 300g [classic, sharing, responsibly_sourced_cocoa] (app, 29.45 USD) |
-| 2026-10-20 | sales_order / line | Order 21000128: 2× Cookies SB Indulge Sharing Pack 300g [indulgent, sharing]; 1× Chocolate SB Indulge Sharing Bar 200g [indulgent, sharing] (web, 16.47 USD) |
+| 2026-10-06 | sales_order / line | Order 21000114: 3× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate]; 1× CADBURY DAIRY MILK Roast Almond Bars, 6 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (app, 44.86 USD) |
+| 2026-10-20 | sales_order / line | Order 21000128: 2× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (web, 24.41 USD) |
 | 2026-10-31 | digital_event | Read occasions content "gifting" (sharing) /occasions/sharing-boxes |
 | 2026-10-31 | digital_event | Read recipes content "recipes" (sharing) /recipes/easy-cookie-recipes |
 
@@ -1552,23 +1609,29 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Source | Category | Theme | Direction | Detail |
 | --- | --- | --- | --- | --- |
 | Google Trends (search_interest_theme_monthly) | chocolate | mindful_indulgence | rising | rising 2/2 keywords, avg 3m change 13.34 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
-| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2549, 3m change 15.73 pts, 13 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.098, 3m change -26.79 pts, 5 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | rising | share 0.5294, 3m change 9.04 pts, 27 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | values | stable | share 0.1176, 3m change 2.0 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.2381, 3m change 10.7 pts, 15 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0952, 3m change -0.32 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2857, 3m change -12.41 pts, 18 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | values | declining | share 0.0317, 3m change -6.67 pts, 2 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | wellness | rising | share 0.3492, 3m change 8.69 pts, 22 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2031, 3m change 11.01 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.0781, 3m change -27.07 pts, 5 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | ritual | rising | share 0.0938, 3m change 9.38 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | stable | share 0.4219, 3m change 0.33 pts, 27 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | values | rising | share 0.2031, 3m change 6.36 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.1923, 3m change 6.92 pts, 15 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0769, 3m change -1.54 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | ritual | rising | share 0.1154, 3m change 6.92 pts, 9 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2308, 3m change -15.38 pts, 18 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | values | stable | share 0.1026, 3m change -0.51 pts, 8 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | wellness | stable | share 0.2821, 3m change 3.59 pts, 22 consumer posts |
 
 <a id="hs08"></a>
 ## HS08 — An aspiration is hard to sustain
@@ -1602,7 +1665,7 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Lives in | Minneapolis, MN 55402, US | contact_point |
 | Email | suzanne.figueroa.p0601@example.com (bounced 2025-09-10: 550 5.1.1 The email account that you tried to reach does not exist) | contact_point |
 | Phone | +16125555601 | contact_point |
-| Web login | suzanne.figueroa.p0601@example.com.cpgdemo; registered 2025-10-11; last login 2026-11-16; America/Chicago | login |
+| Web login | suzanne.figueroa.p0601@example.com.cpgdemo; registered 2025-10-11; last login 2026-11-21; America/Chicago | login |
 | Loyalty | cpg_demo_rewards active, tier none, 143 points, enrolled 2025-10-17 | loyalty_membership |
 | Consent opt-in / opt-out | all/marketing, web/advertising, web/analytics, web/personalization / - | consent |
 | Identifiers linked | 15 (email ×1, phone ×2, salesforce.contact_id ×1, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×2, web.ga_client_id ×2, web.transaction_id ×4, web.user_id ×1); browsers 2 | customer_identity_map |
@@ -1623,28 +1686,32 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
 | Orders | 2 | 2 |
-| Spend (sales_order.total_amount) | 87.00 | 48.00 |
+| Spend (sales_order.total_amount) | 88.94 | 56.56 |
 | Units | 4 | 2 |
 |   channel: app | 1 | 0 |
 |   channel: web | 1 | 2 |
+|   units with a product claim | 4 | 2 |
 |   units – beauty / not_applicable / single | 4 | 2 |
-| Web sessions (digital_session) | 5 | 5 |
-|   returning sessions | 3 | 5 |
-|   content views: self_care | 5 | 4 |
-|   product views | 5 | 3 |
+| Web sessions (digital_session) | 3 | 5 |
+|   returning sessions | 1 | 5 |
+|   content views: indulgence | 0 | 1 |
+|   content views: self_care | 3 | 3 |
+|   product views | 4 | 5 |
 |   cart adds | 2 | 2 |
 |   web purchases | 1 | 2 |
+| Service cases (service_case) | 1 | 0 |
+|   enquiry: product_information | 1 | 0 |
 
 **Window timeline** (Aug–Oct 2026: orders, social-post visits, content read, searches, service cases)
 
 | When | Curated table | What happened |
 | --- | --- | --- |
-| 2026-09-09 | sales_order / line | Order 06000023: 1× Serum SB Hydra01 30ml [not_applicable, single] (web, 24.0 USD) |
-| 2026-09-24 | digital_event | Read inspiration content "self_care", level beginner /inspiration/skincare-routine-basics |
-| 2026-09-29 | digital_event | Read inspiration content "self_care", level beginner /inspiration/start-a-simple-skincare-routine |
-| 2026-10-08 | digital_event | Read inspiration content "self_care", level beginner /inspiration/skincare-routine-basics |
-| 2026-10-08 | digital_event | Read inspiration content "self_care", level beginner /inspiration/start-a-simple-skincare-routine |
-| 2026-10-30 | sales_order / line | Order 06000039: 1× Serum SB Hydra01 30ml [not_applicable, single] (web, 24.0 USD) |
+| 2026-09-02 | digital_event | Read inspiration content "self_care", level beginner /inspiration/daily-sun-care |
+| 2026-09-02 | digital_event | Read inspiration content "self_care", level beginner /inspiration/daily-sun-care |
+| 2026-09-26 | sales_order / line | Order 06000028: 1× Neutrogena Hydro Boost Hydrating Hyaluronic Acid Serum, 1 fl oz [not_applicable, single, oil_free/hyaluronic_acid/hydrating] (web, 28.28 USD) |
+| 2026-10-13 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
+| 2026-10-20 | digital_event | Read inspiration content "self_care", level beginner /inspiration/skincare-routine-basics |
+| 2026-10-20 | sales_order / line | Order 06000037: 1× Neutrogena Hydro Boost Hydrating Hyaluronic Acid Serum, 1 fl oz [not_applicable, single, oil_free/hyaluronic_acid/hydrating] (web, 28.28 USD) |
 
 **Market context** (search_interest_theme_monthly, social_theme_monthly)
 
@@ -1652,6 +1719,7 @@ Market US, 2026-10, categories the customer bought (beauty):
 
 | Source | Category | Theme | Direction | Detail |
 | --- | --- | --- | --- | --- |
+| Google Trends (search_interest_theme_monthly) | beauty | routine_start | rising | rising 4/4 keywords, avg 3m change 8.58 pts |
 | Google Trends (search_interest_theme_monthly) | beauty | self_care | stable | rising 0/4 keywords, avg 3m change -0.58 pts |
 | Sprinklr (social_theme_monthly) | beauty | self_care | stable | share 1.0, 3m change 0.0 pts, 6 consumer posts |
 
@@ -1691,12 +1759,13 @@ Market US, 2026-10, categories the customer bought (beauty):
 
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
-| Orders | 2 | 2 |
-| Spend (sales_order.total_amount) | 73.00 | 48.00 |
-| Units | 3 | 2 |
+| Orders | 1 | 2 |
+| Spend (sales_order.total_amount) | 31.99 | 56.56 |
+| Units | 1 | 2 |
 |   channel: app | 1 | 1 |
-|   channel: web | 1 | 1 |
-|   units – beauty / not_applicable / single | 3 | 2 |
+|   channel: web | 0 | 1 |
+|   units with a product claim | 1 | 2 |
+|   units – beauty / not_applicable / single | 1 | 2 |
 | Web sessions (digital_session) | 4 | 4 |
 |   returning sessions | 3 | 4 |
 |   content views: self_care | 4 | 6 |
@@ -1710,12 +1779,12 @@ Market US, 2026-10, categories the customer bought (beauty):
 | --- | --- | --- |
 | 2026-09-01 | digital_event | Read inspiration content "self_care", level beginner /inspiration/daily-sun-care |
 | 2026-09-01 | digital_event | Read inspiration content "self_care", level beginner /inspiration/daily-sun-care |
-| 2026-09-17 | sales_order / line | Order 06000026: 1× Serum SB Hydra01 30ml [not_applicable, single] (web, 24.0 USD) |
+| 2026-09-17 | sales_order / line | Order 06000025: 1× Neutrogena Hydro Boost Hydrating Hyaluronic Acid Serum, 1 fl oz [not_applicable, single, oil_free/hyaluronic_acid/hydrating] (web, 28.28 USD) |
 | 2026-10-21 | digital_event | Read inspiration content "self_care", level beginner /inspiration/skincare-routine-basics |
 | 2026-10-21 | digital_event | Read inspiration content "self_care", level beginner /inspiration/start-a-simple-skincare-routine |
 | 2026-10-21 | digital_event | Read inspiration content "self_care", level beginner /inspiration/start-a-simple-skincare-routine |
 | 2026-10-21 | digital_event | Read inspiration content "self_care", level beginner /inspiration/daily-sun-care |
-| 2026-10-31 | sales_order / line | Order 06000040: 1× Serum SB Hydra01 30ml [not_applicable, single] (app, 24.0 USD) |
+| 2026-10-31 | sales_order / line | Order 06000040: 1× Neutrogena Hydro Boost Hydrating Hyaluronic Acid Serum, 1 fl oz [not_applicable, single, oil_free/hyaluronic_acid/hydrating] (app, 28.28 USD) |
 
 **Market context** (search_interest_theme_monthly, social_theme_monthly)
 
@@ -1723,6 +1792,7 @@ Market US, 2026-10, categories the customer bought (beauty):
 
 | Source | Category | Theme | Direction | Detail |
 | --- | --- | --- | --- | --- |
+| Google Trends (search_interest_theme_monthly) | beauty | routine_start | rising | rising 4/4 keywords, avg 3m change 8.58 pts |
 | Google Trends (search_interest_theme_monthly) | beauty | self_care | stable | rising 0/4 keywords, avg 3m change -0.58 pts |
 | Sprinklr (social_theme_monthly) | beauty | self_care | stable | share 1.0, 3m change 0.0 pts, 6 consumer posts |
 
@@ -1740,8 +1810,8 @@ Market US, 2026-10, categories the customer bought (beauty):
 | HS09_WEB_CART_NO_BUY | core | Choices carried to the cart and left there | digital_event(event_type; session_id) |
 | HS09_WEB_ALTERNATING_VIEWS | supporting | Going back and forth between the indulgent and the better-for-you version | digital_event(event_type; product_key; session_id); product(indulgence_tier; product_group_key) |
 | HS09_WEB_QUESTIONS | supporting | Questions about the trade-off | digital_event(event_type; product_key; search_term; session_id); product(indulgence_tier; product_group_key) |
-| HS09_ORD_HESITATION | core | Buying falls while the cart keeps filling | sales_order(order_id; order_status; order_type); digital_event(event_type; session_id) |
-| HS09_COUNTER_TREATS_CONTINUE | counter | Treat buying continues: the tension is being resolved by buying (points to HS01) | product(indulgence_tier; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id); digital_event(event_type; session_id) |
+| HS09_ORD_HESITATION | core | Buying falls while the cart keeps filling | digital_event(event_type; session_id); sales_order(order_id; order_status; order_type) |
+| HS09_COUNTER_TREATS_CONTINUE | counter | Treat buying continues: the tension is being resolved by buying (points to HS01) | digital_event(event_type; session_id); product(indulgence_tier; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id) |
 | HS09_CARE_COMPARISON_QUESTIONS | supporting | Repeated questions to care comparing products, ingredients or value: weighing a trade-off before committing | service_case(case_type; reason_category) |
 
 ### HS09 customer 1: Mx. Andrea Stevens — `cus_f464f13ba52752a9ae473faa89359b14`
@@ -1780,12 +1850,12 @@ Market US, 2026-10, categories the customer bought (beauty):
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
 | Orders | 3 | 1 |
-| Spend (sales_order.total_amount) | 8.94 | 1.29 |
+| Spend (sales_order.total_amount) | 23.82 | 1.24 |
 | Units | 6 | 1 |
 |   channel: web | 3 | 1 |
-|   units with a product claim | 0 | 1 |
+|   units with a product claim | 6 | 1 |
 |   units – cookies / better_for_you / single | 0 | 1 |
-|   units – cookies / indulgent / single | 6 | 0 |
+|   units – cookies / indulgent / mini | 6 | 0 |
 | Web sessions (digital_session) | 6 | 5 |
 |   returning sessions | 5 | 5 |
 |   searches | 0 | 2 |
@@ -1800,11 +1870,11 @@ Market US, 2026-10, categories the customer bought (beauty):
 | When | Curated table | What happened |
 | --- | --- | --- |
 | 2026-08-25 | digital_event | Searched "is a wellness cookie as good as the original" (6 results) |
-| 2026-10-09 | sales_order / line | Order 13000051: 1× Cookies SB Wellness Single Pack 45g [better_for_you, single, reduced_sugar/source_of_fibre/wholegrain] (web, 1.29 USD) |
-| 2026-10-16 | service_case | enquiry via phone – product_information/ingredients_nutrition: "Hi, how many calories are in one serving of the Cookies SB Indulge Single Pack 60g?" → information (resolved) |
-| 2026-10-18 | service_case | enquiry via web_form – product_information/product_comparison: "What is the difference between the Cookies SB Indulge Single Pack 60g and the better-for-you version? Please let me know." → information (resolved) |
+| 2026-10-09 | sales_order / line | Order 13000051: 1× belVita Blueberry Breakfast Biscuits, 1 Pack (4 Biscuits), 1.76 oz [better_for_you, single, slow_release_carbs/wholegrain] (web, 1.24 USD) |
+| 2026-10-16 | service_case | enquiry via phone – product_information/ingredients_nutrition: "Hi, how many calories are in one serving of the OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz?" → information (resolved) |
+| 2026-10-18 | service_case | enquiry via web_form – product_information/product_comparison: "What is the difference between the OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz and the better-for-you version? Please let me know." → information (resolved) |
 | 2026-10-23 | digital_event | Searched "is a wellness cookie as good as the original" (10 results) |
-| 2026-10-31 | service_case | enquiry via phone – product_information/product_comparison: "Hello, what is the difference between the Cookies SB Indulge Single Pack 60g and the better-for-you version? Kind regards." → information (resolved) |
+| 2026-10-31 | service_case | enquiry via phone – product_information/product_comparison: "Hello, what is the difference between the OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz and the better-for-you version? Kind regards." → information (resolved) |
 
 **Market context** (search_interest_theme_monthly, social_theme_monthly)
 
@@ -1813,14 +1883,17 @@ Market US, 2026-10, categories the customer bought (cookies):
 | Source | Category | Theme | Direction | Detail |
 | --- | --- | --- | --- | --- |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
-| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.2381, 3m change 10.7 pts, 15 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0952, 3m change -0.32 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2857, 3m change -12.41 pts, 18 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | values | declining | share 0.0317, 3m change -6.67 pts, 2 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | wellness | rising | share 0.3492, 3m change 8.69 pts, 22 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.1923, 3m change 6.92 pts, 15 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0769, 3m change -1.54 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | ritual | rising | share 0.1154, 3m change 6.92 pts, 9 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2308, 3m change -15.38 pts, 18 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | values | stable | share 0.1026, 3m change -0.51 pts, 8 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | wellness | stable | share 0.2821, 3m change 3.59 pts, 22 consumer posts |
 
 ### HS09 customer 2: Ms. Theresa Thomas — `cus_18bda9d785cc5c1793bddda1daeb4beb`
 
@@ -1858,7 +1931,7 @@ Market US, 2026-10, categories the customer bought (cookies):
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
 | Orders | 3 | 0 |
-| Spend (sales_order.total_amount) | 19.96 | 0 |
+| Spend (sales_order.total_amount) | 15.84 | 0 |
 | Units | 4 | 0 |
 |   channel: web | 3 | 0 |
 |   units – cookies / indulgent / sharing | 4 | 0 |
@@ -1876,11 +1949,11 @@ Market US, 2026-10, categories the customer bought (cookies):
 
 | When | Curated table | What happened |
 | --- | --- | --- |
-| 2026-08-01 | service_case | enquiry via phone – product_information/ingredients_nutrition: "Is the Cookies SB Indulge Sharing Pack 300g high in protein or is that just the label? Thanks." → information (resolved) |
+| 2026-08-01 | service_case | enquiry via phone – product_information/ingredients_nutrition: "Is the OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz high in protein or is that just the label? Thanks." → information (resolved) |
 | 2026-08-19 | digital_event | Searched "is wholegrain still a treat" (10 results) |
 | 2026-09-04 | digital_event | Searched "can a healthier cookie still taste good" (2 results) |
-| 2026-10-19 | service_case | enquiry via chat – product_information/product_comparison: "What is the difference between the Cookies SB Indulge Sharing Pack 300g and the better-for-you version?" → information (resolved) |
-| 2026-10-29 | service_case | enquiry via phone – product_information/product_comparison: "Good morning. Is the wellness version as good as the Cookies SB Indulge Sharing Pack 300g? I do not want to give up the taste. Please let me know." → information (resolved) |
+| 2026-10-19 | service_case | enquiry via chat – product_information/product_comparison: "What is the difference between the OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz and the better-for-you version?" → information (resolved) |
+| 2026-10-29 | service_case | enquiry via phone – product_information/product_comparison: "Good morning. Is the wellness version as good as the OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz? I do not want to give up the taste. Please let me know." → information (resolved) |
 
 **Market context** (search_interest_theme_monthly, social_theme_monthly)
 
@@ -1889,14 +1962,17 @@ Market US, 2026-10, categories the customer bought (cookies):
 | Source | Category | Theme | Direction | Detail |
 | --- | --- | --- | --- | --- |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
-| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.2381, 3m change 10.7 pts, 15 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0952, 3m change -0.32 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2857, 3m change -12.41 pts, 18 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | values | declining | share 0.0317, 3m change -6.67 pts, 2 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | wellness | rising | share 0.3492, 3m change 8.69 pts, 22 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.1923, 3m change 6.92 pts, 15 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0769, 3m change -1.54 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | ritual | rising | share 0.1154, 3m change 6.92 pts, 9 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2308, 3m change -15.38 pts, 18 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | values | stable | share 0.1026, 3m change -0.51 pts, 8 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | wellness | stable | share 0.2821, 3m change 3.59 pts, 22 consumer posts |
 
 <a id="hs10"></a>
 ## HS10 — A life transition changes category expectations
@@ -1910,7 +1986,7 @@ Market US, 2026-10, categories the customer bought (cookies):
 | Evidence | Kind | What it looks for | Curated table (columns) it reads |
 | --- | --- | --- | --- |
 | HS10_PROFILE_LIFE_STAGE_CHANGE | core | A recorded life transition | profile_attribute(life_stage) |
-| HS10_ORD_BASKET_SHIFT | core | The category and tier mix changes after the transition | product(category; indulgence_tier; pack_size; product_id); sales_order_line(ordered_product_id; quantity); sales_order(order_status; order_type; return_reason) |
+| HS10_ORD_BASKET_SHIFT | core | The category and tier mix changes after the transition | product(category; indulgence_tier; pack_size; product_id); sales_order(order_status; order_type; return_reason); sales_order_line(ordered_product_id; quantity) |
 | HS10_WEB_CONTENT_SHIFT | core | Content interests move with the transition | digital_event(content_group; content_topic; event_type) |
 | HS10_COUNTER_CATEGORY_EXIT | counter | The customer leaves rather than adapts | sales_order(order_id; order_status; order_type) |
 | HS10_CARE_SUITABILITY_QUESTIONS | supporting | Questions to care about whether familiar products suit the new household (a young child, allergens, sensitive skin) | service_case(case_type; customer_id; opened_at; reason_category) |
@@ -1952,17 +2028,16 @@ Market US, 2026-10, categories the customer bought (cookies):
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
 | Orders | 6 | 8 |
-| Spend (sales_order.total_amount) | 130.53 | 55.41 |
+| Spend (sales_order.total_amount) | 148.75 | 55.15 |
 | Units | 11 | 10 |
 |   channel: app | 4 | 4 |
 |   channel: customer_care | 1 | 1 |
 |   channel: web | 1 | 3 |
-|   units with a product claim | 0 | 6 |
+|   units with a product claim | 11 | 10 |
 |   units – beauty / not_applicable / single | 4 | 1 |
-|   units – chocolate / indulgent / mini | 0 | 2 |
-|   units – chocolate / indulgent / single | 7 | 0 |
+|   units – chocolate / indulgent / single | 7 | 2 |
 |   units – cookies / better_for_you / family | 0 | 2 |
-|   units – cookies / better_for_you / sharing | 0 | 4 |
+|   units – cookies / better_for_you / mini | 0 | 4 |
 |   units – cookies / indulgent / mini | 0 | 1 |
 | Web sessions (digital_session) | 4 | 7 |
 |   returning sessions | 3 | 7 |
@@ -1981,20 +2056,20 @@ Market US, 2026-10, categories the customer bought (cookies):
 
 | When | Curated table | What happened |
 | --- | --- | --- |
-| 2026-08-07 | service_case | enquiry via web_form – suitability/suitability_allergens: "Hi there. Does the Chocolate SB Indulge Bar 45g contain nuts? We have a toddler now." → information (resolved) |
-| 2026-08-13 | sales_order / line | Order 14000068: 1× Cookies SB Wellness Family Pack 500g [better_for_you, family, reduced_sugar/source_of_fibre/wholegrain] (app, 5.49 USD) |
-| 2026-08-16 | sales_order / line | Order 14000072: 1× Cookies SB Wellness Sharing Pack 250g [better_for_you, sharing, reduced_sugar/source_of_fibre/wholegrain] (app, 3.49 USD) |
+| 2026-08-07 | service_case | enquiry via web_form – suitability/suitability_allergens: "Hi there. Does the CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz contain nuts? We have a toddler now." → information (resolved) |
+| 2026-08-13 | sales_order / line | Order 14000068: 1× belVita Blueberry Breakfast Biscuits, 12 Packs (4 per Pack), 21.12 oz [better_for_you, family, slow_release_carbs/wholegrain] (app, 8.48 USD) |
+| 2026-08-16 | sales_order / line | Order 14000072: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 4.97 USD) |
 | 2026-08-18 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
 | 2026-09-02 | digital_event | Read nutrition content "portion" /nutrition/what-is-in-a-serving |
-| 2026-09-04 | sales_order / line | Order 14000089: 1× Cookies SB Wellness Sharing Pack 250g [better_for_you, sharing, reduced_sugar/source_of_fibre/wholegrain]; 1× Sunscreen SB Protection SPF50 100ml [not_applicable, single] (web, 20.99 USD) |
-| 2026-09-16 | sales_order / line | Order 14000100: 1× Cookies SB Wellness Family Pack 500g [better_for_you, family, reduced_sugar/source_of_fibre/wholegrain] (app, 5.49 USD) |
-| 2026-09-19 | sales_order / line | Order 14000102: 1× Cookies SB Wellness Sharing Pack 250g [better_for_you, sharing, reduced_sugar/source_of_fibre/wholegrain] (web, 3.49 USD) |
-| 2026-09-20 | sales_order / line | Order 14900008: -1× Cookies SB Wellness Family Pack 500g [better_for_you, family, reduced_sugar/source_of_fibre/wholegrain] (customer_care, -5.49 USD) |
+| 2026-09-04 | sales_order / line | Order 14000089: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar]; 1× Neutrogena Ultra Sheer Dry-Touch Sunscreen SPF 55, 3 fl oz [not_applicable, single, non_greasy/spf_55/water_resistant] (web, 13.37 USD) |
+| 2026-09-16 | sales_order / line | Order 14000100: 1× belVita Blueberry Breakfast Biscuits, 12 Packs (4 per Pack), 21.12 oz [better_for_you, family, slow_release_carbs/wholegrain] (app, 8.48 USD) |
+| 2026-09-19 | sales_order / line | Order 14000102: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (web, 4.97 USD) |
+| 2026-09-20 | sales_order / line | Order 14900008: -1× belVita Blueberry Breakfast Biscuits, 12 Packs (4 per Pack), 21.12 oz [better_for_you, family, slow_release_carbs/wholegrain] (customer_care, -8.48 USD) |
 | 2026-10-10 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
-| 2026-10-14 | sales_order / line | Order 14000119: 1× Cookies SB Wellness Family Pack 500g [better_for_you, family, reduced_sugar/source_of_fibre/wholegrain]; 2× Chocolate SB Indulge Minis Bag 150g [indulgent, mini] (app, 14.47 USD) |
+| 2026-10-14 | sales_order / line | Order 14000119: 1× belVita Blueberry Breakfast Biscuits, 12 Packs (4 per Pack), 21.12 oz [better_for_you, family, slow_release_carbs/wholegrain]; 2× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate] (app, 14.42 USD) |
 | 2026-10-23 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
 | 2026-10-23 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
-| 2026-10-28 | sales_order / line | Order 14000132: 1× Cookies SB Wellness Sharing Pack 250g [better_for_you, sharing, reduced_sugar/source_of_fibre/wholegrain]; 1× Cookies SB Indulge Mini Packs 6x30g [indulgent, mini] (web, 7.48 USD) |
+| 2026-10-28 | sales_order / line | Order 14000132: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar]; 1× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (web, 8.94 USD) |
 
 **Market context** (search_interest_theme_monthly, social_theme_monthly)
 
@@ -2002,26 +2077,33 @@ Market US, 2026-10, categories the customer bought (beauty, chocolate, cookies):
 
 | Source | Category | Theme | Direction | Detail |
 | --- | --- | --- | --- | --- |
+| Google Trends (search_interest_theme_monthly) | beauty | routine_start | rising | rising 4/4 keywords, avg 3m change 8.58 pts |
 | Google Trends (search_interest_theme_monthly) | beauty | self_care | stable | rising 0/4 keywords, avg 3m change -0.58 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | mindful_indulgence | rising | rising 2/2 keywords, avg 3m change 13.34 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
 | Sprinklr (social_theme_monthly) | beauty | self_care | stable | share 1.0, 3m change 0.0 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2549, 3m change 15.73 pts, 13 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.098, 3m change -26.79 pts, 5 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | rising | share 0.5294, 3m change 9.04 pts, 27 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | values | stable | share 0.1176, 3m change 2.0 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.2381, 3m change 10.7 pts, 15 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0952, 3m change -0.32 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2857, 3m change -12.41 pts, 18 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | values | declining | share 0.0317, 3m change -6.67 pts, 2 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | wellness | rising | share 0.3492, 3m change 8.69 pts, 22 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2031, 3m change 11.01 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.0781, 3m change -27.07 pts, 5 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | ritual | rising | share 0.0938, 3m change 9.38 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | stable | share 0.4219, 3m change 0.33 pts, 27 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | values | rising | share 0.2031, 3m change 6.36 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.1923, 3m change 6.92 pts, 15 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0769, 3m change -1.54 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | ritual | rising | share 0.1154, 3m change 6.92 pts, 9 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2308, 3m change -15.38 pts, 18 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | values | stable | share 0.1026, 3m change -0.51 pts, 8 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | wellness | stable | share 0.2821, 3m change 3.59 pts, 22 consumer posts |
 
 ### HS10 customer 2: Ms. Abigail Pacheco — `cus_d0cd2a5444d55a5a971eaf9ba90342a9`
 
@@ -2060,15 +2142,14 @@ Market US, 2026-10, categories the customer bought (beauty, chocolate, cookies):
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
 | Orders | 6 | 7 |
-| Spend (sales_order.total_amount) | 106.40 | 63.92 |
+| Spend (sales_order.total_amount) | 125.67 | 54.56 |
 | Units | 13 | 10 |
 |   channel: app | 3 | 7 |
 |   channel: web | 3 | 0 |
-|   units with a product claim | 0 | 7 |
+|   units with a product claim | 13 | 10 |
 |   units – beauty / not_applicable / single | 3 | 2 |
-|   units – chocolate / indulgent / mini | 0 | 1 |
-|   units – chocolate / indulgent / single | 10 | 0 |
-|   units – cookies / better_for_you / sharing | 0 | 7 |
+|   units – chocolate / indulgent / single | 10 | 1 |
+|   units – cookies / better_for_you / mini | 0 | 7 |
 | Web sessions (digital_session) | 6 | 4 |
 |   returning sessions | 4 | 4 |
 |   content views: gifting | 1 | 0 |
@@ -2085,17 +2166,17 @@ Market US, 2026-10, categories the customer bought (beauty, chocolate, cookies):
 
 | When | Curated table | What happened |
 | --- | --- | --- |
-| 2026-08-16 | sales_order / line | Order 14000071: 1× Cookies SB Wellness Sharing Pack 250g [better_for_you, sharing, reduced_sugar/source_of_fibre/wholegrain] (app, 3.49 USD) |
-| 2026-08-20 | sales_order / line | Order 14000076: 1× Cookies SB Wellness Sharing Pack 250g [better_for_you, sharing, reduced_sugar/source_of_fibre/wholegrain] (app, 3.49 USD) |
+| 2026-08-16 | sales_order / line | Order 14000071: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 4.97 USD) |
+| 2026-08-20 | sales_order / line | Order 14000076: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 4.97 USD) |
 | 2026-08-21 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
-| 2026-08-29 | sales_order / line | Order 14000085: 1× Cookies SB Wellness Sharing Pack 250g [better_for_you, sharing, reduced_sugar/source_of_fibre/wholegrain] (app, 3.49 USD) |
-| 2026-09-13 | sales_order / line | Order 14000099: 1× Cookies SB Wellness Sharing Pack 250g [better_for_you, sharing, reduced_sugar/source_of_fibre/wholegrain] (app, 3.49 USD) |
+| 2026-08-29 | sales_order / line | Order 14000085: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 4.97 USD) |
+| 2026-09-13 | sales_order / line | Order 14000099: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 4.97 USD) |
 | 2026-09-20 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
 | 2026-09-20 | digital_event | Read nutrition content "portion" /nutrition/chocolate-portion-guide |
-| 2026-09-26 | sales_order / line | Order 14000108: 1× Cookies SB Wellness Sharing Pack 250g [better_for_you, sharing, reduced_sugar/source_of_fibre/wholegrain] (app, 3.49 USD) |
-| 2026-10-02 | sales_order / line | Order 14000112: 1× Cookies SB Wellness Sharing Pack 250g [better_for_you, sharing, reduced_sugar/source_of_fibre/wholegrain]; 1× Sunscreen SB Protection SPF50 100ml [not_applicable, single] (app, 20.99 USD) |
-| 2026-10-07 | service_case | enquiry via chat – suitability/suitability_allergens: "Quick question: is the Chocolate SB Indulge Bar 45g suitable for young children? Thanks." → information (resolved) |
-| 2026-10-23 | sales_order / line | Order 14000127: 1× Cookies SB Wellness Sharing Pack 250g [better_for_you, sharing, reduced_sugar/source_of_fibre/wholegrain]; 1× Sunscreen SB Protection SPF50 100ml [not_applicable, single]; 1× Chocolate SB Indulge Minis Bag 150g [indulgent, mini] (app, 25.48 USD) |
+| 2026-09-26 | sales_order / line | Order 14000108: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 4.97 USD) |
+| 2026-10-02 | sales_order / line | Order 14000112: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar]; 1× Neutrogena Ultra Sheer Dry-Touch Sunscreen SPF 55, 3 fl oz [not_applicable, single, non_greasy/spf_55/water_resistant] (app, 13.37 USD) |
+| 2026-10-07 | service_case | enquiry via chat – suitability/suitability_allergens: "Quick question: is the CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz suitable for young children? Thanks." → information (resolved) |
+| 2026-10-23 | sales_order / line | Order 14000127: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar]; 1× Neutrogena Ultra Sheer Dry-Touch Sunscreen SPF 55, 3 fl oz [not_applicable, single, non_greasy/spf_55/water_resistant]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate] (app, 16.34 USD) |
 | 2026-10-24 | digital_event | Read nutrition content "portion" /nutrition/what-is-in-a-serving |
 | 2026-10-26 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
 | 2026-10-26 | digital_event | Read nutrition content "portion" /nutrition/what-is-in-a-serving |
@@ -2106,24 +2187,31 @@ Market US, 2026-10, categories the customer bought (beauty, chocolate, cookies):
 
 | Source | Category | Theme | Direction | Detail |
 | --- | --- | --- | --- | --- |
+| Google Trends (search_interest_theme_monthly) | beauty | routine_start | rising | rising 4/4 keywords, avg 3m change 8.58 pts |
 | Google Trends (search_interest_theme_monthly) | beauty | self_care | stable | rising 0/4 keywords, avg 3m change -0.58 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | mindful_indulgence | rising | rising 2/2 keywords, avg 3m change 13.34 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
+| Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
 | Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
 | Sprinklr (social_theme_monthly) | beauty | self_care | stable | share 1.0, 3m change 0.0 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2549, 3m change 15.73 pts, 13 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.098, 3m change -26.79 pts, 5 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | rising | share 0.5294, 3m change 9.04 pts, 27 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | values | stable | share 0.1176, 3m change 2.0 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.2381, 3m change 10.7 pts, 15 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0952, 3m change -0.32 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2857, 3m change -12.41 pts, 18 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | values | declining | share 0.0317, 3m change -6.67 pts, 2 consumer posts |
-| Sprinklr (social_theme_monthly) | cookies | wellness | rising | share 0.3492, 3m change 8.69 pts, 22 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2031, 3m change 11.01 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.0781, 3m change -27.07 pts, 5 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | ritual | rising | share 0.0938, 3m change 9.38 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | stable | share 0.4219, 3m change 0.33 pts, 27 consumer posts |
+| Sprinklr (social_theme_monthly) | chocolate | values | rising | share 0.2031, 3m change 6.36 pts, 13 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.1923, 3m change 6.92 pts, 15 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0769, 3m change -1.54 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | ritual | rising | share 0.1154, 3m change 6.92 pts, 9 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2308, 3m change -15.38 pts, 18 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | values | stable | share 0.1026, 3m change -0.51 pts, 8 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | wellness | stable | share 0.2821, 3m change 3.59 pts, 22 consumer posts |
 

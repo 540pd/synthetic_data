@@ -442,7 +442,18 @@ def routine_start(rows):
     return any(r["primary_theme"] == "routine_start" and r["theme_direction"] == "rising" for r in rows)
 
 
-MARKET_RULE = {"HS03_MARKET_ROUTINE_START": ("trends", routine_start), "HS02_MARKET_ON_THE_GO": ("trends", on_the_go), "HS02_SOCIAL_RITUAL_TALK": ("talk", ritual_talk),
+def values_search(rows):
+    """HS04 market context in one category (Trends): sourced / fair-trade / recyclable searches rising."""
+    return any(r["primary_theme"] == "values" and r["theme_direction"] == "rising" for r in rows)
+
+
+def values_talk(rows):
+    """HS04 conversation in one category (Sprinklr): sourcing / fair-trade talk rising."""
+    return {r["signal_theme"]: r["theme_direction"] for r in rows}.get("values") == "rising"
+
+
+MARKET_RULE = {"HS04_MARKET_VALUES_SEARCH": ("trends", values_search), "HS04_SOCIAL_VALUES_TALK": ("talk", values_talk),
+               "HS03_MARKET_ROUTINE_START": ("trends", routine_start), "HS02_MARKET_ON_THE_GO": ("trends", on_the_go), "HS02_SOCIAL_RITUAL_TALK": ("talk", ritual_talk),
                "HS01_MARKET_BALANCE_RISING": ("trends", None), "HS01_SOCIAL_BALANCE_TALK": ("talk", None),
                "HS06_MARKET_NICHE_RISING": ("trends", niche), "HS06_SOCIAL_NICHE_TALK": ("talk", niche)}   # rule functions set below
 

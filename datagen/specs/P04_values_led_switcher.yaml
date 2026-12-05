@@ -72,7 +72,7 @@ constraints:
   window.sourcing_claim_units: ">= 4"                    # HS04_ORD_CLAIM_SHIFT (new)
   baseline.theme_views.values: "== 0"
   window.theme_views.values: ">= 3"                      # HS04_WEB_VALUES_CONTENT (>= 2, with margin)
-  change.spend: ">= 0"                                   # HS04_ORD_SPEND_HELD: not a cheaper switch
+  change.spend: ">= 0"                                   # HS04_ORD_ROUTINE_KEPT: not a cheaper switch
   window.promotion_orders: "== 0"                        # must not: promotion-driven switch
   window.theme_views.balance_or_wellness: "== 0"
 
@@ -83,7 +83,7 @@ boundary:
     window.theme_views.values: "== 2"
 
 expect:
-  must_trigger: [HS04_WEB_VALUES_CONTENT, HS04_ORD_CLAIM_SHIFT, HS04_PROFILE_DECLARED_VALUES, HS04_ORD_SPEND_HELD, HS04_CARE_SOURCING_QUESTIONS]
+  must_trigger: [HS04_WEB_VALUES_CONTENT, HS04_ORD_CLAIM_SHIFT, HS04_PROFILE_DECLARED_VALUES, HS04_ORD_ROUTINE_KEPT, HS04_CARE_SOURCING_QUESTIONS]
   must_not: [HS04_COUNTER_PROMO_SWITCH, HS04_COUNTER_CATEGORY_EXIT, HS01_WEB_THEME_MIX, HS01_PROFILE_DECLARED_BALANCE]
   identity_tolerance: {HS04_CARE_SOURCING_QUESTIONS: 0.2}     # lost only when care cannot tie the case to the customer
   golden: {hs04_status: supported, audience: hs04_values_led, hs01_status: "!supported", need_state.primary_use_case: HS04, need_state.confidence: high, hs08_status: "!supported", hs02_status: "!supported", hs03_status: "!supported", hs05_status: "!supported", hs09_status: "!supported", hs10_status: "!supported"}

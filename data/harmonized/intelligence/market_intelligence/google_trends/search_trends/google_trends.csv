@@ -599,6 +599,56 @@ as_of_date,keyword,market_code,magnitude,category,data_source,month,trend_score,
 2026-11-24,dishwashing liquid,US,0,Home & Garden,Google Trends export,2026-09-01,49,97,false
 2026-11-24,dishwashing liquid,US,-2,Home & Garden,Google Trends export,2026-10-01,55,97,false
 2026-11-24,dishwashing liquid,US,-6,Home & Garden,Google Trends export,2026-11-01,49,92,true
+2026-11-24,ethical snacks,GB,0,Biscuits & Cookies,Google Trends export,2024-11-01,50,98,false
+2026-11-24,ethical snacks,GB,0,Biscuits & Cookies,Google Trends export,2024-12-01,50,95,false
+2026-11-24,ethical snacks,GB,0,Biscuits & Cookies,Google Trends export,2025-01-01,50,96,false
+2026-11-24,ethical snacks,GB,0,Biscuits & Cookies,Google Trends export,2025-02-01,45,96,false
+2026-11-24,ethical snacks,GB,0,Biscuits & Cookies,Google Trends export,2025-03-01,46,91,false
+2026-11-24,ethical snacks,GB,0,Biscuits & Cookies,Google Trends export,2025-04-01,48,99,false
+2026-11-24,ethical snacks,GB,0,Biscuits & Cookies,Google Trends export,2025-05-01,50,97,false
+2026-11-24,ethical snacks,GB,0,Biscuits & Cookies,Google Trends export,2025-06-01,55,94,false
+2026-11-24,ethical snacks,GB,0,Biscuits & Cookies,Google Trends export,2025-07-01,49,94,false
+2026-11-24,ethical snacks,GB,0,Biscuits & Cookies,Google Trends export,2025-08-01,47,94,false
+2026-11-24,ethical snacks,GB,0,Biscuits & Cookies,Google Trends export,2025-09-01,41,89,false
+2026-11-24,ethical snacks,GB,0,Biscuits & Cookies,Google Trends export,2025-10-01,47,98,false
+2026-11-24,ethical snacks,GB,-1,Biscuits & Cookies,Google Trends export,2025-11-01,51,97,false
+2026-11-24,ethical snacks,GB,2,Biscuits & Cookies,Google Trends export,2025-12-01,60,97,false
+2026-11-24,ethical snacks,GB,-2,Biscuits & Cookies,Google Trends export,2026-01-01,55,94,false
+2026-11-24,ethical snacks,GB,1,Biscuits & Cookies,Google Trends export,2026-02-01,53,97,false
+2026-11-24,ethical snacks,GB,3,Biscuits & Cookies,Google Trends export,2026-03-01,45,94,false
+2026-11-24,ethical snacks,GB,0,Biscuits & Cookies,Google Trends export,2026-04-01,51,99,false
+2026-11-24,ethical snacks,GB,-5,Biscuits & Cookies,Google Trends export,2026-05-01,48,92,false
+2026-11-24,ethical snacks,GB,4,Biscuits & Cookies,Google Trends export,2026-06-01,53,98,false
+2026-11-24,ethical snacks,GB,0,Biscuits & Cookies,Google Trends export,2026-07-01,46,94,false
+2026-11-24,ethical snacks,GB,5,Biscuits & Cookies,Google Trends export,2026-08-01,54,99,false
+2026-11-24,ethical snacks,GB,9,Biscuits & Cookies,Google Trends export,2026-09-01,51,98,false
+2026-11-24,ethical snacks,GB,2,Biscuits & Cookies,Google Trends export,2026-10-01,59,100,false
+2026-11-24,ethical snacks,GB,2,Biscuits & Cookies,Google Trends export,2026-11-01,54,99,true
+2026-11-24,ethical snacks,US,0,Biscuits & Cookies,Google Trends export,2024-11-01,50,80,false
+2026-11-24,ethical snacks,US,0,Biscuits & Cookies,Google Trends export,2024-12-01,50,85,false
+2026-11-24,ethical snacks,US,0,Biscuits & Cookies,Google Trends export,2025-01-01,50,83,false
+2026-11-24,ethical snacks,US,0,Biscuits & Cookies,Google Trends export,2025-02-01,57,82,false
+2026-11-24,ethical snacks,US,0,Biscuits & Cookies,Google Trends export,2025-03-01,51,84,false
+2026-11-24,ethical snacks,US,0,Biscuits & Cookies,Google Trends export,2025-04-01,51,83,false
+2026-11-24,ethical snacks,US,0,Biscuits & Cookies,Google Trends export,2025-05-01,50,83,false
+2026-11-24,ethical snacks,US,0,Biscuits & Cookies,Google Trends export,2025-06-01,48,80,false
+2026-11-24,ethical snacks,US,0,Biscuits & Cookies,Google Trends export,2025-07-01,47,81,false
+2026-11-24,ethical snacks,US,0,Biscuits & Cookies,Google Trends export,2025-08-01,47,84,false
+2026-11-24,ethical snacks,US,0,Biscuits & Cookies,Google Trends export,2025-09-01,51,82,false
+2026-11-24,ethical snacks,US,0,Biscuits & Cookies,Google Trends export,2025-10-01,54,84,false
+2026-11-24,ethical snacks,US,4,Biscuits & Cookies,Google Trends export,2025-11-01,53,84,false
+2026-11-24,ethical snacks,US,-1,Biscuits & Cookies,Google Trends export,2025-12-01,53,84,false
+2026-11-24,ethical snacks,US,-1,Biscuits & Cookies,Google Trends export,2026-01-01,50,82,false
+2026-11-24,ethical snacks,US,-1,Biscuits & Cookies,Google Trends export,2026-02-01,48,81,false
+2026-11-24,ethical snacks,US,-1,Biscuits & Cookies,Google Trends export,2026-03-01,46,83,false
+2026-11-24,ethical snacks,US,2,Biscuits & Cookies,Google Trends export,2026-04-01,49,85,false
+2026-11-24,ethical snacks,US,2,Biscuits & Cookies,Google Trends export,2026-05-01,54,85,false
+2026-11-24,ethical snacks,US,8,Biscuits & Cookies,Google Trends export,2026-06-01,58,88,false
+2026-11-24,ethical snacks,US,9,Biscuits & Cookies,Google Trends export,2026-07-01,59,90,false
+2026-11-24,ethical snacks,US,5,Biscuits & Cookies,Google Trends export,2026-08-01,59,89,false
+2026-11-24,ethical snacks,US,13,Biscuits & Cookies,Google Trends export,2026-09-01,61,95,false
+2026-11-24,ethical snacks,US,16,Biscuits & Cookies,Google Trends export,2026-10-01,64,100,false
+2026-11-24,ethical snacks,US,11,Biscuits & Cookies,Google Trends export,2026-11-01,65,95,true
 2026-11-24,everything in moderation,GB,0,Food & Drink,Google Trends export,2024-11-01,50,96,false
 2026-11-24,everything in moderation,GB,0,Food & Drink,Google Trends export,2024-12-01,50,93,false
 2026-11-24,everything in moderation,GB,0,Food & Drink,Google Trends export,2025-01-01,50,92,false
@@ -649,6 +699,56 @@ as_of_date,keyword,market_code,magnitude,category,data_source,month,trend_score,
 2026-11-24,everything in moderation,US,20,Food & Drink,Google Trends export,2026-09-01,72,88,false
 2026-11-24,everything in moderation,US,29,Food & Drink,Google Trends export,2026-10-01,75,100,false
 2026-11-24,everything in moderation,US,27,Food & Drink,Google Trends export,2026-11-01,71,96,true
+2026-11-24,fair trade chocolate,GB,0,Chocolate,Google Trends export,2024-11-01,50,89,false
+2026-11-24,fair trade chocolate,GB,0,Chocolate,Google Trends export,2024-12-01,50,90,false
+2026-11-24,fair trade chocolate,GB,0,Chocolate,Google Trends export,2025-01-01,50,87,false
+2026-11-24,fair trade chocolate,GB,0,Chocolate,Google Trends export,2025-02-01,49,89,false
+2026-11-24,fair trade chocolate,GB,0,Chocolate,Google Trends export,2025-03-01,46,87,false
+2026-11-24,fair trade chocolate,GB,0,Chocolate,Google Trends export,2025-04-01,49,88,false
+2026-11-24,fair trade chocolate,GB,0,Chocolate,Google Trends export,2025-05-01,48,88,false
+2026-11-24,fair trade chocolate,GB,0,Chocolate,Google Trends export,2025-06-01,50,87,false
+2026-11-24,fair trade chocolate,GB,0,Chocolate,Google Trends export,2025-07-01,48,86,false
+2026-11-24,fair trade chocolate,GB,0,Chocolate,Google Trends export,2025-08-01,50,90,false
+2026-11-24,fair trade chocolate,GB,0,Chocolate,Google Trends export,2025-09-01,49,85,false
+2026-11-24,fair trade chocolate,GB,0,Chocolate,Google Trends export,2025-10-01,54,92,false
+2026-11-24,fair trade chocolate,GB,0,Chocolate,Google Trends export,2025-11-01,52,89,false
+2026-11-24,fair trade chocolate,GB,-4,Chocolate,Google Trends export,2025-12-01,54,86,false
+2026-11-24,fair trade chocolate,GB,-1,Chocolate,Google Trends export,2026-01-01,46,86,false
+2026-11-24,fair trade chocolate,GB,-6,Chocolate,Google Trends export,2026-02-01,43,83,false
+2026-11-24,fair trade chocolate,GB,4,Chocolate,Google Trends export,2026-03-01,45,91,false
+2026-11-24,fair trade chocolate,GB,0,Chocolate,Google Trends export,2026-04-01,51,88,false
+2026-11-24,fair trade chocolate,GB,1,Chocolate,Google Trends export,2026-05-01,59,89,false
+2026-11-24,fair trade chocolate,GB,9,Chocolate,Google Trends export,2026-06-01,59,96,false
+2026-11-24,fair trade chocolate,GB,6,Chocolate,Google Trends export,2026-07-01,60,92,false
+2026-11-24,fair trade chocolate,GB,10,Chocolate,Google Trends export,2026-08-01,63,100,false
+2026-11-24,fair trade chocolate,GB,6,Chocolate,Google Trends export,2026-09-01,57,91,false
+2026-11-24,fair trade chocolate,GB,-2,Chocolate,Google Trends export,2026-10-01,53,90,false
+2026-11-24,fair trade chocolate,GB,6,Chocolate,Google Trends export,2026-11-01,42,95,true
+2026-11-24,fair trade chocolate,US,0,Chocolate,Google Trends export,2024-11-01,50,79,false
+2026-11-24,fair trade chocolate,US,0,Chocolate,Google Trends export,2024-12-01,50,83,false
+2026-11-24,fair trade chocolate,US,0,Chocolate,Google Trends export,2025-01-01,50,77,false
+2026-11-24,fair trade chocolate,US,0,Chocolate,Google Trends export,2025-02-01,53,82,false
+2026-11-24,fair trade chocolate,US,0,Chocolate,Google Trends export,2025-03-01,48,81,false
+2026-11-24,fair trade chocolate,US,0,Chocolate,Google Trends export,2025-04-01,55,83,false
+2026-11-24,fair trade chocolate,US,0,Chocolate,Google Trends export,2025-05-01,51,80,false
+2026-11-24,fair trade chocolate,US,0,Chocolate,Google Trends export,2025-06-01,55,84,false
+2026-11-24,fair trade chocolate,US,0,Chocolate,Google Trends export,2025-07-01,49,80,false
+2026-11-24,fair trade chocolate,US,0,Chocolate,Google Trends export,2025-08-01,50,80,false
+2026-11-24,fair trade chocolate,US,0,Chocolate,Google Trends export,2025-09-01,43,77,false
+2026-11-24,fair trade chocolate,US,0,Chocolate,Google Trends export,2025-10-01,47,82,false
+2026-11-24,fair trade chocolate,US,4,Chocolate,Google Trends export,2025-11-01,49,83,false
+2026-11-24,fair trade chocolate,US,1,Chocolate,Google Trends export,2025-12-01,58,84,false
+2026-11-24,fair trade chocolate,US,4,Chocolate,Google Trends export,2026-01-01,56,81,false
+2026-11-24,fair trade chocolate,US,-3,Chocolate,Google Trends export,2026-02-01,51,79,false
+2026-11-24,fair trade chocolate,US,1,Chocolate,Google Trends export,2026-03-01,45,82,false
+2026-11-24,fair trade chocolate,US,0,Chocolate,Google Trends export,2026-04-01,47,83,false
+2026-11-24,fair trade chocolate,US,6,Chocolate,Google Trends export,2026-05-01,55,86,false
+2026-11-24,fair trade chocolate,US,2,Chocolate,Google Trends export,2026-06-01,59,86,false
+2026-11-24,fair trade chocolate,US,8,Chocolate,Google Trends export,2026-07-01,61,88,false
+2026-11-24,fair trade chocolate,US,12,Chocolate,Google Trends export,2026-08-01,60,92,false
+2026-11-24,fair trade chocolate,US,18,Chocolate,Google Trends export,2026-09-01,63,95,false
+2026-11-24,fair trade chocolate,US,18,Chocolate,Google Trends export,2026-10-01,68,100,false
+2026-11-24,fair trade chocolate,US,14,Chocolate,Google Trends export,2026-11-01,67,97,true
 2026-11-24,green tea,GB,0,Coffee & Tea,Google Trends export,2024-11-01,50,93,false
 2026-11-24,green tea,GB,0,Coffee & Tea,Google Trends export,2024-12-01,50,95,false
 2026-11-24,green tea,GB,0,Coffee & Tea,Google Trends export,2025-01-01,50,90,false
@@ -1449,6 +1549,56 @@ as_of_date,keyword,market_code,magnitude,category,data_source,month,trend_score,
 2026-11-24,quick snack ideas,US,20,Food & Drink,Google Trends export,2026-09-01,76,95,false
 2026-11-24,quick snack ideas,US,20,Food & Drink,Google Trends export,2026-10-01,77,95,false
 2026-11-24,quick snack ideas,US,23,Food & Drink,Google Trends export,2026-11-01,69,100,true
+2026-11-24,recyclable snack packaging,GB,0,Biscuits & Cookies,Google Trends export,2024-11-01,50,88,false
+2026-11-24,recyclable snack packaging,GB,0,Biscuits & Cookies,Google Trends export,2024-12-01,50,87,false
+2026-11-24,recyclable snack packaging,GB,0,Biscuits & Cookies,Google Trends export,2025-01-01,50,92,false
+2026-11-24,recyclable snack packaging,GB,0,Biscuits & Cookies,Google Trends export,2025-02-01,53,89,false
+2026-11-24,recyclable snack packaging,GB,0,Biscuits & Cookies,Google Trends export,2025-03-01,58,93,false
+2026-11-24,recyclable snack packaging,GB,0,Biscuits & Cookies,Google Trends export,2025-04-01,55,92,false
+2026-11-24,recyclable snack packaging,GB,0,Biscuits & Cookies,Google Trends export,2025-05-01,57,93,false
+2026-11-24,recyclable snack packaging,GB,0,Biscuits & Cookies,Google Trends export,2025-06-01,51,91,false
+2026-11-24,recyclable snack packaging,GB,0,Biscuits & Cookies,Google Trends export,2025-07-01,47,86,false
+2026-11-24,recyclable snack packaging,GB,0,Biscuits & Cookies,Google Trends export,2025-08-01,43,91,false
+2026-11-24,recyclable snack packaging,GB,0,Biscuits & Cookies,Google Trends export,2025-09-01,47,94,false
+2026-11-24,recyclable snack packaging,GB,0,Biscuits & Cookies,Google Trends export,2025-10-01,53,90,false
+2026-11-24,recyclable snack packaging,GB,0,Biscuits & Cookies,Google Trends export,2025-11-01,53,88,false
+2026-11-24,recyclable snack packaging,GB,3,Biscuits & Cookies,Google Trends export,2025-12-01,48,90,false
+2026-11-24,recyclable snack packaging,GB,-8,Biscuits & Cookies,Google Trends export,2026-01-01,41,84,false
+2026-11-24,recyclable snack packaging,GB,5,Biscuits & Cookies,Google Trends export,2026-02-01,47,94,false
+2026-11-24,recyclable snack packaging,GB,-5,Biscuits & Cookies,Google Trends export,2026-03-01,49,88,false
+2026-11-24,recyclable snack packaging,GB,-3,Biscuits & Cookies,Google Trends export,2026-04-01,56,89,false
+2026-11-24,recyclable snack packaging,GB,2,Biscuits & Cookies,Google Trends export,2026-05-01,53,95,false
+2026-11-24,recyclable snack packaging,GB,3,Biscuits & Cookies,Google Trends export,2026-06-01,58,94,false
+2026-11-24,recyclable snack packaging,GB,8,Biscuits & Cookies,Google Trends export,2026-07-01,58,94,false
+2026-11-24,recyclable snack packaging,GB,9,Biscuits & Cookies,Google Trends export,2026-08-01,61,100,false
+2026-11-24,recyclable snack packaging,GB,1,Biscuits & Cookies,Google Trends export,2026-09-01,57,95,false
+2026-11-24,recyclable snack packaging,GB,2,Biscuits & Cookies,Google Trends export,2026-10-01,53,92,false
+2026-11-24,recyclable snack packaging,GB,11,Biscuits & Cookies,Google Trends export,2026-11-01,49,99,true
+2026-11-24,recyclable snack packaging,US,0,Biscuits & Cookies,Google Trends export,2024-11-01,50,85,false
+2026-11-24,recyclable snack packaging,US,0,Biscuits & Cookies,Google Trends export,2024-12-01,50,89,false
+2026-11-24,recyclable snack packaging,US,0,Biscuits & Cookies,Google Trends export,2025-01-01,50,85,false
+2026-11-24,recyclable snack packaging,US,0,Biscuits & Cookies,Google Trends export,2025-02-01,52,84,false
+2026-11-24,recyclable snack packaging,US,0,Biscuits & Cookies,Google Trends export,2025-03-01,46,86,false
+2026-11-24,recyclable snack packaging,US,0,Biscuits & Cookies,Google Trends export,2025-04-01,45,81,false
+2026-11-24,recyclable snack packaging,US,0,Biscuits & Cookies,Google Trends export,2025-05-01,44,82,false
+2026-11-24,recyclable snack packaging,US,0,Biscuits & Cookies,Google Trends export,2025-06-01,45,85,false
+2026-11-24,recyclable snack packaging,US,0,Biscuits & Cookies,Google Trends export,2025-07-01,50,84,false
+2026-11-24,recyclable snack packaging,US,0,Biscuits & Cookies,Google Trends export,2025-08-01,53,84,false
+2026-11-24,recyclable snack packaging,US,0,Biscuits & Cookies,Google Trends export,2025-09-01,52,83,false
+2026-11-24,recyclable snack packaging,US,0,Biscuits & Cookies,Google Trends export,2025-10-01,51,86,false
+2026-11-24,recyclable snack packaging,US,1,Biscuits & Cookies,Google Trends export,2025-11-01,51,86,false
+2026-11-24,recyclable snack packaging,US,-6,Biscuits & Cookies,Google Trends export,2025-12-01,53,83,false
+2026-11-24,recyclable snack packaging,US,-2,Biscuits & Cookies,Google Trends export,2026-01-01,49,83,false
+2026-11-24,recyclable snack packaging,US,-2,Biscuits & Cookies,Google Trends export,2026-02-01,45,82,false
+2026-11-24,recyclable snack packaging,US,-5,Biscuits & Cookies,Google Trends export,2026-03-01,44,81,false
+2026-11-24,recyclable snack packaging,US,4,Biscuits & Cookies,Google Trends export,2026-04-01,47,85,false
+2026-11-24,recyclable snack packaging,US,8,Biscuits & Cookies,Google Trends export,2026-05-01,55,90,false
+2026-11-24,recyclable snack packaging,US,2,Biscuits & Cookies,Google Trends export,2026-06-01,61,87,false
+2026-11-24,recyclable snack packaging,US,10,Biscuits & Cookies,Google Trends export,2026-07-01,65,94,false
+2026-11-24,recyclable snack packaging,US,8,Biscuits & Cookies,Google Trends export,2026-08-01,61,92,false
+2026-11-24,recyclable snack packaging,US,10,Biscuits & Cookies,Google Trends export,2026-09-01,61,93,false
+2026-11-24,recyclable snack packaging,US,14,Biscuits & Cookies,Google Trends export,2026-10-01,59,100,false
+2026-11-24,recyclable snack packaging,US,10,Biscuits & Cookies,Google Trends export,2026-11-01,61,96,true
 2026-11-24,self care routine,GB,0,Beauty & Fitness,Google Trends export,2024-11-01,50,78,false
 2026-11-24,self care routine,GB,0,Beauty & Fitness,Google Trends export,2024-12-01,50,100,false
 2026-11-24,self care routine,GB,0,Beauty & Fitness,Google Trends export,2025-01-01,50,90,false
@@ -1899,6 +2049,56 @@ as_of_date,keyword,market_code,magnitude,category,data_source,month,trend_score,
 2026-11-24,sunscreen,US,-7,Beauty & Fitness,Google Trends export,2026-09-01,41,75,false
 2026-11-24,sunscreen,US,4,Beauty & Fitness,Google Trends export,2026-10-01,41,84,false
 2026-11-24,sunscreen,US,1,Beauty & Fitness,Google Trends export,2026-11-01,44,81,true
+2026-11-24,sustainably sourced cocoa,GB,0,Chocolate,Google Trends export,2024-11-01,50,91,false
+2026-11-24,sustainably sourced cocoa,GB,0,Chocolate,Google Trends export,2024-12-01,50,97,false
+2026-11-24,sustainably sourced cocoa,GB,0,Chocolate,Google Trends export,2025-01-01,50,85,false
+2026-11-24,sustainably sourced cocoa,GB,0,Chocolate,Google Trends export,2025-02-01,51,92,false
+2026-11-24,sustainably sourced cocoa,GB,0,Chocolate,Google Trends export,2025-03-01,41,92,false
+2026-11-24,sustainably sourced cocoa,GB,0,Chocolate,Google Trends export,2025-04-01,51,90,false
+2026-11-24,sustainably sourced cocoa,GB,0,Chocolate,Google Trends export,2025-05-01,48,89,false
+2026-11-24,sustainably sourced cocoa,GB,0,Chocolate,Google Trends export,2025-06-01,47,86,false
+2026-11-24,sustainably sourced cocoa,GB,0,Chocolate,Google Trends export,2025-07-01,44,90,false
+2026-11-24,sustainably sourced cocoa,GB,0,Chocolate,Google Trends export,2025-08-01,47,91,false
+2026-11-24,sustainably sourced cocoa,GB,0,Chocolate,Google Trends export,2025-09-01,57,95,false
+2026-11-24,sustainably sourced cocoa,GB,0,Chocolate,Google Trends export,2025-10-01,57,89,false
+2026-11-24,sustainably sourced cocoa,GB,1,Chocolate,Google Trends export,2025-11-01,56,92,false
+2026-11-24,sustainably sourced cocoa,GB,-6,Chocolate,Google Trends export,2025-12-01,47,91,false
+2026-11-24,sustainably sourced cocoa,GB,4,Chocolate,Google Trends export,2026-01-01,48,89,false
+2026-11-24,sustainably sourced cocoa,GB,-1,Chocolate,Google Trends export,2026-02-01,47,91,false
+2026-11-24,sustainably sourced cocoa,GB,4,Chocolate,Google Trends export,2026-03-01,53,96,false
+2026-11-24,sustainably sourced cocoa,GB,5,Chocolate,Google Trends export,2026-04-01,57,95,false
+2026-11-24,sustainably sourced cocoa,GB,1,Chocolate,Google Trends export,2026-05-01,57,90,false
+2026-11-24,sustainably sourced cocoa,GB,2,Chocolate,Google Trends export,2026-06-01,48,88,false
+2026-11-24,sustainably sourced cocoa,GB,6,Chocolate,Google Trends export,2026-07-01,45,96,false
+2026-11-24,sustainably sourced cocoa,GB,1,Chocolate,Google Trends export,2026-08-01,47,92,false
+2026-11-24,sustainably sourced cocoa,GB,-3,Chocolate,Google Trends export,2026-09-01,55,92,false
+2026-11-24,sustainably sourced cocoa,GB,11,Chocolate,Google Trends export,2026-10-01,57,100,false
+2026-11-24,sustainably sourced cocoa,GB,6,Chocolate,Google Trends export,2026-11-01,59,98,true
+2026-11-24,sustainably sourced cocoa,US,0,Chocolate,Google Trends export,2024-11-01,50,80,false
+2026-11-24,sustainably sourced cocoa,US,0,Chocolate,Google Trends export,2024-12-01,50,80,false
+2026-11-24,sustainably sourced cocoa,US,0,Chocolate,Google Trends export,2025-01-01,50,82,false
+2026-11-24,sustainably sourced cocoa,US,0,Chocolate,Google Trends export,2025-02-01,52,81,false
+2026-11-24,sustainably sourced cocoa,US,0,Chocolate,Google Trends export,2025-03-01,52,80,false
+2026-11-24,sustainably sourced cocoa,US,0,Chocolate,Google Trends export,2025-04-01,48,78,false
+2026-11-24,sustainably sourced cocoa,US,0,Chocolate,Google Trends export,2025-05-01,47,80,false
+2026-11-24,sustainably sourced cocoa,US,0,Chocolate,Google Trends export,2025-06-01,49,84,false
+2026-11-24,sustainably sourced cocoa,US,0,Chocolate,Google Trends export,2025-07-01,55,83,false
+2026-11-24,sustainably sourced cocoa,US,0,Chocolate,Google Trends export,2025-08-01,57,81,false
+2026-11-24,sustainably sourced cocoa,US,0,Chocolate,Google Trends export,2025-09-01,51,79,false
+2026-11-24,sustainably sourced cocoa,US,0,Chocolate,Google Trends export,2025-10-01,46,81,false
+2026-11-24,sustainably sourced cocoa,US,0,Chocolate,Google Trends export,2025-11-01,45,80,false
+2026-11-24,sustainably sourced cocoa,US,-3,Chocolate,Google Trends export,2025-12-01,47,77,false
+2026-11-24,sustainably sourced cocoa,US,-2,Chocolate,Google Trends export,2026-01-01,47,80,false
+2026-11-24,sustainably sourced cocoa,US,-2,Chocolate,Google Trends export,2026-02-01,47,79,false
+2026-11-24,sustainably sourced cocoa,US,2,Chocolate,Google Trends export,2026-03-01,52,82,false
+2026-11-24,sustainably sourced cocoa,US,6,Chocolate,Google Trends export,2026-04-01,55,84,false
+2026-11-24,sustainably sourced cocoa,US,1,Chocolate,Google Trends export,2026-05-01,57,81,false
+2026-11-24,sustainably sourced cocoa,US,0,Chocolate,Google Trends export,2026-06-01,55,84,false
+2026-11-24,sustainably sourced cocoa,US,6,Chocolate,Google Trends export,2026-07-01,56,89,false
+2026-11-24,sustainably sourced cocoa,US,12,Chocolate,Google Trends export,2026-08-01,63,93,false
+2026-11-24,sustainably sourced cocoa,US,12,Chocolate,Google Trends export,2026-09-01,66,91,false
+2026-11-24,sustainably sourced cocoa,US,19,Chocolate,Google Trends export,2026-10-01,70,100,false
+2026-11-24,sustainably sourced cocoa,US,19,Chocolate,Google Trends export,2026-11-01,66,99,true
 2026-11-24,treat yourself,GB,0,Chocolate,Google Trends export,2024-11-01,50,82,false
 2026-11-24,treat yourself,GB,0,Chocolate,Google Trends export,2024-12-01,50,100,false
 2026-11-24,treat yourself,GB,0,Chocolate,Google Trends export,2025-01-01,50,85,false

@@ -204,6 +204,9 @@ customer_features,spend_total_direction,string,N,none,indicator,customer_signal_
 customer_features,promotion_order_share_baseline,number,N,none,indicator,customer_signal_change (promotion_order_share).baseline_value,Share of orders with a promotion code: baseline value.,Built
 customer_features,promotion_order_share_window,number,N,none,indicator,customer_signal_change (promotion_order_share).window_value,Share of orders with a promotion code: window value.,Built
 customer_features,promotion_order_share_direction,string,N,none,indicator,customer_signal_change (promotion_order_share).direction,"Share of orders with a promotion code: direction (new, rising, stable, declining, stopped).",Built
+customer_features,sourcing_claim_share_baseline,number,N,none,indicator,customer_signal_change (sourcing_claim_share).baseline_value,Share of units carrying a sourcing claim: baseline value.,Built
+customer_features,sourcing_claim_share_window,number,N,none,indicator,customer_signal_change (sourcing_claim_share).window_value,Share of units carrying a sourcing claim: window value.,Built
+customer_features,sourcing_claim_share_direction,string,N,none,indicator,customer_signal_change (sourcing_claim_share).direction,"Share of units carrying a sourcing claim: direction (new, rising, stable, declining, stopped).",Built
 customer_features,beginner_content_views_baseline,number,N,none,indicator,customer_signal_change (beginner_content_views).baseline_value,Beginner-level content views: baseline value.,Built
 customer_features,beginner_content_views_window,number,N,none,indicator,customer_signal_change (beginner_content_views).window_value,Beginner-level content views: window value.,Built
 customer_features,beginner_content_views_direction,string,N,none,indicator,customer_signal_change (beginner_content_views).direction,"Beginner-level content views: direction (new, rising, stable, declining, stopped).",Built

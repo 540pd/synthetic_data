@@ -18,7 +18,8 @@ Method, per customer x use case
   1. Status (supported / partial / counter / none)
      defined use case (HS01, HS02, ...): member -> supported, candidate -> partial, excluded -> counter, else none
        member     every must-have group met (a group is met when any of its rules fired), no disqualifier
-       candidate  the first must-have group met plus at least one other, no disqualifier
+       candidate  the use case's candidate groups met (e.g. HS04: M1 and M3), else the first must-have group
+                  plus at least one other; no disqualifier
        excluded   a disqualifier fired; weak: some personal evidence; none: nothing
      other use cases: supported = core web AND core orders evidence, no counter evidence; partial = any core
   2. Primary reading per customer: the supported (then partial) use case with the highest evidence score
@@ -99,7 +100,8 @@ def defined_status(e, cat, ch, params, personal):
             level = "member"
         elif disq:
             level = "excluded"
-        elif gl and gl[0] in met and len(met) >= 2:
+        elif (all(x in met for x in params[uc]["candidate_groups"]) if params.get(uc, {}).get("candidate_groups")
+              else gl and gl[0] in met and len(met) >= 2):
             level = "candidate"
         elif len(must) or len(strong):
             level = "weak"

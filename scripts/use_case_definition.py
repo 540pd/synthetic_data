@@ -41,6 +41,15 @@ def is_defined(uc):
     return uc.upper() in DEFINED
 
 
+def is_candidate(uc, groups, met):
+    """Candidate: the use case's candidate groups all met (candidate_groups in use_case_definition.json, e.g. HS04
+    M1 + M3), else the first must-have group plus at least one other."""
+    need = PARAMS.get(uc, {}).get("candidate_groups")
+    if need:
+        return all(g in met for g in need)
+    return bool(groups) and groups[0] in met and len(met) >= 2
+
+
 def evaluate(uc, rows, changes=None):
     """rows: this customer's hs_customer_evidence rows for the use case (supports as 'true'/'false'/'' or bool).
     changes: {indicator_code: excess_change} for the customer (for strength)."""
@@ -59,7 +68,7 @@ def evaluate(uc, rows, changes=None):
         level = "member"
     elif disq:
         level = "excluded"
-    elif groups and groups[0] in met and len(met) >= 2:
+    elif is_candidate(uc, groups, met):
         level = "candidate"
     elif must or strong:
         level = "weak"

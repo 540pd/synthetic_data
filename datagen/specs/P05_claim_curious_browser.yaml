@@ -53,4 +53,4 @@ constraints:
 expect:
   must_trigger: [HS04_WEB_VALUES_CONTENT, HS04_WEB_FROM_VALUES_POST]   # arrives from brand and influencer posts about sourcing (Sprinklr)
   must_not: [HS04_ORD_CLAIM_SHIFT, HS04_PROFILE_DECLARED_VALUES, HS04_COUNTER_CATEGORY_EXIT, HS04_COUNTER_PROMO_SWITCH]
-  golden: {hs04_status: partial, audience: "!hs04_values_led", hs01_status: "!supported", need_state.confidence: low, hs08_status: "!supported", hs02_status: "!supported", hs03_status: "!supported", hs05_status: "!supported", hs09_status: "!supported", hs10_status: "!supported"}   # weak readings only; which is primary may vary
+  golden: {hs04_status: none, audience: "!hs04_values_led", hs01_status: "!supported", hs08_status: "!supported", hs02_status: "!supported", hs03_status: "!supported", hs05_status: "!supported", hs09_status: "!supported", hs10_status: "!supported"}   # weak readings only; which is primary may vary

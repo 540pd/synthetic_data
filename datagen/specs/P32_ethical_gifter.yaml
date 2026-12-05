@@ -1,0 +1,66 @@
+# P32 Ethical Gifter - HS04 positive
+# Gives chocolate often (hosts, birthdays, thank-yous). Through the window the gift 6-packs move from Cadbury Fruit &
+# Nut to the responsibly sourced Roast Almond, alongside reading about where the cocoa comes from, often arriving from
+# #FairTrade posts, and ticking sustainability in the preference centre. Same routine, same spend: the value has
+# entered an everyday choice.
+profile_id: P32
+name: Ethical Gifter
+use_case: HS04
+role: positive
+understanding_need: UN06
+brand_act: AU07
+
+users:
+  count: 5
+  personas: [brand_advocate, loyal_premium_buyer, socially_influenced_prospect, brand_advocate, health_and_wellness_seeker]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2022-06-01, 2025-06-30]
+  loyalty: {tiers: [gold, silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:
+    - [couple, 2, young_professional]
+    - [couple, 2, established_family]
+    - [empty_nester, 2, pre_retirement]
+  declared_preferences: {values: [sustainability], updated: M-2}
+  preferred_category: [chocolate]
+
+seasonal_effects: {mothers_day: 0.0}      # the Mother's Day gift is the sourced bar: keep the baseline claim-free
+
+phases:
+  baseline:                              # May-Jul: Fruit & Nut gift packs, product pages only
+    orders_per_month: [1, 2]
+    channel_mix: {web: 0.7, app: 0.3}
+    basket:
+      - {skus: [CADB-FN-6PK-21OZ, CADB-FN-SGL-3P5OZ], qty: [1, 2]}
+    browse_sessions_per_month: [1, 1]
+  window: &sourced                       # Aug-Oct: the gift packs move to Roast Almond; cocoa sourcing reading, from social
+    orders_per_month: [1, 2]
+    channel_mix: {web: 0.7, app: 0.3}
+    basket:
+      - {skus: [CADB-RA-6PK-21OZ, CADB-RA-2PK-7OZ], qty: [1, 2]}
+      - {skus: [CADB-FN-SGL-3P5OZ], qty: [1, 1], share_of_orders: 0.25}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {ingredient_sourcing: 0.7, sustainability: 0.3}
+    pages_per_explore: [1, 2]
+    traffic: {social: 0.45, organic: 0.3, email: 0.25}
+  current: *sourced
+
+constraints:
+  baseline.sourcing_claim_units: "== 0"
+  window.sourcing_claim_units: ">= 3"                    # HS04_ORD_CLAIM_SHIFT (share up >= 0.2)
+  window.orders: ">= 3"                                  # HS04_ORD_ROUTINE_KEPT
+  window.theme_views.values: ">= 3"                      # HS04_WEB_VALUES_CONTENT (>= 2, with margin)
+  window.promotion_orders: "== 0"
+
+expect:
+  must_trigger: [HS04_ORD_CLAIM_SHIFT, HS04_ORD_ROUTINE_KEPT, HS04_WEB_VALUES_CONTENT, HS04_PROFILE_DECLARED_VALUES]
+  must_not: [HS04_COUNTER_PROMO_SWITCH, HS04_COUNTER_CATEGORY_EXIT]
+  golden: {hs04_status: supported, need_state.primary_use_case: HS04}

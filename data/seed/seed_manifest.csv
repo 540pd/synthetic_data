@@ -267,3 +267,13 @@ salesforce,Contact,00380000P31U003,HS03,positive,,health_and_wellness_seeker,UN0
 salesforce,Contact,00380000P31U004,HS03,positive,,digital_first_new_customer,UN01,AU01,P31,4,Serum Beginner
 salesforce,Contact,00380000P31U005,HS03,positive,,brand_advocate,UN01,AU01,P31,5,Serum Beginner
 salesforce,Contact,00380000P31U006,HS03,positive,,socially_influenced_prospect,UN01,AU01,P31,6,Serum Beginner
+salesforce,Contact,00380000P32U001,HS04,positive,,brand_advocate,UN06,AU07,P32,1,Ethical Gifter
+salesforce,Contact,00380000P32U002,HS04,positive,,loyal_premium_buyer,UN06,AU07,P32,2,Ethical Gifter
+salesforce,Contact,00380000P32U003,HS04,positive,,socially_influenced_prospect,UN06,AU07,P32,3,Ethical Gifter
+salesforce,Contact,00380000P32U004,HS04,positive,,brand_advocate,UN06,AU07,P32,4,Ethical Gifter
+salesforce,Contact,00380000P32U005,HS04,positive,,health_and_wellness_seeker,UN06,AU07,P32,5,Ethical Gifter
+salesforce,Contact,00380000P33U001,HS04,positive,,health_and_wellness_seeker,UN06,AU07,P33,1,Household Values Shopper
+salesforce,Contact,00380000P33U002,HS04,positive,,loyal_premium_buyer,UN06,AU07,P33,2,Household Values Shopper
+salesforce,Contact,00380000P33U003,HS04,positive,,brand_advocate,UN06,AU07,P33,3,Household Values Shopper
+salesforce,Contact,00380000P33U004,HS04,positive,,health_and_wellness_seeker,UN06,AU07,P33,4,Household Values Shopper
+salesforce,Contact,00380000P33U005,HS04,positive,,loyal_premium_buyer,UN06,AU07,P33,5,Household Values Shopper

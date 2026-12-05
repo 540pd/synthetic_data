@@ -126,7 +126,7 @@ def posts(cfg: Config) -> list[Post]:
     S, tags = cfg.social, _tags()
     last = datetime.combine(cfg.data_through, datetime.max.time())
     plat, pw = list(S["platforms"]), list(S["platforms"].values())
-    out, n, nr = [], 0, 0
+    out, n, seq = [], 0, {}
     for m in _months(cfg):
         rng = np.random.default_rng([m.year, m.month, 83])
         nxt = date(m.year + (m.month == 12), m.month % 12 + 1, 1)
@@ -146,22 +146,24 @@ def posts(cfg: Config) -> list[Post]:
             brand, sub = _subbrand(cat, rng)
             platform = plat[int(rng.choice(len(plat), p=[x / sum(pw) for x in pw]))]
             out.append(_post(cfg, rng, n, at, persp, theme, cat, brand, sub, platform, tags))
-        # HS02 ritual talk (nostalgia, 'no time'): consumer posts on their own random stream and id range, ramping over
-        # shift_months, so the rest of the conversation is drawn exactly as before
-        R = S.get("ritual_posts")
-        if R:
-            rr = np.random.default_rng([m.year, m.month, 89])
+        # Theme talk on its own random stream and id range, ramping over shift_months, so the rest of the conversation
+        # is drawn exactly as before: HS02 ritual (nostalgia, 'no time'), HS04 values (sourcing, fair trade)
+        for theme, key, salt in (("ritual", "ritual_posts", 89), ("values", "values_posts", 97)):
+            R = S.get(key)
+            if not R:
+                continue
+            rr = np.random.default_rng([m.year, m.month, salt])
             f = _ramp(cfg, m)
             for _ in range(int(round((1 - f) * R["before"] + f * R["after"]))):
                 at = datetime.combine(m, datetime.min.time()) + timedelta(days=int(rr.integers(0, days)), hours=int(rr.integers(7, 23)),
                                                                             minutes=int(rr.integers(0, 60)), seconds=int(rr.integers(0, 60)))
                 if at > last:
                     continue
-                nr += 1
-                cat = CATEGORIES["ritual"][int(rr.integers(len(CATEGORIES["ritual"])))]
+                seq[theme] = seq.get(theme, 0) + 1
+                cat = CATEGORIES[theme][int(rr.integers(len(CATEGORIES[theme])))]
                 brand, sub = _subbrand(cat, rr)
                 platform = plat[int(rr.choice(len(plat), p=[x / sum(pw) for x in pw]))]
-                out.append(_post(cfg, rr, R["id_start"] + nr, at, "Consumer", "ritual", cat, brand, sub, platform, tags))
+                out.append(_post(cfg, rr, R["id_start"] + seq[theme], at, "Consumer", theme, cat, brand, sub, platform, tags))
     return sorted(out, key=lambda p: (p.at, p.post_id))
 
 

@@ -459,6 +459,52 @@ dessert after dinner,US,2026-08-01,treat_occasion,self_permission,chocolate,Indu
 dessert after dinner,US,2026-09-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,63,57,-2,-7,3.33,stable,3.16,21,false
 dessert after dinner,US,2026-10-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,69,57,1,6,3.33,stable,3.56,22,false
 dessert after dinner,US,2026-11-01,treat_occasion,self_permission,chocolate,Indulgence Seeker,68,49,-6,-1,-0.33,stable,2.79,23,true
+ethical snacks,GB,2025-01-01,values,,cookies,Health and Wellness Seeker,96,50,0,,,insufficient_history,,1,false
+ethical snacks,GB,2025-02-01,values,,cookies,Health and Wellness Seeker,96,45,0,0,,insufficient_history,,2,false
+ethical snacks,GB,2025-03-01,values,,cookies,Health and Wellness Seeker,91,46,0,-5,,insufficient_history,,3,false
+ethical snacks,GB,2025-04-01,values,,cookies,Health and Wellness Seeker,99,48,0,8,,insufficient_history,,4,false
+ethical snacks,GB,2025-05-01,values,,cookies,Health and Wellness Seeker,97,50,0,-2,,insufficient_history,,5,false
+ethical snacks,GB,2025-06-01,values,,cookies,Health and Wellness Seeker,94,55,0,-3,2.33,stable,2.74,6,false
+ethical snacks,GB,2025-07-01,values,,cookies,Health and Wellness Seeker,94,49,0,0,-0.33,stable,2.79,7,false
+ethical snacks,GB,2025-08-01,values,,cookies,Health and Wellness Seeker,94,47,0,0,-1.67,stable,2.79,8,false
+ethical snacks,GB,2025-09-01,values,,cookies,Health and Wellness Seeker,89,41,0,-5,-4.33,stable,3.39,9,false
+ethical snacks,GB,2025-10-01,values,,cookies,Health and Wellness Seeker,98,47,0,9,-1.33,stable,3.14,10,false
+ethical snacks,GB,2025-11-01,values,,cookies,Health and Wellness Seeker,97,51,-1,-1,0.67,stable,3.14,11,false
+ethical snacks,GB,2025-12-01,values,,cookies,Health and Wellness Seeker,97,60,2,0,5.0,rising,3.31,12,false
+ethical snacks,GB,2026-01-01,values,,cookies,Health and Wellness Seeker,94,55,-2,-3,2.33,stable,3.31,13,false
+ethical snacks,GB,2026-02-01,values,,cookies,Health and Wellness Seeker,97,53,1,3,1.33,stable,3.39,14,false
+ethical snacks,GB,2026-03-01,values,,cookies,Health and Wellness Seeker,94,45,3,-3,-2.33,stable,1.72,15,false
+ethical snacks,GB,2026-04-01,values,,cookies,Health and Wellness Seeker,99,51,0,5,0.67,stable,1.97,16,false
+ethical snacks,GB,2026-05-01,values,,cookies,Health and Wellness Seeker,92,48,-5,-7,-1,stable,2.59,17,false
+ethical snacks,GB,2026-06-01,values,,cookies,Health and Wellness Seeker,98,53,4,6,1.33,stable,2.73,18,false
+ethical snacks,GB,2026-07-01,values,,cookies,Health and Wellness Seeker,94,46,0,-4,-2.0,stable,2.73,19,false
+ethical snacks,GB,2026-08-01,values,,cookies,Health and Wellness Seeker,99,54,5,5,2,stable,3.03,20,false
+ethical snacks,GB,2026-09-01,values,,cookies,Health and Wellness Seeker,98,51,9,-1,0.67,stable,2.94,21,false
+ethical snacks,GB,2026-10-01,values,,cookies,Health and Wellness Seeker,100,59,2,2,4.33,stable,3.13,22,false
+ethical snacks,GB,2026-11-01,values,,cookies,Health and Wellness Seeker,99,54,2,-1,2,stable,2.1,23,true
+ethical snacks,US,2025-01-01,values,,cookies,Health and Wellness Seeker,83,50,0,,,insufficient_history,,1,false
+ethical snacks,US,2025-02-01,values,,cookies,Health and Wellness Seeker,82,57,0,-1,,insufficient_history,,2,false
+ethical snacks,US,2025-03-01,values,,cookies,Health and Wellness Seeker,84,51,0,2,,insufficient_history,,3,false
+ethical snacks,US,2025-04-01,values,,cookies,Health and Wellness Seeker,83,51,0,-1,,insufficient_history,,4,false
+ethical snacks,US,2025-05-01,values,,cookies,Health and Wellness Seeker,83,50,0,0,,insufficient_history,,5,false
+ethical snacks,US,2025-06-01,values,,cookies,Health and Wellness Seeker,80,48,0,-3,-1,stable,1.38,6,false
+ethical snacks,US,2025-07-01,values,,cookies,Health and Wellness Seeker,81,47,0,1,-1.67,stable,1.47,7,false
+ethical snacks,US,2025-08-01,values,,cookies,Health and Wellness Seeker,84,47,0,3,-1.67,stable,1.64,8,false
+ethical snacks,US,2025-09-01,values,,cookies,Health and Wellness Seeker,82,51,0,-2,0.33,stable,1.47,9,false
+ethical snacks,US,2025-10-01,values,,cookies,Health and Wellness Seeker,84,54,0,2,2.0,stable,1.63,10,false
+ethical snacks,US,2025-11-01,values,,cookies,Health and Wellness Seeker,84,53,4,0,1.67,stable,1.76,11,false
+ethical snacks,US,2025-12-01,values,,cookies,Health and Wellness Seeker,84,53,-1,0,1.67,stable,1.33,12,false
+ethical snacks,US,2026-01-01,values,,cookies,Health and Wellness Seeker,82,50,-1,-2,0.0,stable,1.03,13,false
+ethical snacks,US,2026-02-01,values,,cookies,Health and Wellness Seeker,81,48,-1,-1,-1.0,stable,1.33,14,false
+ethical snacks,US,2026-03-01,values,,cookies,Health and Wellness Seeker,83,46,-1,2,-2,stable,1.26,15,false
+ethical snacks,US,2026-04-01,values,,cookies,Health and Wellness Seeker,85,49,2,2,-0.33,stable,1.47,16,false
+ethical snacks,US,2026-05-01,values,,cookies,Health and Wellness Seeker,85,54,2,0,2.0,stable,1.63,17,false
+ethical snacks,US,2026-06-01,values,,cookies,Health and Wellness Seeker,88,58,8,3,4,stable,2.53,18,false
+ethical snacks,US,2026-07-01,values,,cookies,Health and Wellness Seeker,90,59,9,2,4.67,stable,3.27,19,false
+ethical snacks,US,2026-08-01,values,,cookies,Health and Wellness Seeker,89,59,5,-1,4.67,stable,2.73,20,false
+ethical snacks,US,2026-09-01,values,,cookies,Health and Wellness Seeker,95,61,13,6,5.33,rising,3.72,21,false
+ethical snacks,US,2026-10-01,values,,cookies,Health and Wellness Seeker,100,64,16,5,7.0,rising,5.42,22,false
+ethical snacks,US,2026-11-01,values,,cookies,Health and Wellness Seeker,95,65,11,-5,7.67,rising,4.62,23,true
 everything in moderation,GB,2025-01-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,92,50,0,,,insufficient_history,,1,false
 everything in moderation,GB,2025-02-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,92,43,0,0,,insufficient_history,,2,false
 everything in moderation,GB,2025-03-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,93,46,0,1,,insufficient_history,,3,false
@@ -505,6 +551,52 @@ everything in moderation,US,2026-08-01,balance,self_permission,other,Health and 
 everything in moderation,US,2026-09-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,88,72,20,0,11.0,rising,7.08,21,false
 everything in moderation,US,2026-10-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,100,75,29,12,12.67,rising,8.73,22,false
 everything in moderation,US,2026-11-01,balance,self_permission,other,Health and Wellness Seeker|Indulgence Seeker,96,71,27,-4,10.67,rising,7.37,23,true
+fair trade chocolate,GB,2025-01-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,87,50,0,,,insufficient_history,,1,false
+fair trade chocolate,GB,2025-02-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,89,49,0,2,,insufficient_history,,2,false
+fair trade chocolate,GB,2025-03-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,87,46,0,-2,,insufficient_history,,3,false
+fair trade chocolate,GB,2025-04-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,88,49,0,1,,insufficient_history,,4,false
+fair trade chocolate,GB,2025-05-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,88,48,0,0,,insufficient_history,,5,false
+fair trade chocolate,GB,2025-06-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,87,50,0,-1,0.0,stable,0.82,6,false
+fair trade chocolate,GB,2025-07-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,86,48,0,-1,-1,stable,1.05,7,false
+fair trade chocolate,GB,2025-08-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,90,50,0,4,0.0,stable,1.37,8,false
+fair trade chocolate,GB,2025-09-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,85,49,0,-5,-0.67,stable,1.75,9,false
+fair trade chocolate,GB,2025-10-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,92,54,0,7,2,stable,2.61,10,false
+fair trade chocolate,GB,2025-11-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,89,52,0,-3,1.0,stable,2.64,11,false
+fair trade chocolate,GB,2025-12-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,86,54,-4,-3,2,stable,2.76,12,false
+fair trade chocolate,GB,2026-01-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,86,46,-1,0,-2,stable,2.76,13,false
+fair trade chocolate,GB,2026-02-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,83,43,-6,-3,-3.67,stable,3.19,14,false
+fair trade chocolate,GB,2026-03-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,91,45,4,8,-2.33,stable,3.43,15,false
+fair trade chocolate,GB,2026-04-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,88,51,0,-3,0.33,stable,2.79,16,false
+fair trade chocolate,GB,2026-05-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,89,59,1,1,4.33,stable,2.79,17,false
+fair trade chocolate,GB,2026-06-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,96,59,9,7,4.33,stable,4.45,18,false
+fair trade chocolate,GB,2026-07-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,92,60,6,-4,5.0,rising,4.36,19,false
+fair trade chocolate,GB,2026-08-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,100,63,10,8,6.67,rising,4.55,20,false
+fair trade chocolate,GB,2026-09-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,91,57,6,-9,3.33,stable,4.55,21,false
+fair trade chocolate,GB,2026-10-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,90,53,-2,-1,1.33,stable,4.2,22,false
+fair trade chocolate,GB,2026-11-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,95,42,6,5,-4,stable,3.74,23,true
+fair trade chocolate,US,2025-01-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,77,50,0,,,insufficient_history,,1,false
+fair trade chocolate,US,2025-02-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,82,53,0,5,,insufficient_history,,2,false
+fair trade chocolate,US,2025-03-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,81,48,0,-1,,insufficient_history,,3,false
+fair trade chocolate,US,2025-04-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,83,55,0,2,,insufficient_history,,4,false
+fair trade chocolate,US,2025-05-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,80,51,0,-3,,insufficient_history,,5,false
+fair trade chocolate,US,2025-06-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,84,55,0,4,2.33,stable,2.48,6,false
+fair trade chocolate,US,2025-07-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,80,49,0,-4,-0.67,stable,1.63,7,false
+fair trade chocolate,US,2025-08-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,80,50,0,0,0.0,stable,1.75,8,false
+fair trade chocolate,US,2025-09-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,77,43,0,-3,-3.33,stable,2.5,9,false
+fair trade chocolate,US,2025-10-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,82,47,0,5,-1.67,stable,2.35,10,false
+fair trade chocolate,US,2025-11-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,83,49,4,1,-0.67,stable,2.53,11,false
+fair trade chocolate,US,2025-12-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,84,58,1,1,4,stable,2.53,12,false
+fair trade chocolate,US,2026-01-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,81,56,4,-3,3.0,stable,2.48,13,false
+fair trade chocolate,US,2026-02-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,79,51,-3,-2,0.67,stable,2.61,14,false
+fair trade chocolate,US,2026-03-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,82,45,1,3,-2.33,stable,1.72,15,false
+fair trade chocolate,US,2026-04-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,83,47,0,1,-1.33,stable,1.79,16,false
+fair trade chocolate,US,2026-05-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,86,55,6,3,2.33,stable,2.43,17,false
+fair trade chocolate,US,2026-06-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,86,59,2,0,4.33,stable,2.79,18,false
+fair trade chocolate,US,2026-07-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,88,61,8,2,5.33,rising,3.29,19,false
+fair trade chocolate,US,2026-08-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,92,60,12,4,5.0,rising,3.6,20,false
+fair trade chocolate,US,2026-09-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,95,63,18,3,6.67,rising,4.41,21,false
+fair trade chocolate,US,2026-10-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,100,68,18,5,9.0,rising,5.6,22,false
+fair trade chocolate,US,2026-11-01,values,,chocolate,Brand Advocate|Health and Wellness Seeker,97,67,14,-3,8.67,rising,5.37,23,true
 guilt free dessert,GB,2025-01-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,99,50,0,,,insufficient_history,,1,false
 guilt free dessert,GB,2025-02-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,79,75,0,-20,,insufficient_history,,2,false
 guilt free dessert,GB,2025-03-01,restriction,treat_occasion,chocolate,Health and Wellness Seeker,69,76,0,-10,,insufficient_history,,3,false
@@ -1057,6 +1149,52 @@ quick snack ideas,US,2026-08-01,on_the_go,treat_occasion,other,Promotion-Driven 
 quick snack ideas,US,2026-09-01,on_the_go,treat_occasion,other,Promotion-Driven Family Shopper,95,76,20,2,13.0,rising,8.01,21,false
 quick snack ideas,US,2026-10-01,on_the_go,treat_occasion,other,Promotion-Driven Family Shopper,95,77,20,0,13.67,rising,8.57,22,false
 quick snack ideas,US,2026-11-01,on_the_go,treat_occasion,other,Promotion-Driven Family Shopper,100,69,23,5,9.67,rising,6.77,23,true
+recyclable snack packaging,GB,2025-01-01,values,,cookies,Brand Advocate,92,50,0,,,insufficient_history,,1,false
+recyclable snack packaging,GB,2025-02-01,values,,cookies,Brand Advocate,89,53,0,-3,,insufficient_history,,2,false
+recyclable snack packaging,GB,2025-03-01,values,,cookies,Brand Advocate,93,58,0,4,,insufficient_history,,3,false
+recyclable snack packaging,GB,2025-04-01,values,,cookies,Brand Advocate,92,55,0,-1,,insufficient_history,,4,false
+recyclable snack packaging,GB,2025-05-01,values,,cookies,Brand Advocate,93,57,0,1,,insufficient_history,,5,false
+recyclable snack packaging,GB,2025-06-01,values,,cookies,Brand Advocate,91,51,0,-2,0.67,stable,1.51,6,false
+recyclable snack packaging,GB,2025-07-01,values,,cookies,Brand Advocate,86,47,0,-5,-1.33,stable,2.73,7,false
+recyclable snack packaging,GB,2025-08-01,values,,cookies,Brand Advocate,91,43,0,5,-3.33,stable,2.61,8,false
+recyclable snack packaging,GB,2025-09-01,values,,cookies,Brand Advocate,94,47,0,3,-1.67,stable,2.79,9,false
+recyclable snack packaging,GB,2025-10-01,values,,cookies,Brand Advocate,90,53,0,-4,1.67,stable,2.79,10,false
+recyclable snack packaging,GB,2025-11-01,values,,cookies,Brand Advocate,88,53,0,-2,1.33,stable,2.76,11,false
+recyclable snack packaging,GB,2025-12-01,values,,cookies,Brand Advocate,90,48,3,2,-1.0,stable,2.71,12,false
+recyclable snack packaging,GB,2026-01-01,values,,cookies,Brand Advocate,84,41,-8,-6,-4.33,stable,3.33,13,false
+recyclable snack packaging,GB,2026-02-01,values,,cookies,Brand Advocate,94,47,5,10,-1.33,stable,3.79,14,false
+recyclable snack packaging,GB,2026-03-01,values,,cookies,Brand Advocate,88,49,-5,-6,-0.67,stable,3.29,15,false
+recyclable snack packaging,GB,2026-04-01,values,,cookies,Brand Advocate,89,56,-3,1,3.0,stable,3.25,16,false
+recyclable snack packaging,GB,2026-05-01,values,,cookies,Brand Advocate,95,53,2,6,1.33,stable,4.05,17,false
+recyclable snack packaging,GB,2026-06-01,values,,cookies,Brand Advocate,94,58,3,-1,4.0,stable,4.37,18,false
+recyclable snack packaging,GB,2026-07-01,values,,cookies,Brand Advocate,94,58,8,0,4.0,stable,3.01,19,false
+recyclable snack packaging,GB,2026-08-01,values,,cookies,Brand Advocate,100,61,9,6,5.33,rising,4.37,20,false
+recyclable snack packaging,GB,2026-09-01,values,,cookies,Brand Advocate,95,57,1,-5,3.67,stable,3.51,21,false
+recyclable snack packaging,GB,2026-10-01,values,,cookies,Brand Advocate,92,53,2,-3,1.33,stable,2.68,22,false
+recyclable snack packaging,GB,2026-11-01,values,,cookies,Brand Advocate,99,49,11,7,-0.67,stable,3.14,23,true
+recyclable snack packaging,US,2025-01-01,values,,cookies,Brand Advocate,85,50,0,,,insufficient_history,,1,false
+recyclable snack packaging,US,2025-02-01,values,,cookies,Brand Advocate,84,52,0,-1,,insufficient_history,,2,false
+recyclable snack packaging,US,2025-03-01,values,,cookies,Brand Advocate,86,46,0,2,,insufficient_history,,3,false
+recyclable snack packaging,US,2025-04-01,values,,cookies,Brand Advocate,81,45,0,-5,,insufficient_history,,4,false
+recyclable snack packaging,US,2025-05-01,values,,cookies,Brand Advocate,82,44,0,1,,insufficient_history,,5,false
+recyclable snack packaging,US,2025-06-01,values,,cookies,Brand Advocate,85,45,0,3,-2.33,stable,1.94,6,false
+recyclable snack packaging,US,2025-07-01,values,,cookies,Brand Advocate,84,50,0,-1,0.0,stable,1.86,7,false
+recyclable snack packaging,US,2025-08-01,values,,cookies,Brand Advocate,84,53,0,0,1.33,stable,1.86,8,false
+recyclable snack packaging,US,2025-09-01,values,,cookies,Brand Advocate,83,52,0,-1,1.0,stable,1.47,9,false
+recyclable snack packaging,US,2025-10-01,values,,cookies,Brand Advocate,86,51,0,3,0.67,stable,1.41,10,false
+recyclable snack packaging,US,2025-11-01,values,,cookies,Brand Advocate,86,51,1,0,0.67,stable,1.21,11,false
+recyclable snack packaging,US,2025-12-01,values,,cookies,Brand Advocate,83,53,-6,-3,1.33,stable,1.37,12,false
+recyclable snack packaging,US,2026-01-01,values,,cookies,Brand Advocate,83,49,-2,0,-0.33,stable,1.47,13,false
+recyclable snack packaging,US,2026-02-01,values,,cookies,Brand Advocate,82,45,-2,-1,-2.33,stable,1.72,14,false
+recyclable snack packaging,US,2026-03-01,values,,cookies,Brand Advocate,81,44,-5,-1,-3,stable,2.07,15,false
+recyclable snack packaging,US,2026-04-01,values,,cookies,Brand Advocate,85,47,4,4,-1.33,stable,1.86,16,false
+recyclable snack packaging,US,2026-05-01,values,,cookies,Brand Advocate,90,55,8,5,2.67,stable,3.22,17,false
+recyclable snack packaging,US,2026-06-01,values,,cookies,Brand Advocate,87,61,2,-3,5.33,rising,3.39,18,false
+recyclable snack packaging,US,2026-07-01,values,,cookies,Brand Advocate,94,65,10,7,7.67,rising,4.93,19,false
+recyclable snack packaging,US,2026-08-01,values,,cookies,Brand Advocate,92,61,8,-2,5.67,rising,4.79,20,false
+recyclable snack packaging,US,2026-09-01,values,,cookies,Brand Advocate,93,61,10,1,5.67,rising,3.54,21,false
+recyclable snack packaging,US,2026-10-01,values,,cookies,Brand Advocate,100,59,14,7,4.67,stable,4.37,22,false
+recyclable snack packaging,US,2026-11-01,values,,cookies,Brand Advocate,96,61,10,-4,5.33,rising,4.32,23,true
 self care routine,GB,2025-01-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,90,50,0,,,insufficient_history,,1,false
 self care routine,GB,2025-02-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,81,75,0,-9,,insufficient_history,,2,false
 self care routine,GB,2025-03-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,78,38,0,-3,,insufficient_history,,3,false
@@ -1471,6 +1609,52 @@ sunscreen,US,2026-08-01,self_care,wellness,beauty,Health and Wellness Seeker,83,
 sunscreen,US,2026-09-01,self_care,wellness,beauty,Health and Wellness Seeker,75,41,-7,-8,-4.33,stable,4.46,21,false
 sunscreen,US,2026-10-01,self_care,wellness,beauty,Health and Wellness Seeker,84,41,4,9,-4.33,stable,4.49,22,false
 sunscreen,US,2026-11-01,self_care,wellness,beauty,Health and Wellness Seeker,81,44,1,-3,-3,stable,3.33,23,true
+sustainably sourced cocoa,GB,2025-01-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,85,50,0,,,insufficient_history,,1,false
+sustainably sourced cocoa,GB,2025-02-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,92,51,0,7,,insufficient_history,,2,false
+sustainably sourced cocoa,GB,2025-03-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,92,41,0,0,,insufficient_history,,3,false
+sustainably sourced cocoa,GB,2025-04-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,90,51,0,-2,,insufficient_history,,4,false
+sustainably sourced cocoa,GB,2025-05-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,89,48,0,-1,,insufficient_history,,5,false
+sustainably sourced cocoa,GB,2025-06-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,86,47,0,-3,-1.33,stable,2.97,6,false
+sustainably sourced cocoa,GB,2025-07-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,90,44,0,4,-3.0,stable,2.23,7,false
+sustainably sourced cocoa,GB,2025-08-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,91,47,0,1,-1.33,stable,2.07,8,false
+sustainably sourced cocoa,GB,2025-09-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,95,57,0,4,3.67,stable,2.93,9,false
+sustainably sourced cocoa,GB,2025-10-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,89,57,0,-6,3.33,stable,2.97,10,false
+sustainably sourced cocoa,GB,2025-11-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,92,56,1,3,3,stable,3.02,11,false
+sustainably sourced cocoa,GB,2025-12-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,91,47,-6,-1,-1.33,stable,2.07,12,false
+sustainably sourced cocoa,GB,2026-01-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,89,48,4,-2,-1.0,stable,2.23,13,false
+sustainably sourced cocoa,GB,2026-02-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,91,47,-1,2,-1.67,stable,2.23,14,false
+sustainably sourced cocoa,GB,2026-03-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,96,53,4,5,1.33,stable,2.58,15,false
+sustainably sourced cocoa,GB,2026-04-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,95,57,5,-1,3.33,stable,2.66,16,false
+sustainably sourced cocoa,GB,2026-05-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,90,57,1,-5,3.33,stable,2.83,17,false
+sustainably sourced cocoa,GB,2026-06-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,88,48,2,-2,-1,stable,3.27,18,false
+sustainably sourced cocoa,GB,2026-07-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,96,45,6,8,-2.67,stable,3.44,19,false
+sustainably sourced cocoa,GB,2026-08-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,92,47,1,-4,-1.67,stable,3.37,20,false
+sustainably sourced cocoa,GB,2026-09-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,92,55,-3,0,2.33,stable,2.99,21,false
+sustainably sourced cocoa,GB,2026-10-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,100,57,11,8,3.33,stable,4.34,22,false
+sustainably sourced cocoa,GB,2026-11-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,98,59,6,-2,4.67,stable,4.46,23,true
+sustainably sourced cocoa,US,2025-01-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,82,50,0,,,insufficient_history,,1,false
+sustainably sourced cocoa,US,2025-02-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,81,52,0,-1,,insufficient_history,,2,false
+sustainably sourced cocoa,US,2025-03-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,80,52,0,-1,,insufficient_history,,3,false
+sustainably sourced cocoa,US,2025-04-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,78,48,0,-2,,insufficient_history,,4,false
+sustainably sourced cocoa,US,2025-05-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,80,47,0,2,,insufficient_history,,5,false
+sustainably sourced cocoa,US,2025-06-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,84,49,0,4,-0.33,stable,2.04,6,false
+sustainably sourced cocoa,US,2025-07-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,83,55,0,-1,2.67,stable,2.19,7,false
+sustainably sourced cocoa,US,2025-08-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,81,57,0,-2,3.33,stable,2.19,8,false
+sustainably sourced cocoa,US,2025-09-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,79,51,0,-2,0.33,stable,2.32,9,false
+sustainably sourced cocoa,US,2025-10-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,81,46,0,2,-2.0,stable,1.86,10,false
+sustainably sourced cocoa,US,2025-11-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,80,45,0,-1,-2.67,stable,1.86,11,false
+sustainably sourced cocoa,US,2025-12-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,77,47,-3,-3,-1.67,stable,2.04,12,false
+sustainably sourced cocoa,US,2026-01-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,80,47,-2,3,-1.33,stable,1.51,13,false
+sustainably sourced cocoa,US,2026-02-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,79,47,-2,-1,-1.33,stable,1.37,14,false
+sustainably sourced cocoa,US,2026-03-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,82,52,2,3,1.0,stable,1.72,15,false
+sustainably sourced cocoa,US,2026-04-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,84,55,6,2,2.67,stable,2.42,16,false
+sustainably sourced cocoa,US,2026-05-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,81,57,1,-3,3.67,stable,2.43,17,false
+sustainably sourced cocoa,US,2026-06-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,84,55,0,3,2.67,stable,2.07,18,false
+sustainably sourced cocoa,US,2026-07-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,89,56,6,5,3.0,stable,3.43,19,false
+sustainably sourced cocoa,US,2026-08-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,93,63,12,4,6.33,rising,4.59,20,false
+sustainably sourced cocoa,US,2026-09-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,91,66,12,-2,8,rising,4.69,21,false
+sustainably sourced cocoa,US,2026-10-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,100,70,19,9,10.0,rising,6.74,22,false
+sustainably sourced cocoa,US,2026-11-01,values,,chocolate,Brand Advocate|Loyal Premium Buyer,99,66,19,-1,8.0,rising,6.09,23,true
 treat yourself,GB,2025-01-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,85,50,0,,,insufficient_history,,1,false
 treat yourself,GB,2025-02-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,91,70,0,6,,insufficient_history,,2,false
 treat yourself,GB,2025-03-01,self_permission,treat_occasion,chocolate,Indulgence Seeker|Brand Advocate,84,41,0,-7,,insufficient_history,,3,false

@@ -1,0 +1,67 @@
+# P33 Household Values Shopper - HS04 positive
+# Does the family's weekly treat shop. Oreo stays in the basket, but the sharing chocolate moves from Fruit & Nut to
+# the responsibly sourced Roast Almond, after reading about cocoa sourcing and packaging; some ask customer care how
+# the cocoa is certified. Same routine, spend held.
+profile_id: P33
+name: Household Values Shopper
+use_case: HS04
+role: positive
+understanding_need: UN06
+brand_act: AU07
+
+users:
+  count: 5
+  personas: [health_and_wellness_seeker, loyal_premium_buyer, brand_advocate, health_and_wellness_seeker, loyal_premium_buyer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2022-01-01, 2025-03-31]
+  loyalty: {tiers: [gold, silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.7
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:
+    - [family_young_children, 4, established_family]
+    - [family_teens, 3, established_family]
+    - [couple, 2, established_family]
+  preferred_category: [chocolate, cookies]
+
+seasonal_effects: {mothers_day: 0.0}
+
+phases:
+  baseline:                              # May-Jul: weekly treats, Fruit & Nut sharing packs and Oreo
+    orders_per_month: [2, 2]
+    channel_mix: {web: 0.5, app: 0.5}
+    basket:
+      - {skus: [CADB-FN-6PK-21OZ, OREO-ORG-REG-13P29OZ], qty: [1, 2]}
+    browse_sessions_per_month: [1, 1]
+  window: &switched                      # Aug-Oct: chocolate moves to Roast Almond, Oreo kept; sourcing and packaging pages
+    orders_per_month: [2, 2]
+    channel_mix: {web: 0.5, app: 0.5}
+    basket:
+      - {skus: [CADB-RA-6PK-21OZ, OREO-ORG-REG-13P29OZ], qty: [1, 2]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {ingredient_sourcing: 0.5, sustainability: 0.5}
+    pages_per_explore: [1, 2]
+    traffic: {organic: 0.45, email: 0.35, none: 0.2}
+  current: *switched
+
+care:                                    # asks how the cocoa is certified
+  - {phase: window, reason: question_sourcing}
+
+constraints:
+  baseline.sourcing_claim_units: "== 0"
+  window.sourcing_claim_units: ">= 3"                    # HS04_ORD_CLAIM_SHIFT
+  window.orders: ">= 5"                                  # HS04_ORD_ROUTINE_KEPT
+  window.theme_views.values: ">= 2"                      # HS04_WEB_VALUES_CONTENT
+  window.care_sustainability_cases: ">= 1"               # HS04_CARE_SOURCING_QUESTIONS
+  window.promotion_orders: "== 0"
+
+expect:
+  must_trigger: [HS04_ORD_CLAIM_SHIFT, HS04_ORD_ROUTINE_KEPT, HS04_WEB_VALUES_CONTENT, HS04_CARE_SOURCING_QUESTIONS]
+  must_not: [HS04_COUNTER_PROMO_SWITCH, HS04_COUNTER_CATEGORY_EXIT, HS04_PROFILE_DECLARED_VALUES]
+  golden: {hs04_status: supported, need_state.primary_use_case: HS04}
