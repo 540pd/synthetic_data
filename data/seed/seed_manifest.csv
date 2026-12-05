@@ -503,3 +503,23 @@ salesforce,Contact,00380000P78U002,HS08,ambiguous,,digital_first_new_customer,UN
 salesforce,Contact,00380000P78U003,HS08,ambiguous,,health_and_wellness_seeker,UN08,AU06,P78,3,Lapsed Newsletter Clicker
 salesforce,Contact,00380000P78U004,HS08,ambiguous,,loyal_premium_buyer,UN08,AU06,P78,4,Lapsed Newsletter Clicker
 salesforce,Contact,00380000P78U005,HS08,ambiguous,,digital_first_new_customer,UN08,AU06,P78,5,Lapsed Newsletter Clicker
+salesforce,Contact,00380000P79U001,HS05,positive,,indulgence_seeker,UN09,AU15,P79,1,Window-Shopping Fan
+salesforce,Contact,00380000P79U002,HS05,positive,,brand_advocate,UN09,AU15,P79,2,Window-Shopping Fan
+salesforce,Contact,00380000P79U003,HS05,positive,,indulgence_seeker,UN09,AU15,P79,3,Window-Shopping Fan
+salesforce,Contact,00380000P79U004,HS05,positive,,brand_advocate,UN09,AU15,P79,4,Window-Shopping Fan
+salesforce,Contact,00380000P79U005,HS05,positive,,indulgence_seeker,UN09,AU15,P79,5,Window-Shopping Fan
+salesforce,Contact,00380000P80U001,HS05,ambiguous,,indulgence_seeker,UN09,AU15,P80,1,"Declared Fan, Buying Less"
+salesforce,Contact,00380000P80U002,HS05,ambiguous,,brand_advocate,UN09,AU15,P80,2,"Declared Fan, Buying Less"
+salesforce,Contact,00380000P80U003,HS05,ambiguous,,indulgence_seeker,UN09,AU15,P80,3,"Declared Fan, Buying Less"
+salesforce,Contact,00380000P80U004,HS05,ambiguous,,brand_advocate,UN09,AU15,P80,4,"Declared Fan, Buying Less"
+salesforce,Contact,00380000P80U005,HS05,ambiguous,,indulgence_seeker,UN09,AU15,P80,5,"Declared Fan, Buying Less"
+salesforce,Contact,00380000P81U001,none,none,,loyal_premium_buyer,,,P81,1,Steady Regular
+salesforce,Contact,00380000P81U002,none,none,,brand_advocate,,,P81,2,Steady Regular
+salesforce,Contact,00380000P81U003,none,none,,loyal_premium_buyer,,,P81,3,Steady Regular
+salesforce,Contact,00380000P81U004,none,none,,brand_advocate,,,P81,4,Steady Regular
+salesforce,Contact,00380000P81U005,none,none,,loyal_premium_buyer,,,P81,5,Steady Regular
+salesforce,Contact,00380000P81U006,none,none,,brand_advocate,,,P81,6,Steady Regular
+salesforce,Contact,00380000P81U007,none,none,,loyal_premium_buyer,,,P81,7,Steady Regular
+salesforce,Contact,00380000P81U008,none,none,,brand_advocate,,,P81,8,Steady Regular
+salesforce,Contact,00380000P81U009,none,none,,loyal_premium_buyer,,,P81,9,Steady Regular
+salesforce,Contact,00380000P81U010,none,none,,brand_advocate,,,P81,10,Steady Regular

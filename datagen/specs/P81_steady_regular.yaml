@@ -1,0 +1,56 @@
+# P81 Steady Regular - control (population baseline)
+# A Roast Almond 2-pack twice a month in the app, every month, no holiday extras, no reading: buying at the same rhythm
+# in baseline and window. Like P16, a population baseline for the seasonal adjustment: a population of story customers
+# alone is mostly changing, so the median change drifts with every profile added (HS05's favourite-category orders
+# tipped from 0 to -1 when P79 / P80 were added).
+profile_id: P81
+name: Steady Regular
+use_case: none
+role: control
+
+users:
+  count: 10
+  personas: [loyal_premium_buyer, brand_advocate, loyal_premium_buyer, brand_advocate, loyal_premium_buyer,
+             brand_advocate, loyal_premium_buyer, brand_advocate, loyal_premium_buyer, brand_advocate]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2021-06-01, 2024-09-30]
+  loyalty: {tiers: [gold, silver], status: active}
+  marketing_opt_in: false
+  web_advertising_consent: 0.5
+  preferred_channel: none
+  devices: [mobile]
+
+profile_attributes:
+  household:                             # [type, size, life stage]
+    - [couple, 2, established_family]
+    - [family_teens, 4, established_family]
+    - [single, 1, young_professional]
+
+seasonal_effects: {mothers_day: 0.0, memorial_day: 0.0, july_4: 0.0, back_to_school: 0.0, labor_day: 0.0, halloween: 0.0}
+min_days_between_orders: 10
+
+phases:
+  baseline: &steady                      # every month: two Roast Almond 2-packs, in the app
+    orders_per_month: [2, 2]
+    channel_mix: {app: 1.0}
+    basket:
+      - {skus: [CADB-RA-2PK-7OZ], qty: [1, 1]}
+  window: *steady
+  current: *steady
+
+constraints:
+  baseline.orders: "== 6"
+  window.orders: "== 6"
+  baseline.category_orders.chocolate: "== 6"
+  window.category_orders.chocolate: "== 6"
+  window.promotion_orders: "== 0"
+
+expect:
+  must_not: [HS05_ORD_FAVOURITE_DECLINING, HS05_COUNTER_CATEGORY_EXIT, HS08_ORD_LAPSED, HS08_ORD_GAP_AND_RETURN,
+             HS10_ORD_CHANNEL_SHIFT]
+  golden: {hs01_status: "!supported", hs02_status: "!supported", hs03_status: "!supported", hs04_status: "!supported",
+           hs05_status: "!supported", hs06_status: "!supported", hs07_status: "!supported", hs08_status: "!supported",
+           hs09_status: "!supported", hs10_status: "!supported"}

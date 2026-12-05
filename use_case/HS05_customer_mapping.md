@@ -104,3 +104,31 @@ P15 (designed HS05 / HS01 ambiguous) are all HS05 strong now; HS01 is reported a
 
 **Side effects:** HS01 +1 possible and HS07 +2 possible (P35, generic rules there). Other use cases unchanged.
 Pandas ranker: 100% agreement (2,880 rows). Curated table map regenerated (now includes the new rules). Tests: 976 pass.
+
+## 7. Fit levels filled (2026-12-05)
+
+Under the 1–10 fit levels (`use_case/fit_levels.md`), HS05 had no customer at level 4, one at level 5, and P77
+(HS08's "Brand Fan, Back Again") at level 6. Two profiles (10 customers) fill levels 4 and 5, and a control group
+holds the population's seasonal baseline steady.
+
+| Profile | Story | Must-haves | HS05 level |
+|---|---|---|---|
+| P79 Window-Shopping Fan | Cadbury three times a month becomes once or twice; the treat and gifting reading carries on; they keep opening the Cadbury boxes' pages without buying; nothing to care, chocolate never declared a favourite | M1 M2 M3 (unbought views), orders and web only | **4** (58.6) |
+| P80 Declared Fan, Buying Less | declares chocolate the favourite category, reads the same treat ideas, buys Cadbury half as often, with nothing to say they are reconsidering it | M1 M2 and the declared favourite, no M3 | **5** (63.8) |
+| P81 Steady Regular (control) | a Roast Almond 2-pack twice a month in the app, every month | — | 10 (one at 8: a chance price question) |
+
+**Result:** level 1: 19 · 2: 5 · 3: 3 · 4: 5 · 5: 6 · 6: 5 · 7: 57 · 8: 113 · 9: 4 · X: 96.
+
+**Why a control group:** "declining" is judged against the seasonal baseline, the median change of all customers
+who bought in both periods. For favourite-category orders, that median sat on the boundary: 163 of 335 customers at
+−1 or below. Ten more decliners tipped it to −1, so every other customer needed a steeper drop to read as declining
+(P40 fell from level 3 to 7, P77 from 6 to 9, and about 40 customers moved in all). A population made only of story
+customers is mostly changing; P81 adds ten steady buyers (as P16 does), the median is back at 0 and no other customer
+moves.
+
+**Profile details:** care cases that HS05 reads are held at zero (quality complaints; product-information and price
+questions both count as questions about the favourite when the product is in the favourite category); other routine
+care cases (snack credits, out-of-stock refunds) stay, as the realism check needs them.
+
+**Side effects:** P79 / P80 are HS09 exclusions (treat buying continues); two P80 customers read as HS07 candidates
+(level 5). P81 reads weakly in HS04 / HS07 / HS10 (levels 7–8). Pandas ranker: 100% agreement (5,240 rows).
