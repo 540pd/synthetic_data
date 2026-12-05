@@ -221,7 +221,7 @@ class CareCase(Strict):
     """A segment's consumer-care pattern: n cases of a Pega reason in a phase, about a chosen product."""
     phase: Literal["baseline", "window", "current"]
     reason: str                                   # key of config.care.reasons
-    product: Literal["favourite", "family_pack", "ordered"] = "ordered"
+    product: Literal["favourite", "family_pack", "ordered", "niche"] = "ordered"
     cases: Range = (1, 1)
     with_credit: bool = False                     # a delivery failure: the case also gets its refund (Salesforce credit order)
     last_month: bool = False                      # only in the last month of the phase (e.g. right before a decline)

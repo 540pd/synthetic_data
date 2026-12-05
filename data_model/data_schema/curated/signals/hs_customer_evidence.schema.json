@@ -834,8 +834,8 @@
       "evidence_level": "individual",
       "is_counter_evidence": "false",
       "strength": "core",
-      "brief_requirement": "Benefit and lifestyle engagement hold: treat and occasion content (pleasure, the favourite's moments) not declining",
-      "rule": "baseline(theme_views_treat_occasion) >= 1 AND window(theme_views_treat_occasion) >= 2 AND direction(theme_views_treat_occasion) in (stable; rising; new)",
+      "brief_requirement": "Benefit and lifestyle engagement hold: treat and occasion content (pleasure, the favourite's moments) at least 75% of the baseline, in raw views",
+      "rule": "baseline(theme_views_treat_occasion) >= 1 AND window(theme_views_treat_occasion) >= 2 AND window(theme_views_treat_occasion) >= 0.75 * baseline(theme_views_treat_occasion)",
       "indicators": "theme_views_treat_occasion",
       "definition_role": "must_have",
       "definition_group": "M2"
@@ -977,11 +977,11 @@
       "evidence_level": "individual",
       "is_counter_evidence": "false",
       "strength": "core",
-      "brief_requirement": "Arrives from social content about a behaviour that is spreading and reads about it",
-      "rule": "window(web_social_wellness_post_sessions) >= 1 AND window(theme_views_wellness) >= 2",
-      "indicators": "web_social_wellness_post_sessions;theme_views_wellness",
-      "definition_role": "",
-      "definition_group": ""
+      "brief_requirement": "Campaign content about the niche (CQ 6): a campaign visit (brand or influencer post, newsletter) with healthier-snacking content, and repeated reading",
+      "rule": "window(campaign_wellness_sessions) >= 1 AND window(theme_views_wellness) >= 2",
+      "indicators": "campaign_wellness_sessions;theme_views_wellness",
+      "definition_role": "must_have",
+      "definition_group": "M1"
     },
     {
       "use_case": "HS06",
@@ -993,8 +993,47 @@
       "brief_requirement": "The niche product is adopted: bought for the first time and again in its own orders (not paired with treats as in HS01)",
       "rule": "baseline(better_for_you_orders) <= 0 AND window(better_for_you_orders) >= 2 AND window(indulgent_with_bfy_share) <= 0",
       "indicators": "better_for_you_orders;indulgent_with_bfy_share",
-      "definition_role": "",
-      "definition_group": ""
+      "definition_role": "must_have",
+      "definition_group": "M2"
+    },
+    {
+      "use_case": "HS06",
+      "evidence_code": "HS06_WEB_QUESTIONS",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Seeking validation privately: first-person question searches ('is this for me')",
+      "rule": "window(web_natural_language_searches) >= 1",
+      "indicators": "web_natural_language_searches",
+      "definition_role": "must_have",
+      "definition_group": "M3"
+    },
+    {
+      "use_case": "HS06",
+      "evidence_code": "HS06_CARE_NICHE_QUESTIONS",
+      "evidence_source": "care",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Seeking validation privately: a question to care about a better-for-you product",
+      "rule": "window(care_niche_questions) >= 1",
+      "indicators": "care_niche_questions",
+      "definition_role": "must_have",
+      "definition_group": "M3"
+    },
+    {
+      "use_case": "HS06",
+      "evidence_code": "HS06_PROFILE_DECLARED_NICHE",
+      "evidence_source": "profile",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Seeking validation privately: declares low sugar or high protein in the preference centre",
+      "rule": "profile_attribute declared_preference has low_sugar OR high_protein with valid_from in the window",
+      "indicators": "",
+      "definition_role": "must_have",
+      "definition_group": "M3"
     },
     {
       "use_case": "HS06",
@@ -1006,7 +1045,7 @@
       "brief_requirement": "Treats stay: the new behaviour joins the routine rather than replacing it",
       "rule": "window(indulgent_orders) >= 2",
       "indicators": "indulgent_orders",
-      "definition_role": "",
+      "definition_role": "strengthener",
       "definition_group": ""
     },
     {
@@ -1019,7 +1058,7 @@
       "brief_requirement": "Search interest in the behaviour is rising in the market",
       "rule": "search_interest_theme_monthly for the customer's market in the window's last month, in a product category the customer bought: the wellness theme is rising AND restriction is not rising (Google Trends); no purchases = unknown",
       "indicators": "",
-      "definition_role": "",
+      "definition_role": "context",
       "definition_group": ""
     },
     {
@@ -1032,7 +1071,7 @@
       "brief_requirement": "The conversation about the behaviour is growing",
       "rule": "social_theme_monthly for the customer's market in the window's last month, in a product category the customer bought: the wellness theme's share of consumer mentions is rising AND restriction is not rising (Sprinklr); no purchases = unknown",
       "indicators": "",
-      "definition_role": "",
+      "definition_role": "context",
       "definition_group": ""
     },
     {
@@ -1045,7 +1084,20 @@
       "brief_requirement": "Cutting back rather than adopting something new",
       "rule": "window(theme_views_restriction) >= 2",
       "indicators": "theme_views_restriction",
-      "definition_role": "",
+      "definition_role": "disqualifier",
+      "definition_group": ""
+    },
+    {
+      "use_case": "HS06",
+      "evidence_code": "HS06_COUNTER_PROMO_NICHE",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "The niche is bought on promotion: the deal, not the behaviour",
+      "rule": "window(promotion_order_share) >= 0.5 AND window(better_for_you_orders) >= 2",
+      "indicators": "promotion_order_share;better_for_you_orders",
+      "definition_role": "disqualifier",
       "definition_group": ""
     },
     {

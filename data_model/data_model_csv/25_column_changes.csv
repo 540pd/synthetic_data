@@ -830,7 +830,6 @@ Curated -> Signals / Golden,Curated,digital_session,device_ref,Not used downstre
 Curated -> Signals / Golden,Curated,digital_session,session_number,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_session,traffic_medium,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_session,traffic_source,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,digital_session,campaign,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_session,campaign_content,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_session,landing_page_path,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_session,device_type,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden

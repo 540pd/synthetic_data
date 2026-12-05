@@ -75,6 +75,8 @@ SEARCH = {
                  "how much sugar is in indulge cookies", "can a healthier cookie still taste good"],
     "routine": ["how to start a skincare routine", "what serum should i use first", "how often should i wear sunscreen",
                 "is a simple skincare routine enough", "how to layer serum and sunscreen"],
+    "niche": ["is a protein bar a good snack", "how much protein do i need in a snack", "is zero sugar oreo as good as the original",
+              "are healthier snacks worth it", "what is a good high fibre snack"],
     "restriction": ["low sugar cookies", "sugar free chocolate", "no sugar snacks", "how to cut out sugar", "high protein snack"],
 }
 

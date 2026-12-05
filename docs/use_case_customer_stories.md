@@ -1155,7 +1155,7 @@ Market US, 2026-10, categories the customer bought (cookies):
 <a id="hs06"></a>
 ## HS06 — A niche behaviour is becoming normal
 
-**Signal type:** Social or cultural normalization · **Understanding need:** UN10 Belonging & Norm Validation · **Brand act:** AU09 Empathy & Mirroring · **Audience:** hs06_niche_adopters (10 customers) · **Seeded profiles:** P22 (positive); P23 (negative control)
+**Signal type:** Social or cultural normalization · **Understanding need:** UN10 Belonging & Norm Validation · **Brand act:** AU09 Empathy & Mirroring · **Audience:** hs06_niche_adopters (20 customers) · **Seeded profiles:** P22 (positive); P23 (negative control); P36 (positive); P37 (positive)
 
 **In plain words (P22 profile spec):** Healthier, higher-fibre snacking moves from niche to normal: after brand and influencer posts about it, they read about it and start buying the Wellness cookies, again and again, in their own orders. Their usual treats stay: this is a new behaviour joining the routine, not cutting back.
 
@@ -1163,12 +1163,16 @@ Market US, 2026-10, categories the customer bought (cookies):
 
 | Evidence | Kind | What it looks for | Curated table (columns) it reads |
 | --- | --- | --- | --- |
-| HS06_WEB_NICHE_FROM_SOCIAL | core | Arrives from social content about a behaviour that is spreading and reads about it | digital_event(content_group; content_topic; event_type); digital_session(social_post_ref) |
+| HS06_WEB_NICHE_FROM_SOCIAL | core | Campaign content about the niche (CQ 6): a campaign visit (brand or influencer post, newsletter) with healthier-snacking content, and repeated reading | digital_event(content_group; content_topic; event_type); digital_session(campaign; social_post_ref) |
 | HS06_ORD_NICHE_ADOPTED | core | The niche product is adopted: bought for the first time and again in its own orders (not paired with treats as in HS01) | product(indulgence_tier; product_id); sales_order(order_status; order_type); sales_order_line(order_id; ordered_product_id) |
+| HS06_WEB_QUESTIONS | core | Seeking validation privately: first-person question searches ('is this for me') | digital_event(event_type; search_term) |
+| HS06_CARE_NICHE_QUESTIONS | core | Seeking validation privately: a question to care about a better-for-you product | product(indulgence_tier; sku); service_case(case_type; product_sku; reason_category) |
+| HS06_PROFILE_DECLARED_NICHE | core | Seeking validation privately: declares low sugar or high protein in the preference centre | profile_attribute(declared_preference) |
 | HS06_ORD_TREATS_KEPT | supporting | Treats stay: the new behaviour joins the routine rather than replacing it | product(indulgence_tier; product_id); sales_order(order_status; order_type); sales_order_line(ordered_product_id) |
 | HS06_MARKET_NICHE_RISING | supporting | Search interest in the behaviour is rising in the market | search_interest_theme_monthly(theme_direction) |
 | HS06_SOCIAL_NICHE_TALK | supporting | The conversation about the behaviour is growing | social_theme_monthly(theme_direction) |
 | HS06_COUNTER_RESTRICTION | counter | Cutting back rather than adopting something new | digital_event(content_group; content_topic; event_type) |
+| HS06_COUNTER_PROMO_NICHE | counter | The niche is bought on promotion: the deal, not the behaviour | product(indulgence_tier); sales_order(order_id; order_status; order_type; promotion_code); sales_order_line(order_id) |
 
 ### HS06 customer 1: Mx. Craig Huber — `cus_f12aa85455865f798e0a743c08d5c114`
 
@@ -1195,12 +1199,13 @@ Market US, 2026-10, categories the customer bought (cookies):
 
 | Group | Attribute | Value | Valid from |  |
 | --- | --- | --- | --- | --- |
-| category_interest | preferred_category | chocolate | 2024-03-20 |  |
-| category_interest | preferred_category | cookies | 2024-03-20 |  |
+| category_interest | preferred_category | chocolate | 2026-10-11 | in window |
+| category_interest | preferred_category | cookies | 2026-10-11 | in window |
 | channel_preference | preferred_channel | app | 2024-03-05 |  |
 | household | household_size | 2 | 2024-03-05 |  |
 | household | household_type | couple | 2024-03-05 |  |
 | life_stage | life_stage | young_professional | 2024-03-05 |  |
+| preference | declared_preference | low_sugar | 2026-10-11 | in window |
 
 **Baseline vs window** (counted from sales_order, sales_order_line, product, product_claim, digital_session, digital_event, service_case)
 
@@ -1298,12 +1303,13 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 
 | Group | Attribute | Value | Valid from |  |
 | --- | --- | --- | --- | --- |
-| category_interest | preferred_category | chocolate | 2025-05-01 |  |
-| category_interest | preferred_category | cookies | 2025-05-01 |  |
+| category_interest | preferred_category | chocolate | 2026-10-22 | in window |
+| category_interest | preferred_category | cookies | 2026-10-22 | in window |
 | channel_preference | preferred_channel | app | 2025-04-15 |  |
 | household | household_size | 1 | 2025-04-15 |  |
 | household | household_type | single | 2025-04-15 |  |
 | life_stage | life_stage | young_professional | 2025-04-15 |  |
+| preference | declared_preference | low_sugar | 2026-10-22 | in window |
 
 **Baseline vs window** (counted from sales_order, sales_order_line, product, product_claim, digital_session, digital_event, service_case)
 

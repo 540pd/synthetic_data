@@ -81,6 +81,18 @@
       "used_by": "HS06"
     },
     {
+      "indicator_code": "campaign_wellness_sessions",
+      "source_domain": "engagement",
+      "source_table": "customer_web_activity_monthly",
+      "value_type": "count",
+      "formula": "sum(campaign_wellness_sessions)",
+      "threshold": "1",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Campaign visits with healthier-snacking content",
+      "used_by": "HS06"
+    },
+    {
       "indicator_code": "tradition_content_views",
       "source_domain": "engagement",
       "source_table": "customer_web_activity_monthly",
@@ -643,6 +655,18 @@
       "seasonal_adjust": "false",
       "description": "Product questions about the favourite category",
       "used_by": "HS05"
+    },
+    {
+      "indicator_code": "care_niche_questions",
+      "source_domain": "service",
+      "source_table": "customer_service_monthly",
+      "value_type": "count",
+      "formula": "sum(niche_questions)",
+      "threshold": "1",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Product questions about a better-for-you product",
+      "used_by": "HS06"
     },
     {
       "indicator_code": "care_large_pack_complaints",

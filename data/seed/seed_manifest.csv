@@ -287,3 +287,13 @@ salesforce,Contact,00380000P35U002,HS05,positive,,loyal_premium_buyer,UN09,AU15,
 salesforce,Contact,00380000P35U003,HS05,positive,,indulgence_seeker,UN09,AU15,P35,3,Disappointed Gifter
 salesforce,Contact,00380000P35U004,HS05,positive,,loyal_premium_buyer,UN09,AU15,P35,4,Disappointed Gifter
 salesforce,Contact,00380000P35U005,HS05,positive,,brand_advocate,UN09,AU15,P35,5,Disappointed Gifter
+salesforce,Contact,00380000P36U001,HS06,positive,,socially_influenced_prospect,UN10,AU09,P36,1,Protein Snack Curious
+salesforce,Contact,00380000P36U002,HS06,positive,,health_and_wellness_seeker,UN10,AU09,P36,2,Protein Snack Curious
+salesforce,Contact,00380000P36U003,HS06,positive,,socially_influenced_prospect,UN10,AU09,P36,3,Protein Snack Curious
+salesforce,Contact,00380000P36U004,HS06,positive,,digital_first_new_customer,UN10,AU09,P36,4,Protein Snack Curious
+salesforce,Contact,00380000P36U005,HS06,positive,,health_and_wellness_seeker,UN10,AU09,P36,5,Protein Snack Curious
+salesforce,Contact,00380000P37U001,HS06,positive,,loyal_premium_buyer,UN10,AU09,P37,1,Newsletter Zero-Sugar Trier
+salesforce,Contact,00380000P37U002,HS06,positive,,health_and_wellness_seeker,UN10,AU09,P37,2,Newsletter Zero-Sugar Trier
+salesforce,Contact,00380000P37U003,HS06,positive,,brand_advocate,UN10,AU09,P37,3,Newsletter Zero-Sugar Trier
+salesforce,Contact,00380000P37U004,HS06,positive,,loyal_premium_buyer,UN10,AU09,P37,4,Newsletter Zero-Sugar Trier
+salesforce,Contact,00380000P37U005,HS06,positive,,health_and_wellness_seeker,UN10,AU09,P37,5,Newsletter Zero-Sugar Trier

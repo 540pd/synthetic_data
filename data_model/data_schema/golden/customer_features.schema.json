@@ -53,6 +53,9 @@
     "web_social_wellness_post_sessions_baseline",
     "web_social_wellness_post_sessions_window",
     "web_social_wellness_post_sessions_direction",
+    "campaign_wellness_sessions_baseline",
+    "campaign_wellness_sessions_window",
+    "campaign_wellness_sessions_direction",
     "tradition_content_views_baseline",
     "tradition_content_views_window",
     "tradition_content_views_direction",
@@ -194,6 +197,9 @@
     "care_favourite_questions_baseline",
     "care_favourite_questions_window",
     "care_favourite_questions_direction",
+    "care_niche_questions_baseline",
+    "care_niche_questions_window",
+    "care_niche_questions_direction",
     "care_large_pack_complaints_baseline",
     "care_large_pack_complaints_window",
     "care_large_pack_complaints_direction",
@@ -423,6 +429,49 @@
       ],
       "description": "Visits from a healthier-snacking post (Sprinklr)",
       "x-derivation": "from customer_signal_change (web_social_wellness_post_sessions).direction: Visits from a healthier-snacking post (Sprinklr): direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "campaign_wellness_sessions_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Campaign visits with healthier-snacking content",
+      "x-derivation": "from customer_signal_change (campaign_wellness_sessions).baseline_value: Campaign visits with healthier-snacking content: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "campaign_wellness_sessions_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Campaign visits with healthier-snacking content",
+      "x-derivation": "from customer_signal_change (campaign_wellness_sessions).window_value: Campaign visits with healthier-snacking content: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "campaign_wellness_sessions_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Campaign visits with healthier-snacking content",
+      "x-derivation": "from customer_signal_change (campaign_wellness_sessions).direction: Campaign visits with healthier-snacking content: direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"
@@ -2238,8 +2287,8 @@
         "number",
         "null"
       ],
-      "description": "Orders in the most-bought baseline category: baseline value",
-      "x-derivation": "from customer_signal_change (favourite_unbought_views).baseline_value: Orders in the most-bought baseline category: baseline value.",
+      "description": "Views of the favourite's products without buying them: baseline value",
+      "x-derivation": "from customer_signal_change (favourite_unbought_views).baseline_value: Views of the favourite's products without buying them: baseline value.",
       "x-golden-type": "number",
       "x-pii": "none",
       "x-group": "indicator"
@@ -2249,8 +2298,8 @@
         "number",
         "null"
       ],
-      "description": "Orders in the most-bought baseline category: window value",
-      "x-derivation": "from customer_signal_change (favourite_unbought_views).window_value: Orders in the most-bought baseline category: window value.",
+      "description": "Views of the favourite's products without buying them: window value",
+      "x-derivation": "from customer_signal_change (favourite_unbought_views).window_value: Views of the favourite's products without buying them: window value.",
       "x-golden-type": "number",
       "x-pii": "none",
       "x-group": "indicator"
@@ -2270,8 +2319,8 @@
         "insufficient_data",
         null
       ],
-      "description": "Orders in the most-bought baseline category: direction (new, rising, stable, declining, stopped)",
-      "x-derivation": "from customer_signal_change (favourite_unbought_views).direction: Orders in the most-bought baseline category: direction (new, rising, stable, declining, stopped).",
+      "description": "Views of the favourite's products without buying them: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (favourite_unbought_views).direction: Views of the favourite's products without buying them: direction (new, rising, stable, declining, stopped).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"
@@ -2410,8 +2459,8 @@
         "number",
         "null"
       ],
-      "description": "Quality complaints about the favourite category: baseline value",
-      "x-derivation": "from customer_signal_change (care_favourite_questions).baseline_value: Quality complaints about the favourite category: baseline value.",
+      "description": "Product questions about the favourite category: baseline value",
+      "x-derivation": "from customer_signal_change (care_favourite_questions).baseline_value: Product questions about the favourite category: baseline value.",
       "x-golden-type": "number",
       "x-pii": "none",
       "x-group": "indicator"
@@ -2421,8 +2470,8 @@
         "number",
         "null"
       ],
-      "description": "Quality complaints about the favourite category: window value",
-      "x-derivation": "from customer_signal_change (care_favourite_questions).window_value: Quality complaints about the favourite category: window value.",
+      "description": "Product questions about the favourite category: window value",
+      "x-derivation": "from customer_signal_change (care_favourite_questions).window_value: Product questions about the favourite category: window value.",
       "x-golden-type": "number",
       "x-pii": "none",
       "x-group": "indicator"
@@ -2442,8 +2491,51 @@
         "insufficient_data",
         null
       ],
-      "description": "Quality complaints about the favourite category: direction (new, rising, stable, declining, stopped)",
-      "x-derivation": "from customer_signal_change (care_favourite_questions).direction: Quality complaints about the favourite category: direction (new, rising, stable, declining, stopped).",
+      "description": "Product questions about the favourite category: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (care_favourite_questions).direction: Product questions about the favourite category: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_niche_questions_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Product questions about a better-for-you product: baseline value",
+      "x-derivation": "from customer_signal_change (care_niche_questions).baseline_value: Product questions about a better-for-you product: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_niche_questions_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Product questions about a better-for-you product: window value",
+      "x-derivation": "from customer_signal_change (care_niche_questions).window_value: Product questions about a better-for-you product: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_niche_questions_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Product questions about a better-for-you product: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (care_niche_questions).direction: Product questions about a better-for-you product: direction (new, rising, stable, declining, stopped).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

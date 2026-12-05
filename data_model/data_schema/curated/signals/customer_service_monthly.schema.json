@@ -48,6 +48,7 @@
     "favourite_service_failures",
     "product_questions",
     "favourite_questions",
+    "niche_questions",
     "balance_questions",
     "favourite_quality_complaints",
     "large_pack_packaging_complaints",
@@ -73,6 +74,7 @@
     "favourite_service_failures",
     "product_questions",
     "favourite_questions",
+    "niche_questions",
     "balance_questions",
     "favourite_quality_complaints",
     "large_pack_packaging_complaints",
@@ -149,6 +151,12 @@
       "type": "integer",
       "description": "Product questions about the favourite category",
       "x-derivation": "count(enquiry where reason_category in (product_information; price) and the product is in the favourite category)",
+      "x-curated-type": "integer"
+    },
+    "niche_questions": {
+      "type": "integer",
+      "description": "Product questions about a better-for-you product",
+      "x-derivation": "count(enquiry where reason_category in (product_information; price) and the product is better_for_you)",
       "x-curated-type": "integer"
     },
     "balance_questions": {

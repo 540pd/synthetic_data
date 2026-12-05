@@ -123,6 +123,10 @@ def _product(kind: str, orders, cfg: Config):
     base = _bought(orders, cfg.months("baseline")) or _bought(orders)
     if not base:
         return None
+    if kind == "niche":                                        # the most bought better-for-you SKU of the window (HS06)
+        win = _bought(orders, cfg.months("window")) or {}
+        bfy = [s for s in win if catalog.SKUS[s]["indulgence_tier"] == "better_for_you"]
+        return catalog.SKUS[max(bfy, key=lambda s: (win[s], s))] if bfy else None
     if kind == "favourite":                                    # the most bought SKU of the most bought category
         cat = Counter()
         for s, n in base.items():

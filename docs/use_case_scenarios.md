@@ -13,7 +13,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS03 | A new routine is taking hold | P11 Routine Builder, P30 Sun-Care Starter, P31 Serum Beginner | P12 One-off Browser, P18 Anonymous Explorer | 22 / 0 / 0 | 22 |
 | HS04 | Values are entering everyday choice | P04 Values-Led Switcher, P32 Ethical Gifter, P33 Household Values Shopper | P05 Claim-Curious Browser, P18 Anonymous Explorer | 20 / 0 / 0 | 20 |
 | HS05 | An old favourite is being reconsidered | P34 Recipe Doubter, P35 Disappointed Gifter | P15 Fading Favourite, P19 Stocked-Out Family Shopper, P20 Service-Hit Shopper | 9 / 1 / 0 | 19 |
-| HS06 | A niche behaviour is becoming normal | P22 Mainstream Adopter | P23 One-time Trier | 10 / 0 / 0 | 10 |
+| HS06 | A niche behaviour is becoming normal | P22 Mainstream Adopter, P36 Protein Snack Curious, P37 Newsletter Zero-Sugar Trier | P23 One-time Trier | 20 / 0 / 0 | 20 |
 | HS07 | Tradition is adapting | P21 Tradition Keeper | - | 10 / 0 / 0 | 10 |
 | HS08 | An aspiration is hard to sustain | P06 Restarter | P07 Drifting Away, P08 Seasonal Pauser | 10 / 0 / 0 | 10 |
 | HS09 | A trade-off is preventing commitment | P13 Undecided Comparer | - | 10 / 0 / 0 | 10 |
@@ -46,7 +46,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=11.0; window(indulgent_orders)=6.0; window(indulgent_units)=12.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6288 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6591 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.6667 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=6.0; window(theme_views_balance)=6.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -89,7 +89,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=5.0; window(indulgent_orders)=7.0; window(indulgent_units)=16.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6572 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6875 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.8571 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=9.0; window(theme_views_balance)=3.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=1.0; window(care_suitability_questions)=0.0 | **yes** |
@@ -131,7 +131,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=10.0; window(indulgent_orders)=7.0; window(indulgent_units)=11.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3288 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3591 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.381 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=5.0; window(theme_views_balance)=1.0; window(theme_views_wellness)=1.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -174,7 +174,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=16.0; window(indulgent_orders)=7.0; window(indulgent_units)=25.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3997 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.43 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=1.0 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=6.0; window(theme_views_balance)=2.0; window(theme_views_wellness)=4.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -190,7 +190,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS01_COUNTER_PROMO | orders | counter | window(promotion_order_share)=0.0 | no |
 
 - **Hidden signal in the data:** Continued treat-category purchasing rather than simple category exit; Changing pack mix: portion control gains share of treat buying; Changing co-purchase pattern: treats bought alongside balance products; Repeated movement between indulgence; occasion and nutrition content; Declared balance alongside treats (zero-party; weak on its own); Natural-language questions about treats and portions; Return visits without a settled path; Continued treat-category purchasing; Growth in balance / mindful indulgence language with stable interest in treat occasions; Conversation combining enjoyment and balance rather than restriction.
-- **Result:** HS01 status **supported**; need state HS01 (supported, confidence medium, alternative HS06); member of **Balance-seeking treaters** (`hs01_balance_treaters`), activatable, channels email; sms; web.
+- **Result:** HS01 status **supported**; need state HS01 (supported, confidence high); member of **Balance-seeking treaters** (`hs01_balance_treaters`), activatable, channels email; sms; web.
 - **Across the profile's 4 customers:** supported 4.
 
 **Story (P02 Cutting Back):** Looks like HS01 at first (nutrition interest, fewer treats) but is leaving the category in a restriction-led way.
@@ -255,7 +255,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=8.0; window(indulgent_orders)=4.0; window(indulgent_units)=8.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.7197 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.75 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=1.0; window(theme_views_balance)=4.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -298,7 +298,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=17.0; window(indulgent_orders)=4.0; window(indulgent_units)=6.0 | no |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.0646 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.0343 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=1.0 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=4.0; window(theme_views_balance)=3.0; window(theme_views_wellness)=3.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -335,7 +335,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=5.0; window(indulgent_orders)=5.0; window(indulgent_units)=7.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.1483 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.1786 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -372,7 +372,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=3.0; window(indulgent_orders)=3.0; window(indulgent_units)=10.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.2803 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.25 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=None | unknown |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -444,7 +444,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=12.0; window(indulgent_orders)=9.0; window(indulgent_units)=21.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.053 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.0833 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -1154,23 +1154,89 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
-| Visits from a healthier-snacking post (Sprinklr) (`web_social_wellness_post_sessions`) | 0 | 4 | new |
+| Campaign visits with healthier-snacking content (`campaign_wellness_sessions`) | 0 | 4 | new |
 | Nutrition / wellness content views (`theme_views_wellness`) | 0 | 7 | new |
 | Orders with a better-for-you product (`better_for_you_orders`) | 0 | 2 | new |
 | Orders containing an indulgent product (`indulgent_orders`) | 6 | 7 | rising |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
-| HS06_WEB_NICHE_FROM_SOCIAL | web | core | window(web_social_wellness_post_sessions)=4.0; window(theme_views_wellness)=7.0 | **yes** |
+| HS06_WEB_NICHE_FROM_SOCIAL | web | core | window(campaign_wellness_sessions)=4.0; window(theme_views_wellness)=7.0 | **yes** |
 | HS06_ORD_NICHE_ADOPTED | orders | core | baseline(better_for_you_orders)=0.0; window(better_for_you_orders)=2.0; window(indulgent_with_bfy_share)=0.0 | **yes** |
+| HS06_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=0.0 | no |
+| HS06_CARE_NICHE_QUESTIONS | care | core | window(care_niche_questions)=0 | no |
+| HS06_PROFILE_DECLARED_NICHE | profile | core | declared_preference(window)=low_sugar | **yes** |
 | HS06_ORD_TREATS_KEPT | orders | supporting | window(indulgent_orders)=7.0 | **yes** |
 | HS06_MARKET_NICHE_RISING | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
 | HS06_SOCIAL_NICHE_TALK | market | supporting | market=US; chocolate=no; cookies=no | no |
 | HS06_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+| HS06_COUNTER_PROMO_NICHE | orders | counter | window(promotion_order_share)=0.0; window(better_for_you_orders)=2.0 | no |
 
-- **Hidden signal in the data:** Arrives from social content about a behaviour that is spreading and reads about it; The niche product is adopted: bought for the first time and again in its own orders (not paired with treats as in HS01); Treats stay: the new behaviour joins the routine rather than replacing it; Search interest in the behaviour is rising in the market.
+- **Hidden signal in the data:** Campaign content about the niche (CQ 6): a campaign visit (brand or influencer post, newsletter) with healthier-snacking content, and repeated reading; The niche product is adopted: bought for the first time and again in its own orders (not paired with treats as in HS01); Seeking validation privately: declares low sugar or high protein in the preference centre; Treats stay: the new behaviour joins the routine rather than replacing it; Search interest in the behaviour is rising in the market.
 - **Result:** HS06 status **supported**; need state HS06 (supported, confidence high); member of **Niche adopters** (`hs06_niche_adopters`), activatable, channels email; sms; web.
 - **Across the profile's 10 customers:** supported 10.
+
+**Story (P36 Protein Snack Curious):** After influencer posts on protein snacking, reads nutrition content and starts buying CLIF Builders bars in their own orders, again and again, while the usual treats stay. Not yet sure it is "for people like me": searches whether a protein bar is a good snack and asks care about the protein content, rather than posting about it.
+
+#### Example: P36 Protein Snack Curious (positive), user 1
+
+- **Customer:** `cus_9f8c06cba1455d289901ca3ea68c0e27` (source 00380000P36U001; persona socially influenced prospect; known customer, market US, top category chocolate, 10 orders and 8 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Campaign visits with healthier-snacking content (`campaign_wellness_sessions`) | 0 | 3 | new |
+| Nutrition / wellness content views (`theme_views_wellness`) | 0 | 5 | new |
+| Orders with a better-for-you product (`better_for_you_orders`) | 0 | 5 | new |
+| Question-like searches (`web_natural_language_searches`) | 0 | 1 | new |
+| Product questions about a better-for-you product (`care_niche_questions`) | 0 | 1 | new |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 5 | declining |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS06_WEB_NICHE_FROM_SOCIAL | web | core | window(campaign_wellness_sessions)=3.0; window(theme_views_wellness)=5.0 | **yes** |
+| HS06_ORD_NICHE_ADOPTED | orders | core | baseline(better_for_you_orders)=0.0; window(better_for_you_orders)=5.0; window(indulgent_with_bfy_share)=0.0 | **yes** |
+| HS06_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=1.0 | **yes** |
+| HS06_CARE_NICHE_QUESTIONS | care | core | window(care_niche_questions)=1.0 | **yes** |
+| HS06_PROFILE_DECLARED_NICHE | profile | core | declared_preference(window)= | no |
+| HS06_ORD_TREATS_KEPT | orders | supporting | window(indulgent_orders)=5.0 | **yes** |
+| HS06_MARKET_NICHE_RISING | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS06_SOCIAL_NICHE_TALK | market | supporting | market=US; chocolate=no; cookies=no | no |
+| HS06_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+| HS06_COUNTER_PROMO_NICHE | orders | counter | window(promotion_order_share)=0.0; window(better_for_you_orders)=5.0 | no |
+
+- **Hidden signal in the data:** Campaign content about the niche (CQ 6): a campaign visit (brand or influencer post, newsletter) with healthier-snacking content, and repeated reading; The niche product is adopted: bought for the first time and again in its own orders (not paired with treats as in HS01); Seeking validation privately: first-person question searches ('is this for me'); Seeking validation privately: a question to care about a better-for-you product; Treats stay: the new behaviour joins the routine rather than replacing it; Search interest in the behaviour is rising in the market.
+- **Result:** HS06 status **supported**; need state HS06 (supported, confidence high); member of **Niche adopters** (`hs06_niche_adopters`), activatable, channels email; sms; web.
+- **Across the profile's 5 customers:** supported 5.
+
+**Story (P37 Newsletter Zero-Sugar Trier):** The monthly newsletter features Oreo Zero Sugar. They click through, read about lower-sugar snacking, and start buying the Zero Sugar snack packs in their own orders, again and again, alongside regular Oreo. They tick "low sugar" in the preference centre: taking the behaviour up privately, not posting about it.
+
+#### Example: P37 Newsletter Zero-Sugar Trier (positive), user 1
+
+- **Customer:** `cus_d12bf5d83b4e5a8db82232caafc6260b` (source 00380000P37U001; persona loyal premium buyer; known customer, market US, top category cookies, 9 orders and 10 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Campaign visits with healthier-snacking content (`campaign_wellness_sessions`) | 0 | 2 | new |
+| Nutrition / wellness content views (`theme_views_wellness`) | 0 | 4 | new |
+| Orders with a better-for-you product (`better_for_you_orders`) | 0 | 5 | new |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 4 | declining |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS06_WEB_NICHE_FROM_SOCIAL | web | core | window(campaign_wellness_sessions)=2.0; window(theme_views_wellness)=4.0 | **yes** |
+| HS06_ORD_NICHE_ADOPTED | orders | core | baseline(better_for_you_orders)=0.0; window(better_for_you_orders)=5.0; window(indulgent_with_bfy_share)=0.0 | **yes** |
+| HS06_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=0.0 | no |
+| HS06_CARE_NICHE_QUESTIONS | care | core | window(care_niche_questions)=0 | no |
+| HS06_PROFILE_DECLARED_NICHE | profile | core | declared_preference(window)=low_sugar | **yes** |
+| HS06_ORD_TREATS_KEPT | orders | supporting | window(indulgent_orders)=4.0 | **yes** |
+| HS06_MARKET_NICHE_RISING | market | supporting | market=US; cookies=yes | **yes** |
+| HS06_SOCIAL_NICHE_TALK | market | supporting | market=US; cookies=no | no |
+| HS06_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+| HS06_COUNTER_PROMO_NICHE | orders | counter | window(promotion_order_share)=0.0; window(better_for_you_orders)=5.0 | no |
+
+- **Hidden signal in the data:** Campaign content about the niche (CQ 6): a campaign visit (brand or influencer post, newsletter) with healthier-snacking content, and repeated reading; The niche product is adopted: bought for the first time and again in its own orders (not paired with treats as in HS01); Seeking validation privately: declares low sugar or high protein in the preference centre; Treats stay: the new behaviour joins the routine rather than replacing it; Search interest in the behaviour is rising in the market.
+- **Result:** HS06 status **supported**; need state HS06 (supported, confidence high); member of **Niche adopters** (`hs06_niche_adopters`), activatable, channels email; sms; web.
+- **Across the profile's 5 customers:** supported 5.
 
 **Story (P23 One-time Trier):** Sees the same healthier-snacking posts and tries the Wellness cookies once, then goes back to the usual treats. A trial is not adoption: HS06 must not reach supported.
 
@@ -1180,7 +1246,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
-| Visits from a healthier-snacking post (Sprinklr) (`web_social_wellness_post_sessions`) | 0 | 1 | new |
+| Campaign visits with healthier-snacking content (`campaign_wellness_sessions`) | 0 | 1 | new |
 | Nutrition / wellness content views (`theme_views_wellness`) | 0 | 2 | new |
 | Orders with a better-for-you product (`better_for_you_orders`) | 0 | 1 | new |
 | Share of indulgent orders that also contain better-for-you (`indulgent_with_bfy_share`) | 0 | 0.1667 | stable |
@@ -1188,16 +1254,20 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
-| HS06_WEB_NICHE_FROM_SOCIAL | web | core | window(web_social_wellness_post_sessions)=1.0; window(theme_views_wellness)=2.0 | **yes** |
+| HS06_WEB_NICHE_FROM_SOCIAL | web | core | window(campaign_wellness_sessions)=1.0; window(theme_views_wellness)=2.0 | **yes** |
 | HS06_ORD_NICHE_ADOPTED | orders | core | baseline(better_for_you_orders)=0.0; window(better_for_you_orders)=1.0; window(indulgent_with_bfy_share)=0.... | no |
+| HS06_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=0.0 | no |
+| HS06_CARE_NICHE_QUESTIONS | care | core | window(care_niche_questions)=0.0 | no |
+| HS06_PROFILE_DECLARED_NICHE | profile | core | declared_preference(window)= | no |
 | HS06_ORD_TREATS_KEPT | orders | supporting | window(indulgent_orders)=6.0 | **yes** |
 | HS06_MARKET_NICHE_RISING | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
 | HS06_SOCIAL_NICHE_TALK | market | supporting | market=US; chocolate=no; cookies=no | no |
 | HS06_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+| HS06_COUNTER_PROMO_NICHE | orders | counter | window(promotion_order_share)=0.0; window(better_for_you_orders)=1.0 | no |
 
-- **What looks like the signal:** Arrives from social content about a behaviour that is spreading and reads about it; Treats stay: the new behaviour joins the routine rather than replacing it; Search interest in the behaviour is rising in the market.
-- **Result:** HS06 status **partial**; need state HS06 (partial, confidence low); not in the use case's audience.
-- **Across the profile's 10 customers:** partial 5, none 5.
+- **What looks like the signal:** Campaign content about the niche (CQ 6): a campaign visit (brand or influencer post, newsletter) with healthier-snacking content, and repeated reading; Treats stay: the new behaviour joins the routine rather than replacing it; Search interest in the behaviour is rising in the market.
+- **Result:** HS06 status **none**; need state none (-, confidence none); not in the use case's audience.
+- **Across the profile's 10 customers:** none 10.
 
 
 ## HS07 — Tradition is adapting

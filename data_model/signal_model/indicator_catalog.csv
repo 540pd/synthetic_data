@@ -3,6 +3,7 @@ web_sessions,engagement,customer_web_activity_monthly,count,sum(sessions),2,,fal
 web_social_values_post_sessions,engagement,customer_web_activity_monthly,count,sum(social_values_post_sessions),1,,false,Visits from a values post (Sprinklr),HS04
 web_social_self_care_post_sessions,engagement,customer_web_activity_monthly,count,sum(social_self_care_post_sessions),1,,false,Visits from a self-care post (Sprinklr),HS03
 web_social_wellness_post_sessions,engagement,customer_web_activity_monthly,count,sum(social_wellness_post_sessions),1,,false,Visits from a healthier-snacking post (Sprinklr),HS06
+campaign_wellness_sessions,engagement,customer_web_activity_monthly,count,sum(campaign_wellness_sessions),1,,false,Campaign visits with healthier-snacking content,HS06
 tradition_content_views,engagement,customer_web_activity_monthly,count,sum(tradition_content_views),2,,false,Recipe and gifting content views,HS07
 web_returning_sessions,engagement,customer_web_activity_monthly,count,sum(returning_sessions),2,,false,Visits by a returning browser,HS01;HS08
 web_multi_theme_sessions,engagement,customer_web_activity_monthly,count,sum(multi_theme_sessions),2,,false,Visits moving between signal themes,HS01
@@ -50,6 +51,7 @@ returned_units,commerce,customer_purchase_monthly,count,sum(returned_units),1,,f
 preference_returned_units,commerce,customer_purchase_monthly,count,sum(preference_returned_units),1,,false,Units returned because the product did not fit the person,HS03
 care_favourite_quality_complaints,service,customer_service_monthly,count,sum(favourite_quality_complaints),1,,false,Quality complaints about the favourite category,HS05
 care_favourite_questions,service,customer_service_monthly,count,sum(favourite_questions),1,,false,Product questions about the favourite category,HS05
+care_niche_questions,service,customer_service_monthly,count,sum(niche_questions),1,,false,Product questions about a better-for-you product,HS06
 care_large_pack_complaints,service,customer_service_monthly,count,sum(large_pack_packaging_complaints),1,,false,Packaging complaints about large packs,HS02
 care_product_questions,service,customer_service_monthly,count,sum(product_questions),1,,false,Product and price questions to care,HS09
 care_balance_questions,service,customer_service_monthly,count,sum(balance_questions),1,,false,"Questions to care comparing a treat with a lighter version, or about ingredients and nutrition",HS01

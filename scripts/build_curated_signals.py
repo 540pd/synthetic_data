@@ -104,6 +104,7 @@ for sid, s in sessions.items():
     w["social_values_post_sessions"] += post_theme.get(s["social_post_ref"]) == "values"          # came from a Sprinklr post on the theme
     w["social_self_care_post_sessions"] += post_theme.get(s["social_post_ref"]) == "self_care"
     w["social_wellness_post_sessions"] += post_theme.get(s["social_post_ref"]) == "wellness"
+    w["campaign_wellness_sessions"] += bool(s["campaign"] or s["social_post_ref"]) and "wellness" in themes   # campaign content on the niche (HS06)
     w["tradition_content_views"] += sum(e["event_type"] == "page_view" and e["content_topic"] in ("recipes", "gifting") for e in content)
     w["_as_of"] = max(w.get("_as_of", ""), s["as_of_date"])
     for e in content:
@@ -121,7 +122,7 @@ for (cust, month), w in sorted(web.items()):
         "sessions", "returning_sessions", "anonymous_sessions", "content_sessions", "content_views", "beginner_content_views", "occasion_content_views", "multi_theme_sessions",
         "searches", "natural_language_searches", "product_views", "cart_adds", "abandoned_cart_adds",
         "tier_comparison_sessions", "purchase_sessions", "social_values_post_sessions", "social_self_care_post_sessions",
-        "social_wellness_post_sessions", "tradition_content_views")},
+        "social_wellness_post_sessions", "campaign_wellness_sessions", "tradition_content_views")},
         "active_days": len(w["_days"]), "self_care_weeks": len(w.get("_care_weeks", ())), "content_engaged_seconds": round(w["content_engaged_seconds"], 1),
         "distinct_content_topics": len(w.get("_topics", ())),
         "conversion_session_share": round(w["purchase_sessions"] / w["sessions"], 4), "as_of_date": w["_as_of"]})
@@ -266,6 +267,7 @@ for c in rd("engagement/service_case.csv"):
     elif c["case_type"] == "enquiry" and c["reason_category"] in ("product_information", "price"):
         s["product_questions"] += 1
         s["favourite_questions"] += p.get("category") is not None and p.get("category") == favourite.get(c["customer_id"])
+        s["niche_questions"] += p.get("indulgence_tier") == "better_for_you"                 # about a better-for-you product (HS06)
         s["balance_questions"] += c["reason"] in BALANCE_QUESTION_REASONS   # treat vs lighter version, sugar, nutrition (HS01)
     elif c["case_type"] == "enquiry" and c["reason_category"] == "sustainability":
         s["sourcing_questions"] += 1
@@ -289,7 +291,7 @@ for (cid, _), (m, fav, as_of) in failures.items():
     s["favourite_service_failures"] += fav
     care_as_of = as_of
 service_rows = [{"customer_id": cid, "month": m, **{x: int(s[x]) for x in ("cases", "complaints", "delivery_complaints", "quality_complaints",
-                 "packaging_complaints", "service_failures", "favourite_service_failures", "product_questions", "favourite_questions", "balance_questions", "favourite_quality_complaints", "large_pack_packaging_complaints",
+                 "packaging_complaints", "service_failures", "favourite_service_failures", "product_questions", "favourite_questions", "niche_questions", "balance_questions", "favourite_quality_complaints", "large_pack_packaging_complaints",
                  "sourcing_questions", "suitability_questions", "compliments", "follow_ups", "reopened_cases", "open_cases")},
                  "as_of_date": care_as_of} for (cid, m), s in sorted(care.items())]
 

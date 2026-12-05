@@ -28,6 +28,7 @@ profile_attributes:
   household:                             # [type, size, life stage]
     - [couple, 2, young_professional]
     - [single, 1, young_professional]
+  declared_preferences: {values: [low_sugar], updated: M-1}   # HS06 M3: says so privately, in the preference centre
   preferred_category: [cookies, chocolate]
 
 min_days_between_orders: 6
@@ -64,7 +65,7 @@ constraints:
   window.indulgent_with_bfy_share: "== 0"                # healthier snacks in their own orders, not paired with treats (HS01)
 
 expect:
-  must_trigger: [HS06_ORD_NICHE_ADOPTED, HS06_ORD_TREATS_KEPT]
+  must_trigger: [HS06_WEB_NICHE_FROM_SOCIAL, HS06_ORD_NICHE_ADOPTED, HS06_PROFILE_DECLARED_NICHE, HS06_ORD_TREATS_KEPT]
   must_not: [HS06_COUNTER_RESTRICTION]
   golden: {hs06_status: supported, audience: hs06_niche_adopters, need_state.primary_use_case: HS06,
            hs01_status: "!supported", hs02_status: "!supported", hs04_status: "!supported", hs09_status: "!supported"}

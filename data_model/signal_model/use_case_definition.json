@@ -104,5 +104,27 @@
       "HS09": "the favourite is compared with an alternative without settling",
       "HS10": "a recorded life event"
     }
+  },
+  "HS06": {
+    "brief": "use_case/HS06_customer_mapping.md",
+    "groups": {
+      "M1": "Campaign content about the niche: a campaign visit with healthier-snacking content, and repeated reading",
+      "M2": "The niche is taken up: better-for-you products new and bought in 2+ of their own orders",
+      "M3": "Seeking validation privately: question searches, a question to care about the product, or low sugar / high protein declared"
+    },
+    "candidate_groups": [
+      "M1",
+      "M2"
+    ],
+    "candidate_note": "CQ 6: campaign content and the behaviour together; a trial with content is not a candidate",
+    "strength_indicators": {
+      "better_for_you_orders": 3
+    },
+    "strength_note": "3 more better-for-you orders than the baseline = 1, capped",
+    "neighbours": {
+      "HS01": "better-for-you paired with treats in the same orders (balance)",
+      "HS03": "a self-declared routine taking hold",
+      "HS04": "a value such as sourcing entering choice"
+    }
   }
 }

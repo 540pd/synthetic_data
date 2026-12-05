@@ -63,6 +63,7 @@
     "social_values_post_sessions",
     "social_self_care_post_sessions",
     "social_wellness_post_sessions",
+    "campaign_wellness_sessions",
     "tradition_content_views",
     "favourite_unbought_views",
     "conversion_session_share",
@@ -95,6 +96,7 @@
     "social_values_post_sessions",
     "social_self_care_post_sessions",
     "social_wellness_post_sessions",
+    "campaign_wellness_sessions",
     "tradition_content_views",
     "favourite_unbought_views",
     "conversion_session_share",
@@ -243,6 +245,12 @@
       "type": "integer",
       "description": "Visits that came from a brand or influencer post about healthier snacking (Sprinklr)",
       "x-derivation": "count(sessions whose social_post_ref is a post with signal_theme = wellness)",
+      "x-curated-type": "integer"
+    },
+    "campaign_wellness_sessions": {
+      "type": "integer",
+      "description": "Campaign visits (brand / influencer post or newsletter) with healthier-snacking content",
+      "x-derivation": "count(sessions from a campaign (campaign or social_post_ref set) with wellness content)",
       "x-curated-type": "integer"
     },
     "tradition_content_views": {
