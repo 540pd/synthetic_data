@@ -18,7 +18,7 @@ Two customers per use case, told only from the curated domain and intelligence t
 <a id="hs01"></a>
 ## HS01 — Indulgence is being renegotiated
 
-**Signal type:** Unresolved tension · **Understanding need:** UN06 Values Alignment · **Brand act:** AU02 Permission Granting · **Audience:** hs01_balance_treaters (22 customers) · **Seeded profiles:** P01 (positive); P02 (negative control); P03 (ambiguous); P15 (ambiguous); P24 (positive); P25 (positive); P26 (positive); P27 (negative control)
+**Signal type:** Unresolved tension · **Understanding need:** UN06 Values Alignment · **Brand act:** AU02 Permission Granting · **Audience:** hs01_balance_treaters (24 customers) · **Seeded profiles:** P01 (positive); P02 (negative control); P03 (ambiguous); P15 (ambiguous); P24 (positive); P25 (positive); P26 (positive); P27 (negative control)
 
 **In plain words (P01 profile spec):** Keeps buying treats, but in smaller packs and alongside better-for-you products, while reading balance and portion content.
 
@@ -1165,7 +1165,7 @@ Market US, 2026-10, categories the customer bought (cookies):
 <a id="hs06"></a>
 ## HS06 — A niche behaviour is becoming normal
 
-**Signal type:** Social or cultural normalization · **Understanding need:** UN10 Belonging & Norm Validation · **Brand act:** AU09 Empathy & Mirroring · **Audience:** hs06_niche_adopters (20 customers) · **Seeded profiles:** P22 (positive); P23 (negative control); P36 (positive); P37 (positive); P49 (positive)
+**Signal type:** Social or cultural normalization · **Understanding need:** UN10 Belonging & Norm Validation · **Brand act:** AU09 Empathy & Mirroring · **Audience:** hs06_niche_adopters (35 customers) · **Seeded profiles:** P22 (positive); P23 (negative control); P36 (positive); P37 (positive); P49 (positive); P59 (positive); P60 (positive); P61 (positive); P62 (ambiguous); P63 (ambiguous)
 
 **In plain words (P22 profile spec):** Healthier, higher-fibre snacking moves from niche to normal: after brand and influencer posts about it, they read about it and start buying the Wellness cookies, again and again, in their own orders. Their usual treats stay: this is a new behaviour joining the routine, not cutting back.
 
@@ -2035,12 +2035,12 @@ Market US, 2026-10, categories the customer bought (cookies):
 | Language / acquired via | en_US / website_signup | individual |
 | Customer since | 2023-03-20 | individual / customer_registry |
 | Lives in | Denver, CO 80202, US | contact_point |
-| Email | nicole.adams52@example.net | contact_point |
+| Email | nicole.adams.p1401@example.com | contact_point |
 | Phone | +13035556401 | contact_point |
 | Web login | nicole.adams.p1401@example.com.cpgdemo; registered 2023-05-18; last login 2026-11-16; America/Denver | login |
 | Loyalty | cpg_demo_rewards active, tier gold, 14919 points, enrolled 2023-07-12 | loyalty_membership |
-| Consent opt-in / opt-out | all/marketing, web/advertising, web/analytics, web/personalization / email/marketing | consent |
-| Identifiers linked | 14 (email ×2, phone ×2, salesforce.contact_id ×2, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×2, web.ga_client_id ×2, web.transaction_id ×1, web.user_id ×1); browsers 2 | customer_identity_map |
+| Consent opt-in / opt-out | all/marketing, web/advertising, web/analytics, web/personalization / - | consent |
+| Identifiers linked | 12 (email ×1, phone ×2, salesforce.contact_id ×1, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×2, web.ga_client_id ×2, web.transaction_id ×1, web.user_id ×1); browsers 2 | customer_identity_map |
 
 **What they declared** (profile_attribute)
 

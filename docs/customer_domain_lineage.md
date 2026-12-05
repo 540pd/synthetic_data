@@ -6,27 +6,27 @@ Every curated row also carries `source_system`, `source_object`, `source_record_
 
 | Table | Rows × cols | Grain | Built from |
 | --- | --- | --- | --- |
-| [individual](#individual) | 397 × 21 | one row per person record per source | contact |
-| [identity_link](#identity-link) | 8,896 × 14 | one row per identifier value per namespace per source object that observed it (the same identifier seen by two sources = two observations; resolution merges them) | pega_service_request, contact, salesforce_order, salesforce_user, clickstream_events |
-| [contact_point](#contact-point) | 1,670 × 24 | one row per contact point per source record | contact |
-| [consent](#consent) | 2,805 × 15 | one row per subject x channel x purpose x state (Contact: latest state as delivered; web: one row per change of state, captured_at = first visit with that state, last_seen_at = last visit that confirmed it) | contact, clickstream_events |
-| [profile_attribute](#profile-attribute) | 2,411 × 13 | one row per individual x attribute x value x valid_from (multi-select values exploded) | contact |
-| [login](#login) | 398 × 17 | one row per login account per source | salesforce_user |
-| [loyalty_membership](#loyalty-membership) | 328 × 17 | one row per individual x programme x state as delivered (history kept by valid_from; valid_to is derived in curated) | contact |
-| [customer_identity_map](#customer-identity-map) | 6,021 × 13 | one row per identifier (id_namespace x id_value) | identity resolution |
-| [customer_registry](#customer-registry) | 404 × 9 | one row per customer_id | identity resolution |
+| [individual](#individual) | 422 × 21 | one row per person record per source | contact |
+| [identity_link](#identity-link) | 9,477 × 14 | one row per identifier value per namespace per source object that observed it (the same identifier seen by two sources = two observations; resolution merges them) | pega_service_request, contact, salesforce_order, salesforce_user, clickstream_events |
+| [contact_point](#contact-point) | 1,773 × 24 | one row per contact point per source record | contact |
+| [consent](#consent) | 2,961 × 15 | one row per subject x channel x purpose x state (Contact: latest state as delivered; web: one row per change of state, captured_at = first visit with that state, last_seen_at = last visit that confirmed it) | contact, clickstream_events |
+| [profile_attribute](#profile-attribute) | 2,546 × 13 | one row per individual x attribute x value x valid_from (multi-select values exploded) | contact |
+| [login](#login) | 423 × 17 | one row per login account per source | salesforce_user |
+| [loyalty_membership](#loyalty-membership) | 353 × 17 | one row per individual x programme x state as delivered (history kept by valid_from; valid_to is derived in curated) | contact |
+| [customer_identity_map](#customer-identity-map) | 6,404 × 13 | one row per identifier (id_namespace x id_value) | identity resolution |
+| [customer_registry](#customer-registry) | 429 × 9 | one row per customer_id | identity resolution |
 
 ## individual
 
 A person as one source system knows them: name and stable demographics.
 
-**Grain:** one row per person record per source. **Key:** individual_id. **Size:** 397 rows × 21 columns.
+**Grain:** one row per person record per source. **Key:** individual_id. **Size:** 422 rows × 21 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | one row per source row | curated | contact | every row |  | 397 |
+| 1 | one row per source row | curated | contact | every row |  | 422 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -59,28 +59,28 @@ A person as one source system knows them: name and stable demographics.
 
 Every identifier any source holds for a person, normalised, one row per sighting: the identity stage's working data (input to resolution), kept for audit and debugging but not published as a curated table or in Athena. customer_identity_map is the published identity table (it records which sources saw each identifier and how often).
 
-**Grain:** one row per identifier value per namespace per source object that observed it (the same identifier seen by two sources = two observations; resolution merges them). **Key:** id_namespace, id_value, source_system, source_object. **Size:** 8,896 rows × 14 columns.
+**Grain:** one row per identifier value per namespace per source object that observed it (the same identifier seen by two sources = two observations; resolution merges them). **Key:** id_namespace, id_value, source_system, source_object. **Size:** 9,477 rows × 14 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | consumer email (linked through the case's phone) | identity | pega_service_request | consumer_email is present | consumer_email | 257 |
-| 2 | consumer phone (linked through the case's email) | identity | pega_service_request | consumer_phone is present | consumer_phone | 231 |
-| 3 | contact id (anchor namespace; a merged-away duplicate links to its master record) | identity | contact | every row |  | 397 |
-| 4 | email | identity | contact | email is present |  | 397 |
-| 5 | phone | identity | contact | phone is present |  | 394 |
-| 6 | mobile phone | identity | contact | mobile_phone is present |  | 394 |
-| 7 | home phone | identity | contact | home_phone is present |  | 38 |
+| 1 | consumer email (linked through the case's phone) | identity | pega_service_request | consumer_email is present | consumer_email | 270 |
+| 2 | consumer phone (linked through the case's email) | identity | pega_service_request | consumer_phone is present | consumer_phone | 243 |
+| 3 | contact id (anchor namespace; a merged-away duplicate links to its master record) | identity | contact | every row |  | 422 |
+| 4 | email | identity | contact | email is present |  | 422 |
+| 5 | phone | identity | contact | phone is present |  | 419 |
+| 6 | mobile phone | identity | contact | mobile_phone is present |  | 419 |
+| 7 | home phone | identity | contact | home_phone is present |  | 40 |
 | 8 | other phone | identity | contact | other_phone is present |  | 21 |
-| 9 | buyer contact id (18-char ids normalised) | identity | salesforce_order | bill_to_contact_id is present | bill_to_contact_id | 376 |
-| 10 | web transaction id (links guest web orders through the browser) | identity | salesforce_order | sales_channel = web AND order_reference_number is present |  | 2,062 |
-| 11 | user id | identity | salesforce_user | every row |  | 398 |
-| 12 | username | identity | salesforce_user | username is present |  | 398 |
-| 13 | browser (GA client id); prefers a logged-in event so the login link is captured | identity | clickstream_events | every row | ga_client_id | 539 |
-| 14 | platform user id | identity | clickstream_events | web_user_id is present | web_user_id | 394 |
-| 15 | device / platform profile | identity | clickstream_events | device_id is present | device_id | 538 |
-| 16 | web transaction id (purchase) | identity | clickstream_events | event_name = purchase | event_transaction_id | 2,062 |
+| 9 | buyer contact id (18-char ids normalised) | identity | salesforce_order | bill_to_contact_id is present | bill_to_contact_id | 401 |
+| 10 | web transaction id (links guest web orders through the browser) | identity | salesforce_order | sales_channel = web AND order_reference_number is present |  | 2,212 |
+| 11 | user id | identity | salesforce_user | every row |  | 423 |
+| 12 | username | identity | salesforce_user | username is present |  | 423 |
+| 13 | browser (GA client id); prefers a logged-in event so the login link is captured | identity | clickstream_events | every row | ga_client_id | 566 |
+| 14 | platform user id | identity | clickstream_events | web_user_id is present | web_user_id | 419 |
+| 15 | device / platform profile | identity | clickstream_events | device_id is present | device_id | 565 |
+| 16 | web transaction id (purchase) | identity | clickstream_events | event_name = purchase | event_transaction_id | 2,212 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -195,19 +195,19 @@ Every identifier any source holds for a person, normalised, one row per sighting
 
 A way to reach a person: an email, a phone number or a postal address.
 
-**Grain:** one row per contact point per source record. **Key:** contact_point_id. **Size:** 1,670 rows × 24 columns.
+**Grain:** one row per contact point per source record. **Key:** contact_point_id. **Size:** 1,773 rows × 24 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | primary email | curated | contact | email is present |  | 397 |
-| 2 | phone | curated | contact | phone is present |  | 394 |
-| 3 | mobile | curated | contact | mobile_phone is present |  | 394 |
-| 4 | home phone | curated | contact | home_phone is present |  | 38 |
+| 1 | primary email | curated | contact | email is present |  | 422 |
+| 2 | phone | curated | contact | phone is present |  | 419 |
+| 3 | mobile | curated | contact | mobile_phone is present |  | 419 |
+| 4 | home phone | curated | contact | home_phone is present |  | 40 |
 | 5 | other phone | curated | contact | other_phone is present |  | 21 |
-| 6 | mailing address | curated | contact | any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is present |  | 397 |
-| 7 | other address | curated | contact | any of other_street, other_city, other_postal_code, other_country is present |  | 29 |
+| 6 | mailing address | curated | contact | any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is present |  | 422 |
+| 7 | other address | curated | contact | any of other_street, other_city, other_postal_code, other_country is present |  | 30 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -284,18 +284,18 @@ A way to reach a person: an email, a phone number or a postal address.
 
 A permission state for a channel and purpose, with when it was captured. The subject is a person record or, for web consent, a browser.
 
-**Grain:** one row per subject x channel x purpose x state (Contact: latest state as delivered; web: one row per change of state, captured_at = first visit with that state, last_seen_at = last visit that confirmed it). **Key:** consent_id. **Size:** 2,805 rows × 15 columns.
+**Grain:** one row per subject x channel x purpose x state (Contact: latest state as delivered; web: one row per change of state, captured_at = first visit with that state, last_seen_at = last visit that confirmed it). **Key:** consent_id. **Size:** 2,961 rows × 15 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | email marketing (opt-out flag) | curated | contact | has_opted_out_of_email is present |  | 397 |
-| 2 | phone marketing (do not call) | curated | contact | do_not_call is present |  | 397 |
-| 3 | marketing opt-in (all channels) | curated | contact | marketing_opt_in is present |  | 394 |
-| 4 | web consent (state changes only): analytics | curated | clickstream_events | consent_analytics is present | visit_id | 5,340 |
-| 5 | web consent (state changes only): personalization | curated | clickstream_events | consent_personalization is present | visit_id | 5,340 |
-| 6 | web consent (state changes only): advertising | curated | clickstream_events | consent_advertising is present | visit_id | 5,340 |
+| 1 | email marketing (opt-out flag) | curated | contact | has_opted_out_of_email is present |  | 422 |
+| 2 | phone marketing (do not call) | curated | contact | do_not_call is present |  | 422 |
+| 3 | marketing opt-in (all channels) | curated | contact | marketing_opt_in is present |  | 419 |
+| 4 | web consent (state changes only): analytics | curated | clickstream_events | consent_analytics is present | visit_id | 5,664 |
+| 5 | web consent (state changes only): personalization | curated | clickstream_events | consent_personalization is present | visit_id | 5,664 |
+| 6 | web consent (state changes only): advertising | curated | clickstream_events | consent_advertising is present | visit_id | 5,664 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -358,18 +358,18 @@ A permission state for a channel and purpose, with when it was captured. The sub
 
 Self-declared attributes that vary by client (preferences, category interest, household, life stage, channel preference), time-stamped so changes can be detected. Names and values come from profile_attribute_catalog.csv. Programme facts such as loyalty live in their own entities.
 
-**Grain:** one row per individual x attribute x value x valid_from (multi-select values exploded). **Key:** individual_id, attribute_name, attribute_value, valid_from. **Size:** 2,411 rows × 13 columns.
+**Grain:** one row per individual x attribute x value x valid_from (multi-select values exploded). **Key:** individual_id, attribute_name, attribute_value, valid_from. **Size:** 2,546 rows × 13 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | declared preferences (multi-select) | curated | contact | declared_preferences is present | split declared_preferences on ';' | 283 |
-| 2 | preferred categories (multi-select) | curated | contact | preferred_category is present | split preferred_category on ';' | 552 |
-| 3 | household type | curated | contact | household_type is present |  | 394 |
-| 4 | household size | curated | contact | household_size is present |  | 394 |
-| 5 | life stage | curated | contact | life_stage is present |  | 394 |
-| 6 | preferred channel | curated | contact | preferred_channel is present |  | 394 |
+| 1 | declared preferences (multi-select) | curated | contact | declared_preferences is present | split declared_preferences on ';' | 293 |
+| 2 | preferred categories (multi-select) | curated | contact | preferred_category is present | split preferred_category on ';' | 577 |
+| 3 | household type | curated | contact | household_type is present |  | 419 |
+| 4 | household size | curated | contact | household_size is present |  | 419 |
+| 5 | life stage | curated | contact | life_stage is present |  | 419 |
+| 6 | preferred channel | curated | contact | preferred_channel is present |  | 419 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -435,13 +435,13 @@ Self-declared attributes that vary by client (preferences, category interest, ho
 
 An online account a person uses to sign in (web, app, portal).
 
-**Grain:** one row per login account per source. **Key:** login_id. **Size:** 398 rows × 17 columns.
+**Grain:** one row per login account per source. **Key:** login_id. **Size:** 423 rows × 17 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | one row per source row | curated | salesforce_user | every row |  | 398 |
+| 1 | one row per source row | curated | salesforce_user | every row |  | 423 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -470,13 +470,13 @@ An online account a person uses to sign in (web, app, portal).
 
 A person's membership of a loyalty programme and its state over time (enrolled, tier changes, lapse, rejoin). A system-of-record fact, kept apart from self-declared profile attributes.
 
-**Grain:** one row per individual x programme x state as delivered (history kept by valid_from; valid_to is derived in curated). **Key:** membership_id, valid_from. **Size:** 328 rows × 17 columns.
+**Grain:** one row per individual x programme x state as delivered (history kept by valid_from; valid_to is derived in curated). **Key:** membership_id, valid_from. **Size:** 353 rows × 17 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | loyalty membership (Contact.Loyalty_Program__c delivered) | curated | contact | loyalty_program is present |  | 328 |
+| 1 | loyalty membership (Contact.Loyalty_Program__c delivered) | curated | contact | loyalty_program is present |  | 353 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -508,7 +508,7 @@ A person's membership of a loyalty programme and its state over time (enrolled, 
 
 Every identifier any source holds, merged across observing sources and resolved to a customer.
 
-**Grain:** one row per identifier (id_namespace x id_value). **Key:** id_namespace, id_value. **Size:** 6,021 rows × 13 columns.
+**Grain:** one row per identifier (id_namespace x id_value). **Key:** id_namespace, id_value. **Size:** 6,404 rows × 13 columns.
 
 **Built by:** identity resolution over identity_link + individual (scripts/build_curated_domain.py).
 
@@ -533,7 +533,7 @@ Every identifier any source holds, merged across observing sources and resolved 
 
 One row per resolved customer: what anchors it and whether it is known or anonymous.
 
-**Grain:** one row per customer_id. **Key:** customer_id. **Size:** 404 rows × 9 columns.
+**Grain:** one row per customer_id. **Key:** customer_id. **Size:** 429 rows × 9 columns.
 
 **Built by:** one row per resolved customer of customer_identity_map (scripts/build_curated_domain.py).
 

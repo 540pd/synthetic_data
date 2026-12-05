@@ -125,6 +125,9 @@
     "indulgent_with_bfy_share_baseline",
     "indulgent_with_bfy_share_window",
     "indulgent_with_bfy_share_direction",
+    "indulgent_with_bfy_orders_baseline",
+    "indulgent_with_bfy_orders_window",
+    "indulgent_with_bfy_orders_direction",
     "better_for_you_units_baseline",
     "better_for_you_units_window",
     "better_for_you_units_direction",
@@ -1497,6 +1500,49 @@
       ],
       "description": "Share of indulgent orders that also contain better-for-you",
       "x-derivation": "from customer_signal_change (indulgent_with_bfy_share).direction: Share of indulgent orders that also contain better-for-you: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "indulgent_with_bfy_orders_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders with both an indulgent and a better-for-you product",
+      "x-derivation": "from customer_signal_change (indulgent_with_bfy_orders).baseline_value: Orders with both an indulgent and a better-for-you product: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "indulgent_with_bfy_orders_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders with both an indulgent and a better-for-you product",
+      "x-derivation": "from customer_signal_change (indulgent_with_bfy_orders).window_value: Orders with both an indulgent and a better-for-you product: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "indulgent_with_bfy_orders_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Orders with both an indulgent and a better-for-you product",
+      "x-derivation": "from customer_signal_change (indulgent_with_bfy_orders).direction: Orders with both an indulgent and a better-for-you product: direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

@@ -403,3 +403,28 @@ salesforce,Contact,00380000P58U002,HS03,negative_control,,socially_influenced_pr
 salesforce,Contact,00380000P58U003,HS03,negative_control,,digital_first_new_customer,UN01,AU01,P58,3,Routine Window Shopper
 salesforce,Contact,00380000P58U004,HS03,negative_control,,health_and_wellness_seeker,UN01,AU01,P58,4,Routine Window Shopper
 salesforce,Contact,00380000P58U005,HS03,negative_control,,digital_first_new_customer,UN01,AU01,P58,5,Routine Window Shopper
+salesforce,Contact,00380000P59U001,HS06,positive,,socially_influenced_prospect,UN10,AU09,P59,1,Protein Convert
+salesforce,Contact,00380000P59U002,HS06,positive,,health_and_wellness_seeker,UN10,AU09,P59,2,Protein Convert
+salesforce,Contact,00380000P59U003,HS06,positive,,socially_influenced_prospect,UN10,AU09,P59,3,Protein Convert
+salesforce,Contact,00380000P59U004,HS06,positive,,digital_first_new_customer,UN10,AU09,P59,4,Protein Convert
+salesforce,Contact,00380000P59U005,HS06,positive,,health_and_wellness_seeker,UN10,AU09,P59,5,Protein Convert
+salesforce,Contact,00380000P60U001,HS06,positive,,socially_influenced_prospect,UN10,AU09,P60,1,Quiet Protein Adopter
+salesforce,Contact,00380000P60U002,HS06,positive,,health_and_wellness_seeker,UN10,AU09,P60,2,Quiet Protein Adopter
+salesforce,Contact,00380000P60U003,HS06,positive,,socially_influenced_prospect,UN10,AU09,P60,3,Quiet Protein Adopter
+salesforce,Contact,00380000P60U004,HS06,positive,,digital_first_new_customer,UN10,AU09,P60,4,Quiet Protein Adopter
+salesforce,Contact,00380000P60U005,HS06,positive,,health_and_wellness_seeker,UN10,AU09,P60,5,Quiet Protein Adopter
+salesforce,Contact,00380000P61U001,HS06,positive,,socially_influenced_prospect,UN10,AU09,P61,1,Protein Swapper
+salesforce,Contact,00380000P61U002,HS06,positive,,health_and_wellness_seeker,UN10,AU09,P61,2,Protein Swapper
+salesforce,Contact,00380000P61U003,HS06,positive,,socially_influenced_prospect,UN10,AU09,P61,3,Protein Swapper
+salesforce,Contact,00380000P61U004,HS06,positive,,digital_first_new_customer,UN10,AU09,P61,4,Protein Swapper
+salesforce,Contact,00380000P61U005,HS06,positive,,health_and_wellness_seeker,UN10,AU09,P61,5,Protein Swapper
+salesforce,Contact,00380000P62U001,HS06,ambiguous,,loyal_premium_buyer,UN10,AU09,P62,1,Zero-Sugar Switcher
+salesforce,Contact,00380000P62U002,HS06,ambiguous,,health_and_wellness_seeker,UN10,AU09,P62,2,Zero-Sugar Switcher
+salesforce,Contact,00380000P62U003,HS06,ambiguous,,brand_advocate,UN10,AU09,P62,3,Zero-Sugar Switcher
+salesforce,Contact,00380000P62U004,HS06,ambiguous,,loyal_premium_buyer,UN10,AU09,P62,4,Zero-Sugar Switcher
+salesforce,Contact,00380000P62U005,HS06,ambiguous,,health_and_wellness_seeker,UN10,AU09,P62,5,Zero-Sugar Switcher
+salesforce,Contact,00380000P63U001,HS06,ambiguous,,socially_influenced_prospect,UN10,AU09,P63,1,"Influenced, Not Buying"
+salesforce,Contact,00380000P63U002,HS06,ambiguous,,health_and_wellness_seeker,UN10,AU09,P63,2,"Influenced, Not Buying"
+salesforce,Contact,00380000P63U003,HS06,ambiguous,,socially_influenced_prospect,UN10,AU09,P63,3,"Influenced, Not Buying"
+salesforce,Contact,00380000P63U004,HS06,ambiguous,,digital_first_new_customer,UN10,AU09,P63,4,"Influenced, Not Buying"
+salesforce,Contact,00380000P63U005,HS06,ambiguous,,health_and_wellness_seeker,UN10,AU09,P63,5,"Influenced, Not Buying"

@@ -1238,8 +1238,8 @@
       "is_counter_evidence": "false",
       "strength": "core",
       "brief_requirement": "The niche product is adopted: bought for the first time and again in its own orders (not paired with treats as in HS01)",
-      "rule": "baseline(better_for_you_orders) <= 0 AND window(better_for_you_orders) >= 2 AND window(indulgent_with_bfy_share) <= 0",
-      "indicators": "better_for_you_orders;indulgent_with_bfy_share",
+      "rule": "baseline(better_for_you_orders) <= 0 AND window(better_for_you_orders) >= 2 AND window(indulgent_with_bfy_orders) <= 0",
+      "indicators": "better_for_you_orders;indulgent_with_bfy_orders",
       "definition_role": "must_have",
       "definition_group": "M2"
     },

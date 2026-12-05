@@ -1,0 +1,71 @@
+# P61 Protein Swapper - HS06 positive, thinnest qualifying evidence (level 4)
+# After influencer posts on protein snacking the CLIF bars replace the Oreo in their orders; they read nutrition
+# content and search whether a bar is a good snack, but never ask care or declare it, and the treats do not stay.
+profile_id: P61
+name: Protein Swapper
+use_case: HS06
+role: positive
+understanding_need: UN10
+brand_act: AU09
+
+users:
+  count: 5
+  personas: [socially_influenced_prospect, health_and_wellness_seeker, socially_influenced_prospect, digital_first_new_customer, health_and_wellness_seeker]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2023-01-01, 2025-09-30]
+  loyalty: {tiers: [silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.7
+  preferred_channel: app
+  devices: [mobile]
+
+profile_attributes:
+  household:
+    - [single, 1, young_professional]
+    - [shared, 3, young_professional]
+  preferred_category: [cookies]
+
+min_days_between_orders: 6
+
+seasonal_effects: {back_to_school: 0.0, labor_day: 0.0, halloween: 0.0}   # the treats are gone: no occasion treats in the window
+
+phases:
+  baseline:                              # May-Jul: the usual treats; no protein snacking, no content about it
+    orders_per_month: [2, 2]
+    channel_mix: {app: 0.7, web: 0.3}
+    basket:
+      - {skus: [OREO-ORG-REG-13P29OZ, OREO-THINS-CHOC-9P21OZ], qty: [1, 1]}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {indulgence_treats: 1.0}
+    pages_per_explore: [1, 1]
+    traffic: {organic: 0.5, none: 0.5}
+  window: &curious                       # Aug-Oct: influencer posts, nutrition reading, CLIF bars in their own orders, questions
+    orders_per_month: [3, 4]
+    channel_mix: {app: 0.7, web: 0.3}
+    basket:
+      - {skus: [CLIF-BLD-CPB-6PK-14P4OZ, CLIF-BLD-CPB-12PK-28P8OZ], qty: [1, 1]}          # the bars replace the cookies
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {nutrition_facts: 1.0}
+    pages_per_explore: [1, 2]
+    question_searches: [1, 2]
+    search_terms: niche
+    traffic: {social: 0.7, organic: 0.3}
+  current: *curious
+
+constraints:
+  baseline.better_for_you_orders: "== 0"
+  window.better_for_you_orders: ">= 2"                   # HS06_ORD_NICHE_ADOPTED
+  window.indulgent_orders: "== 0"                        # the treats are gone
+  window.social_sessions: ">= 1"
+  window.theme_views.wellness: ">= 2"                    # HS06_WEB_NICHE_FROM_SOCIAL
+  window.question_searches: ">= 1"                       # HS06_WEB_QUESTIONS
+  window.restriction_views: "== 0"
+  window.theme_views.treat_occasion: "== 0"
+
+expect:
+  must_trigger: [HS06_WEB_NICHE_FROM_SOCIAL, HS06_ORD_NICHE_ADOPTED, HS06_WEB_QUESTIONS]
+  must_not: [HS06_ORD_TREATS_KEPT, HS06_CARE_NICHE_QUESTIONS, HS06_PROFILE_DECLARED_NICHE, HS06_COUNTER_RESTRICTION, HS06_COUNTER_PROMO_NICHE]
+  golden: {hs06_status: supported, need_state.primary_use_case: HS06}

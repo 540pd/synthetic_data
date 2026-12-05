@@ -1,0 +1,68 @@
+# P62 Zero-Sugar Switcher - HS06 candidate, thin evidence (level 6)
+# Newsletter clicks to lower-sugar content, and Oreo Zero Sugar replaces the regular packs in their orders - but
+# no question, no declaration: campaign content and adoption without the reassurance-seeking, and the treat gone.
+profile_id: P62
+name: Zero-Sugar Switcher
+use_case: HS06
+role: ambiguous
+understanding_need: UN10
+brand_act: AU09
+
+users:
+  count: 5
+  personas: [loyal_premium_buyer, health_and_wellness_seeker, brand_advocate, loyal_premium_buyer, health_and_wellness_seeker]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2021-06-01, 2025-03-31]
+  loyalty: {tiers: [gold, silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:
+    - [couple, 2, established_family]
+    - [family_teens, 4, established_family]
+    - [empty_nester, 2, pre_retirement]
+  preferred_category: [cookies]
+
+min_days_between_orders: 6
+
+seasonal_effects: {back_to_school: 0.0, labor_day: 0.0, halloween: 0.0}   # the treats are gone: no occasion treats in the window
+
+phases:
+  baseline:                              # May-Jul: regular Oreo; no lower-sugar snacking, no content about it
+    orders_per_month: [2, 2]
+    channel_mix: {web: 0.6, app: 0.4}
+    basket:
+      - {skus: [OREO-ORG-REG-13P29OZ, OREO-ORG-FAM-18P12OZ], qty: [1, 1]}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {indulgence_treats: 1.0}
+    pages_per_explore: [1, 1]
+    traffic: {organic: 0.5, none: 0.5}
+  window: &newsletter                    # Aug-Oct: newsletter clicks to lower-sugar content; Zero Sugar packs in their own orders
+    orders_per_month: [3, 4]
+    channel_mix: {web: 0.6, app: 0.4}
+    basket:
+      - {skus: [OREO-ZS-REG-10PK-8OZ, OREO-ZS-DS-10PK-10P3OZ], qty: [1, 1]}          # Zero Sugar replaces the regular packs
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {nutrition_facts: 0.6, sugar_reduction: 0.4}
+    pages_per_explore: [1, 2]
+    traffic: {email: 0.7, organic: 0.3}
+  current: *newsletter
+
+constraints:
+  baseline.better_for_you_orders: "== 0"
+  window.better_for_you_orders: ">= 2"                   # HS06_ORD_NICHE_ADOPTED
+  window.indulgent_orders: "== 0"                        # the treats are gone
+  window.theme_views.wellness: ">= 2"                    # HS06_WEB_NICHE_FROM_SOCIAL (newsletter visits)
+  window.restriction_views: "== 0"
+  window.theme_views.treat_occasion: "== 0"
+
+expect:
+  must_trigger: [HS06_WEB_NICHE_FROM_SOCIAL, HS06_ORD_NICHE_ADOPTED]
+  must_not: [HS06_ORD_TREATS_KEPT, HS06_WEB_QUESTIONS, HS06_CARE_NICHE_QUESTIONS, HS06_PROFILE_DECLARED_NICHE, HS06_COUNTER_RESTRICTION, HS06_COUNTER_PROMO_NICHE]
+  golden: {hs06_status: partial}

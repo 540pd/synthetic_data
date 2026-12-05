@@ -1,11 +1,11 @@
 use_case,use_case_name,level_1,level_2,level_3,level_4,level_5,level_6,level_7,level_8,level_9,level_10,level_X,strong,good,possible,weak,not_a_fit,strong_or_good,in_audience,built_to_fit,built_to_fit_in_strong_or_good,strong_or_good_not_built_to_fit,top_score
-HS01,Indulgence is being renegotiated,7,11,7,7,0,16,36,123,8,108,81,18,14,16,167,189,32,22,32,32,0,92.9
-HS02,A familiar ritual no longer fits,19,0,13,0,0,1,18,22,0,222,109,19,13,1,40,331,32,26,26,26,6,85.6
-HS03,A new routine is taking hold,5,22,5,1,5,5,5,5,5,330,16,27,6,10,15,346,33,33,48,33,0,92.5
-HS04,Values are entering everyday choice,10,18,3,0,0,2,15,144,0,198,14,28,3,2,159,212,31,23,25,23,8,92.0
-HS05,An old favourite is being reconsidered,19,5,3,0,1,0,39,97,4,171,65,24,3,1,140,236,27,19,20,19,8,86.4
-HS06,A niche behaviour is becoming normal,0,20,0,0,5,0,6,35,53,270,15,20,0,5,94,285,20,20,25,20,0,77.8
-HS07,Tradition is adapting,12,6,4,0,1,2,136,61,5,143,34,18,4,3,202,177,22,20,20,20,2,87.0
-HS08,An aspiration is hard to sustain,5,9,6,0,0,1,65,59,146,75,38,14,6,1,270,113,20,11,20,20,0,80.2
-HS09,A trade-off is preventing commitment,15,5,5,0,0,2,6,21,72,69,209,20,5,2,99,278,25,25,25,25,0,83.0
-HS10,A life transition changes category expectations,18,2,0,2,5,0,111,121,0,111,34,20,2,5,232,145,22,17,25,20,2,91.6
+HS01,Indulgence is being renegotiated,7,11,8,7,0,17,40,132,8,108,91,18,15,17,180,199,33,24,32,32,1,92.9
+HS02,A familiar ritual no longer fits,19,0,13,0,0,1,18,25,0,234,119,19,13,1,43,353,32,26,26,26,6,85.6
+HS03,A new routine is taking hold,5,22,5,1,5,5,5,5,5,355,16,27,6,10,15,371,33,33,48,33,0,92.5
+HS04,Values are entering everyday choice,10,16,3,0,0,2,16,162,0,206,14,26,3,2,178,220,29,23,25,23,6,92.0
+HS05,An old favourite is being reconsidered,19,5,3,0,1,0,40,103,4,184,70,24,3,1,147,254,27,19,20,19,8,86.4
+HS06,A niche behaviour is becoming normal,5,20,5,5,5,5,12,36,52,269,15,25,10,10,100,284,35,35,50,35,0,93.8
+HS07,Tradition is adapting,12,6,4,0,1,2,144,78,5,143,34,18,4,3,227,177,22,20,20,20,2,87.0
+HS08,An aspiration is hard to sustain,5,9,6,0,0,1,70,59,162,79,38,14,6,1,291,117,20,11,20,20,0,80.2
+HS09,A trade-off is preventing commitment,15,5,5,0,0,2,6,21,79,72,224,20,5,2,106,296,25,25,25,25,0,83.0
+HS10,A life transition changes category expectations,18,2,0,2,5,0,120,134,0,114,34,20,2,5,254,148,22,17,25,20,2,91.6

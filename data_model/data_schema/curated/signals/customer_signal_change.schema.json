@@ -297,6 +297,18 @@
       "used_by": "HS01"
     },
     {
+      "indicator_code": "indulgent_with_bfy_orders",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "count",
+      "formula": "sum(indulgent_with_better_for_you_orders)",
+      "threshold": "1",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Orders with both an indulgent and a better-for-you product (a count: 0 also when there are no indulgent orders)",
+      "used_by": "HS06"
+    },
+    {
       "indicator_code": "better_for_you_units",
       "source_domain": "commerce",
       "source_table": "customer_purchase_monthly",

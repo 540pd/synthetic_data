@@ -1,0 +1,70 @@
+# P63 Influenced, Not Buying - HS06 weak: curious, not adopting (level 7)
+# Influencer posts bring them to protein-snacking content again and again; they search whether a protein bar is a
+# good snack and tick "high protein" - but keep buying only their usual Oreo: the niche is not taken up (M1 + M3).
+profile_id: P63
+name: Influenced, Not Buying
+use_case: HS06
+role: ambiguous
+understanding_need: UN10
+brand_act: AU09
+
+users:
+  count: 5
+  personas: [socially_influenced_prospect, health_and_wellness_seeker, socially_influenced_prospect, digital_first_new_customer, health_and_wellness_seeker]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2023-01-01, 2025-09-30]
+  loyalty: {tiers: [silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.7
+  preferred_channel: app
+  devices: [mobile]
+
+profile_attributes:
+  household:
+    - [single, 1, young_professional]
+    - [shared, 3, young_professional]
+  preferred_category: [cookies]
+  declared_preferences: {values: [high_protein], updated: M-2}   # declared in the window
+
+min_days_between_orders: 6
+
+phases:
+  baseline:                              # May-Jul: the usual treats; no protein snacking, no content about it
+    orders_per_month: [2, 2]
+    channel_mix: {app: 0.7, web: 0.3}
+    basket:
+      - {skus: [OREO-ORG-REG-13P29OZ, OREO-THINS-CHOC-9P21OZ], qty: [1, 1]}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {indulgence_treats: 1.0}
+    pages_per_explore: [1, 1]
+    traffic: {organic: 0.5, none: 0.5}
+  window: &curious                       # Aug-Oct: influencer posts, nutrition reading, CLIF bars in their own orders, questions
+    orders_per_month: [2, 2]
+    channel_mix: {app: 0.7, web: 0.3}
+    basket:
+      - {skus: [OREO-ORG-REG-13P29OZ, OREO-THINS-CHOC-9P21OZ], qty: [1, 1]}          # the usual treats only
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {nutrition_facts: 1.0}
+    pages_per_explore: [1, 2]
+    question_searches: [1, 2]
+    search_terms: niche
+    traffic: {social: 0.7, organic: 0.3}
+  current: *curious
+
+constraints:
+  baseline.better_for_you_orders: "== 0"
+  window.better_for_you_orders: "== 0"                   # the niche is not taken up
+  window.indulgent_orders: ">= 2"                        # HS06_ORD_TREATS_KEPT
+  window.indulgent_with_bfy_share: "== 0"                # own orders, not paired with treats (HS01)
+  window.social_sessions: ">= 1"
+  window.theme_views.wellness: ">= 2"                    # HS06_WEB_NICHE_FROM_SOCIAL
+  window.question_searches: ">= 1"                       # HS06_WEB_QUESTIONS
+  window.restriction_views: "== 0"
+  window.theme_views.treat_occasion: "== 0"
+
+expect:
+  must_trigger: [HS06_WEB_NICHE_FROM_SOCIAL, HS06_WEB_QUESTIONS, HS06_PROFILE_DECLARED_NICHE]
+  must_not: [HS06_ORD_NICHE_ADOPTED, HS06_COUNTER_RESTRICTION, HS06_COUNTER_PROMO_NICHE]

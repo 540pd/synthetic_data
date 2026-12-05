@@ -3,22 +3,22 @@
   "stage": "identity",
   "tables": {
     "customer_identity_map": {
-      "rows": 6021,
+      "rows": 6404,
       "quarantined": 0,
       "file": "data/curated/customer/customer_identity_map.csv",
       "by_source": {
-        "None:None": 6021
+        "None:None": 6404
       },
       "sparse_columns": [],
       "fill_rate": {
         "id_namespace": 1.0,
         "id_value": 1.0,
         "id_type": 1.0,
-        "customer_id": 0.993,
+        "customer_id": 0.994,
         "resolution_status": 1.0,
         "is_anchor": 1.0,
         "match_rule": 1.0,
-        "match_confidence": 0.993,
+        "match_confidence": 0.994,
         "resolution_path": 0.997,
         "observed_in": 1.0,
         "observation_count": 1.0,
@@ -27,11 +27,11 @@
       }
     },
     "customer_registry": {
-      "rows": 404,
+      "rows": 429,
       "quarantined": 0,
       "file": "data/curated/customer/customer_registry.csv",
       "by_source": {
-        "None:None": 404
+        "None:None": 429
       },
       "sparse_columns": [],
       "fill_rate": {
@@ -47,15 +47,15 @@
       }
     },
     "identity_link": {
-      "rows": 8896,
+      "rows": 9477,
       "quarantined": 0,
       "file": "data/curated/_identity/identity_link.csv",
       "by_source": {
-        "pega:service_request": 488,
-        "salesforce:Contact": 1641,
-        "salesforce:Order": 2438,
-        "salesforce:User": 796,
-        "web_analytics:event": 3533
+        "pega:service_request": 513,
+        "salesforce:Contact": 1743,
+        "salesforce:Order": 2613,
+        "salesforce:User": 846,
+        "web_analytics:event": 3762
       },
       "sparse_columns": [],
       "fill_rate": {
@@ -67,17 +67,17 @@
         "source_object": 1.0,
         "source_record_id": 1.0,
         "as_of_date": 1.0,
-        "customer_id": 0.995,
+        "customer_id": 0.996,
         "is_anchor": 1.0,
         "match_rule": 1.0,
-        "match_confidence": 0.995,
-        "linked_via": 0.902,
+        "match_confidence": 0.996,
+        "linked_via": 0.903,
         "first_seen_at": 1.0
       }
     }
   },
   "identity_status": {
-    "resolved": 5970,
+    "resolved": 6353,
     "unresolved": 41,
     "anonymous_anchor": 10
   },

@@ -95,3 +95,37 @@ social activity".
 
 **Side effects:** HS02 +1 possible (a P37 customer whose Oreo family packs gave way to Zero Sugar snack packs: family-pack
 decline with the brand kept). Other use cases unchanged. Pandas ranker: 100% agreement (2,980 rows). Tests: 1,007 pass.
+
+## 7. Every fit level filled (2026-12-05)
+
+Under the 1–10 fit levels (`use_case/fit_levels.md`), HS06 had customers at level 2 (P22, P36, P37), 5 (P49) and
+7–9 only. Five profiles (25 customers) fill levels 1, 3, 4 and 6 and give level 7 a story of its own.
+
+| Profile | Story | Must-haves | HS06 level |
+|---|---|---|---|
+| P59 Protein Convert | P36's story (influencer posts, nutrition reading, CLIF bars in their own orders, treats kept, questions searched and asked of care) **and** "high protein" declared: 6/6 signals, 4 sources | M1 M2 M3 | **1** (93.4) |
+| P60 Quiet Protein Adopter | the same, without care or a declaration: web and orders | M1 M2 M3 | **3** (61.9) |
+| P61 Protein Swapper | the bars replace the cookies; web and orders, treats not kept | M1 M2 M3 | **4** (58.6) |
+| P62 Zero-Sugar Switcher | newsletter → Zero Sugar replaces the regular packs; no question, no declaration | M1 M2 | **6** (52.3) |
+| P63 Influenced, Not Buying | influencer content again and again, a question search, "high protein" declared — but only the usual Oreo bought | M1 M3 | **7** |
+
+**Result:** level 1: 5 · 2: 20 · 3: 5 · 4: 5 · 5: 5 · 6: 5 · 7: 12 · 8: 36 · 9: 52 · X: 15.
+
+**One rule change, found on the way:** `HS06_ORD_NICHE_ADOPTED` required `window(indulgent_with_bfy_share) <= 0`
+("bought in its own orders, not paired with treats"). The share needs at least 3 indulgent orders to have a value,
+and a missing value makes a rule unknown, so anyone who bought fewer than 3 treats in the window — including someone
+who swapped treats for the niche entirely — could never adopt the niche. A new count indicator
+`indulgent_with_bfy_orders` (orders with both an indulgent and a better-for-you product; 0 when there are no treats)
+replaces it in the rule; for customers with 3+ treat orders the reading is unchanged. Golden `customer_features`
+gains its baseline / window / direction columns.
+
+**HS10 added as a neighbour of HS06** ("a recorded life event drives the change in what is bought"): with the rule
+fixed, P14 (better-for-you cookies after the baby) read as an HS06 candidate; HS10 explains it, so it is level 7.
+
+**Generator detail:** P61 and P62 have no occasion treats in the window (back to school, Labor Day, Halloween), since
+their treats are gone.
+
+**Side effects:** HS04 −2 members (P03: spend down 13–16% in the window now reads as declining against the population's
+seasonal baseline, so "routine kept" no longer holds; level 2 → 7). HS01 +1 candidate (a P51 customer's pack mix).
+The new customers read as category exit (X) for HS01 / HS02 / HS05 where the treats go (P61, P62). Pandas ranker:
+100% agreement (4,290 rows).

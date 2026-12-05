@@ -21,6 +21,7 @@ indulgent_orders,commerce,customer_purchase_monthly,count,sum(indulgent_orders),
 indulgent_units,commerce,customer_purchase_monthly,count,sum(indulgent_small_pack_units + indulgent_large_pack_units),2,,true,Indulgent (treat) units bought,HS01
 indulgent_small_pack_share,commerce,customer_purchase_monthly,share,sum(indulgent_small_pack_units) / sum(indulgent_small_pack_units + indulgent_large_pack_units),0.25,3,true,Share of indulgent units bought in mini / single packs,HS01
 indulgent_with_bfy_share,commerce,customer_purchase_monthly,share,sum(indulgent_with_better_for_you_orders) / sum(indulgent_orders),0.25,3,true,Share of indulgent orders that also contain better-for-you,HS01
+indulgent_with_bfy_orders,commerce,customer_purchase_monthly,count,sum(indulgent_with_better_for_you_orders),1,,false,Orders with both an indulgent and a better-for-you product (a count: 0 also when there are no indulgent orders),HS06
 better_for_you_units,commerce,customer_purchase_monthly,count,sum(better_for_you_units),2,,true,Better-for-you units,HS01;HS04
 better_for_you_orders,commerce,customer_purchase_monthly,count,sum(better_for_you_orders),2,,false,Orders with a better-for-you product,HS06
 classic_units,commerce,customer_purchase_mix_monthly,count,sum(units where indulgence_tier = classic),2,,false,Units of the classic (heritage) range,HS07
