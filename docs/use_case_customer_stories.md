@@ -1815,7 +1815,7 @@ Market US, 2026-10, categories the customer bought (beauty):
 <a id="hs09"></a>
 ## HS09 — A trade-off is preventing commitment
 
-**Signal type:** Unresolved tension · **Understanding need:** UN09 Ambivalence Resolution · **Brand act:** AU04 Sufficiency Assurance · **Audience:** hs09_undecided_comparers (25 customers) · **Seeded profiles:** P13 (positive); P42 (positive); P43 (positive); P50 (positive)
+**Signal type:** Unresolved tension · **Understanding need:** UN09 Ambivalence Resolution · **Brand act:** AU04 Sufficiency Assurance · **Audience:** hs09_undecided_comparers (30 customers) · **Seeded profiles:** P13 (positive); P42 (positive); P43 (positive); P50 (positive); P82 (positive); P83 (ambiguous)
 
 **In plain words (P13 profile spec):** A trade-off keeps them from committing: they compare the indulgent and better-for-you versions in the same visits, leave choices in the cart, ask about the trade-off and buy much less than before.
 

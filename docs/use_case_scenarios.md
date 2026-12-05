@@ -16,7 +16,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS06 | A niche behaviour is becoming normal | P22 Mainstream Adopter, P36 Protein Snack Curious, P37 Newsletter Zero-Sugar Trier, P49 Unsure Zero-Sugar Trier, P59 Protein Convert, P60 Quiet Protein Adopter, P61 Protein Swapper | P23 One-time Trier, P62 Zero-Sugar Switcher, P63 Influenced, Not Buying | 35 / 5 / 0 | 35 |
 | HS07 | Tradition is adapting | P21 Tradition Keeper, P38 Nut-Free Gathering, P39 Budget Birthday Baker, P73 Quiet Nut-Free Host | P74 Budget Baker, Fewer Treats, P75 Recipe Baker, Fewer Orders | 25 / 0 / 0 | 25 |
 | HS08 | An aspiration is hard to sustain | P06 Restarter, P40 Gym Restarter, P41 Weekend Baker on a Break, P76 Quiet Restarter | P07 Drifting Away, P08 Seasonal Pauser, P77 Brand Fan, Back Again, P78 Lapsed Newsletter Clicker, P81 Steady Regular | 25 / 0 / 0 | 11 |
-| HS09 | A trade-off is preventing commitment | P13 Undecided Comparer, P42 Gift Box or Everyday Treat, P43 Protein Bar or Treat, P50 Silent Weigher | - | 25 / 0 / 0 | 25 |
+| HS09 | A trade-off is preventing commitment | P13 Undecided Comparer, P42 Gift Box or Everyday Treat, P43 Protein Bar or Treat, P50 Silent Weigher, P82 Two-Visit Weigher | P83 Cart and Leave | 30 / 0 / 0 | 30 |
 | HS10 | A life transition changes category expectations | P14 Life-Stage Shifter, P44 Empty Nest, P45 Newly Retired, P51 Empty Nest, New Treat, P71 Quiet Empty Nester | P72 New Grandparent, P81 Steady Regular | 25 / 5 / 0 | 22 |
 
 ## HS01 — Indulgence is being renegotiated
@@ -32,7 +32,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
 | Indulgent (treat) units bought (`indulgent_units`) | 11 | 12 | stable |
-| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | stable |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | rising |
 | Share of indulgent units bought in mini / single packs (`indulgent_small_pack_share`) | 0.0909 | 1 | rising |
 | Share of indulgent orders that also contain better-for-you (`indulgent_with_bfy_share`) | 0 | 0.6667 | rising |
 | Treat / occasion content views (`theme_views_treat_occasion`) | 0 | 6 | new |
@@ -56,7 +56,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS01_ORD_CONTINUED_TREATS | orders | supporting | window(indulgent_orders)=6.0 | **yes** |
 | HS01_MARKET_BALANCE_RISING | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
 | HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; chocolate=yes; cookies=no | **yes** |
-| HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=stable | no |
+| HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=rising | no |
 | HS01_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0; window(theme_views_balance)=6.0; direction(theme_views_restriction)=no_a... | no |
 | HS01_COUNTER_SUBSTITUTION | orders | counter | baseline(indulgent_units)=11.0; window(indulgent_units)=12.0; window(better_for_you_units)=4.0; baseline(be... | no |
 | HS01_COUNTER_PROMO | orders | counter | window(promotion_order_share)=0.0 | no |
@@ -159,7 +159,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
 | Indulgent (treat) units bought (`indulgent_units`) | 16 | 25 | rising |
-| Orders containing an indulgent product (`indulgent_orders`) | 7 | 7 | stable |
+| Orders containing an indulgent product (`indulgent_orders`) | 7 | 7 | rising |
 | Share of indulgent units bought in mini / single packs (`indulgent_small_pack_share`) | 0 | 0.68 | rising |
 | Share of indulgent orders that also contain better-for-you (`indulgent_with_bfy_share`) | 0 | 1 | rising |
 | Treat / occasion content views (`theme_views_treat_occasion`) | 0 | 6 | new |
@@ -184,7 +184,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS01_ORD_CONTINUED_TREATS | orders | supporting | window(indulgent_orders)=7.0 | **yes** |
 | HS01_MARKET_BALANCE_RISING | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
 | HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; chocolate=yes; cookies=no | **yes** |
-| HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=stable | no |
+| HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=rising | no |
 | HS01_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0; window(theme_views_balance)=2.0; direction(theme_views_restriction)=no_a... | no |
 | HS01_COUNTER_SUBSTITUTION | orders | counter | baseline(indulgent_units)=16.0; window(indulgent_units)=25.0; window(better_for_you_units)=8.0; baseline(be... | no |
 | HS01_COUNTER_PROMO | orders | counter | window(promotion_order_share)=0.0 | no |
@@ -436,7 +436,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
 | Indulgent (treat) units bought (`indulgent_units`) | 12 | 21 | rising |
-| Orders containing an indulgent product (`indulgent_orders`) | 9 | 9 | stable |
+| Orders containing an indulgent product (`indulgent_orders`) | 9 | 9 | rising |
 | Share of indulgent units bought in mini / single packs (`indulgent_small_pack_share`) | 0 | 0.3333 | stable |
 | Visits by a returning browser (`web_returning_sessions`) | 6 | 4 | declining |
 | Share of visits ending in a purchase (settled path) (`web_conversion_share`) | 0.7143 | 0.75 | stable |
@@ -454,7 +454,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS01_ORD_CONTINUED_TREATS | orders | supporting | window(indulgent_orders)=9.0 | **yes** |
 | HS01_MARKET_BALANCE_RISING | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
 | HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; chocolate=yes; cookies=no | **yes** |
-| HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=stable | no |
+| HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=rising | no |
 | HS01_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0; window(theme_views_balance)=0; direction(theme_views_restriction)=no_act... | no |
 | HS01_COUNTER_SUBSTITUTION | orders | counter | baseline(indulgent_units)=12.0; window(indulgent_units)=21.0; window(better_for_you_units)=0.0; baseline(be... | no |
 | HS01_COUNTER_PROMO | orders | counter | window(promotion_order_share)=0.0 | no |
@@ -641,7 +641,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Orders with a family pack (threshold 2: one cancelled or missed order is noise, not a decline) (`family_pack_orders`) | 4 | 0 | stopped |
 | Units of the brands bought in family packs in the baseline: baseline in any format, window in other formats (the ritual kept in a new form) (`ritual_brand_units`) | 6 | 9 | rising |
 | Orders with a mini or single snack pack (`small_format_snack_orders`) | 0 | 3 | new |
-| Orders containing an indulgent product (`indulgent_orders`) | 4 | 4 | stable |
+| Orders containing an indulgent product (`indulgent_orders`) | 4 | 4 | rising |
 | Indulgent (treat) units bought (`indulgent_units`) | 6 | 8 | rising |
 | Share of orders with a promotion code (`promotion_order_share`) | 1 | 1 | stable |
 
@@ -652,7 +652,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS02_WEB_OCCASION_SHIFT | web | core | window(occasion_content_views)=0.0; direction(occasion_content_views)=no_activity | no |
 | HS02_CARE_LARGE_PACK_FIT | care | core | window(care_large_pack_complaints)=0 | no |
 | HS02_ORD_SMALL_FORMAT_TRIAL | orders | supporting | direction(small_format_snack_orders)=new | **yes** |
-| HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=stable | **yes** |
+| HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=rising | **yes** |
 | HS02_MARKET_ON_THE_GO | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
 | HS02_SOCIAL_RITUAL_TALK | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
 | HS02_COUNTER_CATEGORY_EXIT | orders | counter | baseline(indulgent_units)=6.0; window(indulgent_units)=8.0 | no |
@@ -706,7 +706,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | --- | --- | --- | --- |
 | Orders with a family pack (threshold 2: one cancelled or missed order is noise, not a decline) (`family_pack_orders`) | 5 | 0 | stopped |
 | Units of the brands bought in family packs in the baseline: baseline in any format, window in other formats (the ritual kept in a new form) (`ritual_brand_units`) | 5 | 4 | declining |
-| Orders containing an indulgent product (`indulgent_orders`) | 5 | 4 | declining |
+| Orders containing an indulgent product (`indulgent_orders`) | 5 | 4 | stable |
 | Indulgent (treat) units bought (`indulgent_units`) | 5 | 4 | stable |
 
 | Evidence | Source | Strength | Observed | Fired |
@@ -716,13 +716,13 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS02_WEB_OCCASION_SHIFT | web | core | window(occasion_content_views)=0.0; direction(occasion_content_views)=no_activity | no |
 | HS02_CARE_LARGE_PACK_FIT | care | core | window(care_large_pack_complaints)=0 | no |
 | HS02_ORD_SMALL_FORMAT_TRIAL | orders | supporting | direction(small_format_snack_orders)=no_activity | no |
-| HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=declining | no |
+| HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=stable | **yes** |
 | HS02_MARKET_ON_THE_GO | market | supporting | market=US; cookies=yes | **yes** |
 | HS02_SOCIAL_RITUAL_TALK | market | supporting | market=US; cookies=yes | **yes** |
 | HS02_COUNTER_CATEGORY_EXIT | orders | counter | baseline(indulgent_units)=5.0; window(indulgent_units)=4.0 | no |
 | HS02_COUNTER_PROMO_DRIVEN | orders | counter | window(promotion_order_share)=0.0; direction(family_pack_orders)=stopped | no |
 
-- **What looks like the signal:** The established format (the family pack) is bought less: lower frequency in the traditional format; The ritual's brand is still bought, in another format: the meaning stays while the form changes; A stable category with rising interest in faster, smaller, portable or alternate-occasion expressions (Trends); Language of nostalgia or ritual alongside 'no time' or 'not like it used to be' (Sprinklr).
+- **What looks like the signal:** The established format (the family pack) is bought less: lower frequency in the traditional format; The ritual's brand is still bought, in another format: the meaning stays while the form changes; The category stays: the ritual adapts rather than ends; A stable category with rising interest in faster, smaller, portable or alternate-occasion expressions (Trends); Language of nostalgia or ritual alongside 'no time' or 'not like it used to be' (Sprinklr).
 - **Result:** HS02 status **partial**; need state HS02 (partial, confidence low); not in the use case's audience.
 - **Across the profile's 5 customers:** partial 5.
 
@@ -795,7 +795,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Orders with a family pack (threshold 2: one cancelled or missed order is noise, not a decline) (`family_pack_orders`) | 9 | 9 | stable |
 | Units of the brands bought in family packs in the baseline: baseline in any format, window in other formats (the ritual kept in a new form) (`ritual_brand_units`) | 11 | 5 | declining |
 | Orders with a mini or single snack pack (`small_format_snack_orders`) | 0 | 3 | new |
-| Orders containing an indulgent product (`indulgent_orders`) | 9 | 9 | stable |
+| Orders containing an indulgent product (`indulgent_orders`) | 9 | 9 | rising |
 | Indulgent (treat) units bought (`indulgent_units`) | 12 | 21 | rising |
 
 | Evidence | Source | Strength | Observed | Fired |
@@ -805,7 +805,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS02_WEB_OCCASION_SHIFT | web | core | window(occasion_content_views)=0.0; direction(occasion_content_views)=no_activity | no |
 | HS02_CARE_LARGE_PACK_FIT | care | core | window(care_large_pack_complaints)=0 | no |
 | HS02_ORD_SMALL_FORMAT_TRIAL | orders | supporting | direction(small_format_snack_orders)=new | **yes** |
-| HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=stable | **yes** |
+| HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=rising | **yes** |
 | HS02_MARKET_ON_THE_GO | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
 | HS02_SOCIAL_RITUAL_TALK | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
 | HS02_COUNTER_CATEGORY_EXIT | orders | counter | baseline(indulgent_units)=12.0; window(indulgent_units)=21.0 | no |
@@ -1733,7 +1733,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 - **Result:** HS05 status **counter**; need state none (-, confidence none); not in the use case's audience.
 - **Across the profile's 10 customers:** counter 10.
 
-**Story (P81 Steady Regular):** A Roast Almond 2-pack twice a month in the app, every month, no holiday extras, no reading: buying at the same rhythm in baseline and window. Like P16, a population baseline for the seasonal adjustment: a population of story customers alone is mostly changing, so the median change drifts with every profile added (HS05's favourite-category orders tipped from 0 to -1 when P79 / P80 were added).
+**Story (P81 Steady Regular):** A Roast Almond 2-pack twice a month in the app, every month, no holiday extras, no reading: buying at the same rhythm in baseline and window. Like P16, a population baseline for the seasonal adjustment: a population of story customers alone is mostly changing, so the median change drifts with every profile added (HS05's favourite-category orders tipped from 0 to -1 when P79 / P80 were added, and again with P82 / P83: 20 steady buyers since).
 
 #### Look-alike: P81 Steady Regular (control), user 1
 
@@ -1759,7 +1759,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 - **What looks like the signal:** Treat-occasion search interest holds in the customer's market (Trends): the category's emotional pull remains; Treat-occasion talk holds (Sprinklr).
 - **Result:** HS05 status **none**; need state none (-, confidence none); not in the use case's audience.
-- **Across the profile's 10 customers:** none 10.
+- **Across the profile's 20 customers:** none 18, counter 2.
 
 
 ## HS06 — A niche behaviour is becoming normal
@@ -1809,7 +1809,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Orders with a better-for-you product (`better_for_you_orders`) | 0 | 5 | new |
 | Question-like searches (`web_natural_language_searches`) | 0 | 1 | new |
 | Product questions about a better-for-you product (`care_niche_questions`) | 0 | 1 | new |
-| Orders containing an indulgent product (`indulgent_orders`) | 6 | 5 | declining |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 5 | stable |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
@@ -1869,7 +1869,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Campaign visits with healthier-snacking content (`campaign_wellness_sessions`) | 0 | 3 | new |
 | Nutrition / wellness content views (`theme_views_wellness`) | 0 | 5 | new |
 | Orders with a better-for-you product (`better_for_you_orders`) | 0 | 4 | new |
-| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | stable |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | rising |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
@@ -1901,7 +1901,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Orders with a better-for-you product (`better_for_you_orders`) | 0 | 4 | new |
 | Question-like searches (`web_natural_language_searches`) | 0 | 1 | new |
 | Product questions about a better-for-you product (`care_niche_questions`) | 0 | 1 | new |
-| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | stable |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | rising |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
@@ -1932,7 +1932,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Nutrition / wellness content views (`theme_views_wellness`) | 0 | 5 | new |
 | Orders with a better-for-you product (`better_for_you_orders`) | 0 | 4 | new |
 | Question-like searches (`web_natural_language_searches`) | 0 | 2 | new |
-| Orders containing an indulgent product (`indulgent_orders`) | 6 | 5 | declining |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 5 | stable |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
@@ -1994,7 +1994,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Nutrition / wellness content views (`theme_views_wellness`) | 0 | 2 | new |
 | Orders with a better-for-you product (`better_for_you_orders`) | 0 | 1 | new |
 | Orders with both an indulgent and a better-for-you product (a count: 0 also when there are no indulgent orders) (`indulgent_with_bfy_orders`) | 0 | 1 | new |
-| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | stable |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | rising |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
@@ -2054,7 +2054,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Campaign visits with healthier-snacking content (`campaign_wellness_sessions`) | 0 | 3 | new |
 | Nutrition / wellness content views (`theme_views_wellness`) | 0 | 7 | new |
 | Question-like searches (`web_natural_language_searches`) | 0 | 2 | new |
-| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | stable |
+| Orders containing an indulgent product (`indulgent_orders`) | 6 | 6 | rising |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
@@ -2544,7 +2544,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 - **Result:** HS08 status **partial**; need state HS08 (partial, confidence low, alternative HS09); not in the use case's audience.
 - **Across the profile's 5 customers:** partial 5.
 
-**Story (P81 Steady Regular):** A Roast Almond 2-pack twice a month in the app, every month, no holiday extras, no reading: buying at the same rhythm in baseline and window. Like P16, a population baseline for the seasonal adjustment: a population of story customers alone is mostly changing, so the median change drifts with every profile added (HS05's favourite-category orders tipped from 0 to -1 when P79 / P80 were added).
+**Story (P81 Steady Regular):** A Roast Almond 2-pack twice a month in the app, every month, no holiday extras, no reading: buying at the same rhythm in baseline and window. Like P16, a population baseline for the seasonal adjustment: a population of story customers alone is mostly changing, so the median change drifts with every profile added (HS05's favourite-category orders tipped from 0 to -1 when P79 / P80 were added, and again with P82 / P83: 20 steady buyers since).
 
 #### Look-alike: P81 Steady Regular (control), user 1
 
@@ -2572,7 +2572,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 - **What looks like the signal:** none of the evidence fired.
 - **Result:** HS08 status **none**; need state none (-, confidence none); not in the use case's audience.
-- **Across the profile's 10 customers:** none 10.
+- **Across the profile's 20 customers:** none 18, counter 2.
 
 
 ## HS09 — A trade-off is preventing commitment
@@ -2714,6 +2714,70 @@ Status rules: **supported** needs core web and core order evidence and no counte
 - **Hidden signal in the data:** Product and category engagement holds: product pages viewed in the window at least 75% of the baseline; Choices carried to the cart and left there; Purchase falls: window orders at most half of the baseline; Weighing options: two or more visits comparing products without buying (any pair: health, value, format); Lifestyle engagement falls: content views in the window below 75% of the baseline.
 - **Result:** HS09 status **supported**; need state HS09 (supported, confidence high); member of **Undecided comparers** (`hs09_undecided_comparers`), activatable, channels email; sms; web.
 - **Across the profile's 5 customers:** supported 5.
+
+**Story (P82 Two-Visit Weigher):** The monthly Cadbury 6-pack becomes a single bar in October. They keep looking at the 6-pack, and twice they set it beside the Oreo family pack and leave without choosing. No carts left behind, no reading, nothing asked: one signal per must-have (product views held, hesitation, comparing).
+
+#### Example: P82 Two-Visit Weigher (positive), user 1
+
+- **Customer:** `cus_67a9e3e3cee054068939d00155576163` (source 00380000P82U001; persona loyal premium buyer; known customer, market US, top category chocolate, 1 orders and 9 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Product pages viewed (`web_product_views`) | 12 | 12 | stable |
+| Cart adds left without buying (`abandoned_cart_adds`) | 0 | 2 | new |
+| Orders (`orders_total`) | 3 | 1 | declining |
+| Visits comparing two or more products without buying (`comparison_sessions`) | 0 | 2 | new |
+| Visits comparing indulgent and better-for-you products (`tier_comparison_sessions`) | 1 | 0 | stopped |
+| Orders containing an indulgent product (`indulgent_orders`) | 3 | 1 | declining |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS09_WEB_PRODUCT_VIEWS_HELD | web | core | window(web_product_views)=12.0; baseline(web_product_views)=12.0 | **yes** |
+| HS09_WEB_CART_NO_BUY | web | core | window(abandoned_cart_adds)=2.0 | no |
+| HS09_ORD_HESITATION | orders | core | baseline(orders_total)=3.0; window(orders_total)=1.0 | **yes** |
+| HS09_WEB_COMPARING | web | core | window(comparison_sessions)=2.0 | **yes** |
+| HS09_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=0.0; window(comparison_sessions)=2.0 | no |
+| HS09_CARE_COMPARISON_QUESTIONS | care | core | window(care_product_questions)=0 | no |
+| HS09_WEB_ALTERNATING_VIEWS | web | supporting | window(tier_comparison_sessions)=0.0 | no |
+| HS09_WEB_LIFESTYLE_FALLS | web | supporting | baseline(web_content_views)=0.0; window(web_content_views)=0.0 | no |
+| HS09_COUNTER_TREATS_CONTINUE | orders | counter | window(indulgent_orders)=1.0 | no |
+| HS09_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+
+- **Hidden signal in the data:** Product and category engagement holds: product pages viewed in the window at least 75% of the baseline; Purchase falls: window orders at most half of the baseline; Weighing options: two or more visits comparing products without buying (any pair: health, value, format).
+- **Result:** HS09 status **supported**; need state HS09 (supported, confidence high); member of **Undecided comparers** (`hs09_undecided_comparers`), activatable, channels email; sms; web.
+- **Across the profile's 5 customers:** supported 5.
+
+**Story (P83 Cart and Leave):** Gift ideas stop being read and the monthly Cadbury 6-pack becomes a single bar in October; they keep opening the 6-pack, putting it in the cart and leaving - but never set it beside anything else, search or ask: engagement holds and buying falls, with no sign of an open trade-off (M1 + M2, no M3).
+
+#### Look-alike: P83 Cart and Leave (ambiguous), user 1
+
+- **Customer:** `cus_9549c7418f325904a6abbe8175d8c4aa` (source 00380000P83U001; persona loyal premium buyer; known customer, market US, top category chocolate, 1 orders and 8 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Product pages viewed (`web_product_views`) | 12 | 14 | rising |
+| Cart adds left without buying (`abandoned_cart_adds`) | 0 | 4 | new |
+| Orders (`orders_total`) | 3 | 1 | declining |
+| Visits comparing indulgent and better-for-you products (`tier_comparison_sessions`) | 0 | 1 | new |
+| Content pages viewed (lifestyle engagement) (`web_content_views`) | 6 | 0 | stopped |
+| Orders containing an indulgent product (`indulgent_orders`) | 3 | 1 | declining |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS09_WEB_PRODUCT_VIEWS_HELD | web | core | window(web_product_views)=14.0; baseline(web_product_views)=12.0 | **yes** |
+| HS09_WEB_CART_NO_BUY | web | core | window(abandoned_cart_adds)=4.0 | **yes** |
+| HS09_ORD_HESITATION | orders | core | baseline(orders_total)=3.0; window(orders_total)=1.0 | **yes** |
+| HS09_WEB_COMPARING | web | core | window(comparison_sessions)=0.0 | no |
+| HS09_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=0.0; window(comparison_sessions)=0.0 | no |
+| HS09_CARE_COMPARISON_QUESTIONS | care | core | window(care_product_questions)=0 | no |
+| HS09_WEB_ALTERNATING_VIEWS | web | supporting | window(tier_comparison_sessions)=1.0 | no |
+| HS09_WEB_LIFESTYLE_FALLS | web | supporting | baseline(web_content_views)=6.0; window(web_content_views)=0.0 | **yes** |
+| HS09_COUNTER_TREATS_CONTINUE | orders | counter | window(indulgent_orders)=1.0 | no |
+| HS09_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+
+- **What looks like the signal:** Product and category engagement holds: product pages viewed in the window at least 75% of the baseline; Choices carried to the cart and left there; Purchase falls: window orders at most half of the baseline; Lifestyle engagement falls: content views in the window below 75% of the baseline.
+- **Result:** HS09 status **partial**; need state HS09 (partial, confidence low); not in the use case's audience.
+- **Across the profile's 5 customers:** partial 5.
 
 
 ## HS10 — A life transition changes category expectations
@@ -2939,7 +3003,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 - **Result:** HS10 status **partial**; need state HS10 (partial, confidence low); not in the use case's audience.
 - **Across the profile's 5 customers:** partial 5.
 
-**Story (P81 Steady Regular):** A Roast Almond 2-pack twice a month in the app, every month, no holiday extras, no reading: buying at the same rhythm in baseline and window. Like P16, a population baseline for the seasonal adjustment: a population of story customers alone is mostly changing, so the median change drifts with every profile added (HS05's favourite-category orders tipped from 0 to -1 when P79 / P80 were added).
+**Story (P81 Steady Regular):** A Roast Almond 2-pack twice a month in the app, every month, no holiday extras, no reading: buying at the same rhythm in baseline and window. Like P16, a population baseline for the seasonal adjustment: a population of story customers alone is mostly changing, so the median change drifts with every profile added (HS05's favourite-category orders tipped from 0 to -1 when P79 / P80 were added, and again with P82 / P83: 20 steady buyers since).
 
 #### Look-alike: P81 Steady Regular (control), user 1
 
@@ -2971,7 +3035,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 - **What looks like the signal:** The familiar category stays: orders in the baseline favourite category at least half of the baseline; Engagement moves across the week: the share of weekend orders moves by 0.3 or more.
 - **Result:** HS10 status **none**; need state none (-, confidence none); not in the use case's audience.
-- **Across the profile's 10 customers:** none 10.
+- **Across the profile's 20 customers:** none 20.
 
 
 ## Controls with no use case
@@ -3020,7 +3084,7 @@ Looks like P15 on orders and web: a chocolate favourite bought less while the co
 
 ### P81 Steady Regular
 
-A Roast Almond 2-pack twice a month in the app, every month, no holiday extras, no reading: buying at the same rhythm in baseline and window. Like P16, a population baseline for the seasonal adjustment: a population of story customers alone is mostly changing, so the median change drifts with every profile added (HS05's favourite-category orders tipped from 0 to -1 when P79 / P80 were added).
+A Roast Almond 2-pack twice a month in the app, every month, no holiday extras, no reading: buying at the same rhythm in baseline and window. Like P16, a population baseline for the seasonal adjustment: a population of story customers alone is mostly changing, so the median change drifts with every profile added (HS05's favourite-category orders tipped from 0 to -1 when P79 / P80 were added, and again with P82 / P83: 20 steady buyers since).
 
 - **Customer:** `cus_051683365e6054f7881864b83bdcd6cc` (source 00380000P81U001, user 1; known, top category chocolate)
 - **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_SOCIAL_BALANCE_TALK, HS02_MARKET_ON_THE_GO, HS02_SOCIAL_RITUAL_TALK, HS04_MARKET_VALUES_SEARCH, HS04_ORD_ROUTINE_KEPT, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_SOCIAL_TREAT_TALK_HOLDS, HS06_MARKET_NICHE_RISING, HS07_MARKET_TRADITION, HS07_ORD_RITUAL_KEPT, HS10_ORD_CATEGORY_KEPT, HS10_ORD_WEEKDAY_SHIFT

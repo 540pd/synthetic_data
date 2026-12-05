@@ -92,3 +92,29 @@ Same method as HS01–HS08. Target: about 20 strong customers (10–30), from re
 Was 10 strong. The lifestyle-falls strengthener fires for P42 and P43 (and 6 others); P13's baseline had no content reading.
 
 **Side effects:** HS05 good 8 → 5 (three P40 restarters no longer read as an HS05 alternative: population seasonal baseline). Other use cases unchanged. Pandas ranker: 100% agreement (3,280 rows). Tests: 1,101 pass (P43 no longer forbids the HS01 continued-treats strengthener: its one Thins order is part of the story).
+
+## 7. Fit levels filled (2026-12-05)
+
+Under the 1–10 fit levels (`use_case/fit_levels.md`), HS09 had no customer at levels 4 and 5. Two profiles (10
+customers) fill them.
+
+| Profile | Story | Must-haves | HS09 level |
+|---|---|---|---|
+| P82 Two-Visit Weigher | the monthly Cadbury 6-pack becomes a single bar in October; they keep looking at the 6-pack, and twice set it beside the Oreo family pack and leave without choosing; no reading, no searches, nothing asked | M1 (views held) M2 (hesitation) M3 (comparing), one signal each, orders and web | **4** (53.9) |
+| P83 Cart and Leave | gift ideas stop being read; the 6-pack becomes a single bar; they keep putting the 6-pack in the cart and leaving, but never set it beside anything else | M1 (views held, cart left) M2, lifestyle falls, no M3 | **5** (55.3) |
+
+**Result:** level 1: 15 · 2: 5 · 3: 5 · 4: 5 · 5: 5 · 6: 7 · 7: 6 · 8: 26 · 9: 90 · X: 274.
+
+**Profile details:**
+- A comparison visit in the generator ends with the cart: P82 has exactly two (two carts left behind, one short of
+  "choices left in the cart"). P83's visits look at the 6-pack alone, so they are carts left behind, not comparisons.
+- P83 sits just above the candidate line (55.3 against 55): its four signals are three web and one orders, and web
+  evidence counts for less than orders.
+
+**Population:** P82 / P83 are ten more customers buying their favourite category less, and they tipped the seasonal
+baseline for favourite-category orders from 0 to −1 again (HS05 lost its level 3 and 6 customers). The steady control
+P81 is now 20 customers (was 10); the median is back at 0 and no story customer moves. Two P81 customers are HS05 /
+HS08 exclusions from routine delivery failures (the realism layer).
+
+**Side effects:** P82 / P83 read weakly in HS05 and HS08 (level 7) and are HS02 exclusions. Pandas ranker: 100%
+agreement (5,440 rows).

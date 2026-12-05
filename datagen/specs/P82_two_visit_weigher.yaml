@@ -1,0 +1,74 @@
+# P82 Two-Visit Weigher - HS09 positive, thinnest qualifying evidence (level 4)
+# The monthly Cadbury 6-pack becomes a single bar in October. They keep looking at the 6-pack, and twice they set
+# it beside the Oreo family pack and leave without choosing. No carts left behind, no reading, nothing asked: one
+# signal per must-have (product views held, hesitation, comparing).
+profile_id: P82
+name: Two-Visit Weigher
+use_case: HS09
+role: positive
+understanding_need: UN09
+brand_act: AU04
+
+users:
+  count: 5
+  personas: [loyal_premium_buyer, promotion_driven_family_shopper, loyal_premium_buyer, brand_advocate, promotion_driven_family_shopper]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2021-06-01, 2024-06-30]
+  loyalty: {tiers: [silver, bronze], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [desktop, mobile]
+
+profile_attributes:
+  household:
+    - [couple, 2, established_family]
+    - [family_teens, 4, established_family]
+  preferred_category: [chocolate]
+
+seasonal_effects: {mothers_day: 0.0, memorial_day: 0.0, july_4: 0.0, back_to_school: 0.0, labor_day: 0.0, halloween: 0.0}   # no holiday extras: the orders fall only with the story
+min_days_between_orders: 10
+
+phases:
+  baseline:                              # May-Jul: the 6-pack every month; gift ideas
+    orders_per_month: [1, 1]
+    channel_mix: {web: 1.0}
+    basket:
+      - {skus: [CADB-FN-6PK-21OZ], qty: [1, 1]}
+    browse_sessions_per_month: [2, 2]
+    browse_skus: [CADB-FN-6PK-21OZ]
+    traffic: {organic: 0.5, email: 0.3, none: 0.2}
+  window: &weighing                      # Aug-Oct: still looking; two comparisons; one single bar in October
+    orders_per_month: [1, 1]
+    order_months: [M-1]
+    channel_mix: {web: 1.0}
+    basket:
+      - {skus: [CADB-FN-SGL-3P5OZ], qty: [1, 1]}
+    browse_sessions_per_month: [2, 2]
+    browse_skus: [CADB-FN-6PK-21OZ]
+    compare_sessions_per_month: [0, 1]
+    compare_pairs: [[CADB-FN-6PK-21OZ, OREO-ORG-FAM-18P12OZ]]
+    traffic: {organic: 0.6, none: 0.4}
+  current: *weighing
+
+returns: {remove_from_cart_rate: 0.35}
+
+
+constraints:
+  baseline.orders: ">= 3"
+  window.orders: "== 1"                                  # HS09_ORD_HESITATION
+  window.abandoned_cart_adds: "== 2"                     # two comparison visits (HS09_WEB_COMPARING), each ending with a cart
+                                                         # left behind: fewer than three (not HS09_WEB_CART_NO_BUY)
+  window.question_searches: "== 0"
+  window.care_product_information_cases: "== 0"
+  window.care_price_cases: "== 0"
+  window.indulgent_orders: "<= 1"
+  window.promotion_orders: "== 0"
+
+expect:
+  must_trigger: [HS09_WEB_PRODUCT_VIEWS_HELD, HS09_ORD_HESITATION, HS09_WEB_COMPARING]
+  must_not: [HS09_WEB_CART_NO_BUY, HS09_WEB_QUESTIONS, HS09_CARE_COMPARISON_QUESTIONS, HS09_WEB_ALTERNATING_VIEWS, HS09_WEB_LIFESTYLE_FALLS, HS09_COUNTER_TREATS_CONTINUE, HS09_COUNTER_RESTRICTION]
+  golden: {hs09_status: supported}

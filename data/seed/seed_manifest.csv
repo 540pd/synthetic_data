@@ -523,3 +523,23 @@ salesforce,Contact,00380000P81U007,none,none,,loyal_premium_buyer,,,P81,7,Steady
 salesforce,Contact,00380000P81U008,none,none,,brand_advocate,,,P81,8,Steady Regular
 salesforce,Contact,00380000P81U009,none,none,,loyal_premium_buyer,,,P81,9,Steady Regular
 salesforce,Contact,00380000P81U010,none,none,,brand_advocate,,,P81,10,Steady Regular
+salesforce,Contact,00380000P81U011,none,none,,loyal_premium_buyer,,,P81,11,Steady Regular
+salesforce,Contact,00380000P81U012,none,none,,brand_advocate,,,P81,12,Steady Regular
+salesforce,Contact,00380000P81U013,none,none,,loyal_premium_buyer,,,P81,13,Steady Regular
+salesforce,Contact,00380000P81U014,none,none,,brand_advocate,,,P81,14,Steady Regular
+salesforce,Contact,00380000P81U015,none,none,,loyal_premium_buyer,,,P81,15,Steady Regular
+salesforce,Contact,00380000P81U016,none,none,,brand_advocate,,,P81,16,Steady Regular
+salesforce,Contact,00380000P81U017,none,none,,loyal_premium_buyer,,,P81,17,Steady Regular
+salesforce,Contact,00380000P81U018,none,none,,brand_advocate,,,P81,18,Steady Regular
+salesforce,Contact,00380000P81U019,none,none,,loyal_premium_buyer,,,P81,19,Steady Regular
+salesforce,Contact,00380000P81U020,none,none,,brand_advocate,,,P81,20,Steady Regular
+salesforce,Contact,00380000P82U001,HS09,positive,,loyal_premium_buyer,UN09,AU04,P82,1,Two-Visit Weigher
+salesforce,Contact,00380000P82U002,HS09,positive,,promotion_driven_family_shopper,UN09,AU04,P82,2,Two-Visit Weigher
+salesforce,Contact,00380000P82U003,HS09,positive,,loyal_premium_buyer,UN09,AU04,P82,3,Two-Visit Weigher
+salesforce,Contact,00380000P82U004,HS09,positive,,brand_advocate,UN09,AU04,P82,4,Two-Visit Weigher
+salesforce,Contact,00380000P82U005,HS09,positive,,promotion_driven_family_shopper,UN09,AU04,P82,5,Two-Visit Weigher
+salesforce,Contact,00380000P83U001,HS09,ambiguous,,loyal_premium_buyer,UN09,AU04,P83,1,Cart and Leave
+salesforce,Contact,00380000P83U002,HS09,ambiguous,,promotion_driven_family_shopper,UN09,AU04,P83,2,Cart and Leave
+salesforce,Contact,00380000P83U003,HS09,ambiguous,,loyal_premium_buyer,UN09,AU04,P83,3,Cart and Leave
+salesforce,Contact,00380000P83U004,HS09,ambiguous,,brand_advocate,UN09,AU04,P83,4,Cart and Leave
+salesforce,Contact,00380000P83U005,HS09,ambiguous,,promotion_driven_family_shopper,UN09,AU04,P83,5,Cart and Leave
