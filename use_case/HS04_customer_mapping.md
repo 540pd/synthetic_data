@@ -104,3 +104,24 @@ Pandas ranker: 100% agreement (2,780 rows). Tests: 944 pass.
 `scripts/build_curated_table_use_case_map.py` from the evidence and downstream lineage (run after `audit_lineage.py` and
 `audit_downstream_lineage.py`). It now covers every rule, with `definition_role` and `definition_group`; HS06's social-talk rule
 now points at `social_theme_monthly` (was the Trends table). Customer stories regenerated.
+
+## 7. Fit levels filled (2026-12-05)
+
+Under the 1–10 fit levels (`use_case/fit_levels.md`), HS04 had customers at levels 1–3 and 6–8 (two at 6). Three
+profiles (15 customers) fill levels 5, 6 and 9.
+
+| Profile | Story | Must-haves | HS04 level |
+|---|---|---|---|
+| P68 Values Switcher, Buying Less | social posts on cocoa farming move the gift packs to sourced Roast Almond; reads, asks care, declares sustainability — but orders fall from 6 to 4 (below 75%: routine not kept; above half: not a hesitation) | M1 M3, no M2 | **5** (86) |
+| P69 Values Reader, Fewer Orders | the same switch and reading from search and the newsletter; never asks or declares; orders 6 → 4 | M1 M3 (web), no M2 | **6** (52) |
+| P70 Values Article Reader | a newsletter member reads about cocoa sourcing; never bought online | M3 only (web) | **9** (33.7) |
+
+**Result:** level 1: 10 · 2: 16 · 3: 3 · 4: 0 · 5: 5 · 6: 7 · 7: 17 · 8: 173 · 9: 5 · X: 14.
+
+**Level 4 cannot be reached for HS04.** Qualifying needs two order signals (claim shift, routine kept) and one more
+source; the thinnest case — orders plus values reading on the web, no strengthener — scores about 60.2 (orders are
+always linked by the Salesforce contact, web at best by login or cookie, 0.90–0.95), just inside level 3.
+
+**Side effects:** small and within the weak levels (HS01 P16 2 and P39 1 customer 6/7 → 8; HS04 four customers
+10 → 8, one 8 → 7). The new customers read as category exit (X) for HS02 where the Fruit & Nut family of gift packs
+stops. Pandas ranker: 100% agreement (4,640 rows).

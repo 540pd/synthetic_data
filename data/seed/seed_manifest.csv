@@ -448,3 +448,18 @@ salesforce,Contact,00380000P67U002,HS02,negative_control,,socially_influenced_pr
 salesforce,Contact,00380000P67U003,HS02,negative_control,,digital_first_new_customer,UN08,AU13,P67,3,Party Ideas Reader
 salesforce,Contact,00380000P67U004,HS02,negative_control,,health_and_wellness_seeker,UN08,AU13,P67,4,Party Ideas Reader
 salesforce,Contact,00380000P67U005,HS02,negative_control,,digital_first_new_customer,UN08,AU13,P67,5,Party Ideas Reader
+salesforce,Contact,00380000P68U001,HS04,ambiguous,,health_and_wellness_seeker,UN06,AU07,P68,1,"Values Switcher, Buying Less"
+salesforce,Contact,00380000P68U002,HS04,ambiguous,,loyal_premium_buyer,UN06,AU07,P68,2,"Values Switcher, Buying Less"
+salesforce,Contact,00380000P68U003,HS04,ambiguous,,socially_influenced_prospect,UN06,AU07,P68,3,"Values Switcher, Buying Less"
+salesforce,Contact,00380000P68U004,HS04,ambiguous,,health_and_wellness_seeker,UN06,AU07,P68,4,"Values Switcher, Buying Less"
+salesforce,Contact,00380000P68U005,HS04,ambiguous,,loyal_premium_buyer,UN06,AU07,P68,5,"Values Switcher, Buying Less"
+salesforce,Contact,00380000P69U001,HS04,ambiguous,,health_and_wellness_seeker,UN06,AU07,P69,1,"Values Reader, Fewer Orders"
+salesforce,Contact,00380000P69U002,HS04,ambiguous,,loyal_premium_buyer,UN06,AU07,P69,2,"Values Reader, Fewer Orders"
+salesforce,Contact,00380000P69U003,HS04,ambiguous,,socially_influenced_prospect,UN06,AU07,P69,3,"Values Reader, Fewer Orders"
+salesforce,Contact,00380000P69U004,HS04,ambiguous,,health_and_wellness_seeker,UN06,AU07,P69,4,"Values Reader, Fewer Orders"
+salesforce,Contact,00380000P69U005,HS04,ambiguous,,loyal_premium_buyer,UN06,AU07,P69,5,"Values Reader, Fewer Orders"
+salesforce,Contact,00380000P70U001,HS04,negative_control,,health_and_wellness_seeker,UN06,AU07,P70,1,Values Article Reader
+salesforce,Contact,00380000P70U002,HS04,negative_control,,socially_influenced_prospect,UN06,AU07,P70,2,Values Article Reader
+salesforce,Contact,00380000P70U003,HS04,negative_control,,digital_first_new_customer,UN06,AU07,P70,3,Values Article Reader
+salesforce,Contact,00380000P70U004,HS04,negative_control,,health_and_wellness_seeker,UN06,AU07,P70,4,Values Article Reader
+salesforce,Contact,00380000P70U005,HS04,negative_control,,digital_first_new_customer,UN06,AU07,P70,5,Values Article Reader

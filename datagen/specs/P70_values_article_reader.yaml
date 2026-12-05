@@ -1,0 +1,50 @@
+# P70 Values Article Reader - HS04 weak (level 9)
+# A newsletter member reads about where the cocoa comes from now and then, but has never bought online: values
+# content alone, from the web only (M3 only) - the value is in mind, not yet in choice.
+profile_id: P70
+name: Values Article Reader
+use_case: HS04
+role: negative_control
+understanding_need: UN06
+brand_act: AU07
+
+users:
+  count: 5
+  personas: [health_and_wellness_seeker, socially_influenced_prospect, digital_first_new_customer, health_and_wellness_seeker, digital_first_new_customer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2024-01-01, 2025-12-31]   # registered for the newsletter earlier; has not bought online
+  marketing_opt_in: true
+  web_advertising_consent: 0.7
+  preferred_channel: email
+  devices: [mobile]
+
+profile_attributes:
+  household:
+    - [single, 1, young_professional]
+    - [couple, 2, young_professional]
+    - [shared, 3, student]
+  preferred_category: [chocolate]
+
+seasonal_effects: {mothers_day: 0.0}
+
+phases:
+  baseline:                              # May-Jul: an occasional visitor; no values reading, no orders
+    browse_sessions_per_month: [1, 1]
+  window: &reading                       # Aug-Oct: cocoa-sourcing articles now and then; nothing bought
+    explore_sessions_per_month: [1, 1]
+    explore_topics: {ingredient_sourcing: 0.7, sustainability: 0.3}
+    pages_per_explore: [1, 2]
+    traffic: {organic: 0.5, email: 0.3, none: 0.2}
+  current: *reading
+
+constraints:
+  baseline.theme_views.values: "== 0"
+  window.theme_views.values: ">= 2"                     # HS04_WEB_VALUES_CONTENT
+  window.orders: "== 0"
+
+expect:
+  must_trigger: [HS04_WEB_VALUES_CONTENT]
+  must_not: [HS04_ORD_CLAIM_SHIFT, HS04_ORD_ROUTINE_KEPT, HS04_CARE_SOURCING_QUESTIONS, HS04_PROFILE_DECLARED_VALUES, HS04_WEB_FROM_VALUES_POST]

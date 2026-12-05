@@ -703,7 +703,7 @@ Market US, 2026-10, categories the customer bought (beauty):
 <a id="hs04"></a>
 ## HS04 — Values are entering everyday choice
 
-**Signal type:** Changing priority · **Understanding need:** UN06 Values Alignment · **Brand act:** AU07 Values Activation · **Audience:** hs04_values_led (23 customers) · **Seeded profiles:** P03 (ambiguous); P04 (positive); P05 (negative control); P32 (positive); P33 (positive); P48 (positive)
+**Signal type:** Changing priority · **Understanding need:** UN06 Values Alignment · **Brand act:** AU07 Values Activation · **Audience:** hs04_values_led (23 customers) · **Seeded profiles:** P03 (ambiguous); P04 (positive); P05 (negative control); P32 (positive); P33 (positive); P48 (positive); P68 (ambiguous); P69 (ambiguous); P70 (negative control)
 
 **In plain words (P04 profile spec):** Keeps the category and the spend, but moves to products whose claims match a value they have started to act on.
 
