@@ -1,0 +1,74 @@
+# P76 Quiet Restarter - HS08 positive, thinnest qualifying evidence (level 4)
+# The monthly CLIF 12-pack stops in August and September; they keep reading coffee-break ideas from search, and in
+# October come back with the smaller 6-pack, twice. No newsletter clicks, no question to care: one signal per
+# must-have (gap and return, lifestyle held, a simpler re-entry).
+profile_id: P76
+name: Quiet Restarter
+use_case: HS08
+role: positive
+understanding_need: UN08
+brand_act: AU06
+
+users:
+  count: 5
+  personas: [health_and_wellness_seeker, digital_first_new_customer, health_and_wellness_seeker, loyal_premium_buyer, digital_first_new_customer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2022-01-01, 2024-06-30]
+  loyalty: {tiers: [silver, bronze], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.7
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:
+    - [single, 1, young_professional]
+    - [couple, 2, young_professional]
+  preferred_category: [cookies]
+
+seasonal_effects: {mothers_day: 0.0, memorial_day: 0.0, july_4: 0.0, back_to_school: 0.0, labor_day: 0.0, halloween: 0.0}   # no seasonal extras: order value moves only with the story
+min_days_between_orders: 10
+
+phases:
+  baseline:                              # May-Jul: a 12-pack every month; newsletter and on-the-go ideas
+    orders_per_month: [1, 1]
+    channel_mix: {web: 0.8, app: 0.2}
+    basket:
+      - {skus: [CLIF-BLD-CPB-12PK-28P8OZ], qty: [1, 1]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {occasion_ideas: 1.0}
+    occasions: [coffee_break]
+    pages_per_explore: [1, 1]
+    traffic: {organic: 0.8, none: 0.2}
+  window: &restart                       # Aug-Sep: no orders, still reading; Oct: back with the 6-pack, twice
+    orders_per_month: [2, 2]
+    order_months: [M-1]
+    channel_mix: {web: 0.8, app: 0.2}
+    basket:
+      - {skus: [CLIF-BLD-CPB-6PK-14P4OZ], qty: [1, 1]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {occasion_ideas: 1.0}
+    occasions: [coffee_break]
+    pages_per_explore: [1, 1]
+    traffic: {organic: 0.8, none: 0.2}
+  current:
+    orders_per_month: [0, 1]
+    channel_mix: {web: 0.8, app: 0.2}
+    basket:
+      - {skus: [CLIF-BLD-CPB-6PK-14P4OZ], qty: [1, 1]}
+
+constraints:
+  sequence.order_gap_return: "== 1"                      # HS08_ORD_GAP_AND_RETURN
+  window.orders: "== 2"                                  # more than a third of the baseline: not lapsed
+  change.avg_order_value: "< -2"                         # HS08_ORD_SIMPLER_REENTRY
+  window.beginner_content_views: "== 0"
+  window.promotion_orders: "== 0"
+  window.theme_views.balance_or_wellness: "== 0"
+
+expect:
+  must_trigger: [HS08_ORD_GAP_AND_RETURN, HS08_WEB_LIFESTYLE_HELD, HS08_ORD_SIMPLER_REENTRY]
+  must_not: [HS08_ORD_LAPSED, HS08_WEB_BRAND_HELD, HS08_WEB_RETURN_TO_BASICS, HS08_CARE_RESTART_QUESTION, HS08_COUNTER_DISCOUNT_RETURN, HS08_COUNTER_SEASONAL, HS08_COUNTER_RESTRICTION]
+  golden: {hs08_status: supported}

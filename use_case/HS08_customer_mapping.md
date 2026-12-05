@@ -95,3 +95,30 @@ Same method as HS01–HS07. Target: about 20 strong customers (10–30), from re
 Was 10 strong, 39 possible. 20 members in all.
 
 **Side effects:** HS05 +8 good and HS02 +1 good are P40 / P41 customers who also read as those use cases (alternative readings; their primary is HS08). HS04 +2 strong (P03): their orders are unchanged, but `direction(spend_total)` is seasonally adjusted across the whole population and the ten new lapsing customers moved it. Other use cases unchanged. Pandas ranker: 100% agreement (3,180 rows). Tests: 1,069 pass.
+
+## 7. Every fit level filled (2026-12-05)
+
+Under the 1–10 fit levels (`use_case/fit_levels.md`), HS08 had no customer at levels 4 and 5, and one at 6. Three
+profiles (15 customers) fill them.
+
+| Profile | Story | Must-haves | HS08 level |
+|---|---|---|---|
+| P76 Quiet Restarter | the monthly CLIF 12-pack stops in August and September; coffee-break ideas still read (from search, not the newsletter); back in October with the smaller 6-pack, twice; nothing asked | M1 (gap and return) M2 (lifestyle held) M3 (simpler re-entry), one signal each, orders and web | **4** (55.8) |
+| P77 Brand Fan, Back Again | the same lapse, the same reading and newsletter visits, but back in October with the same 12-pack: nothing marks a restart | M1 M2, no M3 | **5** (55.8–60.6) |
+| P78 Lapsed Newsletter Clicker | the 12-pack stops altogether; they still click through from the newsletter without reading anything | M1 (lapsed) M2 (brand held), one each | **6** (49.2) |
+
+**Result:** level 1: 5 · 2: 9 · 3: 6 · 4: 5 · 5: 5 · 6: 6 · 7: 73 · 8: 64 · 9: 182 · X: 39.
+
+**Profile details, found on the way:**
+- A gap needs two empty months before the return, so P76 comes back with two orders in October: one order would
+  also be "lapsed to a third" (3 → 1), a second M1 signal that lifts the customer to level 3.
+- A web order's traffic source is the phase default, so baseline web orders from the newsletter count as brand
+  campaign visits: P78 clicks through twice a month in the window to hold that count.
+- All food content is a treat / occasion theme, so a lapse with reading held is also HS05's "favourite bought less,
+  attachment kept". P77 is kept out of HS05 membership by no care contact and few looks at the favourite without
+  buying (CLIF is in the chocolate category); it stays an HS05 candidate (level 6), which does not demote HS08.
+
+**Side effects:** P76 reads as an HS02 member (level 3: the 12-pack gives way to a 6-pack, brand kept; an
+alternative reading, as for P40); P77 as HS02 / HS05 candidates; P78 is excluded from HS04, HS05, HS07 and HS10
+(category exit). Population effects: five HS04 customers move (P03 7 → 2, P14 8 → 7, P23 / P45 / P66 10 → 8).
+Pandas ranker: 100% agreement (5,040 rows).

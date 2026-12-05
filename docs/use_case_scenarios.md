@@ -8,14 +8,14 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 | Use case | Name | Positive profile | Look-alikes | Supported / partial / counter (positive profile) | Audience members |
 | --- | --- | --- | --- | --- | --- |
-| HS01 | Indulgence is being renegotiated | P01 Mindful Treater, P24 Chocolate Mindful Treater, P25 Gradual Rebalancer, P26 Family Rebalancer | P02 Cutting Back, P03 Treat & Values Juggler, P27 Wavering Treater, P16 Settled Loyalist, P17 Promo-Driven Family Shopper, P18 Anonymous Explorer, P19 Stocked-Out Family Shopper | 22 / 0 / 0 | 24 |
+| HS01 | Indulgence is being renegotiated | P01 Mindful Treater, P24 Chocolate Mindful Treater, P25 Gradual Rebalancer, P26 Family Rebalancer | P02 Cutting Back, P03 Treat & Values Juggler, P27 Wavering Treater, P16 Settled Loyalist, P17 Promo-Driven Family Shopper, P18 Anonymous Explorer, P19 Stocked-Out Family Shopper | 22 / 0 / 0 | 23 |
 | HS02 | A familiar ritual no longer fits | P09 Ritual Adapter, P28 Breakfast on the Go, P29 Smaller Gatherings Host, P46 Quiet Pack Downsizer, P64 Pack Fit Complainer | P10 Promo Pack Switcher, P65 Brand-Switching Downsizer, P66 Silent Pack Switcher, P67 Party Ideas Reader, P17 Promo-Driven Family Shopper, P19 Stocked-Out Family Shopper | 31 / 0 / 0 | 31 |
 | HS03 | A new routine is taking hold | P11 Routine Builder, P30 Sun-Care Starter, P31 Serum Beginner, P47 Private Routine Builder, P52 Committed Routine Starter | P12 One-off Browser, P53 Routine Reader, Not Yet Buying, P54 Shy Routine Reader, P55 Starter Kit Buyer, P56 Trial Returner, P57 Serum Loyalist Reading Up, P58 Routine Window Shopper, P18 Anonymous Explorer | 33 / 0 / 0 | 33 |
 | HS04 | Values are entering everyday choice | P04 Values-Led Switcher, P32 Ethical Gifter, P33 Household Values Shopper, P48 Quiet Values Switcher | P05 Claim-Curious Browser, P68 Values Switcher, Buying Less, P69 Values Reader, Fewer Orders, P70 Values Article Reader, P18 Anonymous Explorer | 23 / 2 / 0 | 23 |
 | HS05 | An old favourite is being reconsidered | P34 Recipe Doubter, P35 Disappointed Gifter | P15 Fading Favourite, P19 Stocked-Out Family Shopper, P20 Service-Hit Shopper | 9 / 1 / 0 | 19 |
 | HS06 | A niche behaviour is becoming normal | P22 Mainstream Adopter, P36 Protein Snack Curious, P37 Newsletter Zero-Sugar Trier, P49 Unsure Zero-Sugar Trier, P59 Protein Convert, P60 Quiet Protein Adopter, P61 Protein Swapper | P23 One-time Trier, P62 Zero-Sugar Switcher, P63 Influenced, Not Buying | 35 / 5 / 0 | 35 |
 | HS07 | Tradition is adapting | P21 Tradition Keeper, P38 Nut-Free Gathering, P39 Budget Birthday Baker, P73 Quiet Nut-Free Host | P74 Budget Baker, Fewer Treats, P75 Recipe Baker, Fewer Orders | 25 / 0 / 0 | 25 |
-| HS08 | An aspiration is hard to sustain | P06 Restarter, P40 Gym Restarter, P41 Weekend Baker on a Break | P07 Drifting Away, P08 Seasonal Pauser | 20 / 0 / 0 | 11 |
+| HS08 | An aspiration is hard to sustain | P06 Restarter, P40 Gym Restarter, P41 Weekend Baker on a Break, P76 Quiet Restarter | P07 Drifting Away, P08 Seasonal Pauser, P77 Brand Fan, Back Again, P78 Lapsed Newsletter Clicker | 25 / 0 / 0 | 11 |
 | HS09 | A trade-off is preventing commitment | P13 Undecided Comparer, P42 Gift Box or Everyday Treat, P43 Protein Bar or Treat, P50 Silent Weigher | - | 25 / 0 / 0 | 25 |
 | HS10 | A life transition changes category expectations | P14 Life-Stage Shifter, P44 Empty Nest, P45 Newly Retired, P51 Empty Nest, New Treat, P71 Quiet Empty Nester | P72 New Grandparent | 25 / 5 / 0 | 22 |
 
@@ -126,7 +126,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Visits moving between signal themes (`web_multi_theme_sessions`) | 0 | 2 | new |
 | Visits by a returning browser (`web_returning_sessions`) | 6 | 5 | stable |
 | Share of visits ending in a purchase (settled path) (`web_conversion_share`) | 0.375 | 0.2 | stable |
-| Better-for-you units (`better_for_you_units`) | 2 | 5 | stable |
+| Better-for-you units (`better_for_you_units`) | 2 | 5 | rising |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
@@ -2297,6 +2297,38 @@ Status rules: **supported** needs core web and core order evidence and no counte
 - **Result:** HS08 status **supported**; need state HS08 (supported, confidence low, alternative HS05); not in the use case's audience.
 - **Across the profile's 5 customers:** supported 5.
 
+**Story (P76 Quiet Restarter):** The monthly CLIF 12-pack stops in August and September; they keep reading coffee-break ideas from search, and in October come back with the smaller 6-pack, twice. No newsletter clicks, no question to care: one signal per must-have (gap and return, lifestyle held, a simpler re-entry).
+
+#### Example: P76 Quiet Restarter (positive), user 1
+
+- **Customer:** `cus_d007bf676ddc50fe9829f211ec993b94` (source 00380000P76U001; persona health and wellness seeker; known customer, market US, top category chocolate, 2 orders and 7 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Orders before, 2+ empty months, then an order in the window (1 = yes) (`order_gap_return`) | 0 | 1 | new |
+| Orders (`orders_total`) | 3 | 2 | declining |
+| Content pages viewed (lifestyle engagement) (`web_content_views`) | 4 | 5 | stable |
+| Average order value (`avg_order_value`) | 19.98 | 9.98 | declining |
+| Order lines repeating an earlier SKU (`repeat_sku_lines`) | 2 | 1 | declining |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS08_ORD_GAP_AND_RETURN | orders | core | window(order_gap_return)=1 | **yes** |
+| HS08_ORD_LAPSED | orders | core | baseline(orders_total)=3.0; window(orders_total)=2.0 | no |
+| HS08_WEB_LIFESTYLE_HELD | web | core | baseline(web_content_views)=4.0; window(web_content_views)=5.0 | **yes** |
+| HS08_WEB_BRAND_HELD | web | core | baseline(brand_campaign_sessions)=0.0; window(brand_campaign_sessions)=0.0 | no |
+| HS08_WEB_RETURN_TO_BASICS | web | core | window(beginner_content_views)=0.0 | no |
+| HS08_ORD_SIMPLER_REENTRY | orders | core | window(order_gap_return)=1; window(avg_order_value)=9.98; baseline(avg_order_value)=19.98 | **yes** |
+| HS08_CARE_RESTART_QUESTION | care | core | window(care_product_questions)=0 | no |
+| HS08_COUNTER_DISCOUNT_RETURN | orders | counter | window(order_gap_return)=1; window(promotion_orders)=0.0 | no |
+| HS08_COUNTER_SEASONAL | orders | counter | window(order_gap_return)=1; window(repeat_sku_lines)=1.0; window(web_content_views)=5.0 | no |
+| HS08_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+| HS08_COUNTER_SERVICE_FAILURE | care | counter | window(care_favourite_service_failures)=0 | no |
+
+- **Hidden signal in the data:** Stop-start purchasing: a lapse followed by a return, not abandonment; Lifestyle engagement holds: content pages viewed in the window at least 75% of a baseline of at least 1 (nothing read before is not held); Smaller re-entry purchases or simpler formats.
+- **Result:** HS08 status **supported**; need state HS02 (supported, confidence low, alternative HS08); not in the use case's audience.
+- **Across the profile's 5 customers:** supported 5.
+
 **Story (P07 Drifting Away):** A real lapse: regular orders in May-Jun, nothing after; at most one shallow email-click visit in the window.
 
 #### Look-alike: P07 Drifting Away (negative control), user 1
@@ -2358,6 +2390,71 @@ Status rules: **supported** needs core web and core order evidence and no counte
 - **Why it reads differently:** Seasonal replenishment: the same product again after the gap, with no content in the window (counter evidence).
 - **Result:** HS08 status **counter**; need state none (-, confidence none); not in the use case's audience.
 - **Across the profile's 10 customers:** counter 10.
+
+**Story (P77 Brand Fan, Back Again):** No CLIF orders in August and September, back in October with the same 12-pack; all along they open the brand's newsletter and read coffee-break ideas. Purchase fell away while engagement held - but nothing marks a restart: no simpler re-entry, no beginner reading, no question (M1 + M2, no M3).
+
+#### Look-alike: P77 Brand Fan, Back Again (ambiguous), user 1
+
+- **Customer:** `cus_24907ee0d84b52eaa58aaa75fe760941` (source 00380000P77U001; persona health and wellness seeker; known customer, market US, top category chocolate, 1 orders and 7 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Orders before, 2+ empty months, then an order in the window (1 = yes) (`order_gap_return`) | 0 | 1 | new |
+| Orders (`orders_total`) | 3 | 1 | declining |
+| Content pages viewed (lifestyle engagement) (`web_content_views`) | 6 | 6 | stable |
+| Visits from the brand's own campaigns (`brand_campaign_sessions`) | 7 | 5 | declining |
+| Average order value (`avg_order_value`) | 19.98 | 19.98 | stable |
+| Order lines repeating an earlier SKU (`repeat_sku_lines`) | 2 | 1 | declining |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS08_ORD_GAP_AND_RETURN | orders | core | window(order_gap_return)=1 | **yes** |
+| HS08_ORD_LAPSED | orders | core | baseline(orders_total)=3.0; window(orders_total)=1.0 | **yes** |
+| HS08_WEB_LIFESTYLE_HELD | web | core | baseline(web_content_views)=6.0; window(web_content_views)=6.0 | **yes** |
+| HS08_WEB_BRAND_HELD | web | core | baseline(brand_campaign_sessions)=7.0; window(brand_campaign_sessions)=5.0 | no |
+| HS08_WEB_RETURN_TO_BASICS | web | core | window(beginner_content_views)=0.0 | no |
+| HS08_ORD_SIMPLER_REENTRY | orders | core | window(order_gap_return)=1; window(avg_order_value)=19.98; baseline(avg_order_value)=19.98 | no |
+| HS08_CARE_RESTART_QUESTION | care | core | window(care_product_questions)=0 | no |
+| HS08_COUNTER_DISCOUNT_RETURN | orders | counter | window(order_gap_return)=1; window(promotion_orders)=0.0 | no |
+| HS08_COUNTER_SEASONAL | orders | counter | window(order_gap_return)=1; window(repeat_sku_lines)=1.0; window(web_content_views)=6.0 | no |
+| HS08_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+| HS08_COUNTER_SERVICE_FAILURE | care | counter | window(care_favourite_service_failures)=0 | no |
+
+- **What looks like the signal:** Stop-start purchasing: a lapse followed by a return, not abandonment; Purchase falls away, no return yet: window orders at most a third of the baseline (bought less but kept = HS05); Lifestyle engagement holds: content pages viewed in the window at least 75% of a baseline of at least 1 (nothing read before is not held).
+- **Result:** HS08 status **partial**; need state HS08 (partial, confidence low, alternative HS02); not in the use case's audience.
+- **Across the profile's 5 customers:** partial 5.
+
+**Story (P78 Lapsed Newsletter Clicker):** The monthly CLIF 12-pack stops in the window; they still click through from the brand's newsletter now and then, without reading the content: purchase falls away, brand engagement holds, nothing more (M1 + M2, one each).
+
+#### Look-alike: P78 Lapsed Newsletter Clicker (ambiguous), user 1
+
+- **Customer:** `cus_badf3bfa517f5dbe918037419d647979` (source 00380000P78U001; persona health and wellness seeker; known customer, market US, top category -, 0 orders and 6 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Orders (`orders_total`) | 3 | 0 | stopped |
+| Visits from the brand's own campaigns (`brand_campaign_sessions`) | 5 | 6 | rising |
+| Average order value (`avg_order_value`) | 13.32 | - | insufficient_data |
+| Order lines repeating an earlier SKU (`repeat_sku_lines`) | 2 | 0 | stopped |
+| Service failures on the favourite category reported to care (`care_favourite_service_failures`) | 1 | 0 | stopped |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS08_ORD_GAP_AND_RETURN | orders | core | window(order_gap_return)=0 | no |
+| HS08_ORD_LAPSED | orders | core | baseline(orders_total)=3.0; window(orders_total)=0 | **yes** |
+| HS08_WEB_LIFESTYLE_HELD | web | core | baseline(web_content_views)=0.0; window(web_content_views)=0.0 | no |
+| HS08_WEB_BRAND_HELD | web | core | baseline(brand_campaign_sessions)=5.0; window(brand_campaign_sessions)=6.0 | **yes** |
+| HS08_WEB_RETURN_TO_BASICS | web | core | window(beginner_content_views)=0.0 | no |
+| HS08_ORD_SIMPLER_REENTRY | orders | core | window(order_gap_return)=0; window(avg_order_value)=None; baseline(avg_order_value)=13.32 | unknown |
+| HS08_CARE_RESTART_QUESTION | care | core | window(care_product_questions)=0 | no |
+| HS08_COUNTER_DISCOUNT_RETURN | orders | counter | window(order_gap_return)=0; window(promotion_orders)=0 | no |
+| HS08_COUNTER_SEASONAL | orders | counter | window(order_gap_return)=0; window(repeat_sku_lines)=0; window(web_content_views)=0.0 | no |
+| HS08_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+| HS08_COUNTER_SERVICE_FAILURE | care | counter | window(care_favourite_service_failures)=0 | no |
+
+- **What looks like the signal:** Purchase falls away, no return yet: window orders at most a third of the baseline (bought less but kept = HS05); Brand engagement holds: visits from the brand's own campaigns (newsletter, brand posts) at least 75% of a baseline of at least 1.
+- **Result:** HS08 status **partial**; need state HS08 (partial, confidence low, alternative HS09); not in the use case's audience.
+- **Across the profile's 5 customers:** partial 5.
 
 
 ## HS09 — A trade-off is preventing commitment

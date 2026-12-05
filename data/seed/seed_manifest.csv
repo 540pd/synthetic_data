@@ -488,3 +488,18 @@ salesforce,Contact,00380000P75U002,HS07,ambiguous,,indulgence_seeker,UN07,AU08,P
 salesforce,Contact,00380000P75U003,HS07,ambiguous,,loyal_premium_buyer,UN07,AU08,P75,3,"Recipe Baker, Fewer Orders"
 salesforce,Contact,00380000P75U004,HS07,ambiguous,,brand_advocate,UN07,AU08,P75,4,"Recipe Baker, Fewer Orders"
 salesforce,Contact,00380000P75U005,HS07,ambiguous,,indulgence_seeker,UN07,AU08,P75,5,"Recipe Baker, Fewer Orders"
+salesforce,Contact,00380000P76U001,HS08,positive,,health_and_wellness_seeker,UN08,AU06,P76,1,Quiet Restarter
+salesforce,Contact,00380000P76U002,HS08,positive,,digital_first_new_customer,UN08,AU06,P76,2,Quiet Restarter
+salesforce,Contact,00380000P76U003,HS08,positive,,health_and_wellness_seeker,UN08,AU06,P76,3,Quiet Restarter
+salesforce,Contact,00380000P76U004,HS08,positive,,loyal_premium_buyer,UN08,AU06,P76,4,Quiet Restarter
+salesforce,Contact,00380000P76U005,HS08,positive,,digital_first_new_customer,UN08,AU06,P76,5,Quiet Restarter
+salesforce,Contact,00380000P77U001,HS08,ambiguous,,health_and_wellness_seeker,UN08,AU06,P77,1,"Brand Fan, Back Again"
+salesforce,Contact,00380000P77U002,HS08,ambiguous,,digital_first_new_customer,UN08,AU06,P77,2,"Brand Fan, Back Again"
+salesforce,Contact,00380000P77U003,HS08,ambiguous,,health_and_wellness_seeker,UN08,AU06,P77,3,"Brand Fan, Back Again"
+salesforce,Contact,00380000P77U004,HS08,ambiguous,,loyal_premium_buyer,UN08,AU06,P77,4,"Brand Fan, Back Again"
+salesforce,Contact,00380000P77U005,HS08,ambiguous,,digital_first_new_customer,UN08,AU06,P77,5,"Brand Fan, Back Again"
+salesforce,Contact,00380000P78U001,HS08,ambiguous,,health_and_wellness_seeker,UN08,AU06,P78,1,Lapsed Newsletter Clicker
+salesforce,Contact,00380000P78U002,HS08,ambiguous,,digital_first_new_customer,UN08,AU06,P78,2,Lapsed Newsletter Clicker
+salesforce,Contact,00380000P78U003,HS08,ambiguous,,health_and_wellness_seeker,UN08,AU06,P78,3,Lapsed Newsletter Clicker
+salesforce,Contact,00380000P78U004,HS08,ambiguous,,loyal_premium_buyer,UN08,AU06,P78,4,Lapsed Newsletter Clicker
+salesforce,Contact,00380000P78U005,HS08,ambiguous,,digital_first_new_customer,UN08,AU06,P78,5,Lapsed Newsletter Clicker

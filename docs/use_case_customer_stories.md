@@ -18,7 +18,7 @@ Two customers per use case, told only from the curated domain and intelligence t
 <a id="hs01"></a>
 ## HS01 — Indulgence is being renegotiated
 
-**Signal type:** Unresolved tension · **Understanding need:** UN06 Values Alignment · **Brand act:** AU02 Permission Granting · **Audience:** hs01_balance_treaters (24 customers) · **Seeded profiles:** P01 (positive); P02 (negative control); P03 (ambiguous); P15 (ambiguous); P24 (positive); P25 (positive); P26 (positive); P27 (negative control)
+**Signal type:** Unresolved tension · **Understanding need:** UN06 Values Alignment · **Brand act:** AU02 Permission Granting · **Audience:** hs01_balance_treaters (23 customers) · **Seeded profiles:** P01 (positive); P02 (negative control); P03 (ambiguous); P15 (ambiguous); P24 (positive); P25 (positive); P26 (positive); P27 (negative control)
 
 **In plain words (P01 profile spec):** Keeps buying treats, but in smaller packs and alongside better-for-you products, while reading balance and portion content.
 
@@ -1643,7 +1643,7 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 <a id="hs08"></a>
 ## HS08 — An aspiration is hard to sustain
 
-**Signal type:** Emerging identity or aspiration · **Understanding need:** UN08 Renewal & Reignition · **Brand act:** AU06 Recommitment / Restart · **Audience:** hs08_restarters (11 customers) · **Seeded profiles:** P06 (positive); P07 (negative control); P08 (negative control); P40 (positive); P41 (positive)
+**Signal type:** Emerging identity or aspiration · **Understanding need:** UN08 Renewal & Reignition · **Brand act:** AU06 Recommitment / Restart · **Audience:** hs08_restarters (11 customers) · **Seeded profiles:** P06 (positive); P07 (negative control); P08 (negative control); P40 (positive); P41 (positive); P76 (positive); P77 (ambiguous); P78 (ambiguous)
 
 **In plain words (P06 profile spec):** Built a serum routine, fell off it for two months, and comes back through beginner routine content with a smaller, simpler serum - at full price.
 

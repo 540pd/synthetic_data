@@ -1,39 +1,39 @@
 Table,Rule #,Row rule,Stage,Harmonized source,Condition,Explode,De-duplicate on,Rows produced
-identity_link,1,consumer email (linked through the case's phone),identity,pega_service_request,consumer_email is present,,consumer_email,304
-identity_link,2,consumer phone (linked through the case's email),identity,pega_service_request,consumer_phone is present,,consumer_phone,273
-identity_link,3,contact id (anchor namespace; a merged-away duplicate links to its master record),identity,contact,every row,,,482
-identity_link,4,email,identity,contact,email is present,,,482
-identity_link,5,phone,identity,contact,phone is present,,,479
-identity_link,6,mobile phone,identity,contact,mobile_phone is present,,,479
-identity_link,7,home phone,identity,contact,home_phone is present,,,47
-identity_link,8,other phone,identity,contact,other_phone is present,,,24
-identity_link,9,buyer contact id (18-char ids normalised),identity,salesforce_order,bill_to_contact_id is present,,bill_to_contact_id,451
-identity_link,10,web transaction id (links guest web orders through the browser),identity,salesforce_order,sales_channel = web AND order_reference_number is present,,,2451
-identity_link,11,user id,identity,salesforce_user,every row,,,483
-identity_link,12,username,identity,salesforce_user,username is present,,,483
-identity_link,13,browser (GA client id); prefers a logged-in event so the login link is captured,identity,clickstream_events,every row,,ga_client_id,632
-identity_link,14,platform user id,identity,clickstream_events,web_user_id is present,,web_user_id,469
-identity_link,15,device / platform profile,identity,clickstream_events,device_id is present,,device_id,631
-identity_link,16,web transaction id (purchase),identity,clickstream_events,event_name = purchase,,event_transaction_id,2451
-individual,1,one row per source row,curated,contact,every row,,,482
-contact_point,1,primary email,curated,contact,email is present,,,482
-contact_point,2,phone,curated,contact,phone is present,,,479
-contact_point,3,mobile,curated,contact,mobile_phone is present,,,479
-contact_point,4,home phone,curated,contact,home_phone is present,,,47
-contact_point,5,other phone,curated,contact,other_phone is present,,,24
-contact_point,6,mailing address,curated,contact,"any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is present",,,482
-contact_point,7,other address,curated,contact,"any of other_street, other_city, other_postal_code, other_country is present",,,33
-consent,1,email marketing (opt-out flag),curated,contact,has_opted_out_of_email is present,,,482
-consent,2,phone marketing (do not call),curated,contact,do_not_call is present,,,482
-consent,3,marketing opt-in (all channels),curated,contact,marketing_opt_in is present,,,479
+identity_link,1,consumer email (linked through the case's phone),identity,pega_service_request,consumer_email is present,,consumer_email,309
+identity_link,2,consumer phone (linked through the case's email),identity,pega_service_request,consumer_phone is present,,consumer_phone,278
+identity_link,3,contact id (anchor namespace; a merged-away duplicate links to its master record),identity,contact,every row,,,497
+identity_link,4,email,identity,contact,email is present,,,497
+identity_link,5,phone,identity,contact,phone is present,,,494
+identity_link,6,mobile phone,identity,contact,mobile_phone is present,,,494
+identity_link,7,home phone,identity,contact,home_phone is present,,,48
+identity_link,8,other phone,identity,contact,other_phone is present,,,26
+identity_link,9,buyer contact id (18-char ids normalised),identity,salesforce_order,bill_to_contact_id is present,,bill_to_contact_id,466
+identity_link,10,web transaction id (links guest web orders through the browser),identity,salesforce_order,sales_channel = web AND order_reference_number is present,,,2512
+identity_link,11,user id,identity,salesforce_user,every row,,,498
+identity_link,12,username,identity,salesforce_user,username is present,,,498
+identity_link,13,browser (GA client id); prefers a logged-in event so the login link is captured,identity,clickstream_events,every row,,ga_client_id,657
+identity_link,14,platform user id,identity,clickstream_events,web_user_id is present,,web_user_id,484
+identity_link,15,device / platform profile,identity,clickstream_events,device_id is present,,device_id,656
+identity_link,16,web transaction id (purchase),identity,clickstream_events,event_name = purchase,,event_transaction_id,2512
+individual,1,one row per source row,curated,contact,every row,,,497
+contact_point,1,primary email,curated,contact,email is present,,,497
+contact_point,2,phone,curated,contact,phone is present,,,494
+contact_point,3,mobile,curated,contact,mobile_phone is present,,,494
+contact_point,4,home phone,curated,contact,home_phone is present,,,48
+contact_point,5,other phone,curated,contact,other_phone is present,,,26
+contact_point,6,mailing address,curated,contact,"any of mailing_street, mailing_city, mailing_postal_code, mailing_country_code, mailing_country is present",,,497
+contact_point,7,other address,curated,contact,"any of other_street, other_city, other_postal_code, other_country is present",,,34
+consent,1,email marketing (opt-out flag),curated,contact,has_opted_out_of_email is present,,,497
+consent,2,phone marketing (do not call),curated,contact,do_not_call is present,,,497
+consent,3,marketing opt-in (all channels),curated,contact,marketing_opt_in is present,,,494
 profile_attribute,1,declared preferences (multi-select),curated,contact,declared_preferences is present,split declared_preferences on ';',,298
-profile_attribute,2,preferred categories (multi-select),curated,contact,preferred_category is present,split preferred_category on ';',,667
-profile_attribute,3,household type,curated,contact,household_type is present,,,479
-profile_attribute,4,household size,curated,contact,household_size is present,,,479
-profile_attribute,5,life stage,curated,contact,life_stage is present,,,479
-profile_attribute,6,preferred channel,curated,contact,preferred_channel is present,,,479
-loyalty_membership,1,loyalty membership (Contact.Loyalty_Program__c delivered),curated,contact,loyalty_program is present,,,403
-login,1,one row per source row,curated,salesforce_user,every row,,,483
-consent,4,web consent (state changes only): analytics,curated,clickstream_events,consent_analytics is present,,visit_id,6321
-consent,5,web consent (state changes only): personalization,curated,clickstream_events,consent_personalization is present,,visit_id,6321
-consent,6,web consent (state changes only): advertising,curated,clickstream_events,consent_advertising is present,,visit_id,6321
+profile_attribute,2,preferred categories (multi-select),curated,contact,preferred_category is present,split preferred_category on ';',,682
+profile_attribute,3,household type,curated,contact,household_type is present,,,494
+profile_attribute,4,household size,curated,contact,household_size is present,,,494
+profile_attribute,5,life stage,curated,contact,life_stage is present,,,494
+profile_attribute,6,preferred channel,curated,contact,preferred_channel is present,,,494
+loyalty_membership,1,loyalty membership (Contact.Loyalty_Program__c delivered),curated,contact,loyalty_program is present,,,418
+login,1,one row per source row,curated,salesforce_user,every row,,,498
+consent,4,web consent (state changes only): analytics,curated,clickstream_events,consent_analytics is present,,visit_id,6534
+consent,5,web consent (state changes only): personalization,curated,clickstream_events,consent_personalization is present,,visit_id,6534
+consent,6,web consent (state changes only): advertising,curated,clickstream_events,consent_advertising is present,,visit_id,6534
