@@ -1,5 +1,5 @@
 api_name,sf_type,required,pii,group,references,picklist_values,description
-Declared_Preferences__c,multipicklist,false,none,profile_attribute,,balanced_lifestyle;treats;low_sugar;high_protein;natural_ingredients;sustainability;premium;value,Zero-party preferences stated by the consumer (preference centre / signup)
+Declared_Preferences__c,multipicklist,false,none,profile_attribute,,balanced_lifestyle;treats;low_sugar;high_protein;natural_ingredients;sustainability;premium;value;skincare_routine,Zero-party preferences stated by the consumer (preference centre / signup)
 Preferences_Updated_Date__c,datetime,false,none,profile_attribute,,,When Declared_Preferences__c last changed (preserves time for change detection)
 Preferred_Category__c,multipicklist,false,none,profile_attribute,,cookies;chocolate;beauty,Categories the consumer said they are interested in
 Household_Type__c,picklist,false,quasi,profile_attribute,,single;couple;family_young_children;family_teens;empty_nester;shared,Self-reported household composition

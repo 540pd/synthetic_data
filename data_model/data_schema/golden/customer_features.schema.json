@@ -65,6 +65,9 @@
     "cookie_units_baseline",
     "cookie_units_window",
     "cookie_units_direction",
+    "beauty_units_baseline",
+    "beauty_units_window",
+    "beauty_units_direction",
     "web_returning_sessions_baseline",
     "web_returning_sessions_window",
     "web_returning_sessions_direction",
@@ -583,6 +586,49 @@
       ],
       "description": "Cookie units (sharing and baking)",
       "x-derivation": "from customer_signal_change (cookie_units).direction: Cookie units (sharing and baking): direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "beauty_units_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Beauty (skincare and sun-care) units",
+      "x-derivation": "from customer_signal_change (beauty_units).baseline_value: Beauty (skincare and sun-care) units: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "beauty_units_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Beauty (skincare and sun-care) units",
+      "x-derivation": "from customer_signal_change (beauty_units).window_value: Beauty (skincare and sun-care) units: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "beauty_units_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Beauty (skincare and sun-care) units",
+      "x-derivation": "from customer_signal_change (beauty_units).direction: Beauty (skincare and sun-care) units: direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

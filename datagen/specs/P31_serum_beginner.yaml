@@ -1,0 +1,74 @@
+# P31 Serum Beginner - HS03 positive
+# A customer who bought a sunscreen once starts learning a proper skincare routine: how-to content over many weeks
+# (routine basics, how to layer a serum), first-person questions ("what serum should I use first"), a serum tried
+# from each line instead of one settled favourite, and "I'm building a skincare routine" ticked in the preference
+# centre. Curiosity is turning into self-recognition; the routine's products are still open.
+profile_id: P31
+name: Serum Beginner
+use_case: HS03
+role: positive
+understanding_need: UN01
+brand_act: AU01
+
+users:
+  count: 6
+  personas: [digital_first_new_customer, socially_influenced_prospect, health_and_wellness_seeker, digital_first_new_customer, brand_advocate, socially_influenced_prospect]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2024-01-01, 2026-03-31]
+  marketing_opt_in: true
+  web_advertising_consent: 0.7
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:
+    - [single, 1, student]
+    - [single, 1, young_professional]
+    - [shared, 3, young_professional]
+  declared_preferences: {values: [skincare_routine, natural_ingredients], updated: M-1}
+  preferred_category: [beauty]
+
+seasonal_effects: {mothers_day: 0.0}
+
+phases:
+  baseline:                              # May-Jul: one sunscreen, a single look at sun care
+    active_months: [M-5]
+    orders_per_month: [1, 1]
+    channel_mix: {web: 1.0}
+    basket:
+      - {skus: [NEUT-CF-SPF30-3FLOZ], qty: [1, 1]}
+    explore_sessions_per_month: [0, 1]
+    explore_topics: {sun_care: 1.0}
+    content_levels: [beginner]
+    pages_per_explore: [1, 1]
+  window: &learning                      # Aug-Oct: routine basics and serum how-to over many weeks; questions; serums tried
+    orders_per_month: [1, 1]
+    channel_mix: {web: 0.8, app: 0.2}
+    basket:
+      - {skus: [NEUT-HB-SER-1FLOZ, NEUT-RWR-SER-1FLOZ, NEUT-ULSH-SPF55-3FLOZ], qty: [1, 1]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {skincare_routine: 0.8, sun_care: 0.2}
+    content_levels: [beginner, how_to]
+    pages_per_explore: [1, 2]
+    question_searches: [1, 2]
+    search_terms: routine
+    traffic: {organic: 0.45, email: 0.3, social: 0.25}
+  current: *learning
+
+returns: {beauty_return_rate: 0.08, return_reasons: {did_not_suit: 0.4, changed_mind: 0.3, damaged_in_transit: 0.3}}
+
+constraints:
+  baseline.self_care_weeks: "<= 1"
+  window.self_care_weeks: ">= 4"                         # HS03_WEB_REPEATED_LEARNING
+  window.new_sub_brands: ">= 2"                          # HS03_ORD_EXPLORATORY
+  window.repeat_sku_lines: "== 0"
+  window.question_searches: ">= 1"                       # HS03_WEB_QUESTIONS
+  window.preference_returned_units: "<= 1"
+
+expect:
+  must_trigger: [HS03_WEB_REPEATED_LEARNING, HS03_ORD_EXPLORATORY, HS03_WEB_QUESTIONS, HS03_PROFILE_DECLARED_ROUTINE]
+  must_not: [HS03_COUNTER_SETTLED_REPEAT, HS03_COUNTER_ESTABLISHED]
+  golden: {hs03_status: supported, need_state.primary_use_case: HS03, customer_type: known}

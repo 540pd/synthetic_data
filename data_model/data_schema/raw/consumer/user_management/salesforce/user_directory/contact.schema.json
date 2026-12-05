@@ -846,7 +846,7 @@
       "x-group": "address"
     },
     "Declared_Preferences__c": {
-      "pattern": "^(balanced_lifestyle|treats|low_sugar|high_protein|natural_ingredients|sustainability|premium|value)(;(balanced_lifestyle|treats|low_sugar|high_protein|natural_ingredients|sustainability|premium|value))*$",
+      "pattern": "^(balanced_lifestyle|treats|low_sugar|high_protein|natural_ingredients|sustainability|premium|value|skincare_routine)(;(balanced_lifestyle|treats|low_sugar|high_protein|natural_ingredients|sustainability|premium|value|skincare_routine))*$",
       "x-picklist-values": [
         "balanced_lifestyle",
         "treats",
@@ -855,7 +855,8 @@
         "natural_ingredients",
         "sustainability",
         "premium",
-        "value"
+        "value",
+        "skincare_routine"
       ],
       "type": [
         "string",

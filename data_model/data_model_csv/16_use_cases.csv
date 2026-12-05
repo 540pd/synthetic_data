@@ -1,7 +1,7 @@
 Use case,Name,Signal type,Understanding Need,Brand Act,Core evidence,Supporting evidence,Counter evidence,Required evidence,Audience,Seeded profiles
 HS01,Indulgence is being renegotiated,Unresolved tension,UN06 Values Alignment,AU02 Permission Granting,6,5,4,,hs01_balance_treaters,P01 (positive); P02 (negative control); P03 (ambiguous); P15 (ambiguous); P24 (positive); P25 (positive); P26 (positive); P27 (negative control)
 HS02,A familiar ritual no longer fits,Routine or occasion shift,UN08 Renewal & Reignition,AU13 Ritual Refresh,4,4,2,,hs02_ritual_adapters,P09 (positive); P10 (negative control); P28 (positive); P29 (positive)
-HS03,A new routine is taking hold,Emerging identity or aspiration,UN01 Identity Confirmation,AU01 Identity Affirmation,2,3,2,,hs03_routine_builders,P11 (positive); P12 (negative control)
+HS03,A new routine is taking hold,Emerging identity or aspiration,UN01 Identity Confirmation,AU01 Identity Affirmation,5,3,3,,hs03_routine_builders,P11 (positive); P12 (negative control); P30 (positive); P31 (positive)
 HS04,Values are entering everyday choice,Changing priority,UN06 Values Alignment,AU07 Values Activation,2,4,2,,hs04_values_led,P03 (ambiguous); P04 (positive); P05 (negative control)
 HS05,An old favourite is being reconsidered,Changing category relationship,UN09 Ambivalence Resolution,AU15 Maturity Reframe,2,1,2,,hs05_fading_favourites,P15 (ambiguous)
 HS06,A niche behaviour is becoming normal,Social or cultural normalization,UN10 Belonging & Norm Validation,AU09 Empathy & Mirroring,2,3,1,,hs06_niche_adopters,P22 (positive); P23 (negative control)

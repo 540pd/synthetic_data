@@ -22,6 +22,7 @@ better_for_you_units,commerce,customer_purchase_monthly,count,sum(better_for_you
 better_for_you_orders,commerce,customer_purchase_monthly,count,sum(better_for_you_orders),2,,false,Orders with a better-for-you product,HS06
 classic_units,commerce,customer_purchase_mix_monthly,count,sum(units where indulgence_tier = classic),2,,false,Units of the classic (heritage) range,HS07
 cookie_units,commerce,customer_purchase_mix_monthly,count,sum(units where category = cookies),2,,false,Cookie units (sharing and baking),HS07
+beauty_units,commerce,customer_purchase_mix_monthly,count,sum(units where category = beauty),2,,false,Beauty (skincare and sun-care) units,HS03
 sourcing_claim_units,commerce,customer_purchase_monthly,count,sum(sourcing_claim_units),1,,true,Units with a sourcing claim,HS04
 theme_views_values,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = values),2,,false,Sourcing / sustainability content views,HS04
 spend_total,commerce,customer_purchase_monthly,count,sum(spend),10,,true,Spend (order currency),HS04

@@ -255,3 +255,15 @@ salesforce,Contact,00380000P29U002,HS02,positive,,loyal_premium_buyer,UN08,AU13,
 salesforce,Contact,00380000P29U003,HS02,positive,,promotion_driven_family_shopper,UN08,AU13,P29,3,Smaller Gatherings Host
 salesforce,Contact,00380000P29U004,HS02,positive,,indulgence_seeker,UN08,AU13,P29,4,Smaller Gatherings Host
 salesforce,Contact,00380000P29U005,HS02,positive,,brand_advocate,UN08,AU13,P29,5,Smaller Gatherings Host
+salesforce,Contact,00380000P30U001,HS03,positive,,health_and_wellness_seeker,UN01,AU01,P30,1,Sun-Care Starter
+salesforce,Contact,00380000P30U002,HS03,positive,,socially_influenced_prospect,UN01,AU01,P30,2,Sun-Care Starter
+salesforce,Contact,00380000P30U003,HS03,positive,,digital_first_new_customer,UN01,AU01,P30,3,Sun-Care Starter
+salesforce,Contact,00380000P30U004,HS03,positive,,health_and_wellness_seeker,UN01,AU01,P30,4,Sun-Care Starter
+salesforce,Contact,00380000P30U005,HS03,positive,,socially_influenced_prospect,UN01,AU01,P30,5,Sun-Care Starter
+salesforce,Contact,00380000P30U006,HS03,positive,,loyal_premium_buyer,UN01,AU01,P30,6,Sun-Care Starter
+salesforce,Contact,00380000P31U001,HS03,positive,,digital_first_new_customer,UN01,AU01,P31,1,Serum Beginner
+salesforce,Contact,00380000P31U002,HS03,positive,,socially_influenced_prospect,UN01,AU01,P31,2,Serum Beginner
+salesforce,Contact,00380000P31U003,HS03,positive,,health_and_wellness_seeker,UN01,AU01,P31,3,Serum Beginner
+salesforce,Contact,00380000P31U004,HS03,positive,,digital_first_new_customer,UN01,AU01,P31,4,Serum Beginner
+salesforce,Contact,00380000P31U005,HS03,positive,,brand_advocate,UN01,AU01,P31,5,Serum Beginner
+salesforce,Contact,00380000P31U006,HS03,positive,,socially_influenced_prospect,UN01,AU01,P31,6,Serum Beginner

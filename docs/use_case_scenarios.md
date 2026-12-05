@@ -10,7 +10,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | --- | --- | --- | --- | --- | --- |
 | HS01 | Indulgence is being renegotiated | P01 Mindful Treater, P24 Chocolate Mindful Treater, P25 Gradual Rebalancer, P26 Family Rebalancer | P02 Cutting Back, P03 Treat & Values Juggler, P27 Wavering Treater, P16 Settled Loyalist, P17 Promo-Driven Family Shopper, P18 Anonymous Explorer, P19 Stocked-Out Family Shopper | 22 / 0 / 0 | 21 |
 | HS02 | A familiar ritual no longer fits | P09 Ritual Adapter, P28 Breakfast on the Go, P29 Smaller Gatherings Host | P10 Promo Pack Switcher, P17 Promo-Driven Family Shopper, P19 Stocked-Out Family Shopper | 21 / 0 / 0 | 21 |
-| HS03 | A new routine is taking hold | P11 Routine Builder | P12 One-off Browser, P18 Anonymous Explorer | 10 / 0 / 0 | 10 |
+| HS03 | A new routine is taking hold | P11 Routine Builder, P30 Sun-Care Starter, P31 Serum Beginner | P12 One-off Browser, P18 Anonymous Explorer | 22 / 0 / 0 | 22 |
 | HS04 | Values are entering everyday choice | P04 Values-Led Switcher | P05 Claim-Curious Browser, P18 Anonymous Explorer | 10 / 0 / 0 | 10 |
 | HS05 | An old favourite is being reconsidered | P15 Fading Favourite | P19 Stocked-Out Family Shopper, P20 Service-Hit Shopper | 10 / 0 / 0 | 10 |
 | HS06 | A niche behaviour is becoming normal | P22 Mainstream Adopter | P23 One-time Trier | 10 / 0 / 0 | 10 |
@@ -677,23 +677,95 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | --- | --- | --- | --- |
 | Weeks with self-care content (`self_care_weeks`) | 4 | 5 | stable |
 | Sub-brands tried for the first time (`new_sub_brands`) | 0 | 3 | new |
+| Share of visits made before logging in (attached through the browser) (`anonymous_session_share`) | 1 | 0 | declining |
 | Question-like searches (`web_natural_language_searches`) | 0 | 1 | new |
 | Visits from a self-care post (Sprinklr) (`web_social_self_care_post_sessions`) | 1 | 2 | rising |
-| Share of visits made before logging in (attached through the browser) (`anonymous_session_share`) | 1 | 0 | declining |
+| Beginner-level content views (`beginner_content_views`) | 8 | 4 | declining |
+| Beauty (skincare and sun-care) units (`beauty_units`) | 0 | 3 | new |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS03_WEB_REPEATED_LEARNING | web | core | window(self_care_weeks)=5.0 | **yes** |
 | HS03_ORD_EXPLORATORY | orders | core | window(new_sub_brands)=3.0; window(repeat_sku_lines)=0.0 | **yes** |
-| HS03_WEB_QUESTIONS | web | supporting | window(web_natural_language_searches)=1.0; window(self_care_weeks)=5.0 | **yes** |
+| HS03_PROFILE_DECLARED_ROUTINE | profile | core | declared_preference(window)=natural_ingredients | no |
+| HS03_IDENTITY_PROGRESSION | identity | core | baseline(anonymous_session_share)=1.0; window(anonymous_session_share)=0.0 | **yes** |
+| HS03_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=1.0; window(self_care_weeks)=5.0 | **yes** |
 | HS03_WEB_FROM_SELF_CARE_POST | web | supporting | window(web_social_self_care_post_sessions)=2.0 | **yes** |
-| HS03_IDENTITY_PROGRESSION | web | supporting | baseline(anonymous_session_share)=1.0; window(anonymous_session_share)=0.0 | **yes** |
+| HS03_WEB_BEGINNER_CONTENT | web | supporting | window(beginner_content_views)=4.0 | **yes** |
+| HS03_MARKET_ROUTINE_START | market | supporting | market=US; beauty=yes | **yes** |
 | HS03_COUNTER_SETTLED_REPEAT | orders | counter | window(repeat_sku_lines)=0.0; window(self_care_weeks)=5.0 | no |
 | HS03_COUNTER_TRIAL_RETURNED | orders | counter | window(preference_returned_units)=0.0 | no |
+| HS03_COUNTER_ESTABLISHED | orders | counter | baseline(self_care_weeks)=4.0; baseline(beauty_units)=0 | no |
 
-- **Hidden signal in the data:** Repeated learning over time, not one burst; Small exploratory purchases across sub-brands before settling; Questions about how to do it; Arrives from social content about self-care routines; Interest that started anonymously and became a known relationship.
+- **Hidden signal in the data:** Repeated learning over time, not one burst; Sparse or exploratory purchases across several products or formats, not established loyalty; Salesforce link: an interest that started anonymously became a known customer, so progression is observed over time; First-person how-to questions about the routine (is this for me, how do I start); Arrives from social content about self-care routines; Beginner and how-to content: learning the routine; Sustained growth in beginner, starter and routine-oriented searches (Trends).
 - **Result:** HS03 status **supported**; need state HS03 (supported, confidence medium, alternative HS08); member of **Routine builders** (`hs03_routine_builders`), activatable, channels email; sms; web.
 - **Across the profile's 10 customers:** supported 10.
+
+**Story (P30 Sun-Care Starter):** An existing snack customer starts a daily sunscreen habit. Through the window they read sun-care content week after week (daily sun care, how to reapply), try two sunscreens rather than settling on one, arrive now and then from #SunCare posts, and tick "I'm building a skincare routine" in the preference centre: interest is becoming self-recognition, but the products are not settled.
+
+#### Example: P30 Sun-Care Starter (positive), user 1
+
+- **Customer:** `cus_72ff5baf51875c19ab0be1a7c6849de4` (source 00380000P30U001; persona health and wellness seeker; known customer, market US, top category beauty, 3 orders and 6 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Weeks with self-care content (`self_care_weeks`) | 0 | 5 | new |
+| Sub-brands tried for the first time (`new_sub_brands`) | 2 | 3 | rising |
+| Order lines repeating an earlier SKU (`repeat_sku_lines`) | 1 | 0 | stopped |
+| Visits from a self-care post (Sprinklr) (`web_social_self_care_post_sessions`) | 0 | 3 | new |
+| Beginner-level content views (`beginner_content_views`) | 0 | 2 | new |
+| Beauty (skincare and sun-care) units (`beauty_units`) | 0 | 3 | new |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS03_WEB_REPEATED_LEARNING | web | core | window(self_care_weeks)=5.0 | **yes** |
+| HS03_ORD_EXPLORATORY | orders | core | window(new_sub_brands)=3.0; window(repeat_sku_lines)=0.0 | **yes** |
+| HS03_PROFILE_DECLARED_ROUTINE | profile | core | declared_preference(window)=skincare_routine | **yes** |
+| HS03_IDENTITY_PROGRESSION | identity | core | baseline(anonymous_session_share)=0.0; window(anonymous_session_share)=0.0 | no |
+| HS03_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=0.0; window(self_care_weeks)=5.0 | no |
+| HS03_WEB_FROM_SELF_CARE_POST | web | supporting | window(web_social_self_care_post_sessions)=3.0 | **yes** |
+| HS03_WEB_BEGINNER_CONTENT | web | supporting | window(beginner_content_views)=2.0 | **yes** |
+| HS03_MARKET_ROUTINE_START | market | supporting | market=US; beauty=yes; cookies=no | **yes** |
+| HS03_COUNTER_SETTLED_REPEAT | orders | counter | window(repeat_sku_lines)=0.0; window(self_care_weeks)=5.0 | no |
+| HS03_COUNTER_TRIAL_RETURNED | orders | counter | window(preference_returned_units)=0.0 | no |
+| HS03_COUNTER_ESTABLISHED | orders | counter | baseline(self_care_weeks)=0.0; baseline(beauty_units)=0 | no |
+
+- **Hidden signal in the data:** Repeated learning over time, not one burst; Sparse or exploratory purchases across several products or formats, not established loyalty; Self-identification: declares the routine in the preference centre ('I'm building a skincare routine'); Arrives from social content about self-care routines; Beginner and how-to content: learning the routine; Sustained growth in beginner, starter and routine-oriented searches (Trends).
+- **Result:** HS03 status **supported**; need state HS03 (supported, confidence medium, alternative HS08); member of **Routine builders** (`hs03_routine_builders`), activatable, channels email; sms; web.
+- **Across the profile's 6 customers:** supported 6.
+
+**Story (P31 Serum Beginner):** A customer who bought a sunscreen once starts learning a proper skincare routine: how-to content over many weeks (routine basics, how to layer a serum), first-person questions ("what serum should I use first"), a serum tried from each line instead of one settled favourite, and "I'm building a skincare routine" ticked in the preference centre. Curiosity is turning into self-recognition; the routine's products are still open.
+
+#### Example: P31 Serum Beginner (positive), user 1
+
+- **Customer:** `cus_174dd7fba6d657ac923365add1607793` (source 00380000P31U001; persona digital first new customer; known customer, market US, top category beauty, 3 orders and 7 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Weeks with self-care content (`self_care_weeks`) | 1 | 5 | rising |
+| Sub-brands tried for the first time (`new_sub_brands`) | 1 | 3 | rising |
+| Question-like searches (`web_natural_language_searches`) | 0 | 1 | new |
+| Beginner-level content views (`beginner_content_views`) | 1 | 4 | rising |
+| Units returned because the product did not fit the person (`preference_returned_units`) | 1 | 0 | stopped |
+| Beauty (skincare and sun-care) units (`beauty_units`) | 0 | 3 | new |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS03_WEB_REPEATED_LEARNING | web | core | window(self_care_weeks)=5.0 | **yes** |
+| HS03_ORD_EXPLORATORY | orders | core | window(new_sub_brands)=3.0; window(repeat_sku_lines)=0.0 | **yes** |
+| HS03_PROFILE_DECLARED_ROUTINE | profile | core | declared_preference(window)=natural_ingredients;skincare_routine | **yes** |
+| HS03_IDENTITY_PROGRESSION | identity | core | baseline(anonymous_session_share)=None; window(anonymous_session_share)=0.0 | unknown |
+| HS03_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=1.0; window(self_care_weeks)=5.0 | **yes** |
+| HS03_WEB_FROM_SELF_CARE_POST | web | supporting | window(web_social_self_care_post_sessions)=0.0 | no |
+| HS03_WEB_BEGINNER_CONTENT | web | supporting | window(beginner_content_views)=4.0 | **yes** |
+| HS03_MARKET_ROUTINE_START | market | supporting | market=US; beauty=yes | **yes** |
+| HS03_COUNTER_SETTLED_REPEAT | orders | counter | window(repeat_sku_lines)=0.0; window(self_care_weeks)=5.0 | no |
+| HS03_COUNTER_TRIAL_RETURNED | orders | counter | window(preference_returned_units)=0.0 | no |
+| HS03_COUNTER_ESTABLISHED | orders | counter | baseline(self_care_weeks)=1.0; baseline(beauty_units)=0.0 | no |
+
+- **Hidden signal in the data:** Repeated learning over time, not one burst; Sparse or exploratory purchases across several products or formats, not established loyalty; Self-identification: declares the routine in the preference centre ('I'm building a skincare routine'); First-person how-to questions about the routine (is this for me, how do I start); Beginner and how-to content: learning the routine; Sustained growth in beginner, starter and routine-oriented searches (Trends).
+- **Result:** HS03 status **supported**; need state HS03 (supported, confidence medium, alternative HS08); member of **Routine builders** (`hs03_routine_builders`), activatable, channels email; sms; web.
+- **Across the profile's 6 customers:** supported 6.
 
 **Story (P12 One-off Browser):** One burst of interest from a social campaign: self-care content in a single visit, one serum or nothing, no return.
 
@@ -706,18 +778,23 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Weeks with self-care content (`self_care_weeks`) | 0 | 1 | new |
 | Sub-brands tried for the first time (`new_sub_brands`) | 0 | 1 | new |
 | Visits from a self-care post (Sprinklr) (`web_social_self_care_post_sessions`) | 0 | 2 | new |
+| Beauty (skincare and sun-care) units (`beauty_units`) | 0 | 1 | new |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS03_WEB_REPEATED_LEARNING | web | core | window(self_care_weeks)=1.0 | no |
 | HS03_ORD_EXPLORATORY | orders | core | window(new_sub_brands)=1.0; window(repeat_sku_lines)=0.0 | no |
-| HS03_WEB_QUESTIONS | web | supporting | window(web_natural_language_searches)=0.0; window(self_care_weeks)=1.0 | no |
+| HS03_PROFILE_DECLARED_ROUTINE | profile | core | declared_preference(window)= | no |
+| HS03_IDENTITY_PROGRESSION | identity | core | baseline(anonymous_session_share)=None; window(anonymous_session_share)=None | unknown |
+| HS03_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=0.0; window(self_care_weeks)=1.0 | no |
 | HS03_WEB_FROM_SELF_CARE_POST | web | supporting | window(web_social_self_care_post_sessions)=2.0 | **yes** |
-| HS03_IDENTITY_PROGRESSION | web | supporting | baseline(anonymous_session_share)=None; window(anonymous_session_share)=None | unknown |
+| HS03_WEB_BEGINNER_CONTENT | web | supporting | window(beginner_content_views)=0.0 | no |
+| HS03_MARKET_ROUTINE_START | market | supporting | market=US; beauty=yes | **yes** |
 | HS03_COUNTER_SETTLED_REPEAT | orders | counter | window(repeat_sku_lines)=0.0; window(self_care_weeks)=1.0 | no |
 | HS03_COUNTER_TRIAL_RETURNED | orders | counter | window(preference_returned_units)=0.0 | no |
+| HS03_COUNTER_ESTABLISHED | orders | counter | baseline(self_care_weeks)=0; baseline(beauty_units)=0 | no |
 
-- **What looks like the signal:** Arrives from social content about self-care routines.
+- **What looks like the signal:** Arrives from social content about self-care routines; Sustained growth in beginner, starter and routine-oriented searches (Trends).
 - **Result:** HS03 status **none**; need state none (-, confidence none); not in the use case's audience.
 - **Across the profile's 10 customers:** none 10.
 
@@ -735,11 +812,15 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | --- | --- | --- | --- | --- |
 | HS03_WEB_REPEATED_LEARNING | web | core | window(self_care_weeks)=0.0 | no |
 | HS03_ORD_EXPLORATORY | orders | core | window(new_sub_brands)=0; window(repeat_sku_lines)=0 | unknown |
-| HS03_WEB_QUESTIONS | web | supporting | window(web_natural_language_searches)=0.0; window(self_care_weeks)=0.0 | no |
+| HS03_PROFILE_DECLARED_ROUTINE | profile | core | no contact (anonymous customer) | unknown |
+| HS03_IDENTITY_PROGRESSION | identity | core | baseline(anonymous_session_share)=1.0; window(anonymous_session_share)=1.0 | no |
+| HS03_WEB_QUESTIONS | web | core | window(web_natural_language_searches)=0.0; window(self_care_weeks)=0.0 | no |
 | HS03_WEB_FROM_SELF_CARE_POST | web | supporting | window(web_social_self_care_post_sessions)=0.0 | no |
-| HS03_IDENTITY_PROGRESSION | web | supporting | baseline(anonymous_session_share)=1.0; window(anonymous_session_share)=1.0 | no |
+| HS03_WEB_BEGINNER_CONTENT | web | supporting | window(beginner_content_views)=0.0 | no |
+| HS03_MARKET_ROUTINE_START | market | supporting | no market data for unknown market | unknown |
 | HS03_COUNTER_SETTLED_REPEAT | orders | counter | window(repeat_sku_lines)=0; window(self_care_weeks)=0.0 | unknown |
 | HS03_COUNTER_TRIAL_RETURNED | orders | counter | window(preference_returned_units)=0 | unknown |
+| HS03_COUNTER_ESTABLISHED | orders | counter | baseline(self_care_weeks)=0.0; baseline(beauty_units)=0 | unknown |
 
 - **What looks like the signal:** none of the evidence fired.
 - **Result:** HS03 status **none**; need state none (-, confidence none); not in the use case's audience.
@@ -789,7 +870,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | --- | --- | --- | --- |
 | Sourcing / sustainability content views (`theme_views_values`) | 0 | 4 | new |
 | Visits from a values post (Sprinklr) (`web_social_values_post_sessions`) | 0 | 3 | new |
-| Spend (order currency) (`spend_total`) | 18.85 | 21.82 | rising |
+| Spend (order currency) (`spend_total`) | 18.85 | 21.82 | stable |
 | Orders (`orders_total`) | 3 | 3 | stable |
 
 | Evidence | Source | Strength | Observed | Fired |
@@ -798,7 +879,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS04_WEB_FROM_VALUES_POST | web | supporting | window(web_social_values_post_sessions)=3.0 | **yes** |
 | HS04_ORD_CLAIM_SHIFT | orders | core | direction(sourcing_claim_units)=no_activity | no |
 | HS04_PROFILE_DECLARED_VALUES | profile | supporting | declared_preference(window)= | no |
-| HS04_ORD_SPEND_HELD | orders | supporting | direction(spend_total)=rising | **yes** |
+| HS04_ORD_SPEND_HELD | orders | supporting | direction(spend_total)=stable | **yes** |
 | HS04_COUNTER_PROMO_SWITCH | orders | counter | window(promotion_order_share)=0.0; direction(sourcing_claim_units)=no_activity | no |
 | HS04_COUNTER_CATEGORY_EXIT | orders | counter | direction(orders_total)=stable | no |
 | HS04_CARE_SOURCING_QUESTIONS | care | supporting | window(care_sourcing_questions)=0.0 | no |
@@ -1138,7 +1219,7 @@ These profiles look like several signals at once but should reach none of them: 
 Same products at the same rhythm in baseline and window; only the US calendar moves their basket (holiday items). Population baseline for the seasonal adjustment of the signal rules (step 4).
 
 - **Customer:** `cus_59c040a1fbf457ef8f17f9fa7749d48d` (source 00380000P16U001, user 1; known, top category chocolate)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS06_SOCIAL_NICHE_TALK, HS07_ORD_OCCASION_KEPT, HS10_ORD_BASKET_SHIFT
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS03_MARKET_ROUTINE_START, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS06_SOCIAL_NICHE_TALK, HS07_ORD_OCCASION_KEPT, HS10_ORD_BASKET_SHIFT
 - **Result:** LOYA active; need state none (confidence none); in no audience.
 
 ### P17 Promo-Driven Family Shopper

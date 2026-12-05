@@ -525,8 +525,8 @@
       "brief_requirement": "Repeated learning over time, not one burst",
       "rule": "window(self_care_weeks) >= 3",
       "indicators": "self_care_weeks",
-      "definition_role": "",
-      "definition_group": ""
+      "definition_role": "must_have",
+      "definition_group": "M1"
     },
     {
       "use_case": "HS03",
@@ -535,11 +535,37 @@
       "evidence_level": "individual",
       "is_counter_evidence": "false",
       "strength": "core",
-      "brief_requirement": "Small exploratory purchases across sub-brands before settling",
+      "brief_requirement": "Sparse or exploratory purchases across several products or formats, not established loyalty",
       "rule": "window(new_sub_brands) >= 2 AND window(repeat_sku_lines) < 1",
       "indicators": "new_sub_brands;repeat_sku_lines",
-      "definition_role": "",
-      "definition_group": ""
+      "definition_role": "must_have",
+      "definition_group": "M2"
+    },
+    {
+      "use_case": "HS03",
+      "evidence_code": "HS03_PROFILE_DECLARED_ROUTINE",
+      "evidence_source": "profile",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Self-identification: declares the routine in the preference centre ('I'm building a skincare routine')",
+      "rule": "profile_attribute declared_preference has skincare_routine with valid_from in the window",
+      "indicators": "",
+      "definition_role": "must_have",
+      "definition_group": "M3"
+    },
+    {
+      "use_case": "HS03",
+      "evidence_code": "HS03_IDENTITY_PROGRESSION",
+      "evidence_source": "identity",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Salesforce link: an interest that started anonymously became a known customer, so progression is observed over time",
+      "rule": "baseline(anonymous_session_share) >= 0.5 AND window(anonymous_session_share) < 0.5",
+      "indicators": "anonymous_session_share",
+      "definition_role": "must_have",
+      "definition_group": "M3"
     },
     {
       "use_case": "HS03",
@@ -547,12 +573,12 @@
       "evidence_source": "web",
       "evidence_level": "individual",
       "is_counter_evidence": "false",
-      "strength": "supporting",
-      "brief_requirement": "Questions about how to do it",
+      "strength": "core",
+      "brief_requirement": "First-person how-to questions about the routine (is this for me, how do I start)",
       "rule": "window(web_natural_language_searches) >= 1 AND window(self_care_weeks) >= 1",
       "indicators": "web_natural_language_searches;self_care_weeks",
-      "definition_role": "",
-      "definition_group": ""
+      "definition_role": "must_have",
+      "definition_group": "M3"
     },
     {
       "use_case": "HS03",
@@ -564,20 +590,33 @@
       "brief_requirement": "Arrives from social content about self-care routines",
       "rule": "window(web_social_self_care_post_sessions) >= 1",
       "indicators": "web_social_self_care_post_sessions",
-      "definition_role": "",
+      "definition_role": "strengthener",
       "definition_group": ""
     },
     {
       "use_case": "HS03",
-      "evidence_code": "HS03_IDENTITY_PROGRESSION",
+      "evidence_code": "HS03_WEB_BEGINNER_CONTENT",
       "evidence_source": "web",
       "evidence_level": "individual",
       "is_counter_evidence": "false",
       "strength": "supporting",
-      "brief_requirement": "Interest that started anonymously and became a known relationship",
-      "rule": "baseline(anonymous_session_share) >= 0.5 AND window(anonymous_session_share) < 0.5",
-      "indicators": "anonymous_session_share",
-      "definition_role": "",
+      "brief_requirement": "Beginner and how-to content: learning the routine",
+      "rule": "window(beginner_content_views) >= 2",
+      "indicators": "beginner_content_views",
+      "definition_role": "strengthener",
+      "definition_group": ""
+    },
+    {
+      "use_case": "HS03",
+      "evidence_code": "HS03_MARKET_ROUTINE_START",
+      "evidence_source": "market",
+      "evidence_level": "market",
+      "is_counter_evidence": "false",
+      "strength": "supporting",
+      "brief_requirement": "Sustained growth in beginner, starter and routine-oriented searches (Trends)",
+      "rule": "market search interest: routine_start rising in the customer's market and categories",
+      "indicators": "",
+      "definition_role": "context",
       "definition_group": ""
     },
     {
@@ -590,7 +629,33 @@
       "brief_requirement": "Self-care interest while repeat-buying the same SKUs is settled loyalty, not a routine forming",
       "rule": "window(repeat_sku_lines) >= 3 AND window(self_care_weeks) >= 1",
       "indicators": "repeat_sku_lines;self_care_weeks",
-      "definition_role": "",
+      "definition_role": "disqualifier",
+      "definition_group": ""
+    },
+    {
+      "use_case": "HS03",
+      "evidence_code": "HS03_COUNTER_TRIAL_RETURNED",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "Trial purchases sent back because they did not suit: exploration that is not becoming a routine",
+      "rule": "window(preference_returned_units) >= 2",
+      "indicators": "preference_returned_units",
+      "definition_role": "disqualifier",
+      "definition_group": ""
+    },
+    {
+      "use_case": "HS03",
+      "evidence_code": "HS03_COUNTER_ESTABLISHED",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "The routine already existed in the baseline (regular content and purchases): not new; a lapse and return reads as HS08",
+      "rule": "baseline(self_care_weeks) >= 3 AND baseline(beauty_units) >= 2",
+      "indicators": "self_care_weeks;beauty_units",
+      "definition_role": "disqualifier",
       "definition_group": ""
     },
     {
@@ -759,19 +824,6 @@
       "brief_requirement": "The favourite is dropped",
       "rule": "direction(favourite_category_orders) = stopped",
       "indicators": "favourite_category_orders",
-      "definition_role": "",
-      "definition_group": ""
-    },
-    {
-      "use_case": "HS03",
-      "evidence_code": "HS03_COUNTER_TRIAL_RETURNED",
-      "evidence_source": "orders",
-      "evidence_level": "individual",
-      "is_counter_evidence": "true",
-      "strength": "core",
-      "brief_requirement": "Trial purchases sent back because they did not suit: exploration that is not becoming a routine",
-      "rule": "window(preference_returned_units) >= 2",
-      "indicators": "preference_returned_units",
       "definition_role": "",
       "definition_group": ""
     },
@@ -1006,7 +1058,8 @@
         "orders",
         "profile",
         "market",
-        "care"
+        "care",
+        "identity"
       ],
       "description": "Source platform of the evidence",
       "x-derivation": "hs_evidence_catalog.evidence_source",

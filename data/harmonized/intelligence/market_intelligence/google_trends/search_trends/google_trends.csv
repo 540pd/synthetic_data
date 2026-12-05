@@ -349,6 +349,56 @@ as_of_date,keyword,market_code,magnitude,category,data_source,month,trend_score,
 2026-11-24,cream biscuits,US,-2,Biscuits & Cookies,Google Trends export,2026-09-01,50,63,false
 2026-11-24,cream biscuits,US,-2,Biscuits & Cookies,Google Trends export,2026-10-01,51,69,false
 2026-11-24,cream biscuits,US,6,Biscuits & Cookies,Google Trends export,2026-11-01,59,77,true
+2026-11-24,daily sunscreen habit,GB,0,Beauty & Fitness,Google Trends export,2024-11-01,50,99,false
+2026-11-24,daily sunscreen habit,GB,0,Beauty & Fitness,Google Trends export,2024-12-01,50,99,false
+2026-11-24,daily sunscreen habit,GB,0,Beauty & Fitness,Google Trends export,2025-01-01,50,93,false
+2026-11-24,daily sunscreen habit,GB,0,Beauty & Fitness,Google Trends export,2025-02-01,44,96,false
+2026-11-24,daily sunscreen habit,GB,0,Beauty & Fitness,Google Trends export,2025-03-01,43,97,false
+2026-11-24,daily sunscreen habit,GB,0,Beauty & Fitness,Google Trends export,2025-04-01,48,95,false
+2026-11-24,daily sunscreen habit,GB,0,Beauty & Fitness,Google Trends export,2025-05-01,51,97,false
+2026-11-24,daily sunscreen habit,GB,0,Beauty & Fitness,Google Trends export,2025-06-01,51,96,false
+2026-11-24,daily sunscreen habit,GB,0,Beauty & Fitness,Google Trends export,2025-07-01,53,99,false
+2026-11-24,daily sunscreen habit,GB,0,Beauty & Fitness,Google Trends export,2025-08-01,52,97,false
+2026-11-24,daily sunscreen habit,GB,0,Beauty & Fitness,Google Trends export,2025-09-01,55,99,false
+2026-11-24,daily sunscreen habit,GB,0,Beauty & Fitness,Google Trends export,2025-10-01,47,92,false
+2026-11-24,daily sunscreen habit,GB,-4,Beauty & Fitness,Google Trends export,2025-11-01,46,95,false
+2026-11-24,daily sunscreen habit,GB,1,Beauty & Fitness,Google Trends export,2025-12-01,45,100,false
+2026-11-24,daily sunscreen habit,GB,3,Beauty & Fitness,Google Trends export,2026-01-01,52,96,false
+2026-11-24,daily sunscreen habit,GB,-1,Beauty & Fitness,Google Trends export,2026-02-01,53,95,false
+2026-11-24,daily sunscreen habit,GB,-6,Beauty & Fitness,Google Trends export,2026-03-01,47,91,false
+2026-11-24,daily sunscreen habit,GB,3,Beauty & Fitness,Google Trends export,2026-04-01,45,98,false
+2026-11-24,daily sunscreen habit,GB,-1,Beauty & Fitness,Google Trends export,2026-05-01,46,96,false
+2026-11-24,daily sunscreen habit,GB,1,Beauty & Fitness,Google Trends export,2026-06-01,56,97,false
+2026-11-24,daily sunscreen habit,GB,0,Beauty & Fitness,Google Trends export,2026-07-01,55,99,false
+2026-11-24,daily sunscreen habit,GB,2,Beauty & Fitness,Google Trends export,2026-08-01,57,99,false
+2026-11-24,daily sunscreen habit,GB,-4,Beauty & Fitness,Google Trends export,2026-09-01,51,95,false
+2026-11-24,daily sunscreen habit,GB,7,Beauty & Fitness,Google Trends export,2026-10-01,51,99,false
+2026-11-24,daily sunscreen habit,GB,3,Beauty & Fitness,Google Trends export,2026-11-01,48,98,true
+2026-11-24,daily sunscreen habit,US,0,Beauty & Fitness,Google Trends export,2024-11-01,50,82,false
+2026-11-24,daily sunscreen habit,US,0,Beauty & Fitness,Google Trends export,2024-12-01,50,82,false
+2026-11-24,daily sunscreen habit,US,0,Beauty & Fitness,Google Trends export,2025-01-01,50,83,false
+2026-11-24,daily sunscreen habit,US,0,Beauty & Fitness,Google Trends export,2025-02-01,51,83,false
+2026-11-24,daily sunscreen habit,US,0,Beauty & Fitness,Google Trends export,2025-03-01,50,80,false
+2026-11-24,daily sunscreen habit,US,0,Beauty & Fitness,Google Trends export,2025-04-01,48,81,false
+2026-11-24,daily sunscreen habit,US,0,Beauty & Fitness,Google Trends export,2025-05-01,47,83,false
+2026-11-24,daily sunscreen habit,US,0,Beauty & Fitness,Google Trends export,2025-06-01,45,75,false
+2026-11-24,daily sunscreen habit,US,0,Beauty & Fitness,Google Trends export,2025-07-01,47,82,false
+2026-11-24,daily sunscreen habit,US,0,Beauty & Fitness,Google Trends export,2025-08-01,51,89,false
+2026-11-24,daily sunscreen habit,US,0,Beauty & Fitness,Google Trends export,2025-09-01,61,85,false
+2026-11-24,daily sunscreen habit,US,0,Beauty & Fitness,Google Trends export,2025-10-01,62,84,false
+2026-11-24,daily sunscreen habit,US,1,Beauty & Fitness,Google Trends export,2025-11-01,54,83,false
+2026-11-24,daily sunscreen habit,US,1,Beauty & Fitness,Google Trends export,2025-12-01,46,83,false
+2026-11-24,daily sunscreen habit,US,-2,Beauty & Fitness,Google Trends export,2026-01-01,43,81,false
+2026-11-24,daily sunscreen habit,US,-5,Beauty & Fitness,Google Trends export,2026-02-01,43,78,false
+2026-11-24,daily sunscreen habit,US,6,Beauty & Fitness,Google Trends export,2026-03-01,47,86,false
+2026-11-24,daily sunscreen habit,US,0,Beauty & Fitness,Google Trends export,2026-04-01,49,81,false
+2026-11-24,daily sunscreen habit,US,7,Beauty & Fitness,Google Trends export,2026-05-01,60,90,false
+2026-11-24,daily sunscreen habit,US,11,Beauty & Fitness,Google Trends export,2026-06-01,58,86,false
+2026-11-24,daily sunscreen habit,US,11,Beauty & Fitness,Google Trends export,2026-07-01,66,93,false
+2026-11-24,daily sunscreen habit,US,7,Beauty & Fitness,Google Trends export,2026-08-01,62,96,false
+2026-11-24,daily sunscreen habit,US,13,Beauty & Fitness,Google Trends export,2026-09-01,70,98,false
+2026-11-24,daily sunscreen habit,US,16,Beauty & Fitness,Google Trends export,2026-10-01,67,100,false
+2026-11-24,daily sunscreen habit,US,16,Beauty & Fitness,Google Trends export,2026-11-01,65,99,true
 2026-11-24,dark chocolate,GB,0,Chocolate,Google Trends export,2024-11-01,50,76,false
 2026-11-24,dark chocolate,GB,0,Chocolate,Google Trends export,2024-12-01,50,100,false
 2026-11-24,dark chocolate,GB,0,Chocolate,Google Trends export,2025-01-01,50,64,false
@@ -899,6 +949,56 @@ as_of_date,keyword,market_code,magnitude,category,data_source,month,trend_score,
 2026-11-24,high protein snacks,US,10,Biscuits & Cookies,Google Trends export,2026-09-01,60,87,false
 2026-11-24,high protein snacks,US,12,Biscuits & Cookies,Google Trends export,2026-10-01,57,92,false
 2026-11-24,high protein snacks,US,9,Biscuits & Cookies,Google Trends export,2026-11-01,59,89,true
+2026-11-24,how to start a skincare routine,GB,0,Beauty & Fitness,Google Trends export,2024-11-01,50,89,false
+2026-11-24,how to start a skincare routine,GB,0,Beauty & Fitness,Google Trends export,2024-12-01,50,92,false
+2026-11-24,how to start a skincare routine,GB,0,Beauty & Fitness,Google Trends export,2025-01-01,50,91,false
+2026-11-24,how to start a skincare routine,GB,0,Beauty & Fitness,Google Trends export,2025-02-01,55,91,false
+2026-11-24,how to start a skincare routine,GB,0,Beauty & Fitness,Google Trends export,2025-03-01,51,91,false
+2026-11-24,how to start a skincare routine,GB,0,Beauty & Fitness,Google Trends export,2025-04-01,52,93,false
+2026-11-24,how to start a skincare routine,GB,0,Beauty & Fitness,Google Trends export,2025-05-01,51,91,false
+2026-11-24,how to start a skincare routine,GB,0,Beauty & Fitness,Google Trends export,2025-06-01,47,84,false
+2026-11-24,how to start a skincare routine,GB,0,Beauty & Fitness,Google Trends export,2025-07-01,43,89,false
+2026-11-24,how to start a skincare routine,GB,0,Beauty & Fitness,Google Trends export,2025-08-01,41,88,false
+2026-11-24,how to start a skincare routine,GB,0,Beauty & Fitness,Google Trends export,2025-09-01,49,89,false
+2026-11-24,how to start a skincare routine,GB,0,Beauty & Fitness,Google Trends export,2025-10-01,49,86,false
+2026-11-24,how to start a skincare routine,GB,-2,Beauty & Fitness,Google Trends export,2025-11-01,51,87,false
+2026-11-24,how to start a skincare routine,GB,1,Beauty & Fitness,Google Trends export,2025-12-01,50,93,false
+2026-11-24,how to start a skincare routine,GB,5,Beauty & Fitness,Google Trends export,2026-01-01,59,96,false
+2026-11-24,how to start a skincare routine,GB,1,Beauty & Fitness,Google Trends export,2026-02-01,63,92,false
+2026-11-24,how to start a skincare routine,GB,0,Beauty & Fitness,Google Trends export,2026-03-01,59,91,false
+2026-11-24,how to start a skincare routine,GB,-7,Beauty & Fitness,Google Trends export,2026-04-01,45,86,false
+2026-11-24,how to start a skincare routine,GB,7,Beauty & Fitness,Google Trends export,2026-05-01,46,98,false
+2026-11-24,how to start a skincare routine,GB,12,Beauty & Fitness,Google Trends export,2026-06-01,51,96,false
+2026-11-24,how to start a skincare routine,GB,11,Beauty & Fitness,Google Trends export,2026-07-01,67,100,false
+2026-11-24,how to start a skincare routine,GB,4,Beauty & Fitness,Google Trends export,2026-08-01,59,92,false
+2026-11-24,how to start a skincare routine,GB,8,Beauty & Fitness,Google Trends export,2026-09-01,56,97,false
+2026-11-24,how to start a skincare routine,GB,10,Beauty & Fitness,Google Trends export,2026-10-01,44,96,false
+2026-11-24,how to start a skincare routine,GB,6,Beauty & Fitness,Google Trends export,2026-11-01,49,93,true
+2026-11-24,how to start a skincare routine,US,0,Beauty & Fitness,Google Trends export,2024-11-01,50,77,false
+2026-11-24,how to start a skincare routine,US,0,Beauty & Fitness,Google Trends export,2024-12-01,50,76,false
+2026-11-24,how to start a skincare routine,US,0,Beauty & Fitness,Google Trends export,2025-01-01,50,76,false
+2026-11-24,how to start a skincare routine,US,0,Beauty & Fitness,Google Trends export,2025-02-01,51,80,false
+2026-11-24,how to start a skincare routine,US,0,Beauty & Fitness,Google Trends export,2025-03-01,54,79,false
+2026-11-24,how to start a skincare routine,US,0,Beauty & Fitness,Google Trends export,2025-04-01,56,79,false
+2026-11-24,how to start a skincare routine,US,0,Beauty & Fitness,Google Trends export,2025-05-01,51,76,false
+2026-11-24,how to start a skincare routine,US,0,Beauty & Fitness,Google Trends export,2025-06-01,47,76,false
+2026-11-24,how to start a skincare routine,US,0,Beauty & Fitness,Google Trends export,2025-07-01,43,75,false
+2026-11-24,how to start a skincare routine,US,0,Beauty & Fitness,Google Trends export,2025-08-01,47,78,false
+2026-11-24,how to start a skincare routine,US,0,Beauty & Fitness,Google Trends export,2025-09-01,50,78,false
+2026-11-24,how to start a skincare routine,US,0,Beauty & Fitness,Google Trends export,2025-10-01,53,75,false
+2026-11-24,how to start a skincare routine,US,-2,Beauty & Fitness,Google Trends export,2025-11-01,49,75,false
+2026-11-24,how to start a skincare routine,US,4,Beauty & Fitness,Google Trends export,2025-12-01,49,80,false
+2026-11-24,how to start a skincare routine,US,0,Beauty & Fitness,Google Trends export,2026-01-01,50,76,false
+2026-11-24,how to start a skincare routine,US,1,Beauty & Fitness,Google Trends export,2026-02-01,56,81,false
+2026-11-24,how to start a skincare routine,US,-2,Beauty & Fitness,Google Trends export,2026-03-01,53,77,false
+2026-11-24,how to start a skincare routine,US,1,Beauty & Fitness,Google Trends export,2026-04-01,55,80,false
+2026-11-24,how to start a skincare routine,US,11,Beauty & Fitness,Google Trends export,2026-05-01,55,87,false
+2026-11-24,how to start a skincare routine,US,8,Beauty & Fitness,Google Trends export,2026-06-01,61,84,false
+2026-11-24,how to start a skincare routine,US,17,Beauty & Fitness,Google Trends export,2026-07-01,67,92,false
+2026-11-24,how to start a skincare routine,US,15,Beauty & Fitness,Google Trends export,2026-08-01,67,93,false
+2026-11-24,how to start a skincare routine,US,13,Beauty & Fitness,Google Trends export,2026-09-01,67,91,false
+2026-11-24,how to start a skincare routine,US,22,Beauty & Fitness,Google Trends export,2026-10-01,62,97,false
+2026-11-24,how to start a skincare routine,US,25,Beauty & Fitness,Google Trends export,2026-11-01,63,100,true
 2026-11-24,instant coffee,GB,0,Coffee & Tea,Google Trends export,2024-11-01,50,95,false
 2026-11-24,instant coffee,GB,0,Coffee & Tea,Google Trends export,2024-12-01,50,95,false
 2026-11-24,instant coffee,GB,0,Coffee & Tea,Google Trends export,2025-01-01,50,97,false
@@ -1399,6 +1499,56 @@ as_of_date,keyword,market_code,magnitude,category,data_source,month,trend_score,
 2026-11-24,self care routine,US,-3,Beauty & Fitness,Google Trends export,2026-09-01,48,84,false
 2026-11-24,self care routine,US,-3,Beauty & Fitness,Google Trends export,2026-10-01,50,83,false
 2026-11-24,self care routine,US,0,Beauty & Fitness,Google Trends export,2026-11-01,49,84,true
+2026-11-24,serum for beginners,GB,0,Beauty & Fitness,Google Trends export,2024-11-01,50,90,false
+2026-11-24,serum for beginners,GB,0,Beauty & Fitness,Google Trends export,2024-12-01,50,89,false
+2026-11-24,serum for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-01-01,50,95,false
+2026-11-24,serum for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-02-01,55,94,false
+2026-11-24,serum for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-03-01,57,90,false
+2026-11-24,serum for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-04-01,51,91,false
+2026-11-24,serum for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-05-01,50,97,false
+2026-11-24,serum for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-06-01,53,95,false
+2026-11-24,serum for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-07-01,59,97,false
+2026-11-24,serum for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-08-01,57,96,false
+2026-11-24,serum for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-09-01,53,95,false
+2026-11-24,serum for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-10-01,46,92,false
+2026-11-24,serum for beginners,GB,5,Beauty & Fitness,Google Trends export,2025-11-01,46,95,false
+2026-11-24,serum for beginners,GB,3,Beauty & Fitness,Google Trends export,2025-12-01,44,92,false
+2026-11-24,serum for beginners,GB,0,Beauty & Fitness,Google Trends export,2026-01-01,49,95,false
+2026-11-24,serum for beginners,GB,4,Beauty & Fitness,Google Trends export,2026-02-01,52,98,false
+2026-11-24,serum for beginners,GB,5,Beauty & Fitness,Google Trends export,2026-03-01,56,95,false
+2026-11-24,serum for beginners,GB,2,Beauty & Fitness,Google Trends export,2026-04-01,53,93,false
+2026-11-24,serum for beginners,GB,0,Beauty & Fitness,Google Trends export,2026-05-01,50,97,false
+2026-11-24,serum for beginners,GB,-2,Beauty & Fitness,Google Trends export,2026-06-01,47,93,false
+2026-11-24,serum for beginners,GB,-6,Beauty & Fitness,Google Trends export,2026-07-01,47,91,false
+2026-11-24,serum for beginners,GB,1,Beauty & Fitness,Google Trends export,2026-08-01,47,97,false
+2026-11-24,serum for beginners,GB,5,Beauty & Fitness,Google Trends export,2026-09-01,53,100,false
+2026-11-24,serum for beginners,GB,7,Beauty & Fitness,Google Trends export,2026-10-01,60,99,false
+2026-11-24,serum for beginners,GB,2,Beauty & Fitness,Google Trends export,2026-11-01,60,97,true
+2026-11-24,serum for beginners,US,0,Beauty & Fitness,Google Trends export,2024-11-01,50,78,false
+2026-11-24,serum for beginners,US,0,Beauty & Fitness,Google Trends export,2024-12-01,50,80,false
+2026-11-24,serum for beginners,US,0,Beauty & Fitness,Google Trends export,2025-01-01,50,79,false
+2026-11-24,serum for beginners,US,0,Beauty & Fitness,Google Trends export,2025-02-01,53,79,false
+2026-11-24,serum for beginners,US,0,Beauty & Fitness,Google Trends export,2025-03-01,49,77,false
+2026-11-24,serum for beginners,US,0,Beauty & Fitness,Google Trends export,2025-04-01,51,82,false
+2026-11-24,serum for beginners,US,0,Beauty & Fitness,Google Trends export,2025-05-01,50,79,false
+2026-11-24,serum for beginners,US,0,Beauty & Fitness,Google Trends export,2025-06-01,51,76,false
+2026-11-24,serum for beginners,US,0,Beauty & Fitness,Google Trends export,2025-07-01,47,79,false
+2026-11-24,serum for beginners,US,0,Beauty & Fitness,Google Trends export,2025-08-01,47,79,false
+2026-11-24,serum for beginners,US,0,Beauty & Fitness,Google Trends export,2025-09-01,49,78,false
+2026-11-24,serum for beginners,US,0,Beauty & Fitness,Google Trends export,2025-10-01,52,80,false
+2026-11-24,serum for beginners,US,1,Beauty & Fitness,Google Trends export,2025-11-01,52,79,false
+2026-11-24,serum for beginners,US,-5,Beauty & Fitness,Google Trends export,2025-12-01,49,75,false
+2026-11-24,serum for beginners,US,0,Beauty & Fitness,Google Trends export,2026-01-01,47,79,false
+2026-11-24,serum for beginners,US,-1,Beauty & Fitness,Google Trends export,2026-02-01,47,78,false
+2026-11-24,serum for beginners,US,3,Beauty & Fitness,Google Trends export,2026-03-01,52,80,false
+2026-11-24,serum for beginners,US,-6,Beauty & Fitness,Google Trends export,2026-04-01,51,76,false
+2026-11-24,serum for beginners,US,5,Beauty & Fitness,Google Trends export,2026-05-01,55,84,false
+2026-11-24,serum for beginners,US,4,Beauty & Fitness,Google Trends export,2026-06-01,52,80,false
+2026-11-24,serum for beginners,US,12,Beauty & Fitness,Google Trends export,2026-07-01,64,91,false
+2026-11-24,serum for beginners,US,15,Beauty & Fitness,Google Trends export,2026-08-01,67,94,false
+2026-11-24,serum for beginners,US,18,Beauty & Fitness,Google Trends export,2026-09-01,77,96,false
+2026-11-24,serum for beginners,US,20,Beauty & Fitness,Google Trends export,2026-10-01,73,100,false
+2026-11-24,serum for beginners,US,20,Beauty & Fitness,Google Trends export,2026-11-01,70,99,true
 2026-11-24,single serve chocolate,GB,0,Chocolate,Google Trends export,2024-11-01,50,100,false
 2026-11-24,single serve chocolate,GB,0,Chocolate,Google Trends export,2024-12-01,50,98,false
 2026-11-24,single serve chocolate,GB,0,Chocolate,Google Trends export,2025-01-01,50,98,false
@@ -1499,6 +1649,56 @@ as_of_date,keyword,market_code,magnitude,category,data_source,month,trend_score,
 2026-11-24,skincare routine,US,-4,Beauty & Fitness,Google Trends export,2026-09-01,47,79,false
 2026-11-24,skincare routine,US,1,Beauty & Fitness,Google Trends export,2026-10-01,48,83,false
 2026-11-24,skincare routine,US,2,Beauty & Fitness,Google Trends export,2026-11-01,43,82,true
+2026-11-24,skincare routine for beginners,GB,0,Beauty & Fitness,Google Trends export,2024-11-01,50,93,false
+2026-11-24,skincare routine for beginners,GB,0,Beauty & Fitness,Google Trends export,2024-12-01,50,92,false
+2026-11-24,skincare routine for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-01-01,50,96,false
+2026-11-24,skincare routine for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-02-01,51,92,false
+2026-11-24,skincare routine for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-03-01,50,90,false
+2026-11-24,skincare routine for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-04-01,43,89,false
+2026-11-24,skincare routine for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-05-01,46,95,false
+2026-11-24,skincare routine for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-06-01,53,98,false
+2026-11-24,skincare routine for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-07-01,61,95,false
+2026-11-24,skincare routine for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-08-01,59,95,false
+2026-11-24,skincare routine for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-09-01,53,96,false
+2026-11-24,skincare routine for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-10-01,48,94,false
+2026-11-24,skincare routine for beginners,GB,-1,Beauty & Fitness,Google Trends export,2025-11-01,46,92,false
+2026-11-24,skincare routine for beginners,GB,0,Beauty & Fitness,Google Trends export,2025-12-01,45,92,false
+2026-11-24,skincare routine for beginners,GB,-3,Beauty & Fitness,Google Trends export,2026-01-01,45,93,false
+2026-11-24,skincare routine for beginners,GB,0,Beauty & Fitness,Google Trends export,2026-02-01,47,92,false
+2026-11-24,skincare routine for beginners,GB,4,Beauty & Fitness,Google Trends export,2026-03-01,51,94,false
+2026-11-24,skincare routine for beginners,GB,8,Beauty & Fitness,Google Trends export,2026-04-01,54,97,false
+2026-11-24,skincare routine for beginners,GB,1,Beauty & Fitness,Google Trends export,2026-05-01,57,96,false
+2026-11-24,skincare routine for beginners,GB,-2,Beauty & Fitness,Google Trends export,2026-06-01,57,96,false
+2026-11-24,skincare routine for beginners,GB,-2,Beauty & Fitness,Google Trends export,2026-07-01,51,93,false
+2026-11-24,skincare routine for beginners,GB,-1,Beauty & Fitness,Google Trends export,2026-08-01,47,94,false
+2026-11-24,skincare routine for beginners,GB,-1,Beauty & Fitness,Google Trends export,2026-09-01,45,95,false
+2026-11-24,skincare routine for beginners,GB,6,Beauty & Fitness,Google Trends export,2026-10-01,53,100,false
+2026-11-24,skincare routine for beginners,GB,6,Beauty & Fitness,Google Trends export,2026-11-01,57,98,true
+2026-11-24,skincare routine for beginners,US,0,Beauty & Fitness,Google Trends export,2024-11-01,50,81,false
+2026-11-24,skincare routine for beginners,US,0,Beauty & Fitness,Google Trends export,2024-12-01,50,85,false
+2026-11-24,skincare routine for beginners,US,0,Beauty & Fitness,Google Trends export,2025-01-01,50,78,false
+2026-11-24,skincare routine for beginners,US,0,Beauty & Fitness,Google Trends export,2025-02-01,53,85,false
+2026-11-24,skincare routine for beginners,US,0,Beauty & Fitness,Google Trends export,2025-03-01,49,85,false
+2026-11-24,skincare routine for beginners,US,0,Beauty & Fitness,Google Trends export,2025-04-01,57,84,false
+2026-11-24,skincare routine for beginners,US,0,Beauty & Fitness,Google Trends export,2025-05-01,50,79,false
+2026-11-24,skincare routine for beginners,US,0,Beauty & Fitness,Google Trends export,2025-06-01,47,81,false
+2026-11-24,skincare routine for beginners,US,0,Beauty & Fitness,Google Trends export,2025-07-01,41,81,false
+2026-11-24,skincare routine for beginners,US,0,Beauty & Fitness,Google Trends export,2025-08-01,49,84,false
+2026-11-24,skincare routine for beginners,US,0,Beauty & Fitness,Google Trends export,2025-09-01,53,83,false
+2026-11-24,skincare routine for beginners,US,0,Beauty & Fitness,Google Trends export,2025-10-01,54,80,false
+2026-11-24,skincare routine for beginners,US,-2,Beauty & Fitness,Google Trends export,2025-11-01,47,79,false
+2026-11-24,skincare routine for beginners,US,-4,Beauty & Fitness,Google Trends export,2025-12-01,45,81,false
+2026-11-24,skincare routine for beginners,US,0,Beauty & Fitness,Google Trends export,2026-01-01,44,78,false
+2026-11-24,skincare routine for beginners,US,-5,Beauty & Fitness,Google Trends export,2026-02-01,48,80,false
+2026-11-24,skincare routine for beginners,US,-7,Beauty & Fitness,Google Trends export,2026-03-01,47,78,false
+2026-11-24,skincare routine for beginners,US,-4,Beauty & Fitness,Google Trends export,2026-04-01,50,80,false
+2026-11-24,skincare routine for beginners,US,8,Beauty & Fitness,Google Trends export,2026-05-01,54,87,false
+2026-11-24,skincare routine for beginners,US,9,Beauty & Fitness,Google Trends export,2026-06-01,64,90,false
+2026-11-24,skincare routine for beginners,US,9,Beauty & Fitness,Google Trends export,2026-07-01,69,90,false
+2026-11-24,skincare routine for beginners,US,9,Beauty & Fitness,Google Trends export,2026-08-01,69,93,false
+2026-11-24,skincare routine for beginners,US,16,Beauty & Fitness,Google Trends export,2026-09-01,67,99,false
+2026-11-24,skincare routine for beginners,US,20,Beauty & Fitness,Google Trends export,2026-10-01,67,100,false
+2026-11-24,skincare routine for beginners,US,19,Beauty & Fitness,Google Trends export,2026-11-01,66,98,true
 2026-11-24,small indulgences,GB,0,Chocolate,Google Trends export,2024-11-01,50,89,false
 2026-11-24,small indulgences,GB,0,Chocolate,Google Trends export,2024-12-01,50,97,false
 2026-11-24,small indulgences,GB,0,Chocolate,Google Trends export,2025-01-01,50,90,false

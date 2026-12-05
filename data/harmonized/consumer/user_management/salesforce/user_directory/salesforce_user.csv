@@ -249,3 +249,15 @@ as_of_date,time_zone_sid_key,number_of_failed_logins,individual_id,is_active,cre
 2026-11-24,America/New_York,0,,true,2024-07-20T23:15:27Z,2026-11-10T22:50:56Z,en_US,CspLitePortal,00580000P29U003,2026-11-10T22:50:56Z,00380000P29U003,lori.williamson.p2903@example.com.cpgdemo,consumer
 2026-11-24,America/Phoenix,0,,true,2023-03-30T14:39:03Z,2026-11-19T15:20:44Z,en_US,CspLitePortal,00580000P29U004,2026-11-19T15:20:44Z,00380000P29U004,brian.young.p2904@example.com.cpgdemo,consumer
 2026-11-24,America/Denver,0,,true,2022-09-13T23:18:27Z,2026-11-15T04:36:36Z,en_US,CspLitePortal,00580000P29U005,2026-11-15T04:36:36Z,00380000P29U005,kristina.patrick.p2905@example.com.cpgdemo,consumer
+2026-11-24,America/New_York,0,,true,2025-03-09T13:03:30Z,2026-11-22T00:19:03Z,en_US,CspLitePortal,00580000P30U001,2026-11-22T00:19:03Z,00380000P30U001,lori.hart.p3001@example.com.cpgdemo,consumer
+2026-11-24,America/New_York,0,,true,2023-04-06T11:35:28Z,2026-11-16T01:05:56Z,en_US,CspLitePortal,00580000P30U002,2026-11-16T01:05:56Z,00380000P30U002,alexander.moses.p3002@example.com.cpgdemo,consumer
+2026-11-24,America/Denver,0,,true,2023-12-13T01:03:34Z,2026-11-22T12:11:23Z,en_US,CspLitePortal,00580000P30U003,2026-11-22T12:11:23Z,00380000P30U003,brittany.shepherd.p3003@example.com.cpgdemo,consumer
+2026-11-24,America/New_York,0,,true,2025-06-25T18:31:07Z,2026-11-06T16:57:13Z,en_US,CspLitePortal,00580000P30U004,2026-11-06T16:57:13Z,00380000P30U004,jade.potter.p3004@example.com.cpgdemo,consumer
+2026-11-24,America/New_York,0,,true,2023-11-18T11:07:54Z,2026-11-23T14:17:29Z,en_US,CspLitePortal,00580000P30U005,2026-11-23T14:17:29Z,00380000P30U005,matthew.watts.p3005@example.com.cpgdemo,consumer
+2026-11-24,America/Chicago,0,,true,2024-07-14T23:04:01Z,2026-11-16T05:10:47Z,en_US,CspLitePortal,00580000P30U006,2026-11-16T05:10:47Z,00380000P30U006,michelle.oconnor.p3006@example.com.cpgdemo,consumer
+2026-11-24,America/Los_Angeles,0,,true,2024-09-04T14:51:03Z,2026-11-19T18:19:47Z,en_US,CspLitePortal,00580000P31U001,2026-11-19T18:19:47Z,00380000P31U001,todd.wright.p3101@example.com.cpgdemo,consumer
+2026-11-24,America/Chicago,0,,true,2026-01-25T17:40:28Z,2026-11-23T00:33:15Z,en_US,CspLitePortal,00580000P31U002,2026-11-23T00:33:15Z,00380000P31U002,jose.rhodes.p3102@example.com.cpgdemo,consumer
+2026-11-24,America/Denver,0,,true,2024-04-28T17:20:21Z,2026-11-05T19:28:00Z,en_US,CspLitePortal,00580000P31U003,2026-11-05T19:28:00Z,00380000P31U003,jennifer.collins.p3103@example.com.cpgdemo,consumer
+2026-11-24,America/New_York,0,,true,2025-12-22T17:39:51Z,2026-11-13T00:54:39Z,en_US,CspLitePortal,00580000P31U004,2026-11-13T00:54:39Z,00380000P31U004,angela.harrison.p3104@example.com.cpgdemo,consumer
+2026-11-24,America/Los_Angeles,0,,true,2026-03-11T17:48:27Z,2026-11-12T16:43:24Z,en_US,CspLitePortal,00580000P31U005,2026-11-12T16:43:24Z,00380000P31U005,tracy.randolph.p3105@example.com.cpgdemo,consumer
+2026-11-24,America/Chicago,0,,true,2025-05-19T16:12:32Z,2026-11-15T18:53:33Z,en_US,CspLitePortal,00580000P31U006,2026-11-15T18:53:33Z,00380000P31U006,elizabeth.harrington.p3106@example.com.cpgdemo,consumer

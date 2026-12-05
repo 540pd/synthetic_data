@@ -24,11 +24,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SM = ROOT / "data_model" / "signal_model"
-PERSONAL = ("orders", "web", "care", "profile")
 
 with (SM / "hs_evidence_catalog.csv").open(encoding="utf-8") as _f:
     CATALOG = list(csv.DictReader(_f))
 PARAMS = json.loads((SM / "use_case_definition.json").read_text(encoding="utf-8"))
+PERSONAL = tuple(PARAMS.get("personal_sources", ("orders", "web", "care", "profile")))   # identity = the Salesforce link
 ROLE = {e["evidence_code"]: (e.get("definition_role") or "", e.get("definition_group") or "") for e in CATALOG}
 DEFINED = sorted({e["use_case"] for e in CATALOG if e.get("definition_role")})
 GROUPS = defaultdict(list)                     # use case -> must-have groups in catalogue order

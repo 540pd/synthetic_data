@@ -175,8 +175,8 @@ trends:
   noise_sd: 1.5
   shift_months: [2026-04, 2026-10]    # the theme drift ramps linearly over these months, then holds
   drift:                              # index points of drift by the end of the ramp, per market and keyword-map theme
-    US: {balance: 16, mindful_indulgence: 18, self_permission: 14, treat_occasion: 0, restriction: -14, wellness: 10, self_care: 0, on_the_go: 14}
-    GB: {balance: 0, mindful_indulgence: 0, self_permission: -2, treat_occasion: -16, restriction: 16, wellness: 4, self_care: 0, on_the_go: 0}
+    US: {balance: 16, mindful_indulgence: 18, self_permission: 14, treat_occasion: 0, restriction: -14, wellness: 10, self_care: 0, on_the_go: 14, routine_start: 12}
+    GB: {balance: 0, mindful_indulgence: 0, self_permission: -2, treat_occasion: -16, restriction: 16, wellness: 4, self_care: 0, on_the_go: 0, routine_start: 2}
   seasonality:                        # extra index points by calendar month, per theme (applied in every year)
     treat_occasion: {2: 12, 10: 4, 11: 6, 12: 22}     # Valentine's, Halloween, the holidays
     self_permission: {2: 6, 12: 10}

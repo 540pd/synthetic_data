@@ -33,8 +33,10 @@ One real customer per profile, from the reference build (as of 2026-11-23): what
 
 | Profile | Customer | What they did | Evidence that fired | Result |
 | --- | --- | --- | --- | --- |
-| P11 Routine Builder (reads as the signal) | cus_78bf41028b545d5180bdcc1117e6126a (source 00380000P11U001) | Sub-brands tried for the first time 0 → 3; Question-like searches 0 → 1; Visits from a self-care post (Sprinklr) 1 → 2 | HS03_WEB_REPEATED_LEARNING, HS03_ORD_EXPLORATORY, HS03_WEB_QUESTIONS, HS03_WEB_FROM_SELF_CARE_POST, HS03_IDENTITY_PROGRESSION | HS03 supported; audience hs03_routine_builders; need state HS03 (medium) |
-| P12 One-off Browser (look-alike) | cus_843c508acd315cf389992093493637db (source 00380000P12U001) | Visits from a self-care post (Sprinklr) 0 → 2; Weeks with self-care content 0 → 1; Sub-brands tried for the first time 0 → 1 | HS03_WEB_FROM_SELF_CARE_POST | HS03 none; need state none (none) |
+| P11 Routine Builder (reads as the signal) | cus_78bf41028b545d5180bdcc1117e6126a (source 00380000P11U001) | Beginner-level content views 8 → 4; Sub-brands tried for the first time 0 → 3; Beauty (skincare and sun-care) units 0 → 3 | HS03_WEB_REPEATED_LEARNING, HS03_ORD_EXPLORATORY, HS03_IDENTITY_PROGRESSION, HS03_WEB_QUESTIONS, HS03_WEB_FROM_SELF_CARE_POST, HS03_WEB_BEGINNER_CONTENT, HS03_MARKET_ROUTINE_START | HS03 supported; audience hs03_routine_builders; need state HS03 (medium) |
+| P30 Sun-Care Starter (reads as the signal) | cus_72ff5baf51875c19ab0be1a7c6849de4 (source 00380000P30U001) | Weeks with self-care content 0 → 5; Visits from a self-care post (Sprinklr) 0 → 3; Beauty (skincare and sun-care) units 0 → 3 | HS03_WEB_REPEATED_LEARNING, HS03_ORD_EXPLORATORY, HS03_PROFILE_DECLARED_ROUTINE, HS03_WEB_FROM_SELF_CARE_POST, HS03_WEB_BEGINNER_CONTENT, HS03_MARKET_ROUTINE_START | HS03 supported; audience hs03_routine_builders; need state HS03 (medium) |
+| P31 Serum Beginner (reads as the signal) | cus_174dd7fba6d657ac923365add1607793 (source 00380000P31U001) | Weeks with self-care content 1 → 5; Beginner-level content views 1 → 4; Beauty (skincare and sun-care) units 0 → 3 | HS03_WEB_REPEATED_LEARNING, HS03_ORD_EXPLORATORY, HS03_PROFILE_DECLARED_ROUTINE, HS03_WEB_QUESTIONS, HS03_WEB_BEGINNER_CONTENT, HS03_MARKET_ROUTINE_START | HS03 supported; audience hs03_routine_builders; need state HS03 (medium) |
+| P12 One-off Browser (look-alike) | cus_843c508acd315cf389992093493637db (source 00380000P12U001) | Visits from a self-care post (Sprinklr) 0 → 2; Weeks with self-care content 0 → 1; Sub-brands tried for the first time 0 → 1 | HS03_WEB_FROM_SELF_CARE_POST, HS03_MARKET_ROUTINE_START | HS03 none; need state none (none) |
 | P18 Anonymous Explorer (look-alike) | cus_c5a06c67c6fb56e0bf2980a2f9290f78 (source 786305578.1744229583) | no change | none | HS03 none; need state none (none) |
 
 ## HS04 — Values are entering everyday choice
@@ -42,7 +44,7 @@ One real customer per profile, from the reference build (as of 2026-11-23): what
 | Profile | Customer | What they did | Evidence that fired | Result |
 | --- | --- | --- | --- | --- |
 | P04 Values-Led Switcher (reads as the signal) | cus_95e375752cdb530a9270419d8d5d6ab9 (source 00380000P04U001) | Spend 98.29 → 110.19; Units with a sourcing claim 0 → 9; Sourcing / sustainability content views 0 → 6 | HS04_WEB_VALUES_CONTENT, HS04_ORD_CLAIM_SHIFT, HS04_PROFILE_DECLARED_VALUES, HS04_ORD_SPEND_HELD, HS04_CARE_SOURCING_QUESTIONS | HS04 supported; audience hs04_values_led; need state HS04 (high) |
-| P05 Claim-Curious Browser (look-alike) | cus_488095e17b8059cdb603a71d6b35014a (source 00380000P05U001) | Sourcing / sustainability content views 0 → 4; Visits from a values post (Sprinklr) 0 → 3; Spend 18.85 → 21.82 | HS04_WEB_VALUES_CONTENT, HS04_WEB_FROM_VALUES_POST, HS04_ORD_SPEND_HELD | HS04 partial; need state HS04 (low) |
+| P05 Claim-Curious Browser (look-alike) | cus_488095e17b8059cdb603a71d6b35014a (source 00380000P05U001) | Sourcing / sustainability content views 0 → 4; Visits from a values post (Sprinklr) 0 → 3 | HS04_WEB_VALUES_CONTENT, HS04_WEB_FROM_VALUES_POST, HS04_ORD_SPEND_HELD | HS04 partial; need state HS04 (low) |
 | P18 Anonymous Explorer (look-alike) | cus_c5a06c67c6fb56e0bf2980a2f9290f78 (source 786305578.1744229583) | no change | none | HS04 none; need state none (none) |
 
 ## HS05 — An old favourite is being reconsidered

@@ -144,6 +144,9 @@ customer_features,classic_units_direction,string,N,none,indicator,customer_signa
 customer_features,cookie_units_baseline,number,N,none,indicator,customer_signal_change (cookie_units).baseline_value,Cookie units (sharing and baking): baseline value.,Built
 customer_features,cookie_units_window,number,N,none,indicator,customer_signal_change (cookie_units).window_value,Cookie units (sharing and baking): window value.,Built
 customer_features,cookie_units_direction,string,N,none,indicator,customer_signal_change (cookie_units).direction,"Cookie units (sharing and baking): direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",Built
+customer_features,beauty_units_baseline,number,N,none,indicator,customer_signal_change (beauty_units).baseline_value,Beauty (skincare and sun-care) units: baseline value.,Built
+customer_features,beauty_units_window,number,N,none,indicator,customer_signal_change (beauty_units).window_value,Beauty (skincare and sun-care) units: window value.,Built
+customer_features,beauty_units_direction,string,N,none,indicator,customer_signal_change (beauty_units).direction,"Beauty (skincare and sun-care) units: direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",Built
 customer_features,web_returning_sessions_baseline,number,N,none,indicator,customer_signal_change (web_returning_sessions).baseline_value,Visits by a returning browser: baseline value.,Built
 customer_features,web_returning_sessions_window,number,N,none,indicator,customer_signal_change (web_returning_sessions).window_value,Visits by a returning browser: window value.,Built
 customer_features,web_returning_sessions_direction,string,N,none,indicator,customer_signal_change (web_returning_sessions).direction,"Visits by a returning browser: direction (new, rising, stable, declining, stopped).",Built

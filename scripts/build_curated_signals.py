@@ -437,7 +437,12 @@ def ritual_talk(rows):
     return {r["signal_theme"]: r["theme_direction"] for r in rows}.get("ritual") == "rising"
 
 
-MARKET_RULE = {"HS02_MARKET_ON_THE_GO": ("trends", on_the_go), "HS02_SOCIAL_RITUAL_TALK": ("talk", ritual_talk),
+def routine_start(rows):
+    """HS03 market context in one category (Trends): beginner / starter routine searches rising."""
+    return any(r["primary_theme"] == "routine_start" and r["theme_direction"] == "rising" for r in rows)
+
+
+MARKET_RULE = {"HS03_MARKET_ROUTINE_START": ("trends", routine_start), "HS02_MARKET_ON_THE_GO": ("trends", on_the_go), "HS02_SOCIAL_RITUAL_TALK": ("talk", ritual_talk),
                "HS01_MARKET_BALANCE_RISING": ("trends", None), "HS01_SOCIAL_BALANCE_TALK": ("talk", None),
                "HS06_MARKET_NICHE_RISING": ("trends", niche), "HS06_SOCIAL_NICHE_TALK": ("talk", niche)}   # rule functions set below
 
@@ -480,9 +485,10 @@ for cust in active:
     cid = contact_of.get(cust)
     for e in evidence:
         src = e["evidence_source"]
-        if src in ("web", "orders", "care"):
+        if src in ("web", "orders", "care", "identity"):
             supports, vals = eval_rule(e["rule"], cust)
-            if src != "care" and cust not in has_source[src]:   # no web / order data -> unknown; no care case is a real "no"
+            data = "web" if src == "identity" else src            # identity (the Salesforce link) is observed through web visits
+            if src != "care" and cust not in has_source[data]:    # no web / order data -> unknown; no care case is a real "no"
                 supports = None
             observed = "; ".join(f"{k}={v}" for k, v in vals.items())
             prov = f"curated.signals.customer_signal_change[{e['indicators'].replace(';', ', ')}]"

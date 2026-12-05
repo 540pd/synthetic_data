@@ -309,6 +309,18 @@
       "used_by": "HS07"
     },
     {
+      "indicator_code": "beauty_units",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_mix_monthly",
+      "value_type": "count",
+      "formula": "sum(units where category = beauty)",
+      "threshold": "2",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Beauty (skincare and sun-care) units",
+      "used_by": "HS03"
+    },
+    {
       "indicator_code": "sourcing_claim_units",
       "source_domain": "commerce",
       "source_table": "customer_purchase_monthly",

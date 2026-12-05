@@ -84,7 +84,8 @@
         "treat_occasion",
         "wellness",
         "self_care",
-        "on_the_go"
+        "on_the_go",
+        "routine_start"
       ]
     },
     "product_category": {

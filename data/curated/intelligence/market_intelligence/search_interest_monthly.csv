@@ -275,6 +275,52 @@ cream biscuits,US,2026-08-01,treat_occasion,,cookies,Indulgence Seeker|Promotion
 cream biscuits,US,2026-09-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,63,50,-2,-1,0.0,stable,1.21,21,false
 cream biscuits,US,2026-10-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,69,51,-2,6,0.67,stable,2.28,22,false
 cream biscuits,US,2026-11-01,treat_occasion,,cookies,Indulgence Seeker|Promotion-Driven Family Shopper,77,59,6,8,4.67,stable,5.16,23,true
+daily sunscreen habit,GB,2025-01-01,routine_start,self_care,beauty,Health and Wellness Seeker,93,50,0,,,insufficient_history,,1,false
+daily sunscreen habit,GB,2025-02-01,routine_start,self_care,beauty,Health and Wellness Seeker,96,44,0,3,,insufficient_history,,2,false
+daily sunscreen habit,GB,2025-03-01,routine_start,self_care,beauty,Health and Wellness Seeker,97,43,0,1,,insufficient_history,,3,false
+daily sunscreen habit,GB,2025-04-01,routine_start,self_care,beauty,Health and Wellness Seeker,95,48,0,-2,,insufficient_history,,4,false
+daily sunscreen habit,GB,2025-05-01,routine_start,self_care,beauty,Health and Wellness Seeker,97,51,0,2,,insufficient_history,,5,false
+daily sunscreen habit,GB,2025-06-01,routine_start,self_care,beauty,Health and Wellness Seeker,96,51,0,-1,0.67,stable,1.51,6,false
+daily sunscreen habit,GB,2025-07-01,routine_start,self_care,beauty,Health and Wellness Seeker,99,53,0,3,1.33,stable,1.37,7,false
+daily sunscreen habit,GB,2025-08-01,routine_start,self_care,beauty,Health and Wellness Seeker,97,52,0,-2,1.0,stable,1.33,8,false
+daily sunscreen habit,GB,2025-09-01,routine_start,self_care,beauty,Health and Wellness Seeker,99,55,0,2,2.33,stable,1.6,9,false
+daily sunscreen habit,GB,2025-10-01,routine_start,self_care,beauty,Health and Wellness Seeker,92,47,0,-7,-1.33,stable,2.58,10,false
+daily sunscreen habit,GB,2025-11-01,routine_start,self_care,beauty,Health and Wellness Seeker,95,46,-4,3,-2.0,stable,2.66,11,false
+daily sunscreen habit,GB,2025-12-01,routine_start,self_care,beauty,Health and Wellness Seeker,100,45,1,5,-2.67,stable,3.03,12,false
+daily sunscreen habit,GB,2026-01-01,routine_start,self_care,beauty,Health and Wellness Seeker,96,52,3,-4,1,stable,2.88,13,false
+daily sunscreen habit,GB,2026-02-01,routine_start,self_care,beauty,Health and Wellness Seeker,95,53,-1,-1,1.67,stable,2.93,14,false
+daily sunscreen habit,GB,2026-03-01,routine_start,self_care,beauty,Health and Wellness Seeker,91,47,-6,-4,-1.67,stable,3.19,15,false
+daily sunscreen habit,GB,2026-04-01,routine_start,self_care,beauty,Health and Wellness Seeker,98,45,3,7,-2.33,stable,3.06,16,false
+daily sunscreen habit,GB,2026-05-01,routine_start,self_care,beauty,Health and Wellness Seeker,96,46,-1,-2,-2,stable,3.03,17,false
+daily sunscreen habit,GB,2026-06-01,routine_start,self_care,beauty,Health and Wellness Seeker,97,56,1,1,3,stable,2.43,18,false
+daily sunscreen habit,GB,2026-07-01,routine_start,self_care,beauty,Health and Wellness Seeker,99,55,0,2,2.67,stable,2.83,19,false
+daily sunscreen habit,GB,2026-08-01,routine_start,self_care,beauty,Health and Wellness Seeker,99,57,2,0,3.33,stable,3.01,20,false
+daily sunscreen habit,GB,2026-09-01,routine_start,self_care,beauty,Health and Wellness Seeker,95,51,-4,-4,0.67,stable,1.63,21,false
+daily sunscreen habit,GB,2026-10-01,routine_start,self_care,beauty,Health and Wellness Seeker,99,51,7,4,0.33,stable,1.76,22,false
+daily sunscreen habit,GB,2026-11-01,routine_start,self_care,beauty,Health and Wellness Seeker,98,48,3,-1,-1.0,stable,1.6,23,true
+daily sunscreen habit,US,2025-01-01,routine_start,self_care,beauty,Health and Wellness Seeker,83,50,0,,,insufficient_history,,1,false
+daily sunscreen habit,US,2025-02-01,routine_start,self_care,beauty,Health and Wellness Seeker,83,51,0,0,,insufficient_history,,2,false
+daily sunscreen habit,US,2025-03-01,routine_start,self_care,beauty,Health and Wellness Seeker,80,50,0,-3,,insufficient_history,,3,false
+daily sunscreen habit,US,2025-04-01,routine_start,self_care,beauty,Health and Wellness Seeker,81,48,0,1,,insufficient_history,,4,false
+daily sunscreen habit,US,2025-05-01,routine_start,self_care,beauty,Health and Wellness Seeker,83,47,0,2,,insufficient_history,,5,false
+daily sunscreen habit,US,2025-06-01,routine_start,self_care,beauty,Health and Wellness Seeker,75,45,0,-8,-2.33,stable,3.13,6,false
+daily sunscreen habit,US,2025-07-01,routine_start,self_care,beauty,Health and Wellness Seeker,82,47,0,7,-1.33,stable,3.01,7,false
+daily sunscreen habit,US,2025-08-01,routine_start,self_care,beauty,Health and Wellness Seeker,89,51,0,7,0.67,stable,4.55,8,false
+daily sunscreen habit,US,2025-09-01,routine_start,self_care,beauty,Health and Wellness Seeker,85,61,0,-4,5.67,rising,4.64,9,false
+daily sunscreen habit,US,2025-10-01,routine_start,self_care,beauty,Health and Wellness Seeker,84,62,0,-1,6,rising,4.6,10,false
+daily sunscreen habit,US,2025-11-01,routine_start,self_care,beauty,Health and Wellness Seeker,83,54,1,-1,2,stable,4.6,11,false
+daily sunscreen habit,US,2025-12-01,routine_start,self_care,beauty,Health and Wellness Seeker,83,46,1,0,-2.0,stable,2.5,12,false
+daily sunscreen habit,US,2026-01-01,routine_start,self_care,beauty,Health and Wellness Seeker,81,43,-2,-2,-3.67,stable,2.71,13,false
+daily sunscreen habit,US,2026-02-01,routine_start,self_care,beauty,Health and Wellness Seeker,78,43,-5,-3,-3.33,stable,2.5,14,false
+daily sunscreen habit,US,2026-03-01,routine_start,self_care,beauty,Health and Wellness Seeker,86,47,6,8,-1.67,stable,2.74,15,false
+daily sunscreen habit,US,2026-04-01,routine_start,self_care,beauty,Health and Wellness Seeker,81,49,0,-5,-0.67,stable,2.68,16,false
+daily sunscreen habit,US,2026-05-01,routine_start,self_care,beauty,Health and Wellness Seeker,90,60,7,9,5.0,rising,4.26,17,false
+daily sunscreen habit,US,2026-06-01,routine_start,self_care,beauty,Health and Wellness Seeker,86,58,11,-4,4.0,stable,4.41,18,false
+daily sunscreen habit,US,2026-07-01,routine_start,self_care,beauty,Health and Wellness Seeker,93,66,11,7,8.0,rising,5.54,19,false
+daily sunscreen habit,US,2026-08-01,routine_start,self_care,beauty,Health and Wellness Seeker,96,62,7,3,6.0,rising,5.43,20,false
+daily sunscreen habit,US,2026-09-01,routine_start,self_care,beauty,Health and Wellness Seeker,98,70,13,2,10.0,rising,6.38,21,false
+daily sunscreen habit,US,2026-10-01,routine_start,self_care,beauty,Health and Wellness Seeker,100,67,16,2,8.33,rising,5.23,22,false
+daily sunscreen habit,US,2026-11-01,routine_start,self_care,beauty,Health and Wellness Seeker,99,65,16,-1,7.33,rising,5.2,23,true
 dark chocolate,GB,2025-01-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,64,50,0,,,insufficient_history,,1,false
 dark chocolate,GB,2025-02-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,86,65,0,22,,insufficient_history,,2,false
 dark chocolate,GB,2025-03-01,treat_occasion,wellness,chocolate,Loyal Premium Buyer|Indulgence Seeker,65,17,0,-21,,insufficient_history,,3,false
@@ -689,6 +735,52 @@ high protein snacks,US,2026-08-01,wellness,restriction,cookies,Health and Wellne
 high protein snacks,US,2026-09-01,wellness,restriction,cookies,Health and Wellness Seeker,87,60,10,4,5.0,rising,4.62,21,false
 high protein snacks,US,2026-10-01,wellness,restriction,cookies,Health and Wellness Seeker,92,57,12,5,3.33,stable,4.03,22,false
 high protein snacks,US,2026-11-01,wellness,restriction,cookies,Health and Wellness Seeker,89,59,9,-3,4.33,stable,3.06,23,true
+how to start a skincare routine,GB,2025-01-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,91,50,0,,,insufficient_history,,1,false
+how to start a skincare routine,GB,2025-02-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,91,55,0,0,,insufficient_history,,2,false
+how to start a skincare routine,GB,2025-03-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,91,51,0,0,,insufficient_history,,3,false
+how to start a skincare routine,GB,2025-04-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,93,52,0,2,,insufficient_history,,4,false
+how to start a skincare routine,GB,2025-05-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,91,51,0,-2,,insufficient_history,,5,false
+how to start a skincare routine,GB,2025-06-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,84,47,0,-7,-1.67,stable,3.13,6,false
+how to start a skincare routine,GB,2025-07-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,89,43,0,5,-3.67,stable,3.13,7,false
+how to start a skincare routine,GB,2025-08-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,88,41,0,-1,-4.67,stable,3.14,8,false
+how to start a skincare routine,GB,2025-09-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,89,49,0,1,-0.67,stable,3.03,9,false
+how to start a skincare routine,GB,2025-10-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,86,49,0,-3,-0.33,stable,2.48,10,false
+how to start a skincare routine,GB,2025-11-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,87,51,-2,1,0.33,stable,1.94,11,false
+how to start a skincare routine,GB,2025-12-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,93,50,1,6,0.0,stable,2.42,12,false
+how to start a skincare routine,GB,2026-01-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,96,59,5,3,4.33,stable,3.87,13,false
+how to start a skincare routine,GB,2026-02-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,92,63,1,-4,6.33,rising,3.83,14,false
+how to start a skincare routine,GB,2026-03-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,91,59,0,-1,4.33,stable,3.76,15,false
+how to start a skincare routine,GB,2026-04-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,86,45,-7,-5,-2.33,stable,3.76,16,false
+how to start a skincare routine,GB,2026-05-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,98,46,7,12,-2.0,stable,4.18,17,false
+how to start a skincare routine,GB,2026-06-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,96,51,12,-2,0.33,stable,4.4,18,false
+how to start a skincare routine,GB,2026-07-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,100,67,11,4,8.33,rising,5.15,19,false
+how to start a skincare routine,GB,2026-08-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,92,59,4,-8,4.33,stable,5.15,20,false
+how to start a skincare routine,GB,2026-09-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,97,56,8,5,3.0,stable,5.08,21,false
+how to start a skincare routine,GB,2026-10-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,96,44,10,-1,-3,stable,2.66,22,false
+how to start a skincare routine,GB,2026-11-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,93,49,6,-3,-0.67,stable,2.88,23,true
+how to start a skincare routine,US,2025-01-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,76,50,0,,,insufficient_history,,1,false
+how to start a skincare routine,US,2025-02-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,80,51,0,4,,insufficient_history,,2,false
+how to start a skincare routine,US,2025-03-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,79,54,0,-1,,insufficient_history,,3,false
+how to start a skincare routine,US,2025-04-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,79,56,0,0,,insufficient_history,,4,false
+how to start a skincare routine,US,2025-05-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,76,51,0,-3,,insufficient_history,,5,false
+how to start a skincare routine,US,2025-06-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,76,47,0,0,-1.33,stable,1.86,6,false
+how to start a skincare routine,US,2025-07-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,75,43,0,-1,-3.67,stable,2.07,7,false
+how to start a skincare routine,US,2025-08-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,78,47,0,3,-1.67,stable,1.72,8,false
+how to start a skincare routine,US,2025-09-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,78,50,0,0,0,stable,1.55,9,false
+how to start a skincare routine,US,2025-10-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,75,53,0,-3,1.33,stable,1.37,10,false
+how to start a skincare routine,US,2025-11-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,75,49,-2,0,-0.33,stable,1.47,11,false
+how to start a skincare routine,US,2025-12-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,80,49,4,5,-0.33,stable,2.14,12,false
+how to start a skincare routine,US,2026-01-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,76,50,0,-4,0,stable,2.0,13,false
+how to start a skincare routine,US,2026-02-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,81,56,1,5,3,stable,2.59,14,false
+how to start a skincare routine,US,2026-03-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,77,53,-2,-4,1.33,stable,2.58,15,false
+how to start a skincare routine,US,2026-04-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,80,55,1,3,2.33,stable,2.48,16,false
+how to start a skincare routine,US,2026-05-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,87,55,11,7,2.33,stable,3.87,17,false
+how to start a skincare routine,US,2026-06-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,84,61,8,-3,5.67,rising,4.17,18,false
+how to start a skincare routine,US,2026-07-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,92,67,17,8,8.33,rising,5.39,19,false
+how to start a skincare routine,US,2026-08-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,93,67,15,1,8.33,rising,6.41,20,false
+how to start a skincare routine,US,2026-09-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,91,67,13,-2,8.33,rising,5.12,21,false
+how to start a skincare routine,US,2026-10-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,97,62,22,6,6.0,rising,4.59,22,false
+how to start a skincare routine,US,2026-11-01,routine_start,self_care,beauty,Digital-First New Customer|Health and Wellness Seeker,100,63,25,3,6.33,rising,5.49,23,true
 low calorie snacks,GB,2025-01-01,restriction,wellness,cookies,Health and Wellness Seeker,100,50,0,,,insufficient_history,,1,false
 low calorie snacks,GB,2025-02-01,restriction,wellness,cookies,Health and Wellness Seeker,82,71,0,-18,,insufficient_history,,2,false
 low calorie snacks,GB,2025-03-01,restriction,wellness,cookies,Health and Wellness Seeker,78,77,0,-4,,insufficient_history,,3,false
@@ -1011,6 +1103,52 @@ self care routine,US,2026-08-01,self_care,balance,beauty,Health and Wellness See
 self care routine,US,2026-09-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,84,48,-3,-1,-1.0,stable,2.14,21,false
 self care routine,US,2026-10-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,83,50,-3,-1,0,stable,2.0,22,false
 self care routine,US,2026-11-01,self_care,balance,beauty,Health and Wellness Seeker|Socially Influenced Prospect,84,49,0,1,-0.67,stable,2.0,23,true
+serum for beginners,GB,2025-01-01,routine_start,self_care,beauty,Socially Influenced Prospect,95,50,0,,,insufficient_history,,1,false
+serum for beginners,GB,2025-02-01,routine_start,self_care,beauty,Socially Influenced Prospect,94,55,0,-1,,insufficient_history,,2,false
+serum for beginners,GB,2025-03-01,routine_start,self_care,beauty,Socially Influenced Prospect,90,57,0,-4,,insufficient_history,,3,false
+serum for beginners,GB,2025-04-01,routine_start,self_care,beauty,Socially Influenced Prospect,91,51,0,1,,insufficient_history,,4,false
+serum for beginners,GB,2025-05-01,routine_start,self_care,beauty,Socially Influenced Prospect,97,50,0,6,,insufficient_history,,5,false
+serum for beginners,GB,2025-06-01,routine_start,self_care,beauty,Socially Influenced Prospect,95,53,0,-2,1.33,stable,2.66,6,false
+serum for beginners,GB,2025-07-01,routine_start,self_care,beauty,Socially Influenced Prospect,97,59,0,2,4.67,stable,2.97,7,false
+serum for beginners,GB,2025-08-01,routine_start,self_care,beauty,Socially Influenced Prospect,96,57,0,-1,3.33,stable,3.08,8,false
+serum for beginners,GB,2025-09-01,routine_start,self_care,beauty,Socially Influenced Prospect,95,53,0,-1,1.67,stable,2.23,9,false
+serum for beginners,GB,2025-10-01,routine_start,self_care,beauty,Socially Influenced Prospect,92,46,0,-3,-2.0,stable,1.86,10,false
+serum for beginners,GB,2025-11-01,routine_start,self_care,beauty,Socially Influenced Prospect,95,46,5,3,-2,stable,1.67,11,false
+serum for beginners,GB,2025-12-01,routine_start,self_care,beauty,Socially Influenced Prospect,92,44,3,-3,-3,stable,2.07,12,false
+serum for beginners,GB,2026-01-01,routine_start,self_care,beauty,Socially Influenced Prospect,95,49,0,3,-0.33,stable,1.72,13,false
+serum for beginners,GB,2026-02-01,routine_start,self_care,beauty,Socially Influenced Prospect,98,52,4,3,1,stable,2.26,14,false
+serum for beginners,GB,2026-03-01,routine_start,self_care,beauty,Socially Influenced Prospect,95,56,5,-3,3,stable,2.26,15,false
+serum for beginners,GB,2026-04-01,routine_start,self_care,beauty,Socially Influenced Prospect,93,53,2,-2,1.33,stable,2.07,16,false
+serum for beginners,GB,2026-05-01,routine_start,self_care,beauty,Socially Influenced Prospect,97,50,0,4,0,stable,2.28,17,false
+serum for beginners,GB,2026-06-01,routine_start,self_care,beauty,Socially Influenced Prospect,93,47,-2,-4,-1.67,stable,2.04,18,false
+serum for beginners,GB,2026-07-01,routine_start,self_care,beauty,Socially Influenced Prospect,91,47,-6,-2,-1.67,stable,2.66,19,false
+serum for beginners,GB,2026-08-01,routine_start,self_care,beauty,Socially Influenced Prospect,97,47,1,6,-1.33,stable,2.42,20,false
+serum for beginners,GB,2026-09-01,routine_start,self_care,beauty,Socially Influenced Prospect,100,53,5,3,1.67,stable,3.37,21,false
+serum for beginners,GB,2026-10-01,routine_start,self_care,beauty,Socially Influenced Prospect,99,60,7,-1,5.0,rising,3.49,22,false
+serum for beginners,GB,2026-11-01,routine_start,self_care,beauty,Socially Influenced Prospect,97,60,2,-2,5.0,rising,3.49,23,true
+serum for beginners,US,2025-01-01,routine_start,self_care,beauty,Socially Influenced Prospect,79,50,0,,,insufficient_history,,1,false
+serum for beginners,US,2025-02-01,routine_start,self_care,beauty,Socially Influenced Prospect,79,53,0,0,,insufficient_history,,2,false
+serum for beginners,US,2025-03-01,routine_start,self_care,beauty,Socially Influenced Prospect,77,49,0,-2,,insufficient_history,,3,false
+serum for beginners,US,2025-04-01,routine_start,self_care,beauty,Socially Influenced Prospect,82,51,0,5,,insufficient_history,,4,false
+serum for beginners,US,2025-05-01,routine_start,self_care,beauty,Socially Influenced Prospect,79,50,0,-3,,insufficient_history,,5,false
+serum for beginners,US,2025-06-01,routine_start,self_care,beauty,Socially Influenced Prospect,76,51,0,-3,0.67,stable,2.07,6,false
+serum for beginners,US,2025-07-01,routine_start,self_care,beauty,Socially Influenced Prospect,79,47,0,3,-1.33,stable,2.07,7,false
+serum for beginners,US,2025-08-01,routine_start,self_care,beauty,Socially Influenced Prospect,79,47,0,0,-1.33,stable,2.07,8,false
+serum for beginners,US,2025-09-01,routine_start,self_care,beauty,Socially Influenced Prospect,78,49,0,-1,-0.33,stable,1.94,9,false
+serum for beginners,US,2025-10-01,routine_start,self_care,beauty,Socially Influenced Prospect,80,52,0,2,1,stable,1.38,10,false
+serum for beginners,US,2025-11-01,routine_start,self_care,beauty,Socially Influenced Prospect,79,52,1,-1,1,stable,1.38,11,false
+serum for beginners,US,2025-12-01,routine_start,self_care,beauty,Socially Influenced Prospect,75,49,-5,-4,-0.67,stable,1.75,12,false
+serum for beginners,US,2026-01-01,routine_start,self_care,beauty,Socially Influenced Prospect,79,47,0,4,-1.33,stable,1.75,13,false
+serum for beginners,US,2026-02-01,routine_start,self_care,beauty,Socially Influenced Prospect,78,47,-1,-1,-1.67,stable,1.72,14,false
+serum for beginners,US,2026-03-01,routine_start,self_care,beauty,Socially Influenced Prospect,80,52,3,2,1,stable,1.87,15,false
+serum for beginners,US,2026-04-01,routine_start,self_care,beauty,Socially Influenced Prospect,76,51,-6,-4,0.33,stable,1.94,16,false
+serum for beginners,US,2026-05-01,routine_start,self_care,beauty,Socially Influenced Prospect,84,55,5,8,2.67,stable,3.2,17,false
+serum for beginners,US,2026-06-01,routine_start,self_care,beauty,Socially Influenced Prospect,80,52,4,-4,1,stable,2.66,18,false
+serum for beginners,US,2026-07-01,routine_start,self_care,beauty,Socially Influenced Prospect,91,64,12,11,7,rising,5.36,19,false
+serum for beginners,US,2026-08-01,routine_start,self_care,beauty,Socially Influenced Prospect,94,67,15,3,8.33,rising,7.0,20,false
+serum for beginners,US,2026-09-01,routine_start,self_care,beauty,Socially Influenced Prospect,96,77,18,2,13.67,rising,8.06,21,false
+serum for beginners,US,2026-10-01,routine_start,self_care,beauty,Socially Influenced Prospect,100,73,20,4,11.67,rising,7.55,22,false
+serum for beginners,US,2026-11-01,routine_start,self_care,beauty,Socially Influenced Prospect,99,70,20,-1,10.0,rising,7.31,23,true
 single serve chocolate,GB,2025-01-01,on_the_go,mindful_indulgence,chocolate,Indulgence Seeker,98,50,0,,,insufficient_history,,1,false
 single serve chocolate,GB,2025-02-01,on_the_go,mindful_indulgence,chocolate,Indulgence Seeker,95,44,0,-3,,insufficient_history,,2,false
 single serve chocolate,GB,2025-03-01,on_the_go,mindful_indulgence,chocolate,Indulgence Seeker,96,45,0,1,,insufficient_history,,3,false
@@ -1103,6 +1241,52 @@ skincare routine,US,2026-08-01,self_care,,beauty,Socially Influenced Prospect|Di
 skincare routine,US,2026-09-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,79,47,-4,-7,-1.33,stable,3.1,21,false
 skincare routine,US,2026-10-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,83,48,1,4,-1.0,stable,2.4,22,false
 skincare routine,US,2026-11-01,self_care,,beauty,Socially Influenced Prospect|Digital-First New Customer,82,43,2,-1,-3.33,stable,2.45,23,true
+skincare routine for beginners,GB,2025-01-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,96,50,0,,,insufficient_history,,1,false
+skincare routine for beginners,GB,2025-02-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,92,51,0,-4,,insufficient_history,,2,false
+skincare routine for beginners,GB,2025-03-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,90,50,0,-2,,insufficient_history,,3,false
+skincare routine for beginners,GB,2025-04-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,89,43,0,-1,,insufficient_history,,4,false
+skincare routine for beginners,GB,2025-05-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,95,46,0,6,,insufficient_history,,5,false
+skincare routine for beginners,GB,2025-06-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,98,53,0,3,1.33,stable,3.56,6,false
+skincare routine for beginners,GB,2025-07-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,95,61,0,-3,5.67,rising,3.43,7,false
+skincare routine for beginners,GB,2025-08-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,95,59,0,0,4.67,stable,3.44,8,false
+skincare routine for beginners,GB,2025-09-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,96,53,0,1,1.33,stable,3.01,9,false
+skincare routine for beginners,GB,2025-10-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,94,48,0,-2,-1,stable,1.38,10,false
+skincare routine for beginners,GB,2025-11-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,92,46,-1,-2,-2,stable,2.0,11,false
+skincare routine for beginners,GB,2025-12-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,92,45,0,0,-2.67,stable,1.67,12,false
+skincare routine for beginners,GB,2026-01-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,93,45,-3,1,-2.67,stable,1.63,13,false
+skincare routine for beginners,GB,2026-02-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,92,47,0,-1,-1.67,stable,1.6,14,false
+skincare routine for beginners,GB,2026-03-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,94,51,4,2,0.33,stable,0.98,15,false
+skincare routine for beginners,GB,2026-04-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,97,54,8,3,2.0,stable,1.97,16,false
+skincare routine for beginners,GB,2026-05-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,96,57,1,-1,3.33,stable,2.1,17,false
+skincare routine for beginners,GB,2026-06-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,96,57,-2,0,3.33,stable,1.97,18,false
+skincare routine for beginners,GB,2026-07-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,93,51,-2,-3,0.67,stable,1.97,19,false
+skincare routine for beginners,GB,2026-08-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,94,47,-1,1,-1.33,stable,1.55,20,false
+skincare routine for beginners,GB,2026-09-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,95,45,-1,1,-2.33,stable,1.47,21,false
+skincare routine for beginners,GB,2026-10-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,100,53,6,5,1.33,stable,2.42,22,false
+skincare routine for beginners,GB,2026-11-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,98,57,6,-2,3.33,stable,2.61,23,true
+skincare routine for beginners,US,2025-01-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,78,50,0,,,insufficient_history,,1,false
+skincare routine for beginners,US,2025-02-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,85,53,0,7,,insufficient_history,,2,false
+skincare routine for beginners,US,2025-03-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,85,49,0,0,,insufficient_history,,3,false
+skincare routine for beginners,US,2025-04-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,84,57,0,-1,,insufficient_history,,4,false
+skincare routine for beginners,US,2025-05-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,79,50,0,-5,,insufficient_history,,5,false
+skincare routine for beginners,US,2025-06-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,81,47,0,2,-1.33,stable,3.1,6,false
+skincare routine for beginners,US,2025-07-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,81,41,0,0,-4.33,stable,2.51,7,false
+skincare routine for beginners,US,2025-08-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,84,49,0,3,-0.67,stable,2.34,8,false
+skincare routine for beginners,US,2025-09-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,83,53,0,-1,1.33,stable,2.0,9,false
+skincare routine for beginners,US,2025-10-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,80,54,0,-3,2.0,stable,1.86,10,false
+skincare routine for beginners,US,2025-11-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,79,47,-2,-1,-1.33,stable,1.86,11,false
+skincare routine for beginners,US,2025-12-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,81,45,-4,2,-2.67,stable,1.86,12,false
+skincare routine for beginners,US,2026-01-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,78,44,0,-3,-3.0,stable,2.32,13,false
+skincare routine for beginners,US,2026-02-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,80,48,-5,2,-1.0,stable,1.72,14,false
+skincare routine for beginners,US,2026-03-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,78,47,-7,-2,-1.33,stable,1.21,15,false
+skincare routine for beginners,US,2026-04-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,80,50,-4,2,0.0,stable,1.21,16,false
+skincare routine for beginners,US,2026-05-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,87,54,8,7,2.0,stable,3.33,17,false
+skincare routine for beginners,US,2026-06-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,90,64,9,3,7.0,rising,5.08,18,false
+skincare routine for beginners,US,2026-07-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,90,69,9,0,9.67,rising,5.46,19,false
+skincare routine for beginners,US,2026-08-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,93,69,9,3,9.33,rising,6.02,20,false
+skincare routine for beginners,US,2026-09-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,99,67,16,6,8.33,rising,6.31,21,false
+skincare routine for beginners,US,2026-10-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,100,67,20,1,8.33,rising,5.27,22,false
+skincare routine for beginners,US,2026-11-01,routine_start,self_care,beauty,Digital-First New Customer|Socially Influenced Prospect,98,66,19,-2,8,rising,4.56,23,true
 small indulgences,GB,2025-01-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,90,50,0,,,insufficient_history,,1,false
 small indulgences,GB,2025-02-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,95,60,0,5,,insufficient_history,,2,false
 small indulgences,GB,2025-03-01,self_permission,mindful_indulgence,chocolate,Indulgence Seeker|Loyal Premium Buyer,93,49,0,-2,,insufficient_history,,3,false
