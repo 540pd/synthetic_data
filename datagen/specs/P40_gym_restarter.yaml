@@ -1,0 +1,76 @@
+# P40 Gym Restarter - HS08 positive
+# CLIF Builders 12-packs every month to fuel training. An injury stops the gym, and the orders with it, for two
+# months - but they keep opening the brand newsletter and reading breakfast-on-the-go ideas. In October they come back
+# with the smaller 6-pack and ask care which bar suits getting back into training: a restart, not abandonment.
+profile_id: P40
+name: Gym Restarter
+use_case: HS08
+role: positive
+understanding_need: UN08
+brand_act: AU06
+
+users:
+  count: 5
+  personas: [health_and_wellness_seeker, health_and_wellness_seeker, loyal_premium_buyer, digital_first_new_customer, health_and_wellness_seeker]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2022-01-01, 2024-06-30]
+  loyalty: {tiers: [silver, bronze], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.7
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:
+    - [single, 1, young_professional]
+    - [couple, 2, young_professional]
+  preferred_category: [cookies]
+
+seasonal_effects: {mothers_day: 0.0}
+min_days_between_orders: 10
+
+phases:
+  baseline:                              # May-Jul: a 12-pack every month; newsletter and on-the-go ideas
+    orders_per_month: [1, 1]
+    channel_mix: {web: 0.8, app: 0.2}
+    basket:
+      - {skus: [CLIF-BLD-CPB-12PK-28P8OZ], qty: [1, 1]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {occasion_ideas: 1.0}
+    occasions: [coffee_break]
+    pages_per_explore: [1, 1]
+    traffic: {email: 0.7, organic: 0.2, none: 0.1}
+  window: &restart                       # Aug-Sep injured: no orders, still reading; Oct: back with the 6-pack
+    orders_per_month: [1, 1]
+    order_months: [M-1]
+    channel_mix: {web: 0.8, app: 0.2}
+    basket:
+      - {skus: [CLIF-BLD-CPB-6PK-14P4OZ], qty: [1, 1]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {occasion_ideas: 1.0}
+    occasions: [coffee_break]
+    pages_per_explore: [1, 1]
+    traffic: {email: 0.7, organic: 0.2, none: 0.1}
+  current:
+    orders_per_month: [0, 1]
+    channel_mix: {web: 0.8, app: 0.2}
+    basket:
+      - {skus: [CLIF-BLD-CPB-6PK-14P4OZ], qty: [1, 1]}
+
+care:                                    # "which bar is best when getting back into training?"
+  - {phase: window, reason: question_compare, product: window}
+
+constraints:
+  sequence.order_gap_return: "== 1"                      # HS08_ORD_GAP_AND_RETURN
+  window.orders: "== 1"
+  change.avg_order_value: "< -2"                         # HS08_ORD_SIMPLER_REENTRY
+  window.promotion_orders: "== 0"
+  window.theme_views.balance_or_wellness: "== 0"
+
+expect:
+  must_trigger: [HS08_ORD_GAP_AND_RETURN, HS08_ORD_SIMPLER_REENTRY, HS08_CARE_RESTART_QUESTION]
+  must_not: [HS08_COUNTER_DISCOUNT_RETURN, HS08_COUNTER_SEASONAL]
+  golden: {hs08_status: supported, need_state.primary_use_case: HS08}

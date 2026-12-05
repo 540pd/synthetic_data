@@ -18,7 +18,7 @@ Two customers per use case, told only from the curated domain and intelligence t
 <a id="hs01"></a>
 ## HS01 — Indulgence is being renegotiated
 
-**Signal type:** Unresolved tension · **Understanding need:** UN06 Values Alignment · **Brand act:** AU02 Permission Granting · **Audience:** hs01_balance_treaters (24 customers) · **Seeded profiles:** P01 (positive); P02 (negative control); P03 (ambiguous); P15 (ambiguous); P24 (positive); P25 (positive); P26 (positive); P27 (negative control)
+**Signal type:** Unresolved tension · **Understanding need:** UN06 Values Alignment · **Brand act:** AU02 Permission Granting · **Audience:** hs01_balance_treaters (22 customers) · **Seeded profiles:** P01 (positive); P02 (negative control); P03 (ambiguous); P15 (ambiguous); P24 (positive); P25 (positive); P26 (positive); P27 (negative control)
 
 **In plain words (P01 profile spec):** Keeps buying treats, but in smaller packs and alongside better-for-you products, while reading balance and portion content.
 
@@ -1643,7 +1643,7 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 <a id="hs08"></a>
 ## HS08 — An aspiration is hard to sustain
 
-**Signal type:** Emerging identity or aspiration · **Understanding need:** UN08 Renewal & Reignition · **Brand act:** AU06 Recommitment / Restart · **Audience:** hs08_restarters (10 customers) · **Seeded profiles:** P06 (positive); P07 (negative control); P08 (ambiguous)
+**Signal type:** Emerging identity or aspiration · **Understanding need:** UN08 Renewal & Reignition · **Brand act:** AU06 Recommitment / Restart · **Audience:** hs08_restarters (11 customers) · **Seeded profiles:** P06 (positive); P07 (negative control); P08 (negative control); P40 (positive); P41 (positive)
 
 **In plain words (P06 profile spec):** Built a serum routine, fell off it for two months, and comes back through beginner routine content with a smaller, simpler serum - at full price.
 
@@ -1652,9 +1652,16 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Evidence | Kind | What it looks for | Curated table (columns) it reads |
 | --- | --- | --- | --- |
 | HS08_ORD_GAP_AND_RETURN | core | Stop-start purchasing: a lapse followed by a return, not abandonment | sales_order(order_id; order_status; order_type) |
+| HS08_ORD_LAPSED | core | Purchase falls away, no return yet: window orders at most a third of the baseline (bought less but kept = HS05) | sales_order(order_id; order_status; order_type) |
+| HS08_WEB_LIFESTYLE_HELD | core | Lifestyle engagement holds: content pages viewed in the window at least 75% of the baseline | digital_event(content_group; event_type) |
+| HS08_WEB_BRAND_HELD | core | Brand engagement holds: visits from the brand's own campaigns (newsletter, brand posts) at least 75% of the baseline | digital_session(campaign) |
 | HS08_WEB_RETURN_TO_BASICS | core | Repeated beginner content despite prior activity | digital_event(content_group; content_level; event_type) |
-| HS08_ORD_SIMPLER_REENTRY | supporting | Smaller re-entry purchases or simpler formats | sales_order(order_id; order_status; order_type; return_reason; total_amount) |
+| HS08_ORD_SIMPLER_REENTRY | core | Smaller re-entry purchases or simpler formats | sales_order(order_id; order_status; order_type; return_reason; total_amount) |
+| HS08_CARE_RESTART_QUESTION | core | Restart intent: a product question to care in the window (how to get back to it) | service_case(case_type; reason_category) |
 | HS08_COUNTER_DISCOUNT_RETURN | counter | The return is bought back with a discount rather than a restart | sales_order(order_id; order_status; order_type; promotion_code) |
+| HS08_COUNTER_SEASONAL | counter | Seasonal replenishment: the same product again after the gap, with no content in the window | digital_event(content_group; event_type); product(product_id; sku); sales_order(order_id; order_status; order_type; ordered_at); sales_order_line(ordered_product_id) |
+| HS08_COUNTER_RESTRICTION | counter | The lapse is cutting back, not a pause: restriction content (cutting back on sugar) read in the window | digital_event(content_group; content_topic; event_type) |
+| HS08_COUNTER_SERVICE_FAILURE | counter | The lapse is explained by repeated service failures (late, missing, melted), not by a fading habit | product(category; product_id; sku); sales_order(order_number; order_status; order_type; ordered_at; original_order_id; return_reason); sales_order_line(order_id; ordered_product_id; quantity); service_case(case_type; product_sku; reason; reason_category) |
 
 ### HS08 customer 1: Ms. Suzanne Figueroa — `cus_261aa7c9e4855b589d395eb6d4f45940`
 
@@ -1672,7 +1679,7 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Lives in | Minneapolis, MN 55402, US | contact_point |
 | Email | suzanne.figueroa.p0601@example.com (bounced 2025-09-10: 550 5.1.1 The email account that you tried to reach does not exist) | contact_point |
 | Phone | +16125555601 | contact_point |
-| Web login | suzanne.figueroa.p0601@example.com.cpgdemo; registered 2025-10-11; last login 2026-11-21; America/Chicago | login |
+| Web login | suzanne.figueroa.p0601@example.com.cpgdemo; registered 2025-10-11; last login 2026-11-16; America/Chicago | login |
 | Loyalty | cpg_demo_rewards active, tier none, 143 points, enrolled 2025-10-17 | loyalty_membership |
 | Consent opt-in / opt-out | all/marketing, web/advertising, web/analytics, web/personalization / - | consent |
 | Identifiers linked | 15 (email ×1, phone ×2, salesforce.contact_id ×1, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×2, web.ga_client_id ×2, web.transaction_id ×4, web.user_id ×1); browsers 2 | customer_identity_map |
@@ -1699,12 +1706,11 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 |   channel: web | 1 | 2 |
 |   units with a product claim | 4 | 2 |
 |   units – beauty / not_applicable / single | 4 | 2 |
-| Web sessions (digital_session) | 3 | 5 |
-|   returning sessions | 1 | 5 |
-|   content views: indulgence | 0 | 1 |
-|   content views: self_care | 3 | 3 |
-|   product views | 4 | 5 |
-|   cart adds | 2 | 2 |
+| Web sessions (digital_session) | 5 | 5 |
+|   returning sessions | 3 | 5 |
+|   content views: self_care | 5 | 4 |
+|   product views | 6 | 3 |
+|   cart adds | 3 | 2 |
 |   web purchases | 1 | 2 |
 | Service cases (service_case) | 1 | 0 |
 |   enquiry: product_information | 1 | 0 |
@@ -1713,12 +1719,12 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 
 | When | Curated table | What happened |
 | --- | --- | --- |
-| 2026-09-02 | digital_event | Read inspiration content "self_care", level beginner /inspiration/daily-sun-care |
-| 2026-09-02 | digital_event | Read inspiration content "self_care", level beginner /inspiration/daily-sun-care |
-| 2026-09-26 | sales_order / line | Order 06000028: 1× Neutrogena Hydro Boost Hydrating Hyaluronic Acid Serum, 1 fl oz [not_applicable, single, oil_free/hyaluronic_acid/hydrating] (web, 28.28 USD) |
-| 2026-10-13 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
-| 2026-10-20 | digital_event | Read inspiration content "self_care", level beginner /inspiration/skincare-routine-basics |
-| 2026-10-20 | sales_order / line | Order 06000037: 1× Neutrogena Hydro Boost Hydrating Hyaluronic Acid Serum, 1 fl oz [not_applicable, single, oil_free/hyaluronic_acid/hydrating] (web, 28.28 USD) |
+| 2026-09-09 | sales_order / line | Order 06000023: 1× Neutrogena Hydro Boost Hydrating Hyaluronic Acid Serum, 1 fl oz [not_applicable, single, oil_free/hyaluronic_acid/hydrating] (web, 28.28 USD) |
+| 2026-09-24 | digital_event | Read inspiration content "self_care", level beginner /inspiration/skincare-routine-basics |
+| 2026-09-29 | digital_event | Read inspiration content "self_care", level beginner /inspiration/start-a-simple-skincare-routine |
+| 2026-10-08 | digital_event | Read inspiration content "self_care", level beginner /inspiration/skincare-routine-basics |
+| 2026-10-08 | digital_event | Read inspiration content "self_care", level beginner /inspiration/start-a-simple-skincare-routine |
+| 2026-10-30 | sales_order / line | Order 06000039: 1× Neutrogena Hydro Boost Hydrating Hyaluronic Acid Serum, 1 fl oz [not_applicable, single, oil_free/hyaluronic_acid/hydrating] (web, 28.28 USD) |
 
 **Market context** (search_interest_theme_monthly, social_theme_monthly)
 
@@ -1746,7 +1752,7 @@ Market US, 2026-10, categories the customer bought (beauty):
 | Lives in | Raleigh, NC 27601, US | contact_point |
 | Email | pamela.martinez.p0602@example.com | contact_point |
 | Phone | +19195555602 | contact_point |
-| Web login | pamela.martinez.p0602@example.com.cpgdemo; registered 2025-02-03; last login 2026-11-15; America/New_York | login |
+| Web login | pamela.martinez.p0602@example.com.cpgdemo; registered 2025-02-03; last login 2026-11-21; America/New_York | login |
 | Loyalty | cpg_demo_rewards active, tier bronze, 250 points, enrolled 2025-05-14 | loyalty_membership |
 | Consent opt-in / opt-out | all/marketing, web/advertising, web/analytics, web/personalization / - | consent |
 | Identifiers linked | 14 (email ×1, phone ×4, salesforce.contact_id ×1, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×1, web.ga_client_id ×1, web.transaction_id ×3, web.user_id ×1); browsers 1 | customer_identity_map |
@@ -1766,27 +1772,30 @@ Market US, 2026-10, categories the customer bought (beauty):
 
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
-| Orders | 1 | 2 |
-| Spend (sales_order.total_amount) | 31.99 | 56.56 |
-| Units | 1 | 2 |
+| Orders | 2 | 2 |
+| Spend (sales_order.total_amount) | 76.46 | 56.56 |
+| Units | 3 | 2 |
 |   channel: app | 1 | 1 |
-|   channel: web | 0 | 1 |
-|   units with a product claim | 1 | 2 |
-|   units – beauty / not_applicable / single | 1 | 2 |
+|   channel: web | 1 | 1 |
+|   units with a product claim | 3 | 2 |
+|   units – beauty / not_applicable / single | 3 | 2 |
 | Web sessions (digital_session) | 4 | 4 |
 |   returning sessions | 3 | 4 |
 |   content views: self_care | 4 | 6 |
 |   product views | 4 | 2 |
 |   cart adds | 2 | 1 |
 |   web purchases | 1 | 1 |
+| Service cases (service_case) | 0 | 1 |
+|   enquiry: product_information | 0 | 1 |
 
 **Window timeline** (Aug–Oct 2026: orders, social-post visits, content read, searches, service cases)
 
 | When | Curated table | What happened |
 | --- | --- | --- |
+| 2026-08-29 | service_case | enquiry via chat – product_information/product_comparison: "Quick question: which is the healthier choice, the Neutrogena Hydro Boost Hydrating Hyaluronic Acid Serum, 1 fl oz or the wellness range?" → information (resolved) |
 | 2026-09-01 | digital_event | Read inspiration content "self_care", level beginner /inspiration/daily-sun-care |
 | 2026-09-01 | digital_event | Read inspiration content "self_care", level beginner /inspiration/daily-sun-care |
-| 2026-09-17 | sales_order / line | Order 06000025: 1× Neutrogena Hydro Boost Hydrating Hyaluronic Acid Serum, 1 fl oz [not_applicable, single, oil_free/hyaluronic_acid/hydrating] (web, 28.28 USD) |
+| 2026-09-17 | sales_order / line | Order 06000027: 1× Neutrogena Hydro Boost Hydrating Hyaluronic Acid Serum, 1 fl oz [not_applicable, single, oil_free/hyaluronic_acid/hydrating] (web, 28.28 USD) |
 | 2026-10-21 | digital_event | Read inspiration content "self_care", level beginner /inspiration/skincare-routine-basics |
 | 2026-10-21 | digital_event | Read inspiration content "self_care", level beginner /inspiration/start-a-simple-skincare-routine |
 | 2026-10-21 | digital_event | Read inspiration content "self_care", level beginner /inspiration/start-a-simple-skincare-routine |

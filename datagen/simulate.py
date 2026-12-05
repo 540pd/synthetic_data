@@ -244,6 +244,7 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict, salt: int
         phase = prof.phase_for(no, name)
         phase_sessions = []
         active = {cfg.month(r)[0] for r in phase.active_months}
+        ordering = {cfg.month(r)[0] for r in phase.order_months}
         for m0, m1 in cfg.months(name):
             if active and m0 not in active:                 # a gap month: no orders, no visits
                 continue
@@ -258,6 +259,8 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict, salt: int
                        [False] * int(rng.integers(phase.off_promo_orders_per_month[0], phase.off_promo_orders_per_month[1] + 1))
             else:
                 plan = [None] * int(rng.integers(phase.orders_per_month[0], phase.orders_per_month[1] + 1))
+                if ordering and m0 not in ordering:          # a lapse month: visits go on, no order
+                    plan = []
             for promo in plan:
                 channel = _pick(rng, phase.channel_mix)
                 medium = _pick(rng, phase.traffic) if channel == "web" else None
@@ -298,7 +301,8 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict, salt: int
                     topic = _pick(rng, phase.explore_topics)
                     if seasonal and rng.random() < 0.3:          # holiday content draws a share of the visit
                         topic = seasonal[int(rng.integers(len(seasonal)))]
-                    pages = catalog.PAGES_BY_TOPIC[topic]
+                    pages = [pg for pg in catalog.PAGES_BY_TOPIC[topic]
+                             if pg not in catalog.LEVEL_ONLY or catalog.CONTENT_LEVEL[pg] in phase.content_levels]
                     if phase.occasions:
                         pages = [pg for pg in pages if catalog.CONTENT[pg][3] in phase.occasions] or pages
                     if phase.content_levels:
@@ -485,6 +489,7 @@ def metrics(cfg: Config, u: User) -> dict:
             mixed += len(th) >= 2
         p["multi_theme_sessions"] = mixed
         p["restriction_views"] = themes.get("restriction", 0)
+        p["content_views"] = sum(st.event == "page_view" for s, st in content)
         p["beginner_content_views"] = sum(st.event == "page_view" and catalog.CONTENT_LEVEL.get(st.path) == "beginner" for s, st in content)
         p["occasion_content_views"] = sum(st.event == "page_view" and catalog.CONTENT[st.path][2] == "occasion_ideas" for s, st in content)
         p["tradition_content_views"] = sum(st.event == "page_view" and catalog.CONTENT[st.path][2] in ("recipes", "gifting_ideas") for s, st in content)

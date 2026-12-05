@@ -33,7 +33,7 @@ h2{margin-top:2.5rem} p{color:#444;max-width:75ch} pre.mermaid{background:#fafaf
         string order_id PK
         string customer_id FK
         string original_order_id FK
-        string rows_columns &quot;3646 rows, 24 columns&quot;
+        string rows_columns &quot;3706 rows, 24 columns&quot;
     }
     sales_order_line {
         string order_line_id PK
@@ -42,46 +42,46 @@ h2{margin-top:2.5rem} p{color:#444;max-width:75ch} pre.mermaid{background:#fafaf
         string product_id FK
         string ordered_product_id FK
         string original_order_line_id FK
-        string rows_columns &quot;4828 rows, 17 columns&quot;
+        string rows_columns &quot;4900 rows, 17 columns&quot;
     }
     consent {
         string consent_id PK
         string individual_id FK
         string customer_id FK
-        string rows_columns &quot;2115 rows, 15 columns&quot;
+        string rows_columns &quot;2205 rows, 15 columns&quot;
     }
     contact_point {
         string contact_point_id PK
         string individual_id FK
         string customer_id FK
-        string rows_columns &quot;1271 rows, 24 columns&quot;
+        string rows_columns &quot;1312 rows, 24 columns&quot;
     }
     customer_identity_map {
         string id_namespace PK
         string id_value PK
         string customer_id FK
-        string rows_columns &quot;4608 rows, 13 columns&quot;
+        string rows_columns &quot;4774 rows, 13 columns&quot;
     }
     customer_registry {
         string customer_id PK
-        string rows_columns &quot;308 rows, 9 columns&quot;
+        string rows_columns &quot;318 rows, 9 columns&quot;
     }
     individual {
         string individual_id PK
         string customer_id FK
-        string rows_columns &quot;301 rows, 21 columns&quot;
+        string rows_columns &quot;311 rows, 21 columns&quot;
     }
     login {
         string login_id PK
         string customer_id FK
-        string rows_columns &quot;302 rows, 17 columns&quot;
+        string rows_columns &quot;312 rows, 17 columns&quot;
     }
     loyalty_membership {
         string membership_id PK
         string valid_from PK
         string individual_id FK
         string customer_id FK
-        string rows_columns &quot;252 rows, 17 columns&quot;
+        string rows_columns &quot;262 rows, 17 columns&quot;
     }
     profile_attribute {
         string individual_id PK,FK
@@ -89,18 +89,18 @@ h2{margin-top:2.5rem} p{color:#444;max-width:75ch} pre.mermaid{background:#fafaf
         string attribute_value PK
         string valid_from PK
         string customer_id FK
-        string rows_columns &quot;1885 rows, 13 columns&quot;
+        string rows_columns &quot;1935 rows, 13 columns&quot;
     }
     digital_event {
         string event_id PK
         string customer_id FK
         string session_id FK
-        string rows_columns &quot;16523 rows, 35 columns&quot;
+        string rows_columns &quot;17020 rows, 35 columns&quot;
     }
     digital_session {
         string session_id PK
         string customer_id FK
-        string rows_columns &quot;3996 rows, 27 columns&quot;
+        string rows_columns &quot;4147 rows, 27 columns&quot;
     }
     service_case {
         string case_id PK
@@ -108,7 +108,7 @@ h2{margin-top:2.5rem} p{color:#444;max-width:75ch} pre.mermaid{background:#fafaf
         string customer_id FK
         string product_sku FK
         string order_number_ref FK
-        string rows_columns &quot;357 rows, 31 columns&quot;
+        string rows_columns &quot;375 rows, 31 columns&quot;
     }
     social_post {
         string social_post_id PK
@@ -153,7 +153,7 @@ h2{margin-top:2.5rem} p{color:#444;max-width:75ch} pre.mermaid{background:#fafaf
 <pre class="mermaid">erDiagram
     customer_registry {
         string customer_id PK
-        string rows_columns &quot;308 rows, 9 columns&quot;
+        string rows_columns &quot;318 rows, 9 columns&quot;
     }
     search_interest_theme_monthly {
         string primary_theme PK
@@ -173,13 +173,13 @@ h2{margin-top:2.5rem} p{color:#444;max-width:75ch} pre.mermaid{background:#fafaf
         string customer_id PK,FK
         string month PK
         string benefit_code PK
-        string rows_columns &quot;5303 rows, 6 columns&quot;
+        string rows_columns &quot;5428 rows, 6 columns&quot;
     }
     customer_content_theme_monthly {
         string customer_id PK,FK
         string month PK
         string signal_theme PK
-        string rows_columns &quot;1487 rows, 9 columns&quot;
+        string rows_columns &quot;1553 rows, 9 columns&quot;
     }
     customer_purchase_mix_monthly {
         string customer_id PK,FK
@@ -188,38 +188,38 @@ h2{margin-top:2.5rem} p{color:#444;max-width:75ch} pre.mermaid{background:#fafaf
         string brand PK
         string indulgence_tier PK
         string pack_size PK
-        string rows_columns &quot;3248 rows, 10 columns&quot;
+        string rows_columns &quot;3296 rows, 10 columns&quot;
     }
     customer_purchase_monthly {
         string customer_id PK,FK
         string month PK
-        string rows_columns &quot;1774 rows, 33 columns&quot;
+        string rows_columns &quot;1814 rows, 33 columns&quot;
     }
     customer_service_monthly {
         string customer_id PK,FK
         string month PK
-        string rows_columns &quot;277 rows, 22 columns&quot;
+        string rows_columns &quot;294 rows, 22 columns&quot;
     }
     customer_signal_change {
         string customer_id PK,FK
         string indicator_code PK
-        string rows_columns &quot;19712 rows, 14 columns&quot;
+        string rows_columns &quot;20988 rows, 14 columns&quot;
     }
     customer_web_activity_monthly {
         string customer_id PK,FK
         string month PK
-        string rows_columns &quot;1889 rows, 29 columns&quot;
+        string rows_columns &quot;1953 rows, 30 columns&quot;
     }
     hs_customer_evidence {
         string customer_id PK,FK
         string use_case PK
         string evidence_code PK
-        string rows_columns &quot;28336 rows, 12 columns&quot;
+        string rows_columns &quot;31482 rows, 12 columns&quot;
     }
     customer_use_case_map {
         string customer_id PK,FK
         string use_case PK
-        string rows_columns &quot;255 rows, 24 columns&quot;
+        string rows_columns &quot;238 rows, 24 columns&quot;
     }
     customer_registry ||--o{ customer_benefit_monthly : &quot;customer_id&quot;
     customer_registry ||--o{ customer_content_theme_monthly : &quot;customer_id&quot;
@@ -239,7 +239,7 @@ h2{margin-top:2.5rem} p{color:#444;max-width:75ch} pre.mermaid{background:#fafaf
     digital_session {
         string session_id PK
         string customer_id FK
-        string rows_columns &quot;3996 rows, 27 columns&quot;
+        string rows_columns &quot;4147 rows, 27 columns&quot;
     }
     search_interest_monthly {
         string keyword PK
@@ -269,13 +269,13 @@ h2{margin-top:2.5rem} p{color:#444;max-width:75ch} pre.mermaid{background:#fafaf
         string customer_id PK,FK
         string month PK
         string signal_theme PK
-        string rows_columns &quot;1487 rows, 9 columns&quot;
+        string rows_columns &quot;1553 rows, 9 columns&quot;
     }
     hs_customer_evidence {
         string customer_id PK,FK
         string use_case PK
         string evidence_code PK
-        string rows_columns &quot;28336 rows, 12 columns&quot;
+        string rows_columns &quot;31482 rows, 12 columns&quot;
     }
     search_interest_monthly }o..o{ search_interest_theme_monthly : &quot;rollup (theme, category, market, month)&quot;
     search_interest_theme_monthly }o..o{ hs_customer_evidence : &quot;market evidence (market, category)&quot;
@@ -285,7 +285,7 @@ h2{margin-top:2.5rem} p{color:#444;max-width:75ch} pre.mermaid{background:#fafaf
     social_theme_monthly }o..o{ hs_customer_evidence : &quot;social evidence (market, category)&quot;</pre>
 <h2>Files</h2>
 <h2>Logical joins (dotted)</h2>
-<p>Customers: 308 distinct customer_id across the folder; 31 files.</p>
+<p>Customers: 318 distinct customer_id across the folder; 31 files.</p>
 <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
 mermaid.initialize({startOnLoad: true, er: {layoutDirection: "LR"}, securityLevel: "strict"});</script>
 </body></html>

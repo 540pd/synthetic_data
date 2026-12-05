@@ -8,14 +8,14 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 | Use case | Name | Positive profile | Look-alikes | Supported / partial / counter (positive profile) | Audience members |
 | --- | --- | --- | --- | --- | --- |
-| HS01 | Indulgence is being renegotiated | P01 Mindful Treater, P24 Chocolate Mindful Treater, P25 Gradual Rebalancer, P26 Family Rebalancer | P02 Cutting Back, P03 Treat & Values Juggler, P27 Wavering Treater, P16 Settled Loyalist, P17 Promo-Driven Family Shopper, P18 Anonymous Explorer, P19 Stocked-Out Family Shopper | 22 / 0 / 0 | 24 |
+| HS01 | Indulgence is being renegotiated | P01 Mindful Treater, P24 Chocolate Mindful Treater, P25 Gradual Rebalancer, P26 Family Rebalancer | P02 Cutting Back, P03 Treat & Values Juggler, P27 Wavering Treater, P16 Settled Loyalist, P17 Promo-Driven Family Shopper, P18 Anonymous Explorer, P19 Stocked-Out Family Shopper | 22 / 0 / 0 | 22 |
 | HS02 | A familiar ritual no longer fits | P09 Ritual Adapter, P28 Breakfast on the Go, P29 Smaller Gatherings Host | P10 Promo Pack Switcher, P17 Promo-Driven Family Shopper, P19 Stocked-Out Family Shopper | 21 / 0 / 0 | 21 |
 | HS03 | A new routine is taking hold | P11 Routine Builder, P30 Sun-Care Starter, P31 Serum Beginner | P12 One-off Browser, P18 Anonymous Explorer | 22 / 0 / 0 | 22 |
 | HS04 | Values are entering everyday choice | P04 Values-Led Switcher, P32 Ethical Gifter, P33 Household Values Shopper | P05 Claim-Curious Browser, P18 Anonymous Explorer | 20 / 0 / 0 | 20 |
 | HS05 | An old favourite is being reconsidered | P34 Recipe Doubter, P35 Disappointed Gifter | P15 Fading Favourite, P19 Stocked-Out Family Shopper, P20 Service-Hit Shopper | 9 / 1 / 0 | 19 |
 | HS06 | A niche behaviour is becoming normal | P22 Mainstream Adopter, P36 Protein Snack Curious, P37 Newsletter Zero-Sugar Trier | P23 One-time Trier | 20 / 0 / 0 | 20 |
 | HS07 | Tradition is adapting | P21 Tradition Keeper, P38 Nut-Free Gathering, P39 Budget Birthday Baker | - | 20 / 0 / 0 | 20 |
-| HS08 | An aspiration is hard to sustain | P06 Restarter | P07 Drifting Away, P08 Seasonal Pauser | 10 / 0 / 0 | 10 |
+| HS08 | An aspiration is hard to sustain | P06 Restarter, P40 Gym Restarter, P41 Weekend Baker on a Break | P07 Drifting Away, P08 Seasonal Pauser | 20 / 0 / 0 | 11 |
 | HS09 | A trade-off is preventing commitment | P13 Undecided Comparer | - | 10 / 0 / 0 | 10 |
 | HS10 | A life transition changes category expectations | P14 Life-Stage Shifter | - | 10 / 0 / 0 | 10 |
 
@@ -46,7 +46,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=11.0; window(indulgent_orders)=6.0; window(indulgent_units)=12.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6591 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6466 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.6667 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=6.0; window(theme_views_balance)=6.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -89,7 +89,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=5.0; window(indulgent_orders)=7.0; window(indulgent_units)=16.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6875 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.675 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.8571 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=9.0; window(theme_views_balance)=3.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=1.0; window(care_suitability_questions)=0.0 | **yes** |
@@ -131,7 +131,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=10.0; window(indulgent_orders)=7.0; window(indulgent_units)=11.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3591 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3466 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.381 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=5.0; window(theme_views_balance)=1.0; window(theme_views_wellness)=1.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -174,7 +174,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=16.0; window(indulgent_orders)=7.0; window(indulgent_units)=25.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.43 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.4175 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=1.0 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=6.0; window(theme_views_balance)=2.0; window(theme_views_wellness)=4.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -232,7 +232,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 - **What looks like the signal:** Repeated movement between indulgence; occasion and nutrition content; Return visits without a settled path; Growth in balance / mindful indulgence language with stable interest in treat occasions; Conversation combining enjoyment and balance rather than restriction.
 - **Why it reads differently:** Simple category exit (the brief's contrast case); Restriction-led rather than balance-led content; Treats replaced by better-for-you products (keep-out: not 'consumers want lower-sugar cookies') (counter evidence).
-- **Result:** HS01 status **counter**; need state HS08 (partial, confidence low); not in the use case's audience.
+- **Result:** HS01 status **counter**; need state none (-, confidence none); not in the use case's audience.
 - **Across the profile's 10 customers:** counter 10.
 
 **Story (P03 Treat & Values Juggler):** The same change reads as balance (smaller treats) and as values (responsibly sourced chocolate). Both readings are supported, so the need state must report low confidence, name the alternative, and keep the customer out of audiences.
@@ -255,7 +255,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=8.0; window(indulgent_orders)=4.0; window(indulgent_units)=8.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.75 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.7375 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=1.0; window(theme_views_balance)=4.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -298,7 +298,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=17.0; window(indulgent_orders)=4.0; window(indulgent_units)=6.0 | no |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.0343 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.0468 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=1.0 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=4.0; window(theme_views_balance)=3.0; window(theme_views_wellness)=3.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -335,7 +335,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=5.0; window(indulgent_orders)=5.0; window(indulgent_units)=7.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.1786 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.1661 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -372,7 +372,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=3.0; window(indulgent_orders)=3.0; window(indulgent_units)=10.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.25 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.2625 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=None | unknown |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -444,7 +444,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=12.0; window(indulgent_orders)=9.0; window(indulgent_units)=21.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.0833 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.0708 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -698,7 +698,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS03_COUNTER_ESTABLISHED | orders | counter | baseline(self_care_weeks)=4.0; baseline(beauty_units)=0 | no |
 
 - **Hidden signal in the data:** Repeated learning over time, not one burst; Sparse or exploratory purchases across several products or formats, not established loyalty; Salesforce link: an interest that started anonymously became a known customer, so progression is observed over time; First-person how-to questions about the routine (is this for me, how do I start); Arrives from social content about self-care routines; Beginner and how-to content: learning the routine; Sustained growth in beginner, starter and routine-oriented searches (Trends).
-- **Result:** HS03 status **supported**; need state HS03 (supported, confidence medium, alternative HS08); member of **Routine builders** (`hs03_routine_builders`), activatable, channels email; sms; web.
+- **Result:** HS03 status **supported**; need state HS03 (supported, confidence high); member of **Routine builders** (`hs03_routine_builders`), activatable, channels email; sms; web.
 - **Across the profile's 10 customers:** supported 10.
 
 **Story (P30 Sun-Care Starter):** An existing snack customer starts a daily sunscreen habit. Through the window they read sun-care content week after week (daily sun care, how to reapply), try two sunscreens rather than settling on one, arrive now and then from #SunCare posts, and tick "I'm building a skincare routine" in the preference centre: interest is becoming self-recognition, but the products are not settled.
@@ -731,7 +731,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS03_COUNTER_ESTABLISHED | orders | counter | baseline(self_care_weeks)=0.0; baseline(beauty_units)=0 | no |
 
 - **Hidden signal in the data:** Repeated learning over time, not one burst; Sparse or exploratory purchases across several products or formats, not established loyalty; Self-identification: declares the routine in the preference centre ('I'm building a skincare routine'); Arrives from social content about self-care routines; Beginner and how-to content: learning the routine; Sustained growth in beginner, starter and routine-oriented searches (Trends).
-- **Result:** HS03 status **supported**; need state HS03 (supported, confidence medium, alternative HS08); member of **Routine builders** (`hs03_routine_builders`), activatable, channels email; sms; web.
+- **Result:** HS03 status **supported**; need state HS03 (supported, confidence high); member of **Routine builders** (`hs03_routine_builders`), activatable, channels email; sms; web.
 - **Across the profile's 6 customers:** supported 6.
 
 **Story (P31 Serum Beginner):** A customer who bought a sunscreen once starts learning a proper skincare routine: how-to content over many weeks (routine basics, how to layer a serum), first-person questions ("what serum should I use first"), a serum tried from each line instead of one settled favourite, and "I'm building a skincare routine" ticked in the preference centre. Curiosity is turning into self-recognition; the routine's products are still open.
@@ -764,7 +764,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS03_COUNTER_ESTABLISHED | orders | counter | baseline(self_care_weeks)=1.0; baseline(beauty_units)=0.0 | no |
 
 - **Hidden signal in the data:** Repeated learning over time, not one burst; Sparse or exploratory purchases across several products or formats, not established loyalty; Self-identification: declares the routine in the preference centre ('I'm building a skincare routine'); First-person how-to questions about the routine (is this for me, how do I start); Beginner and how-to content: learning the routine; Sustained growth in beginner, starter and routine-oriented searches (Trends).
-- **Result:** HS03 status **supported**; need state HS03 (supported, confidence medium, alternative HS08); member of **Routine builders** (`hs03_routine_builders`), activatable, channels email; sms; web.
+- **Result:** HS03 status **supported**; need state HS03 (supported, confidence high); member of **Routine builders** (`hs03_routine_builders`), activatable, channels email; sms; web.
 - **Across the profile's 6 customers:** supported 6.
 
 **Story (P12 One-off Browser):** One burst of interest from a social campaign: self-care content in a single visit, one serum or nothing, no return.
@@ -936,14 +936,14 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
 | Orders (`orders_total`) | 3 | 3 | stable |
-| Spend (order currency) (`spend_total`) | 18.85 | 21.82 | stable |
+| Spend (order currency) (`spend_total`) | 18.85 | 21.82 | rising |
 | Sourcing / sustainability content views (`theme_views_values`) | 0 | 4 | new |
 | Visits from a values post (Sprinklr) (`web_social_values_post_sessions`) | 0 | 3 | new |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS04_ORD_CLAIM_SHIFT | orders | core | change(sourcing_claim_share)=0.0; window(sourcing_claim_units)=0.0 | no |
-| HS04_ORD_ROUTINE_KEPT | orders | core | baseline(orders_total)=3.0; window(orders_total)=3.0; direction(spend_total)=stable | **yes** |
+| HS04_ORD_ROUTINE_KEPT | orders | core | baseline(orders_total)=3.0; window(orders_total)=3.0; direction(spend_total)=rising | **yes** |
 | HS04_WEB_VALUES_CONTENT | web | core | window(theme_views_values)=4.0 | **yes** |
 | HS04_CARE_SOURCING_QUESTIONS | care | core | window(care_sourcing_questions)=0.0 | no |
 | HS04_PROFILE_DECLARED_VALUES | profile | core | declared_preference(window)= | no |
@@ -1389,19 +1389,100 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
 | Orders before, 2+ empty months, then an order in the window (1 = yes) (`order_gap_return`) | 0 | 1 | new |
-| Beginner-level content views (`beginner_content_views`) | 0 | 3 | new |
+| Orders (`orders_total`) | 2 | 2 | stable |
+| Content pages viewed (lifestyle engagement) (`web_content_views`) | 5 | 4 | stable |
+| Visits from the brand's own campaigns (`brand_campaign_sessions`) | 1 | 3 | rising |
+| Beginner-level content views (`beginner_content_views`) | 0 | 4 | new |
 | Average order value (`avg_order_value`) | 44.47 | 28.28 | declining |
+| Product and price questions to care (`care_product_questions`) | 1 | 0 | stopped |
+| Order lines repeating an earlier SKU (`repeat_sku_lines`) | 2 | 1 | declining |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS08_ORD_GAP_AND_RETURN | orders | core | window(order_gap_return)=1 | **yes** |
-| HS08_WEB_RETURN_TO_BASICS | web | core | window(beginner_content_views)=3.0 | **yes** |
-| HS08_ORD_SIMPLER_REENTRY | orders | supporting | window(order_gap_return)=1; window(avg_order_value)=28.28; baseline(avg_order_value)=44.47 | **yes** |
+| HS08_ORD_LAPSED | orders | core | baseline(orders_total)=2.0; window(orders_total)=2.0 | no |
+| HS08_WEB_LIFESTYLE_HELD | web | core | window(web_content_views)=4.0; baseline(web_content_views)=5.0 | **yes** |
+| HS08_WEB_BRAND_HELD | web | core | window(brand_campaign_sessions)=3.0; baseline(brand_campaign_sessions)=1.0 | **yes** |
+| HS08_WEB_RETURN_TO_BASICS | web | core | window(beginner_content_views)=4.0 | **yes** |
+| HS08_ORD_SIMPLER_REENTRY | orders | core | window(order_gap_return)=1; window(avg_order_value)=28.28; baseline(avg_order_value)=44.47 | **yes** |
+| HS08_CARE_RESTART_QUESTION | care | core | window(care_product_questions)=0 | no |
 | HS08_COUNTER_DISCOUNT_RETURN | orders | counter | window(order_gap_return)=1; window(promotion_orders)=0.0 | no |
+| HS08_COUNTER_SEASONAL | orders | counter | window(order_gap_return)=1; window(repeat_sku_lines)=1.0; window(web_content_views)=4.0 | no |
+| HS08_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+| HS08_COUNTER_SERVICE_FAILURE | care | counter | window(care_favourite_service_failures)=0 | no |
 
-- **Hidden signal in the data:** Stop-start purchasing: a lapse followed by a return, not abandonment; Repeated beginner content despite prior activity; Smaller re-entry purchases or simpler formats.
+- **Hidden signal in the data:** Stop-start purchasing: a lapse followed by a return, not abandonment; Lifestyle engagement holds: content pages viewed in the window at least 75% of the baseline; Brand engagement holds: visits from the brand's own campaigns (newsletter, brand posts) at least 75% of the baseline; Repeated beginner content despite prior activity; Smaller re-entry purchases or simpler formats.
 - **Result:** HS08 status **supported**; need state HS08 (supported, confidence high); member of **Restarters** (`hs08_restarters`), activatable, channels sms; web.
 - **Across the profile's 10 customers:** supported 10.
+
+**Story (P40 Gym Restarter):** CLIF Builders 12-packs every month to fuel training. An injury stops the gym, and the orders with it, for two months - but they keep opening the brand newsletter and reading breakfast-on-the-go ideas. In October they come back with the smaller 6-pack and ask care which bar suits getting back into training: a restart, not abandonment.
+
+#### Example: P40 Gym Restarter (positive), user 1
+
+- **Customer:** `cus_9e29461c25245af5b6d228ae4d8e761c` (source 00380000P40U001; persona health and wellness seeker; known customer, market US, top category chocolate, 1 orders and 5 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Orders before, 2+ empty months, then an order in the window (1 = yes) (`order_gap_return`) | 0 | 1 | new |
+| Orders (`orders_total`) | 3 | 1 | declining |
+| Content pages viewed (lifestyle engagement) (`web_content_views`) | 5 | 4 | stable |
+| Visits from the brand's own campaigns (`brand_campaign_sessions`) | 6 | 4 | declining |
+| Average order value (`avg_order_value`) | 16.8133 | 9.98 | declining |
+| Product and price questions to care (`care_product_questions`) | 0 | 1 | new |
+| Order lines repeating an earlier SKU (`repeat_sku_lines`) | 2 | 0 | stopped |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS08_ORD_GAP_AND_RETURN | orders | core | window(order_gap_return)=1 | **yes** |
+| HS08_ORD_LAPSED | orders | core | baseline(orders_total)=3.0; window(orders_total)=1.0 | **yes** |
+| HS08_WEB_LIFESTYLE_HELD | web | core | window(web_content_views)=4.0; baseline(web_content_views)=5.0 | **yes** |
+| HS08_WEB_BRAND_HELD | web | core | window(brand_campaign_sessions)=4.0; baseline(brand_campaign_sessions)=6.0 | no |
+| HS08_WEB_RETURN_TO_BASICS | web | core | window(beginner_content_views)=0.0 | no |
+| HS08_ORD_SIMPLER_REENTRY | orders | core | window(order_gap_return)=1; window(avg_order_value)=9.98; baseline(avg_order_value)=16.8133 | **yes** |
+| HS08_CARE_RESTART_QUESTION | care | core | window(care_product_questions)=1.0 | **yes** |
+| HS08_COUNTER_DISCOUNT_RETURN | orders | counter | window(order_gap_return)=1; window(promotion_orders)=0.0 | no |
+| HS08_COUNTER_SEASONAL | orders | counter | window(order_gap_return)=1; window(repeat_sku_lines)=0.0; window(web_content_views)=4.0 | no |
+| HS08_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+| HS08_COUNTER_SERVICE_FAILURE | care | counter | window(care_favourite_service_failures)=0.0 | no |
+
+- **Hidden signal in the data:** Stop-start purchasing: a lapse followed by a return, not abandonment; Purchase falls away, no return yet: window orders at most a third of the baseline (bought less but kept = HS05); Lifestyle engagement holds: content pages viewed in the window at least 75% of the baseline; Smaller re-entry purchases or simpler formats; Restart intent: a product question to care in the window (how to get back to it).
+- **Result:** HS08 status **supported**; need state HS08 (supported, confidence high); member of **Restarters** (`hs08_restarters`), activatable, channels email; sms; web.
+- **Across the profile's 5 customers:** supported 5.
+
+**Story (P41 Weekend Baker on a Break):** Oreo family packs for weekend baking, twice a month. A busy autumn stops the baking: one order in three months, but they keep opening the newsletter, keep reading recipes, save a beginner baking guide to start again, and ask care which Oreo works best in a no-bake recipe. The aspiration holds; the habit needs a restart.
+
+#### Example: P41 Weekend Baker on a Break (positive), user 1
+
+- **Customer:** `cus_5ddba9e00e8354e290a1b4e62aaea23e` (source 00380000P41U001; persona brand advocate; known customer, market US, top category cookies, 1 orders and 6 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Orders before, 2+ empty months, then an order in the window (1 = yes) (`order_gap_return`) | 0 | 1 | new |
+| Orders (`orders_total`) | 6 | 1 | declining |
+| Content pages viewed (lifestyle engagement) (`web_content_views`) | 5 | 5 | stable |
+| Visits from the brand's own campaigns (`brand_campaign_sessions`) | 6 | 4 | declining |
+| Beginner-level content views (`beginner_content_views`) | 0 | 3 | new |
+| Average order value (`avg_order_value`) | 6.1133 | 7.93 | stable |
+| Product and price questions to care (`care_product_questions`) | 0 | 1 | new |
+| Order lines repeating an earlier SKU (`repeat_sku_lines`) | 5 | 0 | stopped |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS08_ORD_GAP_AND_RETURN | orders | core | window(order_gap_return)=1 | **yes** |
+| HS08_ORD_LAPSED | orders | core | baseline(orders_total)=6.0; window(orders_total)=1.0 | **yes** |
+| HS08_WEB_LIFESTYLE_HELD | web | core | window(web_content_views)=5.0; baseline(web_content_views)=5.0 | **yes** |
+| HS08_WEB_BRAND_HELD | web | core | window(brand_campaign_sessions)=4.0; baseline(brand_campaign_sessions)=6.0 | no |
+| HS08_WEB_RETURN_TO_BASICS | web | core | window(beginner_content_views)=3.0 | **yes** |
+| HS08_ORD_SIMPLER_REENTRY | orders | core | window(order_gap_return)=1; window(avg_order_value)=7.93; baseline(avg_order_value)=6.1133 | no |
+| HS08_CARE_RESTART_QUESTION | care | core | window(care_product_questions)=1.0 | **yes** |
+| HS08_COUNTER_DISCOUNT_RETURN | orders | counter | window(order_gap_return)=1; window(promotion_orders)=0.0 | no |
+| HS08_COUNTER_SEASONAL | orders | counter | window(order_gap_return)=1; window(repeat_sku_lines)=0.0; window(web_content_views)=5.0 | no |
+| HS08_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+| HS08_COUNTER_SERVICE_FAILURE | care | counter | window(care_favourite_service_failures)=0.0 | no |
+
+- **Hidden signal in the data:** Stop-start purchasing: a lapse followed by a return, not abandonment; Purchase falls away, no return yet: window orders at most a third of the baseline (bought less but kept = HS05); Lifestyle engagement holds: content pages viewed in the window at least 75% of the baseline; Repeated beginner content despite prior activity; Restart intent: a product question to care in the window (how to get back to it).
+- **Result:** HS08 status **supported**; need state HS08 (supported, confidence low, alternative HS05); not in the use case's audience.
+- **Across the profile's 5 customers:** supported 5.
 
 **Story (P07 Drifting Away):** A real lapse: regular orders in May-Jun, nothing after; at most one shallow email-click visit in the window.
 
@@ -1411,40 +1492,59 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
+| Orders (`orders_total`) | 3 | 0 | stopped |
 | Average order value (`avg_order_value`) | 24.35 | - | insufficient_data |
+| Order lines repeating an earlier SKU (`repeat_sku_lines`) | 1 | 0 | stopped |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS08_ORD_GAP_AND_RETURN | orders | core | window(order_gap_return)=0 | no |
+| HS08_ORD_LAPSED | orders | core | baseline(orders_total)=3.0; window(orders_total)=0 | **yes** |
+| HS08_WEB_LIFESTYLE_HELD | web | core | window(web_content_views)=0; baseline(web_content_views)=0.0 | no |
+| HS08_WEB_BRAND_HELD | web | core | window(brand_campaign_sessions)=0; baseline(brand_campaign_sessions)=0.0 | no |
 | HS08_WEB_RETURN_TO_BASICS | web | core | window(beginner_content_views)=0 | no |
-| HS08_ORD_SIMPLER_REENTRY | orders | supporting | window(order_gap_return)=0; window(avg_order_value)=None; baseline(avg_order_value)=24.35 | unknown |
+| HS08_ORD_SIMPLER_REENTRY | orders | core | window(order_gap_return)=0; window(avg_order_value)=None; baseline(avg_order_value)=24.35 | unknown |
+| HS08_CARE_RESTART_QUESTION | care | core | window(care_product_questions)=0 | no |
 | HS08_COUNTER_DISCOUNT_RETURN | orders | counter | window(order_gap_return)=0; window(promotion_orders)=0 | no |
+| HS08_COUNTER_SEASONAL | orders | counter | window(order_gap_return)=0; window(repeat_sku_lines)=0; window(web_content_views)=0 | no |
+| HS08_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+| HS08_COUNTER_SERVICE_FAILURE | care | counter | window(care_favourite_service_failures)=0 | no |
 
-- **What looks like the signal:** none of the evidence fired.
+- **What looks like the signal:** Purchase falls away, no return yet: window orders at most a third of the baseline (bought less but kept = HS05).
 - **Result:** HS08 status **none**; need state none (-, confidence none); not in the use case's audience.
 - **Across the profile's 10 customers:** none 10.
 
 **Story (P08 Seasonal Pauser):** Sunscreen SPF50 in May, nothing in June-July, the same SKU again in August: a gap and return that summer replenishment explains just as well. Straight to the product page; no beginner content; same basket.
 
-#### Look-alike: P08 Seasonal Pauser (ambiguous), user 1
+#### Look-alike: P08 Seasonal Pauser (negative control), user 1
 
 - **Customer:** `cus_0f6723ce0166530cbea5a52ccb9637d2` (source 00380000P08U001; persona loyal premium buyer; known customer, market US, top category beauty, 1 orders and 1 visits in the window)
 
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
 | Orders before, 2+ empty months, then an order in the window (1 = yes) (`order_gap_return`) | 0 | 1 | new |
+| Orders (`orders_total`) | 1 | 1 | stable |
 | Average order value (`avg_order_value`) | 8.4 | 8.4 | stable |
+| Order lines repeating an earlier SKU (`repeat_sku_lines`) | 0 | 1 | new |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS08_ORD_GAP_AND_RETURN | orders | core | window(order_gap_return)=1 | **yes** |
+| HS08_ORD_LAPSED | orders | core | baseline(orders_total)=1.0; window(orders_total)=1.0 | no |
+| HS08_WEB_LIFESTYLE_HELD | web | core | window(web_content_views)=0.0; baseline(web_content_views)=0.0 | no |
+| HS08_WEB_BRAND_HELD | web | core | window(brand_campaign_sessions)=0.0; baseline(brand_campaign_sessions)=0.0 | no |
 | HS08_WEB_RETURN_TO_BASICS | web | core | window(beginner_content_views)=0.0 | no |
-| HS08_ORD_SIMPLER_REENTRY | orders | supporting | window(order_gap_return)=1; window(avg_order_value)=8.4; baseline(avg_order_value)=8.4 | no |
+| HS08_ORD_SIMPLER_REENTRY | orders | core | window(order_gap_return)=1; window(avg_order_value)=8.4; baseline(avg_order_value)=8.4 | no |
+| HS08_CARE_RESTART_QUESTION | care | core | window(care_product_questions)=0 | no |
 | HS08_COUNTER_DISCOUNT_RETURN | orders | counter | window(order_gap_return)=1; window(promotion_orders)=0.0 | no |
+| HS08_COUNTER_SEASONAL | orders | counter | window(order_gap_return)=1; window(repeat_sku_lines)=1.0; window(web_content_views)=0.0 | **yes** |
+| HS08_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0 | no |
+| HS08_COUNTER_SERVICE_FAILURE | care | counter | window(care_favourite_service_failures)=0 | no |
 
 - **What looks like the signal:** Stop-start purchasing: a lapse followed by a return, not abandonment.
-- **Result:** HS08 status **partial**; need state HS08 (partial, confidence low); not in the use case's audience.
-- **Across the profile's 10 customers:** partial 10.
+- **Why it reads differently:** Seasonal replenishment: the same product again after the gap, with no content in the window (counter evidence).
+- **Result:** HS08 status **counter**; need state none (-, confidence none); not in the use case's audience.
+- **Across the profile's 10 customers:** counter 10.
 
 
 ## HS09 — A trade-off is preventing commitment
@@ -1519,7 +1619,7 @@ These profiles look like several signals at once but should reach none of them: 
 Same products at the same rhythm in baseline and window; only the US calendar moves their basket (holiday items). Population baseline for the seasonal adjustment of the signal rules (step 4).
 
 - **Customer:** `cus_59c040a1fbf457ef8f17f9fa7749d48d` (source 00380000P16U001, user 1; known, top category chocolate)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS03_MARKET_ROUTINE_START, HS04_MARKET_VALUES_SEARCH, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_SOCIAL_TREAT_TALK_HOLDS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_MARKET_TRADITION, HS07_ORD_CONVENIENCE_SHIFT, HS07_ORD_RITUAL_KEPT, HS10_ORD_BASKET_SHIFT
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS03_MARKET_ROUTINE_START, HS04_MARKET_VALUES_SEARCH, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_SOCIAL_TREAT_TALK_HOLDS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_MARKET_TRADITION, HS07_ORD_CONVENIENCE_SHIFT, HS07_ORD_RITUAL_KEPT, HS08_WEB_BRAND_HELD, HS10_ORD_BASKET_SHIFT
 - **Result:** LOYA active; need state none (confidence none); in no audience.
 
 ### P17 Promo-Driven Family Shopper
@@ -1527,7 +1627,7 @@ Same products at the same rhythm in baseline and window; only the US calendar mo
 Buys family and sharing packs when FAMILY20 runs (holiday promotions), little in between, in both periods. Population baseline for the seasonal adjustment; the contrast case for promotion-explained change (HS02 later).
 
 - **Customer:** `cus_a5558161e6a35f69a71feb9bf9ff5ceb` (source 00380000P17U001, user 1; known, top category cookies)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_UNSETTLED_RETURNS, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_RITUAL_BRAND_KEPT, HS02_SOCIAL_RITUAL_TALK, HS04_MARKET_VALUES_SEARCH, HS04_ORD_ROUTINE_KEPT, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_SOCIAL_TREAT_TALK_HOLDS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_MARKET_TRADITION, HS07_ORD_PRICE_SHIFT, HS07_ORD_RITUAL_KEPT, HS10_ORD_BASKET_SHIFT; counter: HS01_COUNTER_PROMO, HS07_COUNTER_PROMO_LED
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_UNSETTLED_RETURNS, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_RITUAL_BRAND_KEPT, HS02_SOCIAL_RITUAL_TALK, HS04_MARKET_VALUES_SEARCH, HS04_ORD_ROUTINE_KEPT, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_SOCIAL_TREAT_TALK_HOLDS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_MARKET_TRADITION, HS07_ORD_PRICE_SHIFT, HS07_ORD_RITUAL_KEPT, HS08_WEB_BRAND_HELD, HS10_ORD_BASKET_SHIFT; counter: HS01_COUNTER_PROMO, HS07_COUNTER_PROMO_LED
 - **Result:** LOYA active, HS01 counter, HS07 counter; need state none (confidence none); in no audience.
 
 ### P18 Anonymous Explorer
@@ -1551,5 +1651,5 @@ Buys the family cookie pack every order in both periods. In the window the pack 
 Looks like P15 on orders and web: a chocolate favourite bought less while the content continues. But the window brings repeated delivery failures, each reported to care and refunded. Buying less is explained by the service, not by reconsidering the favourite: the counter evidence must stop HS05.
 
 - **Customer:** `cus_edb2a6999dd15fdfb81c11beb4acdf93` (source 00380000P20U001, user 1; known, top category chocolate)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_THEME_MIX, HS01_WEB_UNSETTLED_RETURNS, HS02_MARKET_ON_THE_GO, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS04_MARKET_VALUES_SEARCH, HS04_ORD_CLAIM_SHIFT, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_ORD_FAVOURITE_DECLINING, HS05_PROFILE_FAVOURITE_DECLARED, HS05_SOCIAL_TREAT_TALK_HOLDS, HS05_WEB_ATTACHMENT_KEPT, HS05_WEB_FAVOURITE_UNBOUGHT_VIEWS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_MARKET_TRADITION, HS07_WEB_TRADITION_CONTENT; counter: HS02_COUNTER_CATEGORY_EXIT, HS05_COUNTER_SERVICE_FAILURE
-- **Result:** LOYA active, HS02 counter, HS05 counter; need state none (confidence none); in no audience.
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_THEME_MIX, HS01_WEB_UNSETTLED_RETURNS, HS02_MARKET_ON_THE_GO, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS04_MARKET_VALUES_SEARCH, HS04_ORD_CLAIM_SHIFT, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_ORD_FAVOURITE_DECLINING, HS05_PROFILE_FAVOURITE_DECLARED, HS05_SOCIAL_TREAT_TALK_HOLDS, HS05_WEB_ATTACHMENT_KEPT, HS05_WEB_FAVOURITE_UNBOUGHT_VIEWS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_MARKET_TRADITION, HS07_WEB_TRADITION_CONTENT, HS08_WEB_LIFESTYLE_HELD; counter: HS02_COUNTER_CATEGORY_EXIT, HS05_COUNTER_SERVICE_FAILURE, HS08_COUNTER_SERVICE_FAILURE
+- **Result:** LOYA active, HS02 counter, HS05 counter, HS08 counter; need state none (confidence none); in no audience.

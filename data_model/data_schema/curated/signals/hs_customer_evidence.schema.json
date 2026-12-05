@@ -369,8 +369,47 @@
       "brief_requirement": "Stop-start purchasing: a lapse followed by a return, not abandonment",
       "rule": "window(order_gap_return) >= 1",
       "indicators": "order_gap_return",
-      "definition_role": "",
-      "definition_group": ""
+      "definition_role": "must_have",
+      "definition_group": "M1"
+    },
+    {
+      "use_case": "HS08",
+      "evidence_code": "HS08_ORD_LAPSED",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Purchase falls away, no return yet: window orders at most a third of the baseline (bought less but kept = HS05)",
+      "rule": "baseline(orders_total) >= 2 AND 3 * window(orders_total) <= baseline(orders_total)",
+      "indicators": "orders_total",
+      "definition_role": "must_have",
+      "definition_group": "M1"
+    },
+    {
+      "use_case": "HS08",
+      "evidence_code": "HS08_WEB_LIFESTYLE_HELD",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Lifestyle engagement holds: content pages viewed in the window at least 75% of the baseline",
+      "rule": "window(web_content_views) >= 2 AND window(web_content_views) >= 0.75 * baseline(web_content_views)",
+      "indicators": "web_content_views",
+      "definition_role": "must_have",
+      "definition_group": "M2"
+    },
+    {
+      "use_case": "HS08",
+      "evidence_code": "HS08_WEB_BRAND_HELD",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Brand engagement holds: visits from the brand's own campaigns (newsletter, brand posts) at least 75% of the baseline",
+      "rule": "window(brand_campaign_sessions) >= 2 AND window(brand_campaign_sessions) >= 0.75 * baseline(brand_campaign_sessions)",
+      "indicators": "brand_campaign_sessions",
+      "definition_role": "must_have",
+      "definition_group": "M2"
     },
     {
       "use_case": "HS08",
@@ -382,8 +421,8 @@
       "brief_requirement": "Repeated beginner content despite prior activity",
       "rule": "window(beginner_content_views) >= 2",
       "indicators": "beginner_content_views",
-      "definition_role": "",
-      "definition_group": ""
+      "definition_role": "must_have",
+      "definition_group": "M3"
     },
     {
       "use_case": "HS08",
@@ -391,12 +430,25 @@
       "evidence_source": "orders",
       "evidence_level": "individual",
       "is_counter_evidence": "false",
-      "strength": "supporting",
+      "strength": "core",
       "brief_requirement": "Smaller re-entry purchases or simpler formats",
       "rule": "window(order_gap_return) >= 1 AND window(avg_order_value) < baseline(avg_order_value)",
       "indicators": "order_gap_return;avg_order_value",
-      "definition_role": "",
-      "definition_group": ""
+      "definition_role": "must_have",
+      "definition_group": "M3"
+    },
+    {
+      "use_case": "HS08",
+      "evidence_code": "HS08_CARE_RESTART_QUESTION",
+      "evidence_source": "care",
+      "evidence_level": "individual",
+      "is_counter_evidence": "false",
+      "strength": "core",
+      "brief_requirement": "Restart intent: a product question to care in the window (how to get back to it)",
+      "rule": "window(care_product_questions) >= 1",
+      "indicators": "care_product_questions",
+      "definition_role": "must_have",
+      "definition_group": "M3"
     },
     {
       "use_case": "HS08",
@@ -408,7 +460,46 @@
       "brief_requirement": "The return is bought back with a discount rather than a restart",
       "rule": "window(order_gap_return) >= 1 AND window(promotion_orders) >= 1",
       "indicators": "order_gap_return;promotion_orders",
-      "definition_role": "",
+      "definition_role": "disqualifier",
+      "definition_group": ""
+    },
+    {
+      "use_case": "HS08",
+      "evidence_code": "HS08_COUNTER_SEASONAL",
+      "evidence_source": "orders",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "Seasonal replenishment: the same product again after the gap, with no content in the window",
+      "rule": "window(order_gap_return) >= 1 AND window(repeat_sku_lines) >= 1 AND window(web_content_views) < 1",
+      "indicators": "order_gap_return;repeat_sku_lines;web_content_views",
+      "definition_role": "disqualifier",
+      "definition_group": ""
+    },
+    {
+      "use_case": "HS08",
+      "evidence_code": "HS08_COUNTER_RESTRICTION",
+      "evidence_source": "web",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "The lapse is cutting back, not a pause: restriction content (cutting back on sugar) read in the window",
+      "rule": "window(theme_views_restriction) >= 2",
+      "indicators": "theme_views_restriction",
+      "definition_role": "disqualifier",
+      "definition_group": ""
+    },
+    {
+      "use_case": "HS08",
+      "evidence_code": "HS08_COUNTER_SERVICE_FAILURE",
+      "evidence_source": "care",
+      "evidence_level": "individual",
+      "is_counter_evidence": "true",
+      "strength": "core",
+      "brief_requirement": "The lapse is explained by repeated service failures (late, missing, melted), not by a fading habit",
+      "rule": "window(care_favourite_service_failures) >= 2",
+      "indicators": "care_favourite_service_failures",
+      "definition_role": "disqualifier",
       "definition_group": ""
     },
     {

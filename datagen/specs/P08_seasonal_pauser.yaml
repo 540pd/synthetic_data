@@ -1,10 +1,10 @@
-# P08 Seasonal Pauser - HS08 ambiguous / no signal (Segments & profiles tab of the status doc)
+# P08 Seasonal Pauser - HS08 negative control (seasonal replenishment) (Segments & profiles tab of the status doc)
 # Sunscreen SPF50 in May, nothing in June-July, the same SKU again in August: a gap and return that summer
 # replenishment explains just as well. Straight to the product page; no beginner content; same basket.
 profile_id: P08
 name: Seasonal Pauser
 use_case: HS08
-role: ambiguous
+role: negative_control
 
 users:
   count: 10
@@ -53,6 +53,6 @@ constraints:
   window.promotion_orders: "== 0"
 
 expect:
-  must_trigger: [HS08_ORD_GAP_AND_RETURN]
+  must_trigger: [HS08_ORD_GAP_AND_RETURN, HS08_COUNTER_SEASONAL]
   must_not: [HS08_WEB_RETURN_TO_BASICS, HS08_ORD_SIMPLER_REENTRY, HS08_COUNTER_DISCOUNT_RETURN]
-  golden: {hs08_status: partial, audience: "!hs08_restarters", need_state.primary_use_case: HS08, need_state.confidence: low, hs02_status: "!supported", hs03_status: "!supported", hs05_status: "!supported", hs09_status: "!supported", hs10_status: "!supported"}
+  golden: {hs08_status: counter, audience: "!hs08_restarters", hs02_status: "!supported", hs03_status: "!supported", hs05_status: "!supported", hs09_status: "!supported", hs10_status: "!supported"}

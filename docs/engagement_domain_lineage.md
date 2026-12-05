@@ -6,21 +6,21 @@ Every curated row also carries `source_system`, `source_object`, `source_record_
 
 | Table | Rows × cols | Grain | Built from |
 | --- | --- | --- | --- |
-| [digital_session](#digital-session) | 3,996 × 27 | one row per visit per source (built from the session block repeated on each raw event; one row per distinct visit id) | clickstream_events |
-| [digital_event](#digital-event) | 16,523 × 35 | one row per event (duplicate deliveries of an event id collapsed) | clickstream_events |
-| [service_case](#service-case) | 357 × 31 | one row per service request per source | pega_service_request |
+| [digital_session](#digital-session) | 4,147 × 27 | one row per visit per source (built from the session block repeated on each raw event; one row per distinct visit id) | clickstream_events |
+| [digital_event](#digital-event) | 17,020 × 35 | one row per event (duplicate deliveries of an event id collapsed) | clickstream_events |
+| [service_case](#service-case) | 375 × 31 | one row per service request per source | pega_service_request |
 
 ## digital_session
 
 One visit to a web site or app: when it started, how the visitor arrived, on what device, from where.
 
-**Grain:** one row per visit per source (built from the session block repeated on each raw event; one row per distinct visit id). **Key:** session_id. **Size:** 3,996 rows × 27 columns.
+**Grain:** one row per visit per source (built from the session block repeated on each raw event; one row per distinct visit id). **Key:** session_id. **Size:** 4,147 rows × 27 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | one row per visit | curated | clickstream_events | every row | visit_id | 3,996 |
+| 1 | one row per visit | curated | clickstream_events | every row | visit_id | 4,147 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -59,13 +59,13 @@ One visit to a web site or app: when it started, how the visitor arrived, on wha
 
 One thing a visitor did: viewed a page or product, read and scrolled content, searched, added to cart, purchased.
 
-**Grain:** one row per event (duplicate deliveries of an event id collapsed). **Key:** event_id. **Size:** 16,523 rows × 35 columns.
+**Grain:** one row per event (duplicate deliveries of an event id collapsed). **Key:** event_id. **Size:** 17,020 rows × 35 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | one row per event (duplicates collapsed) | curated | clickstream_events | every row | event_id | 16,523 |
+| 1 | one row per event (duplicates collapsed) | curated | clickstream_events | every row | event_id | 17,020 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -112,13 +112,13 @@ One thing a visitor did: viewed a page or product, read and scrolled content, se
 
 A consumer's contact with consumer care (a Pega service request): complaint, enquiry or compliment, about a product and often an online order, with its reason and resolution.
 
-**Grain:** one row per service request per source. **Key:** case_id. **Size:** 357 rows × 31 columns.
+**Grain:** one row per service request per source. **Key:** case_id. **Size:** 375 rows × 31 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | one row per service request | curated | pega_service_request | every row |  | 357 |
+| 1 | one row per service request | curated | pega_service_request | every row |  | 375 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 

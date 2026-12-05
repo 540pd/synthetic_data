@@ -104,6 +104,7 @@ for sid, s in sessions.items():
     w["social_values_post_sessions"] += post_theme.get(s["social_post_ref"]) == "values"          # came from a Sprinklr post on the theme
     w["social_self_care_post_sessions"] += post_theme.get(s["social_post_ref"]) == "self_care"
     w["social_wellness_post_sessions"] += post_theme.get(s["social_post_ref"]) == "wellness"
+    w["brand_campaign_sessions"] += s["campaign"] in ("monthly_newsletter", "social_amplify")   # the brand's own campaigns (HS08)
     w["campaign_wellness_sessions"] += bool(s["campaign"] or s["social_post_ref"]) and "wellness" in themes   # campaign content on the niche (HS06)
     w["tradition_content_views"] += sum(e["event_type"] == "page_view" and e["content_topic"] in ("recipes", "gifting") for e in content)
     w["_as_of"] = max(w.get("_as_of", ""), s["as_of_date"])
@@ -122,7 +123,7 @@ for (cust, month), w in sorted(web.items()):
         "sessions", "returning_sessions", "anonymous_sessions", "content_sessions", "content_views", "beginner_content_views", "occasion_content_views", "multi_theme_sessions",
         "searches", "natural_language_searches", "product_views", "cart_adds", "abandoned_cart_adds",
         "tier_comparison_sessions", "purchase_sessions", "social_values_post_sessions", "social_self_care_post_sessions",
-        "social_wellness_post_sessions", "campaign_wellness_sessions", "tradition_content_views")},
+        "social_wellness_post_sessions", "campaign_wellness_sessions", "brand_campaign_sessions", "tradition_content_views")},
         "active_days": len(w["_days"]), "self_care_weeks": len(w.get("_care_weeks", ())), "content_engaged_seconds": round(w["content_engaged_seconds"], 1),
         "distinct_content_topics": len(w.get("_topics", ())),
         "conversion_session_share": round(w["purchase_sessions"] / w["sessions"], 4), "as_of_date": w["_as_of"]})

@@ -56,6 +56,12 @@
     "campaign_wellness_sessions_baseline",
     "campaign_wellness_sessions_window",
     "campaign_wellness_sessions_direction",
+    "brand_campaign_sessions_baseline",
+    "brand_campaign_sessions_window",
+    "brand_campaign_sessions_direction",
+    "web_content_views_baseline",
+    "web_content_views_window",
+    "web_content_views_direction",
     "tradition_content_views_baseline",
     "tradition_content_views_window",
     "tradition_content_views_direction",
@@ -487,6 +493,92 @@
       ],
       "description": "Campaign visits with healthier-snacking content",
       "x-derivation": "from customer_signal_change (campaign_wellness_sessions).direction: Campaign visits with healthier-snacking content: direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "brand_campaign_sessions_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Visits from the brand's own campaigns",
+      "x-derivation": "from customer_signal_change (brand_campaign_sessions).baseline_value: Visits from the brand's own campaigns: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "brand_campaign_sessions_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Visits from the brand's own campaigns",
+      "x-derivation": "from customer_signal_change (brand_campaign_sessions).window_value: Visits from the brand's own campaigns: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "brand_campaign_sessions_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Visits from the brand's own campaigns",
+      "x-derivation": "from customer_signal_change (brand_campaign_sessions).direction: Visits from the brand's own campaigns: direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_content_views_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Content pages viewed",
+      "x-derivation": "from customer_signal_change (web_content_views).baseline_value: Content pages viewed: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_content_views_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Content pages viewed",
+      "x-derivation": "from customer_signal_change (web_content_views).window_value: Content pages viewed: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "web_content_views_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Content pages viewed",
+      "x-derivation": "from customer_signal_change (web_content_views).direction: Content pages viewed: direction (new, rising, stable, declining, stopped, no_activity, insufficient_data).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

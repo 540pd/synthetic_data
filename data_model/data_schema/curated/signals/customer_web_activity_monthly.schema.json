@@ -64,6 +64,7 @@
     "social_self_care_post_sessions",
     "social_wellness_post_sessions",
     "campaign_wellness_sessions",
+    "brand_campaign_sessions",
     "tradition_content_views",
     "favourite_unbought_views",
     "conversion_session_share",
@@ -97,6 +98,7 @@
     "social_self_care_post_sessions",
     "social_wellness_post_sessions",
     "campaign_wellness_sessions",
+    "brand_campaign_sessions",
     "tradition_content_views",
     "favourite_unbought_views",
     "conversion_session_share",
@@ -251,6 +253,12 @@
       "type": "integer",
       "description": "Campaign visits (brand / influencer post or newsletter) with healthier-snacking content",
       "x-derivation": "count(sessions from a campaign (campaign or social_post_ref set) with wellness content)",
+      "x-curated-type": "integer"
+    },
+    "brand_campaign_sessions": {
+      "type": "integer",
+      "description": "Visits from the brand's own campaigns (newsletter; brand social posts)",
+      "x-derivation": "count(sessions with campaign in (monthly_newsletter; social_amplify))",
       "x-curated-type": "integer"
     },
     "tradition_content_views": {

@@ -69,21 +69,29 @@ phases:
     content_levels: [beginner, how_to]
     pages_per_explore: [1, 2]
 
+care:                                    # "which serum should I restart with?" (some users)
+  - {phase: window, reason: question_compare, product: window, cases: [0, 1]}
+
 constraints:
   sequence.order_gap_return: "== 1"                      # HS08_ORD_GAP_AND_RETURN
   baseline.beginner_content_views: "== 0"
   window.beginner_content_views: ">= 3"                  # HS08_WEB_RETURN_TO_BASICS (>= 2, with margin)
   change.avg_order_value: "< -2"                         # HS08_ORD_SIMPLER_REENTRY
   window.promotion_orders: "== 0"                        # must not: a discount buys the return
+  baseline.content_views: "<= 5"
+  window.content_views: ">= 4"                           # HS08_WEB_LIFESTYLE_HELD: routine reading holds through the lapse
 
 boundary:
   overrides:
+    baseline: {explore_sessions_per_month: [1, 1], pages_per_explore: [1, 1]}
     window: {explore_sessions_per_month: [1, 1], pages_per_explore: [1, 1], explore_topics: {skincare_routine: 1.0}}
   constraints:
     window.beginner_content_views: "== 2"
+    baseline.content_views: "<= 2"
+    window.content_views: ">= 2"
 
 expect:
-  must_trigger: [HS08_ORD_GAP_AND_RETURN, HS08_WEB_RETURN_TO_BASICS, HS08_ORD_SIMPLER_REENTRY]
+  must_trigger: [HS08_ORD_GAP_AND_RETURN, HS08_WEB_RETURN_TO_BASICS, HS08_ORD_SIMPLER_REENTRY, HS08_WEB_LIFESTYLE_HELD]
   must_not: [HS08_COUNTER_DISCOUNT_RETURN, HS01_WEB_THEME_MIX, HS04_ORD_CLAIM_SHIFT]
   # medium when the beginner routine content over several weeks also reads as HS03 (a new routine) partial
   golden: {hs08_status: supported, audience: hs08_restarters, hs01_status: "!supported", hs04_status: "!supported",

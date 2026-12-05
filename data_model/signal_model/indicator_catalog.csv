@@ -4,6 +4,8 @@ web_social_values_post_sessions,engagement,customer_web_activity_monthly,count,s
 web_social_self_care_post_sessions,engagement,customer_web_activity_monthly,count,sum(social_self_care_post_sessions),1,,false,Visits from a self-care post (Sprinklr),HS03
 web_social_wellness_post_sessions,engagement,customer_web_activity_monthly,count,sum(social_wellness_post_sessions),1,,false,Visits from a healthier-snacking post (Sprinklr),HS06
 campaign_wellness_sessions,engagement,customer_web_activity_monthly,count,sum(campaign_wellness_sessions),1,,false,Campaign visits with healthier-snacking content,HS06
+brand_campaign_sessions,engagement,customer_web_activity_monthly,count,sum(brand_campaign_sessions),1,,false,Visits from the brand's own campaigns,HS08
+web_content_views,engagement,customer_web_activity_monthly,count,sum(content_views),2,,false,Content pages viewed (lifestyle engagement),HS08
 tradition_content_views,engagement,customer_web_activity_monthly,count,sum(tradition_content_views),2,,false,Recipe and gifting content views,HS07
 web_returning_sessions,engagement,customer_web_activity_monthly,count,sum(returning_sessions),2,,false,Visits by a returning browser,HS01;HS08
 web_multi_theme_sessions,engagement,customer_web_activity_monthly,count,sum(multi_theme_sessions),2,,false,Visits moving between signal themes,HS01

@@ -46,6 +46,7 @@ CONTENT = {
     "/occasions/sharing-boxes": ("Sharing boxes", "occasions", "gifting_ideas", "sharing", "Chocolate"),
     "/occasions/gift-ideas": ("Gift ideas", "occasions", "gifting_ideas", "gifting", "Chocolate"),
     "/recipes/easy-cookie-recipes": ("Easy cookie recipes", "recipes", "recipes", "sharing", "Cookies"),
+    "/recipes/baking-basics-for-beginners": ("Baking basics for beginners", "recipes", "recipes", "sharing", "Cookies"),
     "/sustainability/cocoa-sourcing": ("Cocoa sourcing", "sustainability", "ingredient_sourcing", None, "Chocolate"),
     "/sustainability/our-packaging": ("Our packaging", "sustainability", "sustainability", None, "Brand"),
     "/inspiration/skincare-routine-basics": ("Skincare routine basics", "inspiration", "skincare_routine", None, "Beauty"),
@@ -58,7 +59,9 @@ CONTENT = {
 # editorial depth tag (pageProperties{content_level}) on routine content
 CONTENT_LEVEL = {"/inspiration/skincare-routine-basics": "beginner", "/inspiration/start-a-simple-skincare-routine": "beginner",
                  "/inspiration/daily-sun-care": "beginner", "/inspiration/how-to-layer-a-serum": "how_to",
-                 "/inspiration/how-to-reapply-sunscreen": "how_to", "/inspiration/advanced-age-care-routine": "advanced"}
+                 "/inspiration/how-to-reapply-sunscreen": "how_to", "/inspiration/advanced-age-care-routine": "advanced",
+                 "/recipes/baking-basics-for-beginners": "beginner"}
+LEVEL_ONLY = {"/recipes/baking-basics-for-beginners"}   # drawn only when a phase asks for its level (other phases draw as before)
 PAGE_TYPE = {"inspiration": "article", "occasions": "article", "nutrition": "nutrition", "recipes": "recipe", "sustainability": "article"}
 PAGES_BY_TOPIC = {}
 for path, (_, _, topic, _, _) in CONTENT.items():

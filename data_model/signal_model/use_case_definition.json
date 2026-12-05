@@ -152,5 +152,27 @@
       "HS05": "the favourite itself is being reconsidered",
       "HS09": "alternatives compared without settling"
     }
+  },
+  "HS08": {
+    "brief": "use_case/HS08_customer_mapping.md",
+    "groups": {
+      "M1": "Purchase falls away: a lapse then a return, or orders at most a third of the baseline",
+      "M2": "Brand or lifestyle engagement holds: content views or brand campaign visits at least 75% of the baseline",
+      "M3": "Restart, not abandonment: back-to-basics content, a simpler re-entry purchase, or a product question to care"
+    },
+    "candidate_groups": [
+      "M1",
+      "M2"
+    ],
+    "candidate_note": "CQ 8: purchase falls while brand / lifestyle engagement holds",
+    "strength_indicators": {
+      "orders_total": -3
+    },
+    "strength_note": "orders down by 3 beyond the baseline = 1, capped",
+    "neighbours": {
+      "HS03": "no prior routine: a first-time beginner, not a restart",
+      "HS05": "the favourite is still bought, only less; the attachment is to it",
+      "HS10": "a recorded life event explains the lapse"
+    }
   }
 }

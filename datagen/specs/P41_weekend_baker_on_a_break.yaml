@@ -1,0 +1,72 @@
+# P41 Weekend Baker on a Break - HS08 positive
+# Oreo family packs for weekend baking, twice a month. A busy autumn stops the baking: one order in three months,
+# but they keep opening the newsletter, keep reading recipes, save a beginner baking guide to start again, and ask care
+# which Oreo works best in a no-bake recipe. The aspiration holds; the habit needs a restart.
+profile_id: P41
+name: Weekend Baker on a Break
+use_case: HS08
+role: positive
+understanding_need: UN08
+brand_act: AU06
+
+users:
+  count: 5
+  personas: [brand_advocate, loyal_premium_buyer, brand_advocate, promotion_driven_family_shopper, loyal_premium_buyer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2021-01-01, 2024-03-31]
+  loyalty: {tiers: [silver, gold], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [desktop, mobile]
+
+profile_attributes:
+  household:
+    - [couple, 2, established_family]
+    - [family_teens, 4, established_family]
+  preferred_category: [cookies]
+
+seasonal_effects: {mothers_day: 0.0}
+min_days_between_orders: 7
+
+phases:
+  baseline:                              # May-Jul: family packs for weekend baking; recipes; newsletter
+    orders_per_month: [2, 2]
+    channel_mix: {web: 0.8, app: 0.2}
+    basket:
+      - {skus: [OREO-ORG-FAM-18P12OZ], qty: [1, 2]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {recipes: 1.0}
+    content_levels: [how_to]
+    pages_per_explore: [1, 1]
+    traffic: {email: 0.7, organic: 0.2, none: 0.1}
+  window: &on_break                      # Aug-Oct: one order; still reading recipes, now the beginner baking basics
+    orders_per_month: [1, 1]
+    order_months: [M-1]
+    channel_mix: {web: 0.8, app: 0.2}
+    basket:
+      - {skus: [OREO-ORG-REG-13P29OZ], qty: [1, 1]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {recipes: 1.0}
+    content_levels: [beginner]
+    pages_per_explore: [1, 1]
+    traffic: {email: 0.7, organic: 0.2, none: 0.1}
+  current: *on_break
+
+care:                                    # "which Oreo works best in a no-bake cheesecake?"
+  - {phase: window, reason: question_compare, product: window}
+
+constraints:
+  baseline.orders: ">= 5"
+  window.orders: "== 1"                                  # HS08_ORD_LAPSED
+  window.beginner_content_views: ">= 2"                  # HS08_WEB_RETURN_TO_BASICS
+  window.promotion_orders: "== 0"
+  window.theme_views.balance_or_wellness: "== 0"
+
+expect:
+  must_trigger: [HS08_ORD_LAPSED, HS08_WEB_RETURN_TO_BASICS, HS08_CARE_RESTART_QUESTION]
+  must_not: [HS08_COUNTER_DISCOUNT_RETURN, HS08_COUNTER_SEASONAL]
+  golden: {hs08_status: supported, need_state.primary_use_case: HS08}

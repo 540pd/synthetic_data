@@ -67,16 +67,16 @@ salesforce,Contact,00380000P07U007,HS08,negative_control,,lapsed_customer,,,P07,
 salesforce,Contact,00380000P07U008,HS08,negative_control,,lapsed_customer,,,P07,8,Drifting Away
 salesforce,Contact,00380000P07U009,HS08,negative_control,,lapsed_customer,,,P07,9,Drifting Away
 salesforce,Contact,00380000P07U010,HS08,negative_control,,lapsed_customer,,,P07,10,Drifting Away
-salesforce,Contact,00380000P08U001,HS08,ambiguous,,loyal_premium_buyer,,,P08,1,Seasonal Pauser
-salesforce,Contact,00380000P08U002,HS08,ambiguous,,loyal_premium_buyer,,,P08,2,Seasonal Pauser
-salesforce,Contact,00380000P08U003,HS08,ambiguous,,loyal_premium_buyer,,,P08,3,Seasonal Pauser
-salesforce,Contact,00380000P08U004,HS08,ambiguous,,loyal_premium_buyer,,,P08,4,Seasonal Pauser
-salesforce,Contact,00380000P08U005,HS08,ambiguous,,loyal_premium_buyer,,,P08,5,Seasonal Pauser
-salesforce,Contact,00380000P08U006,HS08,ambiguous,,brand_advocate,,,P08,6,Seasonal Pauser
-salesforce,Contact,00380000P08U007,HS08,ambiguous,,brand_advocate,,,P08,7,Seasonal Pauser
-salesforce,Contact,00380000P08U008,HS08,ambiguous,,brand_advocate,,,P08,8,Seasonal Pauser
-salesforce,Contact,00380000P08U009,HS08,ambiguous,,brand_advocate,,,P08,9,Seasonal Pauser
-salesforce,Contact,00380000P08U010,HS08,ambiguous,,brand_advocate,,,P08,10,Seasonal Pauser
+salesforce,Contact,00380000P08U001,HS08,negative_control,,loyal_premium_buyer,,,P08,1,Seasonal Pauser
+salesforce,Contact,00380000P08U002,HS08,negative_control,,loyal_premium_buyer,,,P08,2,Seasonal Pauser
+salesforce,Contact,00380000P08U003,HS08,negative_control,,loyal_premium_buyer,,,P08,3,Seasonal Pauser
+salesforce,Contact,00380000P08U004,HS08,negative_control,,loyal_premium_buyer,,,P08,4,Seasonal Pauser
+salesforce,Contact,00380000P08U005,HS08,negative_control,,loyal_premium_buyer,,,P08,5,Seasonal Pauser
+salesforce,Contact,00380000P08U006,HS08,negative_control,,brand_advocate,,,P08,6,Seasonal Pauser
+salesforce,Contact,00380000P08U007,HS08,negative_control,,brand_advocate,,,P08,7,Seasonal Pauser
+salesforce,Contact,00380000P08U008,HS08,negative_control,,brand_advocate,,,P08,8,Seasonal Pauser
+salesforce,Contact,00380000P08U009,HS08,negative_control,,brand_advocate,,,P08,9,Seasonal Pauser
+salesforce,Contact,00380000P08U010,HS08,negative_control,,brand_advocate,,,P08,10,Seasonal Pauser
 salesforce,Contact,00380000P09U001,HS02,positive,,promotion_driven_family_shopper,UN08,AU13,P09,1,Ritual Adapter
 salesforce,Contact,00380000P09U002,HS02,positive,,promotion_driven_family_shopper,UN08,AU13,P09,2,Ritual Adapter
 salesforce,Contact,00380000P09U003,HS02,positive,,promotion_driven_family_shopper,UN08,AU13,P09,3,Ritual Adapter
@@ -307,3 +307,13 @@ salesforce,Contact,00380000P39U002,HS07,positive,,loyal_premium_buyer,UN07,AU08,
 salesforce,Contact,00380000P39U003,HS07,positive,,brand_advocate,UN07,AU08,P39,3,Budget Birthday Baker
 salesforce,Contact,00380000P39U004,HS07,positive,,promotion_driven_family_shopper,UN07,AU08,P39,4,Budget Birthday Baker
 salesforce,Contact,00380000P39U005,HS07,positive,,loyal_premium_buyer,UN07,AU08,P39,5,Budget Birthday Baker
+salesforce,Contact,00380000P40U001,HS08,positive,,health_and_wellness_seeker,UN08,AU06,P40,1,Gym Restarter
+salesforce,Contact,00380000P40U002,HS08,positive,,health_and_wellness_seeker,UN08,AU06,P40,2,Gym Restarter
+salesforce,Contact,00380000P40U003,HS08,positive,,loyal_premium_buyer,UN08,AU06,P40,3,Gym Restarter
+salesforce,Contact,00380000P40U004,HS08,positive,,digital_first_new_customer,UN08,AU06,P40,4,Gym Restarter
+salesforce,Contact,00380000P40U005,HS08,positive,,health_and_wellness_seeker,UN08,AU06,P40,5,Gym Restarter
+salesforce,Contact,00380000P41U001,HS08,positive,,brand_advocate,UN08,AU06,P41,1,Weekend Baker on a Break
+salesforce,Contact,00380000P41U002,HS08,positive,,loyal_premium_buyer,UN08,AU06,P41,2,Weekend Baker on a Break
+salesforce,Contact,00380000P41U003,HS08,positive,,brand_advocate,UN08,AU06,P41,3,Weekend Baker on a Break
+salesforce,Contact,00380000P41U004,HS08,positive,,promotion_driven_family_shopper,UN08,AU06,P41,4,Weekend Baker on a Break
+salesforce,Contact,00380000P41U005,HS08,positive,,loyal_premium_buyer,UN08,AU06,P41,5,Weekend Baker on a Break

@@ -93,6 +93,30 @@
       "used_by": "HS06"
     },
     {
+      "indicator_code": "brand_campaign_sessions",
+      "source_domain": "engagement",
+      "source_table": "customer_web_activity_monthly",
+      "value_type": "count",
+      "formula": "sum(brand_campaign_sessions)",
+      "threshold": "1",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Visits from the brand's own campaigns",
+      "used_by": "HS08"
+    },
+    {
+      "indicator_code": "web_content_views",
+      "source_domain": "engagement",
+      "source_table": "customer_web_activity_monthly",
+      "value_type": "count",
+      "formula": "sum(content_views)",
+      "threshold": "2",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Content pages viewed (lifestyle engagement)",
+      "used_by": "HS08"
+    },
+    {
       "indicator_code": "tradition_content_views",
       "source_domain": "engagement",
       "source_table": "customer_web_activity_monthly",
