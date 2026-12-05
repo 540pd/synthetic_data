@@ -47,6 +47,8 @@
     "units",
     "web_orders",
     "app_orders",
+    "late_orders",
+    "weekend_orders",
     "customer_care_orders",
     "promotion_orders",
     "indulgent_orders",
@@ -84,6 +86,8 @@
     "units",
     "web_orders",
     "app_orders",
+    "late_orders",
+    "weekend_orders",
     "customer_care_orders",
     "promotion_orders",
     "indulgent_orders",
@@ -152,6 +156,18 @@
       "type": "integer",
       "description": "App orders",
       "x-derivation": "count(sales_channel = app)",
+      "x-curated-type": "integer"
+    },
+    "late_orders": {
+      "type": "integer",
+      "description": "Orders placed late at night (local time)",
+      "x-derivation": "count(orders placed 21:00-05:59 in the customer's time zone)",
+      "x-curated-type": "integer"
+    },
+    "weekend_orders": {
+      "type": "integer",
+      "description": "Orders placed at the weekend (local time)",
+      "x-derivation": "count(orders placed on Saturday or Sunday in the customer's time zone)",
       "x-curated-type": "integer"
     },
     "customer_care_orders": {

@@ -1,11 +1,11 @@
 use_case,use_case_name,strong,good,possible,weak,not_a_fit,strong_or_good,in_audience,built_to_fit,built_to_fit_in_strong_or_good,strong_or_good_not_built_to_fit,top_score
-HS01,Indulgence is being renegotiated,18,15,16,191,88,33,22,32,32,1,100.0
-HS02,A familiar ritual no longer fits,19,5,1,133,170,24,21,21,21,3,100.0
-HS03,A new routine is taking hold,22,0,0,25,281,22,22,22,22,0,100.0
-HS04,Values are entering everyday choice,26,2,0,130,170,28,20,20,20,8,100.0
-HS05,An old favourite is being reconsidered,19,5,1,195,108,24,19,20,19,5,100.0
-HS06,A niche behaviour is becoming normal,20,0,0,211,97,20,20,20,20,0,100.0
-HS07,Tradition is adapting,14,8,3,207,96,22,20,20,20,2,100.0
-HS08,An aspiration is hard to sustain,14,6,1,251,56,20,14,20,20,0,100.0
-HS09,A trade-off is preventing commitment,20,0,2,77,229,20,20,20,20,0,100.0
-HS10,A life transition changes category expectations,10,0,0,190,128,10,10,10,10,0,100.0
+HS01,Indulgence is being renegotiated,18,14,16,201,89,32,22,32,32,0,100.0
+HS02,A familiar ritual no longer fits,19,8,1,138,172,27,21,21,21,6,100.0
+HS03,A new routine is taking hold,22,0,0,25,291,22,22,22,22,0,100.0
+HS04,Values are entering everyday choice,26,2,0,147,163,28,20,20,20,8,100.0
+HS05,An old favourite is being reconsidered,19,8,1,204,106,27,19,20,19,8,100.0
+HS06,A niche behaviour is becoming normal,20,0,0,218,100,20,20,20,20,0,100.0
+HS07,Tradition is adapting,14,8,3,217,96,22,20,20,20,2,100.0
+HS08,An aspiration is hard to sustain,14,6,1,260,57,20,11,20,20,0,100.0
+HS09,A trade-off is preventing commitment,20,0,2,82,234,20,20,20,20,0,100.0
+HS10,A life transition changes category expectations,20,2,0,269,47,22,17,20,20,2,100.0

@@ -43,12 +43,14 @@ phases:
     explore_sessions_per_month: [1, 1]
     explore_topics: {indulgence_treats: 0.6, skincare_routine: 0.4}
     pages_per_explore: [1, 2]
-  window: &family                        # Aug-Oct: wellness family and sharing packs, SPF50; nutrition and portion content
-    orders_per_month: [2, 3]
-    channel_mix: {app: 0.7, web: 0.3}
+  window: &family                        # Aug-Oct: wellness family and sharing packs, SPF50; nutrition and portion content;
+    orders_per_month: [2, 3]               # ordered in the app late at night, between feeds
+    channel_mix: {app: 0.95, web: 0.05}
+    order_hours: [22, 23, 0, 1, 2]
     basket:
       - {skus: [BELV-BLU-12PK-21P12OZ, OREO-ZS-REG-10PK-8OZ], qty: [1, 1]}
       - {skus: [NEUT-ULSH-SPF55-3FLOZ], qty: [1, 1], share_of_orders: 0.25}
+      - {skus: [CADB-RA-2PK-7OZ], qty: [1, 1], share_of_orders: 0.7}    # chocolate stays: a 2-pack shared at home, not a bar on the go
     explore_sessions_per_month: [1, 2]
     explore_topics: {nutrition_facts: 0.5, portion_guidance: 0.5}
     pages_per_explore: [1, 2]
@@ -63,9 +65,12 @@ constraints:
   change.content_mix_shift: ">= 0.7"                     # HS10_WEB_CONTENT_SHIFT
   window.orders: ">= 5"
   window.promotion_orders: "== 0"
+  baseline.late_orders: "<= 1"
+  window.late_orders: ">= 4"                             # HS10_ORD_HOUR_SHIFT
+  window.category_orders.chocolate: ">= 4"               # HS10_ORD_CATEGORY_KEPT (baseline 6)
 
 expect:
-  must_trigger: [HS10_PROFILE_LIFE_STAGE_CHANGE, HS10_ORD_BASKET_SHIFT, HS10_WEB_CONTENT_SHIFT, HS10_CARE_SUITABILITY_QUESTIONS]
+  must_trigger: [HS10_PROFILE_LIFE_STAGE_CHANGE, HS10_ORD_BASKET_SHIFT, HS10_WEB_CONTENT_SHIFT, HS10_CARE_SUITABILITY_QUESTIONS, HS10_ORD_HOUR_SHIFT, HS10_ORD_CATEGORY_KEPT]
   must_not: [HS10_COUNTER_CATEGORY_EXIT]
   identity_tolerance: {HS10_CARE_SUITABILITY_QUESTIONS: 0.2}     # lost only when care cannot tie the case to the customer
   golden: {hs10_status: supported, audience: hs10_life_stage_shifters, need_state.primary_use_case: HS10,

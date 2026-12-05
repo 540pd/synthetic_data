@@ -778,7 +778,6 @@ Curated -> Signals / Golden,Curated,customer_identity_map,observed_in,Not used d
 Curated -> Signals / Golden,Curated,customer_identity_map,observation_count,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_identity_map,first_seen_at,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_purchase_monthly,web_orders,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_purchase_monthly,app_orders,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_purchase_monthly,customer_care_orders,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_purchase_monthly,out_of_stock_units,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_purchase_monthly,substituted_lines,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
@@ -859,7 +858,6 @@ Curated -> Signals / Golden,Curated,login,is_active,Not used downstream,,,Kept f
 Curated -> Signals / Golden,Curated,login,registered_at,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,login,last_login_at,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,login,failed_login_count,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,login,time_zone,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,loyalty_membership,membership_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,loyalty_membership,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,loyalty_membership,source_object,Not used downstream,,,Lineage column: kept for traceability and audit

@@ -3,11 +3,11 @@
   "stage": "harmonized",
   "tables": {
     "clickstream_events": {
-      "rows": 17820,
+      "rows": 18264,
       "quarantined": 0,
       "file": "data/harmonized/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.csv",
       "by_source": {
-        "web_analytics:event": 17820
+        "web_analytics:event": 18264
       },
       "sparse_columns": [
         "event_page_section",
@@ -25,7 +25,7 @@
         "event_name": 1.0,
         "event_category": 1.0,
         "event_hit_count": 1.0,
-        "web_user_id": 0.957,
+        "web_user_id": 0.958,
         "ga_client_id": 1.0,
         "device_id": 1.0,
         "visit_id": 1.0,
@@ -33,13 +33,13 @@
         "session_number": 1.0,
         "session_source": 1.0,
         "session_medium": 1.0,
-        "session_campaign": 0.332,
-        "session_content": 0.234,
+        "session_campaign": 0.338,
+        "session_content": 0.243,
         "session_first_page": 1.0,
         "session_first_time_user": 1.0,
         "page_url": 1.0,
         "page_title": 1.0,
-        "page_referrer": 0.891,
+        "page_referrer": 0.888,
         "page_path": 1.0,
         "page_language": 1.0,
         "page_content_type": 1.0,
@@ -54,39 +54,39 @@
         "geo_region": 1.0,
         "geo_city": 1.0,
         "consents_status": 1.0,
-        "login_user_id": 0.957,
+        "login_user_id": 0.958,
         "event_page_type": 1.0,
         "event_page_section": 0.0,
         "event_search_term": 0.025,
         "event_results_count": 0.025,
         "event_engagement_time_msec": 1.0,
-        "event_percent_scrolled": 0.163,
-        "event_content_id": 0.325,
-        "event_product_id": 0.405,
-        "event_product_name": 0.405,
-        "event_product_category": 0.405,
-        "event_product_family": 0.405,
-        "event_order_product_key": 0.405,
-        "event_price": 0.405,
-        "event_currency": 0.502,
+        "event_percent_scrolled": 0.161,
+        "event_content_id": 0.322,
+        "event_product_id": 0.408,
+        "event_product_name": 0.408,
+        "event_product_category": 0.408,
+        "event_product_family": 0.408,
+        "event_order_product_key": 0.408,
+        "event_price": 0.408,
+        "event_currency": 0.504,
         "event_quantity": 0.155,
         "event_sku": 0.155,
         "event_item_variant": 0.155,
         "event_coupon": 0.007,
         "event_discount": 0.004,
-        "event_transaction_id": 0.096,
-        "event_value": 0.096,
-        "event_social_post_id": 0.098,
-        "event_social_message_id": 0.098,
-        "event_social_platform": 0.098,
+        "event_transaction_id": 0.097,
+        "event_value": 0.097,
+        "event_social_post_id": 0.096,
+        "event_social_message_id": 0.096,
+        "event_social_platform": 0.096,
         "page_brand": 1.0,
         "page_market": 1.0,
         "page_category": 1.0,
-        "page_sub_brand": 0.405,
+        "page_sub_brand": 0.408,
         "page_content_group": 1.0,
         "page_content_topic": 1.0,
         "page_occasion": 0.172,
-        "page_content_level": 0.046,
+        "page_content_level": 0.044,
         "event_type": 1.0,
         "traffic_medium": 1.0,
         "device_type": 1.0,
@@ -95,18 +95,18 @@
         "content_group": 1.0,
         "content_topic": 1.0,
         "occasion": 0.172,
-        "product_category": 0.405,
+        "product_category": 0.408,
         "consent_analytics": 1.0,
         "consent_personalization": 1.0,
         "consent_advertising": 1.0
       }
     },
     "contact": {
-      "rows": 321,
+      "rows": 331,
       "quarantined": 0,
       "file": "data/harmonized/consumer/user_management/salesforce/user_directory/contact.csv",
       "by_source": {
-        "salesforce:Contact": 321
+        "salesforce:Contact": 331
       },
       "sparse_columns": [
         "master_record_id",
@@ -131,12 +131,12 @@
         "email": 1.0,
         "phone": 0.991,
         "mobile_phone": 0.991,
-        "home_phone": 0.1,
-        "other_phone": 0.056,
+        "home_phone": 0.103,
+        "other_phone": 0.054,
         "has_opted_out_of_email": 1.0,
         "do_not_call": 1.0,
-        "email_bounced_reason": 0.04,
-        "email_bounced_date": 0.04,
+        "email_bounced_reason": 0.039,
+        "email_bounced_date": 0.039,
         "mailing_street": 0.991,
         "mailing_city": 1.0,
         "mailing_state": 1.0,
@@ -144,16 +144,16 @@
         "mailing_country": 1.0,
         "mailing_latitude": 0.991,
         "mailing_longitude": 0.991,
-        "other_street": 0.084,
-        "other_city": 0.084,
-        "other_state": 0.084,
-        "other_postal_code": 0.084,
-        "other_country": 0.084,
+        "other_street": 0.082,
+        "other_city": 0.082,
+        "other_state": 0.082,
+        "other_postal_code": 0.082,
+        "other_country": 0.082,
         "is_deleted": 1.0,
         "created_date": 1.0,
         "last_modified_date": 1.0,
-        "last_activity_date": 0.981,
-        "declared_preferences": 0.505,
+        "last_activity_date": 0.982,
+        "declared_preferences": 0.489,
         "preferences_updated_date": 0.991,
         "preferred_category": 0.991,
         "household_type": 0.991,
@@ -161,10 +161,10 @@
         "life_stage": 0.991,
         "life_stage_updated_date": 0.991,
         "loyalty_member": 0.991,
-        "loyalty_enrolled_date": 0.847,
-        "loyalty_status_updated_date": 0.847,
-        "loyalty_program": 0.847,
-        "loyalty_points_balance": 0.847,
+        "loyalty_enrolled_date": 0.852,
+        "loyalty_status_updated_date": 0.852,
+        "loyalty_program": 0.852,
+        "loyalty_points_balance": 0.852,
         "marketing_opt_in": 0.991,
         "marketing_opt_in_date": 0.991,
         "preferred_channel": 0.991,
@@ -176,12 +176,12 @@
         "mailing_state_code": 1.0,
         "mailing_country_code": 1.0,
         "household_size": 0.991,
-        "loyalty_tier": 0.847,
-        "loyalty_status": 0.847,
+        "loyalty_tier": 0.852,
+        "loyalty_status": 0.852,
         "phone_raw": 0.991,
         "mobile_phone_raw": 0.991,
-        "home_phone_raw": 0.1,
-        "other_phone_raw": 0.056
+        "home_phone_raw": 0.103,
+        "other_phone_raw": 0.054
       }
     },
     "google_trends": {
@@ -206,23 +206,23 @@
       }
     },
     "pega_service_request": {
-      "rows": 402,
+      "rows": 416,
       "quarantined": 2,
       "file": "data/harmonized/consumer/consumer_care/pega/service_operations/pega_service_request.csv",
       "by_source": {
-        "pega:service_request": 402
+        "pega:service_request": 416
       },
       "sparse_columns": [],
       "fill_rate": {
         "as_of_date": 1.0,
         "service_request_id": 1.0,
-        "parent_service_request_id": 0.104,
+        "parent_service_request_id": 0.099,
         "service_request_created_on": 1.0,
         "service_request_status": 1.0,
         "service_request_resolved_on": 0.993,
         "service_request_reopen_count": 1.0,
-        "service_request_first_resolved_on": 0.055,
-        "service_request_last_reopened_on": 0.055,
+        "service_request_first_resolved_on": 0.053,
+        "service_request_last_reopened_on": 0.053,
         "contact_origin_l1_desc": 1.0,
         "contact_origin_l2_desc": 1.0,
         "reason_code_level_0": 1.0,
@@ -236,14 +236,14 @@
         "product_sku": 1.0,
         "product_kic_num": 1.0,
         "sector": 1.0,
-        "plant_location": 0.236,
-        "lot_number": 0.236,
+        "plant_location": 0.231,
+        "lot_number": 0.231,
         "shop_point_description": 1.0,
-        "order_reference": 0.433,
+        "order_reference": 0.428,
         "consumer_first_name": 1.0,
         "consumer_last_name": 1.0,
-        "consumer_email": 0.871,
-        "consumer_phone": 0.808,
+        "consumer_email": 0.873,
+        "consumer_phone": 0.815,
         "consumer_address": 1.0,
         "consumer_country": 1.0,
         "channel": 1.0,
@@ -252,7 +252,7 @@
         "reason": 1.0,
         "status": 1.0,
         "resolution": 0.993,
-        "consumer_phone_raw": 0.808
+        "consumer_phone_raw": 0.815
       }
     },
     "product_claim": {
@@ -272,20 +272,20 @@
       }
     },
     "salesforce_order": {
-      "rows": 3766,
+      "rows": 3912,
       "quarantined": 0,
       "file": "data/harmonized/commercial/commerce/salesforce/order_management/salesforce_order.csv",
       "by_source": {
-        "salesforce:Order": 3766
+        "salesforce:Order": 3912
       },
       "sparse_columns": [],
       "fill_rate": {
         "as_of_date": 1.0,
         "order_id": 1.0,
         "order_number": 1.0,
-        "original_order_id": 0.057,
+        "original_order_id": 0.056,
         "is_reduction_order": 1.0,
-        "order_reference_number": 0.929,
+        "order_reference_number": 0.931,
         "type": 1.0,
         "status": 1.0,
         "effective_date": 1.0,
@@ -306,8 +306,8 @@
         "is_deleted": 1.0,
         "created_date": 1.0,
         "last_modified_date": 1.0,
-        "promotion_code": 0.052,
-        "return_reason": 0.057,
+        "promotion_code": 0.05,
+        "return_reason": 0.056,
         "bill_to_contact_id": 1.0,
         "ship_to_contact_id": 1.0,
         "order_status": 1.0,
@@ -318,11 +318,11 @@
       }
     },
     "salesforce_order_item": {
-      "rows": 4967,
+      "rows": 5207,
       "quarantined": 0,
       "file": "data/harmonized/commercial/commerce/salesforce/order_management/salesforce_order_item.csv",
       "by_source": {
-        "salesforce:OrderItem": 4967
+        "salesforce:OrderItem": 5207
       },
       "sparse_columns": [
         "original_order_item_id",
@@ -334,7 +334,7 @@
         "order_item_number": 1.0,
         "order_id": 1.0,
         "product_id": 1.0,
-        "original_order_item_id": 0.043,
+        "original_order_item_id": 0.042,
         "quantity": 1.0,
         "unit_price": 1.0,
         "list_price": 1.0,
@@ -342,7 +342,7 @@
         "is_deleted": 1.0,
         "created_date": 1.0,
         "last_modified_date": 1.0,
-        "discount_amount": 0.06,
+        "discount_amount": 0.057,
         "substituted_for": 0.023
       }
     },
@@ -386,11 +386,11 @@
       }
     },
     "salesforce_user": {
-      "rows": 322,
+      "rows": 332,
       "quarantined": 0,
       "file": "data/harmonized/consumer/user_management/salesforce/user_directory/salesforce_user.csv",
       "by_source": {
-        "salesforce:User": 322
+        "salesforce:User": 332
       },
       "sparse_columns": [
         "individual_id"

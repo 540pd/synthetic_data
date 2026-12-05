@@ -228,7 +228,7 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict, salt: int
     rng_r = np.random.default_rng([prof.number, no, attempt, 41, salt])   # returns / stock-outs / cart removals: own stream
     R = {**cfg.returns, **prof.returns}
 
-    def when(kind, m0, m1, medium=None, avoid=(), gap=0, only_days=None, exclude_days=()):
+    def when(kind, m0, m1, medium=None, avoid=(), gap=0, only_days=None, exclude_days=(), only_hours=None):
         if medium == "email":
             days = [d for d in sends if m0 <= d <= m1]
             if only_days:                                       # the order still keeps its weekday / promotion constraint
@@ -236,9 +236,9 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict, salt: int
             if days:
                 d = days[int(rng.integers(len(days)))] + timedelta(days=0 if only_days else int(rng.choice([0, 0, 0, 1])))
                 d = min(d, m1)
-                return us_calendar.pick_datetime(rng, kind, d, d, tz, last_utc=cfg.data_through)
+                return us_calendar.pick_datetime(rng, kind, d, d, tz, last_utc=cfg.data_through, only_hours=only_hours)
         return us_calendar.pick_datetime(rng, kind, m0, m1, tz, avoid=list(avoid), min_gap_days=gap, last_utc=cfg.data_through,
-                                         only_days=only_days, exclude_days=exclude_days)
+                                         only_days=only_days, exclude_days=exclude_days, only_hours=only_hours)
 
     for name in cfg.phases:
         phase = prof.phase_for(no, name)
@@ -270,7 +270,7 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict, salt: int
                           only_days=promo_days if promo else ([m0 + timedelta(days=i) for i in range((m1 - m0).days + 1)
                                                                if (m0 + timedelta(days=i)).weekday() in phase.order_weekdays]
                                                               if phase.order_weekdays else None),
-                          exclude_days=promo_days if promo is False else ())
+                          exclude_days=promo_days if promo is False else (), only_hours=phase.order_hours or None)
                 local_day = us_calendar.local_date(at, tz)
                 order_days.append(local_day)
                 items = _basket(rng, cfg, phase, local_day.month, promo) + _seasonal_adds(rng, cfg, prof, phase, who["household_type"], local_day)
@@ -490,6 +490,10 @@ def metrics(cfg: Config, u: User) -> dict:
         p["multi_theme_sessions"] = mixed
         p["restriction_views"] = themes.get("restriction", 0)
         p["content_views"] = sum(st.event == "page_view" for s, st in content)
+        tz = u.person.get("time_zone", "America/New_York")
+        p["late_orders"] = sum(not 6 <= us_calendar.local_hour(o.at, tz) < 21 for o in os_)
+        p["weekend_orders"] = sum(us_calendar.local_date(o.at, tz).weekday() >= 5 for o in os_)
+        p["app_orders"] = sum(o.channel == "app" for o in os_)
         p["beginner_content_views"] = sum(st.event == "page_view" and catalog.CONTENT_LEVEL.get(st.path) == "beginner" for s, st in content)
         p["occasion_content_views"] = sum(st.event == "page_view" and catalog.CONTENT[st.path][2] == "occasion_ideas" for s, st in content)
         p["tradition_content_views"] = sum(st.event == "page_view" and catalog.CONTENT[st.path][2] in ("recipes", "gifting_ideas") for s, st in content)

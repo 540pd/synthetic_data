@@ -140,6 +140,15 @@
     "promotion_order_share_baseline",
     "promotion_order_share_window",
     "promotion_order_share_direction",
+    "late_order_share_baseline",
+    "late_order_share_window",
+    "late_order_share_direction",
+    "weekend_order_share_baseline",
+    "weekend_order_share_window",
+    "weekend_order_share_direction",
+    "app_order_share_baseline",
+    "app_order_share_window",
+    "app_order_share_direction",
     "food_unit_price_baseline",
     "food_unit_price_window",
     "food_unit_price_direction",
@@ -1703,6 +1712,135 @@
       ],
       "description": "Share of orders with a promotion code: direction (new, rising, stable, declining, stopped)",
       "x-derivation": "from customer_signal_change (promotion_order_share).direction: Share of orders with a promotion code: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "late_order_share_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of orders placed late at night (local time): baseline value",
+      "x-derivation": "from customer_signal_change (late_order_share).baseline_value: Share of orders placed late at night (local time): baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "late_order_share_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of orders placed late at night (local time): window value",
+      "x-derivation": "from customer_signal_change (late_order_share).window_value: Share of orders placed late at night (local time): window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "late_order_share_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Share of orders placed late at night (local time): direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (late_order_share).direction: Share of orders placed late at night (local time): direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "weekend_order_share_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of orders placed at the weekend (local time): baseline value",
+      "x-derivation": "from customer_signal_change (weekend_order_share).baseline_value: Share of orders placed at the weekend (local time): baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "weekend_order_share_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of orders placed at the weekend (local time): window value",
+      "x-derivation": "from customer_signal_change (weekend_order_share).window_value: Share of orders placed at the weekend (local time): window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "weekend_order_share_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Share of orders placed at the weekend (local time): direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (weekend_order_share).direction: Share of orders placed at the weekend (local time): direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "app_order_share_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of orders placed in the app: baseline value",
+      "x-derivation": "from customer_signal_change (app_order_share).baseline_value: Share of orders placed in the app: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "app_order_share_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Share of orders placed in the app: window value",
+      "x-derivation": "from customer_signal_change (app_order_share).window_value: Share of orders placed in the app: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "app_order_share_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Share of orders placed in the app: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (app_order_share).direction: Share of orders placed in the app: direction (new, rising, stable, declining, stopped).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

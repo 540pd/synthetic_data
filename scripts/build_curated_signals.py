@@ -12,7 +12,8 @@ Usage: python scripts/build_curated_signals.py      (run after scripts/build_cur
 """
 import csv, json, re, statistics
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 from harmonize import write_valid_and_quarantine
@@ -153,6 +154,10 @@ mix_orders = defaultdict(set)
 BALANCE_QUESTION_REASONS = {"product_comparison", "ingredients_nutrition"}   # how a treat compares; what is in it (not price)
 PREFERENCE_REASONS = {"did_not_suit", "skin_reaction", "changed_mind"}   # the product did not fit the person (vs service failures)
 seen_sku, seen_sub = defaultdict(set), defaultdict(set)      # per customer, in order time: first purchase vs repeat
+cust_tz = {}                                                  # the customer's own time zone (web login), for local order times (HS10)
+for lg in rd("customer/login.csv"):
+    if lg["customer_id"] and lg["time_zone"]:
+        cust_tz.setdefault(lg["customer_id"], lg["time_zone"])
 for o in sorted(rd("commerce/sales_order.csv"), key=lambda o: o["ordered_at"]):
     if o["order_status"] == "cancelled":
         continue
@@ -190,6 +195,9 @@ for o in sorted(rd("commerce/sales_order.csv"), key=lambda o: o["ordered_at"]):
     b["spend"] += num(o["total_amount"])
     b["units"] += sum(num(l["quantity"]) for l, _ in ls)
     b[f"{o['sales_channel']}_orders"] += 1
+    local = datetime.fromisoformat(o["ordered_at"].replace("Z", "+00:00")).astimezone(ZoneInfo(cust_tz.get(cust, "America/New_York")))
+    b["late_orders"] += local.hour >= 21 or local.hour < 6            # placed late at night, local time
+    b["weekend_orders"] += local.weekday() >= 5
     b["promotion_orders"] += bool(o["promotion_code"])
     b["indulgent_orders"] += "indulgent" in tiers
     subs = {p["sub_brand"] for _, p in ls}
@@ -218,7 +226,7 @@ for o in sorted(rd("commerce/sales_order.csv"), key=lambda o: o["ordered_at"]):
         mix[mk]["spend"] += num(l["line_amount"])
         mix[mk]["_as_of"] = max(mix[mk].get("_as_of", ""), o["as_of_date"])
         mix_orders[mk].add(o["order_id"])
-COUNT_COLS = ("orders", "web_orders", "app_orders", "customer_care_orders", "promotion_orders", "indulgent_orders", "treat_orders",
+COUNT_COLS = ("orders", "web_orders", "app_orders", "late_orders", "weekend_orders", "customer_care_orders", "promotion_orders", "indulgent_orders", "treat_orders",
               "indulgent_with_better_for_you_orders", "better_for_you_orders", "family_pack_orders", "small_format_snack_orders",
               "new_sub_brands", "repeat_sku_lines", "return_orders", "substituted_lines")
 buy_rows = [{"customer_id": c, "month": m, **{x: int(b[x]) for x in COUNT_COLS}, "spend": round(b["spend"], 2),

@@ -327,3 +327,13 @@ salesforce,Contact,00380000P43U002,HS09,positive,,indulgence_seeker,UN09,AU04,P4
 salesforce,Contact,00380000P43U003,HS09,positive,,health_and_wellness_seeker,UN09,AU04,P43,3,Protein Bar or Treat
 salesforce,Contact,00380000P43U004,HS09,positive,,digital_first_new_customer,UN09,AU04,P43,4,Protein Bar or Treat
 salesforce,Contact,00380000P43U005,HS09,positive,,indulgence_seeker,UN09,AU04,P43,5,Protein Bar or Treat
+salesforce,Contact,00380000P44U001,HS10,positive,,loyal_premium_buyer,UN03,AU15,P44,1,Empty Nest
+salesforce,Contact,00380000P44U002,HS10,positive,,brand_advocate,UN03,AU15,P44,2,Empty Nest
+salesforce,Contact,00380000P44U003,HS10,positive,,loyal_premium_buyer,UN03,AU15,P44,3,Empty Nest
+salesforce,Contact,00380000P44U004,HS10,positive,,brand_advocate,UN03,AU15,P44,4,Empty Nest
+salesforce,Contact,00380000P44U005,HS10,positive,,loyal_premium_buyer,UN03,AU15,P44,5,Empty Nest
+salesforce,Contact,00380000P45U001,HS10,positive,,loyal_premium_buyer,UN03,AU15,P45,1,Newly Retired
+salesforce,Contact,00380000P45U002,HS10,positive,,brand_advocate,UN03,AU15,P45,2,Newly Retired
+salesforce,Contact,00380000P45U003,HS10,positive,,promotion_driven_family_shopper,UN03,AU15,P45,3,Newly Retired
+salesforce,Contact,00380000P45U004,HS10,positive,,loyal_premium_buyer,UN03,AU15,P45,4,Newly Retired
+salesforce,Contact,00380000P45U005,HS10,positive,,brand_advocate,UN03,AU15,P45,5,Newly Retired

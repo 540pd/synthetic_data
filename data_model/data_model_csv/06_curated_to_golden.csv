@@ -219,6 +219,15 @@ customer_features,spend_total_direction,string,N,none,indicator,customer_signal_
 customer_features,promotion_order_share_baseline,number,N,none,indicator,customer_signal_change (promotion_order_share).baseline_value,Share of orders with a promotion code: baseline value.,Built
 customer_features,promotion_order_share_window,number,N,none,indicator,customer_signal_change (promotion_order_share).window_value,Share of orders with a promotion code: window value.,Built
 customer_features,promotion_order_share_direction,string,N,none,indicator,customer_signal_change (promotion_order_share).direction,"Share of orders with a promotion code: direction (new, rising, stable, declining, stopped).",Built
+customer_features,late_order_share_baseline,number,N,none,indicator,customer_signal_change (late_order_share).baseline_value,Share of orders placed late at night (local time): baseline value.,Built
+customer_features,late_order_share_window,number,N,none,indicator,customer_signal_change (late_order_share).window_value,Share of orders placed late at night (local time): window value.,Built
+customer_features,late_order_share_direction,string,N,none,indicator,customer_signal_change (late_order_share).direction,"Share of orders placed late at night (local time): direction (new, rising, stable, declining, stopped).",Built
+customer_features,weekend_order_share_baseline,number,N,none,indicator,customer_signal_change (weekend_order_share).baseline_value,Share of orders placed at the weekend (local time): baseline value.,Built
+customer_features,weekend_order_share_window,number,N,none,indicator,customer_signal_change (weekend_order_share).window_value,Share of orders placed at the weekend (local time): window value.,Built
+customer_features,weekend_order_share_direction,string,N,none,indicator,customer_signal_change (weekend_order_share).direction,"Share of orders placed at the weekend (local time): direction (new, rising, stable, declining, stopped).",Built
+customer_features,app_order_share_baseline,number,N,none,indicator,customer_signal_change (app_order_share).baseline_value,Share of orders placed in the app: baseline value.,Built
+customer_features,app_order_share_window,number,N,none,indicator,customer_signal_change (app_order_share).window_value,Share of orders placed in the app: window value.,Built
+customer_features,app_order_share_direction,string,N,none,indicator,customer_signal_change (app_order_share).direction,"Share of orders placed in the app: direction (new, rising, stable, declining, stopped).",Built
 customer_features,food_unit_price_baseline,number,N,none,indicator,customer_signal_change (food_unit_price).baseline_value,Average price per cookie / chocolate unit: baseline value.,Built
 customer_features,food_unit_price_window,number,N,none,indicator,customer_signal_change (food_unit_price).window_value,Average price per cookie / chocolate unit: window value.,Built
 customer_features,food_unit_price_direction,string,N,none,indicator,customer_signal_change (food_unit_price).direction,"Average price per cookie / chocolate unit: direction (new, rising, stable, declining, stopped).",Built

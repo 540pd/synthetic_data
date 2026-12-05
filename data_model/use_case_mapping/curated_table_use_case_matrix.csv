@@ -3,9 +3,10 @@ commerce,product,counter/support,counter/support,counter/support,counter/support
 commerce,product_claim,,,,counter/support,,,support,,,,2
 commerce,sales_order,counter/support,counter/support,counter/support,counter/support,counter/support,counter/support,counter/support,counter/support,counter/support,counter/support,10
 commerce,sales_order_line,counter/support,counter/support,counter/support,counter/support,counter/support,counter/support,support,counter,counter,support,10
+customer,login,,,,,,,,,,support,1
 customer,profile_attribute,support,,support,support,support,support,support,,,support,7
 engagement,digital_event,counter/support,support,counter/support,support,support,counter/support,support,counter/support,counter/support,support,10
-engagement,digital_session,support,,counter/support,support,,support,,support,,,5
+engagement,digital_session,support,,counter/support,support,,support,,support,,support,6
 engagement,service_case,support,support,,support,counter/support,support,support,counter/support,support,support,9
 intelligence,search_interest_theme_monthly,support,support,support,support,support,support,support,,,,7
 intelligence,social_theme_monthly,support,support,,support,support,support,,,,,5

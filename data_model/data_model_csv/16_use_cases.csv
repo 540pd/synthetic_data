@@ -8,4 +8,4 @@ HS06,A niche behaviour is becoming normal,Social or cultural normalization,UN10 
 HS07,Tradition is adapting,Routine or occasion shift,UN07 Legacy & Continuity,AU08 Legacy Elevation,5,3,2,,hs07_tradition_keepers,P21 (positive); P38 (positive); P39 (positive)
 HS08,An aspiration is hard to sustain,Emerging identity or aspiration,UN08 Renewal & Reignition,AU06 Recommitment / Restart,7,0,4,,hs08_restarters,P06 (positive); P07 (negative control); P08 (negative control); P40 (positive); P41 (positive)
 HS09,A trade-off is preventing commitment,Unresolved tension,UN09 Ambivalence Resolution,AU04 Sufficiency Assurance,6,2,2,,hs09_undecided_comparers,P13 (positive); P42 (positive); P43 (positive)
-HS10,A life transition changes category expectations,Changing priority,UN03 Timing & Readiness,AU15 Maturity Reframe,3,1,1,HS10_PROFILE_LIFE_STAGE_CHANGE,hs10_life_stage_shifters,P14 (positive)
+HS10,A life transition changes category expectations,Changing priority,UN03 Timing & Readiness,AU15 Maturity Reframe,7,4,2,HS10_PROFILE_LIFE_STAGE_CHANGE,hs10_life_stage_shifters,P14 (positive); P44 (positive); P45 (positive)

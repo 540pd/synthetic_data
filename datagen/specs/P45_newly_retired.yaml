@@ -1,0 +1,74 @@
+# P45 Newly Retired - HS10 positive
+# Oreo family packs ordered in the app at the weekend or late in the evening, after the working week. They retire in
+# August: Oreo stays, but it becomes a regular pack ordered on the website on a weekday morning; they start opening the
+# brand newsletter, and ask care whether there are smaller packs for two.
+profile_id: P45
+name: Newly Retired
+use_case: HS10
+role: positive
+understanding_need: UN03
+brand_act: AU15
+
+users:
+  count: 5
+  personas: [loyal_premium_buyer, brand_advocate, promotion_driven_family_shopper, loyal_premium_buyer, brand_advocate]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2019-01-01, 2023-06-30]
+  loyalty: {tiers: [silver, gold], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [desktop, mobile]
+
+profile_attributes:
+  household:                             # before the transition
+    - [couple, 2, pre_retirement]
+  life_stage_change: {household: [couple, 2, retired], updated: M-3}
+  preferred_category: [cookies]
+
+seasonal_effects: {mothers_day: 0.0}
+min_days_between_orders: 7
+
+phases:
+  baseline:                              # May-Jul: weekend / late-evening app orders after the working week
+    orders_per_month: [2, 2]
+    channel_mix: {app: 0.9, web: 0.1}
+    order_weekdays: [5, 6]
+    order_hours: [21, 22, 23]
+    basket:
+      - {skus: [OREO-ORG-FAM-18P12OZ], qty: [1, 2]}
+    browse_sessions_per_month: [0, 1]
+    traffic: {organic: 0.6, none: 0.4}
+  window: &retired                       # Aug-Oct: weekday-morning web orders; the newsletter opened
+    orders_per_month: [2, 2]
+    channel_mix: {web: 0.9, app: 0.1}
+    order_weekdays: [0, 1, 2, 3, 4]
+    order_hours: [9, 10, 11]
+    basket:
+      - {skus: [OREO-ORG-REG-13P29OZ], qty: [1, 1]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {occasion_ideas: 0.6, indulgence_treats: 0.4}
+    pages_per_explore: [1, 1]
+    traffic: {email: 0.9, none: 0.1}
+  current: *retired
+
+care:                                    # "are there smaller packs for two?"
+  - {phase: window, reason: question_price, product: window}
+
+constraints:
+  baseline.weekend_orders: ">= 5"
+  window.weekend_orders: "== 0"                          # HS10_ORD_WEEKDAY_SHIFT
+  baseline.late_orders: ">= 5"
+  window.late_orders: "== 0"                             # HS10_ORD_HOUR_SHIFT
+  baseline.category_orders.cookies: ">= 5"
+  window.category_orders.cookies: ">= 5"                 # HS10_ORD_CATEGORY_KEPT
+  window.promotion_orders: "== 0"
+
+expect:
+  must_trigger: [HS10_PROFILE_LIFE_STAGE_CHANGE, HS10_ORD_CATEGORY_KEPT, HS10_ORD_WEEKDAY_SHIFT, HS10_ORD_HOUR_SHIFT]
+  must_not: [HS10_COUNTER_CATEGORY_EXIT, HS10_COUNTER_PROMO_LED]
+  identity_tolerance: {HS10_CARE_FIT_QUESTIONS: 0.2}
+  golden: {hs10_status: supported, need_state.primary_use_case: HS10}

@@ -477,6 +477,42 @@
       "used_by": "HS02;HS04"
     },
     {
+      "indicator_code": "late_order_share",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "share",
+      "formula": "sum(late_orders) / sum(orders)",
+      "threshold": "0.25",
+      "min_denominator": "3",
+      "seasonal_adjust": "false",
+      "description": "Share of orders placed late at night (local time)",
+      "used_by": "HS10"
+    },
+    {
+      "indicator_code": "weekend_order_share",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "share",
+      "formula": "sum(weekend_orders) / sum(orders)",
+      "threshold": "0.25",
+      "min_denominator": "3",
+      "seasonal_adjust": "false",
+      "description": "Share of orders placed at the weekend (local time)",
+      "used_by": "HS10"
+    },
+    {
+      "indicator_code": "app_order_share",
+      "source_domain": "commerce",
+      "source_table": "customer_purchase_monthly",
+      "value_type": "share",
+      "formula": "sum(app_orders) / sum(orders)",
+      "threshold": "0.25",
+      "min_denominator": "3",
+      "seasonal_adjust": "false",
+      "description": "Share of orders placed in the app",
+      "used_by": "HS10"
+    },
+    {
       "indicator_code": "beginner_content_views",
       "source_domain": "engagement",
       "source_table": "customer_web_activity_monthly",

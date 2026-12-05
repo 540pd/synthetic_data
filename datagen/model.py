@@ -119,6 +119,7 @@ class Phase(Strict):
     anonymous: bool = False                    # visits in this phase are not logged in (the browser is linked later)
     order_weekdays: list[int] = []             # local weekdays orders fall on (0 = Monday), e.g. [3, 4] for Thu/Fri (empty = any)
     active_months: list[str] = []              # e.g. [M-6, M-5]: only these months of the phase have orders or visits (empty = all)
+    order_hours: list[int] = []                # local hours orders are placed in, e.g. [22, 23, 0, 1] (empty = the usual rhythm)
     order_months: list[str] = []               # e.g. [M-1]: orders only in these months; visits go on in the others (a lapse, HS08)
     occasions: list[str] = []                  # explore pages are drawn from these occasions only (catalog.CONTENT occasion)
     browse_skus: list[str] = []                # browse visits view these SKUs only (default: any SKU)

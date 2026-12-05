@@ -24,7 +24,8 @@
       "HS04": "the shift is to sourcing claims (values entering choice); both are reported when both are supported",
       "HS09": "repeated cart adds without buying: an unresolved trade-off, not a settled new mix",
       "HS06": "better-for-you adoption led by wellness content: a niche behaviour normalising",
-      "HS07": "a ritual kept while its claims change (compatibility, convenience, price): tradition adapting"
+      "HS07": "a ritual kept while its claims change (compatibility, convenience, price): tradition adapting",
+      "HS10": "a recorded life transition explains the smaller packs and the change in how the category is bought"
     }
   },
   "HS02": {
@@ -149,7 +150,7 @@
     "strength_note": "the larger claim-share shift; 0.6 beyond the baseline = 1, capped",
     "neighbours": {
       "HS02": "the established family pack declines with the brand kept: the ritual itself no longer fits",
-      "HS10": "a recorded life-stage change",
+      "HS10": "a recorded life transition changes when and how the category is bought, not a ritual's claims",
       "HS05": "the favourite itself is being reconsidered",
       "HS09": "alternatives compared without settling"
     }
@@ -196,6 +197,30 @@
       "HS01": "treats are bought alongside the alternative: the tension is resolved by buying",
       "HS05": "the attachment to a favourite holds in content",
       "HS08": "lifestyle engagement holds while buying lapses: a restart, not a trade-off"
+    }
+  },
+  "HS10": {
+    "brief": "use_case/HS10_customer_mapping.md",
+    "groups": {
+      "M1": "A change in responsibilities: life stage changed, household updated, or a suitability question to care",
+      "M2": "The familiar category stays: favourite-category orders at least half of the baseline",
+      "M3": "Engagement moves across time or channel: late-night, weekend or app share of orders moves by 0.3"
+    },
+    "candidate_groups": [
+      "M1",
+      "M3"
+    ],
+    "candidate_note": "CQ 10: a transition, and engagement with the category moving across time or channel",
+    "strength_indicators": {
+      "late_order_share": 0.6,
+      "weekend_order_share": -0.6,
+      "app_order_share": 0.6
+    },
+    "strength_note": "late-night or app share up, or weekend share down, by 0.6 = 1, capped",
+    "neighbours": {
+      "HS07": "a ritual adapts to a new circumstance: the occasion and its claims are the focus",
+      "HS02": "a pack format changes with the brand kept, without a transition",
+      "HS08": "buying lapses and restarts while brand and lifestyle engagement hold"
     }
   }
 }

@@ -36,6 +36,9 @@ food_unit_price,commerce,customer_purchase_monthly,share,sum(food_spend) / sum(f
 theme_views_values,engagement,customer_content_theme_monthly,count,sum(content_views where signal_theme = values),2,,false,Sourcing / sustainability content views,HS04
 spend_total,commerce,customer_purchase_monthly,count,sum(spend),10,,true,Spend (order currency),HS04
 promotion_order_share,commerce,customer_purchase_monthly,share,sum(promotion_orders) / sum(orders),0.25,3,false,Share of orders with a promotion code,HS02;HS04
+late_order_share,commerce,customer_purchase_monthly,share,sum(late_orders) / sum(orders),0.25,3,false,Share of orders placed late at night (local time),HS10
+weekend_order_share,commerce,customer_purchase_monthly,share,sum(weekend_orders) / sum(orders),0.25,3,false,Share of orders placed at the weekend (local time),HS10
+app_order_share,commerce,customer_purchase_monthly,share,sum(app_orders) / sum(orders),0.25,3,false,Share of orders placed in the app,HS10
 beginner_content_views,engagement,customer_web_activity_monthly,count,sum(beginner_content_views),2,,false,Beginner-level content views,HS08;HS03
 order_gap_return,commerce,customer_purchase_monthly,count,"gap_return(orders, 2)",1,,false,"Orders before, 2+ empty months, then an order in the window (1 = yes)",HS08
 avg_order_value,commerce,customer_purchase_monthly,ratio,sum(spend) / sum(orders),5,1,false,Average order value,HS08

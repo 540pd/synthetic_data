@@ -3,23 +3,23 @@
   "stage": "identity",
   "tables": {
     "customer_identity_map": {
-      "rows": 4930,
+      "rows": 5093,
       "quarantined": 0,
       "file": "data/curated/customer/customer_identity_map.csv",
       "by_source": {
-        "None:None": 4930
+        "None:None": 5093
       },
       "sparse_columns": [],
       "fill_rate": {
         "id_namespace": 1.0,
         "id_value": 1.0,
         "id_type": 1.0,
-        "customer_id": 0.991,
+        "customer_id": 0.992,
         "resolution_status": 1.0,
         "is_anchor": 1.0,
         "match_rule": 1.0,
-        "match_confidence": 0.991,
-        "resolution_path": 0.996,
+        "match_confidence": 0.992,
+        "resolution_path": 0.997,
         "observed_in": 1.0,
         "observation_count": 1.0,
         "first_seen_at": 1.0,
@@ -27,11 +27,11 @@
       }
     },
     "customer_registry": {
-      "rows": 328,
+      "rows": 338,
       "quarantined": 0,
       "file": "data/curated/customer/customer_registry.csv",
       "by_source": {
-        "None:None": 328
+        "None:None": 338
       },
       "sparse_columns": [],
       "fill_rate": {
@@ -47,15 +47,15 @@
       }
     },
     "identity_link": {
-      "rows": 7344,
+      "rows": 7586,
       "quarantined": 0,
       "file": "data/curated/_identity/identity_link.csv",
       "by_source": {
-        "pega:service_request": 442,
-        "salesforce:Contact": 1328,
-        "salesforce:Order": 2023,
-        "salesforce:User": 644,
-        "web_analytics:event": 2907
+        "pega:service_request": 460,
+        "salesforce:Contact": 1370,
+        "salesforce:Order": 2084,
+        "salesforce:User": 664,
+        "web_analytics:event": 3008
       },
       "sparse_columns": [],
       "fill_rate": {
@@ -67,18 +67,18 @@
         "source_object": 1.0,
         "source_record_id": 1.0,
         "as_of_date": 1.0,
-        "customer_id": 0.994,
+        "customer_id": 0.995,
         "is_anchor": 1.0,
         "match_rule": 1.0,
-        "match_confidence": 0.994,
-        "linked_via": 0.9,
+        "match_confidence": 0.995,
+        "linked_via": 0.901,
         "first_seen_at": 1.0
       }
     }
   },
   "identity_status": {
-    "resolved": 4878,
-    "unresolved": 42,
+    "resolved": 5042,
+    "unresolved": 41,
     "anonymous_anchor": 10
   },
   "load_notes": {}

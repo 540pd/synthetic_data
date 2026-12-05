@@ -104,7 +104,8 @@ def event_days(keys, d0: date, d1: date) -> list[date]:
 
 
 def pick_datetime(rng, kind: str, d0: date, d1: date, tz: str, avoid: list[date] = (), min_gap_days: int = 0,
-                  last_utc: date | None = None, only_days: list[date] | None = None, exclude_days=()) -> datetime:
+                  last_utc: date | None = None, only_days: list[date] | None = None, exclude_days=(),
+                  only_hours: list[int] | None = None) -> datetime:
     """A UTC datetime whose local day and hour follow the weekly / daily rhythm and the holiday calendar.
 
     Days within min_gap_days of a date in `avoid` are excluded (replenishment spacing); the UTC result never falls after
@@ -118,6 +119,9 @@ def pick_datetime(rng, kind: str, d0: date, d1: date, tz: str, avoid: list[date]
         hours = HOUR[kind][:]
         if d.weekday() >= 5:
             hours = [hours[0]] + hours[:-1] if WEEKEND_HOURS_SHIFT else hours
+        if only_hours:                                       # a phase that orders at set local hours (HS10)
+            hours = [x if i in only_hours else 0 for i, x in enumerate(hours)]
+            hours = hours if sum(hours) else [1 if i in only_hours else 0 for i in range(24)]
         h = int(rng.choice(24, p=[x / sum(hours) for x in hours]))
         local = datetime.combine(d, time(h, int(rng.integers(0, 60)), int(rng.integers(0, 60))))
         utc = local_to_utc(local, tz)

@@ -1643,7 +1643,7 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 <a id="hs08"></a>
 ## HS08 — An aspiration is hard to sustain
 
-**Signal type:** Emerging identity or aspiration · **Understanding need:** UN08 Renewal & Reignition · **Brand act:** AU06 Recommitment / Restart · **Audience:** hs08_restarters (14 customers) · **Seeded profiles:** P06 (positive); P07 (negative control); P08 (negative control); P40 (positive); P41 (positive)
+**Signal type:** Emerging identity or aspiration · **Understanding need:** UN08 Renewal & Reignition · **Brand act:** AU06 Recommitment / Restart · **Audience:** hs08_restarters (11 customers) · **Seeded profiles:** P06 (positive); P07 (negative control); P08 (negative control); P40 (positive); P41 (positive)
 
 **In plain words (P06 profile spec):** Built a serum routine, fell off it for two months, and comes back through beginner routine content with a smaller, simpler serum - at full price.
 
@@ -1999,7 +1999,7 @@ Market US, 2026-10, categories the customer bought (cookies):
 <a id="hs10"></a>
 ## HS10 — A life transition changes category expectations
 
-**Signal type:** Changing priority · **Understanding need:** UN03 Timing & Readiness · **Brand act:** AU15 Maturity Reframe · **Audience:** hs10_life_stage_shifters (10 customers) · **Seeded profiles:** P14 (positive)
+**Signal type:** Changing priority · **Understanding need:** UN03 Timing & Readiness · **Brand act:** AU15 Maturity Reframe · **Audience:** hs10_life_stage_shifters (17 customers) · **Seeded profiles:** P14 (positive); P44 (positive); P45 (positive)
 
 **In plain words (P14 profile spec):** A new baby (young professional couple -> new-parent family of three, recorded in August) changes what the familiar categories are for: single indulgent bars and age-care serum give way to wellness family packs and SPF50, and the content they read moves to nutrition and portions.
 
@@ -2008,10 +2008,18 @@ Market US, 2026-10, categories the customer bought (cookies):
 | Evidence | Kind | What it looks for | Curated table (columns) it reads |
 | --- | --- | --- | --- |
 | HS10_PROFILE_LIFE_STAGE_CHANGE | core | A recorded life transition | profile_attribute(life_stage) |
-| HS10_ORD_BASKET_SHIFT | core | The category and tier mix changes after the transition | product(category; indulgence_tier; pack_size; product_id); sales_order(order_status; order_type; return_reason); sales_order_line(ordered_product_id; quantity) |
-| HS10_WEB_CONTENT_SHIFT | core | Content interests move with the transition | digital_event(content_group; content_topic; event_type) |
+| HS10_PROFILE_HOUSEHOLD_UPDATED | core | Household details re-captured in the window: a change in who they buy for | profile_attribute(household_size) |
+| HS10_CARE_SUITABILITY_QUESTIONS | core | Questions to care about whether familiar products suit the new household (a young child, allergens, sensitive skin) | service_case(case_type; customer_id; opened_at; reason_category) |
+| HS10_ORD_CATEGORY_KEPT | core | The familiar category stays: orders in the baseline favourite category at least half of the baseline | product(category; product_id); sales_order(order_status; order_type; ordered_at); sales_order_line(ordered_product_id; quantity) |
+| HS10_ORD_HOUR_SHIFT | core | Engagement moves across the day: the share of late-night orders (local 21:00-05:59) moves by 0.3 or more | login(time_zone); sales_order(order_id; order_status; order_type; ordered_at) |
+| HS10_ORD_WEEKDAY_SHIFT | core | Engagement moves across the week: the share of weekend orders moves by 0.3 or more | login(time_zone); sales_order(order_id; order_status; order_type; ordered_at) |
+| HS10_ORD_CHANNEL_SHIFT | core | Engagement moves across channels: the share of app orders moves by 0.3 or more | sales_order(order_id; order_status; order_type; sales_channel) |
+| HS10_ORD_BASKET_SHIFT | supporting | The category and tier mix changes after the transition | product(category; indulgence_tier; pack_size; product_id); sales_order(order_status; order_type; return_reason); sales_order_line(ordered_product_id; quantity) |
+| HS10_WEB_CONTENT_SHIFT | supporting | Content interests move with the transition | digital_event(content_group; content_topic; event_type) |
+| HS10_WEB_CAMPAIGN_RESPONSE_SHIFT | supporting | Campaign response changes: visits from the brand's own campaigns start or stop | digital_session(campaign) |
+| HS10_CARE_FIT_QUESTIONS | supporting | A question to care about whether familiar products still fit (pack size, how long it keeps, value) | service_case(case_type; reason_category) |
 | HS10_COUNTER_CATEGORY_EXIT | counter | The customer leaves rather than adapts | sales_order(order_id; order_status; order_type) |
-| HS10_CARE_SUITABILITY_QUESTIONS | supporting | Questions to care about whether familiar products suit the new household (a young child, allergens, sensitive skin) | service_case(case_type; customer_id; opened_at; reason_category) |
+| HS10_COUNTER_PROMO_LED | counter | The timing change is promotion-led: at least half of the window orders carry a promotion | sales_order(order_id; order_status; order_type; promotion_code) |
 
 ### HS10 customer 1: Ms. Nicole Adams — `cus_608208e6979150d3bf79cd7eb25fde6d`
 
@@ -2029,10 +2037,10 @@ Market US, 2026-10, categories the customer bought (cookies):
 | Lives in | Denver, CO 80202, US | contact_point |
 | Email | nicole.adams.p1401@example.com | contact_point |
 | Phone | +13035556401 | contact_point |
-| Web login | nicole.adams.p1401@example.com.cpgdemo; registered 2023-05-18; last login 2026-11-23; America/Denver | login |
+| Web login | nicole.adams.p1401@example.com.cpgdemo; registered 2023-05-18; last login 2026-11-16; America/Denver | login |
 | Loyalty | cpg_demo_rewards active, tier gold, 14919 points, enrolled 2023-07-12 | loyalty_membership |
 | Consent opt-in / opt-out | all/marketing, web/advertising, web/analytics, web/personalization / - | consent |
-| Identifiers linked | 13 (email ×1, phone ×2, salesforce.contact_id ×1, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×1, web.ga_client_id ×1, web.transaction_id ×4, web.user_id ×1); browsers 1 | customer_identity_map |
+| Identifiers linked | 12 (email ×1, phone ×2, salesforce.contact_id ×1, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×2, web.ga_client_id ×2, web.transaction_id ×1, web.user_id ×1); browsers 2 | customer_identity_map |
 
 **What they declared** (profile_attribute)
 
@@ -2049,49 +2057,53 @@ Market US, 2026-10, categories the customer bought (cookies):
 
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
-| Orders | 6 | 8 |
-| Spend (sales_order.total_amount) | 148.75 | 55.15 |
-| Units | 11 | 10 |
-|   channel: app | 4 | 4 |
-|   channel: customer_care | 1 | 1 |
-|   channel: web | 1 | 3 |
-|   units with a product claim | 11 | 10 |
-|   units – beauty / not_applicable / single | 4 | 1 |
-|   units – chocolate / indulgent / single | 7 | 2 |
+| Orders | 7 | 7 |
+| Spend (sales_order.total_amount) | 55.75 | 103.40 |
+| Units | 9 | 17 |
+|   channel: app | 5 | 7 |
+|   channel: customer_care | 1 | 0 |
+|   channel: web | 1 | 0 |
+|   units with a product claim | 9 | 17 |
+|   units – beauty / not_applicable / single | 1 | 3 |
+|   units – chocolate / classic / sharing | 0 | 5 |
+|   units – chocolate / indulgent / single | 8 | 0 |
 |   units – cookies / better_for_you / family | 0 | 2 |
-|   units – cookies / better_for_you / mini | 0 | 4 |
-|   units – cookies / indulgent / mini | 0 | 1 |
-| Web sessions (digital_session) | 4 | 7 |
-|   returning sessions | 3 | 7 |
-|   content views: indulgence | 2 | 1 |
-|   content views: nutrition | 0 | 3 |
+|   units – cookies / better_for_you / mini | 0 | 5 |
+|   units – cookies / indulgent / mini | 0 | 2 |
+| Web sessions (digital_session) | 4 | 5 |
+|   returning sessions | 2 | 5 |
+|   content views: gifting | 1 | 2 |
+|   content views: indulgence | 3 | 0 |
+|   content views: nutrition | 0 | 5 |
 |   content views: portion | 0 | 1 |
-|   content views: self_care | 2 | 0 |
-|   product views | 4 | 5 |
-|   cart adds | 2 | 5 |
-|   web purchases | 1 | 3 |
+|   content views: self_care | 1 | 0 |
+|   product views | 3 | 3 |
+|   cart adds | 1 | 0 |
+|   web purchases | 1 | 0 |
 | Service cases (service_case) | 1 | 1 |
-|   complaint: delivery | 1 | 0 |
+|   complaint: quality | 1 | 0 |
 |   enquiry: suitability | 0 | 1 |
 
 **Window timeline** (Aug–Oct 2026: orders, social-post visits, content read, searches, service cases)
 
 | When | Curated table | What happened |
 | --- | --- | --- |
-| 2026-08-07 | service_case | enquiry via web_form – suitability/suitability_allergens: "Hi there. Does the CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz contain nuts? We have a toddler now." → information (resolved) |
-| 2026-08-13 | sales_order / line | Order 14000068: 1× belVita Blueberry Breakfast Biscuits, 12 Packs (4 per Pack), 21.12 oz [better_for_you, family, slow_release_carbs/wholegrain] (app, 8.48 USD) |
-| 2026-08-16 | sales_order / line | Order 14000072: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 4.97 USD) |
-| 2026-08-18 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
-| 2026-09-02 | digital_event | Read nutrition content "portion" /nutrition/what-is-in-a-serving |
-| 2026-09-04 | sales_order / line | Order 14000089: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar]; 1× Neutrogena Ultra Sheer Dry-Touch Sunscreen SPF 55, 3 fl oz [not_applicable, single, non_greasy/spf_55/water_resistant] (web, 13.37 USD) |
-| 2026-09-16 | sales_order / line | Order 14000100: 1× belVita Blueberry Breakfast Biscuits, 12 Packs (4 per Pack), 21.12 oz [better_for_you, family, slow_release_carbs/wholegrain] (app, 8.48 USD) |
-| 2026-09-19 | sales_order / line | Order 14000102: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (web, 4.97 USD) |
-| 2026-09-20 | sales_order / line | Order 14900008: -1× belVita Blueberry Breakfast Biscuits, 12 Packs (4 per Pack), 21.12 oz [better_for_you, family, slow_release_carbs/wholegrain] (customer_care, -8.48 USD) |
-| 2026-10-10 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
-| 2026-10-14 | sales_order / line | Order 14000119: 1× belVita Blueberry Breakfast Biscuits, 12 Packs (4 per Pack), 21.12 oz [better_for_you, family, slow_release_carbs/wholegrain]; 2× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate] (app, 14.42 USD) |
-| 2026-10-23 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
-| 2026-10-23 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
-| 2026-10-28 | sales_order / line | Order 14000132: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar]; 1× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (web, 8.94 USD) |
+| 2026-08-03 | digital_event | Read nutrition content "portion" /nutrition/chocolate-portion-guide |
+| 2026-08-03 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
+| 2026-08-12 | sales_order / line | Order 14000066: 1× belVita Blueberry Breakfast Biscuits, 12 Packs (4 per Pack), 21.12 oz [better_for_you, family, slow_release_carbs/wholegrain]; 1× CADBURY DAIRY MILK Roast Almond Milk Chocolate Candy Bars, 2 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (app, 14.17 USD) |
+| 2026-08-21 | sales_order / line | Order 14000074: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 4.97 USD) |
+| 2026-09-02 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
+| 2026-09-05 | sales_order / line | Order 14000090: 1× belVita Blueberry Breakfast Biscuits, 12 Packs (4 per Pack), 21.12 oz [better_for_you, family, slow_release_carbs/wholegrain]; 1× Neutrogena Ultra Sheer Dry-Touch Sunscreen SPF 55, 3 fl oz [not_applicable, single, non_greasy/spf_55/water_resistant] (app, 16.88 USD) |
+| 2026-09-11 | sales_order / line | Order 14000096: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar]; 1× Neutrogena Ultra Sheer Dry-Touch Sunscreen SPF 55, 3 fl oz [not_applicable, single, non_greasy/spf_55/water_resistant]; 1× CADBURY DAIRY MILK Roast Almond Milk Chocolate Candy Bars, 2 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (app, 19.06 USD) |
+| 2026-09-22 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
+| 2026-09-22 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
+| 2026-09-28 | sales_order / line | Order 14000111: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar]; 1× Neutrogena Ultra Sheer Dry-Touch Sunscreen SPF 55, 3 fl oz [not_applicable, single, non_greasy/spf_55/water_resistant]; 1× CADBURY DAIRY MILK Roast Almond Milk Chocolate Candy Bars, 2 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (app, 19.06 USD) |
+| 2026-10-03 | sales_order / line | Order 14000117: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar]; 1× CADBURY DAIRY MILK Roast Almond Milk Chocolate Candy Bars, 2 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (app, 10.66 USD) |
+| 2026-10-07 | service_case | enquiry via web_form – suitability/suitability_allergens: "Good morning. Is the CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz safe for a baby's sensitive skin?" → information (resolved) |
+| 2026-10-25 | sales_order / line | Order 14000129: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar]; 1× CADBURY DAIRY MILK Roast Almond Milk Chocolate Candy Bars, 2 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa]; 2× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (app, 18.6 USD) |
+| 2026-10-29 | digital_event | Read occasions content "gifting" (sharing) /occasions/sharing-boxes |
+| 2026-10-29 | digital_event | Read occasions content "gifting" (gifting) /occasions/gift-ideas |
+| 2026-10-30 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
 
 **Market context** (search_interest_theme_monthly, social_theme_monthly)
 
@@ -2145,10 +2157,10 @@ Market US, 2026-10, categories the customer bought (beauty, chocolate, cookies):
 | Lives in | Miami, FL 33131, US | contact_point |
 | Email | abigail.pacheco.p1402@example.com | contact_point |
 | Phone | +13055556402 | contact_point |
-| Web login | abigail.pacheco.p1402@example.com.cpgdemo; registered 2023-11-13; last login 2026-11-15; America/New_York | login |
+| Web login | abigail.pacheco.p1402@example.com.cpgdemo; registered 2023-11-13; last login 2026-11-18; America/New_York | login |
 | Loyalty | cpg_demo_rewards active, tier silver, 2802 points, enrolled 2023-11-07 | loyalty_membership |
 | Consent opt-in / opt-out | all/marketing, web/analytics, web/personalization / web/advertising | consent |
-| Identifiers linked | 14 (email ×1, phone ×2, salesforce.contact_id ×1, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×2, web.ga_client_id ×2, web.transaction_id ×3, web.user_id ×1); browsers 2 | customer_identity_map |
+| Identifiers linked | 11 (email ×1, phone ×2, salesforce.contact_id ×1, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×2, web.ga_client_id ×2, web.user_id ×1); browsers 2 | customer_identity_map |
 
 **What they declared** (profile_attribute)
 
@@ -2166,44 +2178,40 @@ Market US, 2026-10, categories the customer bought (beauty, chocolate, cookies):
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
 | Orders | 6 | 7 |
-| Spend (sales_order.total_amount) | 125.67 | 54.56 |
-| Units | 13 | 10 |
-|   channel: app | 3 | 7 |
-|   channel: web | 3 | 0 |
-|   units with a product claim | 13 | 10 |
+| Spend (sales_order.total_amount) | 119.73 | 98.69 |
+| Units | 11 | 17 |
+|   channel: app | 6 | 7 |
+|   units with a product claim | 11 | 17 |
 |   units – beauty / not_applicable / single | 3 | 2 |
-|   units – chocolate / indulgent / single | 10 | 1 |
-|   units – cookies / better_for_you / mini | 0 | 7 |
-| Web sessions (digital_session) | 6 | 4 |
-|   returning sessions | 4 | 4 |
-|   content views: gifting | 1 | 0 |
-|   content views: indulgence | 3 | 1 |
-|   content views: nutrition | 0 | 2 |
-|   content views: portion | 0 | 3 |
-|   product views | 6 | 1 |
-|   cart adds | 4 | 0 |
-|   web purchases | 3 | 0 |
-| Service cases (service_case) | 0 | 1 |
-|   enquiry: suitability | 0 | 1 |
+|   units – chocolate / classic / sharing | 0 | 6 |
+|   units – chocolate / indulgent / single | 8 | 2 |
+|   units – cookies / better_for_you / family | 0 | 2 |
+|   units – cookies / better_for_you / mini | 0 | 5 |
+| Web sessions (digital_session) | 3 | 4 |
+|   returning sessions | 1 | 4 |
+|   content views: gifting | 0 | 1 |
+|   content views: indulgence | 2 | 0 |
+|   content views: portion | 0 | 5 |
+|   content views: self_care | 2 | 0 |
+|   product views | 2 | 3 |
 
 **Window timeline** (Aug–Oct 2026: orders, social-post visits, content read, searches, service cases)
 
 | When | Curated table | What happened |
 | --- | --- | --- |
-| 2026-08-16 | sales_order / line | Order 14000071: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 4.97 USD) |
-| 2026-08-20 | sales_order / line | Order 14000076: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 4.97 USD) |
-| 2026-08-21 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
-| 2026-08-29 | sales_order / line | Order 14000085: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 4.97 USD) |
-| 2026-09-13 | sales_order / line | Order 14000099: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 4.97 USD) |
-| 2026-09-20 | digital_event | Read nutrition content "nutrition" /nutrition/cookies-nutrition |
-| 2026-09-20 | digital_event | Read nutrition content "portion" /nutrition/chocolate-portion-guide |
-| 2026-09-26 | sales_order / line | Order 14000108: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar] (app, 4.97 USD) |
-| 2026-10-02 | sales_order / line | Order 14000112: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar]; 1× Neutrogena Ultra Sheer Dry-Touch Sunscreen SPF 55, 3 fl oz [not_applicable, single, non_greasy/spf_55/water_resistant] (app, 13.37 USD) |
-| 2026-10-07 | service_case | enquiry via chat – suitability/suitability_allergens: "Quick question: is the CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz suitable for young children? Thanks." → information (resolved) |
-| 2026-10-23 | sales_order / line | Order 14000127: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar]; 1× Neutrogena Ultra Sheer Dry-Touch Sunscreen SPF 55, 3 fl oz [not_applicable, single, non_greasy/spf_55/water_resistant]; 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate] (app, 16.34 USD) |
-| 2026-10-24 | digital_event | Read nutrition content "portion" /nutrition/what-is-in-a-serving |
-| 2026-10-26 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
-| 2026-10-26 | digital_event | Read nutrition content "portion" /nutrition/what-is-in-a-serving |
+| 2026-08-15 | sales_order / line | Order 14000070: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar]; 1× Neutrogena Ultra Sheer Dry-Touch Sunscreen SPF 55, 3 fl oz [not_applicable, single, non_greasy/spf_55/water_resistant] (app, 13.37 USD) |
+| 2026-08-24 | sales_order / line | Order 14000079: 1× belVita Blueberry Breakfast Biscuits, 12 Packs (4 per Pack), 21.12 oz [better_for_you, family, slow_release_carbs/wholegrain]; 1× CADBURY DAIRY MILK Roast Almond Milk Chocolate Candy Bars, 2 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (app, 14.17 USD) |
+| 2026-08-26 | digital_event | Read nutrition content "portion" /nutrition/what-is-in-a-serving |
+| 2026-08-29 | digital_event | Read nutrition content "portion" /nutrition/chocolate-portion-guide |
+| 2026-08-29 | sales_order / line | Order 14000083: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar]; 1× CADBURY DAIRY MILK Roast Almond Milk Chocolate Candy Bars, 2 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (app, 10.66 USD) |
+| 2026-09-12 | sales_order / line | Order 14000097: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar]; 1× CADBURY DAIRY MILK Roast Almond Milk Chocolate Candy Bars, 2 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (app, 10.66 USD) |
+| 2026-09-14 | digital_event | Read nutrition content "portion" /nutrition/chocolate-portion-guide |
+| 2026-09-14 | digital_event | Read nutrition content "portion" /nutrition/chocolate-portion-guide |
+| 2026-09-16 | sales_order / line | Order 14000102: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar]; 1× Neutrogena Ultra Sheer Dry-Touch Sunscreen SPF 55, 3 fl oz [not_applicable, single, non_greasy/spf_55/water_resistant]; 1× CADBURY DAIRY MILK Roast Almond Milk Chocolate Candy Bars, 2 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (app, 19.06 USD) |
+| 2026-10-12 | sales_order / line | Order 14000123: 1× belVita Blueberry Breakfast Biscuits, 12 Packs (4 per Pack), 21.12 oz [better_for_you, family, slow_release_carbs/wholegrain]; 1× CADBURY DAIRY MILK Roast Almond Milk Chocolate Candy Bars, 2 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa]; 2× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate] (app, 20.11 USD) |
+| 2026-10-18 | sales_order / line | Order 14000126: 1× OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz [better_for_you, mini, real_cocoa/zero_sugar]; 1× CADBURY DAIRY MILK Roast Almond Milk Chocolate Candy Bars, 2 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (app, 10.66 USD) |
+| 2026-10-20 | digital_event | Read occasions content "gifting" (gifting) /occasions/gift-ideas |
+| 2026-10-20 | digital_event | Read nutrition content "portion" /nutrition/what-is-in-a-serving |
 
 **Market context** (search_interest_theme_monthly, social_theme_monthly)
 
