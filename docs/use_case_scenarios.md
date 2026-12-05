@@ -17,7 +17,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS07 | Tradition is adapting | P21 Tradition Keeper, P38 Nut-Free Gathering, P39 Budget Birthday Baker | - | 20 / 0 / 0 | 20 |
 | HS08 | An aspiration is hard to sustain | P06 Restarter, P40 Gym Restarter, P41 Weekend Baker on a Break | P07 Drifting Away, P08 Seasonal Pauser | 20 / 0 / 0 | 11 |
 | HS09 | A trade-off is preventing commitment | P13 Undecided Comparer, P42 Gift Box or Everyday Treat, P43 Protein Bar or Treat, P50 Silent Weigher | - | 25 / 0 / 0 | 25 |
-| HS10 | A life transition changes category expectations | P14 Life-Stage Shifter, P44 Empty Nest, P45 Newly Retired, P51 Empty Nest, New Treat | - | 20 / 5 / 0 | 17 |
+| HS10 | A life transition changes category expectations | P14 Life-Stage Shifter, P44 Empty Nest, P45 Newly Retired, P51 Empty Nest, New Treat, P71 Quiet Empty Nester | P72 New Grandparent | 25 / 5 / 0 | 22 |
 
 ## HS01 — Indulgence is being renegotiated
 
@@ -46,7 +46,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=11.0; window(indulgent_orders)=6.0; window(indulgent_units)=12.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6727 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6843 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.6667 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=6.0; window(theme_views_balance)=6.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -89,7 +89,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=5.0; window(indulgent_orders)=7.0; window(indulgent_units)=16.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.7011 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.7127 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.8571 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=9.0; window(theme_views_balance)=3.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=1.0; window(care_suitability_questions)=0.0 | **yes** |
@@ -131,7 +131,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=10.0; window(indulgent_orders)=7.0; window(indulgent_units)=11.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3727 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3843 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.381 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=5.0; window(theme_views_balance)=1.0; window(theme_views_wellness)=1.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -174,7 +174,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=16.0; window(indulgent_orders)=7.0; window(indulgent_units)=25.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.4436 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.4552 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=1.0 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=6.0; window(theme_views_balance)=2.0; window(theme_views_wellness)=4.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -255,7 +255,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=8.0; window(indulgent_orders)=4.0; window(indulgent_units)=8.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.7636 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.7752 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=1.0; window(theme_views_balance)=4.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -298,7 +298,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=17.0; window(indulgent_orders)=4.0; window(indulgent_units)=6.0 | no |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.0207 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.0091 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=1.0 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=4.0; window(theme_views_balance)=3.0; window(theme_views_wellness)=3.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -335,7 +335,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=5.0; window(indulgent_orders)=5.0; window(indulgent_units)=7.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.1922 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.2038 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -350,9 +350,9 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS01_COUNTER_SUBSTITUTION | orders | counter | baseline(indulgent_units)=5.0; window(indulgent_units)=7.0; window(better_for_you_units)=0.0; baseline(bett... | no |
 | HS01_COUNTER_PROMO | orders | counter | window(promotion_order_share)=0.0 | no |
 
-- **What looks like the signal:** Continued treat-category purchasing rather than simple category exit; Continued treat-category purchasing; Growth in balance / mindful indulgence language with stable interest in treat occasions; Conversation combining enjoyment and balance rather than restriction.
-- **Result:** HS01 status **none**; need state none (-, confidence none); not in the use case's audience.
-- **Across the profile's 10 customers:** none 8, partial 2.
+- **What looks like the signal:** Continued treat-category purchasing rather than simple category exit; Changing pack mix: portion control gains share of treat buying; Continued treat-category purchasing; Growth in balance / mindful indulgence language with stable interest in treat occasions; Conversation combining enjoyment and balance rather than restriction.
+- **Result:** HS01 status **partial**; need state HS01 (partial, confidence low); not in the use case's audience.
+- **Across the profile's 10 customers:** none 6, partial 4.
 
 **Story (P17 Promo-Driven Family Shopper):** Buys family and sharing packs when FAMILY20 runs (holiday promotions), little in between, in both periods. Population baseline for the seasonal adjustment; the contrast case for promotion-explained change (HS02 later).
 
@@ -372,7 +372,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=3.0; window(indulgent_orders)=3.0; window(indulgent_units)=10.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.2364 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.2248 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=None | unknown |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -444,7 +444,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=12.0; window(indulgent_orders)=9.0; window(indulgent_units)=21.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.0969 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.1085 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -2556,6 +2556,77 @@ Status rules: **supported** needs core web and core order evidence and no counte
 - **Result:** HS10 status **partial**; need state HS10 (partial, confidence low); not in the use case's audience.
 - **Across the profile's 5 customers:** partial 5.
 
+**Story (P71 Quiet Empty Nester):** The youngest leaves home and the profile says so (empty nester, household of two). The weekend family shop in the app becomes late-evening weekday orders, still in the app, still Cadbury: the category keeps its place, its timing changes. Nothing said to care, no visits to the website.
+
+#### Example: P71 Quiet Empty Nester (positive), user 1
+
+- **Customer:** `cus_028e64e88d4b503ab54a557cf30efdb4` (source 00380000P71U001; persona loyal premium buyer; known customer, market US, top category chocolate, 6 orders and 0 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Orders in the most-bought baseline category (`favourite_category_orders`) | 5 | 6 | stable |
+| Share of orders placed late at night (local time) (`late_order_share`) | 0.2 | 1 | rising |
+| Orders (`orders_total`) | 5 | 6 | rising |
+| Share of orders placed at the weekend (local time) (`weekend_order_share`) | 1 | 0 | declining |
+| Share of orders placed in the app (`app_order_share`) | 1 | 1 | stable |
+| How far the basket mix moved (0 = same, 1 = nothing in common) (`basket_mix_shift`) | 0 | 0.45 | stable |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS10_PROFILE_LIFE_STAGE_CHANGE | profile | core | life_stage(window)=pre_retirement | **yes** |
+| HS10_PROFILE_HOUSEHOLD_UPDATED | profile | core | household_size(window)=2 | **yes** |
+| HS10_CARE_SUITABILITY_QUESTIONS | care | core | window(care_suitability_questions)=0 | no |
+| HS10_ORD_CATEGORY_KEPT | orders | core | baseline(favourite_category_orders)=5.0; window(favourite_category_orders)=6.0 | **yes** |
+| HS10_ORD_HOUR_SHIFT | orders | core | window(orders_total)=6.0; change(late_order_share)=0.8 | **yes** |
+| HS10_ORD_WEEKDAY_SHIFT | orders | core | window(orders_total)=6.0; change(weekend_order_share)=-1.0 | **yes** |
+| HS10_ORD_CHANNEL_SHIFT | orders | core | window(orders_total)=6.0; change(app_order_share)=0.0 | no |
+| HS10_ORD_BASKET_SHIFT | orders | supporting | window(basket_mix_shift)=0.45 | no |
+| HS10_WEB_CONTENT_SHIFT | web | supporting | window(content_mix_shift)=None | unknown |
+| HS10_WEB_CAMPAIGN_RESPONSE_SHIFT | web | supporting | direction(brand_campaign_sessions)=no_activity | unknown |
+| HS10_CARE_FIT_QUESTIONS | care | supporting | window(care_product_questions)=0 | no |
+| HS10_COUNTER_CATEGORY_EXIT | orders | counter | direction(orders_total)=rising | no |
+| HS10_COUNTER_PROMO_LED | orders | counter | window(promotion_order_share)=0.0 | no |
+
+- **Hidden signal in the data:** A recorded life transition; Household details re-captured in the window: a change in who they buy for; The familiar category stays: orders in the baseline favourite category at least half of the baseline; Engagement moves across the day: the share of late-night orders (local 21:00-05:59) moves by 0.3 or more; Engagement moves across the week: the share of weekend orders moves by 0.3 or more.
+- **Result:** HS10 status **supported**; need state HS10 (supported, confidence high); member of **Life-stage shifters** (`hs10_life_stage_shifters`), activatable, channels email; sms.
+- **Across the profile's 5 customers:** supported 5.
+
+**Story (P72 New Grandparent):** A first grandchild starts visiting at weekends. They ask care whether the snacks suit a toddler, and the weekday chocolate orders become weekend Oreo orders for the visits: a change in responsibilities and in timing - but the familiar chocolate does not keep its place (M1 by care + M3, no M2; no life stage recorded).
+
+#### Look-alike: P72 New Grandparent (ambiguous), user 1
+
+- **Customer:** `cus_d71595626b9f5820991d44e4c22a999a` (source 00380000P72U001; persona loyal premium buyer; known customer, market US, top category cookies, 5 orders and 0 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Suitability questions to care (children, allergens, sensitive skin) (`care_suitability_questions`) | 0 | 1 | new |
+| Orders in the most-bought baseline category (`favourite_category_orders`) | 6 | 0 | stopped |
+| Share of orders placed late at night (local time) (`late_order_share`) | 0.1667 | 0 | stable |
+| Orders (`orders_total`) | 6 | 5 | declining |
+| Share of orders placed at the weekend (local time) (`weekend_order_share`) | 0 | 1 | rising |
+| Share of orders placed in the app (`app_order_share`) | 1 | 1 | stable |
+| How far the basket mix moved (0 = same, 1 = nothing in common) (`basket_mix_shift`) | 0 | 0.8571 | rising |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS10_PROFILE_LIFE_STAGE_CHANGE | profile | core | life_stage(window)= | no |
+| HS10_PROFILE_HOUSEHOLD_UPDATED | profile | core | household_size(window)= | no |
+| HS10_CARE_SUITABILITY_QUESTIONS | care | core | window(care_suitability_questions)=1.0 | **yes** |
+| HS10_ORD_CATEGORY_KEPT | orders | core | baseline(favourite_category_orders)=6.0; window(favourite_category_orders)=0.0 | no |
+| HS10_ORD_HOUR_SHIFT | orders | core | window(orders_total)=5.0; change(late_order_share)=-0.1667 | no |
+| HS10_ORD_WEEKDAY_SHIFT | orders | core | window(orders_total)=5.0; change(weekend_order_share)=1.0 | **yes** |
+| HS10_ORD_CHANNEL_SHIFT | orders | core | window(orders_total)=5.0; change(app_order_share)=0.0 | no |
+| HS10_ORD_BASKET_SHIFT | orders | supporting | window(basket_mix_shift)=0.8571 | **yes** |
+| HS10_WEB_CONTENT_SHIFT | web | supporting | window(content_mix_shift)=None | unknown |
+| HS10_WEB_CAMPAIGN_RESPONSE_SHIFT | web | supporting | direction(brand_campaign_sessions)=no_activity | unknown |
+| HS10_CARE_FIT_QUESTIONS | care | supporting | window(care_product_questions)=0.0 | no |
+| HS10_COUNTER_CATEGORY_EXIT | orders | counter | direction(orders_total)=declining | no |
+| HS10_COUNTER_PROMO_LED | orders | counter | window(promotion_order_share)=0.0 | no |
+
+- **What looks like the signal:** Questions to care about whether familiar products suit the new household (a young child, allergens, sensitive skin); Engagement moves across the week: the share of weekend orders moves by 0.3 or more; The category and tier mix changes after the transition.
+- **Result:** HS10 status **partial**; need state HS10 (partial, confidence low); not in the use case's audience.
+- **Across the profile's 5 customers:** partial 5.
+
 
 ## Controls with no use case
 
@@ -2566,8 +2637,8 @@ These profiles look like several signals at once but should reach none of them: 
 Same products at the same rhythm in baseline and window; only the US calendar moves their basket (holiday items). Population baseline for the seasonal adjustment of the signal rules (step 4).
 
 - **Customer:** `cus_59c040a1fbf457ef8f17f9fa7749d48d` (source 00380000P16U001, user 1; known, top category chocolate)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS03_MARKET_ROUTINE_START, HS04_MARKET_VALUES_SEARCH, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_SOCIAL_TREAT_TALK_HOLDS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_MARKET_TRADITION, HS07_ORD_CONVENIENCE_SHIFT, HS07_ORD_RITUAL_KEPT, HS08_WEB_BRAND_HELD, HS09_WEB_PRODUCT_VIEWS_HELD, HS10_ORD_BASKET_SHIFT, HS10_ORD_CHANNEL_SHIFT, HS10_ORD_HOUR_SHIFT; counter: HS09_COUNTER_TREATS_CONTINUE
-- **Result:** LOYA active, HS09 counter; need state none (confidence none); in no audience.
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_ORD_PACK_MIX, HS01_SOCIAL_BALANCE_TALK, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS03_MARKET_ROUTINE_START, HS04_MARKET_VALUES_SEARCH, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_SOCIAL_TREAT_TALK_HOLDS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_MARKET_TRADITION, HS07_ORD_CONVENIENCE_SHIFT, HS07_ORD_RITUAL_KEPT, HS08_WEB_BRAND_HELD, HS09_WEB_PRODUCT_VIEWS_HELD, HS10_ORD_BASKET_SHIFT, HS10_ORD_CHANNEL_SHIFT, HS10_ORD_HOUR_SHIFT; counter: HS09_COUNTER_TREATS_CONTINUE
+- **Result:** LOYA active, HS01 partial, HS09 counter; need state HS01 (confidence low); in no audience.
 
 ### P17 Promo-Driven Family Shopper
 

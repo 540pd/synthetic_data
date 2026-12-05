@@ -1,0 +1,68 @@
+# P72 New Grandparent - HS10 candidate, thin evidence (level 6)
+# A first grandchild starts visiting at weekends. They ask care whether the snacks suit a toddler, and the weekday
+# chocolate orders become weekend Oreo orders for the visits: a change in responsibilities and in timing - but the
+# familiar chocolate does not keep its place (M1 by care + M3, no M2; no life stage recorded).
+profile_id: P72
+name: New Grandparent
+use_case: HS10
+role: ambiguous
+understanding_need: UN03
+brand_act: AU15
+
+users:
+  count: 5
+  personas: [loyal_premium_buyer, brand_advocate, loyal_premium_buyer, brand_advocate, loyal_premium_buyer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2019-06-01, 2023-12-31]
+  loyalty: {tiers: [gold, silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:
+    - [empty_nester, 2, pre_retirement]
+  preferred_category: [chocolate]
+
+seasonal_effects: {mothers_day: 0.0, back_to_school: 0.0, labor_day: 0.0, halloween: 0.0}   # no seasonal chocolate in the window
+min_days_between_orders: 7
+
+phases:
+  baseline:                              # May-Jul: chocolate for the two of them, ordered in the app on weekdays
+    orders_per_month: [2, 2]
+    channel_mix: {app: 1.0}
+    order_weekdays: [1, 2, 3]
+    basket:
+      - {skus: [CADB-FN-6PK-21OZ, CADB-RA-6PK-21OZ], qty: [1, 1]}
+  window: &two                           # Aug-Oct: Oreo for the grandchild's visits, ordered in the app at weekends
+    orders_per_month: [2, 2]
+    channel_mix: {app: 1.0}
+    order_weekdays: [5, 6]
+    basket:
+      - {skus: [OREO-ORG-REG-13P29OZ], qty: [1, 1]}
+  current: *two
+
+care:                                    # "are these suitable for a two-year-old?"
+  - {phase: window, reason: question_suitability}
+
+constraints:
+  window.care_suitability_cases: ">= 1"                # HS10_CARE_SUITABILITY_QUESTIONS
+  baseline.weekend_orders: "== 0"
+  window.weekend_orders: ">= 5"                          # HS10_ORD_WEEKDAY_SHIFT
+  baseline.late_orders: "<= 1"
+  window.late_orders: "<= 1"                             # the hour stays: only the day moves
+  baseline.app_orders: ">= 5"
+  window.app_orders: ">= 5"                              # the channel stays
+  baseline.category_orders.chocolate: ">= 5"
+  window.category_orders.chocolate: "== 0"               # M2 missing: the familiar category does not stay
+  window.promotion_orders: "== 0"
+
+expect:
+  must_trigger: [HS10_CARE_SUITABILITY_QUESTIONS, HS10_ORD_WEEKDAY_SHIFT]
+  must_not: [HS10_ORD_CATEGORY_KEPT, HS10_PROFILE_LIFE_STAGE_CHANGE, HS10_PROFILE_HOUSEHOLD_UPDATED, HS10_COUNTER_CATEGORY_EXIT, HS10_COUNTER_PROMO_LED]
+  identity_tolerance: {HS10_CARE_SUITABILITY_QUESTIONS: 0.2}
+  golden: {hs10_status: partial}

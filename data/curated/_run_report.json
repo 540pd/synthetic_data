@@ -3,17 +3,17 @@
   "stage": "curated_domain",
   "tables": {
     "consent": {
-      "rows": 3192,
+      "rows": 3222,
       "quarantined": 0,
       "file": "data/curated/customer/consent.csv",
       "by_source": {
-        "salesforce:Contact": 1368,
+        "salesforce:Contact": 1398,
         "web_analytics:visit": 1824
       },
       "sparse_columns": [],
       "fill_rate": {
         "consent_id": 1.0,
-        "individual_id": 0.429,
+        "individual_id": 0.434,
         "subject_ref": 1.0,
         "source_system": 1.0,
         "source_object": 1.0,
@@ -24,17 +24,17 @@
         "channel": 1.0,
         "purpose": 1.0,
         "status": 1.0,
-        "captured_at": 0.714,
-        "last_seen_at": 0.571,
+        "captured_at": 0.71,
+        "last_seen_at": 0.566,
         "source_field": 1.0
       }
     },
     "contact_point": {
-      "rows": 1922,
+      "rows": 1965,
       "quarantined": 0,
       "file": "data/curated/customer/contact_point.csv",
       "by_source": {
-        "salesforce:Contact": 1922
+        "salesforce:Contact": 1965
       },
       "sparse_columns": [
         "is_bounced",
@@ -55,7 +55,7 @@
         "email_address": 0.238,
         "phone_number": 0.508,
         "phone_raw": 0.508,
-        "address_line": 0.253,
+        "address_line": 0.252,
         "city": 0.254,
         "state_code": 0.254,
         "postal_code": 0.254,
@@ -158,11 +158,11 @@
       }
     },
     "individual": {
-      "rows": 457,
+      "rows": 467,
       "quarantined": 0,
       "file": "data/curated/customer/individual.csv",
       "by_source": {
-        "salesforce:Contact": 457
+        "salesforce:Contact": 467
       },
       "sparse_columns": [
         "middle_name",
@@ -184,7 +184,7 @@
         "full_name": 1.0,
         "birth_date": 1.0,
         "gender_identity": 1.0,
-        "preferred_language": 0.993,
+        "preferred_language": 0.994,
         "acquisition_channel": 1.0,
         "acquisition_channel_raw": 1.0,
         "source_created_at": 1.0,
@@ -193,11 +193,11 @@
       }
     },
     "login": {
-      "rows": 458,
+      "rows": 468,
       "quarantined": 0,
       "file": "data/curated/customer/login.csv",
       "by_source": {
-        "salesforce:User": 458
+        "salesforce:User": 468
       },
       "sparse_columns": [],
       "fill_rate": {
@@ -221,11 +221,11 @@
       }
     },
     "loyalty_membership": {
-      "rows": 378,
+      "rows": 388,
       "quarantined": 0,
       "file": "data/curated/customer/loyalty_membership.csv",
       "by_source": {
-        "salesforce:Contact": 378
+        "salesforce:Contact": 388
       },
       "sparse_columns": [
         "brand_code"
@@ -300,11 +300,11 @@
       }
     },
     "profile_attribute": {
-      "rows": 2741,
+      "rows": 2791,
       "quarantined": 0,
       "file": "data/curated/customer/profile_attribute.csv",
       "by_source": {
-        "salesforce:Contact": 2741
+        "salesforce:Contact": 2791
       },
       "sparse_columns": [],
       "fill_rate": {
@@ -324,11 +324,11 @@
       }
     },
     "sales_order": {
-      "rows": 5215,
+      "rows": 5361,
       "quarantined": 0,
       "file": "data/curated/commerce/sales_order.csv",
       "by_source": {
-        "salesforce:Order": 5215
+        "salesforce:Order": 5361
       },
       "sparse_columns": [
         "promotion_code"
@@ -348,12 +348,12 @@
         "order_status": 1.0,
         "order_status_raw": 1.0,
         "order_type": 1.0,
-        "original_order_id": 0.055,
-        "return_reason": 0.055,
-        "channel_order_ref": 0.935,
+        "original_order_id": 0.054,
+        "return_reason": 0.054,
+        "channel_order_ref": 0.936,
         "total_amount": 1.0,
         "currency": 1.0,
-        "promotion_code": 0.037,
+        "promotion_code": 0.036,
         "ship_to_country_code": 1.0,
         "ship_to_region": 1.0,
         "ship_to_postal_code": 1.0,
@@ -361,11 +361,11 @@
       }
     },
     "sales_order_line": {
-      "rows": 6688,
+      "rows": 6850,
       "quarantined": 0,
       "file": "data/curated/commerce/sales_order_line.csv",
       "by_source": {
-        "salesforce:OrderItem": 6688
+        "salesforce:OrderItem": 6850
       },
       "sparse_columns": [
         "discount_amount",
@@ -387,34 +387,34 @@
         "unit_price": 1.0,
         "list_price": 1.0,
         "line_amount": 1.0,
-        "discount_amount": 0.045,
+        "discount_amount": 0.044,
         "original_order_line_id": 0.043
       }
     },
     "service_case": {
-      "rows": 487,
+      "rows": 496,
       "quarantined": 0,
       "file": "data/curated/engagement/service_case.csv",
       "by_source": {
-        "pega:service_request": 487
+        "pega:service_request": 496
       },
       "sparse_columns": [],
       "fill_rate": {
         "case_id": 1.0,
-        "parent_case_id": 0.099,
+        "parent_case_id": 0.097,
         "source_system": 1.0,
         "source_object": 1.0,
         "source_record_id": 1.0,
         "as_of_date": 1.0,
-        "customer_id": 0.957,
-        "identity_match_rule": 0.957,
-        "contact_email_ref": 0.875,
+        "customer_id": 0.958,
+        "identity_match_rule": 0.958,
+        "contact_email_ref": 0.873,
         "contact_phone_ref": 0.823,
         "opened_at": 1.0,
-        "resolved_at": 0.99,
+        "resolved_at": 0.988,
         "reopen_count": 1.0,
-        "first_resolved_at": 0.051,
-        "last_reopened_at": 0.051,
+        "first_resolved_at": 0.05,
+        "last_reopened_at": 0.05,
         "status": 1.0,
         "channel": 1.0,
         "channel_detail": 1.0,
@@ -422,42 +422,42 @@
         "reason_category": 1.0,
         "reason": 1.0,
         "reason_raw": 1.0,
-        "resolution": 0.99,
+        "resolution": 0.988,
         "verbatim": 1.0,
         "product_sku": 1.0,
         "product_brand": 1.0,
         "product_sub_brand": 1.0,
-        "lot_number": 0.236,
-        "plant_location": 0.236,
+        "lot_number": 0.234,
+        "plant_location": 0.234,
         "purchase_point": 1.0,
-        "order_number_ref": 0.45
+        "order_number_ref": 0.448
       }
     }
   },
   "customer_id_stamped": {
     "individual": {
-      "resolved": 457,
-      "rows": 457
+      "resolved": 467,
+      "rows": 467
     },
     "contact_point": {
-      "resolved": 1922,
-      "rows": 1922
+      "resolved": 1965,
+      "rows": 1965
     },
     "consent": {
-      "resolved": 3192,
-      "rows": 3192
+      "resolved": 3222,
+      "rows": 3222
     },
     "profile_attribute": {
-      "resolved": 2741,
-      "rows": 2741
+      "resolved": 2791,
+      "rows": 2791
     },
     "login": {
-      "resolved": 454,
-      "rows": 458
+      "resolved": 464,
+      "rows": 468
     },
     "loyalty_membership": {
-      "resolved": 378,
-      "rows": 378
+      "resolved": 388,
+      "rows": 388
     },
     "digital_session": {
       "resolved": 6085,
@@ -468,16 +468,16 @@
       "rows": 24414
     },
     "service_case": {
-      "resolved": 466,
-      "rows": 487
+      "resolved": 475,
+      "rows": 496
     },
     "sales_order": {
-      "resolved": 5215,
-      "rows": 5215
+      "resolved": 5361,
+      "rows": 5361
     },
     "sales_order_line": {
-      "resolved": 6688,
-      "rows": 6688
+      "resolved": 6850,
+      "rows": 6850
     }
   },
   "load_notes": {}

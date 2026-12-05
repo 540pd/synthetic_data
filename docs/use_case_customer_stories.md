@@ -1999,7 +1999,7 @@ Market US, 2026-10, categories the customer bought (cookies):
 <a id="hs10"></a>
 ## HS10 — A life transition changes category expectations
 
-**Signal type:** Changing priority · **Understanding need:** UN03 Timing & Readiness · **Brand act:** AU15 Maturity Reframe · **Audience:** hs10_life_stage_shifters (17 customers) · **Seeded profiles:** P14 (positive); P44 (positive); P45 (positive); P51 (positive)
+**Signal type:** Changing priority · **Understanding need:** UN03 Timing & Readiness · **Brand act:** AU15 Maturity Reframe · **Audience:** hs10_life_stage_shifters (22 customers) · **Seeded profiles:** P14 (positive); P44 (positive); P45 (positive); P51 (positive); P71 (positive); P72 (ambiguous)
 
 **In plain words (P14 profile spec):** A new baby (young professional couple -> new-parent family of three, recorded in August) changes what the familiar categories are for: single indulgent bars and age-care serum give way to wellness family packs and SPF50, and the content they read moves to nutrition and portions.
 

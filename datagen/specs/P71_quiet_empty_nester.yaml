@@ -1,0 +1,66 @@
+# P71 Quiet Empty Nester - HS10 positive, profile and orders only (level 3)
+# The youngest leaves home and the profile says so (empty nester, household of two). The weekend family shop in the
+# app becomes late-evening weekday orders, still in the app, still Cadbury: the category keeps its place, its timing
+# changes. Nothing said to care, no visits to the website.
+profile_id: P71
+name: Quiet Empty Nester
+use_case: HS10
+role: positive
+understanding_need: UN03
+brand_act: AU15
+
+users:
+  count: 5
+  personas: [loyal_premium_buyer, brand_advocate, loyal_premium_buyer, brand_advocate, loyal_premium_buyer]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2019-06-01, 2023-12-31]
+  loyalty: {tiers: [gold, silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:                             # before the transition
+    - [family_teens, 4, established_family]
+  life_stage_change: {household: [empty_nester, 2, pre_retirement], updated: M-3}
+  preferred_category: [chocolate]
+
+seasonal_effects: {mothers_day: 0.0}
+min_days_between_orders: 7
+
+phases:
+  baseline:                              # May-Jul: the weekend family shop in the app
+    orders_per_month: [2, 2]
+    channel_mix: {app: 1.0}
+    order_weekdays: [5, 6]
+    basket:
+      - {skus: [CADB-FN-6PK-21OZ, CADB-RA-6PK-21OZ], qty: [1, 1]}
+  window: &two                           # Aug-Oct: the same packs in the app, late on weekday evenings
+    orders_per_month: [2, 2]
+    channel_mix: {app: 1.0}
+    order_weekdays: [1, 2, 3]
+    order_hours: [21, 22]
+    basket:
+      - {skus: [CADB-FN-6PK-21OZ, CADB-RA-6PK-21OZ], qty: [1, 1]}
+  current: *two
+
+constraints:
+  baseline.weekend_orders: ">= 5"
+  window.weekend_orders: "== 0"                          # HS10_ORD_WEEKDAY_SHIFT
+  baseline.late_orders: "<= 1"
+  window.late_orders: ">= 5"                             # HS10_ORD_HOUR_SHIFT
+  baseline.app_orders: ">= 5"
+  window.app_orders: ">= 5"                              # the channel stays
+  baseline.category_orders.chocolate: ">= 5"
+  window.category_orders.chocolate: ">= 5"               # HS10_ORD_CATEGORY_KEPT
+  window.care_cases: "== 0"
+  window.promotion_orders: "== 0"
+
+expect:
+  must_trigger: [HS10_PROFILE_LIFE_STAGE_CHANGE, HS10_ORD_CATEGORY_KEPT, HS10_ORD_WEEKDAY_SHIFT, HS10_ORD_HOUR_SHIFT]
+  must_not: [HS10_ORD_CHANNEL_SHIFT, HS10_CARE_SUITABILITY_QUESTIONS, HS10_CARE_FIT_QUESTIONS, HS10_COUNTER_CATEGORY_EXIT, HS10_COUNTER_PROMO_LED]
+  golden: {hs10_status: supported, need_state.primary_use_case: HS10}

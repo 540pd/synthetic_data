@@ -97,3 +97,27 @@ Same method as HS01–HS09. Target: about 20 strong customers (10–30), from re
 Was 10 strong, ~230 weak. The basket-shift rule (now a strengthener) still fires for 194; it no longer makes anyone a candidate.
 
 **Side effects:** HS02 +3 good (P45: the family pack gives way to a regular pack with the brand kept; an alternative reading, HS10 primary). HS01 −1 good (a P14 customer, whose chocolate is now a classic 2-pack). HS05 +3 good (P40 restarters again: population seasonal baseline). Pandas ranker: 100% agreement (3,380 rows). Tests: 1,133 pass.
+
+## 7. Fit levels filled (2026-12-05)
+
+Under the 1–10 fit levels (`use_case/fit_levels.md`), HS10 had customers at levels 1, 2, 4, 5, 7, 8 and X. Two
+profiles (10 customers) fill levels 3 and 6.
+
+| Profile | Story | Must-haves | HS10 level |
+|---|---|---|---|
+| P71 Quiet Empty Nester | the youngest leaves home (life stage and household updated); the weekend family shop in the app becomes late weekday-evening orders, still in the app, still Cadbury; nothing to care, no website visits | M1 M2 M3, profile and orders only | **3** (64.5–65.6) |
+| P72 New Grandparent | asks care whether the snacks suit a toddler; weekday chocolate orders become weekend Oreo orders for the grandchild's visits; no life stage recorded | M1 (care) M3, no M2 | **6** (49.5–50.4) |
+
+**Result:** level 1: 18 · 2: 2 · 3: 5 · 4: 2 · 5: 5 · 6: 5 · 7: 136 · 8: 141 · 9: 0 · X: 34.
+
+**Level 9 cannot be reached for HS10.** Every HS10 must-have comes from a high-quality source — the declared profile,
+care or orders, never the web — so one group alone scores about 36–42 (level 8): one signal of nine (4.4), one
+source (7.5) and quality 0.8–1.0 (24–30).
+
+**Profile details:** P71 and P72 order only in the app: an occasional web order took its traffic source from the
+phase default (sometimes the newsletter), which read as a change in campaign response (a web strengthener) and lifted
+some to level 2 or 5. P72's order hours are held, so only the day moves.
+
+**Side effects:** P72 reads as an HS01 candidate (level 6); P71 / P72 as HS09 exclusions (treat buying continues)
+and P72 as HS05 category exit (the chocolate stops). Population effects: HS01 P16 2 customers 8 → 6, P39 1 → 7.
+Pandas ranker: 100% agreement (4,740 rows).

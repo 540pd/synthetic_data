@@ -463,3 +463,13 @@ salesforce,Contact,00380000P70U002,HS04,negative_control,,socially_influenced_pr
 salesforce,Contact,00380000P70U003,HS04,negative_control,,digital_first_new_customer,UN06,AU07,P70,3,Values Article Reader
 salesforce,Contact,00380000P70U004,HS04,negative_control,,health_and_wellness_seeker,UN06,AU07,P70,4,Values Article Reader
 salesforce,Contact,00380000P70U005,HS04,negative_control,,digital_first_new_customer,UN06,AU07,P70,5,Values Article Reader
+salesforce,Contact,00380000P71U001,HS10,positive,,loyal_premium_buyer,UN03,AU15,P71,1,Quiet Empty Nester
+salesforce,Contact,00380000P71U002,HS10,positive,,brand_advocate,UN03,AU15,P71,2,Quiet Empty Nester
+salesforce,Contact,00380000P71U003,HS10,positive,,loyal_premium_buyer,UN03,AU15,P71,3,Quiet Empty Nester
+salesforce,Contact,00380000P71U004,HS10,positive,,brand_advocate,UN03,AU15,P71,4,Quiet Empty Nester
+salesforce,Contact,00380000P71U005,HS10,positive,,loyal_premium_buyer,UN03,AU15,P71,5,Quiet Empty Nester
+salesforce,Contact,00380000P72U001,HS10,ambiguous,,loyal_premium_buyer,UN03,AU15,P72,1,New Grandparent
+salesforce,Contact,00380000P72U002,HS10,ambiguous,,brand_advocate,UN03,AU15,P72,2,New Grandparent
+salesforce,Contact,00380000P72U003,HS10,ambiguous,,loyal_premium_buyer,UN03,AU15,P72,3,New Grandparent
+salesforce,Contact,00380000P72U004,HS10,ambiguous,,brand_advocate,UN03,AU15,P72,4,New Grandparent
+salesforce,Contact,00380000P72U005,HS10,ambiguous,,loyal_premium_buyer,UN03,AU15,P72,5,New Grandparent

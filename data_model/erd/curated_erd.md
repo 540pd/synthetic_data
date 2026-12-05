@@ -33,7 +33,7 @@ erDiagram
         string order_id PK
         string customer_id FK
         string original_order_id FK
-        string rows_columns "5215 rows, 24 columns"
+        string rows_columns "5361 rows, 24 columns"
     }
     sales_order_line {
         string order_line_id PK
@@ -42,46 +42,46 @@ erDiagram
         string product_id FK
         string ordered_product_id FK
         string original_order_line_id FK
-        string rows_columns "6688 rows, 17 columns"
+        string rows_columns "6850 rows, 17 columns"
     }
     consent {
         string consent_id PK
         string individual_id FK
         string customer_id FK
-        string rows_columns "3192 rows, 15 columns"
+        string rows_columns "3222 rows, 15 columns"
     }
     contact_point {
         string contact_point_id PK
         string individual_id FK
         string customer_id FK
-        string rows_columns "1922 rows, 24 columns"
+        string rows_columns "1965 rows, 24 columns"
     }
     customer_identity_map {
         string id_namespace PK
         string id_value PK
         string customer_id FK
-        string rows_columns "6863 rows, 13 columns"
+        string rows_columns "6926 rows, 13 columns"
     }
     customer_registry {
         string customer_id PK
-        string rows_columns "464 rows, 9 columns"
+        string rows_columns "474 rows, 9 columns"
     }
     individual {
         string individual_id PK
         string customer_id FK
-        string rows_columns "457 rows, 21 columns"
+        string rows_columns "467 rows, 21 columns"
     }
     login {
         string login_id PK
         string customer_id FK
-        string rows_columns "458 rows, 17 columns"
+        string rows_columns "468 rows, 17 columns"
     }
     loyalty_membership {
         string membership_id PK
         string valid_from PK
         string individual_id FK
         string customer_id FK
-        string rows_columns "378 rows, 17 columns"
+        string rows_columns "388 rows, 17 columns"
     }
     profile_attribute {
         string individual_id PK,FK
@@ -89,7 +89,7 @@ erDiagram
         string attribute_value PK
         string valid_from PK
         string customer_id FK
-        string rows_columns "2741 rows, 13 columns"
+        string rows_columns "2791 rows, 13 columns"
     }
     digital_event {
         string event_id PK
@@ -108,7 +108,7 @@ erDiagram
         string customer_id FK
         string product_sku FK
         string order_number_ref FK
-        string rows_columns "487 rows, 31 columns"
+        string rows_columns "496 rows, 31 columns"
     }
     social_post {
         string social_post_id PK
@@ -158,7 +158,7 @@ Monthly per-customer signals, the baseline-vs-window changes, the use-case evide
 erDiagram
     customer_registry {
         string customer_id PK
-        string rows_columns "464 rows, 9 columns"
+        string rows_columns "474 rows, 9 columns"
     }
     search_interest_theme_monthly {
         string primary_theme PK
@@ -178,7 +178,7 @@ erDiagram
         string customer_id PK,FK
         string month PK
         string benefit_code PK
-        string rows_columns "7633 rows, 6 columns"
+        string rows_columns "7822 rows, 6 columns"
     }
     customer_content_theme_monthly {
         string customer_id PK,FK
@@ -193,22 +193,22 @@ erDiagram
         string brand PK
         string indulgence_tier PK
         string pack_size PK
-        string rows_columns "4443 rows, 10 columns"
+        string rows_columns "4557 rows, 10 columns"
     }
     customer_purchase_monthly {
         string customer_id PK,FK
         string month PK
-        string rows_columns "2585 rows, 35 columns"
+        string rows_columns "2654 rows, 35 columns"
     }
     customer_service_monthly {
         string customer_id PK,FK
         string month PK
-        string rows_columns "389 rows, 22 columns"
+        string rows_columns "397 rows, 22 columns"
     }
     customer_signal_change {
         string customer_id PK,FK
         string indicator_code PK
-        string rows_columns "33408 rows, 14 columns"
+        string rows_columns "34128 rows, 14 columns"
     }
     customer_web_activity_monthly {
         string customer_id PK,FK
@@ -219,12 +219,12 @@ erDiagram
         string customer_id PK,FK
         string use_case PK
         string evidence_code PK
-        string rows_columns "51504 rows, 12 columns"
+        string rows_columns "52614 rows, 12 columns"
     }
     customer_use_case_map {
         string customer_id PK,FK
         string use_case PK
-        string rows_columns "360 rows, 25 columns"
+        string rows_columns "377 rows, 25 columns"
     }
     customer_registry ||--o{ customer_benefit_monthly : "customer_id"
     customer_registry ||--o{ customer_content_theme_monthly : "customer_id"
@@ -285,7 +285,7 @@ erDiagram
         string customer_id PK,FK
         string use_case PK
         string evidence_code PK
-        string rows_columns "51504 rows, 12 columns"
+        string rows_columns "52614 rows, 12 columns"
     }
     search_interest_monthly }o..o{ search_interest_theme_monthly : "rollup (theme, category, market, month)"
     search_interest_theme_monthly }o..o{ hs_customer_evidence : "market evidence (market, category)"
@@ -299,37 +299,37 @@ erDiagram
 
 | File | Rows | Columns | Primary key | Foreign keys |
 |---|---|---|---|---|
-| `_identity/identity_link.csv` | 10116 | 14 | id_namespace, id_value, source_system, source_object | — |
+| `_identity/identity_link.csv` | 10201 | 14 | id_namespace, id_value, source_system, source_object | — |
 | `commerce/product.csv` | 19 | 20 | product_id | — |
 | `commerce/product_benefit.csv` | 70 | 5 | product_id, benefit_code, benefit_source, source_value | product_id → product.product_id |
 | `commerce/product_claim.csv` | 42 | 7 | product_id, claim_type, claim | product_id → product.product_id |
-| `commerce/sales_order.csv` | 5215 | 24 | order_id | customer_id → customer_registry.customer_id; original_order_id → sales_order.order_id |
-| `commerce/sales_order_line.csv` | 6688 | 17 | order_line_id | customer_id → customer_registry.customer_id; order_id → sales_order.order_id; product_id → product.product_id; ordered_product_id → product.product_id; original_order_line_id → sales_order_line.order_line_id |
-| `customer/consent.csv` | 3192 | 15 | consent_id | individual_id → individual.individual_id; customer_id → customer_registry.customer_id |
-| `customer/contact_point.csv` | 1922 | 24 | contact_point_id | individual_id → individual.individual_id; customer_id → customer_registry.customer_id |
-| `customer/customer_identity_map.csv` | 6863 | 13 | id_namespace, id_value | customer_id → customer_registry.customer_id |
-| `customer/customer_registry.csv` | 464 | 9 | customer_id | — |
-| `customer/individual.csv` | 457 | 21 | individual_id | customer_id → customer_registry.customer_id |
-| `customer/login.csv` | 458 | 17 | login_id | customer_id → customer_registry.customer_id |
-| `customer/loyalty_membership.csv` | 378 | 17 | membership_id, valid_from | individual_id → individual.individual_id; customer_id → customer_registry.customer_id |
-| `customer/profile_attribute.csv` | 2741 | 13 | individual_id, attribute_name, attribute_value, valid_from | individual_id → individual.individual_id; customer_id → customer_registry.customer_id |
+| `commerce/sales_order.csv` | 5361 | 24 | order_id | customer_id → customer_registry.customer_id; original_order_id → sales_order.order_id |
+| `commerce/sales_order_line.csv` | 6850 | 17 | order_line_id | customer_id → customer_registry.customer_id; order_id → sales_order.order_id; product_id → product.product_id; ordered_product_id → product.product_id; original_order_line_id → sales_order_line.order_line_id |
+| `customer/consent.csv` | 3222 | 15 | consent_id | individual_id → individual.individual_id; customer_id → customer_registry.customer_id |
+| `customer/contact_point.csv` | 1965 | 24 | contact_point_id | individual_id → individual.individual_id; customer_id → customer_registry.customer_id |
+| `customer/customer_identity_map.csv` | 6926 | 13 | id_namespace, id_value | customer_id → customer_registry.customer_id |
+| `customer/customer_registry.csv` | 474 | 9 | customer_id | — |
+| `customer/individual.csv` | 467 | 21 | individual_id | customer_id → customer_registry.customer_id |
+| `customer/login.csv` | 468 | 17 | login_id | customer_id → customer_registry.customer_id |
+| `customer/loyalty_membership.csv` | 388 | 17 | membership_id, valid_from | individual_id → individual.individual_id; customer_id → customer_registry.customer_id |
+| `customer/profile_attribute.csv` | 2791 | 13 | individual_id, attribute_name, attribute_value, valid_from | individual_id → individual.individual_id; customer_id → customer_registry.customer_id |
 | `engagement/digital_event.csv` | 24414 | 35 | event_id | customer_id → customer_registry.customer_id; session_id → digital_session.session_id |
 | `engagement/digital_session.csv` | 6085 | 27 | session_id | customer_id → customer_registry.customer_id |
-| `engagement/service_case.csv` | 487 | 31 | case_id | parent_case_id → service_case.case_id; customer_id → customer_registry.customer_id; product_sku → product.sku; order_number_ref → sales_order.order_number |
+| `engagement/service_case.csv` | 496 | 31 | case_id | parent_case_id → service_case.case_id; customer_id → customer_registry.customer_id; product_sku → product.sku; order_number_ref → sales_order.order_number |
 | `intelligence/market_intelligence/search_interest_monthly.csv` | 1932 | 16 | keyword, market_code, month | — |
 | `intelligence/market_intelligence/search_interest_theme_monthly.csv` | 874 | 13 | primary_theme, product_category, market_code, month | — |
 | `intelligence/social_intelligence/social_post.csv` | 693 | 15 | social_post_id | — |
 | `intelligence/social_intelligence/social_theme_monthly.csv` | 156 | 11 | signal_theme, product_category, market_code, month | — |
 | `reference/benefit_lookup.csv` | 47 | 5 | source_table, source_field, source_value | — |
-| `signals/customer_benefit_monthly.csv` | 7633 | 6 | customer_id, month, benefit_code | customer_id → customer_registry.customer_id |
+| `signals/customer_benefit_monthly.csv` | 7822 | 6 | customer_id, month, benefit_code | customer_id → customer_registry.customer_id |
 | `signals/customer_content_theme_monthly.csv` | 2165 | 9 | customer_id, month, signal_theme | customer_id → customer_registry.customer_id |
-| `signals/customer_purchase_mix_monthly.csv` | 4443 | 10 | customer_id, month, category, brand, indulgence_tier, pack_size | customer_id → customer_registry.customer_id |
-| `signals/customer_purchase_monthly.csv` | 2585 | 35 | customer_id, month | customer_id → customer_registry.customer_id |
-| `signals/customer_service_monthly.csv` | 389 | 22 | customer_id, month | customer_id → customer_registry.customer_id |
-| `signals/customer_signal_change.csv` | 33408 | 14 | customer_id, indicator_code | customer_id → customer_registry.customer_id |
+| `signals/customer_purchase_mix_monthly.csv` | 4557 | 10 | customer_id, month, category, brand, indulgence_tier, pack_size | customer_id → customer_registry.customer_id |
+| `signals/customer_purchase_monthly.csv` | 2654 | 35 | customer_id, month | customer_id → customer_registry.customer_id |
+| `signals/customer_service_monthly.csv` | 397 | 22 | customer_id, month | customer_id → customer_registry.customer_id |
+| `signals/customer_signal_change.csv` | 34128 | 14 | customer_id, indicator_code | customer_id → customer_registry.customer_id |
 | `signals/customer_web_activity_monthly.csv` | 2931 | 31 | customer_id, month | customer_id → customer_registry.customer_id |
-| `signals/hs_customer_evidence.csv` | 51504 | 12 | customer_id, use_case, evidence_code | customer_id → customer_registry.customer_id |
-| `use_case/customer_use_case_map.csv` | 360 | 25 | customer_id, use_case | customer_id → customer_registry.customer_id |
+| `signals/hs_customer_evidence.csv` | 52614 | 12 | customer_id, use_case, evidence_code | customer_id → customer_registry.customer_id |
+| `use_case/customer_use_case_map.csv` | 377 | 25 | customer_id, use_case | customer_id → customer_registry.customer_id |
 
 ## Logical joins (dotted)
 
@@ -345,4 +345,4 @@ erDiagram
 | `hs_customer_evidence.evidence_code` | `social_theme_monthly.signal_theme` | social evidence (market, category) |
 | `customer_content_theme_monthly.signal_theme` | `social_theme_monthly.signal_theme` | same theme vocabulary |
 
-Customers: 464 distinct customer_id across the folder; 31 files.
+Customers: 474 distinct customer_id across the folder; 31 files.

@@ -75,21 +75,25 @@ reached for HS02: four must-haves over three sources put anyone who qualifies at
 reached for HS04 either: the thinnest qualifying case (two order signals and web) scores about 60.2; see
 `use_case/HS04_customer_mapping.md` §7.
 
-## 4. Result (464 customers)
+**HS10: levels filled.** Two more profiles (P71–P72, 10 customers) fill levels 3 and 6. Level 9 cannot be reached for
+HS10: its must-haves come only from high-quality sources (profile, care, orders), so one group alone scores about 36
+or more (level 8); see `use_case/HS10_customer_mapping.md` §7.
+
+## 4. Result (474 customers)
 
 | Use case | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | X |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| HS01 Indulgence is being renegotiated | 7 | 11 | 8 | 7 | 0 | 22 | 40 | 145 | 8 | 120 | 96 |
-| HS02 A familiar ritual no longer fits | 19 | 5 | 13 | 0 | 5 | 6 | 18 | 25 | 5 | 239 | 129 |
-| HS03 A new routine is taking hold | 5 | 22 | 5 | 1 | 5 | 5 | 5 | 5 | 5 | 390 | 16 |
-| HS04 Values are entering everyday choice | 10 | 16 | 3 | 0 | 5 | 7 | 17 | 173 | 5 | 214 | 14 |
-| HS05 An old favourite is being reconsidered | 19 | 5 | 3 | 0 | 1 | 0 | 48 | 111 | 4 | 197 | 76 |
-| HS06 A niche behaviour is becoming normal | 5 | 20 | 5 | 5 | 5 | 5 | 12 | 36 | 52 | 304 | 15 |
-| HS07 Tradition is adapting | 12 | 6 | 4 | 0 | 1 | 2 | 149 | 91 | 5 | 160 | 34 |
-| HS08 An aspiration is hard to sustain | 5 | 9 | 6 | 0 | 0 | 1 | 70 | 60 | 177 | 97 | 39 |
-| HS09 A trade-off is preventing commitment | 15 | 5 | 5 | 0 | 0 | 2 | 6 | 21 | 85 | 84 | 241 |
-| HS10 A life transition changes category expectations | 18 | 2 | 0 | 2 | 5 | 0 | 136 | 141 | 0 | 126 | 34 |
-| **All** | **115** | **101** | **52** | **15** | **27** | **50** | **501** | **808** | **346** | **1931** | **694** |
+| HS01 Indulgence is being renegotiated | 7 | 11 | 8 | 7 | 0 | 29 | 43 | 145 | 8 | 120 | 96 |
+| HS02 A familiar ritual no longer fits | 19 | 5 | 13 | 0 | 5 | 6 | 18 | 26 | 5 | 248 | 129 |
+| HS03 A new routine is taking hold | 5 | 22 | 5 | 1 | 5 | 5 | 5 | 5 | 5 | 400 | 16 |
+| HS04 Values are entering everyday choice | 10 | 16 | 3 | 0 | 5 | 7 | 17 | 178 | 5 | 219 | 14 |
+| HS05 An old favourite is being reconsidered | 19 | 5 | 3 | 0 | 1 | 0 | 48 | 111 | 4 | 202 | 81 |
+| HS06 A niche behaviour is becoming normal | 5 | 20 | 5 | 5 | 5 | 5 | 12 | 36 | 52 | 314 | 15 |
+| HS07 Tradition is adapting | 12 | 6 | 4 | 0 | 1 | 2 | 159 | 91 | 5 | 160 | 34 |
+| HS08 An aspiration is hard to sustain | 5 | 9 | 6 | 0 | 0 | 1 | 70 | 60 | 177 | 107 | 39 |
+| HS09 A trade-off is preventing commitment | 15 | 5 | 5 | 0 | 0 | 2 | 6 | 21 | 85 | 84 | 251 |
+| HS10 A life transition changes category expectations | 18 | 2 | 5 | 2 | 5 | 5 | 136 | 141 | 0 | 126 | 34 |
+| **All** | **115** | **101** | **57** | **15** | **27** | **62** | **514** | **814** | **346** | **1980** | **709** |
 
 Use cases whose evidence is mostly what people browsed (HS03, HS06) top out at level 2: the scale shows how much each
 use case's evidence can be trusted, not only how much of it there is.
