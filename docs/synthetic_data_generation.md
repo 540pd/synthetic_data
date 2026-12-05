@@ -24,7 +24,7 @@ flowchart TD
     cfg["Config + US calendar<br/>dates, holidays, seasons"] --> gen
     sku["SKU catalogue<br/>16 SKUs, pools, prices"] --> gen
     gen["Generator (datagen)<br/>draw each user, check the spec's constraints, redraw if one is missed<br/>seeded by profile, user and attempt"]
-    gen --> raw["Raw extracts (data/sample)<br/>Contact, Product2, Order, OrderItem: CSV<br/>User: JSON · clickstream: nested NDJSON"]
+    gen --> raw["Raw extracts (data/raw)<br/>Contact, Product2, Order, OrderItem: CSV<br/>User: JSON · clickstream: nested NDJSON"]
     gen --> man["Seed manifest (data/seed)<br/>profile, role, expected need and Brand Act<br/>ground truth: never a pipeline input"]
     raw --> g13["Gates 1–3<br/>raw contracts · spec fidelity · realism benchmarks"]
     g13 --> harm["Harmonized<br/>gate 4: plausibility"] --> dom["Curated domain<br/>identity resolution"] --> sig["Curated signals<br/>evidence per customer"] --> gold["Golden<br/>3 consumption tables"]

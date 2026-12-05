@@ -43,7 +43,7 @@ phases:
     channel_mix: {app: 0.75, web: 0.25}
     basket:
       - {pool: indulgent_small, qty: [1, 2]}
-      - {skus: [CKI-WEL-SGL-045, CKI-WEL-SHR-250], qty: [1, 1], share_of_orders: 0.75}
+      - {skus: [BELV-BLU-SGL-1P76OZ, OREO-ZS-REG-10PK-8OZ], qty: [1, 1], share_of_orders: 0.75}
     explore_sessions_per_month: [1, 2]
     explore_topics: {indulgence_treats: 0.35, mindful_balance: 0.3, portion_guidance: 0.2, nutrition_facts: 0.15}
     question_searches: [1, 3]
@@ -53,7 +53,7 @@ phases:
     channel_mix: {app: 0.75, web: 0.25}
     basket:
       - {pool: indulgent_small, qty: [1, 2]}
-      - {skus: [CKI-WEL-SGL-045, CKI-WEL-SHR-250], qty: [1, 1], share_of_orders: 0.75}
+      - {skus: [BELV-BLU-SGL-1P76OZ, OREO-ZS-REG-10PK-8OZ], qty: [1, 1], share_of_orders: 0.75}
     explore_sessions_per_month: [0, 1]
     explore_topics: {indulgence_treats: 0.35, mindful_balance: 0.3, portion_guidance: 0.2, nutrition_facts: 0.15}
 

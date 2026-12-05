@@ -642,7 +642,7 @@ def count_rows(path):
 
 
 def data_file(layer, table_):
-    base = {"Seed": ROOT / "data/seed", "Raw": ROOT / "data/sample", "Harmonized": ROOT / "data/harmonized",
+    base = {"Seed": ROOT / "data/seed", "Raw": ROOT / "data/raw", "Harmonized": ROOT / "data/harmonized",
             "Curated": ROOT / "data/curated", "Golden": ROOT / "data/golden"}[layer]
     pats = [f"{table_}_*"] if layer == "Raw" else [f"{table_}.csv"]
     hits = [f for pat in pats for f in base.rglob(pat) if "_quarantine" not in f.parts and f.suffix in (".csv", ".json", ".ndjson")]
@@ -1175,7 +1175,7 @@ LAYERS = [
      "data/seed/", "data_model/data_schema/seed/", "catalogues hand-maintained; people and seed_manifest written by datagen"],
     ["Raw", "Each source extract exactly as delivered: the source contract.", "Source names, formats, nesting and documented defects.",
      "Renaming, fixing or enriching values.", "one row per source record per extract", "Source primary key (e.g. Id, eventId)",
-     "data/sample/<area>/<system>/<object>/", "data_model/data_schema/raw/", "build_raw_contract.py; datagen (spec-driven generator)"],
+     "data/raw/<area>/<system>/<object>/", "data_model/data_schema/raw/", "build_raw_contract.py; datagen (spec-driven generator)"],
     ["Harmonized", "One clean table per source object.", "Rename to snake_case, type casting, identifier normalization, value mapping, flattening, declarative repairs, dedup of exact duplicates, load metadata.",
      "Derived measures, joins across sources, business rules, merging people.", "one row per source record (latest extract)", "Source key renamed (e.g. contact_id) + as_of_date",
      "data/harmonized/<area>/<system>/<object>/", "data_model/data_schema/harmonized/", "harmonize.py (contract-driven engine)"],

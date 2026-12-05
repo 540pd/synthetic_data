@@ -1,17 +1,20 @@
 product2_id,sku,product_key,brand,sub_brand,category,product_line,product_name,indulgence_tier,pack_size,pack_count,net_quantity,net_unit,list_price_usd,nutrition_claims,sourcing_claims
-01t800000000001,CKI-IND-SGL-060,Brand_Cookies-Cookies_SB_Indulge,Brand_Cookies,Cookies_SB_Indulge,Cookies,Cookies,Cookies SB Indulge Single Pack 60g,indulgent,single,2,60,g,1.49,,
-01t800000000002,CKI-IND-SHR-300,Brand_Cookies-Cookies_SB_Indulge,Brand_Cookies,Cookies_SB_Indulge,Cookies,Cookies,Cookies SB Indulge Sharing Pack 300g,indulgent,sharing,12,300,g,4.99,,
-01t800000000003,CKI-IND-FAM-600,Brand_Cookies-Cookies_SB_Indulge,Brand_Cookies,Cookies_SB_Indulge,Cookies,Cookies,Cookies SB Indulge Family Pack 600g,indulgent,family,24,600,g,8.99,,
-01t800000000004,CKI-WEL-SGL-045,Brand_Cookies-Cookies_SB_Wellness,Brand_Cookies,Cookies_SB_Wellness,Cookies,Cookies,Cookies SB Wellness Single Pack 45g,better_for_you,single,2,45,g,1.29,wholegrain;source_of_fibre;reduced_sugar,
-01t800000000005,CKI-WEL-FAM-500,Brand_Cookies-Cookies_SB_Wellness,Brand_Cookies,Cookies_SB_Wellness,Cookies,Cookies,Cookies SB Wellness Family Pack 500g,better_for_you,family,20,500,g,5.49,wholegrain;source_of_fibre;reduced_sugar,
-01t800000000006,CHO-IND-MIN-150,Brand_Chocolate-Chocolate_SB_Indulge,Brand_Chocolate,Chocolate_SB_Indulge,Chocolate,Chocolate,Chocolate SB Indulge Minis Bag 150g,indulgent,mini,10,150,g,4.49,,
-01t800000000007,CHO-IND-SGL-045,Brand_Chocolate-Chocolate_SB_Indulge,Brand_Chocolate,Chocolate_SB_Indulge,Chocolate,Chocolate,Chocolate SB Indulge Bar 45g,indulgent,single,1,45,g,1.79,,
-01t800000000008,CHO-IND-SHR-200,Brand_Chocolate-Chocolate_SB_Indulge,Brand_Chocolate,Chocolate_SB_Indulge,Chocolate,Chocolate,Chocolate SB Indulge Sharing Bar 200g,indulgent,sharing,1,200,g,6.49,,
-01t800000000009,CHO-CLA-SGL-100,Brand_Chocolate-Chocolate_SB_Classic,Brand_Chocolate,Chocolate_SB_Classic,Chocolate,Chocolate,Chocolate SB Classic Bar 100g,classic,single,1,100,g,3.99,,responsibly_sourced_cocoa
-01t800000000010,CHO-CLA-SHR-300,Brand_Chocolate-Chocolate_SB_Classic,Brand_Chocolate,Chocolate_SB_Classic,Chocolate,Chocolate,Chocolate SB Classic Sharing Box 300g,classic,sharing,3,300,g,7.99,,responsibly_sourced_cocoa
-01t800000000011,SER-HYD-SGL-030,Brand_Serum-Serum_SB_Hydra01,Brand_Serum,Serum_SB_Hydra01,Beauty,Serum,Serum SB Hydra01 30ml,not_applicable,single,1,30,ml,24.00,,
-01t800000000012,SER-AGE-SGL-030,Brand_Serum-Serum_SB_AgeCare,Brand_Serum,Serum_SB_AgeCare,Beauty,Serum,Serum SB AgeCare 30ml,not_applicable,single,1,30,ml,29.50,,
-01t800000000013,SUN-DAY-SGL-050,Brand_Sunscreen-Sunscreen_SB_Daily,Brand_Sunscreen,Sunscreen_SB_Daily,Beauty,Sunscreen,Sunscreen SB Daily SPF30 50ml,not_applicable,single,1,50,ml,14.00,,
-01t800000000014,SUN-PRO-SGL-100,Brand_Sunscreen-Sunscreen_SB_Protection,Brand_Sunscreen,Sunscreen_SB_Protection,Beauty,Sunscreen,Sunscreen SB Protection SPF50 100ml,not_applicable,single,1,100,ml,17.50,,
-01t800000000015,CKI-IND-MIN-180,Brand_Cookies-Cookies_SB_Indulge,Brand_Cookies,Cookies_SB_Indulge,Cookies,Cookies,Cookies SB Indulge Mini Packs 6x30g,indulgent,mini,6,180,g,3.99,,
-01t800000000016,CKI-WEL-SHR-250,Brand_Cookies-Cookies_SB_Wellness,Brand_Cookies,Cookies_SB_Wellness,Cookies,Cookies,Cookies SB Wellness Sharing Pack 250g,better_for_you,sharing,10,250,g,3.49,wholegrain;source_of_fibre;reduced_sugar,
+01t800000000001,OREO-ORG-REG-13P29OZ,Oreo_Chocolate Sandwich Cookies,Oreo,Chocolate Sandwich Cookies,Cookies,Cookies,"OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz",indulgent,sharing,33,377,g,3.96,,
+01t800000000002,OREO-ORG-FAM-18P12OZ,Oreo_Chocolate Sandwich Cookies,Oreo,Chocolate Sandwich Cookies,Cookies,Cookies,"OREO Chocolate Sandwich Cookies, Family Size, 18.12 oz",indulgent,family,45,514,g,5.24,,
+01t800000000003,OREO-ORG-PTY-24P16OZ,Oreo_Chocolate Sandwich Cookies,Oreo,Chocolate Sandwich Cookies,Cookies,Cookies,"OREO Chocolate Sandwich Cookies, Party Size, 24.16 oz",indulgent,family,60,685,g,5.98,,
+01t800000000017,OREO-ZS-REG-10PK-8OZ,Oreo_Zero Sugar,Oreo,Zero Sugar,Cookies,Cookies,"OREO Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs (2 Cookies each), 8 oz",better_for_you,mini,20,227,g,4.97,zero_sugar,
+01t800000000018,OREO-ZS-DS-10PK-10P3OZ,Oreo_Zero Sugar,Oreo,Zero Sugar,Cookies,Cookies,"OREO Double Stuf Zero Sugar Chocolate Sandwich Cookies, 10 Snack Packs, 10.3 oz",better_for_you,mini,20,292,g,5.24,zero_sugar,
+01t800000000019,OREO-THINS-CHOC-9P21OZ,Oreo_Thins,Oreo,Thins,Cookies,Cookies,"OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz",indulgent,mini,36,261,g,3.97,,
+01t800000000004,BELV-BLU-SGL-1P76OZ,belVita_Blueberry,belVita,Blueberry,Cookies,Cookies,"belVita Blueberry Breakfast Biscuits, 1 Pack (4 Biscuits), 1.76 oz",better_for_you,single,4,50,g,1.24,wholegrain;slow_release_carbs,
+01t800000000005,BELV-BLU-12PK-21P12OZ,belVita_Blueberry,belVita,Blueberry,Cookies,Cookies,"belVita Blueberry Breakfast Biscuits, 12 Packs (4 per Pack), 21.12 oz",better_for_you,family,48,599,g,8.48,wholegrain;slow_release_carbs,
+01t800000000006,CADB-FN-SGL-3P5OZ,Cadbury_Fruit & Nut,Cadbury,Fruit & Nut,Chocolate,Chocolate,"CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz",indulgent,single,1,99,g,2.97,,
+01t800000000024,CADB-FN-6PK-21OZ,Cadbury_Fruit & Nut,Cadbury,Fruit & Nut,Chocolate,Chocolate,"CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz",indulgent,sharing,6,595,g,16.49,,
+01t800000000007,CADB-RA-SGL-3P5OZ,Cadbury_Roast Almond,Cadbury,Roast Almond,Chocolate,Chocolate,"CADBURY DAIRY MILK Roast Almond Milk Chocolate Candy Bar, 3.5 oz",classic,single,1,99,g,2.97,,responsibly_sourced_cocoa
+01t800000000025,CADB-RA-2PK-7OZ,Cadbury_Roast Almond,Cadbury,Roast Almond,Chocolate,Chocolate,"CADBURY DAIRY MILK Roast Almond Milk Chocolate Candy Bars, 2 x 3.5 oz",classic,sharing,2,198,g,5.69,,responsibly_sourced_cocoa
+01t800000000008,CADB-RA-6PK-21OZ,Cadbury_Roast Almond,Cadbury,Roast Almond,Chocolate,Chocolate,"CADBURY DAIRY MILK Roast Almond Bars, 6 x 3.5 oz",classic,sharing,6,595,g,16.49,,responsibly_sourced_cocoa
+01t800000000013,NEUT-HB-SER-1FLOZ,Neutrogena_Hydro Boost,Neutrogena,Hydro Boost,Beauty,Serum,"Neutrogena Hydro Boost Hydrating Hyaluronic Acid Serum, 1 fl oz",not_applicable,single,1,30,ml,28.28,,
+01t800000000014,NEUT-RWR-SER-1FLOZ,Neutrogena_Rapid Wrinkle Repair,Neutrogena,Rapid Wrinkle Repair,Beauty,Serum,"Neutrogena Rapid Wrinkle Repair Retinol Serum, 1 fl oz",not_applicable,single,1,30,ml,31.99,,
+01t800000000015,NEUT-CF-SPF30-3FLOZ,Neutrogena_Clear Face,Neutrogena,Clear Face,Beauty,Sunscreen,"Neutrogena Clear Face Sunscreen for Acne-Prone Skin SPF 30, 3 fl oz",not_applicable,single,1,89,ml,12.48,,
+01t800000000016,NEUT-ULSH-SPF55-3FLOZ,Neutrogena_Ultra Sheer,Neutrogena,Ultra Sheer,Beauty,Sunscreen,"Neutrogena Ultra Sheer Dry-Touch Sunscreen SPF 55, 3 fl oz",not_applicable,single,1,89,ml,8.40,,
+01t800000000020,CLIF-BLD-CPB-6PK-14P4OZ,CLIF_BUILDERS,CLIF,BUILDERS,Chocolate,Protein Bars,"CLIF BUILDERS Protein Bars, Chocolatey Peanut Butter, 6 Bars, 14.4 oz",better_for_you,sharing,6,408,g,9.98,high_protein;gluten_free;low_glycemic,
+01t800000000021,CLIF-BLD-CPB-12PK-28P8OZ,CLIF_BUILDERS,CLIF,BUILDERS,Chocolate,Protein Bars,"CLIF BUILDERS Protein Bars, Chocolatey Peanut Butter, 12 Bars, 28.8 oz",better_for_you,family,12,816,g,19.98,high_protein;gluten_free;low_glycemic,

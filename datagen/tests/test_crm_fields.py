@@ -11,7 +11,7 @@ import csv
 from datagen.catalog import REPO
 
 rd = lambda p: list(csv.DictReader((REPO / p).open(encoding="utf-8")))
-H = "data/harmonized/consumer/user_management/salesforce/user_directory/contact.csv"     # the full build (raw tests rebuild subsets in data/sample)
+H = "data/harmonized/consumer/user_management/salesforce/user_directory/contact.csv"     # the full build (raw tests rebuild subsets in data/raw)
 
 
 def test_some_contacts_carry_bounces_extra_phones_and_second_addresses():

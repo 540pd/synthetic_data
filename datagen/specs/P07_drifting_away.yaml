@@ -35,7 +35,7 @@ phases:
     orders_per_month: [1, 2]
     channel_mix: {web: 0.5, app: 0.5}
     basket:
-      - {skus: [SER-HYD-SGL-030, CKI-IND-SHR-300, CHO-IND-SHR-200], qty: [1, 1]}
+      - {skus: [NEUT-HB-SER-1FLOZ, OREO-ORG-REG-13P29OZ, CADB-FN-6PK-21OZ], qty: [1, 1]}
     browse_sessions_per_month: [1, 1]
   window:                                # one shallow email-click visit at most, no content depth, no order
     active_months: [M-2]

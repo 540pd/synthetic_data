@@ -1,0 +1,40 @@
+{
+  "client": "cpg_demo",
+  "source_system": "salesforce",
+  "source_object": "Product_Claim",
+  "dataset": "product_claim",
+  "stage": "curated",
+  "source_schema": "data_model/data_schema/harmonized/commercial/commerce/salesforce/product_catalog/product_claim.schema.json",
+  "canonical_domain": "commerce",
+  "canonical_model_version": {
+    "commerce": "0.3.0"
+  },
+  "mapping_version": "0.1.0",
+  "record_id": "claim_id",
+  "value_maps": "data_model/mappings/cpg_demo/value_maps.json",
+  "defaults": {},
+  "notes": [
+    "Claims are product facts only - never the Hidden Signals answer.",
+    "product_id is the Product2 id of the claim's product, so it joins product.product_id."
+  ],
+  "targets": [
+    {
+      "entity": "product_claim",
+      "emit": [
+        {
+          "columns": {
+            "product_id": {
+              "template": "salesforce:Product2:{product_id}"
+            },
+            "claim_type": {
+              "from": "claim_type"
+            },
+            "claim": {
+              "from": "claim"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

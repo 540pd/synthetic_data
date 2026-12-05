@@ -10,7 +10,7 @@ Raw -> Harmonized,google_trends,7,6,0,1,0,7,3,0,1.0
 Raw -> Harmonized,social_interactions,37,33,0,4,0,22,4,0,1.0
 Harmonized -> Curated,contact,66,60,,34,,15,,6,0.909
 Harmonized -> Curated,salesforce_user,14,11,,8,,1,,3,0.786
-Harmonized -> Curated,salesforce_product,25,18,,3,,3,,7,0.72
+Harmonized -> Curated,salesforce_product,25,16,,3,,1,,9,0.64
 Harmonized -> Curated,salesforce_order,35,20,,7,,6,,15,0.571
 Harmonized -> Curated,salesforce_order_item,15,10,,1,,5,,5,0.667
 Harmonized -> Curated,clickstream_events,81,51,,28,,10,,30,0.63

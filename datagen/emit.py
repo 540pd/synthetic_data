@@ -17,12 +17,13 @@ from .simulate import User
 
 REPO = catalog.REPO
 RAW = REPO / "data_model/data_schema/raw"
-SAMPLE = REPO / "data/sample"
+SAMPLE = REPO / "data/raw"
 SEED = REPO / "data/seed"
 SOURCES = {  # dataset -> (raw folder, file name builder)
     "contact": ("consumer/user_management/salesforce/user_directory", lambda d: f"contact_{d:%y%m%d}_1.csv"),
     "salesforce_user": ("consumer/user_management/salesforce/user_directory", lambda d: f"salesforce_user_{d:%y%m%d}_1.json"),
     "salesforce_product": ("commercial/commerce/salesforce/product_catalog", lambda d: f"salesforce_product_{d:%Y%m%d}_1.csv"),
+    "product_claim": ("commercial/commerce/salesforce/product_catalog", lambda d: f"product_claim_{d:%Y%m%d}_1.csv"),
     "salesforce_order": ("commercial/commerce/salesforce/order_management", lambda d: f"salesforce_order_{d:%Y%m%d}_1.csv"),
     "salesforce_order_item": ("commercial/commerce/salesforce/order_management", lambda d: f"salesforce_order_item_{d:%Y%m%d}_1.csv"),
     "clickstream_events": ("consumer/digital_engagement/web_analytics/web_behavior", lambda d: f"clickstream_events_{d:%Y%m%d}_1.ndjson"),
@@ -254,16 +255,21 @@ def products(cfg: Config) -> list[dict]:
     for i, s in enumerate(catalog.SKUS.values()):
         rows.append({"Id": s["product2_id"], "Name": s["product_name"], "ProductCode": s["sku"], "StockKeepingUnit": s["sku"],
                      "Family": s["category"], "IsActive": "true", "QuantityUnitOfMeasure": "Pack",
-                     "DisplayUrl": f"https://{cfg.host}/products/{s['sub_brand'].lower()}", "IsDeleted": "false",
+                     "DisplayUrl": f"https://{cfg.host}{catalog.PRODUCTS[s['sub_brand']]['page_path']}", "IsDeleted": "false",
                      "CreatedDate": iso(created + timedelta(days=i)), "CreatedById": cfg.internal_users["integration"],
                      "LastModifiedDate": iso(created + timedelta(days=60 + i)), "LastModifiedById": cfg.internal_users["integration"],
                      "SystemModstamp": iso(created + timedelta(days=60 + i)), "Product_Key__c": s["product_key"], "Brand__c": s["brand"],
                      "Sub_Brand__c": s["sub_brand"], "Category__c": s["category"], "Product_Line__c": s["product_line"],
                      "Indulgence_Tier__c": s["indulgence_tier"], "Pack_Size__c": s["pack_size"], "Pack_Count__c": s["pack_count"],
                      "Net_Quantity__c": s["net_quantity"], "Net_Unit__c": s["net_unit"], "List_Price__c": s["list_price_usd"],
-                     "CurrencyIsoCode": "USD",                                # list prices are US dollars
-                     "Nutrition_Claims__c": s["nutrition_claims"], "Sourcing_Claims__c": s["sourcing_claims"]})
-    return rows
+                     "CurrencyIsoCode": "USD"})                               # list prices are US dollars
+    return rows                       # claims arrive in their own extract (product_claims), not on Product2
+
+
+def product_claims(cfg: Config) -> list[dict]:
+    """The client's Product_Claim extract: one row per product x claim, as listed in data/product_claim.csv."""
+    with (REPO / "data" / "product_claim.csv").open(newline="", encoding="utf-8") as f:
+        return [{k: (v or "").strip() for k, v in r.items()} for r in csv.DictReader(f)]
 
 
 def orders(cfg: Config, users: list[User]) -> tuple[list[dict], list[dict]]:
@@ -605,6 +611,7 @@ def write_all(cfg: Config, users: list[User]) -> dict:
     order_rows, item_rows = orders(cfg, users)
     written = {}
     for dataset, rows in (("contact", contacts(cfg, users)), ("salesforce_product", products(cfg)),
+                          ("product_claim", product_claims(cfg)),
                           ("salesforce_order", order_rows), ("salesforce_order_item", item_rows),
                           ("pega_service_request", service_requests(cfg, users)), ("google_trends", trends.rows(cfg)),
                           ("social_interactions", social.rows(posts))):

@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customer_use_case_map",
+  "description": "Which use cases each customer belongs to: one row per customer x use case the customer fits (many to many).",
+  "x-schema-kind": "use_case",
+  "x-layer": "curated",
+  "x-file": "data/curated/use_case/customer_use_case_map.csv",
+  "x-grain": "one row per customer x use case with fit tier strong, good or possible",
+  "x-primary-key": [
+    "customer_id",
+    "use_case"
+  ],
+  "x-foreign-keys": [
+    {
+      "column": "customer_id",
+      "references": "customer_registry.customer_id"
+    }
+  ],
+  "x-built-by": "scripts/build_curated_use_case_map.py (after build_use_case_fit.py)",
+  "x-fed-by": [
+    "data/use_case/use_case_customer_fit.csv",
+    "data/golden/customer_need_state.csv"
+  ],
+  "x-column-order": [
+    "customer_id",
+    "use_case",
+    "use_case_name",
+    "membership",
+    "fit_tier",
+    "fit_score",
+    "rank_in_use_case",
+    "role",
+    "is_primary_use_case",
+    "need_state_confidence",
+    "in_audience",
+    "audience_id",
+    "core_fired",
+    "supporting_fired",
+    "sources_fired",
+    "core_evidence",
+    "fit_reason",
+    "as_of_date"
+  ],
+  "type": "object",
+  "required": [
+    "customer_id",
+    "use_case",
+    "use_case_name",
+    "membership",
+    "fit_tier",
+    "fit_score",
+    "rank_in_use_case",
+    "role"
+  ],
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "description": "Customer (customer_registry.customer_id)"
+    },
+    "use_case": {
+      "type": "string",
+      "description": "Use case code (HS01-HS10)"
+    },
+    "use_case_name": {
+      "type": "string",
+      "description": "Use case name"
+    },
+    "membership": {
+      "type": "string",
+      "description": "member = fit tier strong or good; candidate = fit tier possible",
+      "enum": [
+        "member",
+        "candidate"
+      ]
+    },
+    "fit_tier": {
+      "type": "string",
+      "description": "Fit tier from the use-case fit",
+      "enum": [
+        "strong",
+        "good",
+        "possible"
+      ]
+    },
+    "fit_score": {
+      "type": "string",
+      "description": "Fit score 0-100",
+      "x-logical-type": "number"
+    },
+    "rank_in_use_case": {
+      "type": "string",
+      "description": "The customer's rank among all customers for this use case (1 = best fit)",
+      "x-logical-type": "integer"
+    },
+    "role": {
+      "type": "string",
+      "description": "How this use case reads for the customer: primary, alternative or other",
+      "enum": [
+        "primary",
+        "alternative",
+        "other"
+      ]
+    },
+    "is_primary_use_case": {
+      "type": "string",
+      "description": "true when this is the customer's primary need state (golden customer_need_state)",
+      "x-logical-type": "boolean"
+    },
+    "need_state_confidence": {
+      "type": "string",
+      "description": "Confidence of the primary reading (only on the primary row)"
+    },
+    "in_audience": {
+      "type": "string",
+      "description": "true when the customer is in the use case's activation audience",
+      "x-logical-type": "boolean"
+    },
+    "audience_id": {
+      "type": "string",
+      "description": "Audience id when in_audience"
+    },
+    "core_fired": {
+      "type": "string",
+      "description": "Core evidence rules fired / defined"
+    },
+    "supporting_fired": {
+      "type": "string",
+      "description": "Supporting evidence rules fired / defined"
+    },
+    "sources_fired": {
+      "type": "string",
+      "description": "Evidence sources with a fired rule / sources defined"
+    },
+    "core_evidence": {
+      "type": "string",
+      "description": "Core evidence codes that fired (hs_customer_evidence.evidence_code)"
+    },
+    "fit_reason": {
+      "type": "string",
+      "description": "One-line explanation of the fit"
+    },
+    "as_of_date": {
+      "type": "string",
+      "description": "Snapshot date",
+      "x-logical-type": "date"
+    }
+  }
+}

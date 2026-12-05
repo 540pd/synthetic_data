@@ -32,7 +32,7 @@ phases:
     orders_per_month: [1, 1]
     channel_mix: {web: 0.6, app: 0.4}
     basket:
-      - {skus: [CKI-IND-SGL-060, CHO-IND-SGL-045], qty: [1, 2]}
+      - {skus: [OREO-THINS-CHOC-9P21OZ, CADB-FN-SGL-3P5OZ], qty: [1, 2]}
     browse_sessions_per_month: [1, 1]
     traffic: {social: 0.5, organic: 0.3, none: 0.2}
   window:                                # same basket; values content from social links

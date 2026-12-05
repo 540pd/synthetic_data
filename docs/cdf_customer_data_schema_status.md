@@ -199,7 +199,7 @@ Work is grouped by layer; everything below the raw contracts is client-agnostic 
 | Mapping | cpg\_demo value maps | `data_model/mappings/cpg_demo/value_maps.json` | 7 maps: gender, acquisition channel, country, user type, tier rank, opt-out / opt-in status |
 | Mapping | Salesforce mappings | `data_model/mappings/cpg_demo/salesforce/` | Contact: 21 emits into 6 entities; User: 3 emits into login + identity\_link |
 | Sample | People seed | `data/seed/cpg_demo_people.csv` | The 100 stable people (ids, names, emails, phones, addresses) |
-| Sample | Salesforce sample | `data/sample/.../user_directory/` | 100 consumer contacts; 80 users (76 consumer logins + 4 internal) |
+| Sample | Salesforce sample | `data/raw/.../user_directory/` | 100 consumer contacts; 80 users (76 consumer logins + 4 internal) |
 | Sample | Seed manifest | `data/seed/seed_manifest.csv` | Persona + HS01 role per contact (schema in `data_model/data_schema/seed/`) |
 | Docs | Schema dictionary | `data_model/data_schema/schema_dictionary.csv` | 349 rows: every column of every raw, canonical and seed schema |
 | Docs | READMEs | `data_model/source_contracts/README.md`, `data_model/mappings/README.md` | How contracts compose; the mapping language |

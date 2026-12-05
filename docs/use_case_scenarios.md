@@ -133,7 +133,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 #### Look-alike: P16 Settled Loyalist (control), user 1
 
-- **Customer:** `cus_59c040a1fbf457ef8f17f9fa7749d48d` (source 00380000P16U001; persona loyal premium buyer; known customer, market US, top category cookies, 5 orders and 6 visits in the window)
+- **Customer:** `cus_59c040a1fbf457ef8f17f9fa7749d48d` (source 00380000P16U001; persona loyal premium buyer; known customer, market US, top category chocolate, 5 orders and 6 visits in the window)
 
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
@@ -170,8 +170,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | --- | --- | --- | --- |
 | Visits by a returning browser (`web_returning_sessions`) | 6 | 6 | stable |
 | Share of visits ending in a purchase (settled path) (`web_conversion_share`) | 0.1429 | 0.1667 | stable |
-| Orders containing an indulgent product (`indulgent_orders`) | 3 | 3 | stable |
-| Share of indulgent orders that also contain better-for-you (`indulgent_with_bfy_share`) | 0.3333 | 0 | declining |
+| Orders containing an indulgent product (`indulgent_orders`) | 2 | 3 | rising |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
@@ -180,16 +179,16 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS01_WEB_QUESTIONS | web | supporting | window(web_natural_language_searches)=0.0 | no |
 | HS01_ORD_CONTINUED_TREATS | orders | supporting | window(indulgent_orders)=3.0 | **yes** |
 | HS01_ORD_PACK_MIX | orders | core | direction(indulgent_small_pack_share)=declining | no |
-| HS01_ORD_CO_PURCHASE | orders | core | direction(indulgent_with_bfy_share)=declining | no |
+| HS01_ORD_CO_PURCHASE | orders | core | direction(indulgent_with_bfy_share)=insufficient_data | no |
 | HS01_PROFILE_DECLARED_BALANCE | profile | supporting | declared_preference(window)= | no |
 | HS01_MARKET_BALANCE_RISING | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
 | HS01_SOCIAL_BALANCE_TALK | market | supporting | market=US; chocolate=yes; cookies=no | **yes** |
-| HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=stable | no |
+| HS01_COUNTER_CATEGORY_EXIT | orders | counter | direction(indulgent_orders)=rising | no |
 | HS01_COUNTER_RESTRICTION | web | counter | window(theme_views_restriction)=0; window(theme_views_balance)=0; direction(theme_views_restriction)=no_act... | no |
 
 - **What looks like the signal:** Return visits without a settled path; Continued treat-category purchasing; Growth in balance / mindful indulgence language with stable interest in treat occasions; Conversation combining enjoyment and balance rather than restriction.
 - **Result:** HS01 status **none**; need state none (-, confidence none); not in the use case's audience.
-- **Across the profile's 10 customers:** none 8, partial 2.
+- **Across the profile's 10 customers:** none 7, partial 3.
 
 **Story (P18 Anonymous Explorer):** Browsers that read HS01-like content mixes (indulgence, balance, portions) and never log in. They resolve to anonymous customers anchored on their GA client id: web evidence can accumulate, but with no orders they never reach "supported", and as anonymous customers they are never activatable. (Browsers that later log in are P11.)
 
@@ -262,7 +261,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 #### Example: P09 Ritual Adapter (positive), user 1
 
-- **Customer:** `cus_9c958797a809508195f26f14a79ecb46` (source 00380000P09U001; persona promotion driven family shopper; known customer, market US, top category chocolate, 8 orders and 6 visits in the window)
+- **Customer:** `cus_9c958797a809508195f26f14a79ecb46` (source 00380000P09U001; persona promotion driven family shopper; known customer, market US, top category cookies, 8 orders and 6 visits in the window)
 
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
@@ -320,8 +319,8 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
-| Orders with a family pack (threshold 2: one cancelled or missed order is noise, not a decline) (`family_pack_orders`) | 4 | 3 | stable |
-| Orders containing an indulgent product (`indulgent_orders`) | 3 | 3 | stable |
+| Orders with a family pack (threshold 2: one cancelled or missed order is noise, not a decline) (`family_pack_orders`) | 3 | 3 | stable |
+| Orders containing an indulgent product (`indulgent_orders`) | 2 | 3 | rising |
 | Share of orders with a promotion code (`promotion_order_share`) | 1 | 0.6667 | declining |
 
 | Evidence | Source | Strength | Observed | Fired |
@@ -329,13 +328,13 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS02_ORD_FAMILY_PACK_DECLINE | orders | core | direction(family_pack_orders)=stable | no |
 | HS02_WEB_OCCASION_SHIFT | web | core | direction(occasion_content_views)=no_activity; window(occasion_content_views)=0.0 | no |
 | HS02_ORD_SMALL_FORMAT_TRIAL | orders | supporting | direction(small_format_snack_orders)=no_activity | no |
-| HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=stable | **yes** |
+| HS02_ORD_CATEGORY_KEPT | orders | supporting | direction(indulgent_orders)=rising | **yes** |
 | HS02_COUNTER_PROMO_DRIVEN | orders | counter | window(promotion_order_share)=0.6667; direction(family_pack_orders)=stable | no |
 | HS02_CARE_LARGE_PACK_FIT | care | supporting | baseline(care_large_pack_complaints)=0; window(care_large_pack_complaints)=0 | no |
 
 - **What looks like the signal:** The category stays: the ritual adapts rather than ends.
 - **Result:** HS02 status **none**; need state none (-, confidence none); not in the use case's audience.
-- **Across the profile's 10 customers:** none 6, counter 4.
+- **Across the profile's 10 customers:** none 7, counter 3.
 
 **Story (P19 Stocked-Out Family Shopper):** Buys the family cookie pack every order in both periods. In the window the pack is out of stock for six weeks (config stockouts, 2026-08-10..2026-09-20): the warehouse ships two sharing packs instead, or refunds the line. Shipped products show the family pack falling; what the customer ordered does not change. No Hidden Signal may fire.
 
@@ -460,7 +459,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | --- | --- | --- | --- |
 | Sourcing / sustainability content views (`theme_views_values`) | 0 | 6 | new |
 | Units with a sourcing claim (`sourcing_claim_units`) | 0 | 9 | new |
-| Spend (order currency) (`spend_total`) | 44.6 | 73.87 | rising |
+| Spend (order currency) (`spend_total`) | 98.29 | 110.19 | rising |
 | Orders (`orders_total`) | 6 | 6 | stable |
 | Sourcing and sustainability questions to care (`care_sourcing_questions`) | 0 | 1 | new |
 
@@ -489,7 +488,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | --- | --- | --- | --- |
 | Sourcing / sustainability content views (`theme_views_values`) | 0 | 4 | new |
 | Visits from a values post (Sprinklr) (`web_social_values_post_sessions`) | 0 | 3 | new |
-| Spend (order currency) (`spend_total`) | 7.75 | 14.54 | rising |
+| Spend (order currency) (`spend_total`) | 18.85 | 21.82 | rising |
 | Orders (`orders_total`) | 3 | 3 | stable |
 
 | Evidence | Source | Strength | Observed | Fired |
@@ -641,7 +640,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 #### Look-alike: P23 One-time Trier (negative control), user 1
 
-- **Customer:** `cus_0cf1d73a03da508180d2d3847ec4763c` (source 00380000P23U001; persona socially influenced prospect; known customer, market US, top category cookies, 6 orders and 4 visits in the window)
+- **Customer:** `cus_0cf1d73a03da508180d2d3847ec4763c` (source 00380000P23U001; persona socially influenced prospect; known customer, market US, top category chocolate, 6 orders and 4 visits in the window)
 
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
@@ -673,7 +672,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 #### Example: P21 Tradition Keeper (positive), user 1
 
-- **Customer:** `cus_3248d27b6adc5bd6acbc782071c58eba` (source 00380000P21U001; persona loyal premium buyer; known customer, market US, top category cookies, 8 orders and 11 visits in the window)
+- **Customer:** `cus_3248d27b6adc5bd6acbc782071c58eba` (source 00380000P21U001; persona loyal premium buyer; known customer, market US, top category chocolate, 8 orders and 11 visits in the window)
 
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
@@ -708,18 +707,18 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
 | Orders before, 2+ empty months, then an order in the window (1 = yes) (`order_gap_return`) | 0 | 1 | new |
-| Beginner-level content views (`beginner_content_views`) | 0 | 4 | new |
-| Average order value (`avg_order_value`) | 43.5 | 24 | declining |
+| Beginner-level content views (`beginner_content_views`) | 0 | 3 | new |
+| Average order value (`avg_order_value`) | 44.47 | 28.28 | declining |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS08_ORD_GAP_AND_RETURN | orders | core | window(order_gap_return)=1 | **yes** |
-| HS08_WEB_RETURN_TO_BASICS | web | core | window(beginner_content_views)=4.0 | **yes** |
-| HS08_ORD_SIMPLER_REENTRY | orders | supporting | window(order_gap_return)=1; window(avg_order_value)=24.0; baseline(avg_order_value)=43.5 | **yes** |
+| HS08_WEB_RETURN_TO_BASICS | web | core | window(beginner_content_views)=3.0 | **yes** |
+| HS08_ORD_SIMPLER_REENTRY | orders | supporting | window(order_gap_return)=1; window(avg_order_value)=28.28; baseline(avg_order_value)=44.47 | **yes** |
 | HS08_COUNTER_DISCOUNT_RETURN | orders | counter | window(order_gap_return)=1; window(promotion_orders)=0.0 | no |
 
 - **Hidden signal in the data:** Stop-start purchasing: a lapse followed by a return, not abandonment; Repeated beginner content despite prior activity; Smaller re-entry purchases or simpler formats.
-- **Result:** HS08 status **supported**; need state HS08 (supported, confidence medium, alternative HS03); member of **Restarters** (`hs08_restarters`), activatable, channels sms; web.
+- **Result:** HS08 status **supported**; need state HS08 (supported, confidence high); member of **Restarters** (`hs08_restarters`), activatable, channels sms; web.
 - **Across the profile's 10 customers:** supported 10.
 
 **Story (P07 Drifting Away):** A real lapse: regular orders in May-Jun, nothing after; at most one shallow email-click visit in the window.
@@ -730,13 +729,13 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
-| Average order value (`avg_order_value`) | 18.1633 | - | insufficient_data |
+| Average order value (`avg_order_value`) | 24.35 | - | insufficient_data |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS08_ORD_GAP_AND_RETURN | orders | core | window(order_gap_return)=0 | no |
 | HS08_WEB_RETURN_TO_BASICS | web | core | window(beginner_content_views)=0 | no |
-| HS08_ORD_SIMPLER_REENTRY | orders | supporting | window(order_gap_return)=0; window(avg_order_value)=None; baseline(avg_order_value)=18.1633 | unknown |
+| HS08_ORD_SIMPLER_REENTRY | orders | supporting | window(order_gap_return)=0; window(avg_order_value)=None; baseline(avg_order_value)=24.35 | unknown |
 | HS08_COUNTER_DISCOUNT_RETURN | orders | counter | window(order_gap_return)=0; window(promotion_orders)=0 | no |
 
 - **What looks like the signal:** none of the evidence fired.
@@ -752,13 +751,13 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
 | Orders before, 2+ empty months, then an order in the window (1 = yes) (`order_gap_return`) | 0 | 1 | new |
-| Average order value (`avg_order_value`) | 17.5 | 17.5 | stable |
+| Average order value (`avg_order_value`) | 8.4 | 8.4 | stable |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS08_ORD_GAP_AND_RETURN | orders | core | window(order_gap_return)=1 | **yes** |
 | HS08_WEB_RETURN_TO_BASICS | web | core | window(beginner_content_views)=0.0 | no |
-| HS08_ORD_SIMPLER_REENTRY | orders | supporting | window(order_gap_return)=1; window(avg_order_value)=17.5; baseline(avg_order_value)=17.5 | no |
+| HS08_ORD_SIMPLER_REENTRY | orders | supporting | window(order_gap_return)=1; window(avg_order_value)=8.4; baseline(avg_order_value)=8.4 | no |
 | HS08_COUNTER_DISCOUNT_RETURN | orders | counter | window(order_gap_return)=1; window(promotion_orders)=0.0 | no |
 
 - **What looks like the signal:** Stop-start purchasing: a lapse followed by a return, not abandonment.
@@ -811,7 +810,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
-| How far the basket mix moved (0 = same, 1 = nothing in common) (`basket_mix_shift`) | 0 | 0.9 | rising |
+| How far the basket mix moved (0 = same, 1 = nothing in common) (`basket_mix_shift`) | 0 | 0.7 | rising |
 | How far the content-theme mix moved (0 = same, 1 = nothing in common) (`content_mix_shift`) | 0 | 0.8 | rising |
 | Orders (`orders_total`) | 5 | 7 | rising |
 | Suitability questions to care (children, allergens, sensitive skin) (`care_suitability_questions`) | 0 | 1 | new |
@@ -819,7 +818,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS10_PROFILE_LIFE_STAGE_CHANGE | profile | core | life_stage(window)=new_parent | **yes** |
-| HS10_ORD_BASKET_SHIFT | orders | core | window(basket_mix_shift)=0.9 | **yes** |
+| HS10_ORD_BASKET_SHIFT | orders | core | window(basket_mix_shift)=0.7 | **yes** |
 | HS10_WEB_CONTENT_SHIFT | web | core | window(content_mix_shift)=0.8 | **yes** |
 | HS10_COUNTER_CATEGORY_EXIT | orders | counter | direction(orders_total)=rising | no |
 | HS10_CARE_SUITABILITY_QUESTIONS | care | supporting | window(care_suitability_questions)=1.0 | **yes** |
@@ -837,7 +836,7 @@ These profiles look like several signals at once but should reach none of them: 
 
 Same products at the same rhythm in baseline and window; only the US calendar moves their basket (holiday items). Population baseline for the seasonal adjustment of the signal rules (step 4).
 
-- **Customer:** `cus_59c040a1fbf457ef8f17f9fa7749d48d` (source 00380000P16U001, user 1; known, top category cookies)
+- **Customer:** `cus_59c040a1fbf457ef8f17f9fa7749d48d` (source 00380000P16U001, user 1; known, top category chocolate)
 - **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS06_SOCIAL_NICHE_TALK, HS07_ORD_OCCASION_KEPT, HS10_ORD_BASKET_SHIFT
 - **Result:** LOYA active; need state none (confidence none); in no audience.
 
@@ -846,7 +845,7 @@ Same products at the same rhythm in baseline and window; only the US calendar mo
 Buys family and sharing packs when FAMILY20 runs (holiday promotions), little in between, in both periods. Population baseline for the seasonal adjustment; the contrast case for promotion-explained change (HS02 later).
 
 - **Customer:** `cus_a5558161e6a35f69a71feb9bf9ff5ceb` (source 00380000P17U001, user 1; known, top category cookies)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_UNSETTLED_RETURNS, HS02_ORD_CATEGORY_KEPT, HS04_ORD_SPEND_HELD, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS06_SOCIAL_NICHE_TALK, HS07_ORD_OCCASION_KEPT
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_UNSETTLED_RETURNS, HS02_ORD_CATEGORY_KEPT, HS04_ORD_SPEND_HELD, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS06_SOCIAL_NICHE_TALK, HS07_ORD_OCCASION_KEPT, HS10_ORD_BASKET_SHIFT
 - **Result:** LOYA active; need state none (confidence none); in no audience.
 
 ### P18 Anonymous Explorer
@@ -862,7 +861,7 @@ Browsers that read HS01-like content mixes (indulgence, balance, portions) and n
 Buys the family cookie pack every order in both periods. In the window the pack is out of stock for six weeks (config stockouts, 2026-08-10..2026-09-20): the warehouse ships two sharing packs instead, or refunds the line. Shipped products show the family pack falling; what the customer ordered does not change. No Hidden Signal may fire.
 
 - **Customer:** `cus_50ba019d3a7f595c9c66994cd6cdeb0e` (source 00380000P19U001, user 1; known, top category cookies)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS04_ORD_CLAIM_SHIFT, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS06_SOCIAL_NICHE_TALK, HS07_ORD_OCCASION_KEPT
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS04_ORD_CLAIM_SHIFT, HS04_ORD_SPEND_HELD, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS06_SOCIAL_NICHE_TALK, HS07_ORD_OCCASION_KEPT
 - **Result:** LOYA active, HS04 partial; need state HS04 (confidence low); in no audience.
 
 ### P20 Service-Hit Shopper

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "product_claim",
+  "description": "Harmonized (cleaned, standardised) salesforce Product_Claim: one row per source record.",
+  "x-schema-kind": "harmonized",
+  "x-layer": "harmonized",
+  "x-client": "cpg_demo",
+  "x-source-system": "salesforce",
+  "x-source-object": "Product_Claim",
+  "x-source-contract": "data_model/data_schema/raw/commercial/commerce/salesforce/product_catalog/product_claim.schema.json",
+  "x-composed-from": [
+    "data_model/mappings/cpg_demo/harmonized/salesforce/product_claim.harmonize.json",
+    "data_model/data_schema/raw/commercial/commerce/salesforce/product_catalog/product_claim.schema.json"
+  ],
+  "x-file": "data/harmonized/commercial/commerce/salesforce/product_catalog/product_claim.csv",
+  "x-grain": "one row per product x claim type x claim",
+  "x-primary-key": [
+    "product_id",
+    "claim_type",
+    "claim"
+  ],
+  "x-column-order": [
+    "as_of_date",
+    "claim_id",
+    "product_id",
+    "claim_type",
+    "claim"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "as_of_date",
+    "claim_id",
+    "product_id",
+    "claim_type",
+    "claim"
+  ],
+  "properties": {
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Extract (snapshot) date of the raw file",
+      "x-harmonized-type": "date"
+    },
+    "claim_id": {
+      "type": "string",
+      "description": "Claim record id (unique within the extract)",
+      "x-harmonized-type": "string",
+      "x-raw-field": "Product_Claim_Id",
+      "x-standardization": {
+        "from": "Product_Claim_Id",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "product_id": {
+      "type": "string",
+      "description": "Product2 Id of the product the claim is printed on",
+      "x-harmonized-type": "string",
+      "x-raw-field": "product_id",
+      "x-standardization": {
+        "from": "product_id",
+        "transform": [
+          "trim"
+        ]
+      }
+    },
+    "claim_type": {
+      "type": "string",
+      "enum": [
+        "ingredient",
+        "nutrition",
+        "sourcing",
+        "formulation",
+        "packaging",
+        "product_feature",
+        "skin_benefit",
+        "skin_suitability",
+        "sun_protection"
+      ],
+      "description": "Kind of claim",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "claim_type",
+        "transform": [
+          "trim",
+          "lower"
+        ]
+      }
+    },
+    "claim": {
+      "type": "string",
+      "description": "The claim code (trimmed: the client file mixes line endings)",
+      "x-harmonized-type": "string",
+      "x-standardization": {
+        "from": "claim",
+        "transform": [
+          "trim",
+          "lower"
+        ]
+      }
+    }
+  }
+}

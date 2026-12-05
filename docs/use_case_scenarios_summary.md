@@ -10,7 +10,7 @@ One real customer per profile, from the reference build (as of 2026-11-23): what
 | P02 Cutting Back (look-alike) | cus_4c722a8d05425718a0bef2d1526eef3e (source 00380000P02U001) | Orders containing an indulgent product 5 → 0; Restriction content views 0 → 5; Nutrition / wellness content views 0 → 3 | HS01_WEB_THEME_MIX, HS01_WEB_UNSETTLED_RETURNS, HS01_MARKET_BALANCE_RISING, HS01_SOCIAL_BALANCE_TALK, HS01_COUNTER_CATEGORY_EXIT, HS01_COUNTER_RESTRICTION | HS01 counter; need state HS08 (low) |
 | P03 Treat & Values Juggler (ambiguous) | cus_047295d58a41564797a25fd521395b5c (source 00380000P03U001) | Balance / portion content views 0 → 4; Visits by a returning browser 3 → 6; Visits moving between signal themes 0 → 2 | HS01_WEB_THEME_MIX, HS01_WEB_UNSETTLED_RETURNS, HS01_ORD_CONTINUED_TREATS, HS01_ORD_PACK_MIX, HS01_MARKET_BALANCE_RISING, HS01_SOCIAL_BALANCE_TALK | HS01 supported; need state HS01 (low) |
 | P16 Settled Loyalist (look-alike) | cus_59c040a1fbf457ef8f17f9fa7749d48d (source 00380000P16U001) | Visits by a returning browser 4 → 6; Orders containing an indulgent product 3 → 5; Share of visits ending in a purchase (settled path) 0.4 → 0.6667 | HS01_ORD_CONTINUED_TREATS, HS01_MARKET_BALANCE_RISING, HS01_SOCIAL_BALANCE_TALK | HS01 none; need state none (none) |
-| P17 Promo-Driven Family Shopper (look-alike) | cus_a5558161e6a35f69a71feb9bf9ff5ceb (source 00380000P17U001) | Share of indulgent orders that also contain better-for-you 0.3333 → 0 | HS01_WEB_UNSETTLED_RETURNS, HS01_ORD_CONTINUED_TREATS, HS01_MARKET_BALANCE_RISING, HS01_SOCIAL_BALANCE_TALK | HS01 none; need state none (none) |
+| P17 Promo-Driven Family Shopper (look-alike) | cus_a5558161e6a35f69a71feb9bf9ff5ceb (source 00380000P17U001) | Orders containing an indulgent product 2 → 3 | HS01_WEB_UNSETTLED_RETURNS, HS01_ORD_CONTINUED_TREATS, HS01_MARKET_BALANCE_RISING, HS01_SOCIAL_BALANCE_TALK | HS01 none; need state none (none) |
 | P18 Anonymous Explorer (look-alike) | cus_c5a06c67c6fb56e0bf2980a2f9290f78 (source 786305578.1744229583) | Treat / occasion content views 8 → 3; Visits moving between signal themes 5 → 2 | HS01_WEB_THEME_MIX, HS01_WEB_UNSETTLED_RETURNS | HS01 partial; need state HS01 (low) |
 | P19 Stocked-Out Family Shopper (look-alike) | cus_50ba019d3a7f595c9c66994cd6cdeb0e (source 00380000P19U001) | Visits by a returning browser 6 → 4 | HS01_ORD_CONTINUED_TREATS, HS01_MARKET_BALANCE_RISING, HS01_SOCIAL_BALANCE_TALK | HS01 none; need state HS04 (low) |
 
@@ -20,7 +20,7 @@ One real customer per profile, from the reference build (as of 2026-11-23): what
 | --- | --- | --- | --- | --- |
 | P09 Ritual Adapter (reads as the signal) | cus_9c958797a809508195f26f14a79ecb46 (source 00380000P09U001) | Orders with a mini or single snack pack 0 → 8; Occasion-ideas content views 0 → 6; Orders with a family pack 5 → 0 | HS02_ORD_FAMILY_PACK_DECLINE, HS02_WEB_OCCASION_SHIFT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_ORD_CATEGORY_KEPT, HS02_CARE_LARGE_PACK_FIT | HS02 supported; audience hs02_ritual_adapters; need state HS02 (high) |
 | P10 Promo Pack Switcher (look-alike) | cus_1aceec7398c6578889a79e3c0fb85321 (source 00380000P10U001) | Orders with a family pack 4 → 0; Orders with a mini or single snack pack 0 → 3 | HS02_ORD_FAMILY_PACK_DECLINE, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_ORD_CATEGORY_KEPT, HS02_COUNTER_PROMO_DRIVEN | HS02 counter; need state none (none) |
-| P17 Promo-Driven Family Shopper (look-alike) | cus_a5558161e6a35f69a71feb9bf9ff5ceb (source 00380000P17U001) | Share of orders with a promotion code 1 → 0.6667 | HS02_ORD_CATEGORY_KEPT | HS02 none; need state none (none) |
+| P17 Promo-Driven Family Shopper (look-alike) | cus_a5558161e6a35f69a71feb9bf9ff5ceb (source 00380000P17U001) | Orders containing an indulgent product 2 → 3; Share of orders with a promotion code 1 → 0.6667 | HS02_ORD_CATEGORY_KEPT | HS02 none; need state none (none) |
 | P19 Stocked-Out Family Shopper (look-alike) | cus_50ba019d3a7f595c9c66994cd6cdeb0e (source 00380000P19U001) | Orders with a mini or single snack pack 0 → 3 | HS02_ORD_SMALL_FORMAT_TRIAL, HS02_ORD_CATEGORY_KEPT | HS02 none; need state HS04 (low) |
 
 ## HS03 — A new routine is taking hold
@@ -35,8 +35,8 @@ One real customer per profile, from the reference build (as of 2026-11-23): what
 
 | Profile | Customer | What they did | Evidence that fired | Result |
 | --- | --- | --- | --- | --- |
-| P04 Values-Led Switcher (reads as the signal) | cus_95e375752cdb530a9270419d8d5d6ab9 (source 00380000P04U001) | Spend 44.6 → 73.87; Units with a sourcing claim 0 → 9; Sourcing / sustainability content views 0 → 6 | HS04_WEB_VALUES_CONTENT, HS04_ORD_CLAIM_SHIFT, HS04_PROFILE_DECLARED_VALUES, HS04_ORD_SPEND_HELD, HS04_CARE_SOURCING_QUESTIONS | HS04 supported; audience hs04_values_led; need state HS04 (high) |
-| P05 Claim-Curious Browser (look-alike) | cus_488095e17b8059cdb603a71d6b35014a (source 00380000P05U001) | Spend 7.75 → 14.54; Sourcing / sustainability content views 0 → 4; Visits from a values post (Sprinklr) 0 → 3 | HS04_WEB_VALUES_CONTENT, HS04_WEB_FROM_VALUES_POST, HS04_ORD_SPEND_HELD | HS04 partial; need state HS04 (low) |
+| P04 Values-Led Switcher (reads as the signal) | cus_95e375752cdb530a9270419d8d5d6ab9 (source 00380000P04U001) | Spend 98.29 → 110.19; Units with a sourcing claim 0 → 9; Sourcing / sustainability content views 0 → 6 | HS04_WEB_VALUES_CONTENT, HS04_ORD_CLAIM_SHIFT, HS04_PROFILE_DECLARED_VALUES, HS04_ORD_SPEND_HELD, HS04_CARE_SOURCING_QUESTIONS | HS04 supported; audience hs04_values_led; need state HS04 (high) |
+| P05 Claim-Curious Browser (look-alike) | cus_488095e17b8059cdb603a71d6b35014a (source 00380000P05U001) | Sourcing / sustainability content views 0 → 4; Visits from a values post (Sprinklr) 0 → 3; Spend 18.85 → 21.82 | HS04_WEB_VALUES_CONTENT, HS04_WEB_FROM_VALUES_POST, HS04_ORD_SPEND_HELD | HS04 partial; need state HS04 (low) |
 | P18 Anonymous Explorer (look-alike) | cus_c5a06c67c6fb56e0bf2980a2f9290f78 (source 786305578.1744229583) | no change | none | HS04 none; need state HS01 (low) |
 
 ## HS05 — An old favourite is being reconsidered
@@ -64,7 +64,7 @@ One real customer per profile, from the reference build (as of 2026-11-23): what
 
 | Profile | Customer | What they did | Evidence that fired | Result |
 | --- | --- | --- | --- | --- |
-| P06 Restarter (reads as the signal) | cus_261aa7c9e4855b589d395eb6d4f45940 (source 00380000P06U001) | Average order value 43.5 → 24; Beginner-level content views 0 → 4; Orders before, 2+ empty months, then an order in the window (1 = yes) 0 → 1 | HS08_ORD_GAP_AND_RETURN, HS08_WEB_RETURN_TO_BASICS, HS08_ORD_SIMPLER_REENTRY | HS08 supported; audience hs08_restarters; need state HS08 (medium) |
+| P06 Restarter (reads as the signal) | cus_261aa7c9e4855b589d395eb6d4f45940 (source 00380000P06U001) | Average order value 44.47 → 28.28; Beginner-level content views 0 → 3; Orders before, 2+ empty months, then an order in the window (1 = yes) 0 → 1 | HS08_ORD_GAP_AND_RETURN, HS08_WEB_RETURN_TO_BASICS, HS08_ORD_SIMPLER_REENTRY | HS08 supported; audience hs08_restarters; need state HS08 (high) |
 | P07 Drifting Away (look-alike) | cus_83810d9030105b9a9d672fde8f3c9970 (source 00380000P07U001) | no change | none | HS08 none; need state none (none) |
 | P08 Seasonal Pauser (ambiguous) | cus_0f6723ce0166530cbea5a52ccb9637d2 (source 00380000P08U001) | Orders before, 2+ empty months, then an order in the window (1 = yes) 0 → 1 | HS08_ORD_GAP_AND_RETURN | HS08 partial; need state HS08 (low) |
 
@@ -78,5 +78,5 @@ One real customer per profile, from the reference build (as of 2026-11-23): what
 
 | Profile | Customer | What they did | Evidence that fired | Result |
 | --- | --- | --- | --- | --- |
-| P14 Life-Stage Shifter (reads as the signal) | cus_608208e6979150d3bf79cd7eb25fde6d (source 00380000P14U001) | Orders 5 → 7; Suitability questions to care (children, allergens, sensitive skin) 0 → 1; How far the basket mix moved (0 = same, 1 = nothing in common) 0 → 0.9 | HS10_PROFILE_LIFE_STAGE_CHANGE, HS10_ORD_BASKET_SHIFT, HS10_WEB_CONTENT_SHIFT, HS10_CARE_SUITABILITY_QUESTIONS | HS10 supported; audience hs10_life_stage_shifters; need state HS10 (high) |
+| P14 Life-Stage Shifter (reads as the signal) | cus_608208e6979150d3bf79cd7eb25fde6d (source 00380000P14U001) | Orders 5 → 7; Suitability questions to care (children, allergens, sensitive skin) 0 → 1; How far the content-theme mix moved (0 = same, 1 = nothing in common) 0 → 0.8 | HS10_PROFILE_LIFE_STAGE_CHANGE, HS10_ORD_BASKET_SHIFT, HS10_WEB_CONTENT_SHIFT, HS10_CARE_SUITABILITY_QUESTIONS | HS10 supported; audience hs10_life_stage_shifters; need state HS10 (high) |
 

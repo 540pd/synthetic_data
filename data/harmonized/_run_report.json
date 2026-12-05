@@ -3,11 +3,11 @@
   "stage": "harmonized",
   "tables": {
     "clickstream_events": {
-      "rows": 11269,
+      "rows": 11250,
       "quarantined": 0,
       "file": "data/harmonized/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.csv",
       "by_source": {
-        "web_analytics:event": 11269
+        "web_analytics:event": 11250
       },
       "sparse_columns": [
         "event_page_section",
@@ -32,8 +32,8 @@
         "session_number": 1.0,
         "session_source": 1.0,
         "session_medium": 1.0,
-        "session_campaign": 0.32,
-        "session_content": 0.21,
+        "session_campaign": 0.322,
+        "session_content": 0.212,
         "session_first_page": 1.0,
         "session_first_time_user": 1.0,
         "page_url": 1.0,
@@ -56,18 +56,18 @@
         "login_user_id": 0.932,
         "event_page_type": 1.0,
         "event_page_section": 0.0,
-        "event_search_term": 0.03,
-        "event_results_count": 0.03,
+        "event_search_term": 0.029,
+        "event_results_count": 0.029,
         "event_engagement_time_msec": 1.0,
         "event_percent_scrolled": 0.166,
         "event_content_id": 0.333,
-        "event_product_id": 0.395,
-        "event_product_name": 0.395,
-        "event_product_category": 0.395,
-        "event_product_family": 0.395,
-        "event_order_product_key": 0.395,
-        "event_price": 0.395,
-        "event_currency": 0.488,
+        "event_product_id": 0.396,
+        "event_product_name": 0.396,
+        "event_product_category": 0.396,
+        "event_product_family": 0.396,
+        "event_order_product_key": 0.396,
+        "event_price": 0.396,
+        "event_currency": 0.489,
         "event_quantity": 0.151,
         "event_sku": 0.151,
         "event_item_variant": 0.151,
@@ -81,7 +81,7 @@
         "page_brand": 1.0,
         "page_market": 1.0,
         "page_category": 1.0,
-        "page_sub_brand": 0.395,
+        "page_sub_brand": 0.396,
         "page_content_group": 1.0,
         "page_content_topic": 1.0,
         "page_occasion": 0.155,
@@ -94,7 +94,7 @@
         "content_group": 1.0,
         "content_topic": 1.0,
         "occasion": 0.155,
-        "product_category": 0.395,
+        "product_category": 0.396,
         "consent_analytics": 1.0,
         "consent_personalization": 1.0,
         "consent_advertising": 1.0
@@ -203,23 +203,23 @@
       }
     },
     "pega_service_request": {
-      "rows": 235,
+      "rows": 237,
       "quarantined": 2,
       "file": "data/harmonized/consumer/consumer_care/pega/service_operations/pega_service_request.csv",
       "by_source": {
-        "pega:service_request": 235
+        "pega:service_request": 237
       },
       "sparse_columns": [],
       "fill_rate": {
         "as_of_date": 1.0,
         "service_request_id": 1.0,
-        "parent_service_request_id": 0.085,
+        "parent_service_request_id": 0.093,
         "service_request_created_on": 1.0,
         "service_request_status": 1.0,
         "service_request_resolved_on": 0.987,
         "service_request_reopen_count": 1.0,
-        "service_request_first_resolved_on": 0.077,
-        "service_request_last_reopened_on": 0.077,
+        "service_request_first_resolved_on": 0.076,
+        "service_request_last_reopened_on": 0.076,
         "contact_origin_l1_desc": 1.0,
         "contact_origin_l2_desc": 1.0,
         "reason_code_level_0": 1.0,
@@ -233,14 +233,14 @@
         "product_sku": 1.0,
         "product_kic_num": 1.0,
         "sector": 1.0,
-        "plant_location": 0.247,
-        "lot_number": 0.247,
+        "plant_location": 0.232,
+        "lot_number": 0.232,
         "shop_point_description": 1.0,
-        "order_reference": 0.472,
+        "order_reference": 0.473,
         "consumer_first_name": 1.0,
         "consumer_last_name": 1.0,
-        "consumer_email": 0.868,
-        "consumer_phone": 0.783,
+        "consumer_email": 0.869,
+        "consumer_phone": 0.772,
         "consumer_address": 1.0,
         "consumer_country": 1.0,
         "channel": 1.0,
@@ -249,24 +249,40 @@
         "reason": 1.0,
         "status": 1.0,
         "resolution": 0.987,
-        "consumer_phone_raw": 0.783
+        "consumer_phone_raw": 0.772
+      }
+    },
+    "product_claim": {
+      "rows": 42,
+      "quarantined": 0,
+      "file": "data/harmonized/commercial/commerce/salesforce/product_catalog/product_claim.csv",
+      "by_source": {
+        "salesforce:Product_Claim": 42
+      },
+      "sparse_columns": [],
+      "fill_rate": {
+        "as_of_date": 1.0,
+        "claim_id": 1.0,
+        "product_id": 1.0,
+        "claim_type": 1.0,
+        "claim": 1.0
       }
     },
     "salesforce_order": {
-      "rows": 2547,
+      "rows": 2538,
       "quarantined": 0,
       "file": "data/harmonized/commercial/commerce/salesforce/order_management/salesforce_order.csv",
       "by_source": {
-        "salesforce:Order": 2547
+        "salesforce:Order": 2538
       },
       "sparse_columns": [],
       "fill_rate": {
         "as_of_date": 1.0,
         "order_id": 1.0,
         "order_number": 1.0,
-        "original_order_id": 0.058,
+        "original_order_id": 0.056,
         "is_reduction_order": 1.0,
-        "order_reference_number": 0.921,
+        "order_reference_number": 0.924,
         "type": 1.0,
         "status": 1.0,
         "effective_date": 1.0,
@@ -288,7 +304,7 @@
         "created_date": 1.0,
         "last_modified_date": 1.0,
         "promotion_code": 0.076,
-        "return_reason": 0.058,
+        "return_reason": 0.056,
         "bill_to_contact_id": 1.0,
         "ship_to_contact_id": 1.0,
         "order_status": 1.0,
@@ -299,11 +315,11 @@
       }
     },
     "salesforce_order_item": {
-      "rows": 3389,
+      "rows": 3381,
       "quarantined": 0,
       "file": "data/harmonized/commercial/commerce/salesforce/order_management/salesforce_order_item.csv",
       "by_source": {
-        "salesforce:OrderItem": 3389
+        "salesforce:OrderItem": 3381
       },
       "sparse_columns": [
         "original_order_item_id",
@@ -315,7 +331,7 @@
         "order_item_number": 1.0,
         "order_id": 1.0,
         "product_id": 1.0,
-        "original_order_item_id": 0.044,
+        "original_order_item_id": 0.042,
         "quantity": 1.0,
         "unit_price": 1.0,
         "list_price": 1.0,
@@ -323,18 +339,21 @@
         "is_deleted": 1.0,
         "created_date": 1.0,
         "last_modified_date": 1.0,
-        "discount_amount": 0.095,
-        "substituted_for": 0.025
+        "discount_amount": 0.081,
+        "substituted_for": 0.024
       }
     },
     "salesforce_product": {
-      "rows": 16,
+      "rows": 19,
       "quarantined": 0,
       "file": "data/harmonized/commercial/commerce/salesforce/product_catalog/salesforce_product.csv",
       "by_source": {
-        "salesforce:Product2": 16
+        "salesforce:Product2": 19
       },
-      "sparse_columns": [],
+      "sparse_columns": [
+        "nutrition_claims",
+        "sourcing_claims"
+      ],
       "fill_rate": {
         "as_of_date": 1.0,
         "product_id": 1.0,
@@ -355,8 +374,8 @@
         "net_unit": 1.0,
         "list_price": 1.0,
         "currency_iso_code": 1.0,
-        "nutrition_claims": 0.188,
-        "sourcing_claims": 0.125,
+        "nutrition_claims": 0.0,
+        "sourcing_claims": 0.0,
         "category": 1.0,
         "indulgence_tier": 1.0,
         "pack_size": 1.0,

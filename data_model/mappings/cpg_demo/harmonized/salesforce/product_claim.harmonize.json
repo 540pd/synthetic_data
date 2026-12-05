@@ -1,0 +1,51 @@
+{
+  "dataset": "product_claim",
+  "source_contract": "data_model/data_schema/raw/commercial/commerce/salesforce/product_catalog/product_claim.schema.json",
+  "record_id": "Product_Claim_Id",
+  "primary_key": [
+    "product_id",
+    "claim_type",
+    "claim"
+  ],
+  "grain": "one row per product x claim type x claim",
+  "rename": {
+    "Product_Claim_Id": "claim_id"
+  },
+  "columns": {
+    "claim_type": {
+      "expr": {
+        "from": "claim_type",
+        "transform": [
+          "trim",
+          "lower"
+        ]
+      },
+      "type": "string",
+      "required": true,
+      "description": "Kind of claim",
+      "allowed_values": [
+        "ingredient",
+        "nutrition",
+        "sourcing",
+        "formulation",
+        "packaging",
+        "product_feature",
+        "skin_benefit",
+        "skin_suitability",
+        "sun_protection"
+      ]
+    },
+    "claim": {
+      "expr": {
+        "from": "claim",
+        "transform": [
+          "trim",
+          "lower"
+        ]
+      },
+      "type": "string",
+      "required": true,
+      "description": "The claim code (trimmed: the client file mixes line endings)"
+    }
+  }
+}

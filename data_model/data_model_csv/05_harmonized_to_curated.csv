@@ -23,12 +23,9 @@ salesforce_product,sub_brand,commerce,product,sub_brand,string,Direct,sub_brand,
 (every source),,commerce,product_claim,source_object,string,Lineage,added by the curated engine,,C07
 (every source),,commerce,product_claim,source_record_id,string,Lineage,added by the curated engine,,C07
 (every source),,commerce,product_claim,source_system,string,Lineage,added by the curated engine,,C07
-salesforce_product,nutrition_claims,commerce,product_claim,claim,string,Derived,each ';'-separated value of nutrition_claims -> trim,nutrition claims | when nutrition_claims is not null | one row per value of nutrition_claims split by ';',"T01, C04, C05"
-salesforce_product,sourcing_claims,commerce,product_claim,claim,string,Derived,each ';'-separated value of sourcing_claims -> trim,sourcing claims | when sourcing_claims is not null | one row per value of sourcing_claims split by ';',"T01, C04, C05"
-salesforce_product,,commerce,product_claim,claim_type,string,Constant,"constant ""nutrition""",nutrition claims | when nutrition_claims is not null | one row per value of nutrition_claims split by ';',"C02, C04, C05"
-salesforce_product,,commerce,product_claim,claim_type,string,Constant,"constant ""sourcing""",sourcing claims | when sourcing_claims is not null | one row per value of sourcing_claims split by ';',"C02, C04, C05"
-salesforce_product,product_id,commerce,product_claim,product_id,string,Generated id,template 'salesforce:Product2:{product_id}',nutrition claims | when nutrition_claims is not null | one row per value of nutrition_claims split by ';',"C01, C04, C05"
-salesforce_product,product_id,commerce,product_claim,product_id,string,Generated id,template 'salesforce:Product2:{product_id}',sourcing claims | when sourcing_claims is not null | one row per value of sourcing_claims split by ';',"C01, C04, C05"
+product_claim,claim,commerce,product_claim,claim,string,Direct,claim,,
+product_claim,claim_type,commerce,product_claim,claim_type,string,Direct,claim_type,,
+product_claim,product_id,commerce,product_claim,product_id,string,Generated id,template 'salesforce:Product2:{product_id}',,C01
 (every source),,commerce,sales_order,as_of_date,date,Lineage,added by the curated engine,,C07
 (every source),,commerce,sales_order,source_object,string,Lineage,added by the curated engine,,C07
 (every source),,commerce,sales_order,source_record_id,string,Lineage,added by the curated engine,,C07

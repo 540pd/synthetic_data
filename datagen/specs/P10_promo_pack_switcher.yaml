@@ -36,7 +36,7 @@ phases:
     promotion_events: [memorial_day, july_4]
     channel_mix: {app: 0.5, web: 0.3, customer_care: 0.2}
     basket:
-      - {skus: [CKI-IND-FAM-600, CKI-WEL-FAM-500], qty: [1, 2]}
+      - {skus: [OREO-ORG-FAM-18P12OZ, BELV-BLU-12PK-21P12OZ], qty: [1, 2]}
     browse_sessions_per_month: [1, 1]
     traffic: {email: 0.5, organic: 0.3, none: 0.2}
   window: &autumn                        # Aug-Oct: sharing and mini packs on the Labor Day and Halloween promotions
@@ -44,7 +44,7 @@ phases:
     promotion_events: [labor_day, halloween]
     channel_mix: {app: 0.5, web: 0.3, customer_care: 0.2}
     basket:
-      - {skus: [CKI-IND-SHR-300, CKI-IND-MIN-180, CHO-IND-MIN-150], qty: [1, 2]}
+      - {skus: [OREO-ORG-REG-13P29OZ, OREO-THINS-CHOC-9P21OZ, CADB-FN-SGL-3P5OZ], qty: [1, 2]}
     browse_sessions_per_month: [1, 1]
     traffic: {email: 0.5, organic: 0.3, none: 0.2}
   current: *autumn

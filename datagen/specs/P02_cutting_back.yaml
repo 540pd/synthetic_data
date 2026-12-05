@@ -38,13 +38,13 @@ phases:
     orders_per_month: [1, 2]
     channel_mix: {app: 0.5, web: 0.5}
     basket:
-      - {skus: [CKI-IND-FAM-600, CKI-IND-SHR-300, CHO-IND-SGL-045], qty: [1, 2]}
+      - {skus: [OREO-ORG-FAM-18P12OZ, OREO-ORG-REG-13P29OZ, CADB-FN-SGL-3P5OZ], qty: [1, 2]}
     browse_sessions_per_month: [1, 1]
   window:                                # M-3..M-1: treats stop; at most a Wellness pack; restriction-led content
     orders_per_month: [0, 1]
     channel_mix: {app: 0.6, web: 0.4}
     basket:
-      - {skus: [CKI-WEL-SGL-045, CKI-WEL-SHR-250], qty: [1, 1]}
+      - {skus: [BELV-BLU-SGL-1P76OZ, OREO-ZS-REG-10PK-8OZ], qty: [1, 1]}
     explore_sessions_per_month: [1, 2]
     explore_topics: {sugar_reduction: 0.7, nutrition_facts: 0.3}
     pages_per_explore: [1, 2]
@@ -54,7 +54,7 @@ phases:
     orders_per_month: [0, 1]
     channel_mix: {app: 0.6, web: 0.4}
     basket:
-      - {skus: [CKI-WEL-SGL-045, CKI-WEL-SHR-250], qty: [1, 1]}
+      - {skus: [BELV-BLU-SGL-1P76OZ, OREO-ZS-REG-10PK-8OZ], qty: [1, 1]}
     explore_sessions_per_month: [0, 1]
     explore_topics: {sugar_reduction: 0.7, nutrition_facts: 0.3}
     pages_per_explore: [1, 2]

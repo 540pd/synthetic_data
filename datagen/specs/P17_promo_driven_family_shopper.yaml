@@ -38,7 +38,7 @@ phases:
     channel_mix: {app: 0.5, web: 0.3, customer_care: 0.2}
     basket:
       - {pool: family, qty: [1, 2]}
-      - {skus: [CKI-IND-SHR-300, CHO-IND-SHR-200], qty: [1, 2], share_of_orders: 0.5}
+      - {skus: [OREO-ORG-REG-13P29OZ, CADB-FN-6PK-21OZ], qty: [1, 2], share_of_orders: 0.5}
     browse_sessions_per_month: [1, 2]
     traffic: {email: 0.45, organic: 0.35, none: 0.2}
   window: *promo

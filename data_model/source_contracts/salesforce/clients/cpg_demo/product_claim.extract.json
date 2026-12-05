@@ -1,0 +1,31 @@
+{
+  "client": "cpg_demo",
+  "source_system": "salesforce",
+  "source_object": "Product_Claim",
+  "dataset": "product_claim",
+  "contract_version": "1.0.0",
+  "raw_path": "commercial/commerce/salesforce/product_catalog",
+  "file_pattern": "product_claim_<yyyymmdd>_<n>.csv",
+  "delivery": {
+    "format": "csv",
+    "encoding": "UTF-8",
+    "delimiter": ",",
+    "header": true,
+    "null": "empty string",
+    "cadence": "daily full extract"
+  },
+  "primary_key": [
+    "Product_Claim_Id"
+  ],
+  "field_aliases": {},
+  "picklist_overrides": {},
+  "column_order": [
+    "Product_Claim_Id",
+    "product_id",
+    "claim_type",
+    "claim"
+  ],
+  "known_delivery_issues": [
+    "Delivered by the client from the product catalogue (data/product_claim.csv): one row per product x claim. Product2 Nutrition_Claims__c / Sourcing_Claims__c are not filled; this extract is the only source of product claims."
+  ]
+}

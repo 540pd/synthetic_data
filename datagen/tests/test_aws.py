@@ -33,5 +33,5 @@ def test_lake_keys():
     assert job.key_for("cdf", "data/curated/customer/individual.csv", "2026-11-24")[0] == "cdf/curated/individual/load_date=2026-11-24/individual.csv"
     assert job.key_for("cdf", "data/curated/_quarantine/consent.csv", "2026-11-24")[0] == "cdf/curated/_quarantine/consent/load_date=2026-11-24/consent.csv"
     assert job.key_for("cdf", "data/harmonized/_run_report.json", "2026-11-24", "harmonize")[0] == "cdf/harmonized/_reports/harmonize/load_date=2026-11-24/run_report.json"
-    assert job.key_for("cdf", "data/sample/consumer/x/contact_261124_1.csv", "2026-11-24")[0] == "cdf/raw/consumer/x/contact_261124_1.csv"
+    assert job.key_for("cdf", "data/raw/consumer/x/contact_261124_1.csv", "2026-11-24")[0] == "cdf/raw/consumer/x/contact_261124_1.csv"
     assert job.table_name("pega_data_261119_1.csv") == "pega_data"

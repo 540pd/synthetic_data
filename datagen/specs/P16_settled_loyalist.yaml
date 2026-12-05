@@ -36,7 +36,7 @@ phases:
     orders_per_month: [2, 2]
     channel_mix: {app: 0.5, web: 0.5}
     basket:
-      - {skus: [CHO-CLA-SHR-300, CKI-IND-SHR-300, CHO-IND-SHR-200], qty: [1, 1]}
+      - {skus: [CADB-RA-6PK-21OZ, OREO-ORG-REG-13P29OZ, CADB-FN-6PK-21OZ], qty: [1, 1]}
       - {pool: beauty, qty: [1, 1], share_of_orders: 0.25}          # serum steady, sunscreen in summer
     browse_sessions_per_month: [0, 1]
     traffic: {organic: 0.35, email: 0.4, none: 0.25}

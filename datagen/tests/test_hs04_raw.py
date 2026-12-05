@@ -20,6 +20,7 @@ def raw():
     cfg, _, _, written, problems = build(["P04", "P05"], quiet=True)
     read = lambda ds: list(csv.DictReader(written[ds][0].open(encoding="utf-8")))
     products = {p["Id"]: p for p in read("salesforce_product")}
+    sourced = {c["product_id"] for c in read("product_claim") if c["claim_type"] == "sourcing"}   # claims: Product_Claim extract
     lines = defaultdict(list)
     for li in read("salesforce_order_item"):
         lines[li["OrderId"]].append((products[li["Substituted_For__c"] or li["Product2Id"]], int(li["Quantity"])))
@@ -30,7 +31,7 @@ def raw():
         buy[k]["orders"] += 1
         buy[k]["spend"] += float(o["TotalAmount"])
         buy[k]["promo"] += bool(o["Promotion_Code__c"])
-        buy[k]["claim_units"] += sum(q for p, q in lines[o["Id"]] if p["Sourcing_Claims__c"])
+        buy[k]["claim_units"] += sum(q for p, q in lines[o["Id"]] if p["Id"] in sourced)
     login = {u["Id"]: u["contactid"] for u in json.loads(written["salesforce_user"][0].read_text()) if u.get("contactid")}
     views = defaultdict(int)
     for line in written["clickstream_events"][0].read_text().splitlines():
@@ -78,6 +79,7 @@ def test_juggler_shows_both_readings():
     assert {k: v for k, v in problems.items() if v} == {}
     read = lambda ds: list(csv.DictReader(written[ds][0].open(encoding="utf-8")))
     products = {p["Id"]: p for p in read("salesforce_product")}
+    sourced = {c["product_id"] for c in read("product_claim") if c["claim_type"] == "sourcing"}   # claims: Product_Claim extract
     lines = defaultdict(list)
     for li in read("salesforce_order_item"):
         lines[li["OrderId"]].append((products[li["Substituted_For__c"] or li["Product2Id"]], int(li["Quantity"])))
@@ -88,7 +90,7 @@ def test_juggler_shows_both_readings():
         for p, q in lines[o["Id"]]:
             if p["Indulgence_Tier__c"] == "indulgent":
                 agg[k]["small" if p["Pack_Size__c"] in ("mini", "single") else "large"] += q
-            agg[k]["claim"] += q if p["Sourcing_Claims__c"] else 0
+            agg[k]["claim"] += q if p["Id"] in sourced else 0
     for c in (r["Id"] for r in [c for c in read("contact") if c["IsDeleted"] == "false"]):
         b, w = agg[(c, "baseline")], agg[(c, "window")]
         assert b["small"] == 0 and w["small"] > w["large"], c

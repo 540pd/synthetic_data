@@ -47,7 +47,7 @@ phases:
     orders_per_month: [1, 1]
     channel_mix: {web: 0.8, app: 0.2}
     basket:
-      - {skus: [SER-HYD-SGL-030, SUN-DAY-SGL-050, SER-AGE-SGL-030, SUN-PRO-SGL-100], qty: [1, 1]}
+      - {skus: [NEUT-HB-SER-1FLOZ, NEUT-CF-SPF30-3FLOZ, NEUT-RWR-SER-1FLOZ, NEUT-ULSH-SPF55-3FLOZ], qty: [1, 1]}
     explore_sessions_per_month: [1, 2]
     explore_topics: {skincare_routine: 0.6, sun_care: 0.4}
     content_levels: [beginner, how_to]

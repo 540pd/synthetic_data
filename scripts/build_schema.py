@@ -1,7 +1,7 @@
 """Extract sample rows from raw files and infer a JSON Schema for each dataset.
 
 Reads every .csv / .ndjson / .json file in data/raw, writes the first N records
-to data/sample/<same sub-folder as raw> (same file name and format) and writes an inferred JSON Schema to
+to data/raw/<same sub-folder as raw> (same file name and format) and writes an inferred JSON Schema to
 data_model/data_schema/raw/<same sub-folder as raw>/<dataset>.schema.json.
 
 With --layer harmonized it instead reads data/harmonized/*.csv (already flat,
@@ -26,7 +26,7 @@ if LAYER not in ("raw", "harmonized"):
     sys.exit(f"Unknown layer {LAYER!r}; use raw or harmonized")
 ROOT = Path(ARGS[0]) if ARGS else Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
-SAMPLE = ROOT / "data" / "sample"
+SAMPLE = ROOT / "data" / "raw"
 SCHEMA = ROOT / "data_model" / "data_schema" / "raw"
 N = 100  # sample size
 
@@ -172,7 +172,7 @@ def header(path, fmt, n):
         "title": dataset_name(path),
         "x-source-file": path.name,
         "x-file-format": fmt,
-        "x-sample-file": f"data/sample/{path.relative_to(RAW).as_posix()}",
+        "x-sample-file": f"data/raw/{path.relative_to(RAW).as_posix()}",
         "x-inferred-from-rows": n,
     }
 
@@ -233,7 +233,7 @@ if LAYER == "harmonized":
             "x-layer": "harmonized",
             "x-file": f"data/harmonized/{path.relative_to(HARM).as_posix()}",
             "x-file-format": "csv (UTF-8, header row, comma-delimited, empty string = null)",
-            "x-lineage": (" / ".join(f"data/sample/{s.relative_to(ROOT / 'data' / 'sample').as_posix()}" for s in (ROOT / "data" / "sample").rglob(f"{path.stem}.*")) + " -> scripts/harmonize_legacy.py") if any((ROOT / "data" / "sample").rglob(f"{path.stem}.*")) else "Manually maintained reference file (no upstream source); edit the CSV directly.",
+            "x-lineage": (" / ".join(f"data/raw/{s.relative_to(ROOT / 'data' / 'sample').as_posix()}" for s in (ROOT / "data" / "raw").rglob(f"{path.stem}.*")) + " -> scripts/harmonize_legacy.py") if any((ROOT / "data" / "raw").rglob(f"{path.stem}.*")) else "Manually maintained reference file (no upstream source); edit the CSV directly.",
             "x-inferred-from-rows": len(rows),
             "x-primary-key": pk,
             "x-primary-key-unique-in-sample": (len(set(keys)) == len(keys)) if keys else None,

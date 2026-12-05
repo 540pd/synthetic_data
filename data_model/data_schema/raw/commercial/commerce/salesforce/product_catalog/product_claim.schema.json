@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "product_claim",
+  "description": "Raw source contract: salesforce Product_Claim as delivered for client cpg_demo.",
+  "x-schema-kind": "source_contract",
+  "x-layer": "raw",
+  "x-client": "cpg_demo",
+  "x-source-system": "salesforce",
+  "x-source-object": "Product_Claim",
+  "x-contract-version": "1.0.0",
+  "x-composed-from": [
+    "data_model/source_contracts/salesforce/standard/product_claim.fields.csv",
+    "data_model/source_contracts/salesforce/clients/cpg_demo/product_claim.extract.json"
+  ],
+  "x-file-pattern": "product_claim_<yyyymmdd>_<n>.csv",
+  "x-delivery": {
+    "format": "csv",
+    "encoding": "UTF-8",
+    "delimiter": ",",
+    "header": true,
+    "null": "empty string",
+    "cadence": "daily full extract"
+  },
+  "x-primary-key": [
+    "Product_Claim_Id"
+  ],
+  "x-column-order": [
+    "Product_Claim_Id",
+    "product_id",
+    "claim_type",
+    "claim"
+  ],
+  "x-standard-fields-not-delivered": [],
+  "x-known-delivery-issues": [
+    "Delivered by the client from the product catalogue (data/product_claim.csv): one row per product x claim. Product2 Nutrition_Claims__c / Sourcing_Claims__c are not filled; this extract is the only source of product claims."
+  ],
+  "x-expected-defects": [],
+  "type": "object",
+  "required": [
+    "Product_Claim_Id",
+    "product_id",
+    "claim_type",
+    "claim"
+  ],
+  "properties": {
+    "Product_Claim_Id": {
+      "type": "string",
+      "description": "Claim record id (unique within the extract)",
+      "x-sf-api-name": "Product_Claim_Id",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key"
+    },
+    "product_id": {
+      "pattern": "^[a-zA-Z0-9]{15}([a-zA-Z0-9]{3})?$",
+      "type": "string",
+      "description": "Product2 Id of the product the claim is printed on",
+      "x-sf-api-name": "product_id",
+      "x-sf-type": "reference",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "key",
+      "x-references": "Product2"
+    },
+    "claim_type": {
+      "enum": [
+        "ingredient",
+        "nutrition",
+        "sourcing",
+        "formulation",
+        "packaging",
+        "product_feature",
+        "skin_benefit",
+        "skin_suitability",
+        "sun_protection"
+      ],
+      "type": "string",
+      "description": "Kind of claim",
+      "x-sf-api-name": "claim_type",
+      "x-sf-type": "picklist",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "claim"
+    },
+    "claim": {
+      "type": "string",
+      "description": "The claim as a snake_case code (e.g. zero_sugar; wholegrain; spf_30; responsibly_sourced_cocoa)",
+      "x-sf-api-name": "claim",
+      "x-sf-type": "string",
+      "x-origin": "standard",
+      "x-pii": "none",
+      "x-group": "claim"
+    }
+  },
+  "additionalProperties": false
+}

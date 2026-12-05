@@ -140,11 +140,10 @@ def posts(cfg: Config) -> list[Post]:
 
 def _post(cfg, rng, n, at, persp, theme, cat, brand, sub, platform, tags) -> Post:
     S = cfg.social
-    product = sub.replace("_", " ")
+    product = f"{brand} {sub}"                         # e.g. Oreo Zero Sugar, Cadbury Roast Almond
     title, msg = TEXT[theme][int(rng.integers(len(TEXT[theme])))]
     theme_tags = [h for h, c in tags[theme] if not c or c == cat]
-    sku = next(s for s in catalog.SKUS.values() if s["brand"] == brand and s["sub_brand"] == sub)
-    brand_tag = "brand" + (sku["product_line"] if sku["category"] == "Beauty" else sku["category"]).lower()
+    brand_tag = "".join(ch for ch in brand.lower() if ch.isalnum())     # the brand's own hashtag: #Oreo, #Cadbury
     chosen = [theme_tags[int(rng.integers(len(theme_tags)))], brand_tag]
     hashtags = ",".join("".join(w.capitalize() for w in _split(h)) for h in chosen)
     sn = f"CPG_{n:06d}"

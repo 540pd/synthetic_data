@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "product_claim",
-  "description": "On-pack claims of a product (nutrition, sourcing). Product facts only - never the Hidden Signals answer.",
+  "description": "On-pack claims of a product (ingredient, nutrition, sourcing, skin and sun claims, packaging) from the Product_Claim extract. Product facts only - never the Hidden Signals answer.",
   "x-schema-kind": "domain",
   "x-layer": "curated",
   "x-file": "data/curated/commerce/product_claim.csv",
@@ -25,7 +25,7 @@
   ],
   "x-data-cloud-equivalent": "Product attributes",
   "x-fed-by": [
-    "salesforce Product2 Nutrition_Claims__c / Sourcing_Claims__c"
+    "salesforce Product_Claim extract (product_claim)"
   ],
   "x-conventions": {
     "grain": "One row per source order / order line / product. Nothing is aggregated. Built from harmonized source tables; each row keeps the lineage of the source record it came from.",
@@ -79,7 +79,7 @@
     },
     "source_record_id": {
       "type": "string",
-      "description": "Product id as delivered",
+      "description": "Claim record id as delivered (Product_Claim_Id)",
       "x-canonical-type": "string",
       "x-pii": "none"
     },
@@ -93,8 +93,15 @@
     "claim_type": {
       "type": "string",
       "enum": [
+        "ingredient",
         "nutrition",
-        "sourcing"
+        "sourcing",
+        "formulation",
+        "packaging",
+        "product_feature",
+        "skin_benefit",
+        "skin_suitability",
+        "sun_protection"
       ],
       "description": "Kind of claim",
       "x-canonical-type": "string",
@@ -102,7 +109,7 @@
     },
     "claim": {
       "type": "string",
-      "description": "Claim as stated (e.g. reduced_sugar / responsibly_sourced_cocoa)",
+      "description": "Claim as stated (e.g. zero_sugar / spf_30 / responsibly_sourced_cocoa)",
       "x-canonical-type": "string",
       "x-pii": "none"
     }

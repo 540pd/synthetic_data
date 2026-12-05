@@ -39,7 +39,7 @@ phases:
     order_weekdays: [3, 4]
     channel_mix: {app: 0.75, web: 0.25}
     basket:
-      - {skus: [CKI-IND-FAM-600], qty: [1, 1]}
+      - {skus: [OREO-ORG-FAM-18P12OZ], qty: [1, 1]}
     explore_sessions_per_month: [0, 1]
     explore_topics: {occasion_ideas: 0.2, indulgence_treats: 0.8}
     pages_per_explore: [1, 1]
@@ -49,8 +49,8 @@ phases:
     orders_per_month: [2, 3]
     channel_mix: {app: 0.75, web: 0.25}
     basket:
-      - {skus: [CKI-IND-MIN-180, CHO-IND-MIN-150], qty: [1, 2]}
-      - {skus: [CKI-IND-FAM-600], qty: [1, 1], share_of_orders: 0.1}
+      - {skus: [OREO-THINS-CHOC-9P21OZ, CADB-FN-SGL-3P5OZ], qty: [1, 2]}
+      - {skus: [OREO-ORG-FAM-18P12OZ], qty: [1, 1], share_of_orders: 0.1}
     explore_sessions_per_month: [1, 2]
     explore_topics: {occasion_ideas: 0.75, indulgence_treats: 0.25}
     pages_per_explore: [1, 2]

@@ -37,7 +37,7 @@ phases:
     orders_per_month: [2, 2]
     channel_mix: {web: 0.6, app: 0.4}
     basket:
-      - {skus: [CHO-CLA-SHR-300], qty: [1, 2]}
+      - {skus: [CADB-RA-6PK-21OZ], qty: [1, 2]}
     explore_sessions_per_month: [0, 1]
     explore_topics: {indulgence_treats: 1.0}
     pages_per_explore: [1, 1]
@@ -46,9 +46,9 @@ phases:
     orders_per_month: [2, 3]
     channel_mix: {web: 0.6, app: 0.4}
     basket:
-      - {skus: [CKI-IND-SHR-300], qty: [2, 3]}
-      - {skus: [CHO-IND-SHR-200], qty: [1, 1]}                            # chocolate stays in every order: the favourite is kept, the box is not
-      - {skus: [CHO-CLA-SHR-300], qty: [1, 1], share_of_orders: 0.1}
+      - {skus: [OREO-ORG-REG-13P29OZ], qty: [2, 3]}
+      - {skus: [CADB-FN-6PK-21OZ], qty: [1, 1]}                            # chocolate stays in every order: the favourite is kept, the box is not
+      - {skus: [CADB-RA-6PK-21OZ], qty: [1, 1], share_of_orders: 0.1}
     explore_sessions_per_month: [1, 2]
     explore_topics: {recipes: 0.6, gifting_ideas: 0.4}
     pages_per_explore: [1, 2]

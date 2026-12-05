@@ -29,7 +29,7 @@ def test_contracts(raw):
 
 def test_shipped_family_packs_fall_but_ordered_do_not(raw):
     cfg, _, products, lines, orders, _ = raw
-    fam = lambda pid: products[pid]["StockKeepingUnit"] == "CKI-IND-FAM-600"
+    fam = lambda pid: products[pid]["StockKeepingUnit"] == "OREO-ORG-FAM-18P12OZ"
     shipped, ordered = defaultdict(int), defaultdict(int)
     for o in sales_orders(orders):
         ph = cfg.phase_of(date.fromisoformat(o["OrderedDate"][:10]))
@@ -45,8 +45,8 @@ def test_substitutes_are_charged_as_ordered_and_link_back(raw):
     subs = [li for o in orders for li in lines[o["Id"]] if li["Substituted_For__c"]]
     assert subs
     for li in subs:
-        assert products[li["Substituted_For__c"]]["StockKeepingUnit"] == "CKI-IND-FAM-600"
-        assert products[li["Product2Id"]]["StockKeepingUnit"] == "CKI-IND-SHR-300"
+        assert products[li["Substituted_For__c"]]["StockKeepingUnit"] == "OREO-ORG-FAM-18P12OZ"
+        assert products[li["Product2Id"]]["StockKeepingUnit"] == "OREO-ORG-REG-13P29OZ"
         assert float(li["Quantity"]) % 2 == 0                                    # two sharing packs for each family pack
         assert date(2026, 8, 10) <= date.fromisoformat(li["CreatedDate"][:10]) <= date(2026, 9, 21)
 

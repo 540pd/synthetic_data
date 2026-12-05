@@ -94,7 +94,7 @@ def table_name(path):
 def key_for(prefix, rel, load_date, stage=""):
     """Workspace path (relative, e.g. data/curated/customer/individual.csv) -> (S3 key, manifest entry or None)."""
     parts = Path(rel).parts
-    if parts[:2] == ("data", "sample"):
+    if parts[:2] == ("data", "raw"):
         return f"{prefix}/raw/{'/'.join(parts[2:])}", None
     layer = parts[1]
     if layer not in LAYERS:
@@ -127,7 +127,7 @@ def download_layer(store, prefix, layer, load_date, work, log):
         for key in store.list(f"{prefix}/raw/"):
             name = key.rsplit("/", 1)[-1]
             if compact in name or compact[2:] in name:              # <yyyymmdd> or <yymmdd> in the file name
-                dest = work / "data" / "sample" / key[len(f"{prefix}/raw/"):]
+                dest = work / "data" / "raw" / key[len(f"{prefix}/raw/"):]
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 dest.write_bytes(store.get(key))
                 n += 1

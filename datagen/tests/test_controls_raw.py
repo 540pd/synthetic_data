@@ -55,7 +55,7 @@ def test_settled_loyalists_keep_their_routine(raw):
     for c in ids(contacts, "P16"):
         by = {p: [o for o in orders[c] if phase(cfg, o) == p] for p in ("baseline", "window")}
         assert len(by["baseline"]) >= 5 and len(by["window"]) >= 5, c
-        core = lambda os_: Counter(s for o in os_ for s in o["skus"] if s in ("CHO-CLA-SHR-300", "CKI-IND-SHR-300", "CHO-IND-SHR-200"))
+        core = lambda os_: Counter(s for o in os_ for s in o["skus"] if s in ("CADB-RA-6PK-21OZ", "OREO-ORG-REG-13P29OZ", "CADB-FN-6PK-21OZ"))
         assert set(core(by["baseline"])) & set(core(by["window"])), f"{c}: no routine product bought in both periods"
         assert not any(o["Promotion_Code__c"] for o in orders[c]), c
         assert content[c] == 0, c

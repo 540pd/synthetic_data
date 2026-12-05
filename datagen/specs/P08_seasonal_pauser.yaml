@@ -36,13 +36,13 @@ phases:
     orders_per_month: [1, 1]
     channel_mix: {web: 1.0}
     basket:
-      - {skus: [SUN-PRO-SGL-100], qty: [1, 1]}
+      - {skus: [NEUT-ULSH-SPF55-3FLOZ], qty: [1, 1]}
   window:                                # August: the same bottle again (late-summer top-up)
     active_months: [M-3]
     orders_per_month: [1, 1]
     channel_mix: {web: 1.0}
     basket:
-      - {skus: [SUN-PRO-SGL-100], qty: [1, 1]}
+      - {skus: [NEUT-ULSH-SPF55-3FLOZ], qty: [1, 1]}
     traffic: {email: 0.5, organic: 0.3, none: 0.2}
   current: {}
 

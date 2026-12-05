@@ -1,9 +1,12 @@
 product_key,brand,sub_brand,category,product_line,product_name,indulgence_tier,price_usd,page_path
-Brand_Cookies-Cookies_SB_Indulge,Brand_Cookies,Cookies_SB_Indulge,Cookies,Cookies,Cookies SB Indulge,indulgent,4.99,/products/cookies_sb_indulge
-Brand_Cookies-Cookies_SB_Wellness,Brand_Cookies,Cookies_SB_Wellness,Cookies,Cookies,Cookies SB Wellness,better_for_you,5.49,/products/cookies_sb_wellness
-Brand_Chocolate-Chocolate_SB_Indulge,Brand_Chocolate,Chocolate_SB_Indulge,Chocolate,Chocolate,Chocolate SB Indulge,indulgent,6.49,/products/chocolate_sb_indulge
-Brand_Chocolate-Chocolate_SB_Classic,Brand_Chocolate,Chocolate_SB_Classic,Chocolate,Chocolate,Chocolate SB Classic,classic,3.99,/products/chocolate_sb_classic
-Brand_Serum-Serum_SB_Hydra01,Brand_Serum,Serum_SB_Hydra01,Beauty,Serum,Serum SB Hydra01,not_applicable,24.00,/products/serum_sb_hydra01
-Brand_Serum-Serum_SB_AgeCare,Brand_Serum,Serum_SB_AgeCare,Beauty,Serum,Serum SB AgeCare,not_applicable,29.50,/products/serum_sb_agecare
-Brand_Sunscreen-Sunscreen_SB_Daily,Brand_Sunscreen,Sunscreen_SB_Daily,Beauty,Sunscreen,Sunscreen SB Daily,not_applicable,14.00,/products/sunscreen_sb_daily
-Brand_Sunscreen-Sunscreen_SB_Protection,Brand_Sunscreen,Sunscreen_SB_Protection,Beauty,Sunscreen,Sunscreen SB Protection,not_applicable,17.50,/products/sunscreen_sb_protection
+Oreo_Chocolate Sandwich Cookies,Oreo,Chocolate Sandwich Cookies,Cookies,Cookies,Oreo Chocolate Sandwich Cookies,indulgent,3.96,/products/oreo-chocolate-sandwich-cookies
+Oreo_Zero Sugar,Oreo,Zero Sugar,Cookies,Cookies,Oreo Zero Sugar,better_for_you,4.97,/products/oreo-zero-sugar
+Oreo_Thins,Oreo,Thins,Cookies,Cookies,Oreo Thins,indulgent,3.97,/products/oreo-thins
+belVita_Blueberry,belVita,Blueberry,Cookies,Cookies,belVita Blueberry,better_for_you,1.24,/products/belvita-blueberry
+Cadbury_Fruit & Nut,Cadbury,Fruit & Nut,Chocolate,Chocolate,Cadbury Fruit & Nut,indulgent,2.97,/products/cadbury-fruit-nut
+Cadbury_Roast Almond,Cadbury,Roast Almond,Chocolate,Chocolate,Cadbury Roast Almond,classic,2.97,/products/cadbury-roast-almond
+Neutrogena_Hydro Boost,Neutrogena,Hydro Boost,Beauty,Serum,Neutrogena Hydro Boost,not_applicable,28.28,/products/neutrogena-hydro-boost
+Neutrogena_Rapid Wrinkle Repair,Neutrogena,Rapid Wrinkle Repair,Beauty,Serum,Neutrogena Rapid Wrinkle Repair,not_applicable,31.99,/products/neutrogena-rapid-wrinkle-repair
+Neutrogena_Clear Face,Neutrogena,Clear Face,Beauty,Sunscreen,Neutrogena Clear Face,not_applicable,12.48,/products/neutrogena-clear-face
+Neutrogena_Ultra Sheer,Neutrogena,Ultra Sheer,Beauty,Sunscreen,Neutrogena Ultra Sheer,not_applicable,8.40,/products/neutrogena-ultra-sheer
+CLIF_BUILDERS,CLIF,BUILDERS,Chocolate,Protein Bars,CLIF BUILDERS,better_for_you,9.98,/products/clif-builders

@@ -25,15 +25,15 @@ loyalty_program: cpg_demo_rewards   # delivered on Contact.Loyalty_Program__c fo
 # placed inside the event window gains these items with the given probability. A profile can override a probability
 # with `seasonal_effects: {halloween: 0.2}` (0 switches the effect off for that profile).
 seasonality:
-  mothers_day:    {probability: 0.25, skus: [CHO-CLA-SHR-300, CHO-IND-SHR-200], qty: [1, 1]}
-  memorial_day:   {probability: 0.30, skus: [CKI-IND-SHR-300, CHO-IND-SHR-200], qty: [1, 2]}
-  july_4:         {probability: 0.45, skus: [CKI-IND-SHR-300, CKI-IND-FAM-600, CHO-IND-SHR-200], qty: [1, 2]}
-  back_to_school: {probability: 0.50, skus: [CKI-IND-SGL-060, CKI-WEL-SGL-045], qty: [2, 4],
+  mothers_day:    {probability: 0.25, skus: [CADB-RA-6PK-21OZ, CADB-FN-6PK-21OZ], qty: [1, 1]}
+  memorial_day:   {probability: 0.30, skus: [OREO-ORG-REG-13P29OZ, CADB-FN-6PK-21OZ], qty: [1, 2]}
+  july_4:         {probability: 0.45, skus: [OREO-ORG-REG-13P29OZ, OREO-ORG-FAM-18P12OZ, CADB-FN-6PK-21OZ], qty: [1, 2]}
+  back_to_school: {probability: 0.50, skus: [OREO-THINS-CHOC-9P21OZ, BELV-BLU-SGL-1P76OZ], qty: [2, 4],
                    households: [family_young_children, family_teens]}
-  labor_day:      {probability: 0.30, skus: [CKI-IND-SHR-300, CHO-IND-SHR-200], qty: [1, 1]}
-  halloween:      {probability: 0.45, skus: [CHO-IND-MIN-150, CKI-IND-MIN-180], qty: [1, 2]}
-  thanksgiving:   {probability: 0.35, skus: [CKI-IND-FAM-600, CKI-WEL-FAM-500, CHO-CLA-SHR-300], qty: [1, 1]}
-  holiday_season: {probability: 0.40, skus: [CHO-CLA-SHR-300, CHO-IND-SHR-200, CKI-IND-FAM-600], qty: [1, 2]}
+  labor_day:      {probability: 0.30, skus: [OREO-ORG-REG-13P29OZ, CADB-FN-6PK-21OZ], qty: [1, 1]}
+  halloween:      {probability: 0.45, skus: [CADB-FN-SGL-3P5OZ, OREO-THINS-CHOC-9P21OZ], qty: [1, 2]}
+  thanksgiving:   {probability: 0.35, skus: [OREO-ORG-FAM-18P12OZ, BELV-BLU-12PK-21P12OZ, CADB-RA-6PK-21OZ], qty: [1, 1]}
+  holiday_season: {probability: 0.40, skus: [CADB-RA-6PK-21OZ, CADB-FN-6PK-21OZ, OREO-ORG-FAM-18P12OZ], qty: [1, 2]}
 # Beauty seasonality: sunscreen weight by calendar month (serum steady all year)
 sunscreen_month_weight: {1: 0.2, 2: 0.2, 3: 0.4, 4: 0.8, 5: 2.0, 6: 3.0, 7: 3.0, 8: 2.0, 9: 0.6, 10: 0.3, 11: 0.2, 12: 0.2}
 email_send_weekdays: [1, 3]                # Tuesday, Thursday (0 = Monday)
@@ -62,9 +62,9 @@ returns:
 stockouts:
   allow_substitution: 0.75            # share of affected snack lines the customer lets the warehouse substitute
   episodes:
-    - {sku: CHO-IND-SHR-200, from: 2026-07-06, to: 2026-07-26, substitute: CHO-CLA-SHR-300, qty_factor: 1}   # summer supply gap
-    - {sku: CKI-IND-FAM-600, from: 2026-08-10, to: 2026-09-20, substitute: CKI-IND-SHR-300, qty_factor: 2}   # 2 sharing packs for 1 family pack
-    - {sku: SER-HYD-SGL-030, from: 2026-10-05, to: 2026-10-18}                                              # no substitute: refunded
+    - {sku: CADB-FN-6PK-21OZ, from: 2026-07-06, to: 2026-07-26, substitute: CADB-RA-6PK-21OZ, qty_factor: 1}   # summer supply gap
+    - {sku: OREO-ORG-FAM-18P12OZ, from: 2026-08-10, to: 2026-09-20, substitute: OREO-ORG-REG-13P29OZ, qty_factor: 2}   # 2 sharing packs for 1 family pack
+    - {sku: NEUT-HB-SER-1FLOZ, from: 2026-10-05, to: 2026-10-18}                                              # no substitute: refunded
 
 # Consumer care (Pega service requests). Cases come from the customer's own behaviour: a credit raised by customer
 # care has its case (the agent logs the contact, then refunds); a customer-care return has a return request; profile

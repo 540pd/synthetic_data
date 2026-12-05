@@ -1,5 +1,5 @@
 Rule id,Scope,Rule,Definition,Applies to,Uses in Raw to Harmonized,Uses in Harmonized to Curated
-T01,Field,trim,Remove leading and trailing whitespace; empty string becomes null.,column level (see counts),211,4
+T01,Field,trim,Remove leading and trailing whitespace; empty string becomes null.,column level (see counts),211,2
 T02,Field,lower,Lower-case the value.,column level (see counts),10,0
 T03,Field,upper,Upper-case the value (codes such as currency).,column level (see counts),5,6
 T04,Field,strip,"Remove a given character, e.g. '.' from salutations.",column level (see counts),2,0
@@ -23,11 +23,11 @@ D05,Dataset,repair: realign_short_rows,Contact rows with one field fewer than th
 D06,Dataset,defaults,"Client defaults used by field rules, e.g. e164_country = US.","contact, salesforce_user (e164_country = US)",0,0
 D07,Dataset,load metadata,"Every harmonized row carries as_of_date (extract date of the raw file). One client per environment: the client is the S3 folder, not a column.",all harmonized tables,9,0
 D08,Dataset,standardized copy,"Where a canonical value differs from the source value, harmonized keeps the source column and adds a standardized one (e.g. page_content_group and content_group).","contact, salesforce_user, salesforce_order, clickstream_events",33,0
-C01,Curated,template id,Deterministic entity ids '<source_system>:<source_object>:<record id>[:suffix]'.,column level (see counts),0,77
-C02,Curated,constant,"A fixed value for the emitted rows, e.g. channel = email.",column level (see counts),0,99
+C01,Curated,template id,Deterministic entity ids '<source_system>:<source_object>:<record id>[:suffix]'.,column level (see counts),0,76
+C02,Curated,constant,"A fixed value for the emitted rows, e.g. channel = email.",column level (see counts),0,97
 C03,Curated,coalesce,First non-null of several source columns.,column level (see counts),4,10
-C04,Curated,condition (when),"Emit a row only when the condition holds, e.g. email is not null.",column level (see counts),0,238
-C05,Curated,explode,One row per value of a ';'-separated multi-value field.,column level (see counts),0,20
+C04,Curated,condition (when),"Emit a row only when the condition holds, e.g. email is not null.",column level (see counts),0,232
+C05,Curated,explode,One row per value of a ';'-separated multi-value field.,column level (see counts),0,14
 C06,Curated,distinct_on,"One row per distinct key, optionally preferring rows where another column is not null.",column level (see counts),0,112
 C07,Curated,lineage,"Engine adds source_system, source_object, source_record_id, as_of_date to every row.",all curated domain tables,0,56
 C08,Curated,identity resolution,identity_link rows are merged per identifier into customer_identity_map and resolved to a customer_id; customer_registry keeps one row per customer.,"customer_identity_map, customer_registry",0,22

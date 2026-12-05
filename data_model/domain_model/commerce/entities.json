@@ -25,7 +25,7 @@
       ]
     },
     "product_claim": {
-      "description": "On-pack claims of a product (nutrition, sourcing). Product facts only - never the Hidden Signals answer.",
+      "description": "On-pack claims of a product (ingredient, nutrition, sourcing, skin and sun claims, packaging) from the Product_Claim extract. Product facts only - never the Hidden Signals answer.",
       "grain": "one row per product x claim type x claim",
       "primary_key": [
         "product_id",
@@ -34,7 +34,7 @@
       ],
       "data_cloud_equivalent": "Product attributes",
       "fed_by_cpg_demo": [
-        "salesforce Product2 Nutrition_Claims__c / Sourcing_Claims__c"
+        "salesforce Product_Claim extract (product_claim)"
       ]
     },
     "sales_order": {

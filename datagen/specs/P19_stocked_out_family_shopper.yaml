@@ -35,8 +35,8 @@ phases:
     orders_per_month: [3, 3]                     # a steady routine: only the stock-out moves what ships
     channel_mix: {web: 0.5, app: 0.5}
     basket:
-      - {skus: [CKI-IND-FAM-600], qty: [1, 2]}                       # the family pack, every order
-      - {skus: [CHO-CLA-SHR-300], qty: [1, 1], share_of_orders: 0.3}
+      - {skus: [OREO-ORG-FAM-18P12OZ], qty: [1, 2]}                       # the family pack, every order
+      - {skus: [CADB-RA-6PK-21OZ], qty: [1, 1], share_of_orders: 0.3}
     browse_sessions_per_month: [0, 1]
     traffic: {organic: 0.35, email: 0.4, none: 0.25}
   window: *family

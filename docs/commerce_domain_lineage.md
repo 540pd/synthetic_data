@@ -6,79 +6,75 @@ Every curated row also carries `source_system`, `source_object`, `source_record_
 
 | Table | Rows × cols | Grain | Built from |
 | --- | --- | --- | --- |
-| [product](#product) | 16 × 20 | one row per product (SKU) per source | salesforce_product |
-| [product_claim](#product-claim) | 11 × 7 | one row per product x claim type x claim | salesforce_product |
-| [sales_order](#sales-order) | 2,547 × 24 | one row per order per source | salesforce_order |
-| [sales_order_line](#sales-order-line) | 3,389 × 17 | one row per order line per source | salesforce_order_item |
+| [product](#product) | 19 × 20 | one row per product (SKU) per source | salesforce_product |
+| [product_claim](#product-claim) | 42 × 7 | one row per product x claim type x claim | product_claim |
+| [sales_order](#sales-order) | 2,538 × 24 | one row per order per source | salesforce_order |
+| [sales_order_line](#sales-order-line) | 3,381 × 17 | one row per order line per source | salesforce_order_item |
 
 ## product
 
 A sellable item at pack level (SKU) with the attributes Hidden Signals reads: indulgence tier and pack size.
 
-**Grain:** one row per product (SKU) per source. **Key:** product_id. **Size:** 16 rows × 20 columns.
+**Grain:** one row per product (SKU) per source. **Key:** product_id. **Size:** 19 rows × 20 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | one row per source row | curated | salesforce_product | every row |  | 16 |
+| 1 | one row per source row | curated | salesforce_product | every row |  | 19 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
 | # | Curated column | Curated rule | Harmonized column (rule) | Raw field (type) | Example raw → harmonized → curated |
 | --- | --- | --- | --- | --- | --- |
 | 1 | product_id | pattern salesforce:Product2:{product_id} | product_id (trim) | Id (id) | 01t800000000001 → 01t800000000001 → salesforce:Product2:01t800000000001 |
-| 1 | sku | sku | sku (trim) | StockKeepingUnit (string) | CKI-IND-SGL-060 → CKI-IND-SGL-060 → CKI-IND-SGL-060 |
-| 1 | product_name | name | name (trim) | Name (string) | Cookies SB Indulge Single Pack 60g → Cookies SB Indulge Single Pack 60g → Cookies SB Indulge Single Pack 60g |
-| 1 | product_group_key | product_key | product_key (trim) | Product_Key__c (string) | Brand_Cookies-Cookies_SB_Indulge → Brand_Cookies-Cookies_SB_Indulge → Brand_Cookies-Cookies_SB_Indulge |
-| 1 | brand | brand | brand (trim) | Brand__c (string) | Brand_Cookies → Brand_Cookies → Brand_Cookies |
-| 1 | sub_brand | sub_brand | sub_brand (trim) | Sub_Brand__c (string) | Cookies_SB_Indulge → Cookies_SB_Indulge → Cookies_SB_Indulge |
+| 1 | sku | sku | sku (trim) | StockKeepingUnit (string) | OREO-ORG-REG-13P29OZ → OREO-ORG-REG-13P29OZ → OREO-ORG-REG-13P29OZ |
+| 1 | product_name | name | name (trim) | Name (string) | OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz → OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz → OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz |
+| 1 | product_group_key | product_key | product_key (trim) | Product_Key__c (string) | Oreo_Chocolate Sandwich Cookies → Oreo_Chocolate Sandwich Cookies → Oreo_Chocolate Sandwich Cookies |
+| 1 | brand | brand | brand (trim) | Brand__c (string) | Oreo → Oreo → Oreo |
+| 1 | sub_brand | sub_brand | sub_brand (trim) | Sub_Brand__c (string) | Chocolate Sandwich Cookies → Chocolate Sandwich Cookies → Chocolate Sandwich Cookies |
 | 1 | category | category | category (trim, map product_category) | Category__c (picklist) | Cookies → cookies → cookies |
 | 1 | product_line | product_line | product_line (trim) | Product_Line__c (string) | Cookies → Cookies → Cookies |
 | 1 | indulgence_tier | indulgence_tier | indulgence_tier (trim, map indulgence_tier) | Indulgence_Tier__c (picklist) | indulgent → indulgent → indulgent |
-| 1 | pack_size | pack_size | pack_size (trim, map pack_size) | Pack_Size__c (picklist) | single → single → single |
-| 1 | pack_count | pack_count | pack_count (to_int) | Pack_Count__c (double) | 2 → 2 → 2 |
-| 1 | net_quantity | net_quantity | net_quantity (to_number) | Net_Quantity__c (double) | 60 → 60 → 60 |
+| 1 | pack_size | pack_size | pack_size (trim, map pack_size) | Pack_Size__c (picklist) | sharing → sharing → sharing |
+| 1 | pack_count | pack_count | pack_count (to_int) | Pack_Count__c (double) | 33 → 33 → 33 |
+| 1 | net_quantity | net_quantity | net_quantity (to_number) | Net_Quantity__c (double) | 377 → 377 → 377 |
 | 1 | net_unit | net_unit | net_unit (trim) | Net_Unit__c (picklist) | g → g → g |
-| 1 | list_price | list_price | list_price (to_number) | List_Price__c (double) | 1.49 → 1.49 → 1.49 |
+| 1 | list_price | list_price | list_price (to_number) | List_Price__c (double) | 3.96 → 3.96 → 3.96 |
 | 1 | currency | currency_iso_code | currency_iso_code (trim) | CurrencyIsoCode (picklist) | USD → USD → USD |
 | 1 | is_active | is_active | is_active (to_bool) | IsActive (boolean) | true → true → true |
 
 ## product_claim
 
-On-pack claims of a product (nutrition, sourcing). Product facts only - never the Hidden Signals answer.
+On-pack claims of a product (ingredient, nutrition, sourcing, skin and sun claims, packaging) from the Product_Claim extract. Product facts only - never the Hidden Signals answer.
 
-**Grain:** one row per product x claim type x claim. **Key:** product_id, claim_type, claim. **Size:** 11 rows × 7 columns.
+**Grain:** one row per product x claim type x claim. **Key:** product_id, claim_type, claim. **Size:** 42 rows × 7 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | nutrition claims | curated | salesforce_product | nutrition_claims is present | split nutrition_claims on ';' | 9 |
-| 2 | sourcing claims | curated | salesforce_product | sourcing_claims is present | split sourcing_claims on ';' | 2 |
+| 1 | one row per source row | curated | product_claim | every row |  | 42 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
 | # | Curated column | Curated rule | Harmonized column (rule) | Raw field (type) | Example raw → harmonized → curated |
 | --- | --- | --- | --- | --- | --- |
-| 1 | product_id | pattern salesforce:Product2:{product_id} | product_id (trim) | Id (id) | 01t800000000004 → 01t800000000004 → salesforce:Product2:01t800000000004 |
-| 1 | claim_type | fixed value 'nutrition' | — | — | nutrition |
-| 1 | claim | each value of the exploded list -> trim | nutrition_claims (trim) | Nutrition_Claims__c (multipicklist) | wholegrain;source_of_fibre;reduced_sugar → wholegrain;source_of_fibre;reduced_sugar → wholegrain |
-| 2 | product_id | pattern salesforce:Product2:{product_id} | product_id (trim) | Id (id) | 01t800000000009 → 01t800000000009 → salesforce:Product2:01t800000000009 |
-| 2 | claim_type | fixed value 'sourcing' | — | — | sourcing |
-| 2 | claim | each value of the exploded list -> trim | sourcing_claims (trim) | Sourcing_Claims__c (multipicklist) | responsibly_sourced_cocoa → responsibly_sourced_cocoa → responsibly_sourced_cocoa |
+| 1 | product_id | pattern salesforce:Product2:{product_id} | product_id (trim) | product_id (reference) | 01t800000000002 → 01t800000000002 → salesforce:Product2:01t800000000002 |
+| 1 | claim_type | claim_type | claim_type (trim, lower) | claim_type (picklist) | ingredient → ingredient → ingredient |
+| 1 | claim | claim | claim (trim, lower) | claim (string) | real_cocoa → real_cocoa → real_cocoa |
 
 ## sales_order
 
 A purchase: who bought, when, through which channel, for how much.
 
-**Grain:** one row per order per source. **Key:** order_id. **Size:** 2,547 rows × 24 columns.
+**Grain:** one row per order per source. **Key:** order_id. **Size:** 2,538 rows × 24 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | one row per source row | curated | salesforce_order | every row |  | 2,547 |
+| 1 | one row per source row | curated | salesforce_order | every row |  | 2,538 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -93,7 +89,7 @@ A purchase: who bought, when, through which channel, for how much.
 | 1 | order_status | order_status | order_status (trim, map order_status) | Status (picklist) | Cancelled → cancelled → cancelled |
 | 1 | order_status_raw | status | status (trim) | Status (picklist) | Cancelled → Cancelled → Cancelled |
 | 1 | channel_order_ref | order_reference_number | order_reference_number (trim) | OrderReferenceNumber (string) | WEBORD-0900003 → WEBORD-0900003 → WEBORD-0900003 |
-| 1 | total_amount | total_amount | total_amount (to_number) | TotalAmount (double) | 15.48 → 15.48 → 15.48 |
+| 1 | total_amount | total_amount | total_amount (to_number) | TotalAmount (double) | 21.73 → 21.73 → 21.73 |
 | 1 | currency | currency_iso_code -> upper | currency_iso_code (trim) | CurrencyIsoCode (picklist) | USD → USD → USD |
 | 1 | promotion_code | promotion_code | promotion_code (trim) | Promotion_Code__c (string) | ∅ → ∅ → ∅ |
 | 1 | ship_to_country_code | shipping_country_code | shipping_country_code (copied) | ShippingCountryCode (picklist) | US → US → US |
@@ -115,13 +111,13 @@ A purchase: who bought, when, through which channel, for how much.
 
 One product in an order: quantity, price, discount.
 
-**Grain:** one row per order line per source. **Key:** order_line_id. **Size:** 3,389 rows × 17 columns.
+**Grain:** one row per order line per source. **Key:** order_line_id. **Size:** 3,381 rows × 17 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
 | # | Rule | Stage | From | Condition | Explode / de-duplicate | Rows |
 | --- | --- | --- | --- | --- | --- | --- |
-| 1 | one row per source row | curated | salesforce_order_item | every row |  | 3,389 |
+| 1 | one row per source row | curated | salesforce_order_item | every row |  | 3,381 |
 
 **Columns.** Raw field → harmonized column → curated column, with one worked example.
 
@@ -129,15 +125,15 @@ One product in an order: quantity, price, discount.
 | --- | --- | --- | --- | --- | --- |
 | 1 | order_line_id | pattern salesforce:OrderItem:{order_item_id} | order_item_id (trim) | Id (id) | 80280P010000011 → 80280P010000011 → salesforce:OrderItem:80280P010000011 |
 | 1 | order_id | pattern salesforce:Order:{order_id} | order_id (trim) | OrderId (reference) | 80180P010000001 → 80180P010000001 → salesforce:Order:80180P010000001 |
-| 1 | product_id | pattern salesforce:Product2:{product_id} | product_id (trim) | Product2Id (reference) | 01t800000000002 → 01t800000000002 → salesforce:Product2:01t800000000002 |
+| 1 | product_id | pattern salesforce:Product2:{product_id} | product_id (trim) | Product2Id (reference) | 01t800000000001 → 01t800000000001 → salesforce:Product2:01t800000000001 |
 | 1 | quantity | quantity | quantity (to_number) | Quantity (double) | 2 → 2 → 2 |
-| 1 | unit_price | unit_price | unit_price (to_number) | UnitPrice (double) | 4.99 → 4.99 → 4.99 |
-| 1 | list_price | list_price | list_price (to_number) | ListPrice (double) | 4.99 → 4.99 → 4.99 |
-| 1 | line_amount | total_price | total_price (to_number) | TotalPrice (double) | 9.98 → 9.98 → 9.98 |
+| 1 | unit_price | unit_price | unit_price (to_number) | UnitPrice (double) | 3.96 → 3.96 → 3.96 |
+| 1 | list_price | list_price | list_price (to_number) | ListPrice (double) | 3.96 → 3.96 → 3.96 |
+| 1 | line_amount | total_price | total_price (to_number) | TotalPrice (double) | 7.92 → 7.92 → 7.92 |
 | 1 | discount_amount | discount_amount | discount_amount (to_number) | Discount_Amount__c (double) | ∅ → ∅ → ∅ |
 | 1 | original_order_line_id | pattern salesforce:OrderItem:{original_order_item_id} | original_order_item_id (trim) | OriginalOrderItemId (reference) | ∅ → ∅ → ∅ |
-| 1 | ordered_product_id | first present of: pattern salesforce:Product2:{substituted_for} or pattern salesforce:Product2:{product_id} | substituted_for (trim) | Substituted_For__c (reference) | ∅ → ∅ → salesforce:Product2:01t800000000002 |
-| 1 | ordered_product_id | first present of: pattern salesforce:Product2:{substituted_for} or pattern salesforce:Product2:{product_id} | product_id (trim) | Product2Id (reference) | 01t800000000002 → 01t800000000002 → salesforce:Product2:01t800000000002 |
+| 1 | ordered_product_id | first present of: pattern salesforce:Product2:{substituted_for} or pattern salesforce:Product2:{product_id} | substituted_for (trim) | Substituted_For__c (reference) | ∅ → ∅ → salesforce:Product2:01t800000000001 |
+| 1 | ordered_product_id | first present of: pattern salesforce:Product2:{substituted_for} or pattern salesforce:Product2:{product_id} | product_id (trim) | Product2Id (reference) | 01t800000000001 → 01t800000000001 → salesforce:Product2:01t800000000001 |
 | 1 | is_substitution | first present of: substituted_for -> is_not_null or fixed value false | substituted_for (trim) | Substituted_For__c (reference) | ∅ → ∅ → false |
 
 **Set from the identity stage** (scripts/build_identity.py runs before the curated domain).

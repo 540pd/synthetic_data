@@ -1,0 +1,5 @@
+api_name,sf_type,required,pii,group,references,picklist_values,description
+Product_Claim_Id,string,true,none,key,,,Claim record id (unique within the extract)
+product_id,reference,true,none,key,Product2,,Product2 Id of the product the claim is printed on
+claim_type,picklist,true,none,claim,,ingredient;nutrition;sourcing;formulation;packaging;product_feature;skin_benefit;skin_suitability;sun_protection,Kind of claim
+claim,string,true,none,claim,,,The claim as a snake_case code (e.g. zero_sugar; wholegrain; spf_30; responsibly_sourced_cocoa)

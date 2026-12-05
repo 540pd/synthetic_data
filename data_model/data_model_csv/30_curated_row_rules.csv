@@ -1,5 +1,5 @@
 Domain,Table,Rule #,Row rule,Stage,Harmonized source,Condition,Explode,De-duplicate on,Rows produced
-customer,identity_link,1,consumer email (linked through the case's phone),identity,pega_service_request,consumer_email is present,,consumer_email,136
+customer,identity_link,1,consumer email (linked through the case's phone),identity,pega_service_request,consumer_email is present,,consumer_email,137
 customer,identity_link,2,consumer phone (linked through the case's email),identity,pega_service_request,consumer_phone is present,,consumer_phone,123
 customer,identity_link,3,contact id (anchor namespace; a merged-away duplicate links to its master record),identity,contact,every row,,,223
 customer,identity_link,4,email,identity,contact,email is present,,,223
@@ -8,13 +8,13 @@ customer,identity_link,6,mobile phone,identity,contact,mobile_phone is present,,
 customer,identity_link,7,home phone,identity,contact,home_phone is present,,,27
 customer,identity_link,8,other phone,identity,contact,other_phone is present,,,13
 customer,identity_link,9,buyer contact id (18-char ids normalised),identity,salesforce_order,bill_to_contact_id is present,,bill_to_contact_id,217
-customer,identity_link,10,web transaction id (links guest web orders through the browser),identity,salesforce_order,sales_channel = web AND order_reference_number is present,,,1046
+customer,identity_link,10,web transaction id (links guest web orders through the browser),identity,salesforce_order,sales_channel = web AND order_reference_number is present,,,1043
 customer,identity_link,11,user id,identity,salesforce_user,every row,,,224
 customer,identity_link,12,username,identity,salesforce_user,username is present,,,224
 customer,identity_link,13,browser (GA client id); prefers a logged-in event so the login link is captured,identity,clickstream_events,every row,,ga_client_id,289
 customer,identity_link,14,platform user id,identity,clickstream_events,web_user_id is present,,web_user_id,220
 customer,identity_link,15,device / platform profile,identity,clickstream_events,device_id is present,,device_id,289
-customer,identity_link,16,web transaction id (purchase),identity,clickstream_events,event_name = purchase,,event_transaction_id,1046
+customer,identity_link,16,web transaction id (purchase),identity,clickstream_events,event_name = purchase,,event_transaction_id,1043
 customer,individual,1,one row per source row,curated,contact,every row,,,223
 customer,contact_point,1,primary email,curated,contact,email is present,,,223
 customer,contact_point,2,phone,curated,contact,phone is present,,,220
@@ -34,14 +34,13 @@ customer,profile_attribute,5,life stage,curated,contact,life_stage is present,,,
 customer,profile_attribute,6,preferred channel,curated,contact,preferred_channel is present,,,220
 customer,loyalty_membership,1,loyalty membership (Contact.Loyalty_Program__c delivered),curated,contact,loyalty_program is present,,,180
 customer,login,1,one row per source row,curated,salesforce_user,every row,,,224
-customer,consent,4,web consent (state changes only): analytics,curated,clickstream_events,consent_analytics is present,,visit_id,2716
-customer,consent,5,web consent (state changes only): personalization,curated,clickstream_events,consent_personalization is present,,visit_id,2716
-customer,consent,6,web consent (state changes only): advertising,curated,clickstream_events,consent_advertising is present,,visit_id,2716
-commerce,sales_order,1,one row per source row,curated,salesforce_order,every row,,,2547
-commerce,sales_order_line,1,one row per source row,curated,salesforce_order_item,every row,,,3389
-commerce,product,1,one row per source row,curated,salesforce_product,every row,,,16
-commerce,product_claim,1,nutrition claims,curated,salesforce_product,nutrition_claims is present,split nutrition_claims on ';',,9
-commerce,product_claim,2,sourcing claims,curated,salesforce_product,sourcing_claims is present,split sourcing_claims on ';',,2
-engagement,service_case,1,one row per service request,curated,pega_service_request,every row,,,235
-engagement,digital_session,1,one row per visit,curated,clickstream_events,every row,,visit_id,2716
-engagement,digital_event,1,one row per event (duplicates collapsed),curated,clickstream_events,every row,,event_id,11269
+customer,consent,4,web consent (state changes only): analytics,curated,clickstream_events,consent_analytics is present,,visit_id,2707
+customer,consent,5,web consent (state changes only): personalization,curated,clickstream_events,consent_personalization is present,,visit_id,2707
+customer,consent,6,web consent (state changes only): advertising,curated,clickstream_events,consent_advertising is present,,visit_id,2707
+commerce,sales_order,1,one row per source row,curated,salesforce_order,every row,,,2538
+commerce,sales_order_line,1,one row per source row,curated,salesforce_order_item,every row,,,3381
+commerce,product,1,one row per source row,curated,salesforce_product,every row,,,19
+commerce,product_claim,1,one row per source row,curated,product_claim,every row,,,42
+engagement,service_case,1,one row per service request,curated,pega_service_request,every row,,,237
+engagement,digital_session,1,one row per visit,curated,clickstream_events,every row,,visit_id,2707
+engagement,digital_event,1,one row per event (duplicates collapsed),curated,clickstream_events,every row,,event_id,11250

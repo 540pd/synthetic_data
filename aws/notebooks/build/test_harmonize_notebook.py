@@ -6,7 +6,7 @@ REPO = Path(sys.argv[1]).resolve()
 NB = Path(sys.argv[2]).resolve()
 fake = Path(tempfile.mkdtemp()) / "bucket"
 
-S = REPO / "data" / "sample"
+S = REPO / "data" / "raw"
 layout = {   # user's S3 layout (from their listing) + the product file they still need to add
     "commercial/commerce/salesforce/order_items/salesforce_order_item_20261124_1.csv": "commercial/commerce/salesforce/order_management/salesforce_order_item_20261124_1.csv",
     "commercial/commerce/salesforce/order_management/salesforce_order_20261124_1.csv": "commercial/commerce/salesforce/order_management/salesforce_order_20261124_1.csv",

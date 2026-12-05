@@ -1,6 +1,6 @@
 """Shared test setup.
 
-Raw-layer tests build subsets of the profiles into data/sample (the real output paths). Once the session ends, the
+Raw-layer tests build subsets of the profiles into data/raw (the real output paths). Once the session ends, the
 full sample is rebuilt so the working tree always holds every profile, consistent with the harmonized, curated and
 golden layers the pipeline test produced from the full build.
 """

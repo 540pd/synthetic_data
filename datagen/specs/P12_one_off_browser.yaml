@@ -34,7 +34,7 @@ phases:
     orders_per_month: [0, 1]
     channel_mix: {web: 1.0}
     basket:
-      - {skus: [SER-HYD-SGL-030], qty: [1, 1]}
+      - {skus: [NEUT-HB-SER-1FLOZ], qty: [1, 1]}
     explore_sessions_per_month: [1, 1]
     explore_topics: {skincare_routine: 0.7, sun_care: 0.3}
     pages_per_explore: [3, 4]

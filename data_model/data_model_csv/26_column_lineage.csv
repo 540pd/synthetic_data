@@ -250,7 +250,7 @@ salesforce_product,CreatedDate,Name standardized (snake_case),salesforce_product
 salesforce_product,CurrencyIsoCode,Name standardized (snake_case),salesforce_product.currency_iso_code,product.currency,,,curated,none
 salesforce_product,DisplayUrl,Dropped,,,,,raw only (dropped),none
 salesforce_product,Family,Name standardized (snake_case),salesforce_product.family,,,,harmonized,none
-salesforce_product,Id,Renamed,salesforce_product.product_id,product.product_id; product_claim.product_id,,,curated,none
+salesforce_product,Id,Renamed,salesforce_product.product_id,product.product_id,,,curated,none
 salesforce_product,Indulgence_Tier__c,Name standardized (snake_case),salesforce_product.indulgence_tier,product.indulgence_tier,customer_purchase_mix_monthly.indulgence_tier; customer_purchase_monthly.better_for_you_units; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_orders; customer_purchase_monthly.indulgent_small_pack_units; evidence HS01_COUNTER_CATEGORY_EXIT ...,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging ...,golden,none
 salesforce_product,IsActive,Name standardized (snake_case),salesforce_product.is_active,product.is_active,,,curated,none
 salesforce_product,IsDeleted,Name standardized (snake_case),salesforce_product.is_deleted,,,,harmonized,none
@@ -260,14 +260,14 @@ salesforce_product,List_Price__c,Name standardized (snake_case),salesforce_produ
 salesforce_product,Name,Name standardized (snake_case),salesforce_product.name,product.product_name,,,curated,none
 salesforce_product,Net_Quantity__c,Name standardized (snake_case),salesforce_product.net_quantity,product.net_quantity,,,curated,none
 salesforce_product,Net_Unit__c,Name standardized (snake_case),salesforce_product.net_unit,product.net_unit,,,curated,none
-salesforce_product,Nutrition_Claims__c,Name standardized (snake_case),salesforce_product.nutrition_claims,product_claim.claim,,,curated,none
+salesforce_product,Nutrition_Claims__c,Name standardized (snake_case),salesforce_product.nutrition_claims,,,,harmonized,none
 salesforce_product,Pack_Count__c,Name standardized (snake_case),salesforce_product.pack_count,product.pack_count,,,curated,none
 salesforce_product,Pack_Size__c,Name standardized (snake_case),salesforce_product.pack_size,product.pack_size,customer_purchase_mix_monthly.pack_size; customer_purchase_monthly.family_pack_orders; customer_purchase_monthly.indulgent_large_pack_units; customer_purchase_monthly.indulgent_small_pack_units; customer_purchase_monthly.small_format_snack_orders; customer_service_monthly.large_pack_packaging_complaints ...,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging ...,golden,none
 salesforce_product,ProductCode,Name standardized (snake_case),salesforce_product.product_code,,,,harmonized,none
 salesforce_product,Product_Key__c,Name standardized (snake_case),salesforce_product.product_key,product.product_group_key,,,curated,none
 salesforce_product,Product_Line__c,Name standardized (snake_case),salesforce_product.product_line,product.product_line,,,curated,none
 salesforce_product,QuantityUnitOfMeasure,Dropped,,,,,raw only (dropped),none
-salesforce_product,Sourcing_Claims__c,Name standardized (snake_case),salesforce_product.sourcing_claims,product_claim.claim,,,curated,none
+salesforce_product,Sourcing_Claims__c,Name standardized (snake_case),salesforce_product.sourcing_claims,,,,harmonized,none
 salesforce_product,StockKeepingUnit,Renamed,salesforce_product.sku,product.sku,,,curated,none
 salesforce_product,Sub_Brand__c,Name standardized (snake_case),salesforce_product.sub_brand,product.sub_brand,,,curated,none
 salesforce_product,SystemModstamp,Dropped,,,,,raw only (dropped),none

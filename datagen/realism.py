@@ -146,7 +146,7 @@ def measure(cfg) -> dict:
                     for li in lines[o["Id"]] if products[li["Product2Id"]]["Family"] in ("Cookies", "Chocolate"))
     m["stockout_substitution_share"] = (subs, subs + oos_snack)
     # consumer care (Pega): contacts per sales order; every customer-care credit has its case
-    pega = sorted((Path(__file__).resolve().parents[1] / "data/sample/consumer/consumer_care/pega/service_operations").glob("pega_data_*.csv"))
+    pega = sorted((Path(__file__).resolve().parents[1] / "data/raw/consumer/consumer_care/pega/service_operations").glob("pega_data_*.csv"))
     sr = list(csv.DictReader(pega[-1].open(encoding="utf-8"))) if pega else []
     emails = {c["Email"].lower() for c in contacts.values() if c.get("Email")}
     m["care_contacts_per_order"] = (sum(x["consumer_email"].lower() in emails for x in sr), len(kept))     # CRM customers only
@@ -155,7 +155,7 @@ def measure(cfg) -> dict:
     with_case = {x["order_reference"] for x in sr if x["reason_code_level_0"] == "Complaint"}
     m["care_credits_with_case"] = (sum(by_no[o["OriginalOrderId"]] in with_case for o in care_credits), len(care_credits))
     # Google Trends: calendar seasonality of the search series (market data)
-    gt = sorted((Path(__file__).resolve().parents[1] / "data/sample/intelligence/market_intelligence/google_trends/search_trends").glob("google_trends_*.csv"))
+    gt = sorted((Path(__file__).resolve().parents[1] / "data/raw/intelligence/market_intelligence/google_trends/search_trends").glob("google_trends_*.csv"))
     theme = {r["keyword"]: r["primary_theme"] for r in csv.DictReader((Path(__file__).resolve().parents[1] / "data_model/signal_model/keyword_theme_map.csv").open(encoding="utf-8"))}
     ser = {}
     for r in (csv.DictReader(gt[-1].open(encoding="utf-8")) if gt else []):

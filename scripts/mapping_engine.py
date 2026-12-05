@@ -220,7 +220,7 @@ def load_records(m, report):
     if "source_schema" in m:
         return load_harmonized(json.loads((ROOT / m["source_schema"]).read_text(encoding="utf-8")))
     contract = json.loads((ROOT / m["source_contract"]).read_text(encoding="utf-8"))
-    raw_dir = ROOT / "data" / "sample" / Path(m["source_contract"]).parent.relative_to("data_model/data_schema/raw")
+    raw_dir = ROOT / "data" / "raw" / Path(m["source_contract"]).parent.relative_to("data_model/data_schema/raw")
     stem = contract["x-file-pattern"].split("<")[0]
     path = sorted(raw_dir.glob(stem + "[0-9]*"))[-1]
     repairs = {r["type"]: r for r in contract.get("x-repairs", [])}

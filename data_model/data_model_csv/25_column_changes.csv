@@ -556,7 +556,7 @@ Harmonized -> Curated,Harmonized,salesforce_user,contact_id,Used to derive,ident
 Harmonized -> Curated,Harmonized,salesforce_user,username,Renamed,identity_link,id_value,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_user,username,Renamed,identity_link,id_value_raw,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_product,as_of_date,Dropped,,,"Load metadata: curated adds its own lineage columns (source_*, as_of_date) (read by the plausibility check)"
-Harmonized -> Curated,Harmonized,salesforce_product,product_id,Used to derive,product; product_claim,product_id; product_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,salesforce_product,product_id,Used to derive,product,product_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,salesforce_product,name,Renamed,product,product_name,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_product,product_code,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,salesforce_product,family,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed) (read by the plausibility check)
@@ -566,8 +566,8 @@ Harmonized -> Curated,Harmonized,salesforce_product,last_modified_date,Dropped,,
 Harmonized -> Curated,Harmonized,salesforce_product,product_key,Renamed,product,product_group_key,Copied as is under the source-agnostic business name
 Harmonized -> Curated,Harmonized,salesforce_product,category_raw,Dropped,,,Kept in harmonized (audit): Raw value kept next to the value-mapped category: audits the value map (PL20)
 Harmonized -> Curated,Harmonized,salesforce_product,currency_iso_code,Renamed,product,currency,Copied as is under the source-agnostic business name
-Harmonized -> Curated,Harmonized,salesforce_product,nutrition_claims,Used to derive,product_claim,claim,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
-Harmonized -> Curated,Harmonized,salesforce_product,sourcing_claims,Used to derive,product_claim,claim,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
+Harmonized -> Curated,Harmonized,salesforce_product,nutrition_claims,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
+Harmonized -> Curated,Harmonized,salesforce_product,sourcing_claims,Dropped,,,Not mapped to any curated entity (available in harmonized and Athena if needed)
 Harmonized -> Curated,Harmonized,salesforce_order,as_of_date,Dropped,,,"Load metadata: curated adds its own lineage columns (source_*, as_of_date) (read by the plausibility check)"
 Harmonized -> Curated,Harmonized,salesforce_order,order_id,Used to derive,sales_order,order_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"
 Harmonized -> Curated,Harmonized,salesforce_order,original_order_id,Used to derive,sales_order,original_order_id,"Feeds generated ids, value-mapped or combined curated columns (see Harmonized to Curated)"

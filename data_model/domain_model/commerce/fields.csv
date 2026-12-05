@@ -22,10 +22,10 @@ product,is_active,boolean,true,false,,none,,,,Currently sold
 product_claim,product_id,string,true,true,product.product_id,none,,,,Product
 product_claim,source_system,string,true,false,,none,,,,Source system
 product_claim,source_object,string,true,false,,none,,,,Source object
-product_claim,source_record_id,string,true,false,,none,,,,Product id as delivered
+product_claim,source_record_id,string,true,false,,none,,,,Claim record id as delivered (Product_Claim_Id)
 product_claim,as_of_date,date,true,false,,none,,,,Extract (snapshot) date of the raw file the row came from
-product_claim,claim_type,string,true,true,,none,nutrition;sourcing,,,Kind of claim
-product_claim,claim,string,true,true,,none,,,,Claim as stated (e.g. reduced_sugar / responsibly_sourced_cocoa)
+product_claim,claim_type,string,true,true,,none,ingredient;nutrition;sourcing;formulation;packaging;product_feature;skin_benefit;skin_suitability;sun_protection,,,Kind of claim
+product_claim,claim,string,true,true,,none,,,,Claim as stated (e.g. zero_sugar / spf_30 / responsibly_sourced_cocoa)
 sales_order,order_id,string,true,true,,none,,,,<source_system>:<source_object>:<order id>
 sales_order,source_system,string,true,false,,none,,,,Source system
 sales_order,source_object,string,true,false,,none,,,,Source object

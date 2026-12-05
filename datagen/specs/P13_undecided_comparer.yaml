@@ -35,15 +35,15 @@ phases:
     orders_per_month: [1, 2]
     channel_mix: {web: 1.0}
     basket:
-      - {skus: [CKI-IND-SHR-300, CKI-IND-SGL-060], qty: [1, 2]}
+      - {skus: [OREO-ORG-REG-13P29OZ, OREO-THINS-CHOC-9P21OZ], qty: [1, 2]}
     browse_sessions_per_month: [1, 1]
   window: &torn                          # Aug-Oct: compare, cart, leave; one small better-for-you order at most
     orders_per_month: [0, 1]
     channel_mix: {web: 1.0}
     basket:
-      - {skus: [CKI-WEL-SGL-045], qty: [1, 1]}
+      - {skus: [BELV-BLU-SGL-1P76OZ], qty: [1, 1]}
     compare_sessions_per_month: [1, 2]
-    compare_pairs: [[CKI-IND-SHR-300, CKI-WEL-SHR-250], [CKI-IND-SGL-060, CKI-WEL-SGL-045]]
+    compare_pairs: [[OREO-ORG-REG-13P29OZ, OREO-ZS-REG-10PK-8OZ], [OREO-THINS-CHOC-9P21OZ, BELV-BLU-SGL-1P76OZ]]
     question_searches: [1, 2]
     search_terms: tradeoff
     traffic: {organic: 0.6, none: 0.4}

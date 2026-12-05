@@ -16,7 +16,7 @@
   "defaults": {},
   "notes": [
     "List price is taken from List_Price__c (USD); price-book entries are not extracted.",
-    "Claims are product facts only - never the Hidden Signals answer."
+    "Claims come from the Product_Claim extract (product_claim.mapping.json), not from Product2 fields."
   ],
   "targets": [
     {
@@ -71,61 +71,6 @@
             },
             "is_active": {
               "from": "is_active"
-            }
-          }
-        }
-      ]
-    },
-    {
-      "entity": "product_claim",
-      "emit": [
-        {
-          "label": "nutrition claims",
-          "when": {
-            "not_null": "nutrition_claims"
-          },
-          "explode": {
-            "from": "nutrition_claims",
-            "separator": ";",
-            "as": "value"
-          },
-          "columns": {
-            "product_id": {
-              "template": "salesforce:Product2:{product_id}"
-            },
-            "claim_type": {
-              "const": "nutrition"
-            },
-            "claim": {
-              "var": "value",
-              "transform": [
-                "trim"
-              ]
-            }
-          }
-        },
-        {
-          "label": "sourcing claims",
-          "when": {
-            "not_null": "sourcing_claims"
-          },
-          "explode": {
-            "from": "sourcing_claims",
-            "separator": ";",
-            "as": "value"
-          },
-          "columns": {
-            "product_id": {
-              "template": "salesforce:Product2:{product_id}"
-            },
-            "claim_type": {
-              "const": "sourcing"
-            },
-            "claim": {
-              "var": "value",
-              "transform": [
-                "trim"
-              ]
             }
           }
         }

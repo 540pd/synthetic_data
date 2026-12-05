@@ -44,31 +44,34 @@
   "properties": {
     "product_key": {
       "type": "string",
-      "description": "Product key '<brand>-<sub_brand>'",
-      "pattern": "^Brand_[A-Za-z]+-[A-Za-z]+_SB_[A-Za-z0-9]+$"
+      "description": "Product key '<brand>-<sub_brand>'"
     },
     "brand": {
       "type": "string",
       "description": "Brand",
       "enum": [
-        "Brand_Chocolate",
-        "Brand_Cookies",
-        "Brand_Serum",
-        "Brand_Sunscreen"
+        "CLIF",
+        "Cadbury",
+        "Neutrogena",
+        "Oreo",
+        "belVita"
       ]
     },
     "sub_brand": {
       "type": "string",
       "description": "Sub-brand",
       "enum": [
-        "Chocolate_SB_Classic",
-        "Chocolate_SB_Indulge",
-        "Cookies_SB_Indulge",
-        "Cookies_SB_Wellness",
-        "Serum_SB_AgeCare",
-        "Serum_SB_Hydra01",
-        "Sunscreen_SB_Daily",
-        "Sunscreen_SB_Protection"
+        "BUILDERS",
+        "Blueberry",
+        "Chocolate Sandwich Cookies",
+        "Clear Face",
+        "Fruit & Nut",
+        "Hydro Boost",
+        "Rapid Wrinkle Repair",
+        "Roast Almond",
+        "Thins",
+        "Ultra Sheer",
+        "Zero Sugar"
       ]
     },
     "category": {
@@ -86,6 +89,7 @@
       "enum": [
         "Chocolate",
         "Cookies",
+        "Protein Bars",
         "Serum",
         "Sunscreen"
       ]

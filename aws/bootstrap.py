@@ -1,9 +1,9 @@
 """One-time (and per-extract) loads into the lake.
 
-    python aws/bootstrap.py --bucket <bucket> [--prefix cdf]            raw extracts in data/sample + frozen parked inputs
+    python aws/bootstrap.py --bucket <bucket> [--prefix cdf]            raw extracts in data/raw + frozen parked inputs
     python aws/bootstrap.py --local_store <folder> ...                   the same into a folder standing in for the bucket
 
-- Raw: every file under data/sample/ goes to <prefix>/raw/<source hierarchy>/<file> unchanged. In production the source
+- Raw: every file under data/raw/ goes to <prefix>/raw/<source hierarchy>/<file> unchanged. In production the source
   systems deliver here instead.
 - Frozen parked inputs: none since 2026-11-26 (Pega, Google Trends and Sprinklr are built from raw); any listed in PARKED are loaded as
   harmonized tables, partitioned by the extract date in their file name, so the curated market stage can read them.
@@ -30,7 +30,7 @@ def main():
     a = ap.parse_args()
     store = job.LocalStore(a.local_store) if a.local_store else job.S3Store(a.bucket)
     if not a.skip_raw:
-        raw = sorted(p for p in (ROOT / "data" / "sample").rglob("*") if p.is_file() and p.name != ".DS_Store")
+        raw = sorted(p for p in (ROOT / "data" / "raw").rglob("*") if p.is_file() and p.name != ".DS_Store")
         for p in raw:
             key, _ = job.key_for(a.prefix, p.relative_to(ROOT).as_posix(), "")
             store.put(key, p.read_bytes())

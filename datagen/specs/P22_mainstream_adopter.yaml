@@ -37,7 +37,7 @@ phases:
     orders_per_month: [2, 2]
     channel_mix: {app: 0.7, web: 0.3}
     basket:
-      - {skus: [CKI-IND-SHR-300, CHO-IND-SHR-200], qty: [1, 1]}
+      - {skus: [OREO-ORG-REG-13P29OZ, CADB-FN-6PK-21OZ], qty: [1, 1]}
     explore_sessions_per_month: [0, 1]
     explore_topics: {indulgence_treats: 1.0}
     pages_per_explore: [1, 1]
@@ -46,7 +46,7 @@ phases:
     orders_per_month: [3, 4]
     channel_mix: {app: 0.7, web: 0.3}
     basket:                              # one product per order: a treat or a healthier snack, about half each
-      - {skus: [CKI-IND-SHR-300, CHO-IND-SHR-200, CKI-WEL-SHR-250, CKI-WEL-SGL-045], qty: [1, 2]}
+      - {skus: [OREO-ORG-REG-13P29OZ, CADB-FN-6PK-21OZ, OREO-ZS-REG-10PK-8OZ, BELV-BLU-SGL-1P76OZ], qty: [1, 2]}
     explore_sessions_per_month: [1, 2]
     explore_topics: {nutrition_facts: 1.0}
     pages_per_explore: [1, 2]
