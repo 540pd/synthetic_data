@@ -322,7 +322,10 @@ def draw(cfg: Config, prof: Profile, no: int, attempt: int, who: dict, salt: int
                 phase_sessions.append(Session(when("session", m0, m1, medium), name, "compare", devices[0], medium, steps))
             for _ in range(int(rng.integers(phase.browse_sessions_per_month[0], phase.browse_sessions_per_month[1] + 1))):
                 medium = _pick(rng, phase.traffic)
-                sku = list(catalog.SKUS.values())[int(rng.integers(len(catalog.SKUS)))]
+                if phase.browse_skus:                                # looking at chosen products again and again (HS05)
+                    sku = catalog.SKUS[phase.browse_skus[int(rng.integers(len(phase.browse_skus)))]]
+                else:
+                    sku = list(catalog.SKUS.values())[int(rng.integers(len(catalog.SKUS)))]
                 steps = [Step("page_view", "/shop")]
                 if rng.random() < 0.4:
                     steps.append(Step("search", "/search", {"term": str(rng.choice(catalog.SEARCH["shop"]))}))
@@ -500,6 +503,9 @@ def metrics(cfg: Config, u: User) -> dict:
         p["abandoned_cart_adds"] = sum(st.event == "add_to_cart" for s in ss if s.kind != "buy" for st in s.steps)
         p["tier_comparison_sessions"] = sum({"indulgent", "better_for_you"} <= {catalog.PRODUCTS[st.extra["product"]["sub_brand"]]["indulgence_tier"]
                                              for st in s.steps if st.event == "view_item"} for s in ss)
+        for cat in {sku["category"] for o in u.orders for sku, _, _ in o.items}:   # product views in visits with no purchase (HS05)
+            p[f"unbought_views.{cat.lower()}"] = sum(st.event == "view_item" and st.extra["product"]["category"] == cat
+                                                     for s in ss if not any(x.event == "purchase" for x in s.steps) for st in s.steps)
         for cat in {sku["category"] for o in u.orders for sku, _, _ in o.items}:
             p[f"category_orders.{cat.lower()}"] = sum(any(sku["category"] == cat for sku, _, _ in o.items) for o in os_)
         p["_mix"] = {(sku["category"], sku["indulgence_tier"], sku["pack_size"]): 0 for o in os_ for sku, _, _ in o.items}

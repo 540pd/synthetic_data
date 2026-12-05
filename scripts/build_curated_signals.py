@@ -62,6 +62,8 @@ events = defaultdict(list)
 for e in rd("engagement/digital_event.csv"):
     events[e["session_id"]].append(e)
 key_tier = {p["product_group_key"]: p["indulgence_tier"] for p in rd("commerce/product.csv")}   # views carry the product key
+key_cat = {p["product_group_key"]: p["category"] for p in rd("commerce/product.csv")}
+unbought_views = defaultdict(Counter)   # (customer, month) -> category -> product views in visits with no purchase (HS05)
 web = defaultdict(lambda: defaultdict(float))
 theme = defaultdict(lambda: defaultdict(float))
 theme_sessions = defaultdict(set)
@@ -93,6 +95,8 @@ for sid, s in sessions.items():
     w["product_views"] += sum(e["event_type"] == "view_item" for e in evs)
     w["cart_adds"] += sum(e["event_type"] == "add_to_cart" for e in evs)
     bought = any(e["event_type"] == "purchase" for e in evs)
+    if not bought:
+        unbought_views[k].update(key_cat.get(e["product_key"]) for e in evs if e["event_type"] == "view_item")
     w["abandoned_cart_adds"] += 0 if bought else sum(e["event_type"] == "add_to_cart" for e in evs)
     viewed = {key_tier.get(e["product_key"]) for e in evs if e["event_type"] == "view_item"}
     w["tier_comparison_sessions"] += {"indulgent", "better_for_you"} <= viewed
@@ -219,6 +223,9 @@ for r in buy_rows:
     fav = favourite.get(r["customer_id"])
     r["favourite_category_orders"] = len(set().union(*[o for (c, m, cat, _, _, _), o in mix_orders.items()
                                                       if c == r["customer_id"] and m == r["month"] and cat == fav])) if fav else 0
+for r in web_rows:        # looking at the favourite's products without buying them (HS05 reconsidering)
+    fav = favourite.get(r["customer_id"])
+    r["favourite_unbought_views"] = unbought_views[(r["customer_id"], r["month"])][fav] if fav else 0
 mix_rows = [{"customer_id": c, "month": m, "category": cat, "brand": brand, "indulgence_tier": tier, "pack_size": pack,
              "orders": len(mix_orders[k]), "units": v["units"], "spend": round(v["spend"], 2), "as_of_date": v["_as_of"]}
             for k, v in sorted(mix.items()) for (c, m, cat, brand, tier, pack) in [k]]
@@ -258,6 +265,7 @@ for c in rd("engagement/service_case.csv"):
         s["large_pack_packaging_complaints"] += c["reason_category"] == "packaging" and p.get("pack_size") in ("family", "sharing")
     elif c["case_type"] == "enquiry" and c["reason_category"] in ("product_information", "price"):
         s["product_questions"] += 1
+        s["favourite_questions"] += p.get("category") is not None and p.get("category") == favourite.get(c["customer_id"])
         s["balance_questions"] += c["reason"] in BALANCE_QUESTION_REASONS   # treat vs lighter version, sugar, nutrition (HS01)
     elif c["case_type"] == "enquiry" and c["reason_category"] == "sustainability":
         s["sourcing_questions"] += 1
@@ -281,7 +289,7 @@ for (cid, _), (m, fav, as_of) in failures.items():
     s["favourite_service_failures"] += fav
     care_as_of = as_of
 service_rows = [{"customer_id": cid, "month": m, **{x: int(s[x]) for x in ("cases", "complaints", "delivery_complaints", "quality_complaints",
-                 "packaging_complaints", "service_failures", "favourite_service_failures", "product_questions", "balance_questions", "favourite_quality_complaints", "large_pack_packaging_complaints",
+                 "packaging_complaints", "service_failures", "favourite_service_failures", "product_questions", "favourite_questions", "balance_questions", "favourite_quality_complaints", "large_pack_packaging_complaints",
                  "sourcing_questions", "suitability_questions", "compliments", "follow_ups", "reopened_cases", "open_cases")},
                  "as_of_date": care_as_of} for (cid, m), s in sorted(care.items())]
 
@@ -442,6 +450,16 @@ def routine_start(rows):
     return any(r["primary_theme"] == "routine_start" and r["theme_direction"] == "rising" for r in rows)
 
 
+def treat_occasion_holds(rows):
+    """HS05 market context in one category (Trends): treat-occasion interest holding (stable or rising)."""
+    return any(r["primary_theme"] == "treat_occasion" and r["theme_direction"] in ("stable", "rising") for r in rows)
+
+
+def treat_talk_holds(rows):
+    """HS05 conversation in one category (Sprinklr): treat-occasion talk holding (stable or rising)."""
+    return {r["signal_theme"]: r["theme_direction"] for r in rows}.get("treat_occasion") in ("stable", "rising")
+
+
 def values_search(rows):
     """HS04 market context in one category (Trends): sourced / fair-trade / recyclable searches rising."""
     return any(r["primary_theme"] == "values" and r["theme_direction"] == "rising" for r in rows)
@@ -452,7 +470,8 @@ def values_talk(rows):
     return {r["signal_theme"]: r["theme_direction"] for r in rows}.get("values") == "rising"
 
 
-MARKET_RULE = {"HS04_MARKET_VALUES_SEARCH": ("trends", values_search), "HS04_SOCIAL_VALUES_TALK": ("talk", values_talk),
+MARKET_RULE = {"HS05_MARKET_TREAT_OCCASION_HOLDS": ("trends", treat_occasion_holds), "HS05_SOCIAL_TREAT_TALK_HOLDS": ("talk", treat_talk_holds),
+               "HS04_MARKET_VALUES_SEARCH": ("trends", values_search), "HS04_SOCIAL_VALUES_TALK": ("talk", values_talk),
                "HS03_MARKET_ROUTINE_START": ("trends", routine_start), "HS02_MARKET_ON_THE_GO": ("trends", on_the_go), "HS02_SOCIAL_RITUAL_TALK": ("talk", ritual_talk),
                "HS01_MARKET_BALANCE_RISING": ("trends", None), "HS01_SOCIAL_BALANCE_TALK": ("talk", None),
                "HS06_MARKET_NICHE_RISING": ("trends", niche), "HS06_SOCIAL_NICHE_TALK": ("talk", niche)}   # rule functions set below
@@ -503,6 +522,15 @@ for cust in active:
                 supports = None
             observed = "; ".join(f"{k}={v}" for k, v in vals.items())
             prov = f"curated.signals.customer_signal_change[{e['indicators'].replace(';', ', ')}]"
+        elif src == "profile" and "has the favourite category" in e["rule"]:
+            # catalogue rule: "profile_attribute <name> has the favourite category": the current declared value includes the
+            # customer's favourite (>= 60% of baseline units), whenever it was declared (HS05: the attachment is still declared)
+            attr = re.search(r"profile_attribute (\w+) has", e["rule"]).group(1)
+            held = {a["attribute_value"] for a in prefs.get(cid, []) if a["attribute_name"] == attr}
+            fav = favourite.get(cust)
+            supports = None if not cid else bool(fav) and fav in held
+            observed = f"{attr}=" + ";".join(sorted(held)) + f"; favourite={fav or 'none'}" if cid else "no contact (anonymous customer)"
+            prov = f"curated.customer.profile_attribute[individual_id=salesforce:Contact:{cid}]" if cid else "none"
         elif src == "profile":
             # catalogue rule: "profile_attribute <name> has a AND b OR c with valid_from in the window" -> any OR-group fully present
             attr, terms = re.search(r"profile_attribute (\w+) has (.+?) with valid_from in the window", e["rule"]).groups()

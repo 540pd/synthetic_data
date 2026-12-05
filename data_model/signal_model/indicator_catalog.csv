@@ -45,9 +45,11 @@ tier_comparison_sessions,engagement,customer_web_activity_monthly,count,sum(tier
 basket_mix_shift,commerce,customer_purchase_mix_monthly,ratio,"mix_shift(category;indulgence_tier;pack_size, units)",0.5,1,false,"How far the basket mix moved (0 = same, 1 = nothing in common)",HS10
 content_mix_shift,engagement,customer_content_theme_monthly,ratio,"mix_shift(signal_theme, content_views)",0.5,1,false,"How far the content-theme mix moved (0 = same, 1 = nothing in common)",HS10
 favourite_category_orders,commerce,customer_purchase_monthly,count,sum(favourite_category_orders),2,,true,Orders in the most-bought baseline category,HS05
+favourite_unbought_views,engagement,customer_web_activity_monthly,count,sum(favourite_unbought_views),2,,false,Views of the favourite's products without buying them,HS05
 returned_units,commerce,customer_purchase_monthly,count,sum(returned_units),1,,false,Units returned or credited,HS03
 preference_returned_units,commerce,customer_purchase_monthly,count,sum(preference_returned_units),1,,false,Units returned because the product did not fit the person,HS03
 care_favourite_quality_complaints,service,customer_service_monthly,count,sum(favourite_quality_complaints),1,,false,Quality complaints about the favourite category,HS05
+care_favourite_questions,service,customer_service_monthly,count,sum(favourite_questions),1,,false,Product questions about the favourite category,HS05
 care_large_pack_complaints,service,customer_service_monthly,count,sum(large_pack_packaging_complaints),1,,false,Packaging complaints about large packs,HS02
 care_product_questions,service,customer_service_monthly,count,sum(product_questions),1,,false,Product and price questions to care,HS09
 care_balance_questions,service,customer_service_monthly,count,sum(balance_questions),1,,false,"Questions to care comparing a treat with a lighter version, or about ingredients and nutrition",HS01

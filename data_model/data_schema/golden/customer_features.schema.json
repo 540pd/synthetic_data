@@ -179,6 +179,9 @@
     "favourite_category_orders_baseline",
     "favourite_category_orders_window",
     "favourite_category_orders_direction",
+    "favourite_unbought_views_baseline",
+    "favourite_unbought_views_window",
+    "favourite_unbought_views_direction",
     "returned_units_baseline",
     "returned_units_window",
     "returned_units_direction",
@@ -188,6 +191,9 @@
     "care_favourite_quality_complaints_baseline",
     "care_favourite_quality_complaints_window",
     "care_favourite_quality_complaints_direction",
+    "care_favourite_questions_baseline",
+    "care_favourite_questions_window",
+    "care_favourite_questions_direction",
     "care_large_pack_complaints_baseline",
     "care_large_pack_complaints_window",
     "care_large_pack_complaints_direction",
@@ -2227,6 +2233,49 @@
       "x-pii": "none",
       "x-group": "indicator"
     },
+    "favourite_unbought_views_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders in the most-bought baseline category: baseline value",
+      "x-derivation": "from customer_signal_change (favourite_unbought_views).baseline_value: Orders in the most-bought baseline category: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "favourite_unbought_views_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Orders in the most-bought baseline category: window value",
+      "x-derivation": "from customer_signal_change (favourite_unbought_views).window_value: Orders in the most-bought baseline category: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "favourite_unbought_views_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Orders in the most-bought baseline category: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (favourite_unbought_views).direction: Orders in the most-bought baseline category: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
     "returned_units_baseline": {
       "type": [
         "number",
@@ -2352,6 +2401,49 @@
       ],
       "description": "Quality complaints about the favourite category: direction (new, rising, stable, declining, stopped)",
       "x-derivation": "from customer_signal_change (care_favourite_quality_complaints).direction: Quality complaints about the favourite category: direction (new, rising, stable, declining, stopped).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_favourite_questions_baseline": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Quality complaints about the favourite category: baseline value",
+      "x-derivation": "from customer_signal_change (care_favourite_questions).baseline_value: Quality complaints about the favourite category: baseline value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_favourite_questions_window": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Quality complaints about the favourite category: window value",
+      "x-derivation": "from customer_signal_change (care_favourite_questions).window_value: Quality complaints about the favourite category: window value.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "indicator"
+    },
+    "care_favourite_questions_direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "new",
+        "rising",
+        "stable",
+        "declining",
+        "stopped",
+        "no_activity",
+        "insufficient_data",
+        null
+      ],
+      "description": "Quality complaints about the favourite category: direction (new, rising, stable, declining, stopped)",
+      "x-derivation": "from customer_signal_change (care_favourite_questions).direction: Quality complaints about the favourite category: direction (new, rising, stable, declining, stopped).",
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "indicator"

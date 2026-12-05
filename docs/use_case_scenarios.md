@@ -12,7 +12,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | HS02 | A familiar ritual no longer fits | P09 Ritual Adapter, P28 Breakfast on the Go, P29 Smaller Gatherings Host | P10 Promo Pack Switcher, P17 Promo-Driven Family Shopper, P19 Stocked-Out Family Shopper | 21 / 0 / 0 | 21 |
 | HS03 | A new routine is taking hold | P11 Routine Builder, P30 Sun-Care Starter, P31 Serum Beginner | P12 One-off Browser, P18 Anonymous Explorer | 22 / 0 / 0 | 22 |
 | HS04 | Values are entering everyday choice | P04 Values-Led Switcher, P32 Ethical Gifter, P33 Household Values Shopper | P05 Claim-Curious Browser, P18 Anonymous Explorer | 20 / 0 / 0 | 20 |
-| HS05 | An old favourite is being reconsidered | P15 Fading Favourite | P19 Stocked-Out Family Shopper, P20 Service-Hit Shopper | 10 / 0 / 0 | 10 |
+| HS05 | An old favourite is being reconsidered | P34 Recipe Doubter, P35 Disappointed Gifter | P15 Fading Favourite, P19 Stocked-Out Family Shopper, P20 Service-Hit Shopper | 9 / 1 / 0 | 19 |
 | HS06 | A niche behaviour is becoming normal | P22 Mainstream Adopter | P23 One-time Trier | 10 / 0 / 0 | 10 |
 | HS07 | Tradition is adapting | P21 Tradition Keeper | - | 10 / 0 / 0 | 10 |
 | HS08 | An aspiration is hard to sustain | P06 Restarter | P07 Drifting Away, P08 Seasonal Pauser | 10 / 0 / 0 | 10 |
@@ -46,7 +46,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=11.0; window(indulgent_orders)=6.0; window(indulgent_units)=12.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6049 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6288 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.6667 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=6.0; window(theme_views_balance)=6.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -89,7 +89,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=5.0; window(indulgent_orders)=7.0; window(indulgent_units)=16.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6333 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6572 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.8571 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=9.0; window(theme_views_balance)=3.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=1.0; window(care_suitability_questions)=0.0 | **yes** |
@@ -131,7 +131,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=10.0; window(indulgent_orders)=7.0; window(indulgent_units)=11.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3049 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3288 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.381 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=5.0; window(theme_views_balance)=1.0; window(theme_views_wellness)=1.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -174,7 +174,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=16.0; window(indulgent_orders)=7.0; window(indulgent_units)=25.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3758 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.3997 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=1.0 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=6.0; window(theme_views_balance)=2.0; window(theme_views_wellness)=4.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -255,7 +255,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=8.0; window(indulgent_orders)=4.0; window(indulgent_units)=8.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.6958 | **yes** |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.7197 | **yes** |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=1.0; window(theme_views_balance)=4.0; window(theme_views_wellness)=0; wi... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -298,7 +298,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=17.0; window(indulgent_orders)=4.0; window(indulgent_units)=6.0 | no |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.0885 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.0646 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=1.0 | **yes** |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=4.0; window(theme_views_balance)=3.0; window(theme_views_wellness)=3.0; ... | **yes** |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -315,7 +315,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 - **What looks like the signal:** Changing co-purchase pattern: treats bought alongside balance products; Repeated movement between indulgence; occasion and nutrition content; Return visits without a settled path; Continued treat-category purchasing; Growth in balance / mindful indulgence language with stable interest in treat occasions; Conversation combining enjoyment and balance rather than restriction.
 - **Why it reads differently:** Treats replaced by better-for-you products (keep-out: not 'consumers want lower-sugar cookies') (counter evidence).
-- **Result:** HS01 status **counter**; need state HS05 (partial, confidence low); not in the use case's audience.
+- **Result:** HS01 status **counter**; need state none (-, confidence none); not in the use case's audience.
 - **Across the profile's 3 customers:** counter 3.
 
 **Story (P16 Settled Loyalist):** Same products at the same rhythm in baseline and window; only the US calendar moves their basket (holiday items). Population baseline for the seasonal adjustment of the signal rules (step 4).
@@ -335,7 +335,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=5.0; window(indulgent_orders)=5.0; window(indulgent_units)=7.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.1244 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.1483 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0.0; window(care_suitability_questions)=0.0 | no |
@@ -372,7 +372,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=3.0; window(indulgent_orders)=3.0; window(indulgent_units)=10.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.3042 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=-0.2803 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=None | unknown |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -444,7 +444,7 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS01_ORD_CATEGORY_KEPT | orders | core | baseline(indulgent_units)=12.0; window(indulgent_orders)=9.0; window(indulgent_units)=21.0 | **yes** |
-| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.0291 | no |
+| HS01_ORD_PACK_MIX | orders | core | change(indulgent_small_pack_share)=0.053 | no |
 | HS01_ORD_CO_PURCHASE | orders | core | change(indulgent_with_bfy_share)=0.0 | no |
 | HS01_WEB_THEME_MIX | web | core | window(theme_views_treat_occasion)=0; window(theme_views_balance)=0; window(theme_views_wellness)=0; window... | no |
 | HS01_CARE_PORTION_QUESTIONS | care | core | window(care_balance_questions)=0; window(care_suitability_questions)=0 | no |
@@ -985,9 +985,71 @@ Status rules: **supported** needs core web and core order evidence and no counte
 
 *Changing category relationship.* Understanding need UN09 Ambivalence Resolution; brand act AU15 Maturity Reframe.
 
+**Story (P34 Recipe Doubter):** Has bought Oreo Original for years. Just before the window they tell care the taste has changed; through the window they buy Oreo about half as often, but still read coffee-break treats and occasion ideas, and still list cookies as their favourite in the preference centre. Attached, but reconsidering a favourite they are no longer sure of.
+
+#### Example: P34 Recipe Doubter (positive), user 1
+
+- **Customer:** `cus_30dd5ada17195abfb99d68d3a825c25e` (source 00380000P34U001; persona indulgence seeker; known customer, market US, top category cookies, 4 orders and 5 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Orders in the most-bought baseline category (`favourite_category_orders`) | 9 | 4 | declining |
+| Treat / occasion content views (`theme_views_treat_occasion`) | 5 | 5 | declining |
+| Quality complaints about the favourite category (`care_favourite_quality_complaints`) | 1 | 0 | stopped |
+| Views of the favourite's products without buying them (`favourite_unbought_views`) | 2 | 2 | stable |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS05_ORD_FAVOURITE_DECLINING | orders | core | direction(favourite_category_orders)=declining; window(favourite_category_orders)=4.0 | **yes** |
+| HS05_WEB_ATTACHMENT_KEPT | web | core | baseline(theme_views_treat_occasion)=5.0; window(theme_views_treat_occasion)=5.0 | **yes** |
+| HS05_CARE_FAVOURITE_QUALITY | care | core | baseline(care_favourite_quality_complaints)=1.0; window(care_favourite_quality_complaints)=0 | **yes** |
+| HS05_CARE_FAVOURITE_QUESTIONS | care | core | window(care_favourite_questions)=0 | no |
+| HS05_WEB_FAVOURITE_UNBOUGHT_VIEWS | web | core | window(favourite_unbought_views)=2.0 | no |
+| HS05_PROFILE_FAVOURITE_DECLARED | profile | supporting | preferred_category=cookies; favourite=cookies | **yes** |
+| HS05_MARKET_TREAT_OCCASION_HOLDS | market | supporting | market=US; cookies=yes | **yes** |
+| HS05_SOCIAL_TREAT_TALK_HOLDS | market | supporting | market=US; cookies=no | no |
+| HS05_COUNTER_CATEGORY_EXIT | orders | counter | direction(favourite_category_orders)=declining | no |
+| HS05_COUNTER_SERVICE_FAILURE | care | counter | window(care_favourite_service_failures)=0 | no |
+| HS05_COUNTER_PROMO_HABIT | orders | counter | baseline(promotion_order_share)=0.0; direction(favourite_category_orders)=declining | no |
+
+- **Hidden signal in the data:** Category response changes: a long-standing favourite (>= 60% of baseline units) bought less, but still bought; Benefit and lifestyle engagement hold: treat and occasion content (pleasure, the favourite's moments) at least 75% of the baseline, in raw views; A quality disappointment with the favourite, told to care: a reason the favourite is being reconsidered; The attachment is still declared: the favourite is the preferred category in the profile; Treat-occasion search interest holds in the customer's market (Trends): the category's emotional pull remains.
+- **Result:** HS05 status **supported**; need state HS05 (supported, confidence high); member of **Fading favourites** (`hs05_fading_favourites`), activatable, channels email; sms; web.
+- **Across the profile's 5 customers:** supported 4, partial 1.
+
+**Story (P35 Disappointed Gifter):** Gives Cadbury Fruit & Nut for years. Early in the window a bar arrives with a white bloom layer and they complain to care. They buy it less, but keep going back to the gift packs without buying, still read gift ideas, and still list chocolate as their favourite. The attachment holds while the habit is being reconsidered.
+
+#### Example: P35 Disappointed Gifter (positive), user 1
+
+- **Customer:** `cus_ac4459e84fd454c9965f681cb91b80d5` (source 00380000P35U001; persona brand advocate; known customer, market US, top category chocolate, 5 orders and 13 visits in the window)
+
+| Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
+| --- | --- | --- | --- |
+| Orders in the most-bought baseline category (`favourite_category_orders`) | 8 | 5 | declining |
+| Treat / occasion content views (`theme_views_treat_occasion`) | 4 | 7 | stable |
+| Quality complaints about the favourite category (`care_favourite_quality_complaints`) | 0 | 1 | new |
+| Views of the favourite's products without buying them (`favourite_unbought_views`) | 2 | 5 | rising |
+
+| Evidence | Source | Strength | Observed | Fired |
+| --- | --- | --- | --- | --- |
+| HS05_ORD_FAVOURITE_DECLINING | orders | core | direction(favourite_category_orders)=declining; window(favourite_category_orders)=5.0 | **yes** |
+| HS05_WEB_ATTACHMENT_KEPT | web | core | baseline(theme_views_treat_occasion)=4.0; window(theme_views_treat_occasion)=7.0 | **yes** |
+| HS05_CARE_FAVOURITE_QUALITY | care | core | baseline(care_favourite_quality_complaints)=0; window(care_favourite_quality_complaints)=1.0 | **yes** |
+| HS05_CARE_FAVOURITE_QUESTIONS | care | core | window(care_favourite_questions)=0.0 | no |
+| HS05_WEB_FAVOURITE_UNBOUGHT_VIEWS | web | core | window(favourite_unbought_views)=5.0 | **yes** |
+| HS05_PROFILE_FAVOURITE_DECLARED | profile | supporting | preferred_category=chocolate; favourite=chocolate | **yes** |
+| HS05_MARKET_TREAT_OCCASION_HOLDS | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS05_SOCIAL_TREAT_TALK_HOLDS | market | supporting | market=US; chocolate=yes; cookies=no | **yes** |
+| HS05_COUNTER_CATEGORY_EXIT | orders | counter | direction(favourite_category_orders)=declining | no |
+| HS05_COUNTER_SERVICE_FAILURE | care | counter | window(care_favourite_service_failures)=0.0 | no |
+| HS05_COUNTER_PROMO_HABIT | orders | counter | baseline(promotion_order_share)=0.0; direction(favourite_category_orders)=declining | no |
+
+- **Hidden signal in the data:** Category response changes: a long-standing favourite (>= 60% of baseline units) bought less, but still bought; Benefit and lifestyle engagement hold: treat and occasion content (pleasure, the favourite's moments) at least 75% of the baseline, in raw views; A quality disappointment with the favourite, told to care: a reason the favourite is being reconsidered; Reconsidering: keeps looking at the favourite's products without buying them; The attachment is still declared: the favourite is the preferred category in the profile; Treat-occasion search interest holds in the customer's market (Trends): the category's emotional pull remains; Treat-occasion talk holds (Sprinklr).
+- **Result:** HS05 status **supported**; need state HS05 (supported, confidence medium, alternative HS07); member of **Fading favourites** (`hs05_fading_favourites`), activatable, channels email; sms; web.
+- **Across the profile's 5 customers:** supported 5.
+
 **Story (P15 Fading Favourite):** Still attached to a long-standing favourite (chocolate) in what they read, but buying it less. A little balance content mixed in keeps HS01 as the credible alternative.
 
-#### Example: P15 Fading Favourite (ambiguous), user 1
+#### Look-alike: P15 Fading Favourite (ambiguous), user 1
 
 - **Customer:** `cus_4bc8d32f655d552daeab2d66a907e908` (source 00380000P15U001; persona indulgence seeker; known customer, market US, top category chocolate, 5 orders and 6 visits in the window)
 
@@ -996,17 +1058,24 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Orders in the most-bought baseline category (`favourite_category_orders`) | 9 | 5 | declining |
 | Treat / occasion content views (`theme_views_treat_occasion`) | 5 | 4 | declining |
 | Quality complaints about the favourite category (`care_favourite_quality_complaints`) | 1 | 0 | stopped |
+| Views of the favourite's products without buying them (`favourite_unbought_views`) | 2 | 1 | stable |
 | Service failures on the favourite category reported to care (`care_favourite_service_failures`) | 0 | 1 | new |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS05_ORD_FAVOURITE_DECLINING | orders | core | direction(favourite_category_orders)=declining; window(favourite_category_orders)=5.0 | **yes** |
-| HS05_WEB_ATTACHMENT_KEPT | web | core | baseline(theme_views_treat_occasion)=5.0; window(theme_views_treat_occasion)=4.0; direction(favourite_categ... | **yes** |
+| HS05_WEB_ATTACHMENT_KEPT | web | core | baseline(theme_views_treat_occasion)=5.0; window(theme_views_treat_occasion)=4.0 | **yes** |
+| HS05_CARE_FAVOURITE_QUALITY | care | core | baseline(care_favourite_quality_complaints)=1.0; window(care_favourite_quality_complaints)=0.0 | **yes** |
+| HS05_CARE_FAVOURITE_QUESTIONS | care | core | window(care_favourite_questions)=0.0 | no |
+| HS05_WEB_FAVOURITE_UNBOUGHT_VIEWS | web | core | window(favourite_unbought_views)=1.0 | no |
+| HS05_PROFILE_FAVOURITE_DECLARED | profile | supporting | preferred_category=chocolate; favourite=chocolate | **yes** |
+| HS05_MARKET_TREAT_OCCASION_HOLDS | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS05_SOCIAL_TREAT_TALK_HOLDS | market | supporting | market=US; chocolate=yes; cookies=no | **yes** |
 | HS05_COUNTER_CATEGORY_EXIT | orders | counter | direction(favourite_category_orders)=declining | no |
-| HS05_CARE_FAVOURITE_QUALITY | care | supporting | baseline(care_favourite_quality_complaints)=1.0; window(care_favourite_quality_complaints)=0.0 | **yes** |
 | HS05_COUNTER_SERVICE_FAILURE | care | counter | window(care_favourite_service_failures)=1.0 | no |
+| HS05_COUNTER_PROMO_HABIT | orders | counter | baseline(promotion_order_share)=0.0; direction(favourite_category_orders)=declining | no |
 
-- **Hidden signal in the data:** A long-standing favourite bought less, but still bought; Attachment to the favourite continues in content while it is bought less; A quality disappointment with the favourite, told to care: a reason the favourite is being reconsidered.
+- **What looks like the signal:** Category response changes: a long-standing favourite (>= 60% of baseline units) bought less, but still bought; Benefit and lifestyle engagement hold: treat and occasion content (pleasure, the favourite's moments) at least 75% of the baseline, in raw views; A quality disappointment with the favourite, told to care: a reason the favourite is being reconsidered; The attachment is still declared: the favourite is the preferred category in the profile; Treat-occasion search interest holds in the customer's market (Trends): the category's emotional pull remains; Treat-occasion talk holds (Sprinklr).
 - **Result:** HS05 status **supported**; need state HS05 (supported, confidence medium, alternative HS01); member of **Fading favourites** (`hs05_fading_favourites`), activatable, channels email; sms; web.
 - **Across the profile's 10 customers:** supported 10.
 
@@ -1019,17 +1088,24 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | Behaviour | Baseline (May–Jul) | Window (Aug–Oct) | Direction |
 | --- | --- | --- | --- |
 | Orders in the most-bought baseline category (`favourite_category_orders`) | 9 | 9 | stable |
+| Views of the favourite's products without buying them (`favourite_unbought_views`) | 0 | 1 | new |
 | Service failures on the favourite category reported to care (`care_favourite_service_failures`) | 1 | 0 | stopped |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS05_ORD_FAVOURITE_DECLINING | orders | core | direction(favourite_category_orders)=stable; window(favourite_category_orders)=9.0 | no |
-| HS05_WEB_ATTACHMENT_KEPT | web | core | baseline(theme_views_treat_occasion)=0; window(theme_views_treat_occasion)=0; direction(favourite_category_... | no |
+| HS05_WEB_ATTACHMENT_KEPT | web | core | baseline(theme_views_treat_occasion)=0; window(theme_views_treat_occasion)=0 | no |
+| HS05_CARE_FAVOURITE_QUALITY | care | core | baseline(care_favourite_quality_complaints)=0.0; window(care_favourite_quality_complaints)=0 | no |
+| HS05_CARE_FAVOURITE_QUESTIONS | care | core | window(care_favourite_questions)=0 | no |
+| HS05_WEB_FAVOURITE_UNBOUGHT_VIEWS | web | core | window(favourite_unbought_views)=1.0 | no |
+| HS05_PROFILE_FAVOURITE_DECLARED | profile | supporting | preferred_category=cookies; favourite=cookies | **yes** |
+| HS05_MARKET_TREAT_OCCASION_HOLDS | market | supporting | market=US; chocolate=yes; cookies=yes | **yes** |
+| HS05_SOCIAL_TREAT_TALK_HOLDS | market | supporting | market=US; chocolate=yes; cookies=no | **yes** |
 | HS05_COUNTER_CATEGORY_EXIT | orders | counter | direction(favourite_category_orders)=stable | no |
-| HS05_CARE_FAVOURITE_QUALITY | care | supporting | baseline(care_favourite_quality_complaints)=0.0; window(care_favourite_quality_complaints)=0 | no |
 | HS05_COUNTER_SERVICE_FAILURE | care | counter | window(care_favourite_service_failures)=0 | no |
+| HS05_COUNTER_PROMO_HABIT | orders | counter | baseline(promotion_order_share)=0.0; direction(favourite_category_orders)=stable | no |
 
-- **What looks like the signal:** none of the evidence fired.
+- **What looks like the signal:** The attachment is still declared: the favourite is the preferred category in the profile; Treat-occasion search interest holds in the customer's market (Trends): the category's emotional pull remains; Treat-occasion talk holds (Sprinklr).
 - **Result:** HS05 status **none**; need state none (-, confidence none); not in the use case's audience.
 - **Across the profile's 10 customers:** none 10.
 
@@ -1043,17 +1119,24 @@ Status rules: **supported** needs core web and core order evidence and no counte
 | --- | --- | --- | --- |
 | Orders in the most-bought baseline category (`favourite_category_orders`) | 8 | 5 | declining |
 | Treat / occasion content views (`theme_views_treat_occasion`) | 5 | 11 | rising |
+| Views of the favourite's products without buying them (`favourite_unbought_views`) | 2 | 4 | rising |
 | Service failures on the favourite category reported to care (`care_favourite_service_failures`) | 0 | 2 | new |
 
 | Evidence | Source | Strength | Observed | Fired |
 | --- | --- | --- | --- | --- |
 | HS05_ORD_FAVOURITE_DECLINING | orders | core | direction(favourite_category_orders)=declining; window(favourite_category_orders)=5.0 | **yes** |
-| HS05_WEB_ATTACHMENT_KEPT | web | core | baseline(theme_views_treat_occasion)=5.0; window(theme_views_treat_occasion)=11.0; direction(favourite_cate... | **yes** |
+| HS05_WEB_ATTACHMENT_KEPT | web | core | baseline(theme_views_treat_occasion)=5.0; window(theme_views_treat_occasion)=11.0 | **yes** |
+| HS05_CARE_FAVOURITE_QUALITY | care | core | baseline(care_favourite_quality_complaints)=0; window(care_favourite_quality_complaints)=0.0 | no |
+| HS05_CARE_FAVOURITE_QUESTIONS | care | core | window(care_favourite_questions)=0.0 | no |
+| HS05_WEB_FAVOURITE_UNBOUGHT_VIEWS | web | core | window(favourite_unbought_views)=4.0 | **yes** |
+| HS05_PROFILE_FAVOURITE_DECLARED | profile | supporting | preferred_category=chocolate; favourite=chocolate | **yes** |
+| HS05_MARKET_TREAT_OCCASION_HOLDS | market | supporting | market=US; chocolate=yes | **yes** |
+| HS05_SOCIAL_TREAT_TALK_HOLDS | market | supporting | market=US; chocolate=yes | **yes** |
 | HS05_COUNTER_CATEGORY_EXIT | orders | counter | direction(favourite_category_orders)=declining | no |
-| HS05_CARE_FAVOURITE_QUALITY | care | supporting | baseline(care_favourite_quality_complaints)=0; window(care_favourite_quality_complaints)=0.0 | no |
 | HS05_COUNTER_SERVICE_FAILURE | care | counter | window(care_favourite_service_failures)=2.0 | **yes** |
+| HS05_COUNTER_PROMO_HABIT | orders | counter | baseline(promotion_order_share)=0.0; direction(favourite_category_orders)=declining | no |
 
-- **What looks like the signal:** A long-standing favourite bought less, but still bought; Attachment to the favourite continues in content while it is bought less.
+- **What looks like the signal:** Category response changes: a long-standing favourite (>= 60% of baseline units) bought less, but still bought; Benefit and lifestyle engagement hold: treat and occasion content (pleasure, the favourite's moments) at least 75% of the baseline, in raw views; Reconsidering: keeps looking at the favourite's products without buying them; The attachment is still declared: the favourite is the preferred category in the profile; Treat-occasion search interest holds in the customer's market (Trends): the category's emotional pull remains; Treat-occasion talk holds (Sprinklr).
 - **Why it reads differently:** Repeated service failures with the favourite in the window (damaged, missing, melted, stale): buying it less is explained by the service, not by reconsidering it (counter evidence).
 - **Result:** HS05 status **counter**; need state HS07 (partial, confidence low); not in the use case's audience.
 - **Across the profile's 10 customers:** counter 10.
@@ -1290,7 +1373,7 @@ These profiles look like several signals at once but should reach none of them: 
 Same products at the same rhythm in baseline and window; only the US calendar moves their basket (holiday items). Population baseline for the seasonal adjustment of the signal rules (step 4).
 
 - **Customer:** `cus_59c040a1fbf457ef8f17f9fa7749d48d` (source 00380000P16U001, user 1; known, top category chocolate)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS03_MARKET_ROUTINE_START, HS04_MARKET_VALUES_SEARCH, HS04_SOCIAL_VALUES_TALK, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_ORD_OCCASION_KEPT, HS10_ORD_BASKET_SHIFT
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS03_MARKET_ROUTINE_START, HS04_MARKET_VALUES_SEARCH, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_SOCIAL_TREAT_TALK_HOLDS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_ORD_OCCASION_KEPT, HS10_ORD_BASKET_SHIFT
 - **Result:** LOYA active; need state none (confidence none); in no audience.
 
 ### P17 Promo-Driven Family Shopper
@@ -1298,7 +1381,7 @@ Same products at the same rhythm in baseline and window; only the US calendar mo
 Buys family and sharing packs when FAMILY20 runs (holiday promotions), little in between, in both periods. Population baseline for the seasonal adjustment; the contrast case for promotion-explained change (HS02 later).
 
 - **Customer:** `cus_a5558161e6a35f69a71feb9bf9ff5ceb` (source 00380000P17U001, user 1; known, top category cookies)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_UNSETTLED_RETURNS, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_RITUAL_BRAND_KEPT, HS02_SOCIAL_RITUAL_TALK, HS04_MARKET_VALUES_SEARCH, HS04_ORD_ROUTINE_KEPT, HS04_SOCIAL_VALUES_TALK, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_ORD_OCCASION_KEPT, HS10_ORD_BASKET_SHIFT; counter: HS01_COUNTER_PROMO
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_UNSETTLED_RETURNS, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_RITUAL_BRAND_KEPT, HS02_SOCIAL_RITUAL_TALK, HS04_MARKET_VALUES_SEARCH, HS04_ORD_ROUTINE_KEPT, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_SOCIAL_TREAT_TALK_HOLDS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_ORD_OCCASION_KEPT, HS10_ORD_BASKET_SHIFT; counter: HS01_COUNTER_PROMO
 - **Result:** LOYA active, HS01 counter; need state none (confidence none); in no audience.
 
 ### P18 Anonymous Explorer
@@ -1314,7 +1397,7 @@ Browsers that read HS01-like content mixes (indulgence, balance, portions) and n
 Buys the family cookie pack every order in both periods. In the window the pack is out of stock for six weeks (config stockouts, 2026-08-10..2026-09-20): the warehouse ships two sharing packs instead, or refunds the line. Shipped products show the family pack falling; what the customer ordered does not change. No Hidden Signal may fire.
 
 - **Customer:** `cus_50ba019d3a7f595c9c66994cd6cdeb0e` (source 00380000P19U001, user 1; known, top category cookies)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS04_MARKET_VALUES_SEARCH, HS04_ORD_ROUTINE_KEPT, HS04_SOCIAL_VALUES_TALK, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_ORD_OCCASION_KEPT
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CATEGORY_KEPT, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS02_MARKET_ON_THE_GO, HS02_ORD_CATEGORY_KEPT, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS04_MARKET_VALUES_SEARCH, HS04_ORD_ROUTINE_KEPT, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_PROFILE_FAVOURITE_DECLARED, HS05_SOCIAL_TREAT_TALK_HOLDS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_ORD_OCCASION_KEPT
 - **Result:** LOYA active; need state none (confidence none); in no audience.
 
 ### P20 Service-Hit Shopper
@@ -1322,5 +1405,5 @@ Buys the family cookie pack every order in both periods. In the window the pack 
 Looks like P15 on orders and web: a chocolate favourite bought less while the content continues. But the window brings repeated delivery failures, each reported to care and refunded. Buying less is explained by the service, not by reconsidering the favourite: the counter evidence must stop HS05.
 
 - **Customer:** `cus_edb2a6999dd15fdfb81c11beb4acdf93` (source 00380000P20U001, user 1; known, top category chocolate)
-- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_THEME_MIX, HS01_WEB_UNSETTLED_RETURNS, HS02_MARKET_ON_THE_GO, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS04_MARKET_VALUES_SEARCH, HS04_ORD_CLAIM_SHIFT, HS04_SOCIAL_VALUES_TALK, HS05_ORD_FAVOURITE_DECLINING, HS05_WEB_ATTACHMENT_KEPT, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_ORD_OCCASION_KEPT, HS07_WEB_TRADITION_CONTENT; counter: HS02_COUNTER_CATEGORY_EXIT, HS05_COUNTER_SERVICE_FAILURE
+- **Evidence that fired:** HS01_MARKET_BALANCE_RISING, HS01_ORD_CONTINUED_TREATS, HS01_SOCIAL_BALANCE_TALK, HS01_WEB_THEME_MIX, HS01_WEB_UNSETTLED_RETURNS, HS02_MARKET_ON_THE_GO, HS02_ORD_SMALL_FORMAT_TRIAL, HS02_SOCIAL_RITUAL_TALK, HS04_MARKET_VALUES_SEARCH, HS04_ORD_CLAIM_SHIFT, HS04_SOCIAL_VALUES_TALK, HS05_MARKET_TREAT_OCCASION_HOLDS, HS05_ORD_FAVOURITE_DECLINING, HS05_PROFILE_FAVOURITE_DECLARED, HS05_SOCIAL_TREAT_TALK_HOLDS, HS05_WEB_ATTACHMENT_KEPT, HS05_WEB_FAVOURITE_UNBOUGHT_VIEWS, HS06_MARKET_NICHE_RISING, HS06_ORD_TREATS_KEPT, HS07_ORD_OCCASION_KEPT, HS07_WEB_TRADITION_CONTENT; counter: HS02_COUNTER_CATEGORY_EXIT, HS05_COUNTER_SERVICE_FAILURE
 - **Result:** LOYA active, HS02 counter, HS05 counter, HS07 partial; need state HS07 (confidence low); in no audience.

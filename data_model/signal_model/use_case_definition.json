@@ -81,5 +81,28 @@
       "HS06": "a wellness niche normalising rather than a value",
       "HS09": "the value is weighed against price without buying"
     }
+  },
+  "HS05": {
+    "brief": "use_case/HS05_customer_mapping.md",
+    "groups": {
+      "M1": "Favourite bought less, still bought (category response)",
+      "M2": "Benefit and lifestyle engagement hold: treat and occasion content at least 75% of the baseline (raw views)",
+      "M3": "Reconsidering, not leaving: a complaint or question to care about the favourite, or its products viewed without buying"
+    },
+    "candidate_groups": [
+      "M1",
+      "M2"
+    ],
+    "candidate_note": "CQ 5: category changes (M1) while benefit and lifestyle engagement hold (M2); reconsidering (M3) alone does not make a candidate",
+    "strength_indicators": {
+      "favourite_category_orders": -4
+    },
+    "strength_note": "favourite orders down by 4 beyond the baseline = 1, capped",
+    "neighbours": {
+      "HS01": "balance content or co-purchase explains buying less",
+      "HS02": "the format changes and the brand is kept",
+      "HS09": "the favourite is compared with an alternative without settling",
+      "HS10": "a recorded life event"
+    }
   }
 }

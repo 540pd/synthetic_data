@@ -585,6 +585,18 @@
       "used_by": "HS05"
     },
     {
+      "indicator_code": "favourite_unbought_views",
+      "source_domain": "engagement",
+      "source_table": "customer_web_activity_monthly",
+      "value_type": "count",
+      "formula": "sum(favourite_unbought_views)",
+      "threshold": "2",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Views of the favourite's products without buying them",
+      "used_by": "HS05"
+    },
+    {
       "indicator_code": "returned_units",
       "source_domain": "commerce",
       "source_table": "customer_purchase_monthly",
@@ -618,6 +630,18 @@
       "min_denominator": "",
       "seasonal_adjust": "false",
       "description": "Quality complaints about the favourite category",
+      "used_by": "HS05"
+    },
+    {
+      "indicator_code": "care_favourite_questions",
+      "source_domain": "service",
+      "source_table": "customer_service_monthly",
+      "value_type": "count",
+      "formula": "sum(favourite_questions)",
+      "threshold": "1",
+      "min_denominator": "",
+      "seasonal_adjust": "false",
+      "description": "Product questions about the favourite category",
       "used_by": "HS05"
     },
     {

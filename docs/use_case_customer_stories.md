@@ -954,122 +954,108 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 <a id="hs05"></a>
 ## HS05 — An old favourite is being reconsidered
 
-**Signal type:** Changing category relationship · **Understanding need:** UN09 Ambivalence Resolution · **Brand act:** AU15 Maturity Reframe · **Audience:** hs05_fading_favourites (10 customers) · **Seeded profiles:** P15 (ambiguous)
+**Signal type:** Changing category relationship · **Understanding need:** UN09 Ambivalence Resolution · **Brand act:** AU15 Maturity Reframe · **Audience:** hs05_fading_favourites (19 customers) · **Seeded profiles:** P15 (ambiguous); P34 (positive); P35 (positive)
 
-**In plain words (P15 profile spec):** Still attached to a long-standing favourite (chocolate) in what they read, but buying it less. A little balance content mixed in keeps HS01 as the credible alternative.
+**In plain words (P34 profile spec):** Has bought Oreo Original for years. Just before the window they tell care the taste has changed; through the window they buy Oreo about half as often, but still read coffee-break treats and occasion ideas, and still list cookies as their favourite in the preference centre. Attached, but reconsidering a favourite they are no longer sure of.
 
 ### What the curated layer must show
 
 | Evidence | Kind | What it looks for | Curated table (columns) it reads |
 | --- | --- | --- | --- |
-| HS05_ORD_FAVOURITE_DECLINING | core | A long-standing favourite bought less, but still bought | product(category; product_id); sales_order(order_status; order_type; ordered_at); sales_order_line(ordered_product_id; quantity) |
-| HS05_WEB_ATTACHMENT_KEPT | core | Attachment to the favourite continues in content while it is bought less | digital_event(content_group; content_topic; event_type); product(category; product_id); sales_order(order_status; order_type; ordered_at); sales_order_line(ordered_product_id; quantity) |
+| HS05_ORD_FAVOURITE_DECLINING | core | Category response changes: a long-standing favourite (>= 60% of baseline units) bought less, but still bought | product(category; product_id); sales_order(order_status; order_type; ordered_at); sales_order_line(ordered_product_id; quantity) |
+| HS05_WEB_ATTACHMENT_KEPT | core | Benefit and lifestyle engagement hold: treat and occasion content (pleasure, the favourite's moments) at least 75% of the baseline, in raw views | digital_event(content_group; content_topic; event_type) |
+| HS05_CARE_FAVOURITE_QUALITY | core | A quality disappointment with the favourite, told to care: a reason the favourite is being reconsidered | product(category; product_id; sku); sales_order(order_status; order_type; ordered_at; return_reason); sales_order_line(ordered_product_id; quantity); service_case(case_type; product_sku; reason) |
+| HS05_CARE_FAVOURITE_QUESTIONS | core | Reconsidering: a question to care about the favourite | product(category; product_id; sku); sales_order(order_status; order_type; ordered_at; return_reason); sales_order_line(ordered_product_id; quantity); service_case(case_type; product_sku; reason_category) |
+| HS05_WEB_FAVOURITE_UNBOUGHT_VIEWS | core | Reconsidering: keeps looking at the favourite's products without buying them | digital_event(event_type; product_key; session_id); product(category; product_group_key; product_id); sales_order(order_status; order_type; ordered_at; return_reason); sales_order_line(ordered_product_id; quantity) |
+| HS05_PROFILE_FAVOURITE_DECLARED | supporting | The attachment is still declared: the favourite is the preferred category in the profile | profile_attribute(preferred_category) |
+| HS05_MARKET_TREAT_OCCASION_HOLDS | supporting | Treat-occasion search interest holds in the customer's market (Trends): the category's emotional pull remains | search_interest_theme_monthly(theme_direction) |
+| HS05_SOCIAL_TREAT_TALK_HOLDS | supporting | Treat-occasion talk holds (Sprinklr) | social_theme_monthly(theme_direction) |
 | HS05_COUNTER_CATEGORY_EXIT | counter | The favourite is dropped | product(category; product_id); sales_order(order_status; order_type; ordered_at); sales_order_line(ordered_product_id; quantity) |
-| HS05_CARE_FAVOURITE_QUALITY | supporting | A quality disappointment with the favourite, told to care: a reason the favourite is being reconsidered | product(category; product_id; sku); sales_order(order_status; order_type; ordered_at; return_reason); sales_order_line(ordered_product_id; quantity); service_case(case_type; product_sku; reason) |
 | HS05_COUNTER_SERVICE_FAILURE | counter | Repeated service failures with the favourite in the window (damaged, missing, melted, stale): buying it less is explained by the service, not by reconsidering it | product(category; product_id; sku); sales_order(order_number; order_status; order_type; ordered_at; original_order_id; return_reason); sales_order_line(order_id; ordered_product_id; quantity); service_case(case_type; product_sku; reason; reason_category) |
+| HS05_COUNTER_PROMO_HABIT | counter | The habit was the deal: most baseline orders used a promotion, so buying less follows the promotion, not the favourite | product(category; product_id); sales_order(order_id; order_status; order_type; ordered_at; promotion_code); sales_order_line(ordered_product_id; quantity) |
 
-### HS05 customer 1: Mr. Nicholas Crane — `cus_4bc8d32f655d552daeab2d66a907e908`
+### HS05 customer 1: Mr. Jason Moses — `cus_30dd5ada17195abfb99d68d3a825c25e`
 
 **Who they are**
 
 | Detail | Value | Curated table |
 | --- | --- | --- |
-| customer_id | cus_4bc8d32f655d552daeab2d66a907e908 | customer_registry |
-| Customer type / anchor | known; salesforce.contact_id = 00380000P15U001 | customer_registry |
-| Seeded as | P15 user 1 – Fading Favourite (ambiguous) | seed manifest (test data only) |
-| Name | Mr. Nicholas Crane | individual |
-| Born / age / gender | 1975-07-26 / 51 / male | individual |
+| customer_id | cus_30dd5ada17195abfb99d68d3a825c25e | customer_registry |
+| Customer type / anchor | known; salesforce.contact_id = 00380000P34U001 | customer_registry |
+| Seeded as | P34 user 1 – Recipe Doubter (positive) | seed manifest (test data only) |
+| Name | Mr. Jason Moses | individual |
+| Born / age / gender | 1978-01-01 / 48 / male | individual |
 | Language / acquired via | en_US / social | individual |
-| Customer since | 2023-09-26 | individual / customer_registry |
-| Lives in | Austin, TX 78701, US | contact_point |
-| Email | nicholas.crane.p1501@example.com | contact_point |
-| Phone | +15125556501 | contact_point |
-| Web login | nicholas.crane.p1501@example.com.cpgdemo; registered 2023-11-16; last login 2026-11-13; America/Chicago | login |
-| Loyalty | cpg_demo_rewards active, tier gold, 13628 points, enrolled 2023-10-01 | loyalty_membership |
+| Customer since | 2020-10-05 | individual / customer_registry |
+| Lives in | Boston, MA 02116, US | contact_point |
+| Email | jason.moses.p3401@example.com | contact_point |
+| Phone | +16175558401 | contact_point |
+| Web login | jason.moses.p3401@example.com.cpgdemo; registered 2020-11-04; last login 2026-11-05; America/New_York | login |
+| Loyalty | cpg_demo_rewards active, tier gold, 10156 points, enrolled 2021-01-07 | loyalty_membership |
 | Consent opt-in / opt-out | all/marketing, web/advertising, web/analytics, web/personalization / - | consent |
-| Identifiers linked | 16 (email ×1, phone ×2, salesforce.contact_id ×1, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×1, web.ga_client_id ×1, web.transaction_id ×7, web.user_id ×1); browsers 1 | customer_identity_map |
+| Identifiers linked | 20 (email ×1, phone ×2, salesforce.contact_id ×1, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×2, web.ga_client_id ×2, web.transaction_id ×9, web.user_id ×1); browsers 2 | customer_identity_map |
 
 **What they declared** (profile_attribute)
 
 | Group | Attribute | Value | Valid from |  |
 | --- | --- | --- | --- | --- |
-| category_interest | preferred_category | chocolate | 2025-05-13 |  |
-| channel_preference | preferred_channel | email | 2023-09-26 |  |
-| household | household_size | 2 | 2023-09-26 |  |
-| household | household_type | couple | 2023-09-26 |  |
-| life_stage | life_stage | established_family | 2023-09-26 |  |
-| preference | declared_preference | premium | 2025-05-13 |  |
-| preference | declared_preference | treats | 2025-05-13 |  |
+| category_interest | preferred_category | cookies | 2025-03-25 |  |
+| channel_preference | preferred_channel | email | 2020-10-05 |  |
+| household | household_size | 4 | 2020-10-05 |  |
+| household | household_type | family_teens | 2020-10-05 |  |
+| life_stage | life_stage | established_family | 2020-10-05 |  |
+| preference | declared_preference | treats | 2025-03-25 |  |
 
 **Baseline vs window** (counted from sales_order, sales_order_line, product, product_claim, digital_session, digital_event, service_case)
 
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
-| Orders | 9 | 6 |
-| Spend (sales_order.total_amount) | 148.41 | 69.92 |
-| Units | 9 | 5 |
-|   channel: app | 6 | 2 |
-|   channel: customer_care | 0 | 1 |
-|   channel: web | 3 | 3 |
-|   units with a product claim | 9 | 4 |
-|   units – chocolate / classic / sharing | 7 | 0 |
-|   units – chocolate / indulgent / sharing | 2 | 4 |
-|   units – cookies / indulgent / sharing | 0 | 1 |
-| Web sessions (digital_session) | 6 | 6 |
-|   returning sessions | 5 | 6 |
-|   content views: balance | 0 | 3 |
-|   content views: gifting | 4 | 3 |
-|   content views: indulgence | 1 | 1 |
-|   product views | 5 | 5 |
-|   cart adds | 3 | 4 |
-|   web purchases | 3 | 3 |
-| Service cases (service_case) | 2 | 1 |
-|   complaint: quality | 1 | 1 |
-|   enquiry: case_status | 1 | 0 |
+| Orders | 9 | 4 |
+| Spend (sales_order.total_amount) | 52.64 | 23.65 |
+| Units | 12 | 6 |
+|   channel: app | 3 | 2 |
+|   channel: web | 6 | 2 |
+|   units with a product claim | 4 | 3 |
+|   units – cookies / indulgent / family | 4 | 2 |
+|   units – cookies / indulgent / mini | 0 | 1 |
+|   units – cookies / indulgent / sharing | 8 | 3 |
+|   substituted lines | 0 | 1 |
+| Web sessions (digital_session) | 9 | 5 |
+|   returning sessions | 7 | 5 |
+|   content views: indulgence | 5 | 4 |
+|   content views: occasion_ideas | 0 | 1 |
+|   product views | 8 | 4 |
+|   cart adds | 6 | 2 |
+|   web purchases | 6 | 2 |
+| Service cases (service_case) | 1 | 0 |
+|   complaint: quality | 1 | 0 |
 
 **Window timeline** (Aug–Oct 2026: orders, social-post visits, content read, searches, service cases)
 
 | When | Curated table | What happened |
 | --- | --- | --- |
-| 2026-08-16 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
-| 2026-08-16 | digital_event | Read inspiration content "balance" /inspiration/mindful-indulgence |
-| 2026-08-28 | sales_order / line | Order 15000101: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (app, 16.49 USD) |
-| 2026-08-30 | service_case | complaint via email – quality/melted: "I am writing because cADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz arrived as one melted block, it was 90 degrees here. Kind regards." → refund (resolved) |
-| 2026-08-30 | sales_order / line | Order 15900008: -1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (customer_care, -16.49 USD) |
-| 2026-09-05 | sales_order / line | Order 15000107: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate]; 1× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing] (web, 20.45 USD) |
-| 2026-09-08 | sales_order / line | Order 15000109: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (app, 16.49 USD) |
-| 2026-09-28 | digital_event | Read occasions content "gifting" (sharing) /occasions/sharing-boxes |
-| 2026-09-28 | digital_event | Read inspiration content "balance" /inspiration/mindful-indulgence |
-| 2026-10-15 | sales_order / line | Order 15000123: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (web, 16.49 USD) |
-| 2026-10-30 | sales_order / line | Order 15000134: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (web, 16.49 USD) |
-| 2026-10-30 | digital_event | Read occasions content "gifting" (sharing) /occasions/sharing-boxes |
-| 2026-10-30 | digital_event | Read inspiration content "balance" /inspiration/balance-not-restriction |
-| 2026-10-30 | digital_event | Read occasions content "gifting" (gifting) /occasions/gift-ideas |
+| 2026-08-05 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
+| 2026-08-05 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
+| 2026-08-28 | sales_order / line | Order 34000050: 2× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing] (substitute) (app, 5.24 USD) |
+| 2026-09-04 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
+| 2026-09-27 | sales_order / line | Order 34000057: 1× OREO Chocolate Sandwich Cookies, Family Size, 18.12 oz [indulgent, family, real_cocoa] (web, 5.24 USD) |
+| 2026-10-13 | sales_order / line | Order 34000062: 1× OREO Chocolate Sandwich Cookies, Family Size, 18.12 oz [indulgent, family, real_cocoa] (web, 5.24 USD) |
+| 2026-10-24 | sales_order / line | Order 34000063: 1× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing]; 1× OREO Thins Chocolate Sandwich Cookies, Regular Pack, 9.21 oz [indulgent, mini, thin_crispy] (app, 7.93 USD) |
+| 2026-10-29 | digital_event | Read occasions content "occasion_ideas" (tv_evening) /occasions/family-movie-night-ideas |
+| 2026-10-29 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
 
 **Market context** (search_interest_theme_monthly, social_theme_monthly)
 
-Market US, 2026-10, categories the customer bought (chocolate, cookies):
+Market US, 2026-10, categories the customer bought (cookies):
 
 | Source | Category | Theme | Direction | Detail |
 | --- | --- | --- | --- | --- |
-| Google Trends (search_interest_theme_monthly) | chocolate | mindful_indulgence | rising | rising 2/2 keywords, avg 3m change 13.34 pts |
-| Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
-| Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
-| Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
-| Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
-| Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
-| Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
 | Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
-| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2031, 3m change 11.01 pts, 13 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.0781, 3m change -27.07 pts, 5 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | ritual | rising | share 0.0938, 3m change 9.38 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | stable | share 0.4219, 3m change 0.33 pts, 27 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | values | rising | share 0.2031, 3m change 6.36 pts, 13 consumer posts |
 | Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.1923, 3m change 6.92 pts, 15 consumer posts |
 | Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0769, 3m change -1.54 pts, 6 consumer posts |
 | Sprinklr (social_theme_monthly) | cookies | ritual | rising | share 0.1154, 3m change 6.92 pts, 9 consumer posts |
@@ -1077,101 +1063,94 @@ Market US, 2026-10, categories the customer bought (chocolate, cookies):
 | Sprinklr (social_theme_monthly) | cookies | values | stable | share 0.1026, 3m change -0.51 pts, 8 consumer posts |
 | Sprinklr (social_theme_monthly) | cookies | wellness | stable | share 0.2821, 3m change 3.59 pts, 22 consumer posts |
 
-### HS05 customer 2: Mx. Allison Rose — `cus_345fd8a3ad475574bcef171eb6f9faed`
+### HS05 customer 2: Mr. Nathan Goodwin — `cus_b032bcfeadce577ba5046776b32468ac`
 
 **Who they are**
 
 | Detail | Value | Curated table |
 | --- | --- | --- |
-| customer_id | cus_345fd8a3ad475574bcef171eb6f9faed | customer_registry |
-| Customer type / anchor | known; salesforce.contact_id = 00380000P15U002 | customer_registry |
-| Seeded as | P15 user 2 – Fading Favourite (ambiguous) | seed manifest (test data only) |
-| Name | Mx. Allison Rose | individual |
-| Born / age / gender | 1988-07-14 / 38 / nonbinary | individual |
-| Language / acquired via | es_US / social | individual |
-| Customer since | 2023-11-16 | individual / customer_registry |
-| Lives in | Atlanta, GA 30303, US | contact_point |
-| Email | allison.rose.p1502@example.com (bounced 2024-08-31: 550 5.7.1 Message rejected by the recipient's server) | contact_point |
-| Phone | +14045556502 | contact_point |
-| Web login | allison.rose.p1502@example.com.cpgdemo; registered 2023-11-25; last login 2026-11-19; America/New_York | login |
-| Loyalty | cpg_demo_rewards active, tier gold, 6503 points, enrolled 2023-12-23 | loyalty_membership |
-| Consent opt-in / opt-out | all/marketing, web/advertising, web/analytics, web/personalization / - | consent |
-| Identifiers linked | 17 (email ×1, phone ×3, salesforce.contact_id ×1, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×2, web.ga_client_id ×2, web.transaction_id ×5, web.user_id ×1); browsers 2 | customer_identity_map |
+| customer_id | cus_b032bcfeadce577ba5046776b32468ac | customer_registry |
+| Customer type / anchor | known; salesforce.contact_id = 00380000P34U002 | customer_registry |
+| Seeded as | P34 user 2 – Recipe Doubter (positive) | seed manifest (test data only) |
+| Name | Mr. Nathan Goodwin | individual |
+| Born / age / gender | 1986-05-08 / 40 / male | individual |
+| Language / acquired via | en_US / website_signup | individual |
+| Customer since | 2021-01-06 | individual / customer_registry |
+| Lives in | Phoenix, AZ 85004, US | contact_point |
+| Email | nathan.goodwin.p3402@example.com | contact_point |
+| Phone | +16025558402 | contact_point |
+| Web login | nathan.goodwin.p3402@example.com.cpgdemo; registered 2021-01-15; last login 2026-11-07; America/Phoenix | login |
+| Loyalty | cpg_demo_rewards active, tier gold, 6531 points, enrolled 2021-01-11 | loyalty_membership |
+| Consent opt-in / opt-out | all/marketing, web/analytics, web/personalization / web/advertising | consent |
+| Identifiers linked | 19 (email ×1, phone ×2, salesforce.contact_id ×1, salesforce.user_id ×1, salesforce.username ×1, web.device_id ×2, web.ga_client_id ×2, web.transaction_id ×8, web.user_id ×1); browsers 2 | customer_identity_map |
 
 **What they declared** (profile_attribute)
 
 | Group | Attribute | Value | Valid from |  |
 | --- | --- | --- | --- | --- |
-| category_interest | preferred_category | chocolate | 2025-05-26 |  |
-| channel_preference | preferred_channel | email | 2023-11-16 |  |
-| household | household_size | 2 | 2023-11-16 |  |
-| household | household_type | couple | 2023-11-16 |  |
-| life_stage | life_stage | established_family | 2023-11-16 |  |
-| preference | declared_preference | premium | 2025-05-26 |  |
-| preference | declared_preference | treats | 2025-05-26 |  |
+| category_interest | preferred_category | cookies | 2025-03-08 |  |
+| channel_preference | preferred_channel | email | 2021-01-06 |  |
+| household | household_size | 4 | 2021-01-06 |  |
+| household | household_type | family_teens | 2021-01-06 |  |
+| life_stage | life_stage | established_family | 2021-01-06 |  |
+| preference | declared_preference | treats | 2025-03-08 |  |
 
 **Baseline vs window** (counted from sales_order, sales_order_line, product, product_claim, digital_session, digital_event, service_case)
 
 | Measure (curated rows) | Baseline May–Jul 2026 | Window Aug–Oct 2026 |
 | --- | --- | --- |
-| Orders | 10 | 4 |
-| Spend (sales_order.total_amount) | 148.41 | 71.90 |
-| Units | 9 | 6 |
-|   channel: app | 6 | 2 |
-|   channel: customer_care | 1 | 0 |
-|   channel: web | 3 | 2 |
-|   units with a product claim | 9 | 6 |
-|   units – chocolate / classic / sharing | 6 | 1 |
-|   units – chocolate / indulgent / sharing | 3 | 3 |
-|   units – chocolate / indulgent / single | 0 | 2 |
-|   substituted lines | 2 | 0 |
-| Web sessions (digital_session) | 6 | 6 |
-|   returning sessions | 4 | 6 |
-|   content views: balance | 0 | 2 |
-|   content views: gifting | 2 | 3 |
-|   content views: indulgence | 2 | 4 |
-|   product views | 4 | 6 |
-|   cart adds | 4 | 4 |
-|   web purchases | 3 | 2 |
+| Orders | 9 | 4 |
+| Spend (sales_order.total_amount) | 56.48 | 15.84 |
+| Units | 12 | 4 |
+|   channel: app | 4 | 2 |
+|   channel: web | 5 | 2 |
+|   units with a product claim | 7 | 0 |
+|   units – cookies / indulgent / family | 7 | 0 |
+|   units – cookies / indulgent / sharing | 5 | 4 |
+| Web sessions (digital_session) | 8 | 7 |
+|   returning sessions | 6 | 7 |
+|   content views: indulgence | 4 | 3 |
+|   content views: occasion_ideas | 0 | 3 |
+|   product views | 7 | 7 |
+|   cart adds | 6 | 2 |
+|   web purchases | 5 | 2 |
 | Service cases (service_case) | 2 | 0 |
-|   complaint: quality | 2 | 0 |
+|   complaint: quality | 1 | 0 |
+|   enquiry: case_status | 1 | 0 |
 
 **Window timeline** (Aug–Oct 2026: orders, social-post visits, content read, searches, service cases)
 
 | When | Curated table | What happened |
 | --- | --- | --- |
-| 2026-08-23 | sales_order / line | Order 15000097: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (app, 16.49 USD) |
-| 2026-08-25 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
-| 2026-08-25 | digital_event | Read occasions content "gifting" (gifting) /occasions/gift-ideas |
-| 2026-09-02 | sales_order / line | Order 15000104: 1× CADBURY DAIRY MILK Roast Almond Bars, 6 x 3.5 oz [classic, sharing, contains_almonds/milk_chocolate/responsibly_sourced_cocoa] (app, 16.49 USD) |
-| 2026-09-24 | digital_event | Read occasions content "gifting" (gifting) /occasions/gift-ideas |
-| 2026-09-24 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
-| 2026-09-24 | digital_event | Read inspiration content "balance" /inspiration/balance-not-restriction |
-| 2026-09-29 | sales_order / line | Order 15000118: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate] (web, 16.49 USD) |
-| 2026-10-03 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
-| 2026-10-03 | digital_event | Read occasions content "gifting" (sharing) /occasions/sharing-boxes |
-| 2026-10-05 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
-| 2026-10-05 | digital_event | Read inspiration content "balance" /inspiration/balance-not-restriction |
-| 2026-10-19 | sales_order / line | Order 15000127: 1× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bars, 6 x 3.5 oz [indulgent, sharing, contains_raisins/milk_chocolate]; 2× CADBURY DAIRY MILK Fruit & Nut Milk Chocolate Candy Bar, 3.5 oz [indulgent, single, contains_almonds/contains_raisins/milk_chocolate] (web, 22.43 USD) |
+| 2026-08-02 | digital_event | Read inspiration content "indulgence" (after_dinner) /inspiration/treat-yourself-moments |
+| 2026-08-14 | sales_order / line | Order 34000047: 1× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing] (web, 3.96 USD) |
+| 2026-09-01 | digital_event | Read occasions content "occasion_ideas" (sharing) /occasions/quick-shared-treats |
+| 2026-09-07 | digital_event | Read occasions content "occasion_ideas" (sharing) /occasions/small-get-together-ideas |
+| 2026-09-07 | digital_event | Read occasions content "occasion_ideas" (sharing) /occasions/small-get-together-ideas |
+| 2026-09-17 | sales_order / line | Order 34000056: 1× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing] (web, 3.96 USD) |
+| 2026-09-30 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
+| 2026-09-30 | sales_order / line | Order 34000059: 1× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing] (app, 3.96 USD) |
+| 2026-10-05 | sales_order / line | Order 34000060: 1× OREO Chocolate Sandwich Cookies, Regular Pack, 13.29 oz [indulgent, sharing] (app, 3.96 USD) |
+| 2026-10-14 | digital_event | Read occasions content "indulgence" (coffee_break) /occasions/coffee-break-treats |
 
 **Market context** (search_interest_theme_monthly, social_theme_monthly)
 
-Market US, 2026-10, categories the customer bought (chocolate):
+Market US, 2026-10, categories the customer bought (cookies):
 
 | Source | Category | Theme | Direction | Detail |
 | --- | --- | --- | --- | --- |
-| Google Trends (search_interest_theme_monthly) | chocolate | mindful_indulgence | rising | rising 2/2 keywords, avg 3m change 13.34 pts |
-| Google Trends (search_interest_theme_monthly) | chocolate | on_the_go | rising | rising 1/1 keywords, avg 3m change 13.67 pts |
-| Google Trends (search_interest_theme_monthly) | chocolate | restriction | declining | rising 0/2 keywords, avg 3m change -10.66 pts |
-| Google Trends (search_interest_theme_monthly) | chocolate | self_permission | rising | rising 2/2 keywords, avg 3m change 12.16 pts |
-| Google Trends (search_interest_theme_monthly) | chocolate | treat_occasion | stable | rising 0/3 keywords, avg 3m change 2.78 pts |
-| Google Trends (search_interest_theme_monthly) | chocolate | values | rising | rising 2/2 keywords, avg 3m change 9.5 pts |
-| Google Trends (search_interest_theme_monthly) | chocolate | wellness | rising | rising 1/1 keywords, avg 3m change 11.0 pts |
-| Sprinklr (social_theme_monthly) | chocolate | balance | rising | share 0.2031, 3m change 11.01 pts, 13 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | restriction | declining | share 0.0781, 3m change -27.07 pts, 5 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | ritual | rising | share 0.0938, 3m change 9.38 pts, 6 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | treat_occasion | stable | share 0.4219, 3m change 0.33 pts, 27 consumer posts |
-| Sprinklr (social_theme_monthly) | chocolate | values | rising | share 0.2031, 3m change 6.36 pts, 13 consumer posts |
+| Google Trends (search_interest_theme_monthly) | cookies | mindful_indulgence | rising | rising 1/1 keywords, avg 3m change 10.0 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | on_the_go | rising | rising 2/2 keywords, avg 3m change 10.66 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | restriction | declining | rising 0/2 keywords, avg 3m change -12.16 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | treat_occasion | stable | rising 0/3 keywords, avg 3m change 1.45 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | values | rising | rising 1/2 keywords, avg 3m change 5.83 pts |
+| Google Trends (search_interest_theme_monthly) | cookies | wellness | rising | rising 3/4 keywords, avg 3m change 8.25 pts |
+| Sprinklr (social_theme_monthly) | cookies | balance | rising | share 0.1923, 3m change 6.92 pts, 15 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | restriction | stable | share 0.0769, 3m change -1.54 pts, 6 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | ritual | rising | share 0.1154, 3m change 6.92 pts, 9 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | treat_occasion | declining | share 0.2308, 3m change -15.38 pts, 18 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | values | stable | share 0.1026, 3m change -0.51 pts, 8 consumer posts |
+| Sprinklr (social_theme_monthly) | cookies | wellness | stable | share 0.2821, 3m change 3.59 pts, 22 consumer posts |
 
 <a id="hs06"></a>
 ## HS06 — A niche behaviour is becoming normal

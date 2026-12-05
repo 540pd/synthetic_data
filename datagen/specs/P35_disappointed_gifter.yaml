@@ -1,0 +1,74 @@
+# P35 Disappointed Gifter - HS05 positive
+# Gives Cadbury Fruit & Nut for years. Early in the window a bar arrives with a white bloom layer and they complain to
+# care. They buy it less, but keep going back to the gift packs without buying, still read gift ideas, and still list
+# chocolate as their favourite. The attachment holds while the habit is being reconsidered.
+profile_id: P35
+name: Disappointed Gifter
+use_case: HS05
+role: positive
+understanding_need: UN09
+brand_act: AU15
+
+users:
+  count: 5
+  personas: [brand_advocate, loyal_premium_buyer, indulgence_seeker, loyal_premium_buyer, brand_advocate]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2020-01-01, 2023-06-30]
+  loyalty: {tiers: [gold], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:
+    - [couple, 2, established_family]
+    - [empty_nester, 2, pre_retirement]
+    - [single, 1, young_professional]
+  declared_preferences: {values: [treats, premium], updated: M-24}
+  preferred_category: [chocolate]
+
+seasonal_effects: {mothers_day: 0.0}
+
+phases:
+  baseline:                              # May-Jul: Fruit & Nut gift packs three times a month; gift ideas
+    orders_per_month: [3, 3]
+    channel_mix: {web: 0.7, app: 0.3}
+    basket:
+      - {skus: [CADB-FN-6PK-21OZ, CADB-FN-SGL-3P5OZ], qty: [1, 1]}
+    explore_sessions_per_month: [1, 1]
+    explore_topics: {gifting_ideas: 0.6, indulgence_treats: 0.4}
+    pages_per_explore: [1, 2]
+  window: &hesitant                      # Aug-Oct: bought less; keeps looking at the gift packs; gift ideas continue
+    orders_per_month: [1, 2]
+    channel_mix: {web: 0.7, app: 0.3}
+    basket:
+      - {skus: [CADB-FN-6PK-21OZ, CADB-FN-SGL-3P5OZ], qty: [1, 1]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {gifting_ideas: 0.6, indulgence_treats: 0.4}
+    pages_per_explore: [1, 2]
+    browse_sessions_per_month: [1, 2]
+    browse_skus: [CADB-FN-6PK-21OZ, CADB-FN-SGL-3P5OZ]
+  current: *hesitant
+
+care:                                    # a white layer on the chocolate
+  - {phase: window, reason: quality_bloom, product: favourite}
+
+constraints:
+  window.care_quality_cases: ">= 1"                      # HS05_CARE_FAVOURITE_QUALITY
+  baseline.category_orders.chocolate: ">= 8"
+  window.category_orders.chocolate: "<= 5"               # HS05_ORD_FAVOURITE_DECLINING ...
+  window.orders: ">= 2"                                  # ... but still bought
+  baseline.theme_views.treat_occasion: ">= 1"
+  window.theme_views.treat_occasion: ">= 3"              # HS05_WEB_ATTACHMENT_KEPT
+  window.unbought_views.chocolate: ">= 4"                # HS05_WEB_FAVOURITE_UNBOUGHT_VIEWS (>= 3, with margin)
+  window.theme_views.balance_or_wellness: "== 0"
+
+expect:
+  must_trigger: [HS05_ORD_FAVOURITE_DECLINING, HS05_WEB_ATTACHMENT_KEPT, HS05_CARE_FAVOURITE_QUALITY, HS05_WEB_FAVOURITE_UNBOUGHT_VIEWS, HS05_PROFILE_FAVOURITE_DECLARED]
+  must_not: [HS05_COUNTER_CATEGORY_EXIT, HS05_COUNTER_SERVICE_FAILURE, HS05_COUNTER_PROMO_HABIT]
+  identity_tolerance: {HS05_CARE_FAVOURITE_QUALITY: 0.2}
+  golden: {hs05_status: supported, need_state.primary_use_case: HS05}

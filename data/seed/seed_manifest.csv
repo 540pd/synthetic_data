@@ -277,3 +277,13 @@ salesforce,Contact,00380000P33U002,HS04,positive,,loyal_premium_buyer,UN06,AU07,
 salesforce,Contact,00380000P33U003,HS04,positive,,brand_advocate,UN06,AU07,P33,3,Household Values Shopper
 salesforce,Contact,00380000P33U004,HS04,positive,,health_and_wellness_seeker,UN06,AU07,P33,4,Household Values Shopper
 salesforce,Contact,00380000P33U005,HS04,positive,,loyal_premium_buyer,UN06,AU07,P33,5,Household Values Shopper
+salesforce,Contact,00380000P34U001,HS05,positive,,indulgence_seeker,UN09,AU15,P34,1,Recipe Doubter
+salesforce,Contact,00380000P34U002,HS05,positive,,brand_advocate,UN09,AU15,P34,2,Recipe Doubter
+salesforce,Contact,00380000P34U003,HS05,positive,,loyal_premium_buyer,UN09,AU15,P34,3,Recipe Doubter
+salesforce,Contact,00380000P34U004,HS05,positive,,indulgence_seeker,UN09,AU15,P34,4,Recipe Doubter
+salesforce,Contact,00380000P34U005,HS05,positive,,brand_advocate,UN09,AU15,P34,5,Recipe Doubter
+salesforce,Contact,00380000P35U001,HS05,positive,,brand_advocate,UN09,AU15,P35,1,Disappointed Gifter
+salesforce,Contact,00380000P35U002,HS05,positive,,loyal_premium_buyer,UN09,AU15,P35,2,Disappointed Gifter
+salesforce,Contact,00380000P35U003,HS05,positive,,indulgence_seeker,UN09,AU15,P35,3,Disappointed Gifter
+salesforce,Contact,00380000P35U004,HS05,positive,,loyal_premium_buyer,UN09,AU15,P35,4,Disappointed Gifter
+salesforce,Contact,00380000P35U005,HS05,positive,,brand_advocate,UN09,AU15,P35,5,Disappointed Gifter

@@ -1,0 +1,72 @@
+# P34 Recipe Doubter - HS05 positive
+# Has bought Oreo Original for years. Just before the window they tell care the taste has changed; through the window
+# they buy Oreo about half as often, but still read coffee-break treats and occasion ideas, and still list cookies as
+# their favourite in the preference centre. Attached, but reconsidering a favourite they are no longer sure of.
+profile_id: P34
+name: Recipe Doubter
+use_case: HS05
+role: positive
+understanding_need: UN09
+brand_act: AU15
+
+users:
+  count: 5
+  personas: [indulgence_seeker, brand_advocate, loyal_premium_buyer, indulgence_seeker, brand_advocate]
+
+identity:
+  market: US
+  web_login: true
+  created_between: [2020-06-01, 2023-12-31]
+  loyalty: {tiers: [gold, silver], status: active}
+  marketing_opt_in: true
+  web_advertising_consent: 0.6
+  preferred_channel: email
+  devices: [mobile, desktop]
+
+profile_attributes:
+  household:
+    - [couple, 2, young_professional]
+    - [family_teens, 4, established_family]
+    - [empty_nester, 2, pre_retirement]
+  declared_preferences: {values: [treats], updated: M-20}
+  preferred_category: [cookies]
+
+seasonal_effects: {mothers_day: 0.0}
+
+phases:
+  baseline:                              # May-Jul: Oreo three times a month; treat and occasion content
+    orders_per_month: [3, 3]
+    channel_mix: {web: 0.5, app: 0.5}
+    basket:
+      - {skus: [OREO-ORG-REG-13P29OZ, OREO-ORG-FAM-18P12OZ], qty: [1, 1]}
+    explore_sessions_per_month: [1, 1]
+    explore_topics: {indulgence_treats: 0.6, occasion_ideas: 0.4}
+    pages_per_explore: [1, 2]
+  window: &doubting                      # Aug-Oct: the same Oreo, half as often; the treat and occasion reading continues
+    orders_per_month: [1, 2]
+    channel_mix: {web: 0.5, app: 0.5}
+    basket:
+      - {skus: [OREO-ORG-REG-13P29OZ, OREO-ORG-FAM-18P12OZ], qty: [1, 1]}
+    explore_sessions_per_month: [1, 2]
+    explore_topics: {indulgence_treats: 0.6, occasion_ideas: 0.4}
+    pages_per_explore: [1, 2]
+  current: *doubting
+
+care:                                    # "it doesn't taste the way it used to"
+  - {phase: baseline, last_month: true, reason: quality_taste_change, product: favourite}
+
+constraints:
+  baseline.care_quality_cases: ">= 1"                    # HS05_CARE_FAVOURITE_QUALITY
+  baseline.category_orders.cookies: ">= 8"
+  window.category_orders.cookies: "<= 5"                 # HS05_ORD_FAVOURITE_DECLINING ...
+  window.orders: ">= 2"                                  # ... but still bought
+  baseline.theme_views.treat_occasion: ">= 1"
+  window.theme_views.treat_occasion: ">= 3"              # HS05_WEB_ATTACHMENT_KEPT
+  window.theme_views.balance_or_wellness: "== 0"
+
+expect:
+  must_trigger: [HS05_ORD_FAVOURITE_DECLINING, HS05_WEB_ATTACHMENT_KEPT, HS05_CARE_FAVOURITE_QUALITY, HS05_PROFILE_FAVOURITE_DECLARED]
+  must_not: [HS05_COUNTER_CATEGORY_EXIT, HS05_COUNTER_SERVICE_FAILURE, HS05_COUNTER_PROMO_HABIT]
+  identity_tolerance: {HS05_CARE_FAVOURITE_QUALITY: 0.2}
+  # the taste complaint is the only M3 evidence: when care cannot tie it to the customer, HS05 is a candidate (partial)
+  golden: {hs05_status: "supported|partial", need_state.primary_use_case: HS05}

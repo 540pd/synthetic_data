@@ -64,6 +64,7 @@
     "social_self_care_post_sessions",
     "social_wellness_post_sessions",
     "tradition_content_views",
+    "favourite_unbought_views",
     "conversion_session_share",
     "as_of_date"
   ],
@@ -95,6 +96,7 @@
     "social_self_care_post_sessions",
     "social_wellness_post_sessions",
     "tradition_content_views",
+    "favourite_unbought_views",
     "conversion_session_share",
     "as_of_date"
   ],
@@ -247,6 +249,12 @@
       "type": "integer",
       "description": "Views of recipe and gifting content (traditions and occasions)",
       "x-derivation": "count(page_view events with content_topic in (recipes; gifting))",
+      "x-curated-type": "integer"
+    },
+    "favourite_unbought_views": {
+      "type": "integer",
+      "description": "Views of the favourite's products without buying them (favourite = category with >= 60% of baseline units)",
+      "x-derivation": "count(view_item events on products of the favourite category in sessions with no purchase)",
       "x-curated-type": "integer"
     },
     "conversion_session_share": {
