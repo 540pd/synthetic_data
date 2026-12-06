@@ -1,0 +1,171 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customer_hidden_signal",
+  "description": "DRAFT. One row per customer per Hidden Signal use case: the graded verdict (fit level, status, strength, confidence) together with the reading behind it, laid out as the three facets every definition card shares - what shifts, what holds (continuity) and why (reason) - plus guards, sources, market context and time. Replaces the 40 hsNN_* columns of customer_360 and makes every verdict explainable without opening the evidence table.",
+  "x-schema-kind": "golden",
+  "x-layer": "golden",
+  "x-status": "draft (2026-12-06): not in data_model/golden_model/tables.json, not built, not validated",
+  "x-model-version": "0.2.0-draft",
+  "x-file": "data/golden/customer_hidden_signal.csv",
+  "x-grain": "one row per customer_id x use_case per as_of_date (every customer gets a row for every use case: 549 x 10 = 5,490 today)",
+  "x-primary-key": [
+    "customer_id",
+    "use_case",
+    "as_of_date"
+  ],
+  "x-source-tables": [
+    "curated.signals.hs_customer_evidence",
+    "curated.signals.customer_signal_change",
+    "curated.customer.profile_attribute",
+    "golden.customer_need_state",
+    "golden.customer_audience",
+    "data_model/signal_model/hs_evidence_catalog.csv",
+    "data_model/signal_model/use_case_definition.json",
+    "data_model/signal_model/use_case_levels.json",
+    "data_model/signal_model/use_case_catalog.csv"
+  ],
+  "x-logic": {
+    "definition": "scripts/use_case_definition.py evaluate(): groups met / missing, band, strength, confidence",
+    "fit_level": "scripts/use_case_levels.py: band from the card, evidence score (depth 40, breadth 30, quality 30) within the band",
+    "today": "both already run for data/use_case/use_case_customer_fit.csv (outside golden); this table brings that result into golden and adds the facet, guard and time columns"
+  },
+  "x-conventions": {
+    "facets": "Every must-have group of a definition card is one of three facets: shift (the behaviour that changes), continuity (what is kept or still engaged with) and reason (what explains the change: declared, asked, read, or a life event). The mapping is x-facet-by-group below; proposed home: a 'facet' key per group in data_model/signal_model/use_case_definition.json. A use case may have two groups in one facet (HS03 has two shifts and no continuity).",
+    "facet_status": "met = the group's must-have evidence fired; not_met = it was evaluated and did not fire; not_in_definition = the use case has no group in this facet",
+    "observed": "*_observed lists the observed_value of every must-have evidence item of the facet's group(s), fired or not, as in hs_customer_evidence ('code: observed_value' joined by ' | '). A failed facet still shows how close it came (e.g. HS01_ORD_PACK_MIX change(indulgent_small_pack_share)=-0.68: the pack shift went the other way).",
+    "guard_type": "Only when a disqualifier fired. contradicts = the shift facet is met as well (the change happened and the guard explains it another way, e.g. promotions or leaving the category); not_applicable = the shift did not happen (the use case does not describe this customer). Keyed on the shift, not on any group: continuity groups (product views held, category kept) are met by most active customers. On the 2026-12-06 data the 782 'counter' rows split 167 contradicts / 615 not_applicable; HS09 28 / 251 (most HS09_COUNTER_TREATS_CONTINUE customers browse and buy as usual).",
+    "personal_only": "Fit level, score and sources count personal evidence only (orders, web, care, profile, identity). Market and social context are reported in context_* and never raise a level.",
+    "lists": "Multi-valued columns are '; '-separated codes in catalogue order; empty string = none.",
+    "time": "first_detected_as_of, runs_detected, previous_fit_level and fit_level_change need earlier snapshots; until the history decision they are empty / 'new' on the first build."
+  },
+  "x-facet-by-group": {
+    "HS01": {"M1": "continuity", "M2": "shift", "M3": "reason"},
+    "HS02": {"M1": "shift", "M2": "continuity", "M3": "reason"},
+    "HS03": {"M1": "shift", "M2": "shift", "M3": "reason"},
+    "HS04": {"M1": "shift", "M2": "continuity", "M3": "reason"},
+    "HS05": {"M1": "shift", "M2": "continuity", "M3": "reason"},
+    "HS06": {"M1": "reason", "M2": "shift", "M3": "reason"},
+    "HS07": {"M1": "reason", "M2": "shift", "M3": "continuity"},
+    "HS08": {"M1": "shift", "M2": "continuity", "M3": "reason"},
+    "HS09": {"M1": "continuity", "M2": "shift", "M3": "reason"},
+    "HS10": {"M1": "reason", "M2": "continuity", "M3": "shift"}
+  },
+  "x-column-order": [
+    "customer_id", "use_case", "as_of_date",
+    "use_case_name", "signal_type", "understanding_need", "brand_act",
+    "fit_level", "fit_band", "fit_tier", "status", "qualifies",
+    "evidence_score", "score_depth", "score_breadth", "score_quality",
+    "strength", "strength_indicator", "confidence",
+    "groups_total", "groups_met", "groups_missing", "missing_group_names",
+    "shift_status", "shift_evidence", "shift_observed",
+    "continuity_status", "continuity_evidence", "continuity_observed",
+    "reason_status", "reason_evidence", "reason_observed",
+    "strengtheners_fired",
+    "disqualifiers_fired", "guard_type",
+    "sources_fired", "source_count", "signals_fired",
+    "context_evidence", "has_market_tailwind",
+    "is_primary_reading", "is_alternative_reading", "neighbour_use_cases",
+    "in_audience", "audience_id",
+    "first_detected_as_of", "runs_detected", "previous_fit_level", "fit_level_change",
+    "level_reason", "rule_version", "built_at"
+  ],
+  "required": [
+    "customer_id", "use_case", "as_of_date", "fit_level", "fit_band", "status", "qualifies",
+    "groups_total", "shift_status", "continuity_status", "reason_status", "source_count", "built_at"
+  ],
+  "properties": {
+    "customer_id": {"type": "string", "x-group": "key", "description": "Resolved customer id (customer_registry)."},
+    "use_case": {"type": "string", "enum": ["HS01", "HS02", "HS03", "HS04", "HS05", "HS06", "HS07", "HS08", "HS09", "HS10"], "x-group": "key", "description": "Hidden Signal use case."},
+    "as_of_date": {"type": "string", "format": "date", "x-group": "key", "description": "Snapshot date (signal model as_of_date)."},
+
+    "use_case_name": {"type": "string", "x-group": "use case", "x-source": "use_case_catalog.name", "description": "e.g. Indulgence is being renegotiated."},
+    "signal_type": {"type": "string", "x-group": "use case", "x-source": "use_case_catalog.signal_type", "description": "e.g. Unresolved tension, Routine or occasion shift."},
+    "understanding_need": {"type": "string", "x-group": "use case", "x-source": "use_case_catalog.understanding_need + _name", "description": "Understanding Need code and name, e.g. UN06 Values Alignment."},
+    "brand_act": {"type": "string", "x-group": "use case", "x-source": "use_case_catalog.brand_act + _name", "description": "Brand Act code and name, e.g. AU02 Permission Granting."},
+
+    "fit_level": {"type": "string", "enum": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "X"], "x-group": "verdict", "x-source": "use_case_levels.py", "description": "1 = best fit. 1-4 member, 5-6 candidate, 7 two groups, 8-9 one group, 10 none, X excluded by a disqualifier."},
+    "fit_band": {"type": "string", "enum": ["member", "candidate", "partial", "one_group", "none", "excluded"], "x-group": "verdict", "description": "The definition band the level sits in."},
+    "fit_tier": {"type": "string", "enum": ["strong", "good", "possible", "weak", "not_a_fit"], "x-group": "verdict", "x-source": "use_case_levels.json tier", "description": "Plain-language tier of the level (1-2 strong, 3-4 good, 5-6 possible, 7-9 weak, 10/X not a fit)."},
+    "status": {"type": "string", "enum": ["supported", "partial", "counter", "none"], "x-group": "verdict", "description": "Golden status, as customer_360.hsNN_status today (member = supported, candidate = partial, excluded = counter)."},
+    "qualifies": {"type": "boolean", "x-group": "verdict", "description": "Every must-have group met and no disqualifier."},
+
+    "evidence_score": {"type": "number", "minimum": 0, "maximum": 100, "x-group": "grade", "description": "Orders customers within a band: depth + breadth + quality."},
+    "score_depth": {"type": "number", "minimum": 0, "maximum": 40, "x-group": "grade", "description": "40 x hidden signals fired (must-have 1, strengthener 0.5) / the use case's signals."},
+    "score_breadth": {"type": "number", "minimum": 0, "maximum": 30, "x-group": "grade", "description": "30 x distinct personal sources of the fired signals (capped at 4) / 4."},
+    "score_quality": {"type": "number", "minimum": 0, "maximum": 30, "x-group": "grade", "description": "30 x mean of source kind x identity link confidence x rule strength."},
+    "strength": {"type": "number", "minimum": 0, "maximum": 1, "x-group": "grade", "description": "How far the shift has moved: excess change of the strength indicator (beyond the seasonal median) / its scale, capped at 1. 0 below candidate."},
+    "strength_indicator": {"type": "string", "x-group": "grade", "description": "The indicator that gave the strength, e.g. indulgent_small_pack_share."},
+    "confidence": {"type": "string", "enum": ["high", "medium", "low", ""], "x-group": "grade", "description": "Personal sources agreeing: 3+ high, 2 medium, 1 low, none empty."},
+
+    "groups_total": {"type": "integer", "minimum": 2, "maximum": 3, "x-group": "definition", "description": "Must-have groups on the card."},
+    "groups_met": {"type": "string", "x-group": "definition", "description": "e.g. M1; M3."},
+    "groups_missing": {"type": "string", "x-group": "definition", "description": "e.g. M2."},
+    "missing_group_names": {"type": "string", "x-group": "definition", "x-source": "use_case_definition.json groups", "description": "What is missing, in words: e.g. 'Benefit shift: portion control or balance gaining share of treat buying'. The single most useful column for a reviewer."},
+
+    "shift_status": {"type": "string", "enum": ["met", "not_met", "not_in_definition"], "x-group": "facet: shift", "description": "Did the behaviour that defines the change happen."},
+    "shift_evidence": {"type": "string", "x-group": "facet: shift", "description": "Fired must-have evidence codes of the shift group(s)."},
+    "shift_observed": {"type": "string", "x-group": "facet: shift", "description": "Observed values of every shift evidence item, fired or not."},
+    "continuity_status": {"type": "string", "enum": ["met", "not_met", "not_in_definition"], "x-group": "facet: continuity", "description": "Is what should be kept still kept (category, brand, ritual, engagement)."},
+    "continuity_evidence": {"type": "string", "x-group": "facet: continuity", "description": "Fired must-have evidence codes of the continuity group."},
+    "continuity_observed": {"type": "string", "x-group": "facet: continuity", "description": "Observed values of every continuity evidence item, fired or not."},
+    "reason_status": {"type": "string", "enum": ["met", "not_met", "not_in_definition"], "x-group": "facet: reason", "description": "Is there an explanation from the customer's own world: declared preference, question to care, content read, life event."},
+    "reason_evidence": {"type": "string", "x-group": "facet: reason", "description": "Fired must-have evidence codes of the reason group(s)."},
+    "reason_observed": {"type": "string", "x-group": "facet: reason", "description": "Observed values of every reason evidence item, fired or not."},
+
+    "strengtheners_fired": {"type": "string", "x-group": "support", "description": "Strengthener evidence that fired (adds to depth, never decides the band)."},
+
+    "disqualifiers_fired": {"type": "string", "x-group": "guard", "description": "Disqualifier codes that fired, e.g. HS09_COUNTER_TREATS_CONTINUE (today customer_360 only says 'true')."},
+    "guard_type": {"type": "string", "enum": ["contradicts", "not_applicable", ""], "x-group": "guard", "description": "contradicts = the shift happened but a guard explains it another way; not_applicable = the shift did not happen, so the use case does not describe the customer. Empty when no disqualifier fired."},
+
+    "sources_fired": {"type": "string", "x-group": "sources", "description": "Personal sources of the fired signals: orders; web; care; profile; identity."},
+    "source_count": {"type": "integer", "minimum": 0, "maximum": 5, "x-group": "sources", "description": "Number of sources_fired. Convergence across sources is what separates a signal from noise."},
+    "signals_fired": {"type": "string", "pattern": "^[0-9]+/[0-9]+$", "x-group": "sources", "description": "Hidden signals fired / available, e.g. 5/9."},
+
+    "context_evidence": {"type": "string", "x-group": "context", "description": "Market and social context evidence that holds for the customer's market (never personal)."},
+    "has_market_tailwind": {"type": "boolean", "x-group": "context", "description": "At least one context item holds: the market is moving the same way."},
+
+    "is_primary_reading": {"type": "boolean", "x-group": "need state", "x-source": "customer_need_state.primary_use_case", "description": "This use case is the customer's primary need state."},
+    "is_alternative_reading": {"type": "boolean", "x-group": "need state", "x-source": "customer_need_state.alternative_use_case", "description": "This use case is the credible alternative."},
+    "neighbour_use_cases": {"type": "string", "x-group": "need state", "x-source": "use_case_definition.json neighbours", "description": "Use cases this reading is easily confused with, that are also partial or better for the customer."},
+
+    "in_audience": {"type": "boolean", "x-group": "activation", "description": "Member of the use case's audience (customer_audience)."},
+    "audience_id": {"type": "string", "x-group": "activation", "description": "Audience id when in_audience."},
+
+    "first_detected_as_of": {"type": "string", "format": "date", "x-group": "time", "description": "First snapshot at which the level reached 1-7 (needs history)."},
+    "runs_detected": {"type": "integer", "minimum": 0, "x-group": "time", "description": "Consecutive snapshots at levels 1-7, this one included: persistence."},
+    "previous_fit_level": {"type": "string", "x-group": "time", "description": "Fit level at the previous snapshot."},
+    "fit_level_change": {"type": "string", "enum": ["improved", "worsened", "same", "new"], "x-group": "time", "description": "Movement since the previous snapshot."},
+
+    "level_reason": {"type": "string", "x-group": "explanation", "description": "One readable line, e.g. 'level 7: 2 of 3 groups (continuity, reason); shift not met: pack mix moved the other way; 3 sources; market tailwind'."},
+    "rule_version": {"type": "string", "x-group": "lineage", "description": "Version of the definition card and level rules used."},
+    "built_at": {"type": "string", "format": "date-time", "x-group": "lineage", "description": "Build timestamp."}
+  },
+  "x-example": {
+    "customer_id": "cus_27e4c566802c5eaeb67dad819439d0d6",
+    "use_case": "HS01",
+    "fit_level": "7",
+    "fit_band": "partial",
+    "fit_tier": "weak",
+    "status": "partial",
+    "groups_met": "M1; M3",
+    "groups_missing": "M2",
+    "missing_group_names": "Benefit shift: portion control or balance gaining share of treat buying (benefit response)",
+    "shift_status": "not_met",
+    "shift_observed": "HS01_ORD_PACK_MIX: change(indulgent_small_pack_share)=-0.6824 | HS01_ORD_CO_PURCHASE: change(indulgent_with_bfy_share)=0.0",
+    "continuity_status": "met",
+    "continuity_evidence": "HS01_ORD_CATEGORY_KEPT",
+    "continuity_observed": "HS01_ORD_CATEGORY_KEPT: baseline(indulgent_units)=6.0; window(indulgent_orders)=5.0; window(indulgent_units)=5.0",
+    "reason_status": "met",
+    "reason_evidence": "HS01_CARE_PORTION_QUESTIONS",
+    "strengtheners_fired": "HS01_WEB_QUESTIONS; HS01_WEB_UNSETTLED_RETURNS; HS01_ORD_CONTINUED_TREATS",
+    "disqualifiers_fired": "",
+    "guard_type": "",
+    "sources_fired": "orders; web; care",
+    "source_count": 3,
+    "signals_fired": "5/9",
+    "context_evidence": "HS01_MARKET_BALANCE_RISING; HS01_SOCIAL_BALANCE_TALK",
+    "has_market_tailwind": true,
+    "neighbour_use_cases": "HS06",
+    "level_reason": "level 7: 2 of 3 groups (continuity, reason); shift not met: pack mix moved the other way; 3 sources; market tailwind"
+  }
+}
