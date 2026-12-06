@@ -220,9 +220,11 @@ def load_records(m, report):
     if "source_schema" in m:
         return load_harmonized(json.loads((ROOT / m["source_schema"]).read_text(encoding="utf-8")))
     contract = json.loads((ROOT / m["source_contract"]).read_text(encoding="utf-8"))
-    raw_dir = ROOT / "data" / "raw" / Path(m["source_contract"]).parent.relative_to("data_model/data_schema/raw")
-    stem = contract["x-file-pattern"].split("<")[0]
-    path = sorted(raw_dir.glob(stem + "[0-9]*"))[-1]
+    stem = contract["x-file-pattern"].split("<")[0]       # any folder under data/raw (as the Glue notebook reads S3)
+    found = sorted((p for p in (ROOT / "data" / "raw").rglob(stem + "[0-9]*") if as_of_date(contract, p)), key=lambda p: p.name)
+    if not found:
+        raise SystemExit(f"no raw file {contract['x-file-pattern']} under data/raw")
+    path = found[-1]
     repairs = {r["type"]: r for r in contract.get("x-repairs", [])}
     if path.suffix == ".csv":
         with path.open(encoding="utf-8-sig", newline="") as f:

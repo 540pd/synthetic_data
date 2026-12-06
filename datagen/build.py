@@ -38,8 +38,7 @@ def build(only: list[str] | None = None, quiet: bool = False):
     written = emit.write_all(cfg, users)
     problems = {}
     for dataset, (path, n) in written.items():
-        folder, _ = emit.SOURCES[dataset]
-        problems[dataset] = check_file(emit.RAW / folder / f"{dataset}.schema.json", path)
+        problems[dataset] = check_file(emit.contract_path(dataset), path)
     if not quiet:
         print(f"extract {cfg.extract_date} (data through {cfg.data_through}); phases: "
               + ", ".join(f"{k} {v[0]}..{v[1]} = {cfg.months(k)[0][0]:%Y-%m}..{cfg.months(k)[-1][1]:%Y-%m-%d}" for k, v in cfg.phases.items()))

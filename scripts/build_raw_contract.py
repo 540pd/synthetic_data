@@ -272,7 +272,7 @@ def flatten(rec, kv_paths, prefix=""):
 
 
 def load_sample(ext):
-    files = sorted((SAMPLE / ext["raw_path"]).glob(ext["file_pattern"].split("<")[0] + "[0-9]*"))  # digit: salesforce_order_ must not match salesforce_order_item_
+    files = sorted(SAMPLE.rglob(ext["file_pattern"].split("<")[0] + "[0-9]*"), key=lambda p: p.name)  # digit: salesforce_order_ must not match salesforce_order_item_; any folder
     if not files:
         return None, None
     p = files[-1]

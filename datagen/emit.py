@@ -22,8 +22,8 @@ SEED = REPO / "data/seed"
 SOURCES = {  # dataset -> (raw folder, file name builder)
     "contact": ("consumer/user_management/salesforce/user_directory", lambda d: f"contact_{d:%y%m%d}_1.csv"),
     "salesforce_user": ("consumer/user_management/salesforce/user_directory", lambda d: f"salesforce_user_{d:%y%m%d}_1.json"),
-    "salesforce_product": ("commercial/commerce/salesforce/product_catalog", lambda d: f"salesforce_product_{d:%Y%m%d}_1.csv"),
-    "product_claim": ("commercial/commerce/salesforce/product_catalog", lambda d: f"product_claim_{d:%Y%m%d}_1.csv"),
+    "salesforce_product": ("commercial/commerce/product/product_catalog", lambda d: f"salesforce_product_{d:%Y%m%d}_1.csv"),
+    "product_claim": ("commercial/commerce/product/product_claim", lambda d: f"product_claim_{d:%Y%m%d}_1.csv"),
     "salesforce_order": ("commercial/commerce/salesforce/order_management", lambda d: f"salesforce_order_{d:%Y%m%d}_1.csv"),
     "salesforce_order_item": ("commercial/commerce/salesforce/order_management", lambda d: f"salesforce_order_item_{d:%Y%m%d}_1.csv"),
     "clickstream_events": ("consumer/digital_engagement/web_analytics/web_behavior", lambda d: f"clickstream_events_{d:%Y%m%d}_1.ndjson"),
@@ -36,9 +36,18 @@ sfdt = lambda dt: dt.strftime("%Y-%m-%d %H:%M:%S.000000 UTC") if dt else None
 money = lambda x: f"{x:.2f}"
 
 
+# raw contract folder where it differs from the raw data folder (product files land in product/, contracts stay put)
+CONTRACT_FOLDER = {"salesforce_product": "commercial/commerce/salesforce/product_catalog",
+                   "product_claim": "commercial/commerce/salesforce/product_catalog"}
+
+
+def contract_path(dataset: str) -> Path:
+    folder = CONTRACT_FOLDER.get(dataset) or SOURCES[dataset][0]
+    return RAW / folder / f"{dataset}.schema.json"
+
+
 def columns(dataset: str) -> list[str]:
-    folder, _ = SOURCES[dataset]
-    return json.loads((RAW / folder / f"{dataset}.schema.json").read_text(encoding="utf-8"))["x-column-order"]
+    return json.loads(contract_path(dataset).read_text(encoding="utf-8"))["x-column-order"]
 
 
 def out_path(cfg: Config, dataset: str) -> Path:
