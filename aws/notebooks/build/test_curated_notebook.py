@@ -11,6 +11,7 @@ layout = {   # S3 key under test/harmonized/ (as the harmonized notebook writes 
     "commercial/commerce/salesforce/order_items/salesforce_order_item_20261124_1.csv": "commercial/commerce/salesforce/order_management/salesforce_order_item.csv",
     "commercial/commerce/salesforce/order_management/salesforce_order_20261124_1.csv": "commercial/commerce/salesforce/order_management/salesforce_order.csv",
     "commercial/commerce/salesforce/product_catalog/salesforce_product_20261124_1.csv": "commercial/commerce/salesforce/product_catalog/salesforce_product.csv",
+    "commercial/commerce/salesforce/product_catalog/product_claim_20261124_1.csv": "commercial/commerce/salesforce/product_catalog/product_claim.csv",
     "consumer/digital_engagement/web_analytics/web_behavior/clickstream_events_20261124_1.csv": "consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.csv",
     "consumer/user_management/salesforce/contact_directory/contact_261124_1.csv": "consumer/user_management/salesforce/user_directory/contact.csv",
     "consumer/user_management/salesforce/user_directory/salesforce_user_261124_1.csv": "consumer/user_management/salesforce/user_directory/salesforce_user.csv",
@@ -46,10 +47,12 @@ g = {}
 for c in cells[1:-1]:
     exec(compile("".join(c["source"]), "cell", "exec"), g)
 
+# built by repo scripts, not by this notebook: build_curated_benefit.py, build_curated_use_case_map.py
+NOT_NOTEBOOK = {"commerce/product_benefit", "reference/benefit_lookup", "use_case/customer_use_case_map"}
 ok, n = True, 0
 for ref in sorted((REPO / "data" / "curated").glob("*/*.csv")):
     dom, ent = ref.parent.name, ref.stem
-    if dom in ("signals",):
+    if dom in ("signals",) or f"{dom}/{ent}" in NOT_NOTEBOOK:
         continue
     got = fake / "test" / "curated" / dom / f"{ent}.csv"
     same = got.exists() and got.read_bytes() == ref.read_bytes()
@@ -57,3 +60,4 @@ for ref in sorted((REPO / "data" / "curated").glob("*/*.csv")):
     n += 1
     print("SAME " if same else "DIFF ", f"{dom}/{ent}")
 print(f"ALL {n} IDENTICAL" if ok else "MISMATCH")
+sys.exit(0 if ok else 1)
