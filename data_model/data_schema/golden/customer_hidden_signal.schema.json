@@ -1,0 +1,692 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customer_hidden_signal",
+  "description": "One row per customer per Hidden Signal use case: the graded verdict (fit level, status, strength, confidence) with the reading behind it - what shifts, what holds (continuity), why (reason) - plus guards, sources, market context, need-state and audience links, and persistence across snapshots.",
+  "x-schema-kind": "golden",
+  "x-layer": "golden",
+  "x-model-version": "0.1.0",
+  "x-file": "data/golden/customer_hidden_signal.csv",
+  "x-grain": "one row per customer_id per use_case per as_of_date",
+  "x-primary-key": [
+    "customer_id",
+    "use_case",
+    "as_of_date"
+  ],
+  "x-source-tables": [
+    "curated.signals.hs_customer_evidence",
+    "curated.signals.customer_signal_change",
+    "curated.customer.customer_identity_map",
+    "golden.customer_360",
+    "golden.customer_need_state",
+    "golden.customer_audience",
+    "data_model/signal_model/hs_evidence_catalog.csv",
+    "data_model/signal_model/use_case_definition.json",
+    "data_model/signal_model/use_case_levels.json",
+    "data_model/signal_model/use_case_catalog.csv"
+  ],
+  "x-parameters": {
+    "as_of_date": "same as the signal model (data_model/signal_model/tables.json)",
+    "window": "same window and baseline as the signal model",
+    "valid_order": "sales_order with order_status <> 'cancelled'"
+  },
+  "x-conventions": {
+    "survivorship": "Per attribute: source priority (Contact > User lowercase block > web), then most recent, then most complete; profile_source and profile_source_record_id record the winning record.",
+    "consent_gate": "Reachability is usable for activation only when the matching consent is opt_in; 'unknown' is not consent.",
+    "anonymous_customers": "Anonymous customers (browser-anchored) keep a customer_360 row but are never activatable.",
+    "snapshots": "One row per customer per as_of_date; earlier snapshots are kept by appending (pending the history decision).",
+    "pii": "Direct identifiers are flagged x-pii = direct so a masked view can hide them.",
+    "hs_status": "per use case: counter = any counter-evidence supports; supported = core web AND core orders evidence support (evidence_strength from hs_evidence_catalog); partial = any core evidence; none = supporting evidence only, or none",
+    "need_state": "Candidates = use cases with status supported or partial (counter rules a reading out). score = 2 x core + supporting evidence. Primary = best candidate (supported before partial, then score, then core count). Alternative = next candidate with at least one core web evidence item of its own (order changes are often shared between readings; content tells them apart). Confidence: high = primary supported, no credible alternative; medium = primary supported, alternative partial; low = two supported readings (ambiguous) or primary only partial; none = no candidate.",
+    "audience_gate": "An audience takes a customer only when its status column matches AND customer_need_state names that use case as primary with confidence high or medium; ambiguous customers wait until one reading dominates.",
+    "hidden_signal": "customer_hidden_signal: one row per customer x use case. Facets: every must-have group of a definition card is shift, continuity or reason (use_case_definition.json facets); a facet is met when one of its groups is; *_observed shows every must-have's observed value, fired or not. guard_type: when a disqualifier fired, contradicts if the shift is met (the change happened and a guard explains it another way), else not_applicable. Fit level as data/use_case (scripts/use_case_levels.py grade). Lists are '; '-separated codes; empty = null. Persistence: first_detected_as_of, runs_detected and previous_fit_level carry over from the previous snapshot with an earlier as_of_date."
+  },
+  "x-column-order": [
+    "customer_id",
+    "use_case",
+    "as_of_date",
+    "use_case_name",
+    "signal_type",
+    "understanding_need",
+    "brand_act",
+    "fit_level",
+    "fit_band",
+    "fit_tier",
+    "status",
+    "qualifies",
+    "evidence_score",
+    "score_depth",
+    "score_breadth",
+    "score_quality",
+    "strength",
+    "strength_indicator",
+    "confidence",
+    "groups_total",
+    "groups_met",
+    "groups_missing",
+    "missing_group_names",
+    "shift_status",
+    "shift_evidence",
+    "shift_observed",
+    "continuity_status",
+    "continuity_evidence",
+    "continuity_observed",
+    "reason_status",
+    "reason_evidence",
+    "reason_observed",
+    "strengtheners_fired",
+    "disqualifiers_fired",
+    "guard_type",
+    "sources_fired",
+    "source_count",
+    "signals_fired",
+    "context_evidence",
+    "has_market_tailwind",
+    "is_primary_reading",
+    "is_alternative_reading",
+    "neighbour_use_cases",
+    "in_audience",
+    "audience_id",
+    "first_detected_as_of",
+    "runs_detected",
+    "previous_fit_level",
+    "fit_level_change",
+    "level_reason",
+    "rule_version",
+    "built_at"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "customer_id",
+    "use_case",
+    "as_of_date",
+    "use_case_name",
+    "signal_type",
+    "understanding_need",
+    "brand_act",
+    "fit_level",
+    "fit_band",
+    "fit_tier",
+    "status",
+    "qualifies",
+    "evidence_score",
+    "score_depth",
+    "score_breadth",
+    "score_quality",
+    "strength",
+    "groups_total",
+    "shift_status",
+    "continuity_status",
+    "reason_status",
+    "source_count",
+    "signals_fired",
+    "has_market_tailwind",
+    "is_primary_reading",
+    "is_alternative_reading",
+    "in_audience",
+    "runs_detected",
+    "fit_level_change",
+    "level_reason",
+    "rule_version",
+    "built_at"
+  ],
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "description": "Resolved customer id (customer_registry).",
+      "x-derivation": "from customer_registry: Every known and anonymous customer.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "key"
+    },
+    "use_case": {
+      "type": "string",
+      "enum": [
+        "HS01",
+        "HS02",
+        "HS03",
+        "HS04",
+        "HS05",
+        "HS06",
+        "HS07",
+        "HS08",
+        "HS09",
+        "HS10"
+      ],
+      "description": "Hidden Signal use case.",
+      "x-derivation": "from use_case_catalog: Every use case in the catalogue.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "key"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Snapshot date (signal model as_of_date).",
+      "x-derivation": "from signal model parameter as_of_date: Snapshot date of the build.",
+      "x-golden-type": "date",
+      "x-pii": "none",
+      "x-group": "key"
+    },
+    "use_case_name": {
+      "type": "string",
+      "description": "e.g. Indulgence is being renegotiated.",
+      "x-derivation": "from use_case_catalog: Copied.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "use case"
+    },
+    "signal_type": {
+      "type": "string",
+      "description": "e.g. Unresolved tension, Routine or occasion shift.",
+      "x-derivation": "from use_case_catalog: Copied.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "use case"
+    },
+    "understanding_need": {
+      "type": "string",
+      "description": "Understanding Need code and name, e.g. UN06 Values Alignment.",
+      "x-derivation": "from use_case_catalog: Code and name, e.g. UN06 Values Alignment.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "use case"
+    },
+    "brand_act": {
+      "type": "string",
+      "description": "Brand Act code and name, e.g. AU02 Permission Granting.",
+      "x-derivation": "from use_case_catalog: Code and name, e.g. AU02 Permission Granting.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "use case"
+    },
+    "fit_level": {
+      "type": "string",
+      "enum": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "X"
+      ],
+      "description": "1 = best fit. 1-4 member, 5-6 candidate, 7 two groups, 8-9 one group, 10 none, X excluded by a disqualifier.",
+      "x-derivation": "from use_case_levels.py: Band from the definition card (a supported neighbour turns a candidate into weak), evidence score within the band (use_case_levels.json).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "verdict"
+    },
+    "fit_band": {
+      "type": "string",
+      "enum": [
+        "member",
+        "candidate",
+        "partial",
+        "one_group",
+        "none",
+        "excluded"
+      ],
+      "description": "The definition band the level sits in.",
+      "x-derivation": "from derived: 1-4 member, 5-6 candidate, 7 partial, 8-9 one_group, 10 none, X excluded.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "verdict"
+    },
+    "fit_tier": {
+      "type": "string",
+      "enum": [
+        "strong",
+        "good",
+        "possible",
+        "weak",
+        "not_a_fit"
+      ],
+      "description": "Plain-language tier of the level (1-2 strong, 3-4 good, 5-6 possible, 7-9 weak, 10/X not a fit).",
+      "x-derivation": "from use_case_levels.json: use_case_levels.json tier of the level.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "verdict"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "supported",
+        "partial",
+        "counter",
+        "none"
+      ],
+      "description": "Golden status, as customer_360.hsNN_status today (member = supported, candidate = partial, excluded = counter).",
+      "x-derivation": "from use_case_definition.py: Same value as customer_360.<use case>_status.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "verdict"
+    },
+    "qualifies": {
+      "type": "boolean",
+      "description": "Every must-have group met and no disqualifier.",
+      "x-derivation": "from use_case_definition.py: Every must-have group met and no disqualifier.",
+      "x-golden-type": "boolean",
+      "x-pii": "none",
+      "x-group": "verdict"
+    },
+    "evidence_score": {
+      "type": "number",
+      "description": "Orders customers within a band: depth + breadth + quality.",
+      "x-derivation": "from use_case_levels.py: depth + breadth + quality; 0 when no hidden signal fired.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "grade"
+    },
+    "score_depth": {
+      "type": "number",
+      "description": "40 x hidden signals fired (must-have 1, strengthener 0.5) / the use case's signals.",
+      "x-derivation": "from use_case_levels.py: 40 x weighted hidden signals fired / available.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "grade"
+    },
+    "score_breadth": {
+      "type": "number",
+      "description": "30 x distinct personal sources of the fired signals (capped at 4) / 4.",
+      "x-derivation": "from use_case_levels.py: 30 x distinct personal sources (cap 4) / 4.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "grade"
+    },
+    "score_quality": {
+      "type": "number",
+      "description": "30 x mean of source kind x identity link confidence x rule strength.",
+      "x-derivation": "from use_case_levels.py: 30 x mean of source kind x identity link x rule strength.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "grade"
+    },
+    "strength": {
+      "type": "number",
+      "description": "How far the shift has moved: excess change of the strength indicator (beyond the seasonal median) / its scale, capped at 1. 0 below candidate.",
+      "x-derivation": "from use_case_definition.py: Excess change of the strength indicator / its scale, capped at 1; 0 below candidate.",
+      "x-golden-type": "number",
+      "x-pii": "none",
+      "x-group": "grade"
+    },
+    "strength_indicator": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "The indicator that gave the strength, e.g. indulgent_small_pack_share.",
+      "x-derivation": "from use_case_definition.json: The strength indicator with the largest scaled change; null when strength is 0.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "grade"
+    },
+    "confidence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        null
+      ],
+      "description": "Personal sources agreeing: 3+ high, 2 medium, 1 low, none empty.",
+      "x-derivation": "from use_case_definition.py: Member or candidate only: 3+ personal sources high, 2 medium, 1 low.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "grade"
+    },
+    "groups_total": {
+      "type": "integer",
+      "description": "Must-have groups on the card.",
+      "x-derivation": "from hs_evidence_catalog: Must-have groups on the card.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "definition"
+    },
+    "groups_met": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "e.g. M1; M3.",
+      "x-derivation": "from use_case_definition.py: Groups with a fired must-have.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "definition"
+    },
+    "groups_missing": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "e.g. M2.",
+      "x-derivation": "from use_case_definition.py: Groups with no fired must-have.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "definition"
+    },
+    "missing_group_names": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "What is missing, in words: e.g. 'Benefit shift: portion control or balance gaining share of treat buying'. The single most useful column for a reviewer.",
+      "x-derivation": "from use_case_definition.json: Names of the missing groups, ' | ' separated.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "definition"
+    },
+    "shift_status": {
+      "type": "string",
+      "enum": [
+        "met",
+        "not_met",
+        "not_in_definition"
+      ],
+      "description": "Did the behaviour that defines the change happen.",
+      "x-derivation": "from use_case_definition.json facets: met when a shift group is met; not_in_definition when the card has no shift group.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "facet: shift"
+    },
+    "shift_evidence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Fired must-have evidence codes of the shift group(s).",
+      "x-derivation": "from hs_customer_evidence: Fired must-have codes of the shift group(s).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "facet: shift"
+    },
+    "shift_observed": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Observed values of every shift evidence item, fired or not.",
+      "x-derivation": "from hs_customer_evidence: 'code: observed_value' of every must-have of the shift group(s), fired or not, ' | ' separated.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "facet: shift"
+    },
+    "continuity_status": {
+      "type": "string",
+      "enum": [
+        "met",
+        "not_met",
+        "not_in_definition"
+      ],
+      "description": "Is what should be kept still kept (category, brand, ritual, engagement).",
+      "x-derivation": "from use_case_definition.json facets: met when a continuity group is met; not_in_definition when the card has no continuity group.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "facet: continuity"
+    },
+    "continuity_evidence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Fired must-have evidence codes of the continuity group.",
+      "x-derivation": "from hs_customer_evidence: Fired must-have codes of the continuity group(s).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "facet: continuity"
+    },
+    "continuity_observed": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Observed values of every continuity evidence item, fired or not.",
+      "x-derivation": "from hs_customer_evidence: 'code: observed_value' of every must-have of the continuity group(s), fired or not, ' | ' separated.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "facet: continuity"
+    },
+    "reason_status": {
+      "type": "string",
+      "enum": [
+        "met",
+        "not_met",
+        "not_in_definition"
+      ],
+      "description": "Is there an explanation from the customer's own world: declared preference, question to care, content read, life event.",
+      "x-derivation": "from use_case_definition.json facets: met when a reason group is met; not_in_definition when the card has no reason group.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "facet: reason"
+    },
+    "reason_evidence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Fired must-have evidence codes of the reason group(s).",
+      "x-derivation": "from hs_customer_evidence: Fired must-have codes of the reason group(s).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "facet: reason"
+    },
+    "reason_observed": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Observed values of every reason evidence item, fired or not.",
+      "x-derivation": "from hs_customer_evidence: 'code: observed_value' of every must-have of the reason group(s), fired or not, ' | ' separated.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "facet: reason"
+    },
+    "strengtheners_fired": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Strengthener evidence that fired (adds to depth, never decides the band).",
+      "x-derivation": "from use_case_definition.py: Fired strengthener codes.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "support"
+    },
+    "disqualifiers_fired": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Disqualifier codes that fired, e.g. HS09_COUNTER_TREATS_CONTINUE (today customer_360 only says 'true').",
+      "x-derivation": "from use_case_definition.py: Fired disqualifier codes.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "guard"
+    },
+    "guard_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "contradicts",
+        "not_applicable",
+        null
+      ],
+      "description": "contradicts = the shift happened but a guard explains it another way; not_applicable = the shift did not happen, so the use case does not describe the customer. Empty when no disqualifier fired.",
+      "x-derivation": "from derived: Disqualifier fired: contradicts when the shift is met, else not_applicable.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "guard"
+    },
+    "sources_fired": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Personal sources of the fired signals: orders; web; care; profile; identity.",
+      "x-derivation": "from use_case_levels.py: Personal sources of the fired hidden signals.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "sources"
+    },
+    "source_count": {
+      "type": "integer",
+      "description": "Number of sources_fired. Convergence across sources is what separates a signal from noise.",
+      "x-derivation": "from use_case_levels.py: Number of sources_fired.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "sources"
+    },
+    "signals_fired": {
+      "type": "string",
+      "description": "Hidden signals fired / available, e.g. 5/9.",
+      "x-derivation": "from use_case_levels.py: Hidden signals fired / available.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "sources"
+    },
+    "context_evidence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Market and social context evidence that holds for the customer's market (never personal).",
+      "x-derivation": "from use_case_definition.py: Fired market and social context codes.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "context"
+    },
+    "has_market_tailwind": {
+      "type": "boolean",
+      "description": "At least one context item holds: the market is moving the same way.",
+      "x-derivation": "from derived: True when any context evidence fired.",
+      "x-golden-type": "boolean",
+      "x-pii": "none",
+      "x-group": "context"
+    },
+    "is_primary_reading": {
+      "type": "boolean",
+      "description": "This use case is the customer's primary need state.",
+      "x-derivation": "from customer_need_state: Primary need state is this use case.",
+      "x-golden-type": "boolean",
+      "x-pii": "none",
+      "x-group": "need state"
+    },
+    "is_alternative_reading": {
+      "type": "boolean",
+      "description": "This use case is the credible alternative.",
+      "x-derivation": "from customer_need_state: Alternative reading is this use case.",
+      "x-golden-type": "boolean",
+      "x-pii": "none",
+      "x-group": "need state"
+    },
+    "neighbour_use_cases": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Use cases this reading is easily confused with, that are also partial or better for the customer.",
+      "x-derivation": "from use_case_definition.json neighbours: Neighbours of the use case the customer is supported for.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "need state"
+    },
+    "in_audience": {
+      "type": "boolean",
+      "description": "Member of the use case's audience (customer_audience).",
+      "x-derivation": "from customer_audience: In the use case's audience.",
+      "x-golden-type": "boolean",
+      "x-pii": "none",
+      "x-group": "activation"
+    },
+    "audience_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Audience id when in_audience.",
+      "x-derivation": "from customer_audience: Audience id when in_audience.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "activation"
+    },
+    "first_detected_as_of": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "First snapshot at which the level reached 1-7 (needs history).",
+      "x-derivation": "from previous customer_hidden_signal: Earliest snapshot with level 1-7: carried from the previous run, else this as_of_date when the level is 1-7.",
+      "x-golden-type": "date",
+      "x-pii": "none",
+      "x-group": "time"
+    },
+    "runs_detected": {
+      "type": "integer",
+      "description": "Consecutive snapshots at levels 1-7, this one included: persistence.",
+      "x-derivation": "from previous customer_hidden_signal: Consecutive snapshots with level 1-7, this one included; 0 when not detected.",
+      "x-golden-type": "integer",
+      "x-pii": "none",
+      "x-group": "time"
+    },
+    "previous_fit_level": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Fit level at the previous snapshot.",
+      "x-derivation": "from previous customer_hidden_signal: Level in the previous snapshot (an earlier as_of_date); null on the first run.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "time"
+    },
+    "fit_level_change": {
+      "type": "string",
+      "enum": [
+        "improved",
+        "worsened",
+        "same",
+        "new"
+      ],
+      "description": "Movement since the previous snapshot.",
+      "x-derivation": "from derived: improved / worsened / same against the previous level (X ranks below 10); new without one.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "time"
+    },
+    "level_reason": {
+      "type": "string",
+      "description": "One readable line, e.g. 'level 7: 2 of 3 groups (continuity, reason); shift not met: pack mix moved the other way; 3 sources; market tailwind'.",
+      "x-derivation": "from derived: One readable line: level, facets, what is missing, guard, sources, context.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "explanation"
+    },
+    "rule_version": {
+      "type": "string",
+      "description": "Version of the definition card and level rules used.",
+      "x-derivation": "from audiences.csv: Rule version of the use case (audiences.csv).",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "lineage"
+    },
+    "built_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Build timestamp.",
+      "x-derivation": "from derived: End of the as_of_date.",
+      "x-golden-type": "datetime",
+      "x-pii": "none",
+      "x-group": "lineage"
+    }
+  }
+}

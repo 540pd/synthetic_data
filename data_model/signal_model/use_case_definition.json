@@ -1,5 +1,5 @@
 {
-  "description": "Parameters of definition-driven use cases (scripts/use_case_definition.py). Rules and their roles are in hs_evidence_catalog.csv (definition_role, definition_group); this file holds what is not a rule. Fixed before tuning (Golden Signal Brief section 5).",
+  "description": "Parameters of definition-driven use cases (scripts/use_case_definition.py). Rules and their roles are in hs_evidence_catalog.csv (definition_role, definition_group); this file holds what is not a rule. Fixed before tuning (Golden Signal Brief section 5). facets: each must-have group's decoding facet - shift (the behaviour that changes), continuity (what is kept) or reason (what explains it); golden customer_hidden_signal reads the evidence by facet.",
   "personal_sources": [
     "orders",
     "web",
@@ -13,6 +13,11 @@
       "M1": "Category kept: still buying treats (category response)",
       "M2": "Benefit shift: portion control or balance gaining share of treat buying (benefit response)",
       "M3": "Corroboration from a non-order personal source: web, care or declared preference"
+    },
+    "facets": {
+      "M1": "continuity",
+      "M2": "shift",
+      "M3": "reason"
     },
     "strength_indicators": {
       "indulgent_small_pack_share": 0.6,
@@ -35,6 +40,11 @@
       "M2": "Ritual brand kept in another format (brand engagement holds)",
       "M3": "Meaning still valued: occasion (lifestyle) engagement holds, or care describes a changed use context"
     },
+    "facets": {
+      "M1": "shift",
+      "M2": "continuity",
+      "M3": "reason"
+    },
     "strength_indicators": {
       "family_pack_orders": -3
     },
@@ -53,6 +63,11 @@
       "M2": "Product side open: exploratory purchases across products, no repeat (brand / product not settled)",
       "M3": "Self-identification: declares the routine, became a known customer from anonymous interest, or asks first-person how-to questions"
     },
+    "facets": {
+      "M1": "shift",
+      "M2": "shift",
+      "M3": "reason"
+    },
     "strength_indicators": {
       "self_care_weeks": 6
     },
@@ -69,6 +84,11 @@
       "M1": "Value in the basket: the sourcing claim's share of units rises (product / product type response with the benefit)",
       "M2": "Routine kept: orders hold and spend is not falling (category response)",
       "M3": "Values engagement: sourcing content, a sourcing question to care, or sustainability declared (lifestyle / benefit response)"
+    },
+    "facets": {
+      "M1": "shift",
+      "M2": "continuity",
+      "M3": "reason"
     },
     "candidate_groups": [
       "M1",
@@ -91,6 +111,11 @@
       "M1": "Favourite bought less, still bought (category response)",
       "M2": "Benefit and lifestyle engagement hold: treat and occasion content at least 75% of the baseline (raw views)",
       "M3": "Reconsidering, not leaving: a complaint or question to care about the favourite, or its products viewed without buying"
+    },
+    "facets": {
+      "M1": "shift",
+      "M2": "continuity",
+      "M3": "reason"
     },
     "candidate_groups": [
       "M1",
@@ -116,6 +141,11 @@
       "M2": "The niche is taken up: better-for-you products new and bought in 2+ of their own orders",
       "M3": "Seeking validation privately: question searches, a question to care about the product, or low sugar / high protein declared"
     },
+    "facets": {
+      "M1": "reason",
+      "M2": "shift",
+      "M3": "reason"
+    },
     "candidate_groups": [
       "M1",
       "M2"
@@ -138,6 +168,11 @@
       "M1": "Lifestyle shift around the ritual: recipe and gifting content new or rising",
       "M2": "The ritual's claims change: compatibility (free of contains claims), convenience formats, or price per unit",
       "M3": "The ritual is kept in its category: treat orders hold"
+    },
+    "facets": {
+      "M1": "reason",
+      "M2": "shift",
+      "M3": "continuity"
     },
     "candidate_groups": [
       "M1",
@@ -163,6 +198,11 @@
       "M2": "Brand or lifestyle engagement holds: content views or brand campaign visits at least 75% of the baseline",
       "M3": "Restart, not abandonment: back-to-basics content, a simpler re-entry purchase, or a product question to care"
     },
+    "facets": {
+      "M1": "shift",
+      "M2": "continuity",
+      "M3": "reason"
+    },
     "candidate_groups": [
       "M1",
       "M2"
@@ -185,6 +225,11 @@
       "M2": "Purchase falls: orders at most half of the baseline",
       "M3": "The trade-off is unresolved: comparison visits, trade-off searches, or comparison / price / ingredient questions to care"
     },
+    "facets": {
+      "M1": "continuity",
+      "M2": "shift",
+      "M3": "reason"
+    },
     "candidate_groups": [
       "M1",
       "M2"
@@ -206,6 +251,11 @@
       "M1": "A change in responsibilities: life stage changed, household updated, or a suitability question to care",
       "M2": "The familiar category stays: favourite-category orders at least half of the baseline",
       "M3": "Engagement moves across time or channel: late-night, weekend or app share of orders moves by 0.3"
+    },
+    "facets": {
+      "M1": "reason",
+      "M2": "continuity",
+      "M3": "shift"
     },
     "candidate_groups": [
       "M1",

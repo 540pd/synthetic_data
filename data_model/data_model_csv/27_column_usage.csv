@@ -852,14 +852,14 @@ Curated,customer_content_theme_monthly,sessions_mixing_themes,Analysis only,,,1.
 Curated,customer_content_theme_monthly,sessions_with_theme,Analysis only,,,1.0,,,,,0
 Curated,customer_content_theme_monthly,share_of_content_views,Analysis only,,,1.0,,,,,0
 Curated,customer_content_theme_monthly,signal_theme,Used downstream,,,1.0,,,customer_360.top_content_theme,evidence HS10_WEB_CONTENT_SHIFT; indicator content_mix_shift,3
-Curated,customer_identity_map,as_of_date,Used downstream,,,1.0,,build_curated_signals.py,,,0
-Curated,customer_identity_map,customer_id,Used downstream,,,0.995,,build_curated_signals.py; identity resolution (build_identity.py),,,0
-Curated,customer_identity_map,first_seen_at,Analysis only,,,1.0,,,,,0
+Curated,customer_identity_map,as_of_date,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,,,0
+Curated,customer_identity_map,customer_id,Used downstream,,,0.995,,build_curated_signals.py; build_golden.py; identity resolution (build_identity.py),,,0
+Curated,customer_identity_map,first_seen_at,Used downstream,,,1.0,,build_golden.py,,,0
 Curated,customer_identity_map,id_namespace,Used downstream,,,1.0,,build_curated_signals.py; identity resolution (build_identity.py),,,0
 Curated,customer_identity_map,id_type,Analysis only,,,1.0,,,,,0
 Curated,customer_identity_map,id_value,Used downstream,,,1.0,,build_curated_signals.py; identity resolution (build_identity.py),,,0
 Curated,customer_identity_map,is_anchor,Used downstream,,,1.0,,build_curated_signals.py,,,0
-Curated,customer_identity_map,match_confidence,Analysis only,,,0.995,,,,,0
+Curated,customer_identity_map,match_confidence,Used downstream,,,0.995,,,customer_hidden_signal.fit_level; customer_hidden_signal.score_quality,,2
 Curated,customer_identity_map,match_rule,Used downstream,,,1.0,,identity resolution (build_identity.py),,,0
 Curated,customer_identity_map,observation_count,Analysis only,,,1.0,,,,,0
 Curated,customer_identity_map,observed_in,Analysis only,,,1.0,,,,,0
@@ -914,7 +914,7 @@ Curated,customer_registry,anchor_namespace,Used downstream,,,1.0,,build_golden.p
 Curated,customer_registry,anchor_value,Used downstream,,,1.0,,build_golden.py,customer_360.anchor_value,,1
 Curated,customer_registry,as_of_date,Used downstream,,,1.0,,build_golden.py,,,0
 Curated,customer_registry,browser_count,Used downstream,,,1.0,,build_golden.py,customer_360.browser_count,,1
-Curated,customer_registry,customer_id,Used downstream,,,1.0,,build_golden.py; identity resolution (build_identity.py),customer_360.customer_id,,1
+Curated,customer_registry,customer_id,Used downstream,,,1.0,,build_golden.py; identity resolution (build_identity.py),customer_360.customer_id; customer_hidden_signal.customer_id,,2
 Curated,customer_registry,customer_type,Used downstream,,,1.0,,build_golden.py,customer_360.customer_type,,1
 Curated,customer_registry,first_seen_at,Used downstream,,,1.0,,build_golden.py,customer_360.first_seen_at,,1
 Curated,customer_registry,has_web_login,Used downstream,,,1.0,,build_golden.py,customer_360.has_web_login,,1
@@ -947,7 +947,7 @@ Curated,customer_signal_change,baseline_value,Used downstream,,,0.965,,build_gol
 Curated,customer_signal_change,change,Analysis only,,,0.931,,,,,0
 Curated,customer_signal_change,customer_id,Used downstream,,,1.0,,build_golden.py,customer_features.customer_id,,1
 Curated,customer_signal_change,direction,Used downstream,,,1.0,,build_golden.py,customer_features.abandoned_cart_adds_direction; customer_features.anonymous_session_share_direction; customer_features.app_order_share_direction; customer_features.avg_order_value_direction; customer_features.basket_mix_shift_direction; customer_features.beauty_units_direction; customer_features.beginner_content_views_direction; customer_features.better_for_you_orders_direction; customer_features.better_for_you_units_direction; customer_features.brand_campaign_sessions_direction; customer_features.campaign_wellness_sessions_direction; customer_features.care_balance_questions_direction (+60 more),,72
-Curated,customer_signal_change,excess_change,Analysis only,,,0.931,,,,,0
+Curated,customer_signal_change,excess_change,Used downstream,,,0.931,,build_golden.py,customer_hidden_signal.strength; customer_hidden_signal.strength_indicator,,2
 Curated,customer_signal_change,expected_change,Analysis only,,,0.181,,,,,0
 Curated,customer_signal_change,indicator_code,Used downstream,,,1.0,,build_golden.py,,,0
 Curated,customer_signal_change,seasonal_adjusted,Analysis only,,,1.0,,,,,0
@@ -1051,14 +1051,14 @@ Curated,digital_session,traffic_source,Analysis only,,,1.0,,,,,0
 Curated,hs_customer_evidence,as_of_date,Used downstream,,,1.0,,build_golden.py,,,0
 Curated,hs_customer_evidence,brief_requirement,Analysis only,,,1.0,,,,,0
 Curated,hs_customer_evidence,customer_id,Used downstream,,,1.0,,build_golden.py,,,0
-Curated,hs_customer_evidence,evidence_code,Used downstream,,,1.0,,build_golden.py,customer_audience.qualifying_evidence,,1
+Curated,hs_customer_evidence,evidence_code,Used downstream,,,1.0,,build_golden.py,customer_audience.qualifying_evidence; customer_hidden_signal.continuity_evidence; customer_hidden_signal.reason_evidence; customer_hidden_signal.shift_evidence,,4
 Curated,hs_customer_evidence,evidence_level,Analysis only,,,1.0,,,,,0
-Curated,hs_customer_evidence,evidence_source,Used downstream,,,1.0,,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+32 more),,44
+Curated,hs_customer_evidence,evidence_source,Used downstream,,,1.0,,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+37 more),,49
 Curated,hs_customer_evidence,evidence_strength,Used downstream,,,1.0,,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+32 more),,44
-Curated,hs_customer_evidence,is_counter_evidence,Used downstream,,,1.0,,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+32 more),,44
-Curated,hs_customer_evidence,observed_value,Analysis only,,,1.0,,,,,0
+Curated,hs_customer_evidence,is_counter_evidence,Used downstream,,,1.0,,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+34 more),,46
+Curated,hs_customer_evidence,observed_value,Used downstream,,,1.0,,build_golden.py,customer_hidden_signal.continuity_observed; customer_hidden_signal.reason_observed; customer_hidden_signal.shift_observed,,3
 Curated,hs_customer_evidence,provenance,Analysis only,,,1.0,,,,,0
-Curated,hs_customer_evidence,supports,Used downstream,,,0.898,,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+32 more),,44
+Curated,hs_customer_evidence,supports,Used downstream,,,0.898,,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+50 more),,62
 Curated,hs_customer_evidence,use_case,Used downstream,,,1.0,,build_golden.py,customer_360.hs01_counter_evidence; customer_360.hs01_sources_converging; customer_360.hs01_status; customer_360.hs01_supporting_evidence_count; customer_360.hs02_counter_evidence; customer_360.hs02_sources_converging; customer_360.hs02_status; customer_360.hs02_supporting_evidence_count; customer_360.hs03_counter_evidence; customer_360.hs03_sources_converging; customer_360.hs03_status; customer_360.hs03_supporting_evidence_count (+32 more),,44
 Curated,identity_link,as_of_date,Used downstream,,,,,identity resolution (build_identity.py),,,0
 Curated,identity_link,customer_id,Used downstream,,,,,identity resolution (build_identity.py),,,0
@@ -1572,6 +1572,58 @@ Golden,customer_features,weekend_order_share_baseline,Terminal (consumed by Athe
 Golden,customer_features,weekend_order_share_direction,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,weekend_order_share_window,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_features),,,0
 Golden,customer_features,window_period,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_features),,,0
+Golden,customer_hidden_signal,as_of_date,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,audience_id,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,brand_act,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,built_at,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,confidence,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,context_evidence,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,continuity_evidence,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,continuity_observed,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,continuity_status,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,customer_id,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,disqualifiers_fired,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,evidence_score,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,first_detected_as_of,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,fit_band,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,fit_level,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,fit_level_change,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,fit_tier,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,groups_met,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,groups_missing,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,groups_total,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,guard_type,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,has_market_tailwind,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,in_audience,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,is_alternative_reading,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,is_primary_reading,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,level_reason,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,missing_group_names,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,neighbour_use_cases,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,previous_fit_level,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,qualifies,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,reason_evidence,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,reason_observed,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,reason_status,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,rule_version,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,runs_detected,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,score_breadth,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,score_depth,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,score_quality,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,shift_evidence,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,shift_observed,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,shift_status,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,signal_type,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,signals_fired,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,source_count,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,sources_fired,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,status,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,strength,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,strength_indicator,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,strengtheners_fired,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,understanding_need,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,use_case,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,use_case_name,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
 Golden,customer_need_state,alternative_score,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_need_state),,,0
 Golden,customer_need_state,alternative_status,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_need_state),,,0
 Golden,customer_need_state,alternative_use_case,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_need_state),,,0

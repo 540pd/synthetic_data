@@ -772,11 +772,9 @@ Curated -> Signals / Golden,Curated,customer_content_theme_monthly,sessions_mixi
 Curated -> Signals / Golden,Curated,customer_content_theme_monthly,share_of_content_views,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_identity_map,id_type,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_identity_map,resolution_status,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_identity_map,match_confidence,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_identity_map,resolution_path,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_identity_map,observed_in,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_identity_map,observation_count,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_identity_map,first_seen_at,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_purchase_monthly,web_orders,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_purchase_monthly,customer_care_orders,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_purchase_monthly,out_of_stock_units,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
@@ -789,7 +787,6 @@ Curated -> Signals / Golden,Curated,customer_service_monthly,open_cases,Not used
 Curated -> Signals / Golden,Curated,customer_signal_change,source_domain,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_signal_change,change,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_signal_change,expected_change,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_signal_change,excess_change,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_signal_change,seasonal_adjusted,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_signal_change,threshold,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_web_activity_monthly,active_days,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
@@ -837,7 +834,6 @@ Curated -> Signals / Golden,Curated,digital_session,geo_city,Not used downstream
 Curated -> Signals / Golden,Curated,digital_session,market,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,hs_customer_evidence,evidence_level,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,hs_customer_evidence,brief_requirement,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,hs_customer_evidence,observed_value,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,hs_customer_evidence,provenance,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,individual,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,individual,identity_match_rule,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden

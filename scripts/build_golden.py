@@ -1,4 +1,5 @@
-"""Build the GOLDEN tables (customer_360, customer_audience, customer_features) from curated tables.
+"""Build the GOLDEN tables (customer_360, customer_audience, customer_features, customer_need_state,
+customer_hidden_signal) from curated tables.
 
 Reads only curated domain and curated signal tables plus the golden model (fields, audiences); consumes customer_id
 from curated identity resolution (customer_identity_map) and never re-resolves identity. Output is validated against
@@ -13,6 +14,7 @@ from pathlib import Path
 
 from harmonize import write_valid_and_quarantine
 import use_case_definition as ucd
+import use_case_levels as lv
 
 ROOT = Path(__file__).resolve().parent.parent
 CUR = ROOT / "data" / "curated"
@@ -289,9 +291,112 @@ for cust in sorted(change):
         f[f"{code}_baseline"], f[f"{code}_window"], f[f"{code}_direction"] = num(r["baseline_value"]), num(r["window_value"]), r["direction"]
     features.append(f)
 
+# ---------------------------------------------------------------- customer_hidden_signal (customer x use case: verdict + reading)
+# the fit level is graded as in data/use_case (use_case_levels.grade); the reading is laid out by facet: every must-have
+# group of a card is shift, continuity or reason (use_case_definition.json facets)
+FACETS = ("shift", "continuity", "reason")
+SIG, AVAIL = lv.signal_catalog(ucd.CATALOG)
+N_SIG = defaultdict(int)
+for u, _, _, _ in SIG.values():
+    N_SIG[u] += 1
+LINKS = lv.identity_links(rd("customer/customer_identity_map.csv"))
+MUSTS = defaultdict(list)                       # (use case, group) -> must-have codes in catalogue order
+for e in ucd.CATALOG:
+    if e.get("definition_role") == "must_have":
+        MUSTS[(e["use_case"], e["definition_group"])].append(e["evidence_code"])
+RULE_VERSION = {a["use_case"]: a["rule_version"] for a in csv.DictReader((GM / "audiences.csv").open(encoding="utf-8"))}
+RANK = {lvl: i for i, lvl in enumerate(lv.ORDER)}   # 1 best ... 10, X worst
+excess = {cust: {r["indicator_code"]: r["excess_change"] or None for r in rows} for cust, rows in change.items()}
+need_of = {r["customer_id"]: r for r in need_state}
+audience_of = {(r["customer_id"], r["use_case"]): r["audience_id"] for r in audience_rows}
+earlier = {}                                    # the previous snapshot (an earlier as_of_date) carries persistence over
+prev_hs_path = GOLD / "customer_hidden_signal.csv"
+if prev_hs_path.exists():
+    for r in csv.DictReader(prev_hs_path.open(encoding="utf-8")):
+        if r["as_of_date"] < AS_OF:
+            earlier[(r["customer_id"], r["use_case"])] = r
+
+
+def fit_band(level):
+    if level == "X":
+        return "excluded"
+    k = int(level)
+    return "member" if k <= 4 else "candidate" if k <= 6 else "partial" if k == 7 else "one_group" if k <= 9 else "none"
+
+
+def strength_indicator(uc, changes, strength):
+    if not strength:
+        return None
+    scaled = {i: max(0.0, min(1.0, float(changes.get(i) or 0) / sc)) for i, sc in ucd.PARAMS[uc].get("strength_indicators", {}).items()}
+    return max(sorted(scaled), key=lambda i: scaled[i]) if scaled else None
+
+
+hidden_signal = []
+for r in c360:
+    cust = r["customer_id"]
+    for uc_l in use_cases:
+        uc = uc_l.upper()
+        assert ucd.is_defined(uc), f"{uc} has no definition card"
+        es = [e for e in evidence.get(cust, []) if e["use_case"] == uc]
+        fired = [e["evidence_code"] for e in es if e["supports"] == "true"]
+        observed = {e["evidence_code"]: e["observed_value"] for e in es}
+        also = {nb: why for nb, why in ucd.neighbours(uc).items() if r.get(f"{nb.lower()}_status") == "supported"}
+        d, sc, level, _ = lv.grade(uc, ucd.evaluate(uc, es, excess.get(cust, {})), fired, also, SIG, AVAIL, LINKS.get(cust, {}))
+        groups, facet_of = ucd.GROUPS[uc], ucd.PARAMS[uc]["facets"]
+        row = {"customer_id": cust, "use_case": uc, "as_of_date": AS_OF}
+        cat_uc = catalog[uc_l]
+        row.update({"use_case_name": cat_uc["name"], "signal_type": cat_uc["signal_type"],
+                    "understanding_need": f"{cat_uc['understanding_need']} {cat_uc['understanding_need_name']}",
+                    "brand_act": f"{cat_uc['brand_act']} {cat_uc['brand_act_name']}"})
+        row.update({"fit_level": level, "fit_band": fit_band(level), "fit_tier": lv.TIER[level], "status": r[f"{uc_l}_status"],
+                    "qualifies": d["qualifies"], "evidence_score": sc["evidence_score"], "score_depth": sc["score_depth"],
+                    "score_breadth": sc["score_breadth"], "score_quality": sc["score_quality"], "strength": d["strength"],
+                    "strength_indicator": strength_indicator(uc, excess.get(cust, {}), d["strength"]),
+                    "confidence": (d["confidence"] or None) if d["level"] in ("member", "candidate") else None,
+                    "groups_total": len(groups), "groups_met": "; ".join(d["groups_met"]) or None,
+                    "groups_missing": "; ".join(d["groups_missing"]) or None,
+                    "missing_group_names": " | ".join(f"{g} {ucd.PARAMS[uc]['groups'][g]}" for g in d["groups_missing"]) or None})
+        for facet in FACETS:
+            gs = [g for g in groups if facet_of[g] == facet]
+            codes = [c for g in gs for c in MUSTS[(uc, g)]]
+            row[f"{facet}_status"] = ("not_in_definition" if not gs else "met" if any(g in d["groups_met"] for g in gs) else "not_met")
+            row[f"{facet}_evidence"] = "; ".join(c for c in codes if c in fired) or None
+            row[f"{facet}_observed"] = " | ".join(f"{c}: {observed[c]}" for c in codes if c in observed) or None
+        srcs = sorted({SIG[c][2] for c in fired if c in SIG and SIG[c][0] == uc})
+        guard = (("contradicts" if row["shift_status"] == "met" else "not_applicable") if d["disqualifiers"] else None)
+        row.update({"strengtheners_fired": "; ".join(d["strengtheners"]) or None,
+                    "disqualifiers_fired": "; ".join(d["disqualifiers"]) or None, "guard_type": guard,
+                    "sources_fired": "; ".join(srcs) or None, "source_count": len(srcs),
+                    "signals_fired": f"{sc['signals_fired']}/{N_SIG[uc]}",
+                    "context_evidence": "; ".join(d["context"]) or None, "has_market_tailwind": bool(d["context"]),
+                    "is_primary_reading": need_of[cust]["primary_use_case"] == uc,
+                    "is_alternative_reading": need_of[cust]["alternative_use_case"] == uc,
+                    "neighbour_use_cases": "; ".join(also) or None,
+                    "in_audience": (cust, uc) in audience_of, "audience_id": audience_of.get((cust, uc))})
+        prev = earlier.get((cust, uc))
+        detected = RANK[level] <= RANK["7"]
+        carried = prev and int(prev["runs_detected"] or 0) > 0
+        row.update({"first_detected_as_of": ((prev["first_detected_as_of"] if carried else AS_OF) if detected else None),
+                    "runs_detected": (int(prev["runs_detected"]) + 1 if carried else 1) if detected else 0,
+                    "previous_fit_level": prev["fit_level"] if prev else None,
+                    "fit_level_change": ("new" if not prev else "same" if prev["fit_level"] == level
+                                         else "improved" if RANK[level] < RANK[prev["fit_level"]] else "worsened")})
+        why = [lv.level_reason(level, len(groups), d["groups_met"], sc["signals_fired"], N_SIG[uc], len(srcs)),
+               ", ".join(f"{f} {row[f + '_status'].replace('_', ' ')}" for f in FACETS if row[f + "_status"] != "not_in_definition")]
+        if d["groups_missing"]:
+            why.append("missing " + "; ".join(f"{g} {ucd.PARAMS[uc]['groups'][g].split(':')[0]}" for g in d["groups_missing"]))
+        if guard:
+            why.append(f"{guard.replace('_', ' ')}: {row['disqualifiers_fired']}")
+        if also:
+            why.append("also fits " + ", ".join(also))
+        if d["context"]:
+            why.append("market tailwind")
+        row.update({"level_reason": "; ".join(why), "rule_version": RULE_VERSION.get(uc, "1.0"), "built_at": f"{AS_OF}T23:59:59Z"})
+        hidden_signal.append(row)
+
 # ---------------------------------------------------------------- write + validate
 produced = {"customer_360": c360, "customer_audience": audience_rows, "customer_features": features,
-            "customer_need_state": need_state}
+            "customer_need_state": need_state, "customer_hidden_signal": hidden_signal}
 schemas = {t: json.loads((SCHEMAS / f"{t}.schema.json").read_text(encoding="utf-8")) for t in produced}
 summary = write_valid_and_quarantine(produced, schemas, lambda t: GOLD / f"{t}.csv", GOLD / "_quarantine")
 for t, s in summary.items():

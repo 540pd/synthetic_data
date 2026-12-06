@@ -18,6 +18,7 @@ Market context and disqualifiers are not personal evidence and do not count.
 """
 import csv
 import json
+import math
 from collections import defaultdict
 from pathlib import Path
 
@@ -60,9 +61,10 @@ def evidence_score(uc, fired_codes, sig, avail, links):
     fired = [sig[c] for c in fired_codes if c in sig and sig[c][0] == uc]
     if not fired:
         return {"evidence_score": 0.0, "score_depth": 0.0, "score_breadth": 0.0, "score_quality": 0.0, "signals_fired": 0}
-    depth = min(1.0, sum(ROLE_W[r] for _, r, _, _ in fired) / avail[uc]) if avail[uc] else 0.0
+    # math.fsum: the same result on every Python (3.12 changed sum() of floats; Glue 5.0 runs 3.11)
+    depth = min(1.0, math.fsum(ROLE_W[r] for _, r, _, _ in fired) / avail[uc]) if avail[uc] else 0.0
     breadth = min(len({s for _, _, s, _ in fired}), CFG["breadth"]["cap"]) / CFG["breadth"]["cap"]
-    quality = sum(KIND.get(s, 0.7) * links.get(s, 1.0) * RULE.get(st, 1.0) for _, _, s, st in fired) / len(fired)
+    quality = math.fsum(KIND.get(s, 0.7) * links.get(s, 1.0) * RULE.get(st, 1.0) for _, _, s, st in fired) / len(fired)
     d, b, q = W["depth"] * depth, W["breadth"] * breadth, W["quality"] * quality
     # +1e-9: a half rounds up the same way here and in pandas (float sums differ in the last bits)
     return {"evidence_score": round(d + b + q + 1e-9, 1), "score_depth": round(d, 1), "score_breadth": round(b, 1),
@@ -87,6 +89,18 @@ def fit_level(level, groups_met, score):
     if len(groups_met) == 1:
         return str(_pick(L["partial_one_group"], score))
     return str(L["none"])
+
+
+def grade(uc, d, fired_codes, also, sig, avail, links):
+    """The graded verdict of one customer for one use case, shared by build_golden.py and build_use_case_fit.py.
+    d: use_case_definition.evaluate() result; fired_codes: evidence codes that support; also: neighbour use cases the
+    customer is supported for (a neighbour explains a candidate pattern: candidate -> weak, strength 0).
+    Returns (d after separation, evidence score dict, fit level, separated)."""
+    separated = d["level"] == "candidate" and bool(also)
+    if separated:
+        d = {**d, "level": "weak", "strength": 0.0}
+    sc = evidence_score(uc, fired_codes, sig, avail, links)
+    return d, sc, fit_level(d["level"], d["groups_met"], sc["evidence_score"]), separated
 
 
 def level_reason(lvl, n_groups, groups_met, signals, avail_signals, sources):

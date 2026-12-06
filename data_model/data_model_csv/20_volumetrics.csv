@@ -5,7 +5,7 @@ Seed,cpg_demo_skus,Built,19,data/seed/cpg_demo_skus.csv
 Seed,seed_manifest,Built,549,data/seed/seed_manifest.csv
 Raw,contact,Built,542,data/raw/consumer/user_management/salesforce/user_directory/contact_261124_1.csv
 Raw,salesforce_user,Built,543,data/raw/consumer/user_management/salesforce/user_directory/salesforce_user_261124_1.json
-Raw,salesforce_product,Built,19,data/raw/commercial/commerce/salesforce/product_catalog/salesforce_product_20261124_1.csv
+Raw,salesforce_product,Built,19,data/raw/commercial/commerce/product/product_catalog/salesforce_product_20261124_1.csv
 Raw,salesforce_order,Built,6208,data/raw/commercial/commerce/salesforce/order_management/salesforce_order_20261124_1.csv
 Raw,salesforce_order_item,Built,7736,data/raw/commercial/commerce/salesforce/order_management/salesforce_order_item_20261124_1.csv
 Raw,clickstream_events,Built,27618,data/raw/consumer/digital_engagement/web_analytics/web_behavior/clickstream_events_20261124_1.ndjson
@@ -52,3 +52,4 @@ Golden,customer_360,Built,549,data/golden/customer_360.csv
 Golden,customer_audience,Built,258,data/golden/customer_audience.csv
 Golden,customer_features,Built,549,data/golden/customer_features.csv
 Golden,customer_need_state,Built,549,data/golden/customer_need_state.csv
+Golden,customer_hidden_signal,Built,5490,data/golden/customer_hidden_signal.csv

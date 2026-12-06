@@ -363,7 +363,8 @@ for (layer, t), (p, s) in sorted(schemas.items(), key=lambda kv: (str(kv[1][0]))
                     "build_curated_signals.py" if kind == "signal" else "build_identity.py" if t in ("identity_link", "customer_identity_map", "customer_registry") else "build_curated_domain.py"])
 GOLDEN_UP = {"customer_360": "Curated: customer_registry; individual; contact_point; consent; loyalty_membership; login; sales_order; digital_session; digital_event; customer_purchase_monthly; customer_purchase_mix_monthly; customer_web_activity_monthly; customer_content_theme_monthly; customer_signal_change; hs_customer_evidence",
              "customer_audience": "Golden: customer_360; customer_need_state; Curated: hs_customer_evidence", "customer_features": "Curated: customer_signal_change; indicator catalogue",
-             "customer_need_state": "Golden: customer_360; Curated: hs_customer_evidence; use case catalogue"}
+             "customer_need_state": "Golden: customer_360; Curated: hs_customer_evidence; use case catalogue",
+             "customer_hidden_signal": "Golden: customer_360; customer_need_state; customer_audience; Curated: hs_customer_evidence; customer_signal_change; customer_identity_map; use case catalogue"}
 for t, (desc, grain, pk) in GOLDEN_TABLES.items():
     built = GOLDEN_BUILT[t]
     catalog.append(["Golden", "customer", t, "Built" if built else "Proposed", "", "", desc, grain, pk, "CSV", "per build", GOLDEN_UP[t],

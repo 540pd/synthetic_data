@@ -11,7 +11,7 @@ ROOT = Path(sys.argv[1]).resolve()
 OUT = Path(sys.argv[2]).resolve()
 LIMIT = 60000   # Glue interactive sessions reject a cell over 68,000 characters
 SEP = "# ---------------------------------------------------------------- "
-TABLES = ("customer_360", "customer_audience", "customer_features", "customer_need_state")
+TABLES = ("customer_360", "customer_audience", "customer_features", "customer_need_state", "customer_hidden_signal")
 
 
 def md(text):
@@ -79,7 +79,11 @@ src = replace(src, 'prev_path = GOLD / "customer_audience.csv"\nif prev_path.exi
                    '    for r in csv.DictReader(prev_path.open(encoding="utf-8")):',
               'prev_rows = read_previous_audience()                  # last run\'s customer_audience from S3 (keeps entered_at)\n'
               'if prev_rows:\n    for r in prev_rows:')
-src = replace(src, 'csv.DictReader((GM / "audiences.csv").open(encoding="utf-8"))', 'csv.DictReader(io.StringIO(AUDIENCES))')
+src = replace(src, 'csv.DictReader((GM / "audiences.csv").open(encoding="utf-8"))', 'csv.DictReader(io.StringIO(AUDIENCES))', count=2)
+src = replace(src, 'prev_hs_path = GOLD / "customer_hidden_signal.csv"\nif prev_hs_path.exists():\n'
+                   '    for r in csv.DictReader(prev_hs_path.open(encoding="utf-8")):',
+              'prev_hs_rows = read_previous_golden("customer_hidden_signal")   # last run\'s rows from S3 (persistence)\n'
+              'if prev_hs_rows:\n    for r in prev_hs_rows:')
 src = src[:src.index(SEP + "write + validate")]
 assert "ROOT" not in src and "GOLD /" not in src and ".open(" not in src, "a file read is left in the golden logic"
 sections = [SEP + s if i else s for i, s in enumerate(src.split(SEP))]
@@ -88,7 +92,8 @@ TITLES = {"identity": "Identity: every curated row reaches a customer through th
           "customer_360": "customer_360: one row per customer (profile, reachability, loyalty, orders, web, HS statuses)",
           "customer_need_state": "customer_need_state: primary reading, confidence, alternative",
           "customer_audience": "customer_audience: who is in each audience, and can they be reached",
-          "customer_features": "customer_features: baseline / window / direction per indicator"}
+          "customer_features": "customer_features: baseline / window / direction per indicator",
+          "customer_hidden_signal": "customer_hidden_signal: per customer x use case - fit level, shift / continuity / reason, guards, persistence"}
 logic_cells = []
 for s in sections:
     first = s.strip().splitlines()[0]
@@ -186,10 +191,15 @@ def read_curated(path):
     return read_csv_key(key)
 
 
+def read_previous_golden(table):
+    """A golden table written by the previous golden run (None on the first run)."""
+    key = f"{GOLDEN_ROOT}{table}.csv"
+    return read_csv_key(key) if key in set(list_keys(GOLDEN_ROOT)) else None
+
+
 def read_previous_audience():
     """The customer_audience written by the previous golden run (None on the first run)."""
-    key = f"{GOLDEN_ROOT}customer_audience.csv"
-    return read_csv_key(key) if key in set(list_keys(GOLDEN_ROOT)) else None
+    return read_previous_golden("customer_audience")
 
 
 def split_valid(rows, schema):
@@ -223,7 +233,7 @@ print(len(CURATED_KEYS), "curated files found under", f"s3://{BUCKET}/{CURATED_R
 WRITE = r'''
 # ---------------------------------------------------------------- write + validate -> S3
 produced = {"customer_360": c360, "customer_audience": audience_rows, "customer_features": features,
-            "customer_need_state": need_state}
+            "customer_need_state": need_state, "customer_hidden_signal": hidden_signal}
 d8 = LOAD_DATE.replace("-", "")
 summary, written = {}, {}
 for t in sorted(produced):
@@ -267,8 +277,15 @@ usrc = replace(usrc, 'with (SM / "hs_evidence_catalog.csv").open(encoding="utf-8
 usrc = replace(usrc, 'PARAMS = json.loads((SM / "use_case_definition.json").read_text(encoding="utf-8"))',
                "PARAMS = json.loads(USE_CASE_DEFINITION)")
 assert "ROOT" not in usrc and "SM /" not in usrc and ".open(" not in usrc, "a file read is left in use_case_definition"
+# fit levels (scripts/use_case_levels.py): build_golden.py imports it as `lv`; load_links (a local file read) is not used
+lsrc = (ROOT / "scripts" / "use_case_levels.py").read_text(encoding="utf-8")
+lsrc = lsrc[lsrc.index("ROOT = Path(__file__)"):lsrc.index("def load_links")].rstrip() + "\n"
+lsrc = replace(lsrc, 'ROOT = Path(__file__).resolve().parents[1]\nCFG = json.loads((ROOT / "data_model/signal_model/use_case_levels.json").read_text(encoding="utf-8"))',
+               "CFG = json.loads(USE_CASE_LEVELS)")
+assert "ROOT" not in lsrc and ".open(" not in lsrc, "a file read is left in use_case_levels"
+levels_text = text_of("data_model/signal_model/use_case_levels.json")
 catalog_text, ucdef_text = text_of("data_model/signal_model/hs_evidence_catalog.csv"), text_of("data_model/signal_model/use_case_definition.json")
-assert "'''" not in catalog_text + ucdef_text + usrc
+assert "'''" not in catalog_text + ucdef_text + usrc + lsrc + levels_text
 UCD = ("# ---------------------------------------------------------------- use-case definition cards (ucd)\n"
        "# scripts/use_case_definition.py with its two inputs embedded: data_model/signal_model/hs_evidence_catalog.csv\n"
        "# (evidence roles: must_have / strengthener / disqualifier / context) and use_case_definition.json (parameters).\n"
@@ -281,16 +298,24 @@ UCD = ("# ---------------------------------------------------------------- use-c
        "ucd.__dict__.update(csv=csv, io=io, json=json, defaultdict=defaultdict,\n"
        "                    HS_EVIDENCE_CATALOG=HS_EVIDENCE_CATALOG, USE_CASE_DEFINITION=USE_CASE_DEFINITION)\n"
        'exec(compile(UCD_SOURCE, "use_case_definition", "exec"), ucd.__dict__)\n'
-       'print(f"use-case definitions: {len(ucd.DEFINED)} defined use cases ({\', \'.join(ucd.DEFINED)})")\n')
+       'print(f"use-case definitions: {len(ucd.DEFINED)} defined use cases ({\', \'.join(ucd.DEFINED)})")\n\n'
+       "# scripts/use_case_levels.py (fit level 1-10 / X) with data_model/signal_model/use_case_levels.json, as `lv`\n"
+       f"USE_CASE_LEVELS = r'''{levels_text}'''\n\n"
+       f"LEVELS_SOURCE = r'''{lsrc}'''\n\n"
+       'lv = types.ModuleType("use_case_levels")\n'
+       "lv.__dict__.update(csv=csv, json=json, math=__import__('math'), defaultdict=defaultdict, USE_CASE_LEVELS=USE_CASE_LEVELS)\n"
+       'exec(compile(LEVELS_SOURCE, "use_case_levels", "exec"), lv.__dict__)\n'
+       'print(f"fit levels: {\' \'.join(lv.ORDER)}")\n')
 
 nb_cells = [
     md("""
 # CDF: curated -> golden
 
-Reads the curated domain and signal tables under `s3://<BUCKET>/<PREFIX>/curated/` and builds the four golden tables:
+Reads the curated domain and signal tables under `s3://<BUCKET>/<PREFIX>/curated/` and builds the five golden tables:
 `customer_360` (one row per customer), `customer_need_state` (primary Hidden Signal reading, confidence, alternative),
-`customer_audience` (audience membership and whether each member can be reached) and `customer_features`
-(baseline / window / direction per indicator). Writes `s3://<BUCKET>/<PREFIX>/golden/<table>.csv` (replaced on each run).
+`customer_audience` (audience membership and whether each member can be reached), `customer_features`
+(baseline / window / direction per indicator) and `customer_hidden_signal` (per customer and use case: fit level,
+what shifts / holds / explains it, guards, persistence). Writes `s3://<BUCKET>/<PREFIX>/golden/<table>.csv` (replaced on each run).
 
 The logic is `scripts/build_golden.py`, one cell per section; the golden model and schemas are embedded.
 No local files. Run the curated and signals notebooks first, then these cells in order.

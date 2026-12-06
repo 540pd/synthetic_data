@@ -89,13 +89,9 @@ def defined_fit(cust, uc):
     # separators: a neighbour use case the customer is supported for explains a partial pattern (candidate -> weak);
     # a member that also fits a neighbour stays a member and the overlap is reported
     also = {nb: why for nb, why in ucd.neighbours(uc).items() if c360[cust].get(f"{nb.lower()}_status") == "supported"}
-    separated = d["level"] == "candidate" and bool(also)
-    if separated:
-        d = {**d, "level": "weak", "strength": 0.0}
     groups = ucd.GROUPS[uc]
     fired = [e["evidence_code"] for e in es if str(e["supports"]).lower() == "true"]
-    sc = lv.evidence_score(uc, fired, SIG, AVAIL, LINKS.get(cust, {}))
-    level = lv.fit_level(d["level"], d["groups_met"], sc["evidence_score"])
+    d, sc, level, separated = lv.grade(uc, d, fired, also, SIG, AVAIL, LINKS.get(cust, {}))
     score = 0.0 if level == "X" else sc["evidence_score"]
     tier = lv.TIER[level]
     srcs = {SIG[c][2] for c in fired if c in SIG and SIG[c][0] == uc}

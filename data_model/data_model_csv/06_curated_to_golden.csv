@@ -349,3 +349,55 @@ customer_need_state,alternative_status,string,N,none,need_state,customer_360 hsN
 customer_need_state,alternative_score,integer,N,none,need_state,hs_customer_evidence,2 x core + supporting evidence of the alternative.,Built
 customer_need_state,is_ambiguous,boolean,N,none,need_state,derived,True when the alternative is also supported.,Built
 customer_need_state,rationale,string,N,none,need_state,derived,"Readable summary of candidates, scores and the decision.",Built
+customer_hidden_signal,customer_id,string,Y,none,key,customer_registry,Every known and anonymous customer.,Built
+customer_hidden_signal,use_case,string,Y,none,key,use_case_catalog,Every use case in the catalogue.,Built
+customer_hidden_signal,as_of_date,date,Y,none,key,signal model parameter as_of_date,Snapshot date of the build.,Built
+customer_hidden_signal,use_case_name,string,N,none,use case,use_case_catalog,Copied.,Built
+customer_hidden_signal,signal_type,string,N,none,use case,use_case_catalog,Copied.,Built
+customer_hidden_signal,understanding_need,string,N,none,use case,use_case_catalog,"Code and name, e.g. UN06 Values Alignment.",Built
+customer_hidden_signal,brand_act,string,N,none,use case,use_case_catalog,"Code and name, e.g. AU02 Permission Granting.",Built
+customer_hidden_signal,fit_level,string,N,none,verdict,use_case_levels.py,"Band from the definition card (a supported neighbour turns a candidate into weak), evidence score within the band (use_case_levels.json).",Built
+customer_hidden_signal,fit_band,string,N,none,verdict,derived,"1-4 member, 5-6 candidate, 7 partial, 8-9 one_group, 10 none, X excluded.",Built
+customer_hidden_signal,fit_tier,string,N,none,verdict,use_case_levels.json,use_case_levels.json tier of the level.,Built
+customer_hidden_signal,status,string,N,none,verdict,use_case_definition.py,Same value as customer_360.<use case>_status.,Built
+customer_hidden_signal,qualifies,boolean,N,none,verdict,use_case_definition.py,Every must-have group met and no disqualifier.,Built
+customer_hidden_signal,evidence_score,number,N,none,grade,use_case_levels.py,depth + breadth + quality; 0 when no hidden signal fired.,Built
+customer_hidden_signal,score_depth,number,N,none,grade,use_case_levels.py,40 x weighted hidden signals fired / available.,Built
+customer_hidden_signal,score_breadth,number,N,none,grade,use_case_levels.py,30 x distinct personal sources (cap 4) / 4.,Built
+customer_hidden_signal,score_quality,number,N,none,grade,use_case_levels.py,30 x mean of source kind x identity link x rule strength.,Built
+customer_hidden_signal,strength,number,N,none,grade,use_case_definition.py,"Excess change of the strength indicator / its scale, capped at 1; 0 below candidate.",Built
+customer_hidden_signal,strength_indicator,string,N,none,grade,use_case_definition.json,The strength indicator with the largest scaled change; null when strength is 0.,Built
+customer_hidden_signal,confidence,string,N,none,grade,use_case_definition.py,"Member or candidate only: 3+ personal sources high, 2 medium, 1 low.",Built
+customer_hidden_signal,groups_total,integer,N,none,definition,hs_evidence_catalog,Must-have groups on the card.,Built
+customer_hidden_signal,groups_met,string,N,none,definition,use_case_definition.py,Groups with a fired must-have.,Built
+customer_hidden_signal,groups_missing,string,N,none,definition,use_case_definition.py,Groups with no fired must-have.,Built
+customer_hidden_signal,missing_group_names,string,N,none,definition,use_case_definition.json,"Names of the missing groups, ' | ' separated.",Built
+customer_hidden_signal,shift_status,string,N,none,facet: shift,use_case_definition.json facets,met when a shift group is met; not_in_definition when the card has no shift group.,Built
+customer_hidden_signal,shift_evidence,string,N,none,facet: shift,hs_customer_evidence,Fired must-have codes of the shift group(s).,Built
+customer_hidden_signal,shift_observed,string,N,none,facet: shift,hs_customer_evidence,"'code: observed_value' of every must-have of the shift group(s), fired or not, ' | ' separated.",Built
+customer_hidden_signal,continuity_status,string,N,none,facet: continuity,use_case_definition.json facets,met when a continuity group is met; not_in_definition when the card has no continuity group.,Built
+customer_hidden_signal,continuity_evidence,string,N,none,facet: continuity,hs_customer_evidence,Fired must-have codes of the continuity group(s).,Built
+customer_hidden_signal,continuity_observed,string,N,none,facet: continuity,hs_customer_evidence,"'code: observed_value' of every must-have of the continuity group(s), fired or not, ' | ' separated.",Built
+customer_hidden_signal,reason_status,string,N,none,facet: reason,use_case_definition.json facets,met when a reason group is met; not_in_definition when the card has no reason group.,Built
+customer_hidden_signal,reason_evidence,string,N,none,facet: reason,hs_customer_evidence,Fired must-have codes of the reason group(s).,Built
+customer_hidden_signal,reason_observed,string,N,none,facet: reason,hs_customer_evidence,"'code: observed_value' of every must-have of the reason group(s), fired or not, ' | ' separated.",Built
+customer_hidden_signal,strengtheners_fired,string,N,none,support,use_case_definition.py,Fired strengthener codes.,Built
+customer_hidden_signal,disqualifiers_fired,string,N,none,guard,use_case_definition.py,Fired disqualifier codes.,Built
+customer_hidden_signal,guard_type,string,N,none,guard,derived,"Disqualifier fired: contradicts when the shift is met, else not_applicable.",Built
+customer_hidden_signal,sources_fired,string,N,none,sources,use_case_levels.py,Personal sources of the fired hidden signals.,Built
+customer_hidden_signal,source_count,integer,N,none,sources,use_case_levels.py,Number of sources_fired.,Built
+customer_hidden_signal,signals_fired,string,N,none,sources,use_case_levels.py,Hidden signals fired / available.,Built
+customer_hidden_signal,context_evidence,string,N,none,context,use_case_definition.py,Fired market and social context codes.,Built
+customer_hidden_signal,has_market_tailwind,boolean,N,none,context,derived,True when any context evidence fired.,Built
+customer_hidden_signal,is_primary_reading,boolean,N,none,need state,customer_need_state,Primary need state is this use case.,Built
+customer_hidden_signal,is_alternative_reading,boolean,N,none,need state,customer_need_state,Alternative reading is this use case.,Built
+customer_hidden_signal,neighbour_use_cases,string,N,none,need state,use_case_definition.json neighbours,Neighbours of the use case the customer is supported for.,Built
+customer_hidden_signal,in_audience,boolean,N,none,activation,customer_audience,In the use case's audience.,Built
+customer_hidden_signal,audience_id,string,N,none,activation,customer_audience,Audience id when in_audience.,Built
+customer_hidden_signal,first_detected_as_of,date,N,none,time,previous customer_hidden_signal,"Earliest snapshot with level 1-7: carried from the previous run, else this as_of_date when the level is 1-7.",Built
+customer_hidden_signal,runs_detected,integer,N,none,time,previous customer_hidden_signal,"Consecutive snapshots with level 1-7, this one included; 0 when not detected.",Built
+customer_hidden_signal,previous_fit_level,string,N,none,time,previous customer_hidden_signal,Level in the previous snapshot (an earlier as_of_date); null on the first run.,Built
+customer_hidden_signal,fit_level_change,string,N,none,time,derived,improved / worsened / same against the previous level (X ranks below 10); new without one.,Built
+customer_hidden_signal,level_reason,string,N,none,explanation,derived,"One readable line: level, facets, what is missing, guard, sources, context.",Built
+customer_hidden_signal,rule_version,string,N,none,lineage,audiences.csv,Rule version of the use case (audiences.csv).,Built
+customer_hidden_signal,built_at,datetime,N,none,lineage,derived,End of the as_of_date.,Built
