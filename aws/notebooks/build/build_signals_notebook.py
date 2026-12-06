@@ -198,7 +198,8 @@ HELPERS = ("# ---------------------------------------------------------------- h
            "# row_errors, type_ok, csv_value, sort_key: copied verbatim from scripts/mapping_engine.py and scripts/harmonize.py\n"
            "import csv, io, json, re, statistics\n"
            "from collections import Counter, defaultdict\n"
-           "from datetime import date\n"
+           "from datetime import date, datetime\n"
+           "from zoneinfo import ZoneInfo\n"
            "import boto3\n\n"
            + extract("mapping_engine.py", ["type_ok", "row_errors", "csv_value"]) + "\n\n\n"
            + extract("harmonize.py", ["sort_key"]) + r'''

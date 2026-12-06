@@ -10,8 +10,8 @@ H = REPO / "data" / "harmonized"
 layout = {   # S3 key under test/harmonized/ (as the harmonized notebook writes it) -> repo harmonized file
     "commercial/commerce/salesforce/order_items/salesforce_order_item_20261124_1.csv": "commercial/commerce/salesforce/order_management/salesforce_order_item.csv",
     "commercial/commerce/salesforce/order_management/salesforce_order_20261124_1.csv": "commercial/commerce/salesforce/order_management/salesforce_order.csv",
-    "commercial/commerce/salesforce/product_catalog/salesforce_product_20261124_1.csv": "commercial/commerce/salesforce/product_catalog/salesforce_product.csv",
-    "commercial/commerce/salesforce/product_catalog/product_claim_20261124_1.csv": "commercial/commerce/salesforce/product_catalog/product_claim.csv",
+    "commercial/commerce/product/product_catalog/salesforce_product_20261124_1.csv": "commercial/commerce/salesforce/product_catalog/salesforce_product.csv",
+    "commercial/commerce/product/product_claim/product_claim_20261124_1.csv": "commercial/commerce/salesforce/product_catalog/product_claim.csv",
     "consumer/digital_engagement/web_analytics/web_behavior/clickstream_events_20261124_1.csv": "consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.csv",
     "consumer/user_management/salesforce/contact_directory/contact_261124_1.csv": "consumer/user_management/salesforce/user_directory/contact.csv",
     "consumer/user_management/salesforce/user_directory/salesforce_user_261124_1.csv": "consumer/user_management/salesforce/user_directory/salesforce_user.csv",

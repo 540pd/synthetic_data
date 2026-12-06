@@ -10,8 +10,8 @@ S = REPO / "data" / "raw"
 layout = {   # user's S3 layout (from their listing) + the product file they still need to add
     "commercial/commerce/salesforce/order_items/salesforce_order_item_20261124_1.csv": "commercial/commerce/salesforce/order_management/salesforce_order_item_20261124_1.csv",
     "commercial/commerce/salesforce/order_management/salesforce_order_20261124_1.csv": "commercial/commerce/salesforce/order_management/salesforce_order_20261124_1.csv",
-    "commercial/commerce/salesforce/product_catalog/salesforce_product_20261124_1.csv": "commercial/commerce/salesforce/product_catalog/salesforce_product_20261124_1.csv",
-    "commercial/commerce/salesforce/product_catalog/product_claim_20261124_1.csv": "commercial/commerce/salesforce/product_catalog/product_claim_20261124_1.csv",
+    "commercial/commerce/product/product_catalog/salesforce_product_20261124_1.csv": "commercial/commerce/product/product_catalog/salesforce_product_20261124_1.csv",
+    "commercial/commerce/product/product_claim/product_claim_20261124_1.csv": "commercial/commerce/product/product_claim/product_claim_20261124_1.csv",
     "intelligence/social_intelligence/sprinklr/social_listening/social_interactions_20261124_1.csv": "intelligence/social_intelligence/sprinklr/social_listening/social_interactions_20261124_1.csv",
     "consumer/consumer_care/pega/service_operations/pega_data_261124_1.csv": "consumer/consumer_care/pega/service_operations/pega_data_261124_1.csv",
     "consumer/digital_engagement/web_analytics/web_behavior/clickstream_events_20261124_1.ndjson": "consumer/digital_engagement/web_analytics/web_behavior/clickstream_events_20261124_1.ndjson",
@@ -60,8 +60,8 @@ ref = REPO / "data" / "harmonized"
 pairs = {
     "commercial/commerce/salesforce/order_items/salesforce_order_item_20261124_1.csv": "commercial/commerce/salesforce/order_management/salesforce_order_item.csv",
     "commercial/commerce/salesforce/order_management/salesforce_order_20261124_1.csv": "commercial/commerce/salesforce/order_management/salesforce_order.csv",
-    "commercial/commerce/salesforce/product_catalog/salesforce_product_20261124_1.csv": "commercial/commerce/salesforce/product_catalog/salesforce_product.csv",
-    "commercial/commerce/salesforce/product_catalog/product_claim_20261124_1.csv": "commercial/commerce/salesforce/product_catalog/product_claim.csv",
+    "commercial/commerce/product/product_catalog/salesforce_product_20261124_1.csv": "commercial/commerce/salesforce/product_catalog/salesforce_product.csv",
+    "commercial/commerce/product/product_claim/product_claim_20261124_1.csv": "commercial/commerce/salesforce/product_catalog/product_claim.csv",
     "consumer/digital_engagement/web_analytics/web_behavior/clickstream_events_20261124_1.csv": "consumer/digital_engagement/web_analytics/web_behavior/clickstream_events.csv",
     "consumer/user_management/salesforce/contact_directory/contact_261124_1.csv": "consumer/user_management/salesforce/user_directory/contact.csv",
     "consumer/user_management/salesforce/user_directory/salesforce_user_261124_1.csv": "consumer/user_management/salesforce/user_directory/salesforce_user.csv",

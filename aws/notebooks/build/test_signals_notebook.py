@@ -44,11 +44,16 @@ g = {}
 for c in cells[1:-1]:
     exec(compile("".join(c["source"]), "cell", "exec"), g)
 
+# built by a repo script, not by this notebook: build_curated_benefit.py
+NOT_NOTEBOOK = {"customer_benefit_monthly"}
 ok, n = True, 0
 for ref in sorted((C / "signals").glob("*.csv")) + sorted((C / "intelligence").rglob("*.csv")):
+    if ref.stem in NOT_NOTEBOOK:
+        continue
     got = fake / "test" / "curated" / ref.relative_to(C)
     same = got.exists() and got.read_bytes() == ref.read_bytes()
     ok &= same
     n += 1
     print("SAME " if same else "DIFF ", ref.stem)
 print(f"ALL {n} IDENTICAL" if ok else "MISMATCH")
+sys.exit(0 if ok else 1)

@@ -257,6 +257,32 @@ ns = spark.read.option("header", True).csv(f"s3://{BUCKET}/" + written["customer
 ns.groupBy("primary_use_case", "confidence").count().orderBy("primary_use_case", "confidence").show(40)
 """
 
+# use-case definition cards (scripts/use_case_definition.py): build_golden.py imports it as `ucd`. The module and the
+# two files it reads are embedded and the module runs in its own namespace, so its names cannot clash with the logic's.
+usrc = (ROOT / "scripts" / "use_case_definition.py").read_text(encoding="utf-8")
+usrc = usrc[usrc.index("ROOT = Path(__file__)"):]                              # drop docstring and imports
+usrc = replace(usrc, 'ROOT = Path(__file__).resolve().parents[1]\nSM = ROOT / "data_model" / "signal_model"\n\n', "")
+usrc = replace(usrc, 'with (SM / "hs_evidence_catalog.csv").open(encoding="utf-8") as _f:\n    CATALOG = list(csv.DictReader(_f))',
+               "CATALOG = list(csv.DictReader(io.StringIO(HS_EVIDENCE_CATALOG)))")
+usrc = replace(usrc, 'PARAMS = json.loads((SM / "use_case_definition.json").read_text(encoding="utf-8"))',
+               "PARAMS = json.loads(USE_CASE_DEFINITION)")
+assert "ROOT" not in usrc and "SM /" not in usrc and ".open(" not in usrc, "a file read is left in use_case_definition"
+catalog_text, ucdef_text = text_of("data_model/signal_model/hs_evidence_catalog.csv"), text_of("data_model/signal_model/use_case_definition.json")
+assert "'''" not in catalog_text + ucdef_text + usrc
+UCD = ("# ---------------------------------------------------------------- use-case definition cards (ucd)\n"
+       "# scripts/use_case_definition.py with its two inputs embedded: data_model/signal_model/hs_evidence_catalog.csv\n"
+       "# (evidence roles: must_have / strengthener / disqualifier / context) and use_case_definition.json (parameters).\n"
+       "# Runs in its own namespace `ucd`, as the golden logic imports it.\n"
+       "import types\n\n"
+       f"HS_EVIDENCE_CATALOG = r'''{catalog_text}'''\n\n"
+       f"USE_CASE_DEFINITION = r'''{ucdef_text}'''\n\n"
+       f"UCD_SOURCE = r'''{usrc}'''\n\n"
+       'ucd = types.ModuleType("use_case_definition")\n'
+       "ucd.__dict__.update(csv=csv, io=io, json=json, defaultdict=defaultdict,\n"
+       "                    HS_EVIDENCE_CATALOG=HS_EVIDENCE_CATALOG, USE_CASE_DEFINITION=USE_CASE_DEFINITION)\n"
+       'exec(compile(UCD_SOURCE, "use_case_definition", "exec"), ucd.__dict__)\n'
+       'print(f"use-case definitions: {len(ucd.DEFINED)} defined use cases ({\', \'.join(ucd.DEFINED)})")\n')
+
 nb_cells = [
     md("""
 # CDF: curated -> golden
@@ -274,6 +300,7 @@ No local files. Run the curated and signals notebooks first, then these cells in
     md("**3. Golden model** - audiences, use case catalogue, Hidden Signal status columns"), code(MODEL),
     md("**4. Schemas** - one cell per golden table"), *schema_cells,
     md("**5. Helpers** - read curated tables from S3, validate, write CSV"), code(HELPERS),
+    md("**Use-case definition cards** - must-have groups, disqualifiers, strength (`scripts/use_case_definition.py`)"), code(UCD),
     md("**6. Golden logic** (from `scripts/build_golden.py`)"),
 ]
 for title, body in logic_cells:

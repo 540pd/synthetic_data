@@ -44,3 +44,4 @@ for ref in sorted((REPO / "data" / "golden").glob("*.csv")):
     n += 1
     print("SAME " if same else "DIFF ", ref.stem)
 print(f"ALL {n} IDENTICAL" if ok else "MISMATCH")
+sys.exit(0 if ok else 1)
