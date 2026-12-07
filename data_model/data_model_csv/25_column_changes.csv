@@ -779,9 +779,6 @@ Curated -> Signals / Golden,Curated,customer_purchase_monthly,web_orders,Not use
 Curated -> Signals / Golden,Curated,customer_purchase_monthly,customer_care_orders,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_purchase_monthly,out_of_stock_units,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_purchase_monthly,substituted_lines,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_recent_content,customer_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_recent_content,occurrence_type,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_recent_content,measure,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_recent_content,measure_kind,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_recent_content,usual,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_recent_content,usual_count,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
@@ -789,19 +786,10 @@ Curated -> Signals / Golden,Curated,customer_recent_content,last_3,Not used down
 Curated -> Signals / Golden,Curated,customer_recent_content,last_2,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_recent_content,last_1,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_recent_content,last_1_on,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_recent_content,days_since_last_1,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_recent_content,differs_3,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_recent_content,differs_2,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_recent_content,differs_1,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_recent_content,status,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_recent_content,direction,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_recent_content,pattern,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_recent_content,as_of_date,Not used downstream,,,Lineage column: kept for traceability and audit
-Curated -> Signals / Golden,Curated,customer_recent_timing,customer_id,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_recent_timing,occurrence_type,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_recent_timing,behaviour,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_recent_timing,times_total,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_recent_timing,last_1_on,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_recent_timing,last_2_on,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_recent_timing,last_3_on,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_recent_timing,gap_1,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
@@ -810,11 +798,7 @@ Curated -> Signals / Golden,Curated,customer_recent_timing,gap_3,Not used downst
 Curated -> Signals / Golden,Curated,customer_recent_timing,usual_gap,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_recent_timing,usual_count,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_recent_timing,pace_vs_usual,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_recent_timing,days_since_last_1,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_recent_timing,open_gap_vs_usual,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_recent_timing,timing_status,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_recent_timing,pattern,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
-Curated -> Signals / Golden,Curated,customer_recent_timing,as_of_date,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,customer_service_monthly,delivery_complaints,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_service_monthly,quality_complaints,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,customer_service_monthly,packaging_complaints,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden

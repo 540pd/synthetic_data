@@ -394,6 +394,116 @@ for r in c360:
         row.update({"level_reason": "; ".join(why), "rule_version": RULE_VERSION.get(uc, "1.0"), "built_at": f"{AS_OF}T23:59:59Z"})
         hidden_signal.append(row)
 
+# ---------------------------------------------------------------- recent reading (OD23): each facet read again from the recent signals
+# Beside the fit level, never changing it. Each card's "recent" block (use_case_definition.json) lists, per facet, the
+# conditions on customer_recent_content (what was in the last three occurrences) and customer_recent_timing (when they
+# happened); a facet is met when any of its conditions holds.
+WITHIN_DAYS = ucd.PARAMS["recent_rules"]["within_days"]
+recent_content = {(r["customer_id"], r["occurrence_type"], r["measure"]): r for r in rd("signals/customer_recent_content.csv")}
+recent_timing = {(r["customer_id"], r["occurrence_type"], r["behaviour"]): r for r in rd("signals/customer_recent_timing.csv")}
+has_occurrences = {(cust, occ) for cust, occ, _ in recent_content}      # every order / web-day customer has content rows
+# favourite measures and behaviours exist only for a customer with a clear favourite (>= half of usual food units)
+has_favourite = {cust for cust, occ, measure in recent_content if measure == "favourite_group_unit_share"}
+
+
+def read_condition(cust, cond):
+    """One condition for one customer -> ("met" | "not_met" | "unreadable", the recent row read, or None).
+
+    higher / lower   content status emerging or holding in that direction
+    not_lower        content read, and not emerging or holding lower
+    slower           timing slower or overdue;  faster: timing faster;  kept_pace: timing steady or faster
+    within           timing: the last time is at most WITHIN_DAYS before as_of_date (no history needed)
+    """
+    kind, occ = cond["condition"], cond["occurrence_type"]
+    if "measure" in cond:
+        row = recent_content.get((cust, occ, cond["measure"]))
+        if row is None or row["status"] == "too_little_history":
+            return "unreadable", row
+        moved = row["status"] in ("holding", "emerging")
+        if kind == "not_lower":
+            ok = not (moved and row["direction"] == "lower")
+        else:
+            ok = moved and row["direction"] == kind
+        return ("met" if ok else "not_met"), row
+    row = recent_timing.get((cust, occ, cond["behaviour"]))
+    if kind == "within":
+        ok = row is not None and float(row["days_since_last_1"]) <= WITHIN_DAYS
+        return ("met" if ok else "not_met"), row
+    if row is None:                         # never happened: readable when the customer has this kind of occurrence at all
+        readable = (cust, occ) in has_occurrences and (not cond["behaviour"].startswith("favourite") or cust in has_favourite)
+        return ("not_met" if readable else "unreadable"), None
+    status = row["timing_status"]
+    if status == "too_little_history":
+        return "unreadable", row
+    ok = {"slower": status in ("slower", "overdue"), "faster": status == "faster", "kept_pace": status in ("steady", "faster")}[kind]
+    return ("met" if ok else "not_met"), row
+
+
+def describe(cond, row):
+    """Readable evidence: 'order small_pack_treat_share holding higher (usual 0.31 | 1.0 > 1.0 > 1.0)'."""
+    occ = cond["occurrence_type"]
+    if "measure" in cond:
+        return f"{occ} {cond['measure']} {row['status']} {row['direction']} ({row['pattern']})"
+    if cond["condition"] == "within":
+        return f"{occ} {cond['behaviour']} on {row['last_1_on']}"
+    return f"{occ} {cond['behaviour']} {row['timing_status']} ({row['pattern']})"
+
+
+def read_facet(cust, conds):
+    """-> facet status, the (condition, row) pairs met, every (condition, state, row) read."""
+    if not conds:
+        return "not_in_definition", [], []
+    read = [(c, *read_condition(cust, c)) for c in conds]
+    met = [(c, row) for c, state, row in read if state == "met"]
+    if met:
+        return "met", met, read
+    if all(state == "unreadable" for _, state, _ in read):
+        return "too_little_history", [], read
+    return "not_met", [], read
+
+
+def stage_of(shift_status, shift_met, shift_read):
+    """holding / emerging when the shift is met; new / fading when a shift measure moved the wanted way only lately / earlier."""
+    if shift_status == "met":
+        rows = [(c, row) for c, row in shift_met if row is not None]
+        if any(row.get("status") == "holding" or row.get("timing_status") in ("slower", "faster") for _, row in rows):
+            return "holding"
+        return "emerging"
+    for stage in ("new", "fading"):
+        if any("measure" in c and row is not None and row["status"] == stage and row["direction"] == c["condition"]
+               for c, _, row in shift_read):
+            return stage
+    return None
+
+
+for row in hidden_signal:
+    cust, card = row["customer_id"], ucd.PARAMS[row["use_case"]]["recent"]
+    facet_status, facet_met, facet_read = {}, {}, {}
+    for facet in FACETS:
+        facet_status[facet], facet_met[facet], facet_read[facet] = read_facet(cust, card.get(facet, []))
+        row[f"recent_{facet}_status"] = facet_status[facet]
+        row[f"recent_{facet}_evidence"] = "; ".join(describe(c, r) for c, r in facet_met[facet]) or None
+    if facet_status["shift"] == "too_little_history":
+        reading = "too_little_history"
+    elif facet_status["shift"] == "not_met":
+        reading = "not_seen"
+    elif facet_status["continuity"] in ("met", "not_in_definition"):
+        reading = "seen"
+    else:
+        reading = "shift_only"
+    stage = stage_of(facet_status["shift"], facet_met["shift"], facet_read["shift"])
+    fit = row["fit_band"] in ("member", "candidate")
+    if reading == "too_little_history":
+        vs_fit = "too_little_history"
+    elif reading == "seen":
+        vs_fit = "confirmed" if fit else "recent_only"
+    else:
+        vs_fit = "not_recent" if fit else "neither"
+    parts = [f"{facet} " + (row[f"recent_{facet}_evidence"] or facet_status[facet].replace("_", " "))
+             for facet in FACETS if facet_status[facet] != "not_in_definition"]
+    row.update({"recent_reading": reading, "recent_stage": stage, "recent_vs_fit": vs_fit,
+                "recent_why": reading.replace("_", " ") + (f", {stage}" if stage else "") + ": " + "; ".join(parts)})
+
 # ---------------------------------------------------------------- write + validate
 produced = {"customer_360": c360, "customer_audience": audience_rows, "customer_features": features,
             "customer_need_state": need_state, "customer_hidden_signal": hidden_signal}

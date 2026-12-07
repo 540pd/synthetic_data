@@ -1,5 +1,5 @@
 {
-  "description": "Parameters of definition-driven use cases (scripts/use_case_definition.py). Rules and their roles are in hs_evidence_catalog.csv (definition_role, definition_group); this file holds what is not a rule. Fixed before tuning (Golden Signal Brief section 5). facets: each must-have group's decoding facet - shift (the behaviour that changes), continuity (what is kept) or reason (what explains it); golden customer_hidden_signal reads the evidence by facet.",
+  "description": "Parameters of definition-driven use cases (scripts/use_case_definition.py). Rules and their roles are in hs_evidence_catalog.csv (definition_role, definition_group); this file holds what is not a rule. Fixed before tuning (Golden Signal Brief section 5). facets: each must-have group's decoding facet - shift (the behaviour that changes), continuity (what is kept) or reason (what explains it); golden customer_hidden_signal reads the evidence by facet. recent: how each facet is read from the recent signals (curated customer_recent_content / customer_recent_timing, decision OD23) - a list of conditions per facet, any one met meets the facet; condition: higher / lower (content status emerging or holding in that direction), not_lower (content, enough history and not emerging / holding lower), slower (timing slower or overdue), faster, kept_pace (timing steady or faster), within (timing: last time within recent_rules.within_days of as_of_date). Read beside the fit level, never changing it.",
   "personal_sources": [
     "orders",
     "web",
@@ -7,6 +7,10 @@
     "profile",
     "identity"
   ],
+  "recent_rules": {
+    "within_days": 120,
+    "reading": "seen = shift met and continuity met (or not in the card); shift_only = shift met, continuity not met; not_seen = shift readable but not met; too_little_history = no shift condition could be read"
+  },
   "HS01": {
     "brief": "use_case/HS01_customer_mapping.md",
     "groups": {
@@ -31,6 +35,59 @@
       "HS06": "better-for-you adoption led by wellness content: a niche behaviour normalising",
       "HS07": "a ritual kept while its claims change (compatibility, convenience, price): tradition adapting",
       "HS10": "a recorded life transition explains the smaller packs and the change in how the category is bought"
+    },
+    "recent": {
+      "shift": [
+        {
+          "condition": "higher",
+          "occurrence_type": "order",
+          "measure": "small_pack_treat_share"
+        },
+        {
+          "condition": "higher",
+          "occurrence_type": "order",
+          "measure": "small_pack_unit_share"
+        },
+        {
+          "condition": "higher",
+          "occurrence_type": "order",
+          "measure": "treat_and_better_for_you"
+        },
+        {
+          "condition": "higher",
+          "occurrence_type": "order",
+          "measure": "better_for_you_unit_share"
+        }
+      ],
+      "continuity": [
+        {
+          "condition": "not_lower",
+          "occurrence_type": "order",
+          "measure": "treat_units"
+        }
+      ],
+      "reason": [
+        {
+          "condition": "higher",
+          "occurrence_type": "web_day",
+          "measure": "theme_views_balance"
+        },
+        {
+          "condition": "higher",
+          "occurrence_type": "web_day",
+          "measure": "theme_views_wellness"
+        },
+        {
+          "condition": "within",
+          "occurrence_type": "care_case",
+          "behaviour": "reason:suitability"
+        },
+        {
+          "condition": "within",
+          "occurrence_type": "care_case",
+          "behaviour": "reason:product_information"
+        }
+      ]
     }
   },
   "HS02": {
@@ -54,6 +111,39 @@
       "HS10": "a recorded life event explains the change of format",
       "HS05": "the favourite itself is being bought less (attachment, not the format)",
       "HS08": "buying lapses while brand and lifestyle engagement hold: a restart, not a ritual adapting"
+    },
+    "recent": {
+      "shift": [
+        {
+          "condition": "lower",
+          "occurrence_type": "order",
+          "measure": "large_pack_unit_share"
+        },
+        {
+          "condition": "slower",
+          "occurrence_type": "order",
+          "behaviour": "pack_bought:large"
+        }
+      ],
+      "continuity": [
+        {
+          "condition": "kept_pace",
+          "occurrence_type": "order",
+          "behaviour": "order"
+        }
+      ],
+      "reason": [
+        {
+          "condition": "kept_pace",
+          "occurrence_type": "web_day",
+          "behaviour": "theme_viewed:treat_occasion"
+        },
+        {
+          "condition": "within",
+          "occurrence_type": "care_case",
+          "behaviour": "reason:packaging"
+        }
+      ]
     }
   },
   "HS03": {
@@ -76,6 +166,27 @@
       "HS08": "the routine existed before and lapsed: a restart, not a new routine",
       "HS06": "led by social validation of a niche (the wellness market) rather than self-identification",
       "HS10": "a recorded life event drives the new routine"
+    },
+    "recent": {
+      "shift": [
+        {
+          "condition": "faster",
+          "occurrence_type": "web_day",
+          "behaviour": "theme_viewed:self_care"
+        },
+        {
+          "condition": "higher",
+          "occurrence_type": "order",
+          "measure": "product_groups"
+        }
+      ],
+      "reason": [
+        {
+          "condition": "within",
+          "occurrence_type": "profile_change",
+          "behaviour": "profile_set:declared_preference=skincare_routine"
+        }
+      ]
     }
   },
   "HS04": {
@@ -103,6 +214,34 @@
       "HS01": "the shift is to balance or portion (both reported when both are supported)",
       "HS06": "a wellness niche normalising rather than a value",
       "HS09": "the value is weighed against price without buying"
+    },
+    "recent": {
+      "shift": [
+        {
+          "condition": "higher",
+          "occurrence_type": "order",
+          "measure": "claim_unit_share:responsibly_sourced_cocoa"
+        }
+      ],
+      "continuity": [
+        {
+          "condition": "kept_pace",
+          "occurrence_type": "order",
+          "behaviour": "order"
+        }
+      ],
+      "reason": [
+        {
+          "condition": "kept_pace",
+          "occurrence_type": "web_day",
+          "behaviour": "theme_viewed:values"
+        },
+        {
+          "condition": "within",
+          "occurrence_type": "care_case",
+          "behaviour": "reason:sustainability"
+        }
+      ]
     }
   },
   "HS05": {
@@ -132,6 +271,44 @@
       "HS09": "the favourite is compared with an alternative without settling",
       "HS10": "a recorded life event",
       "HS07": "the favourite gives way because a ritual adapts to a new circumstance (allergy, budget)"
+    },
+    "recent": {
+      "shift": [
+        {
+          "condition": "lower",
+          "occurrence_type": "order",
+          "measure": "favourite_group_unit_share"
+        },
+        {
+          "condition": "lower",
+          "occurrence_type": "order",
+          "measure": "favourite_category_unit_share"
+        },
+        {
+          "condition": "slower",
+          "occurrence_type": "order",
+          "behaviour": "favourite_bought"
+        }
+      ],
+      "continuity": [
+        {
+          "condition": "kept_pace",
+          "occurrence_type": "web_day",
+          "behaviour": "theme_viewed:treat_occasion"
+        }
+      ],
+      "reason": [
+        {
+          "condition": "within",
+          "occurrence_type": "care_case",
+          "behaviour": "reason:quality"
+        },
+        {
+          "condition": "within",
+          "occurrence_type": "care_case",
+          "behaviour": "reason:product_information"
+        }
+      ]
     }
   },
   "HS06": {
@@ -160,6 +337,32 @@
       "HS03": "a self-declared routine taking hold",
       "HS04": "a value such as sourcing entering choice",
       "HS10": "a recorded life event drives the change in what is bought"
+    },
+    "recent": {
+      "shift": [
+        {
+          "condition": "higher",
+          "occurrence_type": "order",
+          "measure": "better_for_you_unit_share"
+        },
+        {
+          "condition": "faster",
+          "occurrence_type": "order",
+          "behaviour": "tier_bought:better_for_you"
+        }
+      ],
+      "reason": [
+        {
+          "condition": "within",
+          "occurrence_type": "web_day",
+          "behaviour": "arrived_from:social"
+        },
+        {
+          "condition": "higher",
+          "occurrence_type": "web_day",
+          "measure": "searches"
+        }
+      ]
     }
   },
   "HS07": {
@@ -189,6 +392,44 @@
       "HS10": "a recorded life transition changes when and how the category is bought, not a ritual's claims",
       "HS05": "the favourite itself is being reconsidered",
       "HS09": "alternatives compared without settling"
+    },
+    "recent": {
+      "shift": [
+        {
+          "condition": "lower",
+          "occurrence_type": "order",
+          "measure": "claim_unit_share:contains_almonds"
+        },
+        {
+          "condition": "lower",
+          "occurrence_type": "order",
+          "measure": "claim_unit_share:contains_raisins"
+        },
+        {
+          "condition": "higher",
+          "occurrence_type": "order",
+          "measure": "claim_unit_share:snack_packs"
+        }
+      ],
+      "continuity": [
+        {
+          "condition": "not_lower",
+          "occurrence_type": "order",
+          "measure": "treat_units"
+        }
+      ],
+      "reason": [
+        {
+          "condition": "faster",
+          "occurrence_type": "web_day",
+          "behaviour": "topic_viewed:recipes"
+        },
+        {
+          "condition": "faster",
+          "occurrence_type": "web_day",
+          "behaviour": "topic_viewed:gifting"
+        }
+      ]
     }
   },
   "HS08": {
@@ -216,6 +457,29 @@
       "HS03": "no prior routine: a first-time beginner, not a restart",
       "HS05": "the favourite is still bought, only less; the attachment is to it",
       "HS10": "a recorded life event explains the lapse"
+    },
+    "recent": {
+      "shift": [
+        {
+          "condition": "slower",
+          "occurrence_type": "order",
+          "behaviour": "order"
+        }
+      ],
+      "continuity": [
+        {
+          "condition": "kept_pace",
+          "occurrence_type": "web_day",
+          "behaviour": "content_viewed"
+        }
+      ],
+      "reason": [
+        {
+          "condition": "within",
+          "occurrence_type": "web_day",
+          "behaviour": "level_viewed:beginner"
+        }
+      ]
     }
   },
   "HS09": {
@@ -243,6 +507,34 @@
       "HS01": "treats are bought alongside the alternative: the tension is resolved by buying",
       "HS05": "the attachment to a favourite holds in content",
       "HS08": "lifestyle engagement holds while buying lapses: a restart, not a trade-off"
+    },
+    "recent": {
+      "shift": [
+        {
+          "condition": "slower",
+          "occurrence_type": "order",
+          "behaviour": "order"
+        }
+      ],
+      "continuity": [
+        {
+          "condition": "kept_pace",
+          "occurrence_type": "web_day",
+          "behaviour": "product_viewed"
+        }
+      ],
+      "reason": [
+        {
+          "condition": "faster",
+          "occurrence_type": "web_day",
+          "behaviour": "cart_abandoned"
+        },
+        {
+          "condition": "higher",
+          "occurrence_type": "web_day",
+          "measure": "abandoned_cart"
+        }
+      ]
     }
   },
   "HS10": {
@@ -272,6 +564,54 @@
       "HS07": "a ritual adapts to a new circumstance: the occasion and its claims are the focus",
       "HS02": "a pack format changes with the brand kept, without a transition",
       "HS08": "buying lapses and restarts while brand and lifestyle engagement hold"
+    },
+    "recent": {
+      "shift": [
+        {
+          "condition": "higher",
+          "occurrence_type": "order",
+          "measure": "late_order"
+        },
+        {
+          "condition": "higher",
+          "occurrence_type": "order",
+          "measure": "weekend_order"
+        },
+        {
+          "condition": "higher",
+          "occurrence_type": "order",
+          "measure": "channel:app"
+        }
+      ],
+      "continuity": [
+        {
+          "condition": "kept_pace",
+          "occurrence_type": "order",
+          "behaviour": "favourite_bought"
+        },
+        {
+          "condition": "kept_pace",
+          "occurrence_type": "order",
+          "behaviour": "order"
+        }
+      ],
+      "reason": [
+        {
+          "condition": "within",
+          "occurrence_type": "profile_change",
+          "behaviour": "profile_changed:life_stage"
+        },
+        {
+          "condition": "within",
+          "occurrence_type": "profile_change",
+          "behaviour": "profile_changed:household_size"
+        },
+        {
+          "condition": "within",
+          "occurrence_type": "profile_change",
+          "behaviour": "profile_changed:household_type"
+        }
+      ]
     }
   }
 }

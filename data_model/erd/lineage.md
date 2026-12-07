@@ -211,8 +211,8 @@ flowchart LR
 | Curated | customer_identity_map | build_identity.py | cdf-identity | build_curated_signals.py; build_golden.py; identity resolution (build_identity.py) |
 | Curated | customer_purchase_mix_monthly | build_curated_signals.py | cdf-curated_signals | build_golden.py |
 | Curated | customer_purchase_monthly | build_curated_signals.py | cdf-curated_signals | build_golden.py |
-| Curated | customer_recent_content | build_curated_signals.py | cdf-curated_signals | (none: terminal or reference) |
-| Curated | customer_recent_timing | build_curated_signals.py | cdf-curated_signals | (none: terminal or reference) |
+| Curated | customer_recent_content | build_curated_signals.py | cdf-curated_signals | build_golden.py |
+| Curated | customer_recent_timing | build_curated_signals.py | cdf-curated_signals | build_golden.py |
 | Curated | customer_registry | build_identity.py | cdf-identity | build_golden.py; identity resolution (build_identity.py) |
 | Curated | customer_service_monthly | build_curated_signals.py | cdf-curated_signals | build_golden.py |
 | Curated | customer_signal_change | build_curated_signals.py | cdf-curated_signals | build_golden.py |

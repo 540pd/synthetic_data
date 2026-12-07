@@ -910,40 +910,40 @@ Curated,customer_purchase_monthly,treat_orders,Used downstream,,,1.0,,,,evidence
 Curated,customer_purchase_monthly,units,Used downstream,,,1.0,,,,evidence HS04_COUNTER_PROMO_SWITCH; evidence HS04_ORD_CLAIM_SHIFT; indicator sourcing_claim_share,3
 Curated,customer_purchase_monthly,web_orders,Analysis only,,,1.0,,,,,0
 Curated,customer_purchase_monthly,weekend_orders,Used downstream,,,1.0,,,,evidence HS10_ORD_WEEKDAY_SHIFT; indicator weekend_order_share,2
-Curated,customer_recent_content,as_of_date,Kept for tracing,,,1.0,,,,,0
-Curated,customer_recent_content,customer_id,Kept for tracing,,,1.0,,,,,0
-Curated,customer_recent_content,days_since_last_1,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_content,as_of_date,Used downstream,,,1.0,,build_golden.py,,,0
+Curated,customer_recent_content,customer_id,Used downstream,,,1.0,,build_golden.py,,,0
+Curated,customer_recent_content,days_since_last_1,Used downstream,,,1.0,,build_golden.py,,,0
 Curated,customer_recent_content,differs_1,Analysis only,,,0.943,,,,,0
 Curated,customer_recent_content,differs_2,Analysis only,,,0.943,,,,,0
 Curated,customer_recent_content,differs_3,Analysis only,,,0.943,,,,,0
-Curated,customer_recent_content,direction,Analysis only,,,0.129,,,,,0
+Curated,customer_recent_content,direction,Used downstream,,,0.129,,build_golden.py,customer_hidden_signal.recent_continuity_evidence; customer_hidden_signal.recent_continuity_status; customer_hidden_signal.recent_reason_evidence; customer_hidden_signal.recent_reason_status; customer_hidden_signal.recent_shift_evidence; customer_hidden_signal.recent_shift_status; customer_hidden_signal.recent_stage,,7
 Curated,customer_recent_content,last_1,Analysis only,,,1.0,,,,,0
 Curated,customer_recent_content,last_1_on,Analysis only,,,1.0,,,,,0
 Curated,customer_recent_content,last_2,Analysis only,,,0.99,,,,,0
 Curated,customer_recent_content,last_3,Analysis only,,,0.965,,,,,0
-Curated,customer_recent_content,measure,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_content,measure,Used downstream,,,1.0,,build_golden.py,,,0
 Curated,customer_recent_content,measure_kind,Analysis only,,,1.0,,,,,0
-Curated,customer_recent_content,occurrence_type,Analysis only,,,1.0,,,,,0
-Curated,customer_recent_content,pattern,Analysis only,,,1.0,,,,,0
-Curated,customer_recent_content,status,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_content,occurrence_type,Used downstream,,,1.0,,build_golden.py,,,0
+Curated,customer_recent_content,pattern,Used downstream,,,1.0,,,customer_hidden_signal.recent_continuity_evidence; customer_hidden_signal.recent_continuity_status; customer_hidden_signal.recent_reason_evidence; customer_hidden_signal.recent_reason_status; customer_hidden_signal.recent_shift_evidence; customer_hidden_signal.recent_shift_status; customer_hidden_signal.recent_stage,,7
+Curated,customer_recent_content,status,Used downstream,,,1.0,,build_golden.py,customer_hidden_signal.recent_continuity_evidence; customer_hidden_signal.recent_continuity_status; customer_hidden_signal.recent_reason_evidence; customer_hidden_signal.recent_reason_status; customer_hidden_signal.recent_shift_evidence; customer_hidden_signal.recent_shift_status; customer_hidden_signal.recent_stage,,7
 Curated,customer_recent_content,usual,Analysis only,,,0.943,,,,,0
 Curated,customer_recent_content,usual_count,Analysis only,,,1.0,,,,,0
-Curated,customer_recent_timing,as_of_date,Kept for tracing,,,1.0,,,,,0
-Curated,customer_recent_timing,behaviour,Analysis only,,,1.0,,,,,0
-Curated,customer_recent_timing,customer_id,Kept for tracing,,,1.0,,,,,0
-Curated,customer_recent_timing,days_since_last_1,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_timing,as_of_date,Used downstream,,,1.0,,build_golden.py,,,0
+Curated,customer_recent_timing,behaviour,Used downstream,,,1.0,,build_golden.py,,,0
+Curated,customer_recent_timing,customer_id,Used downstream,,,1.0,,build_golden.py,,,0
+Curated,customer_recent_timing,days_since_last_1,Used downstream,,,1.0,,build_golden.py,,,0
 Curated,customer_recent_timing,gap_1,Analysis only,,,0.581,,,,,0
 Curated,customer_recent_timing,gap_2,Analysis only,,,0.491,,,,,0
 Curated,customer_recent_timing,gap_3,Analysis only,,,0.421,,,,,0
-Curated,customer_recent_timing,last_1_on,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_timing,last_1_on,Used downstream,,,1.0,,,customer_hidden_signal.recent_continuity_evidence; customer_hidden_signal.recent_continuity_status; customer_hidden_signal.recent_reason_evidence; customer_hidden_signal.recent_reason_status; customer_hidden_signal.recent_shift_evidence; customer_hidden_signal.recent_shift_status,,6
 Curated,customer_recent_timing,last_2_on,Analysis only,,,0.581,,,,,0
 Curated,customer_recent_timing,last_3_on,Analysis only,,,0.491,,,,,0
-Curated,customer_recent_timing,occurrence_type,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_timing,occurrence_type,Used downstream,,,1.0,,build_golden.py,,,0
 Curated,customer_recent_timing,open_gap_vs_usual,Analysis only,,,0.354,,,,,0
 Curated,customer_recent_timing,pace_vs_usual,Analysis only,,,0.354,,,,,0
-Curated,customer_recent_timing,pattern,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_timing,pattern,Used downstream,,,1.0,,,customer_hidden_signal.recent_continuity_evidence; customer_hidden_signal.recent_continuity_status; customer_hidden_signal.recent_reason_evidence; customer_hidden_signal.recent_reason_status; customer_hidden_signal.recent_shift_evidence; customer_hidden_signal.recent_shift_status,,6
 Curated,customer_recent_timing,times_total,Analysis only,,,1.0,,,,,0
-Curated,customer_recent_timing,timing_status,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_timing,timing_status,Used downstream,,,1.0,,build_golden.py,customer_hidden_signal.recent_continuity_evidence; customer_hidden_signal.recent_continuity_status; customer_hidden_signal.recent_reason_evidence; customer_hidden_signal.recent_reason_status; customer_hidden_signal.recent_shift_evidence; customer_hidden_signal.recent_shift_status; customer_hidden_signal.recent_stage,,7
 Curated,customer_recent_timing,usual_count,Analysis only,,,1.0,,,,,0
 Curated,customer_recent_timing,usual_gap,Analysis only,,,0.354,,,,,0
 Curated,customer_registry,anchor_namespace,Used downstream,,,1.0,,build_golden.py,customer_360.anchor_namespace,,1
@@ -1647,6 +1647,16 @@ Golden,customer_hidden_signal,qualifies,Terminal (consumed by Athena / activatio
 Golden,customer_hidden_signal,reason_evidence,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
 Golden,customer_hidden_signal,reason_observed,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
 Golden,customer_hidden_signal,reason_status,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,recent_continuity_evidence,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,recent_continuity_status,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,recent_reading,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,recent_reason_evidence,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,recent_reason_status,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,recent_shift_evidence,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,recent_shift_status,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,recent_stage,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,recent_vs_fit,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
+Golden,customer_hidden_signal,recent_why,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
 Golden,customer_hidden_signal,rule_version,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
 Golden,customer_hidden_signal,runs_detected,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0
 Golden,customer_hidden_signal,score_breadth,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_hidden_signal),,,0

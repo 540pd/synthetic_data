@@ -38,7 +38,7 @@
     "hs_status": "per use case: counter = any counter-evidence supports; supported = core web AND core orders evidence support (evidence_strength from hs_evidence_catalog); partial = any core evidence; none = supporting evidence only, or none",
     "need_state": "Candidates = use cases with status supported or partial (counter rules a reading out). score = 2 x core + supporting evidence. Primary = best candidate (supported before partial, then score, then core count). Alternative = next candidate with at least one core web evidence item of its own (order changes are often shared between readings; content tells them apart). Confidence: high = primary supported, no credible alternative; medium = primary supported, alternative partial; low = two supported readings (ambiguous) or primary only partial; none = no candidate.",
     "audience_gate": "An audience takes a customer only when its status column matches AND customer_need_state names that use case as primary with confidence high or medium; ambiguous customers wait until one reading dominates.",
-    "hidden_signal": "customer_hidden_signal: one row per customer x use case. Facets: every must-have group of a definition card is shift, continuity or reason (use_case_definition.json facets); a facet is met when one of its groups is; *_observed shows every must-have's observed value, fired or not. guard_type: when a disqualifier fired, contradicts if the shift is met (the change happened and a guard explains it another way), else not_applicable. Fit level as data/use_case (scripts/use_case_levels.py grade). Lists are '; '-separated codes; empty = null. Persistence: first_detected_as_of, runs_detected and previous_fit_level carry over from the previous snapshot with an earlier as_of_date."
+    "hidden_signal": "customer_hidden_signal: one row per customer x use case. Facets: every must-have group of a definition card is shift, continuity or reason (use_case_definition.json facets); a facet is met when one of its groups is; *_observed shows every must-have's observed value, fired or not. guard_type: when a disqualifier fired, contradicts if the shift is met (the change happened and a guard explains it another way), else not_applicable. Fit level as data/use_case (scripts/use_case_levels.py grade). Lists are '; '-separated codes; empty = null. Persistence: first_detected_as_of, runs_detected and previous_fit_level carry over from the previous snapshot with an earlier as_of_date. Recent reading (OD23): beside the fit level, never changing it, each facet is read again from the curated recent signals (customer_recent_content / customer_recent_timing) with the card's recent conditions (use_case_definition.json recent): recent_*_status / recent_*_evidence, recent_reading, recent_stage, recent_vs_fit, recent_why."
   },
   "x-column-order": [
     "customer_id",
@@ -90,6 +90,16 @@
     "runs_detected",
     "previous_fit_level",
     "fit_level_change",
+    "recent_shift_status",
+    "recent_shift_evidence",
+    "recent_continuity_status",
+    "recent_continuity_evidence",
+    "recent_reason_status",
+    "recent_reason_evidence",
+    "recent_reading",
+    "recent_stage",
+    "recent_vs_fit",
+    "recent_why",
     "level_reason",
     "rule_version",
     "built_at"
@@ -126,6 +136,12 @@
     "in_audience",
     "runs_detected",
     "fit_level_change",
+    "recent_shift_status",
+    "recent_continuity_status",
+    "recent_reason_status",
+    "recent_reading",
+    "recent_vs_fit",
+    "recent_why",
     "level_reason",
     "rule_version",
     "built_at"
@@ -662,6 +678,136 @@
       "x-golden-type": "string",
       "x-pii": "none",
       "x-group": "time"
+    },
+    "recent_shift_status": {
+      "type": "string",
+      "enum": [
+        "met",
+        "not_met",
+        "too_little_history",
+        "not_in_definition"
+      ],
+      "description": "Is the behaviour that changes visible in the last three occurrences against the customer's usual.",
+      "x-derivation": "from use_case_definition.json recent: met when any shift condition of the card's recent block holds; too_little_history when none could be read (status too_little_history, or no occurrences of that type); not_in_definition when the card has no shift conditions.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "recent: shift"
+    },
+    "recent_shift_evidence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Recent readings behind the shift, e.g. 'order small_pack_treat_share holding higher (usual 0.31 | 1.0 > 1.0 > 1.0)'.",
+      "x-derivation": "from customer_recent_content; customer_recent_timing: The conditions met, each with its reading and pattern, '; '-separated.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "recent: shift"
+    },
+    "recent_continuity_status": {
+      "type": "string",
+      "enum": [
+        "met",
+        "not_met",
+        "too_little_history",
+        "not_in_definition"
+      ],
+      "description": "Is what is kept visible in the last three occurrences against the customer's usual.",
+      "x-derivation": "from use_case_definition.json recent: met when any continuity condition of the card's recent block holds; too_little_history when none could be read (status too_little_history, or no occurrences of that type); not_in_definition when the card has no continuity conditions.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "recent: continuity"
+    },
+    "recent_continuity_evidence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Recent readings behind the continuity, e.g. 'order small_pack_treat_share holding higher (usual 0.31 | 1.0 > 1.0 > 1.0)'.",
+      "x-derivation": "from customer_recent_content; customer_recent_timing: The conditions met, each with its reading and pattern, '; '-separated.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "recent: continuity"
+    },
+    "recent_reason_status": {
+      "type": "string",
+      "enum": [
+        "met",
+        "not_met",
+        "too_little_history",
+        "not_in_definition"
+      ],
+      "description": "Is what explains it visible in the last three occurrences against the customer's usual.",
+      "x-derivation": "from use_case_definition.json recent: met when any reason condition of the card's recent block holds; too_little_history when none could be read (status too_little_history, or no occurrences of that type); not_in_definition when the card has no reason conditions.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "recent: reason"
+    },
+    "recent_reason_evidence": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Recent readings behind the reason, e.g. 'order small_pack_treat_share holding higher (usual 0.31 | 1.0 > 1.0 > 1.0)'.",
+      "x-derivation": "from customer_recent_content; customer_recent_timing: The conditions met, each with its reading and pattern, '; '-separated.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "recent: reason"
+    },
+    "recent_reading": {
+      "type": "string",
+      "enum": [
+        "seen",
+        "shift_only",
+        "not_seen",
+        "too_little_history"
+      ],
+      "description": "Does the customer's recent behaviour show this use case.",
+      "x-derivation": "from use_case_definition.json recent_rules: seen = shift met and continuity met or not in the card; shift_only = shift met, continuity not; not_seen = shift readable, not met; too_little_history = shift could not be read.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "recent"
+    },
+    "recent_stage": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "holding",
+        "emerging",
+        "new",
+        "fading",
+        null
+      ],
+      "description": "Where the change is: settled (holding), starting (emerging), one occurrence only (new), going back (fading).",
+      "x-derivation": "from derived: Shift met: holding if any met content condition is holding or a timing condition is slower / faster (three gaps), else emerging (content emerging or timing overdue). Shift not met: new or fading when a shift content condition is new / fading in the wanted direction. Else empty.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "recent"
+    },
+    "recent_vs_fit": {
+      "type": "string",
+      "enum": [
+        "confirmed",
+        "recent_only",
+        "not_recent",
+        "neither",
+        "too_little_history"
+      ],
+      "description": "Does the recent reading agree with the fit level (window vs baseline).",
+      "x-derivation": "from derived: Fit = fit_band member or candidate (levels 1-6); recent = recent_reading seen. confirmed both; recent_only recent without fit; not_recent fit without recent; neither; too_little_history when the shift could not be read.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "recent"
+    },
+    "recent_why": {
+      "type": "string",
+      "description": "One readable line, e.g. 'seen, holding: shift order small_pack_treat_share holding higher (usual 0.31 | 1.0 > 1.0 > 1.0); continuity ...; reason not met'.",
+      "x-derivation": "from derived: One readable line: reading and stage, then each facet with its evidence or 'not met'.",
+      "x-golden-type": "string",
+      "x-pii": "none",
+      "x-group": "explanation"
     },
     "level_reason": {
       "type": "string",

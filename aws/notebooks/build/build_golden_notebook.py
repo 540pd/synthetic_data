@@ -93,7 +93,8 @@ TITLES = {"identity": "Identity: every curated row reaches a customer through th
           "customer_need_state": "customer_need_state: primary reading, confidence, alternative",
           "customer_audience": "customer_audience: who is in each audience, and can they be reached",
           "customer_features": "customer_features: baseline / window / direction per indicator",
-          "customer_hidden_signal": "customer_hidden_signal: per customer x use case - fit level, shift / continuity / reason, guards, persistence"}
+          "customer_hidden_signal": "customer_hidden_signal: per customer x use case - fit level, shift / continuity / reason, guards, persistence",
+          "recent reading": "customer_hidden_signal: recent reading (OD23) - each facet read again from customer_recent_content / customer_recent_timing"}
 logic_cells = []
 for s in sections:
     first = s.strip().splitlines()[0]
@@ -298,14 +299,15 @@ UCD = ("# ---------------------------------------------------------------- use-c
        "ucd.__dict__.update(csv=csv, io=io, json=json, defaultdict=defaultdict,\n"
        "                    HS_EVIDENCE_CATALOG=HS_EVIDENCE_CATALOG, USE_CASE_DEFINITION=USE_CASE_DEFINITION)\n"
        'exec(compile(UCD_SOURCE, "use_case_definition", "exec"), ucd.__dict__)\n'
-       'print(f"use-case definitions: {len(ucd.DEFINED)} defined use cases ({\', \'.join(ucd.DEFINED)})")\n\n'
-       "# scripts/use_case_levels.py (fit level 1-10 / X) with data_model/signal_model/use_case_levels.json, as `lv`\n"
-       f"USE_CASE_LEVELS = r'''{levels_text}'''\n\n"
-       f"LEVELS_SOURCE = r'''{lsrc}'''\n\n"
-       'lv = types.ModuleType("use_case_levels")\n'
-       "lv.__dict__.update(csv=csv, json=json, math=__import__('math'), defaultdict=defaultdict, USE_CASE_LEVELS=USE_CASE_LEVELS)\n"
-       'exec(compile(LEVELS_SOURCE, "use_case_levels", "exec"), lv.__dict__)\n'
-       'print(f"fit levels: {\' \'.join(lv.ORDER)}")\n')
+       'print(f"use-case definitions: {len(ucd.DEFINED)} defined use cases ({\', \'.join(ucd.DEFINED)})")\n')
+LEVELS = ("# ---------------------------------------------------------------- fit levels (lv)\n"
+          "# scripts/use_case_levels.py (fit level 1-10 / X) with data_model/signal_model/use_case_levels.json, as `lv`\n"
+          f"USE_CASE_LEVELS = r'''{levels_text}'''\n\n"
+          f"LEVELS_SOURCE = r'''{lsrc}'''\n\n"
+          'lv = types.ModuleType("use_case_levels")\n'
+          "lv.__dict__.update(csv=csv, json=json, math=__import__('math'), defaultdict=defaultdict, USE_CASE_LEVELS=USE_CASE_LEVELS)\n"
+          'exec(compile(LEVELS_SOURCE, "use_case_levels", "exec"), lv.__dict__)\n'
+          'print(f"fit levels: {\' \'.join(lv.ORDER)}")\n')
 
 nb_cells = [
     md("""
@@ -325,7 +327,8 @@ No local files. Run the curated and signals notebooks first, then these cells in
     md("**3. Golden model** - audiences, use case catalogue, Hidden Signal status columns"), code(MODEL),
     md("**4. Schemas** - one cell per golden table"), *schema_cells,
     md("**5. Helpers** - read curated tables from S3, validate, write CSV"), code(HELPERS),
-    md("**Use-case definition cards** - must-have groups, disqualifiers, strength (`scripts/use_case_definition.py`)"), code(UCD),
+    md("**Use-case definition cards** - must-have groups, disqualifiers, strength, recent conditions (`scripts/use_case_definition.py`)"), code(UCD),
+    md("**Fit levels** - level 1-10 / X from the card result (`scripts/use_case_levels.py`)"), code(LEVELS),
     md("**6. Golden logic** (from `scripts/build_golden.py`)"),
 ]
 for title, body in logic_cells:

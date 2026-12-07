@@ -1,6 +1,6 @@
 # Recent signals: last 3 vs usual (design, OD23)
 
-Decided 2026-12-07. Status: **built in curated signals** (2026-12-07): `scripts/build_curated_recent_signals.py` writes `customer_recent_content` and `customer_recent_timing` for every customer; the signals Glue notebook runs the same code and the lineage audit recomputes them independently. Golden does not read them yet.
+Decided 2026-12-07. Status: **built in curated signals** (2026-12-07): `scripts/build_curated_recent_signals.py` writes `customer_recent_content` and `customer_recent_timing` for every customer; the signals Glue notebook runs the same code and the lineage audit recomputes them independently. Golden `customer_hidden_signal` reads them (2026-12-07): see *Golden reading* below.
 
 ## Why
 
@@ -121,7 +121,48 @@ Each use-case definition card says, for shift, continuity and reason, which read
 | Continuity | A: `treat_units` not lower | B: `theme_viewed:treat_occasion` steady (attention kept) |
 | Reason | A: balance / wellness theme views higher | care and web questions (to add) |
 
-Golden `customer_hidden_signal` will carry the recent reading next to today's verdict (shift / continuity / reason), quoting the `pattern` in the reason text.
+Golden `customer_hidden_signal` carries the recent reading next to today's verdict (shift / continuity / reason), quoting the `pattern` in its evidence text.
+
+## Golden reading (built 2026-12-07)
+
+Each card in `data_model/signal_model/use_case_definition.json` has a `recent` block: per facet, a list of conditions on the two recent tables. A facet is met when **any** of its conditions holds. The reading sits beside the fit level and never changes it.
+
+| Condition | Table | Holds when |
+|---|---|---|
+| `higher` / `lower` | content | status `emerging` or `holding` in that direction |
+| `not_lower` | content | read (not `too_little_history`) and not `emerging` / `holding` lower |
+| `slower` | timing | `slower` or `overdue` |
+| `faster` | timing | `faster` |
+| `kept_pace` | timing | `steady` or `faster` |
+| `within` | timing | last time at most `recent_rules.within_days` (120) before `as_of_date`; no history needed (care, profile) |
+
+A condition can't be read (`too_little_history`) when its row says so, when the customer has no occurrences of that type, or for a `favourite_*` behaviour when the customer has no clear favourite. A behaviour with no row, for a customer who has that kind of occurrence, never happened: readable, not met.
+
+| Column | Values |
+|---|---|
+| `recent_shift_status`, `recent_continuity_status`, `recent_reason_status` | `met`, `not_met`, `too_little_history` (no condition could be read), `not_in_definition` |
+| `recent_*_evidence` | the conditions met with their reading and pattern, e.g. `order small_pack_treat_share holding higher (usual 0.31 \| 1.0 > 1.0 > 1.0)` |
+| `recent_reading` | `seen` (shift met, continuity met or not in the card), `shift_only`, `not_seen`, `too_little_history` (shift unreadable) |
+| `recent_stage` | shift met: `holding` (a content `holding`, or timing `slower` / `faster` over three gaps), else `emerging` (content `emerging`, timing `overdue`). Shift not met: `new` / `fading` when a shift measure moved the wanted way on the last occurrence only / earlier and went back |
+| `recent_vs_fit` | `confirmed` (seen, fit band member or candidate), `recent_only`, `not_recent` (fit without recent), `neither`, `too_little_history` |
+| `recent_why` | one readable line |
+
+Recent reading `seen` by today's fit tier (test data, 549 customers):
+
+| | Strong | Good | Possible | Weak | Not a fit |
+|---|---|---|---|---|---|
+| HS01 | 17/18 | 11/15 | 4/37 | 25/211 | 37/268 |
+| HS02 | 8/24 | 3/18 | 5/16 | 17/54 | 33/437 |
+| HS03 | 4/27 | 0/6 | 0/10 | 1/15 | 19/491 |
+| HS04 | 14/26 | 2/3 | 8/12 | 4/231 | 3/277 |
+| HS05 | 15/24 | 3/8 | 6/11 | 4/188 | 14/318 |
+| HS06 | 10/25 | 8/10 | 5/10 | 11/101 | 14/403 |
+| HS07 | 12/18 | 7/9 | 5/15 | 83/290 | 7/217 |
+| HS08 | 5/14 | 0/11 | 0/11 | 17/344 | 7/169 |
+| HS09 | 7/20 | 0/10 | 1/12 | 3/122 | 23/385 |
+| HS10 | 10/20 | 7/7 | 5/10 | 120/330 | 14/182 |
+
+HS01 and HS05 reproduce the prototype. Tuned after the first run (2026-12-07): HS10 continuity also reads `kept_pace order` (it read only the favourite, and 11 of 20 strong customers have no clear favourite: 0/20 seen before); HS07 shift no longer reads `small_pack_unit_share higher`, which it shared with HS01 (weak 122/290 seen before). HS10 is now broad among weak customers: late / weekend / app orders are common.
 
 ## Prototype results (2026-12-07)
 
@@ -150,4 +191,4 @@ Most extra customers have a neighbouring use case as their primary reading today
 1. Monthly trend (today's window vs baseline): keep alongside the recent readings, or replace it?
 2. Guards on each occurrence (promotion, stock-out, care failure, holiday) before a reading counts.
 3. Readings per category for content measures (last 3 *cookie* orders); timing already has `category_bought:<category>`.
-4. Golden: read both tables in `customer_hidden_signal` (shift / continuity / reason) and the use-case definition cards.
+4. ~~Golden: read both tables in `customer_hidden_signal`~~ built 2026-12-07; HS10 continuity and HS07 shift tuned. Open: HS10 breadth among weak customers.
