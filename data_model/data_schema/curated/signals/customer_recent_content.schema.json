@@ -96,7 +96,7 @@
     "measure": {
       "type": "string",
       "description": "Measure",
-      "x-derivation": "generic measure of one occurrence (see measure_kind); e.g. small_pack_unit_share, theme_views_balance",
+      "x-derivation": "generic measure of one occurrence (see measure_kind); e.g. small_pack_unit_share, theme_views_balance, claim_unit_share:<claim>, channel:<channel>, late_order, medium_sessions:<medium>, level_views:<level>",
       "x-curated-type": "string"
     },
     "measure_kind": {

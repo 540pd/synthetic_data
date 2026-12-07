@@ -823,7 +823,7 @@ Curated,contact_point,address_line,Analysis only,,,0.252,,,,,0
 Curated,contact_point,as_of_date,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,,,0
 Curated,contact_point,bounce_reason,Analysis only,,,0.009,sparse,,,,0
 Curated,contact_point,bounced_at,Analysis only,,,0.009,sparse,,,,0
-Curated,contact_point,channel,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,customer_360.primary_email; customer_360.primary_phone,,2
+Curated,contact_point,channel,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,customer_360.primary_email; customer_360.primary_phone; customer_recent_content.measure; customer_recent_timing.behaviour,,4
 Curated,contact_point,city,Analysis only,,,0.253,,,,,0
 Curated,contact_point,contact_point_id,Kept for tracing,,,1.0,,,,,0
 Curated,contact_point,country_code,Used downstream,,,0.253,,build_curated_signals.py; build_golden.py,,,0
@@ -913,39 +913,39 @@ Curated,customer_purchase_monthly,weekend_orders,Used downstream,,,1.0,,,,eviden
 Curated,customer_recent_content,as_of_date,Kept for tracing,,,1.0,,,,,0
 Curated,customer_recent_content,customer_id,Kept for tracing,,,1.0,,,,,0
 Curated,customer_recent_content,days_since_last_1,Analysis only,,,1.0,,,,,0
-Curated,customer_recent_content,differs_1,Analysis only,,,0.949,,,,,0
-Curated,customer_recent_content,differs_2,Analysis only,,,0.949,,,,,0
-Curated,customer_recent_content,differs_3,Analysis only,,,0.949,,,,,0
-Curated,customer_recent_content,direction,Analysis only,,,0.118,,,,,0
+Curated,customer_recent_content,differs_1,Analysis only,,,0.943,,,,,0
+Curated,customer_recent_content,differs_2,Analysis only,,,0.943,,,,,0
+Curated,customer_recent_content,differs_3,Analysis only,,,0.943,,,,,0
+Curated,customer_recent_content,direction,Analysis only,,,0.129,,,,,0
 Curated,customer_recent_content,last_1,Analysis only,,,1.0,,,,,0
 Curated,customer_recent_content,last_1_on,Analysis only,,,1.0,,,,,0
-Curated,customer_recent_content,last_2,Analysis only,,,0.993,,,,,0
+Curated,customer_recent_content,last_2,Analysis only,,,0.99,,,,,0
 Curated,customer_recent_content,last_3,Analysis only,,,0.965,,,,,0
 Curated,customer_recent_content,measure,Analysis only,,,1.0,,,,,0
 Curated,customer_recent_content,measure_kind,Analysis only,,,1.0,,,,,0
 Curated,customer_recent_content,occurrence_type,Analysis only,,,1.0,,,,,0
 Curated,customer_recent_content,pattern,Analysis only,,,1.0,,,,,0
 Curated,customer_recent_content,status,Analysis only,,,1.0,,,,,0
-Curated,customer_recent_content,usual,Analysis only,,,0.949,,,,,0
+Curated,customer_recent_content,usual,Analysis only,,,0.943,,,,,0
 Curated,customer_recent_content,usual_count,Analysis only,,,1.0,,,,,0
 Curated,customer_recent_timing,as_of_date,Kept for tracing,,,1.0,,,,,0
 Curated,customer_recent_timing,behaviour,Analysis only,,,1.0,,,,,0
 Curated,customer_recent_timing,customer_id,Kept for tracing,,,1.0,,,,,0
 Curated,customer_recent_timing,days_since_last_1,Analysis only,,,1.0,,,,,0
-Curated,customer_recent_timing,gap_1,Analysis only,,,0.802,,,,,0
-Curated,customer_recent_timing,gap_2,Analysis only,,,0.703,,,,,0
-Curated,customer_recent_timing,gap_3,Analysis only,,,0.624,,,,,0
+Curated,customer_recent_timing,gap_1,Analysis only,,,0.581,,,,,0
+Curated,customer_recent_timing,gap_2,Analysis only,,,0.491,,,,,0
+Curated,customer_recent_timing,gap_3,Analysis only,,,0.421,,,,,0
 Curated,customer_recent_timing,last_1_on,Analysis only,,,1.0,,,,,0
-Curated,customer_recent_timing,last_2_on,Analysis only,,,0.802,,,,,0
-Curated,customer_recent_timing,last_3_on,Analysis only,,,0.703,,,,,0
+Curated,customer_recent_timing,last_2_on,Analysis only,,,0.581,,,,,0
+Curated,customer_recent_timing,last_3_on,Analysis only,,,0.491,,,,,0
 Curated,customer_recent_timing,occurrence_type,Analysis only,,,1.0,,,,,0
-Curated,customer_recent_timing,open_gap_vs_usual,Analysis only,,,0.546,,,,,0
-Curated,customer_recent_timing,pace_vs_usual,Analysis only,,,0.546,,,,,0
+Curated,customer_recent_timing,open_gap_vs_usual,Analysis only,,,0.354,,,,,0
+Curated,customer_recent_timing,pace_vs_usual,Analysis only,,,0.354,,,,,0
 Curated,customer_recent_timing,pattern,Analysis only,,,1.0,,,,,0
 Curated,customer_recent_timing,times_total,Analysis only,,,1.0,,,,,0
 Curated,customer_recent_timing,timing_status,Analysis only,,,1.0,,,,,0
 Curated,customer_recent_timing,usual_count,Analysis only,,,1.0,,,,,0
-Curated,customer_recent_timing,usual_gap,Analysis only,,,0.546,,,,,0
+Curated,customer_recent_timing,usual_gap,Analysis only,,,0.354,,,,,0
 Curated,customer_registry,anchor_namespace,Used downstream,,,1.0,,build_golden.py,customer_360.anchor_namespace,,1
 Curated,customer_registry,anchor_value,Used downstream,,,1.0,,build_golden.py,customer_360.anchor_value,,1
 Curated,customer_registry,as_of_date,Used downstream,,,1.0,,build_golden.py,,,0
@@ -1186,7 +1186,7 @@ Curated,product,source_record_id,Kept for tracing,,,1.0,,,,,0
 Curated,product,source_system,Kept for tracing,,,1.0,,,,,0
 Curated,product,sub_brand,Used downstream,,,1.0,,build_curated_signals.py,,,0
 Curated,product_claim,as_of_date,Used downstream,,,1.0,,build_curated_signals.py,,,0
-Curated,product_claim,claim,Used downstream,,,1.0,,build_curated_signals.py,customer_purchase_monthly.convenience_units,,1
+Curated,product_claim,claim,Used downstream,,,1.0,,build_curated_signals.py,customer_purchase_monthly.convenience_units; customer_recent_content.measure; customer_recent_timing.behaviour,,3
 Curated,product_claim,claim_type,Used downstream,,,1.0,,build_curated_signals.py,customer_purchase_monthly.sourcing_claim_units,,1
 Curated,product_claim,product_id,Used downstream,,,1.0,,build_curated_signals.py,,,0
 Curated,product_claim,source_object,Kept for tracing,,,1.0,,,,,0
@@ -1203,7 +1203,7 @@ Curated,profile_attribute,source_field,Analysis only,,,1.0,,,,,0
 Curated,profile_attribute,source_object,Kept for tracing,,,1.0,,,,,0
 Curated,profile_attribute,source_record_id,Kept for tracing,,,1.0,,,,,0
 Curated,profile_attribute,source_system,Kept for tracing,,,1.0,,,,,0
-Curated,profile_attribute,valid_from,Used downstream,,,1.0,,build_curated_signals.py,,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS03_PROFILE_DECLARED_ROUTINE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS05_PROFILE_FAVOURITE_DECLARED; evidence HS06_PROFILE_DECLARED_NICHE; evidence HS07_PROFILE_HOUSEHOLD_UPDATED; evidence HS10_PROFILE_HOUSEHOLD_UPDATED; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,8
+Curated,profile_attribute,valid_from,Used downstream,,,1.0,,build_curated_signals.py,customer_recent_timing.occurrence_type,evidence HS01_PROFILE_DECLARED_BALANCE; evidence HS03_PROFILE_DECLARED_ROUTINE; evidence HS04_PROFILE_DECLARED_VALUES; evidence HS05_PROFILE_FAVOURITE_DECLARED; evidence HS06_PROFILE_DECLARED_NICHE; evidence HS07_PROFILE_HOUSEHOLD_UPDATED; evidence HS10_PROFILE_HOUSEHOLD_UPDATED; evidence HS10_PROFILE_LIFE_STAGE_CHANGE,9
 Curated,profile_attribute,value_type,Used downstream,,,1.0,,build_curated_signals.py,,,0
 Curated,sales_order,as_of_date,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,,,0
 Curated,sales_order,buyer_ref,Kept for tracing,,,1.0,,,,,0
@@ -1249,7 +1249,7 @@ Curated,sales_order_line,unit_price,Analysis only,,,1.0,,,,,0
 Curated,service_case,as_of_date,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,,,0
 Curated,service_case,case_id,Used downstream,,,1.0,,build_curated_signals.py,,,0
 Curated,service_case,case_type,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,customer_360.has_open_complaint; customer_recent_timing.behaviour; customer_service_monthly.balance_questions; customer_service_monthly.complaints; customer_service_monthly.compliments; customer_service_monthly.follow_ups; customer_service_monthly.sourcing_questions; customer_service_monthly.suitability_questions,,8
-Curated,service_case,channel,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,,,0
+Curated,service_case,channel,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,customer_recent_content.measure; customer_recent_timing.behaviour,,2
 Curated,service_case,channel_detail,Analysis only,,,1.0,,,,,0
 Curated,service_case,contact_email_ref,Kept for tracing,,,0.879,,,,,0
 Curated,service_case,contact_phone_ref,Kept for tracing,,,0.824,,,,,0

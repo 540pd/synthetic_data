@@ -59,6 +59,8 @@ TREAT_TIERS = ["indulgent", "classic"]
 SMALL_PACKS = ["single", "mini"]
 LARGE_PACKS = ["sharing", "family"]
 CONTENT_PAGE_TYPES = ["article", "nutrition", "recipe"]
+DEFAULT_TIME_ZONE = "America/New_York"   # when the customer has no web login with a time zone (as in the monthly signals)
+LATE_FROM_HOUR, LATE_UNTIL_HOUR = 21, 6  # a late order: placed 21:00-05:59 in the customer's local time
 
 as_of = pd.Timestamp(AS_OF)
 
@@ -76,7 +78,8 @@ def load_order_lines():
     orders = orders[is_known & is_sale & is_not_cancelled].copy()
     orders["occurred_on"] = pd.to_datetime(orders["ordered_at"].str[:10])
     orders = orders[orders["occurred_on"] <= as_of]
-    orders = orders[["order_id", "customer_id", "ordered_at", "occurred_on", "promotion_code"]]
+    orders = orders[["order_id", "customer_id", "ordered_at", "occurred_on", "promotion_code", "sales_channel"]]
+    orders = add_local_time(orders)
 
     lines = lines[["order_id", "product_id", "quantity"]].copy()
     lines["quantity"] = lines["quantity"].astype(float)
@@ -95,6 +98,39 @@ def load_order_lines():
     order_lines["large_pack_food_units"] = order_lines["food_units"].where(order_lines["pack_size"].isin(LARGE_PACKS), 0.0)
     order_lines["small_pack_treat_units"] = order_lines["treat_units"].where(order_lines["pack_size"].isin(SMALL_PACKS), 0.0)
     return order_lines
+
+
+def add_local_time(orders):
+    """Add is_late and is_weekend, judged in the customer's own time zone.
+
+    The time zone is the customer's first web login that has one (else DEFAULT_TIME_ZONE).
+    Example: ordered_at 2026-09-05T02:30:00Z for a customer in America/Los_Angeles -> 19:30 on Friday -> not late, not weekend.
+    """
+    logins = read_curated_frame("customer/login.csv")
+    logins = logins[logins["customer_id"].notna() & logins["time_zone"].notna()]
+    zones = logins.drop_duplicates("customer_id")[["customer_id", "time_zone"]]
+
+    orders = orders.merge(zones, on="customer_id", how="left")
+    orders["time_zone"] = orders["time_zone"].fillna(DEFAULT_TIME_ZONE)
+    utc = pd.to_datetime(orders["ordered_at"], utc=True)
+
+    hour = pd.Series(0, index=orders.index)
+    weekday = pd.Series(0, index=orders.index)
+    for zone in sorted(orders["time_zone"].unique()):
+        in_zone = orders["time_zone"] == zone
+        local = utc[in_zone].dt.tz_convert(zone)
+        hour[in_zone] = local.dt.hour
+        weekday[in_zone] = local.dt.day_of_week
+
+    orders["is_late"] = (hour >= LATE_FROM_HOUR) | (hour < LATE_UNTIL_HOUR)
+    orders["is_weekend"] = weekday >= 5
+    return orders.drop(columns=["time_zone"])
+
+
+def load_product_claims():
+    """product_id x claim (e.g. responsibly_sourced_cocoa, contains_almonds, snack_packs)."""
+    claims = read_curated_frame("commerce/product_claim.csv")
+    return claims[["product_id", "claim"]].drop_duplicates()
 
 
 def rank_orders_from_last(order_lines):
@@ -150,11 +186,42 @@ ORDER_MEASURES = {   # measure -> kind (share: a 0-1 share or yes/no; count: a c
     "small_pack_unit_share": "share", "large_pack_unit_share": "share", "small_pack_treat_share": "share",
     "treat_and_better_for_you": "share", "uses_promotion": "share",
     "favourite_group_unit_share": "share", "favourite_category_unit_share": "share",
+    "late_order": "share", "weekend_order": "share",
 }
 
 
-def build_order_measures(order_lines):
-    """One row per order with the ORDER_MEASURES. A share is empty when it does not apply (no food in the order)."""
+def order_measure_kinds(claims, channels):
+    """ORDER_MEASURES plus one share per sales channel and per product claim (all shares)."""
+    kinds = dict(ORDER_MEASURES)
+    for channel in channels:
+        kinds["channel:" + channel] = "share"
+    for claim in claims:
+        kinds["claim_unit_share:" + claim] = "share"
+    return kinds
+
+
+def claim_unit_shares(order_lines, claims):
+    """One row per order, one column per claim: the share of the order's units carrying that claim.
+
+    Example: an order of 2 Roast Almond bars (responsibly_sourced_cocoa, contains_almonds) and 2 Oreo
+    -> claim_unit_share:responsibly_sourced_cocoa 0.5, claim_unit_share:contains_almonds 0.5, every other claim 0.
+    """
+    product_claims = load_product_claims()
+    # inner join: only lines whose product carries a claim; a product with two claims gives two rows
+    claimed = order_lines[["order_id", "product_id", "quantity"]].merge(product_claims, on="product_id", how="inner")
+    claim_units = claimed.pivot_table(index="order_id", columns="claim", values="quantity", aggfunc="sum", fill_value=0.0)
+    claim_units = claim_units.reindex(columns=claims, fill_value=0.0)
+
+    units = order_lines.groupby("order_id")["quantity"].sum()
+    shares = pd.DataFrame(index=units.index)
+    for claim in claims:
+        claim_total = claim_units[claim].reindex(units.index, fill_value=0.0)
+        shares["claim_unit_share:" + claim] = (claim_total / units).where(units > 0)
+    return shares.reset_index()
+
+
+def build_order_measures(order_lines, claims, channels):
+    """One row per order with every order measure. A share is empty when it does not apply (no food in the order)."""
     orders = order_lines.groupby(["customer_id", "order_id", "occurred_on"], as_index=False).agg(
         units=("quantity", "sum"),
         food_units=("food_units", "sum"),
@@ -168,6 +235,9 @@ def build_order_measures(order_lines):
         product_groups=("product_group_key", "nunique"),
         promotion_code=("promotion_code", "first"),
         favourite_group=("favourite_product_group_key", "first"),
+        sales_channel=("sales_channel", "first"),
+        is_late=("is_late", "first"),
+        is_weekend=("is_weekend", "first"),
     )
 
     food = orders["food_units"].where(orders["food_units"] > 0)
@@ -186,18 +256,26 @@ def build_order_measures(order_lines):
     orders["favourite_group_unit_share"] = (orders["favourite_group_units"] / food).where(has_favourite)
     orders["favourite_category_unit_share"] = (orders["favourite_category_units"] / food).where(has_favourite)
     orders["product_groups"] = orders["product_groups"].astype(float)
+    orders["late_order"] = orders["is_late"].astype(float)
+    orders["weekend_order"] = orders["is_weekend"].astype(float)
+    for channel in channels:
+        orders["channel:" + channel] = (orders["sales_channel"] == channel).astype(float)
+    orders = orders.merge(claim_unit_shares(order_lines, claims), on="order_id", how="left")
 
     orders["occurrence_type"] = "order"
     orders["occurrence_id"] = orders["order_id"]
-    return orders[["customer_id", "occurrence_type", "occurrence_id", "occurred_on"] + list(ORDER_MEASURES)]
+    measures = list(order_measure_kinds(claims, channels))
+    return orders[["customer_id", "occurrence_type", "occurrence_id", "occurred_on"] + measures]
 
 
 # ---------------------------------------------------------------- web: one row per event, up to as_of_date
 def load_web_events(favourite_group):
-    """Web events of known customers with the content theme and whether the product viewed is the favourite."""
+    """Web events of known customers with the content theme, the visit's traffic medium and campaign,
+    and whether the product viewed is the favourite."""
     events = read_curated_frame("engagement/digital_event.csv")
     products = read_curated_frame("commerce/product.csv")[["sku", "product_group_key"]]
     catalogue = read_content_topic_catalog()[["content_topic", "signal_theme"]]
+    sessions = read_curated_frame("engagement/digital_session.csv")[["session_id", "traffic_medium", "campaign"]]
 
     events = events[events["customer_id"].notna()].copy()
     events["occurred_on"] = pd.to_datetime(events["event_at"].str[:10])
@@ -207,6 +285,7 @@ def load_web_events(favourite_group):
     events = events.merge(products, left_on="product_sku", right_on="sku", how="left")
     events = events.merge(catalogue, on="content_topic", how="left")
     events = events.merge(favourite_group, on="customer_id", how="left")
+    events = events.merge(sessions, on="session_id", how="left")
 
     events["is_content_view"] = (events["event_type"] == "page_view") & events["page_type"].isin(CONTENT_PAGE_TYPES)
     events["is_product_view"] = events["event_type"] == "view_item"
@@ -218,32 +297,45 @@ def load_web_events(favourite_group):
     return events
 
 
-def content_topics_and_themes():
-    """Every content topic and theme in the catalogue, in a fixed order."""
+def web_vocabulary(events):
+    """The values web measures are split by, in a fixed order: content topics and themes (from the catalogue),
+    traffic mediums and content levels (from the data)."""
     catalogue = read_content_topic_catalog()
-    topics = sorted(catalogue["content_topic"].dropna().unique())
-    themes = sorted(catalogue["signal_theme"].dropna().unique())
-    return topics, themes
+    return {"topics": sorted(catalogue["content_topic"].dropna().unique()),
+            "themes": sorted(catalogue["signal_theme"].dropna().unique()),
+            "mediums": sorted(events["traffic_medium"].dropna().unique()),
+            "levels": sorted(events["content_level"].dropna().unique())}
 
 
 # ---------------------------------------------------------------- web: content measures, one row per active day
-def web_measure_kinds(topics, themes):
+def web_measure_kinds(vocabulary):
     kinds = {"sessions": "count", "content_views": "count", "product_views": "count",
-             "favourite_product_views": "count", "cart_adds": "count", "abandoned_cart": "share", "searches": "count"}
-    for topic in topics:
+             "favourite_product_views": "count", "cart_adds": "count", "abandoned_cart": "share", "searches": "count",
+             "campaign_sessions": "count"}
+    for topic in vocabulary["topics"]:
         kinds["topic_views_" + topic] = "count"
-    for theme in themes:
+    for theme in vocabulary["themes"]:
         kinds["theme_views_" + theme] = "count"
+    for medium in vocabulary["mediums"]:
+        kinds["medium_sessions:" + medium] = "count"
+    for level in vocabulary["levels"]:
+        kinds["level_views:" + level] = "count"
     return kinds
 
 
-def build_web_day_measures(events, topics, themes):
+def build_web_day_measures(events, vocabulary):
     """One row per customer x active web day with the web measures."""
     events = events.copy()
-    for topic in topics:
+    for topic in vocabulary["topics"]:
         events["topic_views_" + topic] = events["is_content_view"] & (events["content_topic"] == topic)
-    for theme in themes:
+    for theme in vocabulary["themes"]:
         events["theme_views_" + theme] = events["is_content_view"] & (events["signal_theme"] == theme)
+    for level in vocabulary["levels"]:
+        events["level_views:" + level] = events["is_content_view"] & (events["content_level"] == level)
+    # the visit's id only where the visit came from a campaign / a medium; nunique then counts those visits
+    events["campaign_session"] = events["session_id"].where(events["campaign"].notna())
+    for medium in vocabulary["mediums"]:
+        events["medium_session:" + medium] = events["session_id"].where(events["traffic_medium"] == medium)
 
     aggregations = {
         "sessions": ("session_id", "nunique"),
@@ -255,10 +347,15 @@ def build_web_day_measures(events, topics, themes):
         "searches": ("is_search", "sum"),
         "favourite_group": ("favourite_product_group_key", "first"),
     }
-    for topic in topics:
+    aggregations["campaign_sessions"] = ("campaign_session", "nunique")
+    for topic in vocabulary["topics"]:
         aggregations["topic_views_" + topic] = ("topic_views_" + topic, "sum")
-    for theme in themes:
+    for theme in vocabulary["themes"]:
         aggregations["theme_views_" + theme] = ("theme_views_" + theme, "sum")
+    for medium in vocabulary["mediums"]:
+        aggregations["medium_sessions:" + medium] = ("medium_session:" + medium, "nunique")
+    for level in vocabulary["levels"]:
+        aggregations["level_views:" + level] = ("level_views:" + level, "sum")
     days = events.groupby(["customer_id", "occurred_on"], as_index=False).agg(**aggregations)
 
     # a cart that day without a purchase that day
@@ -266,7 +363,7 @@ def build_web_day_measures(events, topics, themes):
     # favourite views only apply to customers with a clear favourite
     days["favourite_product_views"] = days["favourite_product_views"].where(days["favourite_group"].notna())
 
-    measures = list(web_measure_kinds(topics, themes))
+    measures = list(web_measure_kinds(vocabulary))
     for measure in measures:
         days[measure] = days[measure].astype(float)
     days["occurrence_type"] = "web_day"
@@ -400,8 +497,10 @@ def order_behaviour_dates(order_lines):
     lines["pack_bought:small"] = lines["small_pack_food_units"] > 0
     lines["pack_bought:large"] = lines["large_pack_food_units"] > 0
     lines["promotion_used"] = lines["promotion_code"].notna()
+    lines["late_order"] = lines["is_late"]
+    lines["weekend_order"] = lines["is_weekend"]
     flags = ["order", "favourite_bought", "tier_bought:treat", "tier_bought:better_for_you",
-             "pack_bought:small", "pack_bought:large", "promotion_used"]
+             "pack_bought:small", "pack_bought:large", "promotion_used", "late_order", "weekend_order"]
 
     happened = lines.melt(id_vars=["customer_id", "occurred_on"], value_vars=flags, var_name="behaviour", value_name="did")
     happened = happened[happened["did"]][["customer_id", "behaviour", "occurred_on"]]
@@ -410,7 +509,16 @@ def order_behaviour_dates(order_lines):
     by_category["behaviour"] = "category_bought:" + by_category["category"]
     by_category = by_category[["customer_id", "behaviour", "occurred_on"]]
 
-    dates = pd.concat([happened, by_category], ignore_index=True).drop_duplicates()
+    by_channel = lines[["customer_id", "occurred_on", "sales_channel"]].copy()
+    by_channel["behaviour"] = "channel_used:" + by_channel["sales_channel"]
+    by_channel = by_channel[["customer_id", "behaviour", "occurred_on"]]
+
+    # inner join: only lines whose product carries a claim
+    by_claim = lines[["customer_id", "occurred_on", "product_id"]].merge(load_product_claims(), on="product_id", how="inner")
+    by_claim["behaviour"] = "claim_bought:" + by_claim["claim"]
+    by_claim = by_claim[["customer_id", "behaviour", "occurred_on"]]
+
+    dates = pd.concat([happened, by_category, by_channel, by_claim], ignore_index=True).drop_duplicates()
     dates["occurrence_type"] = "order"
     return dates
 
@@ -425,7 +533,9 @@ def web_behaviour_dates(events):
     events["cart_added"] = events["is_cart_add"]
     events["searched"] = events["is_search"]
     events["purchased_online"] = events["is_purchase"]
-    flags = ["visit", "content_viewed", "product_viewed", "favourite_viewed", "cart_added", "searched", "purchased_online"]
+    events["campaign_visit"] = events["campaign"].notna()
+    flags = ["visit", "content_viewed", "product_viewed", "favourite_viewed", "cart_added", "searched", "purchased_online",
+             "campaign_visit"]
 
     happened = events.melt(id_vars=["customer_id", "occurred_on"], value_vars=flags, var_name="behaviour", value_name="did")
     happened = happened[happened["did"]][["customer_id", "behaviour", "occurred_on"]]
@@ -435,6 +545,10 @@ def web_behaviour_dates(events):
     by_topic["behaviour"] = "topic_viewed:" + by_topic["content_topic"]
     by_theme = content[content["signal_theme"].notna()][["customer_id", "occurred_on", "signal_theme"]].copy()
     by_theme["behaviour"] = "theme_viewed:" + by_theme["signal_theme"]
+    by_level = content[content["content_level"].notna()][["customer_id", "occurred_on", "content_level"]].copy()
+    by_level["behaviour"] = "level_viewed:" + by_level["content_level"]
+    by_medium = events[events["traffic_medium"].notna()][["customer_id", "occurred_on", "traffic_medium"]].copy()
+    by_medium["behaviour"] = "arrived_from:" + by_medium["traffic_medium"]
 
     # a day with a cart add and no purchase that day
     day = events.groupby(["customer_id", "occurred_on"], as_index=False).agg(
@@ -443,7 +557,8 @@ def web_behaviour_dates(events):
     abandoned["behaviour"] = "cart_abandoned"
 
     keep = ["customer_id", "behaviour", "occurred_on"]
-    dates = pd.concat([happened, by_topic[keep], by_theme[keep], abandoned[keep]], ignore_index=True).drop_duplicates()
+    dates = pd.concat([happened, by_topic[keep], by_theme[keep], by_level[keep], by_medium[keep], abandoned[keep]],
+                      ignore_index=True).drop_duplicates()
     dates["occurrence_type"] = "web_day"
     return dates
 
@@ -465,6 +580,28 @@ def care_behaviour_dates():
     keep = ["customer_id", "behaviour", "occurred_on"]
     dates = pd.concat([any_case[keep], by_type[keep], by_reason[keep]], ignore_index=True).drop_duplicates()
     dates["occurrence_type"] = "care_case"
+    return dates
+
+
+def profile_behaviour_dates():
+    """customer x behaviour x date for profile changes: the valid_from date of each recorded attribute value.
+
+    Two behaviours per row: profile_changed:<attribute> and profile_set:<attribute>=<value>,
+    e.g. profile_changed:life_stage and profile_set:life_stage=new_parent on 2026-08-14.
+    """
+    attributes = read_curated_frame("customer/profile_attribute.csv")
+    attributes = attributes[attributes["customer_id"].notna() & attributes["valid_from"].notna()].copy()
+    attributes["occurred_on"] = pd.to_datetime(attributes["valid_from"].str[:10])
+    attributes = attributes[attributes["occurred_on"] <= as_of]
+
+    changed = attributes[["customer_id", "occurred_on"]].copy()
+    changed["behaviour"] = "profile_changed:" + attributes["attribute_name"]
+    value_set = attributes[["customer_id", "occurred_on"]].copy()
+    value_set["behaviour"] = "profile_set:" + attributes["attribute_name"] + "=" + attributes["attribute_value"]
+
+    keep = ["customer_id", "behaviour", "occurred_on"]
+    dates = pd.concat([changed[keep], value_set[keep]], ignore_index=True).drop_duplicates()
+    dates["occurrence_type"] = "profile_change"
     return dates
 
 
@@ -569,17 +706,19 @@ def plain_rows(table, schema):
 # ---------------------------------------------------------------- build
 order_lines = load_order_lines()
 order_lines, favourite_group = add_favourites(order_lines)
-topics, themes = content_topics_and_themes()
+claims = sorted(load_product_claims()["claim"].unique())
+channels = sorted(order_lines["sales_channel"].dropna().unique())
 events = load_web_events(favourite_group)
+vocabulary = web_vocabulary(events)
 
-order_measures = build_order_measures(order_lines)
-web_day_measures = build_web_day_measures(events, topics, themes)
-measure_kinds = {**ORDER_MEASURES, **web_measure_kinds(topics, themes)}
+order_measures = build_order_measures(order_lines, claims, channels)
+web_day_measures = build_web_day_measures(events, vocabulary)
+measure_kinds = {**order_measure_kinds(claims, channels), **web_measure_kinds(vocabulary)}
 long = pd.concat([to_long(order_measures), to_long(web_day_measures)], ignore_index=True)
 recent_content = build_recent_content(long, measure_kinds)
 
-behaviour_dates = pd.concat([order_behaviour_dates(order_lines), web_behaviour_dates(events), care_behaviour_dates()],
-                            ignore_index=True)
+behaviour_dates = pd.concat([order_behaviour_dates(order_lines), web_behaviour_dates(events), care_behaviour_dates(),
+                             profile_behaviour_dates()], ignore_index=True)
 recent_timing = build_recent_timing(behaviour_dates)
 
 # ---------------------------------------------------------------- write + validate

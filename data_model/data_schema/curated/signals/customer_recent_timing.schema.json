@@ -87,16 +87,17 @@
       "enum": [
         "order",
         "web_day",
-        "care_case"
+        "care_case",
+        "profile_change"
       ],
       "description": "Where the behaviour happens",
-      "x-derivation": "order, web_day (one date with web events) or care_case (one service case)",
+      "x-derivation": "order, web_day (one date with web events), care_case (one service case) or profile_change (one valid_from date of a profile attribute)",
       "x-curated-type": "string"
     },
     "behaviour": {
       "type": "string",
       "description": "Behaviour",
-      "x-derivation": "generic behaviour, e.g. order, favourite_bought, category_bought:cookies, theme_viewed:treat_occasion, case_type:complaint",
+      "x-derivation": "generic behaviour, e.g. order, favourite_bought, category_bought:cookies, claim_bought:<claim>, channel_used:<channel>, late_order, theme_viewed:treat_occasion, level_viewed:beginner, arrived_from:social, campaign_visit, case_type:complaint, profile_changed:<attribute>, profile_set:<attribute>=<value>",
       "x-curated-type": "string"
     },
     "times_total": {

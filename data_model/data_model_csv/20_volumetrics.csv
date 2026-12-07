@@ -43,8 +43,8 @@ Curated,customer_benefit_monthly,Built,9047,data/curated/signals/customer_benefi
 Curated,customer_content_theme_monthly,Built,2387,data/curated/signals/customer_content_theme_monthly.csv
 Curated,customer_purchase_mix_monthly,Built,5069,data/curated/signals/customer_purchase_mix_monthly.csv
 Curated,customer_purchase_monthly,Built,3106,data/curated/signals/customer_purchase_monthly.csv
-Curated,customer_recent_content,Built,19071,data/curated/signals/customer_recent_content.csv
-Curated,customer_recent_timing,Built,8812,data/curated/signals/customer_recent_timing.csv
+Curated,customer_recent_content,Built,37491,data/curated/signals/customer_recent_content.csv
+Curated,customer_recent_timing,Built,21665,data/curated/signals/customer_recent_timing.csv
 Curated,customer_service_monthly,Built,444,data/curated/signals/customer_service_monthly.csv
 Curated,customer_signal_change,Built,39528,data/curated/signals/customer_signal_change.csv
 Curated,customer_web_activity_monthly,Built,3270,data/curated/signals/customer_web_activity_monthly.csv
