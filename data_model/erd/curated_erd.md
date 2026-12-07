@@ -95,12 +95,12 @@ erDiagram
         string event_id PK
         string customer_id FK
         string session_id FK
-        string rows_columns "27618 rows, 35 columns"
+        string rows_columns "27618 rows, 38 columns"
     }
     digital_session {
         string session_id PK
         string customer_id FK
-        string rows_columns "6951 rows, 27 columns"
+        string rows_columns "6951 rows, 30 columns"
     }
     service_case {
         string case_id PK
@@ -200,6 +200,18 @@ erDiagram
         string month PK
         string rows_columns "3106 rows, 35 columns"
     }
+    customer_recent_content {
+        string customer_id PK,FK
+        string occurrence_type PK
+        string measure PK
+        string rows_columns "37491 rows, 18 columns"
+    }
+    customer_recent_timing {
+        string customer_id PK,FK
+        string occurrence_type PK
+        string behaviour PK
+        string rows_columns "21665 rows, 18 columns"
+    }
     customer_service_monthly {
         string customer_id PK,FK
         string month PK
@@ -230,6 +242,8 @@ erDiagram
     customer_registry ||--o{ customer_content_theme_monthly : "customer_id"
     customer_registry ||--o{ customer_purchase_mix_monthly : "customer_id"
     customer_registry ||--o{ customer_purchase_monthly : "customer_id"
+    customer_registry ||--o{ customer_recent_content : "customer_id"
+    customer_registry ||--o{ customer_recent_timing : "customer_id"
     customer_registry ||--o{ customer_service_monthly : "customer_id"
     customer_registry ||--o{ customer_signal_change : "customer_id"
     customer_registry ||--o{ customer_use_case_map : "customer_id"
@@ -249,7 +263,7 @@ erDiagram
     digital_session {
         string session_id PK
         string customer_id FK
-        string rows_columns "6951 rows, 27 columns"
+        string rows_columns "6951 rows, 30 columns"
     }
     search_interest_monthly {
         string keyword PK
@@ -313,8 +327,8 @@ erDiagram
 | `customer/login.csv` | 543 | 17 | login_id | customer_id → customer_registry.customer_id |
 | `customer/loyalty_membership.csv` | 463 | 17 | membership_id, valid_from | individual_id → individual.individual_id; customer_id → customer_registry.customer_id |
 | `customer/profile_attribute.csv` | 3191 | 13 | individual_id, attribute_name, attribute_value, valid_from | individual_id → individual.individual_id; customer_id → customer_registry.customer_id |
-| `engagement/digital_event.csv` | 27618 | 35 | event_id | customer_id → customer_registry.customer_id; session_id → digital_session.session_id |
-| `engagement/digital_session.csv` | 6951 | 27 | session_id | customer_id → customer_registry.customer_id |
+| `engagement/digital_event.csv` | 27618 | 38 | event_id | customer_id → customer_registry.customer_id; session_id → digital_session.session_id |
+| `engagement/digital_session.csv` | 6951 | 30 | session_id | customer_id → customer_registry.customer_id |
 | `engagement/service_case.csv` | 552 | 31 | case_id | parent_case_id → service_case.case_id; customer_id → customer_registry.customer_id; product_sku → product.sku; order_number_ref → sales_order.order_number |
 | `intelligence/market_intelligence/search_interest_monthly.csv` | 1932 | 16 | keyword, market_code, month | — |
 | `intelligence/market_intelligence/search_interest_theme_monthly.csv` | 874 | 13 | primary_theme, product_category, market_code, month | — |
@@ -325,6 +339,8 @@ erDiagram
 | `signals/customer_content_theme_monthly.csv` | 2387 | 9 | customer_id, month, signal_theme | customer_id → customer_registry.customer_id |
 | `signals/customer_purchase_mix_monthly.csv` | 5069 | 10 | customer_id, month, category, brand, indulgence_tier, pack_size | customer_id → customer_registry.customer_id |
 | `signals/customer_purchase_monthly.csv` | 3106 | 35 | customer_id, month | customer_id → customer_registry.customer_id |
+| `signals/customer_recent_content.csv` | 37491 | 18 | customer_id, occurrence_type, measure | customer_id → customer_registry.customer_id |
+| `signals/customer_recent_timing.csv` | 21665 | 18 | customer_id, occurrence_type, behaviour | customer_id → customer_registry.customer_id |
 | `signals/customer_service_monthly.csv` | 444 | 22 | customer_id, month | customer_id → customer_registry.customer_id |
 | `signals/customer_signal_change.csv` | 39528 | 14 | customer_id, indicator_code | customer_id → customer_registry.customer_id |
 | `signals/customer_web_activity_monthly.csv` | 3270 | 31 | customer_id, month | customer_id → customer_registry.customer_id |
@@ -345,4 +361,4 @@ erDiagram
 | `hs_customer_evidence.evidence_code` | `social_theme_monthly.signal_theme` | social evidence (market, category) |
 | `customer_content_theme_monthly.signal_theme` | `social_theme_monthly.signal_theme` | same theme vocabulary |
 
-Customers: 549 distinct customer_id across the folder; 31 files.
+Customers: 549 distinct customer_id across the folder; 33 files.

@@ -27,7 +27,10 @@
   ],
   "x-resolution-columns": [
     "customer_id",
-    "identity_match_rule"
+    "identity_match_rule",
+    "identity_level",
+    "identity_basis",
+    "identity_confidence"
   ],
   "x-conventions": {
     "grain": "One row per source session / event. Exact duplicate deliveries of the same event (same event id) are collapsed; nothing else is aggregated. Built from harmonized source tables; each row keeps the lineage of the source record it came from.",
@@ -47,6 +50,9 @@
     "as_of_date",
     "customer_id",
     "identity_match_rule",
+    "identity_level",
+    "identity_basis",
+    "identity_confidence",
     "touchpoint",
     "browser_ref",
     "device_ref",
@@ -141,6 +147,50 @@
       "x-canonical-type": "string",
       "x-pii": "none",
       "x-derivation": "customer_identity_map.match_rule of the identifier that resolved the row"
+    },
+    "identity_level": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "authenticated",
+        "cookie_stitched",
+        "device_stitched",
+        "anonymous",
+        "unresolved",
+        null
+      ],
+      "description": "How strongly the row is tied to its customer",
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-derivation": "identity stage: first that applies - login_ref resolves to the row's customer (authenticated); else browser_ref resolves to a known customer (cookie_stitched); else device_ref does (device_stitched); else the customer is anonymous; else unresolved. A visit takes the strongest level of itself and its events"
+    },
+    "identity_basis": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "login_ref",
+        "browser_ref",
+        "device_ref",
+        null
+      ],
+      "description": "Identifier behind the link",
+      "x-canonical-type": "string",
+      "x-pii": "none",
+      "x-derivation": "the ref column that made the link (browser_ref for anonymous customers; empty when unresolved)"
+    },
+    "identity_confidence": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Confidence of the link",
+      "x-canonical-type": "number",
+      "x-pii": "none",
+      "x-derivation": "customer_identity_map.match_confidence of the identity_basis identifier (empty for anonymous / unresolved)"
     },
     "touchpoint": {
       "type": "string",

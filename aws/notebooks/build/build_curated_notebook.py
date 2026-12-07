@@ -106,7 +106,7 @@ ENGINE = ("# ---------------------------------------------------------------- en
                                           "evaluate", "holds", "chosen", "CAST", "type_ok", "row_errors", "keep_state_changes", "csv_value"])
           + "\n\n\n" + extract("harmonize.py", ["sort_key"])
           + "\n\n\n" + extract("build_identity.py", ["NAMESPACE", "HOP", "FLOOR", "customer_id", "resolve"])
-          + "\n\n\n" + extract("build_curated_domain.py", ["stamp"])
+          + "\n\n\n" + extract("build_curated_domain.py", ["stamp", "IDENTITY_LEVELS", "identity_levels"])
           + "\n\n\n# customer_resolution rules of each curated entity (data_model/domain_model/*/entities.json)\n"
           + "CUSTOMER_RESOLUTION = " + lit(CUSTOMER_RESOLUTION) + "\n\n\ndef entity_rules():\n    return CUSTOMER_RESOLUTION\n"
           + "\n\nprint('engine ready')\n")
@@ -264,6 +264,10 @@ produced["customer_identity_map"], produced["customer_registry"] = imap, registr
 resolved = {(r["id_namespace"], r["id_value"]): (r["customer_id"], r["match_rule"]) for r in imap if r["customer_id"]}
 stamped = stamp(produced, SCHEMAS, resolved)
 print("customer_id stamped: " + ", ".join(f"{e} {n}/{t}" for e, (n, t) in sorted(stamped.items())))
+
+# 2c. web visits and events: how strongly each one is tied to its customer (identity_level)
+levels = identity_levels(produced, imap, registry)
+print("identity level: " + ", ".join(f"{e} {lvl} {n}" for (e, lvl), n in levels.items()))
 
 # 3. validate and write each entity
 d8 = LOAD_DATE.replace("-", "")

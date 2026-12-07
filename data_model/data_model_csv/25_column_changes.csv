@@ -836,6 +836,9 @@ Curated -> Signals / Golden,Curated,digital_event,source_system,Not used downstr
 Curated -> Signals / Golden,Curated,digital_event,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,digital_event,source_record_id,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,digital_event,identity_match_rule,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,identity_level,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,identity_basis,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_event,identity_confidence,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_event,browser_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_event,received_at,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_event,page_path,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
@@ -854,6 +857,9 @@ Curated -> Signals / Golden,Curated,digital_event,scroll_depth_pct,Not used down
 Curated -> Signals / Golden,Curated,digital_session,source_system,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,digital_session,source_object,Not used downstream,,,Lineage column: kept for traceability and audit
 Curated -> Signals / Golden,Curated,digital_session,identity_match_rule,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_session,identity_level,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_session,identity_basis,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
+Curated -> Signals / Golden,Curated,digital_session,identity_confidence,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_session,touchpoint,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_session,browser_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden
 Curated -> Signals / Golden,Curated,digital_session,device_ref,Not used downstream,,,Kept for analysis and Athena; not read by signals or golden

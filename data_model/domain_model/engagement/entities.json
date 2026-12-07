@@ -33,7 +33,10 @@
       ],
       "resolution_columns": [
         "customer_id",
-        "identity_match_rule"
+        "identity_match_rule",
+        "identity_level",
+        "identity_basis",
+        "identity_confidence"
       ]
     },
     "digital_event": {
@@ -62,7 +65,10 @@
       ],
       "resolution_columns": [
         "customer_id",
-        "identity_match_rule"
+        "identity_match_rule",
+        "identity_level",
+        "identity_basis",
+        "identity_confidence"
       ]
     },
     "service_case": {

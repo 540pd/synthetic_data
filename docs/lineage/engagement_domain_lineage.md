@@ -6,15 +6,15 @@ Every curated row also carries `source_system`, `source_object`, `source_record_
 
 | Table | Rows × cols | Grain | Built from |
 | --- | --- | --- | --- |
-| [digital_session](#digital-session) | 6,951 × 27 | one row per visit per source (built from the session block repeated on each raw event; one row per distinct visit id) | clickstream_events |
-| [digital_event](#digital-event) | 27,618 × 35 | one row per event (duplicate deliveries of an event id collapsed) | clickstream_events |
+| [digital_session](#digital-session) | 6,951 × 30 | one row per visit per source (built from the session block repeated on each raw event; one row per distinct visit id) | clickstream_events |
+| [digital_event](#digital-event) | 27,618 × 38 | one row per event (duplicate deliveries of an event id collapsed) | clickstream_events |
 | [service_case](#service-case) | 552 × 31 | one row per service request per source | pega_service_request |
 
 ## digital_session
 
 One visit to a web site or app: when it started, how the visitor arrived, on what device, from where.
 
-**Grain:** one row per visit per source (built from the session block repeated on each raw event; one row per distinct visit id). **Key:** session_id. **Size:** 6,951 rows × 27 columns.
+**Grain:** one row per visit per source (built from the session block repeated on each raw event; one row per distinct visit id). **Key:** session_id. **Size:** 6,951 rows × 30 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
@@ -54,12 +54,15 @@ One visit to a web site or app: when it started, how the visitor arrived, on wha
 | --- | --- | --- | --- |
 | customer_id | string | looked up in customer_identity_map, first rule that resolves: identity reference browser_ref; then identity reference login_ref | cus_0ed89ba5ac0452e6969c2ba36aaa3465 |
 | identity_match_rule | string | customer_identity_map.match_rule of the identifier that resolved the row | via_linked_record |
+| identity_level | string | identity stage: first that applies - login_ref resolves to the row's customer (authenticated); else browser_ref resolves to a known customer (cookie_stitched); else device_ref does (device_stitched); else the customer is anonymous; else unresolved. A visit takes the strongest level of itself and its events | authenticated |
+| identity_basis | string | the ref column that made the link (browser_ref for anonymous customers; empty when unresolved) | login_ref |
+| identity_confidence | number | customer_identity_map.match_confidence of the identity_basis identifier (empty for anonymous / unresolved) | 0.95 |
 
 ## digital_event
 
 One thing a visitor did: viewed a page or product, read and scrolled content, searched, added to cart, purchased.
 
-**Grain:** one row per event (duplicate deliveries of an event id collapsed). **Key:** event_id. **Size:** 27,618 rows × 35 columns.
+**Grain:** one row per event (duplicate deliveries of an event id collapsed). **Key:** event_id. **Size:** 27,618 rows × 38 columns.
 
 **Row rules.** One rule per mapping emit; a harmonized row can produce one row per rule that applies.
 
@@ -107,6 +110,9 @@ One thing a visitor did: viewed a page or product, read and scrolled content, se
 | --- | --- | --- | --- |
 | customer_id | string | looked up in customer_identity_map, first rule that resolves: the digital_session row of session_id; then identity reference browser_ref; then identity reference login_ref | cus_0ed89ba5ac0452e6969c2ba36aaa3465 |
 | identity_match_rule | string | customer_identity_map.match_rule of the identifier that resolved the row | via_linked_record |
+| identity_level | string | identity stage: first that applies - login_ref resolves to the row's customer (authenticated); else browser_ref resolves to a known customer (cookie_stitched); else device_ref does (device_stitched); else the customer is anonymous; else unresolved. A visit takes the strongest level of itself and its events | authenticated |
+| identity_basis | string | the ref column that made the link (browser_ref for anonymous customers; empty when unresolved) | login_ref |
+| identity_confidence | number | customer_identity_map.match_confidence of the identity_basis identifier (empty for anonymous / unresolved) | 0.95 |
 
 ## service_case
 

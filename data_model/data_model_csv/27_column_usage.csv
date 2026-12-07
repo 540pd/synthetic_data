@@ -859,7 +859,7 @@ Curated,customer_identity_map,id_namespace,Used downstream,,,1.0,,build_curated_
 Curated,customer_identity_map,id_type,Analysis only,,,1.0,,,,,0
 Curated,customer_identity_map,id_value,Used downstream,,,1.0,,build_curated_signals.py; identity resolution (build_identity.py),,,0
 Curated,customer_identity_map,is_anchor,Used downstream,,,1.0,,build_curated_signals.py,,,0
-Curated,customer_identity_map,match_confidence,Used downstream,,,0.995,,,customer_hidden_signal.fit_level; customer_hidden_signal.score_quality,,2
+Curated,customer_identity_map,match_confidence,Used downstream,,,0.995,,identity resolution (build_identity.py),customer_hidden_signal.fit_level; customer_hidden_signal.score_quality,,2
 Curated,customer_identity_map,match_rule,Used downstream,,,1.0,,identity resolution (build_identity.py),,,0
 Curated,customer_identity_map,observation_count,Analysis only,,,1.0,,,,,0
 Curated,customer_identity_map,observed_in,Analysis only,,,1.0,,,,,0
@@ -951,7 +951,7 @@ Curated,customer_registry,anchor_value,Used downstream,,,1.0,,build_golden.py,cu
 Curated,customer_registry,as_of_date,Used downstream,,,1.0,,build_golden.py,,,0
 Curated,customer_registry,browser_count,Used downstream,,,1.0,,build_golden.py,customer_360.browser_count,,1
 Curated,customer_registry,customer_id,Used downstream,,,1.0,,build_golden.py; identity resolution (build_identity.py),customer_360.customer_id; customer_hidden_signal.customer_id,,2
-Curated,customer_registry,customer_type,Used downstream,,,1.0,,build_golden.py,customer_360.customer_type,,1
+Curated,customer_registry,customer_type,Used downstream,,,1.0,,build_golden.py; identity resolution (build_identity.py),customer_360.customer_type,,1
 Curated,customer_registry,first_seen_at,Used downstream,,,1.0,,build_golden.py,customer_360.first_seen_at,,1
 Curated,customer_registry,has_web_login,Used downstream,,,1.0,,build_golden.py,customer_360.has_web_login,,1
 Curated,customer_registry,identifier_count,Used downstream,,,1.0,,build_golden.py,customer_360.identifier_count,,1
@@ -1037,6 +1037,9 @@ Curated,digital_event,engagement_time_ms,Used downstream,,,1.0,,build_curated_si
 Curated,digital_event,event_at,Used downstream,,,1.0,,,customer_360.last_seen_at; customer_content_theme_monthly.month,,2
 Curated,digital_event,event_id,Kept for tracing,,,1.0,,,,,0
 Curated,digital_event,event_type,Used downstream,,,1.0,,build_curated_signals.py,customer_web_activity_monthly.beginner_content_views; customer_web_activity_monthly.cart_adds; customer_web_activity_monthly.content_views; customer_web_activity_monthly.occasion_content_views; customer_web_activity_monthly.product_views; customer_web_activity_monthly.purchase_sessions; customer_web_activity_monthly.searches,,7
+Curated,digital_event,identity_basis,Analysis only,,,1.0,,,,,0
+Curated,digital_event,identity_confidence,Analysis only,,,0.977,,,,,0
+Curated,digital_event,identity_level,Analysis only,,,1.0,,,,,0
 Curated,digital_event,identity_match_rule,Kept for tracing,,,1.0,,,,,0
 Curated,digital_event,login_ref,Used downstream,,,0.97,,build_curated_signals.py,customer_web_activity_monthly.anonymous_sessions,,1
 Curated,digital_event,occasion,Analysis only,,,0.172,,,,,0
@@ -1068,6 +1071,9 @@ Curated,digital_session,device_type,Analysis only,,,1.0,,,,,0
 Curated,digital_session,geo_city,Analysis only,,,1.0,,,,,0
 Curated,digital_session,geo_country_code,Used downstream,,,1.0,,build_golden.py,customer_360.country_code,,1
 Curated,digital_session,geo_region,Analysis only,,,1.0,,,,,0
+Curated,digital_session,identity_basis,Analysis only,,,1.0,,,,,0
+Curated,digital_session,identity_confidence,Analysis only,,,0.979,,,,,0
+Curated,digital_session,identity_level,Analysis only,,,1.0,,,,,0
 Curated,digital_session,identity_match_rule,Kept for tracing,,,1.0,,,,,0
 Curated,digital_session,is_first_session,Used downstream,,,1.0,,build_curated_signals.py,customer_web_activity_monthly.returning_sessions,,1
 Curated,digital_session,landing_page_path,Analysis only,,,1.0,,,,,0

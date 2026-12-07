@@ -95,12 +95,12 @@ h2{margin-top:2.5rem} p{color:#444;max-width:75ch} pre.mermaid{background:#fafaf
         string event_id PK
         string customer_id FK
         string session_id FK
-        string rows_columns &quot;27618 rows, 35 columns&quot;
+        string rows_columns &quot;27618 rows, 38 columns&quot;
     }
     digital_session {
         string session_id PK
         string customer_id FK
-        string rows_columns &quot;6951 rows, 27 columns&quot;
+        string rows_columns &quot;6951 rows, 30 columns&quot;
     }
     service_case {
         string case_id PK
@@ -195,6 +195,18 @@ h2{margin-top:2.5rem} p{color:#444;max-width:75ch} pre.mermaid{background:#fafaf
         string month PK
         string rows_columns &quot;3106 rows, 35 columns&quot;
     }
+    customer_recent_content {
+        string customer_id PK,FK
+        string occurrence_type PK
+        string measure PK
+        string rows_columns &quot;37491 rows, 18 columns&quot;
+    }
+    customer_recent_timing {
+        string customer_id PK,FK
+        string occurrence_type PK
+        string behaviour PK
+        string rows_columns &quot;21665 rows, 18 columns&quot;
+    }
     customer_service_monthly {
         string customer_id PK,FK
         string month PK
@@ -225,6 +237,8 @@ h2{margin-top:2.5rem} p{color:#444;max-width:75ch} pre.mermaid{background:#fafaf
     customer_registry ||--o{ customer_content_theme_monthly : &quot;customer_id&quot;
     customer_registry ||--o{ customer_purchase_mix_monthly : &quot;customer_id&quot;
     customer_registry ||--o{ customer_purchase_monthly : &quot;customer_id&quot;
+    customer_registry ||--o{ customer_recent_content : &quot;customer_id&quot;
+    customer_registry ||--o{ customer_recent_timing : &quot;customer_id&quot;
     customer_registry ||--o{ customer_service_monthly : &quot;customer_id&quot;
     customer_registry ||--o{ customer_signal_change : &quot;customer_id&quot;
     customer_registry ||--o{ customer_use_case_map : &quot;customer_id&quot;
@@ -239,7 +253,7 @@ h2{margin-top:2.5rem} p{color:#444;max-width:75ch} pre.mermaid{background:#fafaf
     digital_session {
         string session_id PK
         string customer_id FK
-        string rows_columns &quot;6951 rows, 27 columns&quot;
+        string rows_columns &quot;6951 rows, 30 columns&quot;
     }
     search_interest_monthly {
         string keyword PK
@@ -285,7 +299,7 @@ h2{margin-top:2.5rem} p{color:#444;max-width:75ch} pre.mermaid{background:#fafaf
     social_theme_monthly }o..o{ hs_customer_evidence : &quot;social evidence (market, category)&quot;</pre>
 <h2>Files</h2>
 <h2>Logical joins (dotted)</h2>
-<p>Customers: 549 distinct customer_id across the folder; 31 files.</p>
+<p>Customers: 549 distinct customer_id across the folder; 33 files.</p>
 <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
 mermaid.initialize({startOnLoad: true, er: {layoutDirection: "LR"}, securityLevel: "strict"});</script>
 </body></html>

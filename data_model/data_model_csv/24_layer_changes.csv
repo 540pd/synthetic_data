@@ -29,8 +29,8 @@ Curated -> Signals / Golden,customer_registry,9,9,,,,,,0,1.0
 Curated -> Signals / Golden,customer_service_monthly,22,17,,,,,,5,0.773
 Curated -> Signals / Golden,customer_signal_change,14,9,,,,,,5,0.643
 Curated -> Signals / Golden,customer_web_activity_monthly,31,25,,,,,,6,0.806
-Curated -> Signals / Golden,digital_event,35,15,,,,,,20,0.429
-Curated -> Signals / Golden,digital_session,27,10,,,,,,17,0.37
+Curated -> Signals / Golden,digital_event,38,15,,,,,,23,0.395
+Curated -> Signals / Golden,digital_session,30,10,,,,,,20,0.333
 Curated -> Signals / Golden,hs_customer_evidence,12,9,,,,,,3,0.75
 Curated -> Signals / Golden,identity_link,14,14,,,,,,0,1.0
 Curated -> Signals / Golden,individual,21,14,,,,,,7,0.667
