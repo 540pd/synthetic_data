@@ -6,7 +6,7 @@ import sys
 from datagen.build import build
 from datagen.catalog import REPO
 
-DOCS = ["docs/use_case_scenarios.md", "docs/use_case_scenarios_summary.md"]
+DOCS = ["docs/use_cases/use_case_scenarios.md", "docs/use_cases/use_case_scenarios_summary.md"]
 
 
 def test_scenarios_match_the_data():

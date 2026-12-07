@@ -386,7 +386,7 @@ Pega cases follow each customer's behaviour and segment. Care evidence is suppor
 | P20 Service-Hit Shopper | Two or three delivery failures in the window, each refunded | HS05_COUNTER_SERVICE_FAILURE (counter) |
 | Everyone | A case for every customer-care refund or return; a small chance of a product question (0.8% a month) or a compliment (0.4% a month) | Only through the rules above |
 
-Supporting care evidence can be missed when a consumer gives care an email and phone the CRM does not know (as for one P14 customer). Specs allow this for up to 20% of a profile's users (identity_tolerance), and a test checks each miss against an unresolved case. Details are in [Pega consumer care](pega_consumer_care.md).
+Supporting care evidence can be missed when a consumer gives care an email and phone the CRM does not know (as for one P14 customer). Specs allow this for up to 20% of a profile's users (identity_tolerance), and a test checks each miss against an unresolved case. Details are in [Pega consumer care](../sources/pega_consumer_care.md).
 
 ## What the model needs
 
@@ -406,7 +406,7 @@ Volume (decided 2026-11-24): 10 users per profile, wave 2 included, so 170 known
 
 ## As built (final regression, 2026-11-24)
 
-All 23 profiles are generated from specs and verified raw → harmonized → curated → golden (P19 added 2026-11-25, P20 2026-11-26, P21–P23 2026-11-27). Each positive profile fills exactly its own audience (10 audiences × 10 customers, one per Hidden Signal); controls and negative controls are in none. Real customers of each profile, with their behaviour and evidence, are in the Use-case scenarios tab ([use_case_scenarios_summary.md](use_case_scenarios_summary.md)).
+All 23 profiles are generated from specs and verified raw → harmonized → curated → golden (P19 added 2026-11-25, P20 2026-11-26, P21–P23 2026-11-27). Each positive profile fills exactly its own audience (10 audiences × 10 customers, one per Hidden Signal); controls and negative controls are in none. Real customers of each profile, with their behaviour and evidence, are in the Use-case scenarios tab ([use_case_scenarios_summary.md](../use_cases/use_case_scenarios_summary.md)).
 
 | Profile | Reading in golden |
 | --- | --- |

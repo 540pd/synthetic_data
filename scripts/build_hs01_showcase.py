@@ -1,4 +1,4 @@
-"""Build docs/hs01_customer_showcase.html: every HS01 customer in data/curated_modified, ranked, each told
+"""Build docs/use_cases/hs01_customer_showcase.html: every HS01 customer in data/curated_modified, ranked, each told
 from the folder only. Pick a customer from the ranked list (sortable, filterable) and the whole case file follows.
 
 For each customer: who they are (customer tables), what they bought month by month by benefit and kcal per treat
@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 D = ROOT / "data" / "curated_modified"
 BEFORE = ROOT / "data" / "curated_HS01"
-OUT = ROOT / "docs" / "hs01_customer_showcase.html"
+OUT = ROOT / "docs" / "use_cases" / "hs01_customer_showcase.html"
 TEMPLATE = ROOT / "scripts" / "hs01_showcase_template.html"
 MONTHS = ["2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10", "2026-11"]
 PHASE = {m: ("before" if m < "2026-08" else "window" if m < "2026-11" else "current") for m in MONTHS}

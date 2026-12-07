@@ -150,7 +150,7 @@ def main():
 
 
 def write_html(md):
-    """docs/<folder>_erd.html: the same diagrams drawn in the browser (Mermaid from a CDN), for a quick look."""
+    """docs/lineage/<folder>_erd.html: the same diagrams drawn in the browser (Mermaid from a CDN), for a quick look."""
     import html as h
     parts, blocks, title = [], md.split("```"), md.splitlines()[0].lstrip("# ")
     for i, b in enumerate(blocks):
@@ -175,7 +175,7 @@ h2{{margin-top:2.5rem}} p{{color:#444;max-width:75ch}} pre.mermaid{{background:#
 mermaid.initialize({{startOnLoad: true, er: {{layoutDirection: "LR"}}, securityLevel: "strict"}});</script>
 </body></html>
 """
-    page_path = ROOT / "docs" / f"{FOLDER}_erd.html"
+    page_path = ROOT / "docs" / "lineage" / f"{FOLDER}_erd.html"
     page_path.write_text(page, encoding="utf-8")
     print(f"wrote {page_path.relative_to(ROOT)}")
 

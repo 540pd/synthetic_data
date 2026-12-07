@@ -1,6 +1,6 @@
 # CDF Customer Data Schema — Status
 
-Snapshot of the Claude Doc [CDF Customer Data Schema — Status](https://claude.ai/artifact/N278hi3tNujqAwHQEfM8Ak) (main tab), exported 2026-11-24 after the final regression. The live doc is updated as work progresses; earlier sections keep the history of how the model was built, and the decision log at the end is the current record. See [README](README.md).
+Snapshot of the Claude Doc [CDF Customer Data Schema — Status](https://claude.ai/artifact/N278hi3tNujqAwHQEfM8Ak) (main tab), exported 2026-11-24 after the final regression. The live doc is updated as work progresses; earlier sections keep the history of how the model was built, and the decision log at the end is the current record. See [README](../README.md).
 
 ## Context
 
@@ -100,7 +100,7 @@ The four seed tables feed the sample builders and validation only. Each now has 
 | engagement | digital\_event | one event, duplicate deliveries collapsed | event\_id | clickstream |
 | engagement | service\_case | one service request per source | case\_id | Pega service request |
 
-Pega has been in scope since 2026-11-26 (decision OD18): its service requests become engagement.service\_case, with customer\_id from the identity stage (see [Pega consumer care](pega_consumer_care.md)). Google Trends has been in scope since 2026-11-26 too (decision OD20): market context in curated search\_interest\_monthly and search\_interest\_theme\_monthly, read per category a customer buys (see [Google Trends](google_trends.md)). Sprinklr has been in scope since 2026-11-26 too (decision OD21): social\_post and social\_theme\_monthly, and digital\_session.social\_post\_ref names the post a social visit came from (see [Sprinklr](sprinklr.md)). Nothing is parked. The curated signals tables are built from these domain tables and are not shown here.
+Pega has been in scope since 2026-11-26 (decision OD18): its service requests become engagement.service\_case, with customer\_id from the identity stage (see [Pega consumer care](../sources/pega_consumer_care.md)). Google Trends has been in scope since 2026-11-26 too (decision OD20): market context in curated search\_interest\_monthly and search\_interest\_theme\_monthly, read per category a customer buys (see [Google Trends](../sources/google_trends.md)). Sprinklr has been in scope since 2026-11-26 too (decision OD21): social\_post and social\_theme\_monthly, and digital\_session.social\_post\_ref names the post a social visit came from (see [Sprinklr](../sources/sprinklr.md)). Nothing is parked. The curated signals tables are built from these domain tables and are not shown here.
 
 ### Golden layer (proposed)
 

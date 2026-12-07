@@ -1,6 +1,6 @@
 # CDF on AWS
 
-How the CDF runs on AWS: Glue interactive notebooks reading and writing S3. Code in [`aws/notebooks/`](../aws/notebooks/).
+How the CDF runs on AWS: Glue interactive notebooks reading and writing S3. Code in [`aws/notebooks/`](../../aws/notebooks/).
 Originally a snapshot of the Claude Doc [CDF on AWS](https://claude.ai/artifact/UTVVNDxS3Qz6iPurCKd2Tc) (2026-11-25);
 rewritten 2026-12-07 when the Glue job pipeline and Athena were removed (they are in git history before that date).
 
