@@ -9,3 +9,6 @@ Thumbs.db
 
 # AWS Glue job exports hold the account id, role ARN and asset bucket: keep them local
 aws/notebooks/**/*.json
+
+# prototype outputs (large, rebuilt by scripts/prototype_*.py)
+data/prototype/
