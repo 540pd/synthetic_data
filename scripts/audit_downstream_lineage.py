@@ -15,6 +15,7 @@ match an independent recomputation from their sources?
    - hs_customer_evidence: every (use case, evidence code) in the catalogue, with its strength and counter flag
    - customer_360: customer type, order and spend totals, returns, refunds, first / last order, loyalty member
    - customer_features: every indicator triple equals customer_signal_change
+   - customer_recent_timing / customer_recent_content (OD23): order and visit dates, last-order units, overdue status
    - every customer_id in signals and golden exists in customer_registry; customer_360 has every customer once
 Writes data_model/lineage/downstream_lineage_audit.csv; exit 1 on any unresolved reference or value mismatch.
 """
@@ -158,6 +159,62 @@ def month_range(p):
 
 def close(a, b, tol=0.011):
     return abs(num(a) - num(b)) <= tol
+
+
+def recent_signals_check(orders, lines, checked):
+    """customer_recent_timing / customer_recent_content recomputed without the build code.
+
+    - timing 'order': the dates of sale orders (not cancelled, with lines, up to as_of) -> times_total and last three dates
+    - timing 'visit': the dates of web events -> times_total and last date
+    - timing status: overdue exactly when days_since_last_1 >= 2 x usual_gap (with enough history)
+    - content 'units' of an order: the units of the customer's latest order
+    """
+    mism = []
+    timing = {(r["customer_id"], r["behaviour"]): r for r in rd(CUR / "signals/customer_recent_timing.csv")}
+    content = {(r["customer_id"], r["occurrence_type"], r["measure"]): r for r in rd(CUR / "signals/customer_recent_content.csv")}
+    as_of = next(iter(timing.values()))["as_of_date"]
+
+    order_dates, order_units = defaultdict(set), defaultdict(lambda: defaultdict(float))
+    for o in orders:
+        ok = o["customer_id"] and o["order_type"] == "sale" and o["order_status"] != "cancelled" and lines[o["order_id"]]
+        if ok and o["ordered_at"][:10] <= as_of:
+            order_dates[o["customer_id"]].add(o["ordered_at"][:10])
+            order_units[o["customer_id"]][(o["ordered_at"], o["order_id"])] += sum(num(l["quantity"]) for l in lines[o["order_id"]])
+    for cust, dates in order_dates.items():
+        newest = sorted(dates, reverse=True)
+        r = timing.get((cust, "order"))
+        checked["customer_recent_timing order rows"] += 1
+        if r is None:
+            mism.append(f"customer_recent_timing missing order behaviour for {cust}")
+            continue
+        want = [str(len(dates))] + (newest + ["", ""])[:3]
+        got = [r["times_total"], r["last_1_on"], r["last_2_on"], r["last_3_on"]]
+        if got != want:
+            mism.append(f"customer_recent_timing {cust} order: stored {got} recomputed {want}")
+        latest = max(order_units[cust])
+        c = content.get((cust, "order", "units"))
+        checked["customer_recent_content last order units"] += 1
+        if c is None or not close(c["last_1"], order_units[cust][latest]):
+            mism.append(f"customer_recent_content {cust} units last_1: stored {c and c['last_1']} recomputed {order_units[cust][latest]}")
+
+    visit_dates = defaultdict(set)
+    for e in rd(CUR / "engagement/digital_event.csv"):
+        if e["customer_id"] and e["event_at"][:10] <= as_of:
+            visit_dates[e["customer_id"]].add(e["event_at"][:10])
+    for cust, dates in visit_dates.items():
+        r = timing.get((cust, "visit"))
+        checked["customer_recent_timing visit rows"] += 1
+        if r is None or [r["times_total"], r["last_1_on"]] != [str(len(dates)), max(dates)]:
+            mism.append(f"customer_recent_timing {cust} visit: stored {r and [r['times_total'], r['last_1_on']]} recomputed {[len(dates), max(dates)]}")
+
+    for (cust, behaviour), r in timing.items():
+        if r["timing_status"] == "too_little_history":
+            continue
+        checked["customer_recent_timing status rows"] += 1
+        overdue = num(r["days_since_last_1"]) >= 2 * num(r["usual_gap"])
+        if overdue != (r["timing_status"] == "overdue"):
+            mism.append(f"customer_recent_timing {cust} {behaviour}: status {r['timing_status']} but open gap {r['days_since_last_1']} vs usual {r['usual_gap']}")
+    return mism
 
 
 def recompute():
@@ -490,9 +547,12 @@ def recompute():
             want = "true" if any(holds(c) for c in cats[r["customer_id"]]) else "false"
         if r["supports"] != want:
             mism.append(f"social evidence {r['customer_id']}: stored {r['supports']!r} recomputed {want!r}")
+    # recent signals (OD23), recomputed from the domain tables: order and visit dates, last-order units, overdue
+    mism += recent_signals_check(orders, lines, checked)
     # every customer id resolves
     for t in ("customer_web_activity_monthly", "customer_content_theme_monthly", "customer_purchase_monthly", "customer_purchase_mix_monthly",
-              "customer_service_monthly", "customer_signal_change", "hs_customer_evidence"):
+              "customer_service_monthly", "customer_signal_change", "hs_customer_evidence",
+              "customer_recent_content", "customer_recent_timing"):
         bad = {r["customer_id"] for r in rd(CUR / f"signals/{t}.csv")} - set(reg)
         checked["customer ids resolved"] += 1
         if bad:

@@ -23,6 +23,8 @@ Curated -> Signals / Golden,customer_content_theme_monthly,9,5,,,,,,4,0.556
 Curated -> Signals / Golden,customer_identity_map,13,8,,,,,,5,0.615
 Curated -> Signals / Golden,customer_purchase_mix_monthly,10,10,,,,,,0,1.0
 Curated -> Signals / Golden,customer_purchase_monthly,35,31,,,,,,4,0.886
+Curated -> Signals / Golden,customer_recent_content,18,0,,,,,,18,0.0
+Curated -> Signals / Golden,customer_recent_timing,18,0,,,,,,18,0.0
 Curated -> Signals / Golden,customer_registry,9,9,,,,,,0,1.0
 Curated -> Signals / Golden,customer_service_monthly,22,17,,,,,,5,0.773
 Curated -> Signals / Golden,customer_signal_change,14,9,,,,,,5,0.643

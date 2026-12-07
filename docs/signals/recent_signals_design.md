@@ -1,6 +1,6 @@
 # Recent signals: last 3 vs usual (design, OD23)
 
-Decided 2026-12-07. Status: **design agreed, prototype built, not yet in the pipeline.**
+Decided 2026-12-07. Status: **built in curated signals** (2026-12-07): `scripts/build_curated_recent_signals.py` writes `customer_recent_content` and `customer_recent_timing` for every customer; the signals Glue notebook runs the same code and the lineage audit recomputes them independently. Golden does not read them yet.
 
 ## Why
 
@@ -73,13 +73,23 @@ Reading B: `slower`, `faster`, `overdue`, `steady`, `too_little_history`.
 
 Every table carries `customer_id` and `as_of_date`.
 
-**`customer_occurrence_measure`** (working table): one row per customer × occurrence × measure. Columns: `occurrence_type, occurrence_id, occurred_on, measure, value, occurrence_rank` (1 = latest occurrence where the measure applies).
+The occurrence-level values (customer × occurrence × measure, about 200k rows) are computed in memory and not stored.
+
+Measures (content reading):
+- **order**: `units, food_units, treat_units, better_for_you_units, product_groups, treat_unit_share, better_for_you_unit_share, small_pack_unit_share, large_pack_unit_share, small_pack_treat_share, treat_and_better_for_you, uses_promotion, favourite_group_unit_share, favourite_category_unit_share`
+- **web_day**: `sessions, content_views, product_views, favourite_product_views, cart_adds, abandoned_cart, searches`, `topic_views_<topic>` and `theme_views_<theme>` for every topic and theme in the content topic catalogue
+
+Behaviours (timing reading):
+- **order**: `order, favourite_bought, category_bought:<category>, tier_bought:treat, tier_bought:better_for_you, pack_bought:small, pack_bought:large, promotion_used`
+- **web_day**: `visit, content_viewed, product_viewed, favourite_viewed, cart_added, cart_abandoned, searched, purchased_online, topic_viewed:<topic>, theme_viewed:<theme>`
+- **care_case**: `case, case_type:<type>, reason:<reason_category>` (in the test data every care row is `too_little_history`: the median customer has one case)
 
 **`customer_recent_content`** (reading A): one row per customer × occurrence type × measure.
 
 | Column | |
 |---|---|
 | `occurrence_type, measure` | key |
+| `measure_kind` | `share` (compared on 0.25) or `count` (compared on 50% and 1) |
 | `usual, usual_count` | mean over earlier occurrences, how many |
 | `last_3, last_2, last_1, last_1_on, days_since_last_1` | the recent values, oldest first |
 | `differs_3, differs_2, differs_1` | -1 / 0 / +1 against usual |
@@ -91,6 +101,7 @@ Every table carries `customer_id` and `as_of_date`.
 | Column | |
 |---|---|
 | `occurrence_type, behaviour` | key, e.g. `order / favourite_bought`, `web_day / theme_viewed:treat_occasion` |
+| `times_total` | how many dates it happened |
 | `last_1_on, last_2_on, last_3_on` | the last three times it happened |
 | `gap_1, gap_2, gap_3` | days between them (gap_1 = before last_1) |
 | `usual_gap, usual_count` | mean earlier gap, how many |
@@ -122,9 +133,21 @@ Golden `customer_hidden_signal` will carry the recent reading next to today's ve
 
 Most extra customers have a neighbouring use case as their primary reading today (HS06, HS04, HS07, HS02), or none. The remaining HS05 misses slowed down partway through the window, so their pace doesn't show it.
 
+## Built (2026-12-07)
+
+| | |
+|---|---|
+| Builder | `scripts/build_curated_recent_signals.py` (pandas), stage after `build_curated_signals.py` in the pipeline test |
+| Tables | `data/curated/signals/customer_recent_content.csv` (19,071 rows), `customer_recent_timing.csv` (8,812 rows), 0 quarantined, deterministic |
+| Schema | `data_model/signal_model/tables.json` + `fields.csv` -> `data_model/data_schema/curated/signals/customer_recent_*.schema.json` |
+| Glue | `aws/notebooks/cdf_test_curated2signals.ipynb`, section 8; the notebook test gives byte-identical files |
+| Audit | `scripts/audit_downstream_lineage.py` traces every column to raw and recomputes order and visit dates, last-order units and the overdue status |
+| Check | reading the real tables, HS01 finds 17 of 18 strong customers and HS05 15 of 24 (18 not-a-fit flags), as in the prototype |
+
 ## Open
 
 1. Monthly trend (today's window vs baseline): keep alongside the recent readings, or replace it?
 2. Guards on each occurrence (promotion, stock-out, care failure, holiday) before a reading counts.
-3. Behaviours per category (last 3 *cookie* orders) as well as per source.
-4. Pipeline: curated signals tables, golden columns, Glue notebook, data model workbook and lineage.
+3. Readings per category for content measures (last 3 *cookie* orders); timing already has `category_bought:<category>`.
+4. Profile changes (CRM) as a timing occurrence.
+5. Golden: read both tables in `customer_hidden_signal` (shift / continuity / reason) and the use-case definition cards.

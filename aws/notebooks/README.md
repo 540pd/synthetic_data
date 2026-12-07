@@ -10,7 +10,7 @@ Settings (cell 2 of each): `BUCKET = "cpg-cdf"`, `PREFIX = "test"`, role `Glue-E
 |---|---|---|---|
 | 1 | `cdf_test_raw2harmonized.ipynb` | `test/raw/...` | `test/harmonized/<same path as raw>.csv` |
 | 2 | `cdf_test_harmonized2curated.ipynb` | `test/harmonized/` | identity first (`test/curated/_identity/`, customer_identity_map, customer_registry), then `test/curated/<domain>/<entity>.csv`, each carrying customer_id |
-| 3 | `cdf_test_curated2signals.ipynb` | `test/curated/<domain>/` | `test/curated/signals/<table>.csv` |
+| 3 | `cdf_test_curated2signals.ipynb` | `test/curated/<domain>/` | `test/curated/signals/<table>.csv`, including the recent readings `customer_recent_content` and `customer_recent_timing` (OD23, pandas) |
 | 4 | `cdf_test_curated2golden.ipynb` | `test/curated/` | `test/golden/<table>.csv`: customer_360, customer_need_state, customer_audience, customer_features, customer_hidden_signal |
 | – | `cdf_test_curated2uat.ipynb` (hand-written, pandas) | 12 tables under `test/curated/` (customer, commerce incl. full product and product_claim, engagement, social posts, Google Trends keyword-monthly) | the same paths under `test/uat/`: per-customer tables keep only the 10 HS01 customers hard-coded in the notebook, product and market tables keep every row; each table keeps the columns listed for it in `TABLES` |
 

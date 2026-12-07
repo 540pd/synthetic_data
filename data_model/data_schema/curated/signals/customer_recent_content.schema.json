@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customer_recent_content",
+  "description": "Content reading (OD23): per customer and measure, the value at the last, second-last and third-last occurrence (order or web active day) where the measure applies, against the customer's usual value over all earlier occurrences. Generic: no use case names; use cases only read it.",
+  "x-schema-kind": "signal",
+  "x-layer": "curated",
+  "x-domain": "signals",
+  "x-model-version": "0.1.0",
+  "x-file": "data/curated/signals/customer_recent_content.csv",
+  "x-grain": "one row per customer_id x occurrence_type x measure (customers with at least one occurrence where the measure applies)",
+  "x-primary-key": [
+    "customer_id",
+    "occurrence_type",
+    "measure"
+  ],
+  "x-source-tables": [
+    "curated.commerce.sales_order",
+    "curated.commerce.sales_order_line",
+    "curated.commerce.product",
+    "curated.engagement.digital_event",
+    "curated.engagement.service_case",
+    "data_model/domain_model/engagement/content_topic_catalog.csv"
+  ],
+  "x-parameters": {
+    "as_of_date": "2026-11-23",
+    "window": "the 3 complete calendar months before the month of as_of_date (as_of 2026-11-23 -> 2026-08 .. 2026-10)",
+    "baseline": "the 3 calendar months before the window (2026-05 .. 2026-07)",
+    "month": "calendar month of the event / order timestamp in UTC, 'YYYY-MM'",
+    "customer_id_namespace": "6f1d3c2a-8b4e-5a7f-9c0d-2e4b6a8c0f13 (same as the customer model)",
+    "natural_language_search": "search_term with 4 or more words, or starting with is / how / can / what / why / should / does / which",
+    "content_event": "digital_event with content_group in (inspiration, nutrition, recipes, occasions, sustainability)",
+    "valid_order": "sales_order with order_status <> 'cancelled'",
+    "seasonal_baseline": "For indicators with seasonal_adjust = true, rising / declining / stable are judged on excess_change = change - median change of all comparable customers over the same months; new / stopped / no_activity are judged on raw activity.",
+    "share_minimum": "A share indicator needs a denominator of at least 3 (orders, units or sessions) in a period; otherwise it is insufficient_data.",
+    "recent_signals": "Last 3 vs usual (OD23): recent = the last 3 occurrences on or before as_of_date; usual = all earlier occurrences, at least 3; a share differs when it moved >= 0.25, a count when it moved >= 50% of usual and >= 1; pace slower >= 1.5 x usual gap, faster <= 0.67 x; overdue when the open gap >= 2 x usual gap; favourite = the customer's top product group / category over orders before the last three, only when >= 50% of those food units"
+  },
+  "x-conventions": {
+    "files": "data/curated/signals/<table>.csv",
+    "inputs": "Signal tables read only curated domain tables (customer, engagement, commerce) and other signal tables - never raw or harmonized.",
+    "customer_key": "Every per-customer table is keyed by customer_id from customer_identity_map; behaviour reaches a customer through its identity refs (login_ref / browser_ref / buyer_ref).",
+    "ground_truth": "The seed manifest is never an input; it is only used afterwards to test that evidence separates seeded roles.",
+    "inference": "Curated stops at evidence. Labels (Understanding Need, Brand Act, confidence, alternative readings) belong to the Hidden Signals inference layer."
+  },
+  "x-column-order": [
+    "customer_id",
+    "occurrence_type",
+    "measure",
+    "measure_kind",
+    "usual",
+    "usual_count",
+    "last_3",
+    "last_2",
+    "last_1",
+    "last_1_on",
+    "days_since_last_1",
+    "differs_3",
+    "differs_2",
+    "differs_1",
+    "status",
+    "direction",
+    "pattern",
+    "as_of_date"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "customer_id",
+    "occurrence_type",
+    "measure",
+    "measure_kind",
+    "usual_count",
+    "last_1",
+    "last_1_on",
+    "days_since_last_1",
+    "status",
+    "pattern",
+    "as_of_date"
+  ],
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "description": "Customer",
+      "x-derivation": "customer of the order / web event",
+      "x-curated-type": "string"
+    },
+    "occurrence_type": {
+      "type": "string",
+      "enum": [
+        "order",
+        "web_day"
+      ],
+      "description": "What one occurrence is",
+      "x-derivation": "order = one sale order (not cancelled, not a return or credit); web_day = one date with web events",
+      "x-curated-type": "string"
+    },
+    "measure": {
+      "type": "string",
+      "description": "Measure",
+      "x-derivation": "generic measure of one occurrence (see measure_kind); e.g. small_pack_unit_share, theme_views_balance",
+      "x-curated-type": "string"
+    },
+    "measure_kind": {
+      "type": "string",
+      "enum": [
+        "share",
+        "count"
+      ],
+      "description": "How the measure is compared",
+      "x-derivation": "share = a 0-1 share or yes/no; count = a count or amount",
+      "x-curated-type": "string"
+    },
+    "usual": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Usual value",
+      "x-derivation": "mean of the measure over occurrences before the last three (rounded to 4)",
+      "x-curated-type": "number"
+    },
+    "usual_count": {
+      "type": "integer",
+      "description": "How many occurrences usual is based on",
+      "x-derivation": "number of occurrences before the last three where the measure applies",
+      "x-curated-type": "integer"
+    },
+    "last_3": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Third-last value",
+      "x-derivation": "value at the third-last occurrence where the measure applies",
+      "x-curated-type": "number"
+    },
+    "last_2": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Second-last value",
+      "x-derivation": "value at the second-last occurrence where the measure applies",
+      "x-curated-type": "number"
+    },
+    "last_1": {
+      "type": "number",
+      "description": "Last value",
+      "x-derivation": "value at the last occurrence where the measure applies",
+      "x-curated-type": "number"
+    },
+    "last_1_on": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the last occurrence",
+      "x-derivation": "date of the last occurrence",
+      "x-curated-type": "date"
+    },
+    "days_since_last_1": {
+      "type": "integer",
+      "description": "Days since the last occurrence",
+      "x-derivation": "as_of_date - last_1_on in days",
+      "x-curated-type": "integer"
+    },
+    "differs_3": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Third-last vs usual",
+      "x-derivation": "+1 clearly above usual, -1 clearly below, 0 otherwise (share: 0.25; count: 50% of usual and at least 1)",
+      "x-curated-type": "integer"
+    },
+    "differs_2": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Second-last vs usual",
+      "x-derivation": "as differs_3, for last_2",
+      "x-curated-type": "integer"
+    },
+    "differs_1": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Last vs usual",
+      "x-derivation": "as differs_3, for last_1",
+      "x-curated-type": "integer"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "holding",
+        "emerging",
+        "new",
+        "fading",
+        "none",
+        "too_little_history"
+      ],
+      "description": "Reading",
+      "x-derivation": "holding = all three differ the same way; emerging = two incl. last_1; new = only last_1; fading = last_3 and last_2 but not last_1; too_little_history = fewer than 3 usual or 3 recent occurrences",
+      "x-curated-type": "string"
+    },
+    "direction": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "higher",
+        "lower",
+        null
+      ],
+      "description": "Direction",
+      "x-derivation": "direction of the differences behind status (empty for none / too_little_history)",
+      "x-curated-type": "string"
+    },
+    "pattern": {
+      "type": "string",
+      "description": "Readable pattern",
+      "x-derivation": "'usual <u> | <last_3> > <last_2> > <last_1>', oldest first, values rounded to 2",
+      "x-curated-type": "string"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "As-of date",
+      "x-derivation": "parameters.as_of_date",
+      "x-curated-type": "date"
+    }
+  }
+}

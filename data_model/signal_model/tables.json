@@ -11,7 +11,8 @@
     "content_event": "digital_event with content_group in (inspiration, nutrition, recipes, occasions, sustainability)",
     "valid_order": "sales_order with order_status <> 'cancelled'",
     "seasonal_baseline": "For indicators with seasonal_adjust = true, rising / declining / stable are judged on excess_change = change - median change of all comparable customers over the same months; new / stopped / no_activity are judged on raw activity.",
-    "share_minimum": "A share indicator needs a denominator of at least 3 (orders, units or sessions) in a period; otherwise it is insufficient_data."
+    "share_minimum": "A share indicator needs a denominator of at least 3 (orders, units or sessions) in a period; otherwise it is insufficient_data.",
+    "recent_signals": "Last 3 vs usual (OD23): recent = the last 3 occurrences on or before as_of_date; usual = all earlier occurrences, at least 3; a share differs when it moved >= 0.25, a count when it moved >= 50% of usual and >= 1; pace slower >= 1.5 x usual gap, faster <= 0.67 x; overdue when the open gap >= 2 x usual gap; favourite = the customer's top product group / category over orders before the last three, only when >= 50% of those food units"
   },
   "conventions": {
     "files": "data/curated/signals/<table>.csv",
@@ -134,6 +135,42 @@
         "curated.engagement.service_case",
         "curated.commerce.product",
         "curated.signals.customer_purchase_mix_monthly"
+      ]
+    },
+    "customer_recent_content": {
+      "domain": "signals",
+      "description": "Content reading (OD23): per customer and measure, the value at the last, second-last and third-last occurrence (order or web active day) where the measure applies, against the customer's usual value over all earlier occurrences. Generic: no use case names; use cases only read it.",
+      "grain": "one row per customer_id x occurrence_type x measure (customers with at least one occurrence where the measure applies)",
+      "primary_key": [
+        "customer_id",
+        "occurrence_type",
+        "measure"
+      ],
+      "source_tables": [
+        "curated.commerce.sales_order",
+        "curated.commerce.sales_order_line",
+        "curated.commerce.product",
+        "curated.engagement.digital_event",
+        "curated.engagement.service_case",
+        "data_model/domain_model/engagement/content_topic_catalog.csv"
+      ]
+    },
+    "customer_recent_timing": {
+      "domain": "signals",
+      "description": "Timing reading (OD23): per customer and behaviour, the last three dates it happened, the gaps between them, the customer's usual gap, the pace of the last three gaps vs usual and how overdue the next one is. Generic: no use case names; use cases only read it.",
+      "grain": "one row per customer_id x occurrence_type x behaviour (customers who did the behaviour at least once)",
+      "primary_key": [
+        "customer_id",
+        "occurrence_type",
+        "behaviour"
+      ],
+      "source_tables": [
+        "curated.commerce.sales_order",
+        "curated.commerce.sales_order_line",
+        "curated.commerce.product",
+        "curated.engagement.digital_event",
+        "curated.engagement.service_case",
+        "data_model/domain_model/engagement/content_topic_catalog.csv"
       ]
     }
   }

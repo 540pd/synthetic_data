@@ -91,6 +91,41 @@ for s in sections:
     title = next((v for k, v in TITLES.items() if first.startswith(SEP + k)), "Windows: the 3 months compared and the 3 before")
     logic_cells.append((title, s.strip("\n") + "\n"))
 
+# ---------------------------------------------------------------- recent signals (scripts/build_curated_recent_signals.py, I/O swapped)
+rsrc = (ROOT / "scripts" / "build_curated_recent_signals.py").read_text(encoding="utf-8")
+rsrc = rsrc[rsrc.index(SEP + "rules"):rsrc.index(SEP + "write + validate")]
+RECENT_IO = """# ---------------------------------------------------------------- recent signals: pandas readers (S3)
+import pandas as pd
+
+
+def read_curated_frame(path):
+    \"\"\"A curated table from S3 as a DataFrame, every value as text (empty cells are NaN).\"\"\"
+    key = CURATED_ROOT + path
+    if key not in CURATED_KEYS:
+        raise SystemExit(f"missing curated table s3://{BUCKET}/{key} - run the harmonized -> curated notebook first")
+    body = s3.get_object(Bucket=BUCKET, Key=key)["Body"].read()
+    return pd.read_csv(io.BytesIO(body), dtype=str, keep_default_na=False, na_values=[""])
+
+
+def read_content_topic_catalog():
+    return pd.read_csv(io.StringIO(CONTENT_TOPIC_CATALOG), dtype=str, keep_default_na=False, na_values=[""])
+"""
+recent_cells = [("Recent signals: readers", RECENT_IO)]
+RECENT_TITLES = {"rules": "Recent signals: rules (OD23, fixed before tuning)",
+                 "orders: one row": "Recent signals: order lines and the customer's favourite",
+                 "orders: content": "Recent signals: order measures (content reading)",
+                 "web: one row per event": "Recent signals: web events",
+                 "web: content": "Recent signals: web day measures (content reading)",
+                 "content reading": "Recent signals: last 3 vs usual -> customer_recent_content",
+                 "timing reading: the dates": "Recent signals: the dates each behaviour happened",
+                 "timing reading: gaps": "Recent signals: gaps, pace, overdue -> customer_recent_timing",
+                 "plain rows": "Recent signals: plain rows for the validator",
+                 "build": "Recent signals: build both tables"}
+for part in [SEP + x for x in rsrc.split(SEP) if x.strip()]:
+    first = part.strip().splitlines()[0][len(SEP):]
+    title = next(v for k, v in RECENT_TITLES.items() if first.startswith(k))
+    recent_cells.append((title, part.strip("\n") + "\n"))
+
 # ---------------------------------------------------------------- market context (scripts/build_curated_market.py, I/O swapped)
 msrc = (ROOT / "scripts" / "build_curated_market.py").read_text(encoding="utf-8")
 msrc = msrc[msrc.index("kw_schema = json.loads"):]
@@ -159,7 +194,9 @@ def read_trends():
 
 schemas = {t: trim_schema(load(f"data_model/data_schema/curated/signals/{t}.schema.json")) for t in
            ("customer_web_activity_monthly", "customer_content_theme_monthly", "customer_purchase_monthly",
-            "customer_purchase_mix_monthly", "customer_service_monthly", "customer_signal_change", "hs_customer_evidence")}
+            "customer_purchase_mix_monthly", "customer_service_monthly", "customer_signal_change", "hs_customer_evidence",
+            "customer_recent_content", "customer_recent_timing")}
+RECENT_TABLES = ("customer_recent_content", "customer_recent_timing")
 params = load("data_model/signal_model/tables.json")["parameters"]
 
 SESSION = """
@@ -190,9 +227,11 @@ INDICATORS = ("# ---------------------------------------------------------------
 EVIDENCE = ("# ---------------------------------------------------------------- Hidden Signals evidence catalogue\n"
             "# One row per evidence item per use case (HS01-HS10): source, rule (evaluated from its text), strength\n"
             f"HS_EVIDENCE_CATALOG = r'''{text_of('data_model/signal_model/hs_evidence_catalog.csv')}'''\n")
-SCHEMA_CELL = ("# ---------------------------------------------------------------- schemas of the 6 signal tables\n"
+SCHEMA_CELL = ("# ---------------------------------------------------------------- schemas of the signal tables\n"
                "# Every output row is validated against these (failures go to _quarantine with a reason)\n"
-               "SCHEMAS = " + lit(schemas) + "\n")
+               "SCHEMAS = " + lit({t: v for t, v in schemas.items() if t not in RECENT_TABLES}) + "\n")
+RECENT_SCHEMA_CELL = ("# ---------------------------------------------------------------- schemas of the recent signal tables (OD23)\n"
+                      "SCHEMAS.update(" + lit({t: v for t, v in schemas.items() if t in RECENT_TABLES}) + ")\n")
 
 HELPERS = ("# ---------------------------------------------------------------- helpers: S3 read / validate / write\n"
            "# row_errors, type_ok, csv_value, sort_key: copied verbatim from scripts/mapping_engine.py and scripts/harmonize.py\n"
@@ -262,7 +301,9 @@ WRITE = r'''
 # ---------------------------------------------------------------- write + validate -> S3
 produced = {"customer_web_activity_monthly": web_rows, "customer_content_theme_monthly": theme_rows,
             "customer_purchase_monthly": buy_rows, "customer_purchase_mix_monthly": mix_rows, "customer_service_monthly": service_rows,
-            "customer_signal_change": change_rows, "hs_customer_evidence": ev_rows}
+            "customer_signal_change": change_rows, "hs_customer_evidence": ev_rows,
+            "customer_recent_content": plain_rows(recent_content, SCHEMAS["customer_recent_content"]),
+            "customer_recent_timing": plain_rows(recent_timing, SCHEMAS["customer_recent_timing"])}
 d8 = LOAD_DATE.replace("-", "")
 summary, written = {}, {}
 for t in sorted(produced):
@@ -298,9 +339,9 @@ nb_cells = [
 # CDF: curated domain -> curated signals
 
 Reads the curated domain tables under `s3://<BUCKET>/<PREFIX>/curated/` and the harmonized Google Trends extract,
-builds the two curated market tables (`curated/intelligence/market_intelligence/`), then the seven signal tables:
+builds the two curated market tables (`curated/intelligence/market_intelligence/`), then the nine signal tables:
 monthly web activity, content themes, purchases and purchase mix per customer; the change of every indicator between
-the window (3 months) and the baseline (3 months before); and the Hidden Signals (HS01-HS10) evidence per customer.
+the window (3 months) and the baseline (3 months before); and the Hidden Signals (HS01-HS10) evidence per customer; and the recent readings (last 3 vs usual: content and timing, OD23).
 Writes `s3://<BUCKET>/<PREFIX>/curated/signals/<table>.csv` (replaced on each run).
 
 The logic is `scripts/build_curated_signals.py`, one cell per section; catalogues and schemas are embedded.
@@ -310,7 +351,7 @@ No local files. Run the harmonized -> curated notebook first, then these cells i
     md("**2. Settings**"), code(SETTINGS),
     md("**3. Catalogues** - content themes, indicator formulas, Hidden Signals evidence rules"),
     code(CATALOGS), code(INDICATORS), code(EVIDENCE),
-    md("**4. Schemas**"), code(SCHEMA_CELL),
+    md("**4. Schemas**"), code(SCHEMA_CELL), code(RECENT_SCHEMA_CELL),
     md("**5. Helpers** - read curated tables from S3, validate, write CSV"), code(HELPERS),
     md("**6. Market context** - harmonized Google Trends and Sprinklr + the keyword and social topic maps -> curated market and social tables (from `scripts/build_curated_market.py`)"),
     code(MARKET),
@@ -318,7 +359,10 @@ No local files. Run the harmonized -> curated notebook first, then these cells i
 ]
 for title, body in logic_cells:
     nb_cells += [md(f"**{title}**"), code(body)]
-nb_cells += [md("**8. Write the signal tables to S3**"), code(WRITE), md("**9. Check the output**"), code(CHECK)]
+nb_cells += [md("**8. Recent signals** (OD23: last 3 vs usual, from `scripts/build_curated_recent_signals.py`, pandas)")]
+for title, body in recent_cells:
+    nb_cells += [md(f"**{title}**"), code(body)]
+nb_cells += [md("**9. Write the signal tables to S3**"), code(WRITE), md("**10. Check the output**"), code(CHECK)]
 
 nb = {"nbformat": 4, "nbformat_minor": 5,
       "metadata": {"kernelspec": {"name": "glue_pyspark", "display_name": "Glue PySpark", "language": "python"},

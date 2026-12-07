@@ -910,6 +910,42 @@ Curated,customer_purchase_monthly,treat_orders,Used downstream,,,1.0,,,,evidence
 Curated,customer_purchase_monthly,units,Used downstream,,,1.0,,,,evidence HS04_COUNTER_PROMO_SWITCH; evidence HS04_ORD_CLAIM_SHIFT; indicator sourcing_claim_share,3
 Curated,customer_purchase_monthly,web_orders,Analysis only,,,1.0,,,,,0
 Curated,customer_purchase_monthly,weekend_orders,Used downstream,,,1.0,,,,evidence HS10_ORD_WEEKDAY_SHIFT; indicator weekend_order_share,2
+Curated,customer_recent_content,as_of_date,Kept for tracing,,,1.0,,,,,0
+Curated,customer_recent_content,customer_id,Kept for tracing,,,1.0,,,,,0
+Curated,customer_recent_content,days_since_last_1,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_content,differs_1,Analysis only,,,0.949,,,,,0
+Curated,customer_recent_content,differs_2,Analysis only,,,0.949,,,,,0
+Curated,customer_recent_content,differs_3,Analysis only,,,0.949,,,,,0
+Curated,customer_recent_content,direction,Analysis only,,,0.118,,,,,0
+Curated,customer_recent_content,last_1,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_content,last_1_on,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_content,last_2,Analysis only,,,0.993,,,,,0
+Curated,customer_recent_content,last_3,Analysis only,,,0.965,,,,,0
+Curated,customer_recent_content,measure,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_content,measure_kind,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_content,occurrence_type,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_content,pattern,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_content,status,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_content,usual,Analysis only,,,0.949,,,,,0
+Curated,customer_recent_content,usual_count,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_timing,as_of_date,Kept for tracing,,,1.0,,,,,0
+Curated,customer_recent_timing,behaviour,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_timing,customer_id,Kept for tracing,,,1.0,,,,,0
+Curated,customer_recent_timing,days_since_last_1,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_timing,gap_1,Analysis only,,,0.802,,,,,0
+Curated,customer_recent_timing,gap_2,Analysis only,,,0.703,,,,,0
+Curated,customer_recent_timing,gap_3,Analysis only,,,0.624,,,,,0
+Curated,customer_recent_timing,last_1_on,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_timing,last_2_on,Analysis only,,,0.802,,,,,0
+Curated,customer_recent_timing,last_3_on,Analysis only,,,0.703,,,,,0
+Curated,customer_recent_timing,occurrence_type,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_timing,open_gap_vs_usual,Analysis only,,,0.546,,,,,0
+Curated,customer_recent_timing,pace_vs_usual,Analysis only,,,0.546,,,,,0
+Curated,customer_recent_timing,pattern,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_timing,times_total,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_timing,timing_status,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_timing,usual_count,Analysis only,,,1.0,,,,,0
+Curated,customer_recent_timing,usual_gap,Analysis only,,,0.546,,,,,0
 Curated,customer_registry,anchor_namespace,Used downstream,,,1.0,,build_golden.py,customer_360.anchor_namespace,,1
 Curated,customer_registry,anchor_value,Used downstream,,,1.0,,build_golden.py,customer_360.anchor_value,,1
 Curated,customer_registry,as_of_date,Used downstream,,,1.0,,build_golden.py,,,0
@@ -1212,7 +1248,7 @@ Curated,sales_order_line,source_system,Kept for tracing,,,1.0,,,,,0
 Curated,sales_order_line,unit_price,Analysis only,,,1.0,,,,,0
 Curated,service_case,as_of_date,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,,,0
 Curated,service_case,case_id,Used downstream,,,1.0,,build_curated_signals.py,,,0
-Curated,service_case,case_type,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,customer_360.has_open_complaint; customer_service_monthly.balance_questions; customer_service_monthly.complaints; customer_service_monthly.compliments; customer_service_monthly.follow_ups; customer_service_monthly.sourcing_questions; customer_service_monthly.suitability_questions,,7
+Curated,service_case,case_type,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,customer_360.has_open_complaint; customer_recent_timing.behaviour; customer_service_monthly.balance_questions; customer_service_monthly.complaints; customer_service_monthly.compliments; customer_service_monthly.follow_ups; customer_service_monthly.sourcing_questions; customer_service_monthly.suitability_questions,,8
 Curated,service_case,channel,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,,,0
 Curated,service_case,channel_detail,Analysis only,,,1.0,,,,,0
 Curated,service_case,contact_email_ref,Kept for tracing,,,0.879,,,,,0
@@ -1239,7 +1275,7 @@ Curated,service_case,resolved_at,Analysis only,,,0.987,,,,,0
 Curated,service_case,source_object,Kept for tracing,,,1.0,,,,,0
 Curated,service_case,source_record_id,Used downstream,,,1.0,,build_golden.py,,,0
 Curated,service_case,source_system,Kept for tracing,,,1.0,,,,,0
-Curated,service_case,status,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,customer_360.has_open_complaint; customer_360.open_care_cases; customer_service_monthly.open_cases,,3
+Curated,service_case,status,Used downstream,,,1.0,,build_curated_signals.py; build_golden.py,customer_360.has_open_complaint; customer_360.open_care_cases; customer_recent_content.direction; customer_service_monthly.open_cases,,4
 Curated,service_case,verbatim,Analysis only,,,1.0,,,,,0
 Golden,customer_360,acquisition_channel,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_360),,,0
 Golden,customer_360,age_band,Terminal (consumed by Athena / activation),,,,,Athena (cdf_golden.v_customer_360),,,0

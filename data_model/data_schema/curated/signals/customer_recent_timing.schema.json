@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "customer_recent_timing",
+  "description": "Timing reading (OD23): per customer and behaviour, the last three dates it happened, the gaps between them, the customer's usual gap, the pace of the last three gaps vs usual and how overdue the next one is. Generic: no use case names; use cases only read it.",
+  "x-schema-kind": "signal",
+  "x-layer": "curated",
+  "x-domain": "signals",
+  "x-model-version": "0.1.0",
+  "x-file": "data/curated/signals/customer_recent_timing.csv",
+  "x-grain": "one row per customer_id x occurrence_type x behaviour (customers who did the behaviour at least once)",
+  "x-primary-key": [
+    "customer_id",
+    "occurrence_type",
+    "behaviour"
+  ],
+  "x-source-tables": [
+    "curated.commerce.sales_order",
+    "curated.commerce.sales_order_line",
+    "curated.commerce.product",
+    "curated.engagement.digital_event",
+    "curated.engagement.service_case",
+    "data_model/domain_model/engagement/content_topic_catalog.csv"
+  ],
+  "x-parameters": {
+    "as_of_date": "2026-11-23",
+    "window": "the 3 complete calendar months before the month of as_of_date (as_of 2026-11-23 -> 2026-08 .. 2026-10)",
+    "baseline": "the 3 calendar months before the window (2026-05 .. 2026-07)",
+    "month": "calendar month of the event / order timestamp in UTC, 'YYYY-MM'",
+    "customer_id_namespace": "6f1d3c2a-8b4e-5a7f-9c0d-2e4b6a8c0f13 (same as the customer model)",
+    "natural_language_search": "search_term with 4 or more words, or starting with is / how / can / what / why / should / does / which",
+    "content_event": "digital_event with content_group in (inspiration, nutrition, recipes, occasions, sustainability)",
+    "valid_order": "sales_order with order_status <> 'cancelled'",
+    "seasonal_baseline": "For indicators with seasonal_adjust = true, rising / declining / stable are judged on excess_change = change - median change of all comparable customers over the same months; new / stopped / no_activity are judged on raw activity.",
+    "share_minimum": "A share indicator needs a denominator of at least 3 (orders, units or sessions) in a period; otherwise it is insufficient_data.",
+    "recent_signals": "Last 3 vs usual (OD23): recent = the last 3 occurrences on or before as_of_date; usual = all earlier occurrences, at least 3; a share differs when it moved >= 0.25, a count when it moved >= 50% of usual and >= 1; pace slower >= 1.5 x usual gap, faster <= 0.67 x; overdue when the open gap >= 2 x usual gap; favourite = the customer's top product group / category over orders before the last three, only when >= 50% of those food units"
+  },
+  "x-conventions": {
+    "files": "data/curated/signals/<table>.csv",
+    "inputs": "Signal tables read only curated domain tables (customer, engagement, commerce) and other signal tables - never raw or harmonized.",
+    "customer_key": "Every per-customer table is keyed by customer_id from customer_identity_map; behaviour reaches a customer through its identity refs (login_ref / browser_ref / buyer_ref).",
+    "ground_truth": "The seed manifest is never an input; it is only used afterwards to test that evidence separates seeded roles.",
+    "inference": "Curated stops at evidence. Labels (Understanding Need, Brand Act, confidence, alternative readings) belong to the Hidden Signals inference layer."
+  },
+  "x-column-order": [
+    "customer_id",
+    "occurrence_type",
+    "behaviour",
+    "times_total",
+    "last_1_on",
+    "last_2_on",
+    "last_3_on",
+    "gap_1",
+    "gap_2",
+    "gap_3",
+    "usual_gap",
+    "usual_count",
+    "pace_vs_usual",
+    "days_since_last_1",
+    "open_gap_vs_usual",
+    "timing_status",
+    "pattern",
+    "as_of_date"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "customer_id",
+    "occurrence_type",
+    "behaviour",
+    "times_total",
+    "last_1_on",
+    "usual_count",
+    "days_since_last_1",
+    "timing_status",
+    "pattern",
+    "as_of_date"
+  ],
+  "properties": {
+    "customer_id": {
+      "type": "string",
+      "description": "Customer",
+      "x-derivation": "customer of the order / web event / case",
+      "x-curated-type": "string"
+    },
+    "occurrence_type": {
+      "type": "string",
+      "enum": [
+        "order",
+        "web_day",
+        "care_case"
+      ],
+      "description": "Where the behaviour happens",
+      "x-derivation": "order, web_day (one date with web events) or care_case (one service case)",
+      "x-curated-type": "string"
+    },
+    "behaviour": {
+      "type": "string",
+      "description": "Behaviour",
+      "x-derivation": "generic behaviour, e.g. order, favourite_bought, category_bought:cookies, theme_viewed:treat_occasion, case_type:complaint",
+      "x-curated-type": "string"
+    },
+    "times_total": {
+      "type": "integer",
+      "description": "How many times",
+      "x-derivation": "number of distinct dates the behaviour happened up to as_of_date",
+      "x-curated-type": "integer"
+    },
+    "last_1_on": {
+      "type": "string",
+      "format": "date",
+      "description": "Last time",
+      "x-derivation": "latest date of the behaviour",
+      "x-curated-type": "date"
+    },
+    "last_2_on": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Second-last time",
+      "x-derivation": "second-latest date",
+      "x-curated-type": "date"
+    },
+    "last_3_on": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "description": "Third-last time",
+      "x-derivation": "third-latest date",
+      "x-curated-type": "date"
+    },
+    "gap_1": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Gap before the last time",
+      "x-derivation": "last_1_on - last_2_on in days",
+      "x-curated-type": "integer"
+    },
+    "gap_2": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Gap before the second-last time",
+      "x-derivation": "last_2_on - last_3_on in days",
+      "x-curated-type": "integer"
+    },
+    "gap_3": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "description": "Gap before the third-last time",
+      "x-derivation": "last_3_on - the date before it, in days",
+      "x-curated-type": "integer"
+    },
+    "usual_gap": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Usual gap",
+      "x-derivation": "mean gap between earlier times (before gap_3), rounded to 2",
+      "x-curated-type": "number"
+    },
+    "usual_count": {
+      "type": "integer",
+      "description": "How many gaps usual is based on",
+      "x-derivation": "number of earlier gaps behind usual_gap",
+      "x-curated-type": "integer"
+    },
+    "pace_vs_usual": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Pace of the last three vs usual",
+      "x-derivation": "mean(gap_1, gap_2, gap_3) / usual_gap, rounded to 2",
+      "x-curated-type": "number"
+    },
+    "days_since_last_1": {
+      "type": "integer",
+      "description": "Open gap today",
+      "x-derivation": "as_of_date - last_1_on in days",
+      "x-curated-type": "integer"
+    },
+    "open_gap_vs_usual": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "description": "Open gap vs usual",
+      "x-derivation": "days_since_last_1 / usual_gap, rounded to 2",
+      "x-curated-type": "number"
+    },
+    "timing_status": {
+      "type": "string",
+      "enum": [
+        "overdue",
+        "slower",
+        "faster",
+        "steady",
+        "too_little_history"
+      ],
+      "description": "Reading",
+      "x-derivation": "too_little_history when gap_3 or 3 usual gaps are missing; else overdue (open gap >= 2 x usual), slower (pace >= 1.5), faster (pace <= 0.67), steady",
+      "x-curated-type": "string"
+    },
+    "pattern": {
+      "type": "string",
+      "description": "Readable pattern",
+      "x-derivation": "'usual <usual_gap> | <gap_3> > <gap_2> > <gap_1>' in days, oldest first",
+      "x-curated-type": "string"
+    },
+    "as_of_date": {
+      "type": "string",
+      "format": "date",
+      "description": "As-of date",
+      "x-derivation": "parameters.as_of_date",
+      "x-curated-type": "date"
+    }
+  }
+}
