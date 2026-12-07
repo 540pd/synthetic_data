@@ -6,7 +6,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-aws/dist/
 
 # AWS Glue job exports hold the account id, role ARN and asset bucket: keep them local
 aws/notebooks/**/*.json

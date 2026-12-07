@@ -64,5 +64,5 @@ Harmonized is the trusted copy of each source: clean, typed and validated, with 
 | Output | data/harmonized/<source hierarchy>/<table>.csv; rejects in data/harmonized/_quarantine/ |
 | Reports | data/harmonized/_run_report.json, data/harmonized/_plausibility_report.json |
 | Plausibility rules | data_model/quality/plausibility_rules.csv |
-| On AWS | Glue jobs harmonize and plausibility; notebook aws/notebooks/archive/cdf_test_raw2harmonized.ipynb |
+| On AWS | Notebook aws/notebooks/cdf_test_raw2harmonized.ipynb |
 | Column detail | Workbook data_model/CDF_Data_Model_Detailed.xlsx: Raw to Harmonized, Column Changes, Layer Changes |
