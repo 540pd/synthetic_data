@@ -64,7 +64,7 @@ Each use case has four kinds of profile:
 | ambiguous | Could be read two ways; the pipeline must pick the right one or say "partial" |
 | control | Ordinary steady customers, so "change" is measured against normal behaviour |
 
-The stories behind every profile: [segments_and_profiles.md](reference/data_generation/segments_and_profiles.md).
+The stories behind every profile: [segments_and_profiles.md](reference/segments_and_profiles.md).
 
 ## How a person is made
 
@@ -109,4 +109,4 @@ All of them run with `.venv/bin/python -m pytest datagen/tests`.
 - **Client details inside the engine.** Product pools, web pages and wording live in the generator's code, so a new client means editing it.
 
 More detail on the generation rules (calendar, returns, care, Trends, Sprinklr):
-[synthetic_data_generation.md](reference/data_generation/synthetic_data_generation.md).
+[synthetic_data_generation.md](reference/synthetic_data_generation.md).

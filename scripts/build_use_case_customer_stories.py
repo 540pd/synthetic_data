@@ -10,7 +10,7 @@ social_theme_monthly, social_post). Each use case opens with which curated table
 
 Golden customer_audience is read only to choose the two customers. Nothing under data/curated/signals is read.
 
-Usage: python scripts/build_use_case_customer_stories.py   -> docs/reference/use_cases/use_case_customer_stories.md
+Usage: python scripts/build_use_case_customer_stories.py   -> docs/reference/generated/use_case_customer_stories.md
 """
 import csv
 from collections import Counter, defaultdict
@@ -18,7 +18,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "docs/reference/use_cases/use_case_customer_stories.md"
+OUT = ROOT / "docs/reference/generated/use_case_customer_stories.md"
 CUR = "data/curated"
 rd = lambda p: list(csv.DictReader((ROOT / p).open(encoding="utf-8")))
 N_PER_UC = 2

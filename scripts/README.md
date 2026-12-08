@@ -66,7 +66,7 @@ Run `build_use_case_fit.py` first: `build_curated_use_case_map.py`, the workbook
 | `build_curated_hs01.py` | `data/curated_HS01/`: curated cut to the strong HS01 customers |
 | `build_curated_hs01_modified.py` | `data/curated_modified/`: HS01 variant from `datagen/variants/hs01_modified` with the real catalogue |
 | `build_curated_modified_intelligence.py`, `build_curated_modified_erd.py` | Intelligence tables and ERD for that folder |
-| `build_hs01_ontology.py`, `build_hs01_showcase.py` (+ `*_template.html`) | HTML pages in `docs/reference/use_cases/` |
+| `build_hs01_ontology.py`, `build_hs01_showcase.py` (+ `*_template.html`) | HTML pages in `docs/reference/generated/` |
 | `check_hs01_alignment.py` | An HS01 folder against the use case card |
 
 ## 6. Legacy and prototypes (not part of any build)

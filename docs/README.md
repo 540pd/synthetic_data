@@ -14,7 +14,11 @@ profile specs ──▶ generator ──▶ raw files ──▶ pipeline: harmon
 | --- | --- | --- |
 | 1 | [how_it_works.md](how_it_works.md) | The idea, the folders, a profile spec explained, how it is checked |
 | 2 | [how_to_run.md](how_to_run.md) | Every step as one command: what it reads, what it writes, what to look for |
-| 3 | [notebooks/cdf_walkthrough.ipynb](notebooks/cdf_walkthrough.ipynb) | Runs each step and opens the output in pandas; follows one customer from start to finish |
+| 3 | [walkthrough.ipynb](walkthrough.ipynb) | Runs each step and opens the output in pandas; follows one customer from start to finish |
+
+## Topics
+
+- [identity_resolution.md](identity_resolution.md): how ids from every source become one `customer_id`
 
 ## Everything else
 

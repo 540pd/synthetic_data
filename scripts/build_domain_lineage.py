@@ -12,7 +12,7 @@ For every curated table of the domain it records:
 Writes:
   data_model/lineage/<domain>_domain_lineage.csv      one row per table x emit x curated column
   data_model/lineage/<domain>_domain_row_rules.csv    one row per table x emit
-  docs/reference/lineage/<domain>_domain_lineage.md                    readable version (one section per table)
+  docs/reference/generated/<domain>_domain_lineage.md                    readable version (one section per table)
 The workbook (scripts/build_data_model_workbook.py) turns the two CSVs into sheets. Regenerate after any change to
 contracts, harmonize specs, curated mappings or the domain model; never edit the outputs by hand.
 """
@@ -307,8 +307,8 @@ def main():
                 md += [f"| {r['Curated column']} | {r['Curated type']} | {r['Curated rule']} | {r['Example curated']} |" for r in dr]
         if gaps.get(ent):
             md += ["", f"**Defined but not filled** (this client's extract does not deliver them): {', '.join(gaps[ent])}."]
-    (ROOT / "docs" / "reference" / "lineage" / f"{dom}_domain_lineage.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print(f"{dom}: {len(ents)} tables, {len(emit_rows)} row rules, {len(col_rows)} column lineage rows -> data_model/lineage/, docs/reference/lineage/{dom}_domain_lineage.md")
+    (ROOT / "docs" / "reference" / "generated" / f"{dom}_domain_lineage.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print(f"{dom}: {len(ents)} tables, {len(emit_rows)} row rules, {len(col_rows)} column lineage rows -> data_model/lineage/, docs/reference/generated/{dom}_domain_lineage.md")
 
 
 if __name__ == "__main__":

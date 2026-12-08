@@ -1,6 +1,6 @@
 # CDF Synthetic Data Generation
 
-Snapshot of the Claude Doc [CDF Synthetic Data Generation](https://claude.ai/artifact/6wq7Gij2fp35pV9cGp2Fap), exported 2026-11-26. The live doc is updated as work progresses; see [README](../README.md).
+Snapshot of the Claude Doc [CDF Synthetic Data Generation](https://claude.ai/artifact/6wq7Gij2fp35pV9cGp2Fap), exported 2026-11-26. The live doc is updated as work progresses; see [README](README.md).
 
 How the CDF test data is created: one spec per customer profile becomes realistic US raw data for Salesforce and web analytics, checked by validation gates before the pipeline must find the expected Hidden Signal.
 

@@ -32,5 +32,5 @@ local build. Builders fail if a cell exceeds 60,000 characters (Glue rejects cel
 
 Notebook 5 (`curated2uat`) is hand-written: edit it directly.
 
-Background: [docs/reference/pipeline/cdf_on_aws.md](../docs/reference/pipeline/cdf_on_aws.md). The older Glue job
+Background: [docs/reference/cdf_on_aws.md](../docs/reference/cdf_on_aws.md). The older Glue job
 pipeline (deploy scripts, Athena DDL, IAM) was removed on 2026-12-07 and is in git history.

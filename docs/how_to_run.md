@@ -1,7 +1,7 @@
 # How to run it
 
 Run every command from the repo root (`cdf/`). For a guided run, with a pandas look at the output after each step, use the
-notebook: `.venv/bin/jupyter lab docs/notebooks/cdf_walkthrough.ipynb`.
+notebook: `.venv/bin/jupyter lab docs/walkthrough.ipynb`.
 
 ## Setup (once)
 
