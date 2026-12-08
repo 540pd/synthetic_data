@@ -18,6 +18,7 @@ Status doc = the Claude Doc [CDF Customer Data Schema — Status](https://claude
 
 | Document | What it is | Source |
 | --- | --- | --- |
+| [how_the_generator_works.md](data_generation/how_the_generator_works.md) | Start here: how the generator was built, folder structure, run flow, spec anatomy, replication playbook, point of view | Written guide (edit by hand) |
 | [synthetic_data_generation.md](data_generation/synthetic_data_generation.md) | The spec-driven generator, US realism rules, validation gates, seasonal baseline, status by profile | Snapshot: [Claude Doc](https://claude.ai/artifact/6wq7Gij2fp35pV9cGp2Fap) |
 | [segments_and_profiles.md](data_generation/segments_and_profiles.md) | The customer profiles behind the test data, and what was built versus the design ("As built") | Snapshot: status doc tab |
 
