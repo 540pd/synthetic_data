@@ -17,7 +17,7 @@ All commands run from the repo root (`cdf/`).
 
 ```
  Step 0  Setup                    once
- Step 1  Product seed             data/product.csv            → data/seed/cpg_demo_skus.csv, cpg_demo_products.csv
+ Step 1  Product seed             data/client_input/product.csv            → data/seed/cpg_demo_skus.csv, cpg_demo_products.csv
  Step 2  Generate raw             datagen/specs + config      → data/raw/  (+ answer key in data/seed/)
  Step 3  Pipeline, 10 stages      data/raw/                   → data/harmonized/ → data/curated/ → data/golden/
  Step 4  Check                    everything above            → pass / fail
@@ -52,7 +52,7 @@ Inputs and outputs in detail: [step_inputs_outputs.md](step_inputs_outputs.md#st
 
 | Reads | Writes | Time |
 | --- | --- | --- |
-| `data/product.csv`, `data/product_claim.csv`, `data/seed/product_catalogue_map.csv` | `data/seed/cpg_demo_skus.csv` (19 SKUs), `data/seed/cpg_demo_products.csv` (11 sub-brands) | < 1 s |
+| `data/client_input/product.csv`, `data/client_input/product_claim.csv`, `data/seed/product_catalogue_map.csv` | `data/seed/cpg_demo_skus.csv` (19 SKUs), `data/seed/cpg_demo_products.csv` (11 sub-brands) | < 1 s |
 
 **Worked if** it prints `wrote … 19 rows` and `11 rows`. With an unchanged catalogue, `git status data/seed` shows nothing.
 A SKU missing from `product_catalogue_map.csv` stops the run with its name.
@@ -244,7 +244,7 @@ predates the care evidence group. `test_pipeline.py` covers the same check, so n
 
 | You changed | Rerun from |
 | --- | --- |
-| `data/product.csv` or the catalogue map | Step 1 |
+| `data/client_input/product.csv` or the catalogue map | Step 1 |
 | A spec in `datagen/specs/` or `datagen/config.yaml` | Step 2 (full build), then step 3 |
 | A raw contract in `data_model/data_schema/raw/` | Step 2 (the generator writes to it), then step 3 |
 | A mapping in `data_model/mappings/` | Step 3.1 |

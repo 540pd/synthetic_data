@@ -28,7 +28,8 @@ meta = {}
 for r in rd("data/curated/signals/hs_customer_evidence.csv"):
     ev[r["customer_id"]][r["evidence_code"]] = r["supports"]
     meta[r["evidence_code"]] = (r["evidence_source"], r["is_counter_evidence"] == "true")
-codes = sorted(meta, key=lambda c: (meta[c][1], ["web", "orders", "profile", "market"].index(meta[c][0]), c))
+SOURCE_ORDER = ["web", "orders", "profile", "care", "market", "identity"]   # display order; a new source sorts last
+codes = sorted(meta, key=lambda c: (meta[c][1], SOURCE_ORDER.index(meta[c][0]) if meta[c][0] in SOURCE_ORDER else len(SOURCE_ORDER), c))
 ROLES = ["positive", "negative_control", "ambiguous", "none", "anonymous"]
 groups = defaultdict(list)
 for cust, items in ev.items():

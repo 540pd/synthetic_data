@@ -26,7 +26,7 @@ Shared modules (imported, not run): `mapping_engine.py` (harmonize), `use_case_d
 
 | Script | What it does |
 | --- | --- |
-| `build_seed_from_catalogue.py` | `data/product.csv` + `product_claim.csv` + `data/seed/product_catalogue_map.csv` → `data/seed/cpg_demo_skus.csv`, `cpg_demo_products.csv` |
+| `build_seed_from_catalogue.py` | `data/client_input/product.csv` + `data/client_input/product_claim.csv` + `data/seed/product_catalogue_map.csv` → `data/seed/cpg_demo_skus.csv`, `cpg_demo_products.csv` |
 
 The generator itself is `datagen/`; see [docs/data_generation/how_the_generator_works.md](../docs/data_generation/how_the_generator_works.md).
 

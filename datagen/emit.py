@@ -279,8 +279,8 @@ def products(cfg: Config) -> list[dict]:
 
 
 def product_claims(cfg: Config) -> list[dict]:
-    """The client's Product_Claim extract: one row per product x claim, as listed in data/product_claim.csv."""
-    with (REPO / "data" / "product_claim.csv").open(newline="", encoding="utf-8") as f:
+    """The client's Product_Claim extract: one row per product x claim, as listed in data/client_input/product_claim.csv."""
+    with (REPO / "data" / "client_input" / "product_claim.csv").open(newline="", encoding="utf-8") as f:
         return [{k: (v or "").strip() for k, v in r.items()} for r in csv.DictReader(f)]
 
 

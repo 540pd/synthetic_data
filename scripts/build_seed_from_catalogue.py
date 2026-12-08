@@ -1,7 +1,7 @@
 """Build the generator's product seed from the client's product catalogue.
 
-    data/product.csv                     the catalogue: Product2 ids, SKUs, names, brands, pack counts, prices
-  + data/product_claim.csv               on-pack claims, one row per product x claim (the Product_Claim extract)
+    data/client_input/product.csv        the catalogue: Product2 ids, SKUs, names, brands, pack counts, prices
+  + data/client_input/product_claim.csv  on-pack claims, one row per product x claim (the Product_Claim extract)
   + data/seed/product_catalogue_map.csv  each SKU in the CDF product taxonomy: category, product line,
                                          indulgence tier, pack format (the generator's pools are built on these)
   = data/seed/cpg_demo_skus.csv          one row per SKU (generator input; Product2 raw rows are emitted from it)
@@ -38,13 +38,13 @@ def write(path, cols, rows):
 
 
 def main():
-    cat = rd(ROOT / "data" / "product.csv")
+    cat = rd(ROOT / "data" / "client_input" / "product.csv")
     cmap = {r["sku"]: r for r in rd(SEED / "product_catalogue_map.csv")}
     missing = [r["sku"] for r in cat if r["sku"] not in cmap]
     if missing:
         raise SystemExit(f"product_catalogue_map.csv has no row for {missing}")
     claims = {}
-    for c in rd(ROOT / "data" / "product_claim.csv"):
+    for c in rd(ROOT / "data" / "client_input" / "product_claim.csv"):
         claims.setdefault((c["product_id"], c["claim_type"].strip()), []).append(c["claim"].strip())
     slug = lambda t: re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
 

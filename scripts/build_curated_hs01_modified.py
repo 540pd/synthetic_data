@@ -4,7 +4,7 @@ Why: in data/curated_HS01 all ten HS01 customers are the same P01 pattern (same 
 declared preferences, balance only in cookies). The variant generates a more varied HS01 world through the real
 pipeline, so every table in the folder agrees with every other one (raw -> harmonized -> curated -> signals):
 
-- products: the product catalogue data/product.csv (Oreo, belVita, Cadbury, CLIF, Neutrogena) replaces the generic
+- products: the product catalogue data/client_input/product.csv (Oreo, belVita, Cadbury, CLIF, Neutrogena) replaces the generic
   seed products. datagen/variants/hs01_modified/seed/product_catalogue_map.csv classifies each catalogue SKU in the
   CDF product taxonomy (category, indulgence tier, pack format, claims) and names the generic SKUs it replaces; every
   generic SKU code in the specs and the generator config is rewritten through that crosswalk. Gaps take the nearest
@@ -64,10 +64,10 @@ UNIT = {"oz": ("g", 28.3495), "fl_oz": ("ml", 29.5735)}   # the raw Product2 con
 
 
 def catalogue(root):
-    """The product catalogue (data/product.csv) joined to the variant's map: one row per SKU, in catalogue order."""
+    """The product catalogue (data/client_input/product.csv) joined to the variant's map: one row per SKU, in catalogue order."""
     rd = lambda p: list(csv.DictReader(Path(p).open(newline="", encoding="utf-8")))
     cmap = {r["sku"]: r for r in rd(VARIANT / "seed" / "product_catalogue_map.csv")}
-    rows = rd(root / "data" / "product.csv")
+    rows = rd(root / "data" / "client_input" / "product.csv")
     missing = [r["sku"] for r in rows if r["sku"] not in cmap]
     if missing:
         raise SystemExit(f"product_catalogue_map.csv has no row for {missing}")
@@ -75,7 +75,7 @@ def catalogue(root):
 
 
 def write_seed(wt, cat):
-    """Replace the generator's product seed with the catalogue (Product2 ids, SKUs, names, prices from data/product.csv;
+    """Replace the generator's product seed with the catalogue (Product2 ids, SKUs, names, prices from data/client_input/product.csv;
     taxonomy from the map). Returns the crosswalk generic SKU -> catalogue SKU."""
     slug = lambda t: re.sub(r"[^a-z0-9]+", "_", t.lower()).strip("_")
     skus, products, cross = [], {}, {}
@@ -159,7 +159,7 @@ def select(wt):
 
 
 def add_nutrition(out):
-    cat = {r["sku"]: r for r in csv.DictReader((ROOT / "data" / "product.csv").open(newline="", encoding="utf-8"))}
+    cat = {r["sku"]: r for r in csv.DictReader((ROOT / "data" / "client_input" / "product.csv").open(newline="", encoding="utf-8"))}
     nut = {r["sku"]: r for r in csv.DictReader((VARIANT / "seed" / "product_nutrition.csv").open(newline=""))}
     path = out / "commerce" / "product.csv"
     with path.open(newline="") as f:

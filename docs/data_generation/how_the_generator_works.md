@@ -97,9 +97,9 @@ cdf/
 │   └── variants/hs01_modified/     an overlay: replacement specs, seed files and signal-model rows for one variant dataset
 │
 ├── data/
-│   ├── product.csv, product_claim.csv   the client's product catalogue and claims (input)
+│   ├── client_input/              product.csv, product_claim.csv: the client's catalogue and claims (input)
 │   ├── seed/                       cpg_demo_skus.csv, cpg_demo_products.csv   ← generator INPUT (built by
-│   │                               scripts/build_seed_from_catalogue.py from product.csv + product_catalogue_map.csv)
+│   │                               scripts/build_seed_from_catalogue.py from client_input/product.csv + product_catalogue_map.csv)
 │   │                               cpg_demo_people.csv, seed_manifest.csv     ← generator OUTPUT: the answer key
 │   ├── raw/<domain>/<area>/<source>/<dataset>/<file>_20261124_1.<ext>   ← generator OUTPUT, as delivered
 │   ├── harmonized/, curated/, golden/    ← pipeline output (scripts/), rebuilt from raw

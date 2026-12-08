@@ -26,6 +26,6 @@
     "claim"
   ],
   "known_delivery_issues": [
-    "Delivered by the client from the product catalogue (data/product_claim.csv): one row per product x claim. Product2 Nutrition_Claims__c / Sourcing_Claims__c are not filled; this extract is the only source of product claims."
+    "Delivered by the client from the product catalogue (data/client_input/product_claim.csv): one row per product x claim. Product2 Nutrition_Claims__c / Sourcing_Claims__c are not filled; this extract is the only source of product claims."
   ]
 }

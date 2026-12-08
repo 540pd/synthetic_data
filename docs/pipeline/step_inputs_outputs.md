@@ -30,7 +30,7 @@ Path shorthand used below:
 ## The chain at a glance
 
 ```
-data/product.csv ─▶ [1 seed] ─▶ data/seed/cpg_demo_skus.csv ─┐
+data/client_input/product.csv ─▶ [1 seed] ─▶ data/seed/cpg_demo_skus.csv ─┐
                                                              ├─▶ [2 generate] ─▶ data/raw/ (10 files) + answer key
 datagen/specs/*.yaml + config.yaml ──────────────────────────┘
 data/raw/ ─▶ [3.1 harmonize] ─▶ data/harmonized/ (10 tables)
@@ -53,8 +53,8 @@ golden + signals ─▶ [5.1 fit] ─▶ data/use_case/ ─▶ [5.2 use-case map
 
 | File | Used for |
 | --- | --- |
-| `data/product.csv` | The client catalogue: Product2 ids, SKUs, names, brands, pack counts, prices |
-| `data/product_claim.csv` | On-pack claims (fills the SKU seed's nutrition / sourcing claims) |
+| `data/client_input/product.csv` | The client catalogue: Product2 ids, SKUs, names, brands, pack counts, prices |
+| `data/client_input/product_claim.csv` | On-pack claims (fills the SKU seed's nutrition / sourcing claims) |
 | `data/seed/product_catalogue_map.csv` | Each SKU in the CDF taxonomy: category, product line, indulgence tier, pack format |
 | `schema/seed/cpg_demo_skus.schema.json`, `cpg_demo_products.schema.json` | Read so their allowed values can be refreshed |
 
@@ -77,7 +77,7 @@ golden + signals ─▶ [5.1 fit] ─▶ data/use_case/ ─▶ [5.2 use-case map
 | `datagen/config.yaml` | Dates, phases, rates, seasonality, care, Trends, CRM, Sprinklr settings |
 | `datagen/specs/P01_*.yaml` … `P84_*.yaml` (84 files) | One profile each: who, what they do, constraints, expect |
 | `data/seed/cpg_demo_skus.csv`, `cpg_demo_products.csv` | Products the customers buy and view |
-| `data/product_claim.csv` | Written out as the Product_Claim extract |
+| `data/client_input/product_claim.csv` | Written out as the Product_Claim extract |
 | `data_model/domain_model/engagement/content_topic_catalog.csv` | Web content pages and their themes |
 | `sig/keyword_theme_map.csv`, `sig/social_topic_map.csv` | Trends keywords and Sprinklr topics by theme |
 | `map/value_maps.json` | Valid picklist values (so the generator only writes values harmonize knows) |
@@ -276,7 +276,7 @@ Run in this order: **5.1 must come before 5.2, 5.4 and 5.5**, because they read 
 | Script | Inputs | Outputs |
 | --- | --- | --- |
 | `build_curated_hs01.py` | `data/curated/` (all tables), `data/use_case/use_case_customer_fit.csv`, `gold/customer_need_state.csv` | `data/curated_HS01/<domain>/…`: the curated tables cut to customers with fit tier strong or good for HS01 and HS01 as primary need state, plus the benefit layer and `use_case/customer_use_case_rank.csv` |
-| `build_curated_hs01_modified.py` | the working tree (copied into a temporary git worktree), `datagen/variants/hs01_modified/` (specs, seed, model additions), `data/product.csv` | `data/curated_modified/`: the same cut from a full variant build (steps 2-3 run inside the worktree), plus its frozen Sprinklr / Trends extracts |
+| `build_curated_hs01_modified.py` | the working tree (copied into a temporary git worktree), `datagen/variants/hs01_modified/` (specs, seed, model additions), `data/client_input/product.csv` | `data/curated_modified/`: the same cut from a full variant build (steps 2-3 run inside the worktree), plus its frozen Sprinklr / Trends extracts |
 
 ---
 
