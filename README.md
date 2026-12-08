@@ -23,7 +23,7 @@ profile specs        data_model/ contracts                                      
 | `data/harmonized/`, `data/curated/`, `data/golden/` | The pipeline layers | `scripts/` |
 | `data/curated_HS01/`, `data/curated_modified/`, `data/use_case/`, `data/validation/` | Subsets and analysis outputs built from the layers | `scripts/` |
 | `use_case/` | Use-case material: definition cards per HS, ontologies, workshop deck and brief | People |
-| `aws/notebooks/` | The pipeline as notebooks for AWS | `aws/notebooks/build/` |
+| `aws/` | The same pipeline as AWS Glue notebooks, to create the data in S3 ([README](aws/README.md)) | `aws/build/` (generated, except the UAT notebook) |
 | `docs/` | Documentation ([index](docs/README.md)) | People, and some generated pages |
 
 ## Run
@@ -34,4 +34,4 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requi
 .venv/bin/python -m pytest datagen/tests      # generate + full pipeline + every check
 ```
 
-New here? Read [how the generator works](docs/data_generation/how_the_generator_works.md) first, then run it step by step with [the runbook](docs/pipeline/run_stepwise.md) or the notebook `docs/notebooks/cdf_walkthrough.ipynb` (`.venv/bin/jupyter lab docs/notebooks/cdf_walkthrough.ipynb`).
+New here? Start at [docs/README.md](docs/README.md): [how it works](docs/how_it_works.md), then [how to run it](docs/how_to_run.md) or the notebook `docs/notebooks/cdf_walkthrough.ipynb` (`.venv/bin/jupyter lab docs/notebooks/cdf_walkthrough.ipynb`).

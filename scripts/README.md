@@ -28,7 +28,7 @@ Shared modules (imported, not run): `mapping_engine.py` (harmonize), `use_case_d
 | --- | --- |
 | `build_seed_from_catalogue.py` | `data/client_input/product.csv` + `data/client_input/product_claim.csv` + `data/seed/product_catalogue_map.csv` → `data/seed/cpg_demo_skus.csv`, `cpg_demo_products.csv` |
 
-The generator itself is `datagen/`; see [docs/data_generation/how_the_generator_works.md](../docs/data_generation/how_the_generator_works.md).
+The generator itself is `datagen/`; see [docs/how_it_works.md](../docs/how_it_works.md).
 
 ## 3. Data model and contracts
 
@@ -66,7 +66,7 @@ Run `build_use_case_fit.py` first: `build_curated_use_case_map.py`, the workbook
 | `build_curated_hs01.py` | `data/curated_HS01/`: curated cut to the strong HS01 customers |
 | `build_curated_hs01_modified.py` | `data/curated_modified/`: HS01 variant from `datagen/variants/hs01_modified` with the real catalogue |
 | `build_curated_modified_intelligence.py`, `build_curated_modified_erd.py` | Intelligence tables and ERD for that folder |
-| `build_hs01_ontology.py`, `build_hs01_showcase.py` (+ `*_template.html`) | HTML pages in `docs/use_cases/` |
+| `build_hs01_ontology.py`, `build_hs01_showcase.py` (+ `*_template.html`) | HTML pages in `docs/reference/use_cases/` |
 | `check_hs01_alignment.py` | An HS01 folder against the use case card |
 
 ## 6. Legacy and prototypes (not part of any build)

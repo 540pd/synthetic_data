@@ -1,6 +1,6 @@
 # Inputs and outputs of every step
 
-The companion to the runbook [run_stepwise.md](run_stepwise.md): for each step, every file it reads and every file it
+The detail behind [how_to_run.md](../how_to_run.md): for each step, every file it reads and every file it
 writes, with the row counts, key and grain you should expect.
 
 **How this was made.** On 2026-12-08 each step was run with Python's `open()` traced, so the lists below are the files

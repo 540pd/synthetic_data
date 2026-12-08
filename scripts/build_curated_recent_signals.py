@@ -15,7 +15,7 @@ An occurrence is one order, one web active day (all web events of one date) or o
 
 Reads only curated domain tables (commerce, engagement) and the content topic catalogue.
 Output validated against data_model/data_schema/curated/signals/customer_recent_*.schema.json; deterministic.
-Design: docs/signals/recent_signals_design.md
+Design: docs/reference/signals/recent_signals_design.md
 
 Usage: python scripts/build_curated_recent_signals.py      (run after scripts/build_curated_domain.py)
 """

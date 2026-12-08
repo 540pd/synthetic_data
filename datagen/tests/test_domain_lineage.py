@@ -4,7 +4,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-OUTS = ["data_model/lineage/customer_domain_lineage.csv", "data_model/lineage/customer_domain_row_rules.csv", "docs/lineage/customer_domain_lineage.md"]
+OUTS = ["data_model/lineage/customer_domain_lineage.csv", "data_model/lineage/customer_domain_row_rules.csv", "docs/reference/lineage/customer_domain_lineage.md"]
 
 
 def test_customer_lineage_is_current():

@@ -1,6 +1,6 @@
 # CDF on AWS
 
-How the CDF runs on AWS: Glue interactive notebooks reading and writing S3. Code in [`aws/notebooks/`](../../aws/notebooks/).
+How the CDF runs on AWS: Glue interactive notebooks reading and writing S3. Code in [`aws/`](../../../aws/README.md).
 Originally a snapshot of the Claude Doc [CDF on AWS](https://claude.ai/artifact/UTVVNDxS3Qz6iPurCKd2Tc) (2026-11-25);
 rewritten 2026-12-07 when the Glue job pipeline and Athena were removed (they are in git history before that date).
 
@@ -8,7 +8,7 @@ rewritten 2026-12-07 when the Glue job pipeline and Athena were removed (they ar
 
 Data is created on AWS only with the notebooks. Each is self-contained (engine, mappings, schemas and catalogues in
 cells), reads its input layer from S3, processes in memory and writes the next layer back. Nothing else is uploaded.
-The notebooks are generated from the repo's scripts and models (aws/notebooks/build/) and tested against the local
+The notebooks are generated from the repo's scripts and models (aws/build/) and tested against the local
 reference build, so they match the local pipeline byte for byte.
 
 Settings (cell 2 of each): `BUCKET = "cpg-cdf"`, `PREFIX = "test"`, role `Glue-ETL-Role`.
@@ -23,7 +23,7 @@ Settings (cell 2 of each): `BUCKET = "cpg-cdf"`, `PREFIX = "test"`, role `Glue-E
 
 Each layer also writes `_quarantine/` (rows failing schema validation, with `_reason`) and
 `_reports/<layer>_run_report_<date>.json`. Run them in order; each stops with a clear message when its input is missing.
-After any change to the model or pipeline, regenerate the notebooks with aws/notebooks/build/, run their tests and
+After any change to the model or pipeline, regenerate the notebooks with aws/build/, run their tests and
 upload the changed notebooks to Glue.
 
 ## Path to scale, and open decisions

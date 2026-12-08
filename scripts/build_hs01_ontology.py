@@ -1,4 +1,4 @@
-"""Build docs/use_cases/hs01_ontology.html: the 'Benefit engagement' ontology (use_case/HS01.jpeg) filled from an HS01 folder.
+"""Build docs/reference/use_cases/hs01_ontology.html: the 'Benefit engagement' ontology (use_case/HS01.jpeg) filled from an HS01 folder.
 
 Every node and relation of the slide is mapped to the folder's tables. Benefits come from product_claim
 (benefit_code / benefit_source) and reference/benefit_lookup, which build_curated_hs01*.py write.
@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 D = ROOT / "data" / (sys.argv[1] if len(sys.argv) > 1 else "curated_modified")
-OUT = ROOT / "docs" / "use_cases" / "hs01_ontology.html"
+OUT = ROOT / "docs" / "reference" / "use_cases" / "hs01_ontology.html"
 FOOD = {"cookies", "chocolate"}
 
 BENEFITS = [

@@ -182,7 +182,7 @@ Most extra customers have a neighbouring use case as their primary reading today
 | Builder | `scripts/build_curated_recent_signals.py` (pandas), stage after `build_curated_signals.py` in the pipeline test |
 | Tables | `data/curated/signals/customer_recent_content.csv` (37,491 rows), `customer_recent_timing.csv` (21,665 rows), 0 quarantined, deterministic |
 | Schema | `data_model/signal_model/tables.json` + `fields.csv` -> `data_model/data_schema/curated/signals/customer_recent_*.schema.json` |
-| Glue | `aws/notebooks/cdf_test_curated2signals.ipynb`, section 8; the notebook test gives byte-identical files |
+| Glue | `aws/cdf_test_curated2signals.ipynb`, section 8; the notebook test gives byte-identical files |
 | Audit | `scripts/audit_downstream_lineage.py` traces every column to raw and recomputes order and visit dates, last-order units and the overdue status |
 | Check | reading the real tables, HS01 finds 17 of 18 strong customers and HS05 15 of 24 (18 not-a-fit flags), as in the prototype |
 
