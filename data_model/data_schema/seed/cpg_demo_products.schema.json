@@ -12,10 +12,10 @@
     "product_key"
   ],
   "x-used-by": [
-    "scripts/build_sample_clickstream.py"
+    "datagen/catalog.py"
   ],
   "x-rules": [
-    "Generator input only: read by the sample builders, never by harmonize, curated or golden."
+    "Generator input only: read by the generator (datagen/), never by harmonize, curated or golden."
   ],
   "x-column-order": [
     "product_key",

@@ -265,6 +265,8 @@ The end-to-end test reads the manifest only to look up which customer to judge, 
 
 ## 8. Everyday commands
 
+To run each step on its own, with outputs, timings and checks, see the runbook [run_stepwise.md](../pipeline/run_stepwise.md).
+
 ```bash
 # one-time setup
 uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements-datagen.txt

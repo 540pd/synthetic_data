@@ -12,11 +12,10 @@
     "contact_id"
   ],
   "x-used-by": [
-    "scripts/build_sample_salesforce.py",
-    "scripts/build_sample_clickstream.py"
+    "datagen/emit.py"
   ],
   "x-rules": [
-    "Generator input only: read by the sample builders, never by harmonize, curated or golden.",
+    "Generator output (answer key): written by datagen/emit.py, never read by harmonize, curated or golden.",
     "contact_id, login_user_id, email and web_user_id are unique per person."
   ],
   "x-column-order": [

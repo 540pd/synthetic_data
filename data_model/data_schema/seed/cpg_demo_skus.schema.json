@@ -12,11 +12,10 @@
     "product2_id"
   ],
   "x-used-by": [
-    "scripts/build_sample_orders.py",
-    "scripts/cpg_demo_baskets.py"
+    "datagen/catalog.py"
   ],
   "x-rules": [
-    "Generator input only: read by the sample builders, never by harmonize, curated or golden.",
+    "Generator input only: built by scripts/build_seed_from_catalogue.py, read by the generator (datagen/), never by harmonize, curated or golden.",
     "product_key must exist in cpg_demo_products; brand, sub_brand, category, product_line and indulgence_tier repeat that product's values."
   ],
   "x-column-order": [
