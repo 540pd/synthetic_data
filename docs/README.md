@@ -34,6 +34,7 @@ Status doc = the Claude Doc [CDF Customer Data Schema — Status](https://claude
 
 | Document | What it is | Source |
 | --- | --- | --- |
+| [notebooks/cdf_walkthrough.ipynb](notebooks/cdf_walkthrough.ipynb) | Runnable walkthrough: runs each step and opens its output in pandas; follows one customer raw → golden | Notebook (commit with outputs cleared) |
 | [step_inputs_outputs.md](pipeline/step_inputs_outputs.md) | Every file each step reads and writes, with rows, key and grain (traced from a real run) | Written guide (edit by hand) |
 | [run_stepwise.md](pipeline/run_stepwise.md) | Runbook: every step from catalogue to golden, one command at a time, with outputs, timings and checks | Written guide (edit by hand) |
 | [raw_to_harmonized.md](pipeline/raw_to_harmonized.md) | The harmonize steps, results per table, what the layer is for | Snapshot: status doc tab |

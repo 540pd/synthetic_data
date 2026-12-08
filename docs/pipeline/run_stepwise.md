@@ -6,6 +6,7 @@ on the full sample (84 profiles, 549 people).
 
 For *why* it is built this way, read [how_the_generator_works.md](../data_generation/how_the_generator_works.md).
 For every file each step reads and writes (rows, key, grain), see [step_inputs_outputs.md](step_inputs_outputs.md).
+To run all of this in a notebook, with a pandas look after every step: `.venv/bin/jupyter lab docs/notebooks/cdf_walkthrough.ipynb`.
 For what each script is, see [scripts/README.md](../../scripts/README.md).
 
 All commands run from the repo root (`cdf/`).

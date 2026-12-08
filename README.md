@@ -33,4 +33,4 @@ uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requi
 .venv/bin/python -m pytest datagen/tests      # generate + full pipeline + every check
 ```
 
-New here? Read [how the generator works](docs/data_generation/how_the_generator_works.md) first, then run it step by step with [the runbook](docs/pipeline/run_stepwise.md).
+New here? Read [how the generator works](docs/data_generation/how_the_generator_works.md) first, then run it step by step with [the runbook](docs/pipeline/run_stepwise.md) or the notebook `docs/notebooks/cdf_walkthrough.ipynb` (`.venv/bin/jupyter lab docs/notebooks/cdf_walkthrough.ipynb`).
